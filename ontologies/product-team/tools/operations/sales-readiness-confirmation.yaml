@@ -1,4 +1,6 @@
-# Tool design for the capability "Sales readiness confirmation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/sales-readiness-confirmation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # for a launch that sells it waits for the billing hand-over to be accepted.
 
 id: "pt:tools/operations/sales-readiness-confirmation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/sales-readiness-confirmation"
 contract: "pt:catalog/contract/sales-readiness-confirmation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/sales-readiness-confirmation/record-sales-readiness"
+    proposed: true
+    proposed_note: "Open: the input row \"Whether the launch sells\" is Proposed (open register 2 pt2-030, part 3)."
     purpose: "Record the Account executive's explicit confirmation that sales is ready to sell the release, or that it is not ready."
     kind: command
     when_to_use: >-

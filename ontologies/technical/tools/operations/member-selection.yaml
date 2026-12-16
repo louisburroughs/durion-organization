@@ -1,4 +1,6 @@
-# Tool design for the capability "Member selection" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Member selection is a binding entry: it fills the slot mgmt:capability/common-member-selection,
 # whose entry, specification and contract govern. This tool design holds only the two requests
@@ -17,9 +19,10 @@
 # here (mode human-only, the filler's own).
 
 id: "tech:tools/operations/member-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/member-selection"
 contract: "mgmt:catalog/contract/common-member-selection"

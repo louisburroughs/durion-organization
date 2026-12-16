@@ -1,4 +1,6 @@
-# Tool design for the capability "Member departure handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/member-departure-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # changes or passes on a TMLU.
 
 id: "pt:tools/operations/member-departure-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/member-departure-handling"
 contract: "pt:catalog/contract/member-departure-handling"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/member-departure-handling/record-resignation"
+    proposed: true
+    proposed_note: "Open (contract open question 3); guarantee 8 is proposed and the resignation input row is proposed in part."
     purpose: "Record that a Product Team member's resignation has been received in the team."
     kind: command
     when_to_use: >-
@@ -108,6 +113,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/member-departure-handling/hand-over-resignation"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 3 and 5); guarantee 8 is proposed and pt.withdrawn.resignation-withdrawn-by-member is draft."
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the roles who handle the team's side."
     kind: command
     when_to_use: >-
@@ -188,6 +195,8 @@ operations:
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row \"The member's resignation\" is Proposed in part: what else it holds, and any time limit in its when-available cell."
     direction: emits
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true

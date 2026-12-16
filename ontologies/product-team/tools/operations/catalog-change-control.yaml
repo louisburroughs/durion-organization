@@ -1,4 +1,6 @@
-# Tool design for the capability "Catalog change control" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/catalog-change-control, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # code or tool metadata.
 
 id: "pt:tools/operations/catalog-change-control"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/catalog-change-control"
 contract: "pt:catalog/contract/catalog-change-control"
@@ -61,6 +64,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is approved under the team's decision rights. Decided 10 December 2026 (third open register, pt3-043.5): the written test for a change of meaning, and a disputed case is treated as one until the team settles it (contract guarantee 10)."
 
   - id: "pt:operation/catalog-change-control/check-ontology"
+    proposed: true
+    proposed_note: "The codes pt.not-found.catalog-update-not-found and pt.provider-unavailable.validation-tooling-unavailable sit on proposed error rows of the contract."
     purpose: "Run the validation tooling on the ontology with a prepared update, and give the result."
     kind: query
     when_to_use: >-
@@ -171,6 +176,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/catalog-change-control/check-catalog-readiness"
+    proposed: true
+    proposed_note: "Input row \"The planned work, in this journey\" (From) and output row \"Whether the catalog is ready for the planned work\" (To) are proposed in the contract."
     purpose: "Tell whether the approved catalog describes the behaviour a piece of planned work needs."
     kind: query
     when_to_use: >-
@@ -209,6 +216,8 @@ operations:
     open_note: "Where the line between a change of meaning and a fix falls was decided 10 December 2026 (pt3-043.5, contract guarantee 10): a disputed case raises pt.not-ready.change-of-meaning-not-approved until the team settles it."
 
   - id: "pt:operation/catalog-change-control/issue-pre-release-report"
+    proposed: true
+    proposed_note: "Input row \"Support's unanswered questions\" (From) and output row \"The pre-release report\" (To, in part) are proposed; the code pt.not-found.release-plan-not-found is draft and has no contract row."
     purpose: "Gather all findings (checks, competency tests, unanswered support questions, missing support input) into one pre-release report for Release planning."
     kind: command
     when_to_use: >-
@@ -250,6 +259,8 @@ operations:
     open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 11)."
 
   - id: "pt:operation/catalog-change-control/record-rollback"
+    proposed: true
+    proposed_note: "Input row \"A rollback of behaviour\" (From) is proposed in the contract; the code pt.not-found.release-not-found is draft and has no contract row."
     purpose: "Record a rollback of behaviour, and whether its meaning is withdrawn, so the catalog reverts only if the meaning is withdrawn."
     kind: command
     when_to_use: >-
@@ -286,6 +297,8 @@ operations:
 
 events:
   - id: "tech:event/ontology-consistency-checking/consistency-checks-available"
+    proposed: true
+    proposed_note: "The contract between domains marks \"when it is available\" of the row \"A release of the consistency checks\" as proposed."
     direction: consumes
     fact: "A release of the consistency checks"
     personal_data: false

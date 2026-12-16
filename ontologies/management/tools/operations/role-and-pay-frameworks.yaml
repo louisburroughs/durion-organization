@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-056): consumes the Technical Team's agreed advancement criteria.
 id: "mgmt:tools/operations/role-and-pay-frameworks"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/role-and-pay-frameworks"
 contract: "mgmt:catalog/contract/role-and-pay-frameworks"
@@ -50,6 +53,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/role-and-pay-frameworks/read-published-role"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.high-wage-area-adjustment; the error row for role-not-published is proposed."
     purpose: "Read one published role and the base pay rate a vacancy, an offer or an agreement for it carries."
     kind: query
     when_to_use: >-
@@ -89,6 +94,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/role-and-pay-frameworks/propose-framework-revision"
+    proposed: true
+    proposed_note: "Precondition 2 (no headquarters named outside the US) and the pay data sources of the pay benchmark are open."
     purpose: "Prepare new or revised roles and base pay rates from a benchmark, a reason to revise or the yearly adjustment."
     kind: command
     when_to_use: >-

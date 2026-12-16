@@ -1,4 +1,6 @@
-# Tool design for the capability "Team decision log". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-decision-log, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # here decides anything, takes or counts a vote, or records a member's position.
 
 id: "bss:tools/operations/team-decision-log"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-decision-log"
 contract: "bss:catalog/contract/team-decision-log"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-decision-log/propose-decision-entry"
+    proposed: true
+    proposed_note: "Whether a decision that names a person is logged is open (contract open question 6)."
     purpose: "Draft the log entry for a decision the team has reached by consensus."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Contract open question 3 is settled (steward survey, Team Management 4): the consensus steward confirms the wording. Still open, open question 6: whether a decision that names a person is logged."
 
   - id: "bss:operation/team-decision-log/approve-decision-entry"
+    proposed: true
+    proposed_note: "Two codes are draft and which statuses a decision has is open (contract open question 2)."
     purpose: "Confirm the wording of a drafted entry so that it stands in the log as the team's decision."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open question 2: which statuses a decision has. Open question 3 is settled (steward survey, Team Management 4): the consensus steward confirms the wording."
 
   - id: "bss:operation/team-decision-log/read-team-decision"
+    proposed: true
+    proposed_note: "The code bss.not-found.team-decision-not-recorded is draft."
     purpose: "Find a decision of the team in the log and read it with its status."
     kind: query
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/team-decision-log/dispose-decision-record"
+    proposed: true
+    proposed_note: "No retention period is recorded, the disposal output row is Proposed and the code bss.undecided.decision-record-retention-period is draft."
     purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
     kind: command
     when_to_use: >-

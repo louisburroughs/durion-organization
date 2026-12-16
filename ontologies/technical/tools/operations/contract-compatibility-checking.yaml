@@ -1,4 +1,6 @@
-# Tool design for the capability "Contract compatibility checking". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/contract-compatibility-checking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # tooling's (same domain), not an operation here.
 
 id: "tech:tools/operations/contract-compatibility-checking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/api-contract-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/contract-compatibility-checking"
 contract: "tech:catalog/contract/contract-compatibility-checking"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/contract-compatibility-checking/publish-compatibility-check"
+    proposed: true
+    proposed_note: "Two undecided codes are draft and the input row \"The approved contract method\" is proposed in part: which changes count as incompatible is open (contract open questions 2 and 4)."
     purpose: "Make a release of the contract compatibility check available, saying what it compares and which kinds of change it reports as incompatible."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open questions 2, 4 and 5: what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4); the route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, tech2-032)."
 
   - id: "tech:operation/contract-compatibility-checking/check-contract-versions"
+    proposed: true
+    proposed_note: "Guarantee 4 and the input row \"The earlier version of the contract\" are proposed in the contract (contract open question 5)."
     purpose: "Compare two versions of a team's contract in the team's own pipeline and report each incompatible change the release detects."
     kind: query
     when_to_use: >-
@@ -210,6 +217,8 @@ events:
 
   # Proposal (fifth open register, pt5-030): the id is a Proposal until pt-product-development agrees and adds the consumes on delivery-pipeline-operation.yaml.
   - id: "tech:event/contract-compatibility-checking/fault-warning-issued"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed in its row (fifth open register, pt5-030)."
     direction: emits
     fact: "A warning of a fault in a released version of the contract compatibility check: what is affected and what teams can do; advice only, no team is required to move"
     personal_data: false

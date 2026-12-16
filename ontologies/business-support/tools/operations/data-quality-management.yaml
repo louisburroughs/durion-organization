@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/data-quality-management, for one journey:
 # resolving a business data quality problem (bss:journey/data-quality-issue, stages 1, 3 and 5).
 #
@@ -8,9 +10,10 @@
 # its owner, not here.
 
 id: "bss:tools/operations/data-quality-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/data-quality-management"
 contract: "bss:catalog/contract/data-quality-management"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/data-quality-management/propose-quality-expectation"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; what an expectation consists of is open (contract open question 5)."
     purpose: "Draft a quality expectation for a catalogued business data asset."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "What an expectation consists of and what starts one are open (contract open question 5)."
 
   - id: "bss:operation/data-quality-management/approve-quality-expectation"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are proposed in the contract; it cites the draft code bss.declined.quality-expectation-not-accepted."
     purpose: "Approve a drafted quality expectation so that it stands and checks may run against it."
     kind: command
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Decided (Data Management & Security 16): the expectation is agreed with the owner and published as advice; it binds no team."
 
   - id: "bss:operation/data-quality-management/check-data-quality"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; whether a failure carries personal data is open (contract open question 8); one draft code."
     purpose: "Check an asset's data against its approved expectations and list what does not meet them."
     kind: query
     when_to_use: >-
@@ -132,6 +141,8 @@ operations:
     open_note: "A failure may carry examples of affected records; treated as personal data until Privacy & data protection says otherwise (contract open question 8)."
 
   - id: "bss:operation/data-quality-management/propose-quality-assessment"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; it cites the draft code bss.undecided.data-quality-problem-route."
     purpose: "Take in a reported quality problem and draft the assessment of its impact and cause."
     kind: command
     when_to_use: >-
@@ -177,6 +188,8 @@ operations:
     open_note: "The route for reports from other teams, and a suspected breach found during assessment, are open (contract open questions 3 and 7)."
 
   - id: "bss:operation/data-quality-management/approve-quality-assessment"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; no row carries the assessment to an owner in another team; one draft code."
     purpose: "Approve an assessment so that the problem is put to the data's recorded owner, or goes on as a non-breach data loss."
     kind: command
     when_to_use: >-
@@ -221,6 +234,8 @@ operations:
     open_note: "Decided (Data Management & Security 16): Management data is fixed in its owning subdomain and customer data in a product is the Product Team's. No context-map row carries the assessment to an owner in another team (contract open questions 3 and 6)."
 
   - id: "bss:operation/data-quality-management/record-quality-follow-up"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; who the users of the data are is open (contract open questions 2 and 4); one draft code."
     purpose: "Record, once the owner reports the fix at source, that the problem is fixed."
     kind: command
     when_to_use: >-

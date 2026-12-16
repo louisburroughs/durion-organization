@@ -1,4 +1,6 @@
-# Tool design for the capability "Progress tracking". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/progress-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # the progress waits on.
 
 id: "pt:tools/operations/progress-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/progress-tracking"
 contract: "pt:catalog/contract/progress-tracking"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/progress-tracking/record-work-status"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 2 and 3 are Proposed; two draft codes; contract open questions 1 and 5."
     purpose: "Record how each piece of the team's planned work stands, from status gathered from work systems."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 1 and 5: which work systems, and who reviews. Settled by the steward survey, Management 7 (7 December 2026): status found wrong at the review is corrected on record and the members are told; a decision that used it is reopened only by consensus."
 
   - id: "pt:operation/progress-tracking/publish-team-progress"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 1 to 3 are Proposed; draft code pt.undecided.member-progress-visibility-not-defined; open questions 2 and 3."
     purpose: "Make the progress of the planned work visible to the team's members."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "Contract open questions 2 and 3: what coordinating across members covers, and whether the progress names members."
 
   - id: "pt:operation/progress-tracking/list-team-progress"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are Proposed; draft code pt.undecided.member-progress-visibility-not-defined."
     purpose: "List how the team's planned work stands, including work shown as not known."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Product handover". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # contract. Readiness of the receivers is confirmed by a person.
 
 id: "pt:tools/operations/product-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-handover"
 contract: "pt:catalog/contract/product-handover"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-handover/propose-product-handover-material"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2, 5 and 7); the draft code pt.undecided.product-handover-scope."
     purpose: "Gather what is written down about the product for the people handing it over to check and complete."
     kind: command
     when_to_use: >-
@@ -112,6 +117,8 @@ operations:
     open_note: "Contract open questions 1, 2, 5 and 7: whether a rebuild is a case of this capability; no agreed message carries the decision or the formed members, and the version history has a context-map row but no contract between domains; whether contracts, vendor arrangements, budget and profit participation pass; what personal data may pass. Who speaks for a team with few or no members is settled (Product Evolution 11)."
 
   - id: "pt:operation/product-handover/hand-over-product"
+    proposed: true
+    proposed_note: "Open (contract open question 2): the receiver is open; the draft code pt.undecided.product-handover-scope."
     purpose: "Pass the product's ontology, knowledge and running procedures to the receivers."
     kind: command
     when_to_use: >-
@@ -162,6 +169,8 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the handover, so the receiving subdomain is open. Settled: a sale or spin-off to a buyer uses this operation, limited by the transaction contracts and the IP assignment (pt3-039); the remaining members, or the Product portfolio management role that holds the rebuild, speak for the team (Product Evolution 11); access is granted and revoked in Identity & access management, not here (Product Evolution 15)."
 
   - id: "pt:operation/product-handover/record-receivers-ready"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the draft code pt.not-found.product-handover-not-found."
     purpose: "Record a person's confirmation that the receivers are ready, which confirms the handover."
     kind: command
     when_to_use: >-
@@ -215,6 +224,8 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the confirmation to Product portfolio management. The Portfolio steward confirms readiness (R-36, The Board's choice); the Continuity steward is no longer a caller. After confirmation the on-call and access overlap runs one full rotation, at most 30 days (P-54, guarantee 7)."
 
   - id: "pt:operation/product-handover/record-hand-back-from-cover"
+    proposed: true
+    proposed_note: "Open (contract open question 7): what personal data may pass; two draft codes."
     purpose: "Record that what changed while the product was in cover has been handed back to the team the product returns to."
     kind: command
     when_to_use: >-
@@ -260,6 +271,8 @@ operations:
     open_note: "Operation from pt3-039; caller (R-13) and contents (P-38) settled by the fourth open register. Still open: what personal data may pass (contract open question 7)."
 
   - id: "pt:operation/product-handover/read-product-handover"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.product-handover-not-found."
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."
     kind: query
     when_to_use: >-

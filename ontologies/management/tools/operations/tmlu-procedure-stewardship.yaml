@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/tmlu-procedure-stewardship"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/tmlu-procedure-stewardship"
 contract: "mgmt:catalog/contract/tmlu-procedure-stewardship"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/tmlu-procedure-stewardship/read-procedures"
+    proposed: true
+    proposed_note: "The output row \"The TMLU procedures in force\" is Proposed in part (the Product Teams' part); the content of the procedures is not recorded."
     purpose: "Read the TMLU procedures in force."
     kind: query
     when_to_use: >-
@@ -46,6 +51,8 @@ operations:
     open_note: "The content of the procedures is not recorded, and no context-map row carries them to the Product Team's Responsibilities & TMLUs, whose TMLU steward is listed as a caller from the journeys; the other teams' rows exist (contract open question 2)."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/propose-procedure-change"
+    proposed: true
+    proposed_note: "Marked open: the content of the full procedures is not recorded (contract open question 4)."
     purpose: "Draft a change to the TMLU procedures for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -80,6 +87,8 @@ operations:
     open_note: "Who decides a change is settled (Strategy & Governance 3) and interim procedures are issued now (Strategy & Governance 4). The content of the full procedures is not recorded (contract open question 4)."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
+    proposed: true
+    proposed_note: "The code tmlu-procedures-changed-mid-negotiation is Proposed; what happens to a negotiation under way is open."
     purpose: "Approve a drafted change so that it becomes part of the TMLU procedures in force and is made known."
     kind: command
     when_to_use: >-
@@ -172,6 +181,8 @@ operations:
     open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). The Product Team's and the Technical Team's originals arrive under their contracts between domains (events listed below). Who covers the role keeping originals when its holder is the member concerned is settled (The Board, R-41, 10 December 2026): the Corporate secretary; if one person holds both roles, the team names another member by consensus. A copy is never recorded as the original (open register 3, mgmt3-049: mgmt.declined.copy-not-accepted-as-original-tmlu). The originals are held outside this repository."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
+    proposed: true
+    proposed_note: "The code original-tmlu-after-case is Proposed; what happens to the original after the case is open."
     purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."
     kind: command
     when_to_use: >-
@@ -250,6 +261,8 @@ events:
     counterpart: "pt:subdomain/responsibilities-tmlus"
     operation: "mgmt:operation/tmlu-procedure-stewardship/record-original-custody"
   - id: "tech:event/tmlu-record-keeping/tmlu-original-handed-over"
+    proposed: true
+    proposed_note: "The Technical Team's contract between domains marks this event id Proposed (C-05)."
     direction: consumes
     fact: "The original of the member's TMLU, handed over when a termination case concerning the member has started; the team keeps a marked copy"
     personal_data: true

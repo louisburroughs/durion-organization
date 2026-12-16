@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: tech:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:

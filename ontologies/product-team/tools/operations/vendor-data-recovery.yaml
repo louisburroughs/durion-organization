@@ -1,4 +1,6 @@
-# Tool design for the capability "Vendor data recovery". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/vendor-data-recovery, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # The approver role is a Proposal (accountable role: the Delivery engineer, 9 December 2026).
 
 id: "pt:tools/operations/vendor-data-recovery"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/vendor-data-recovery"
 contract: "pt:catalog/contract/vendor-data-recovery"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/vendor-data-recovery/propose-vendor-data-recovery"
+    proposed: true
+    proposed_note: "The source and personal-data value of the vendor-held data are open (contract open question 3)."
     purpose: "Run the scripted export and transfer of the product's data from a leaving vendor, map the data, and draft the result for approval."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "The accountable role and the approver role are the Delivery engineer (open register confirmations, point 3, 9 December 2026; contract open question 2). Running the scripted export is not gated; only the result is."
 
   - id: "pt:operation/vendor-data-recovery/approve-vendor-data-recovery"
+    proposed: true
+    proposed_note: "The code pt.not-found.vendor-data-recovery-not-found is draft and the result going back to Purchasing & outside services is open."
     purpose: "Approve a drafted recovery result so that the data is taken as recovered."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "The accountable role and the approver role are the Delivery engineer (open register confirmations, point 3, 9 December 2026; contract open question 2). Whether the approved result goes back to Purchasing & outside services on a row is open (the vendor exit plan contract's open question 2)."
 
   - id: "pt:operation/vendor-data-recovery/decline-vendor-data-recovery"
+    proposed: true
+    proposed_note: "The code pt.not-found.vendor-data-recovery-not-found is draft."
     purpose: "Decline a drafted recovery result so that it does not stand."
     kind: command
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/vendor-data-recovery/read-vendor-data-recovery"
+    proposed: true
+    proposed_note: "The code pt.not-found.vendor-data-recovery-not-found is draft."
     purpose: "Read the drafted, approved and declined recovery results for a vendor exit."
     kind: query
     when_to_use: >-

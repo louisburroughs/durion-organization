@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/contract-ending-and-transfer-support.
 
 id: "bss:tools/operations/contract-ending-and-transfer-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/contract-ending-and-transfer-support"
 contract: "bss:catalog/contract/contract-ending-and-transfer-support"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/contract-ending-and-transfer-support/hand-over-contract-ending-instruction"
+    proposed: true
+    proposed_note: "Guarantee 6 and the input row The terms of the transfer are proposed; three draft codes."
     purpose: "Instruct the third-party expert service to analyse the affected contracts and prepare a notice, termination or assignment for each."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "No context-map row carries the decision or the lists in; whether preparation for a sale may start before the transaction is signed, and what may go to the service when a contract names a person, are open (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/contract-ending-and-transfer-support/record-service-ending-documents"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open."
     purpose: "Record the analysis and the notices, terminations and assignments the third-party expert service returns."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "Whether the prepared documents are kept, where and for how long is open (entry open question 9)."
 
   - id: "bss:operation/contract-ending-and-transfer-support/propose-contract-ending-documents"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put the prepared notices, terminations and assignments, checked against the lists of affected contracts, before the Contract counsel."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/contract-ending-and-transfer-support/approve-contract-ending-documents"
+    proposed: true
+    proposed_note: "Who signs outside a sale is open (contract open questions 1 and 4); three draft codes."
     purpose: "Approve the prepared notices, terminations and assignments so that they are handed over to be signed where needed and carried out."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Due diligence support" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/due-diligence-support, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # information approved under the disclosure policy leaves the company.
 
 id: "mgmt:tools/operations/due-diligence-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/due-diligence-support"
 contract: "mgmt:catalog/contract/due-diligence-support"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/due-diligence-support/propose-due-diligence-answer"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and two undecided codes are draft."
     purpose: "Find and draft the answer to a due diligence request from the information supplied, and put it to the accountable role holder."
     kind: command
     when_to_use: >-
@@ -88,6 +93,8 @@ operations:
     open_note: "Settled (third open register, mgmt3-055): a counterparty's diligence on Durion is covered here, through Strategy. Whether personal data may be in an answer is open (contract open question 4)."
 
   - id: "mgmt:operation/due-diligence-support/approve-due-diligence-release"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; what the disclosure policy lets a prospective investor see is open."
     purpose: "Approve the release of a drafted answer that holds only information cleared for release."
     kind: command
     when_to_use: >-
@@ -131,6 +138,8 @@ operations:
     open_note: "What the disclosure policy allows a prospective investor to see, whether an undertaking of confidence comes first, and whether one approval may cover a set of answers are open (contract open questions 2 and 3; entry open question 7)."
 
   - id: "mgmt:operation/due-diligence-support/decline-due-diligence-release"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Decline the release of a drafted answer."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/due-diligence-support/issue-due-diligence-answer"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; whether what was released is kept on record is open (contract open question 5)."
     purpose: "Release an approved answer to the prospective investor who asked."
     kind: command
     when_to_use: >-
@@ -215,6 +226,8 @@ operations:
     open_note: "A prospective investor's answer goes to the investor; a counterparty's answer goes to Strategy, which deals with the counterparty (mgmt3-055). Whether what was released is kept on record, and where, is Proposed shape only (contract open question 5). What happens to released information when a request is withdrawn is open."
 
   - id: "mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.due-diligence-release-not-approved is draft, on a proposed error row of the contract between domains."
     purpose: "Draft the financial side of diligence Durion performs on a counterparty and hand the approved findings to Strategy."
     kind: command
     when_to_use: >-
@@ -264,6 +277,8 @@ operations:
 
 events:
   - id: "mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id as proposed (a draft name)."
     direction: emits
     fact: "Financial diligence findings on the counterparty"
     personal_data: false
@@ -271,6 +286,8 @@ events:
     counterpart: "mgmt:subdomain/strategy"
     operation: "mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings"
   - id: "mgmt:event/due-diligence-support/counterparty-answer-released"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id as proposed (a draft name)."
     direction: emits
     fact: "The answer released, for the counterparty"
     personal_data: true

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/hr-payroll-system-configuration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/hr-payroll-system-configuration"
 contract: "mgmt:catalog/contract/hr-payroll-system-configuration"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/hr-payroll-system-configuration/check-loaded-rates"
+    proposed: true
+    proposed_note: "The output is a proposed row and the code mgmt.undecided.published-rate-form is draft."
     purpose: "Check whether the base pay rates the HR/payroll system holds are the published ones, role by role."
     kind: query
     when_to_use: >-
@@ -47,6 +52,8 @@ operations:
     open_note: "The form of a rate (a figure or a range; yearly or hourly) is open (contract Inputs; entry open question 3)."
 
   - id: "mgmt:operation/hr-payroll-system-configuration/propose-rate-load"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and three cited codes are draft."
     purpose: "Prepare a change that loads the published base pay rates into the HR/payroll system."
     kind: command
     when_to_use: >-
@@ -136,6 +143,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/hr-payroll-system-configuration/approve-rate-load"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, two cited codes are draft and who may approve is open."
     purpose: "Approve a prepared change so that the HR/payroll system holds the published base pay rates."
     kind: command
     when_to_use: >-
@@ -179,6 +188,8 @@ operations:
     open_note: "A change is tested before a loaded rate takes effect (steward survey Human Resources 11); the testing sits in this capability as precondition 4 (open register mgmt-067) and is recorded by record-configuration-change-test. Who may approve is open (contract open question 3)."
 
   - id: "mgmt:operation/hr-payroll-system-configuration/decline-rate-load"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code mgmt.declined.configuration-change-not-accepted is draft."
     purpose: "Decline a prepared change, so that the HR/payroll system keeps the rates it held."
     kind: command
     when_to_use: >-

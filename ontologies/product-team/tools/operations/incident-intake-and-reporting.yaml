@@ -1,4 +1,6 @@
-# Tool design for the capability "Incident intake and reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/incident-intake-and-reporting, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # there.
 
 id: "pt:tools/operations/incident-intake-and-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/incident-intake-and-reporting"
 contract: "pt:catalog/contract/incident-intake-and-reporting"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/incident-intake-and-reporting/propose-incident-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and two codes are draft; what makes reports point to an incident is open (contract open question 2)."
     purpose: "Recognize that customer support requests point to a possible product incident and draft a reported incident for the Support specialist to confirm."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "What makes reports point to an incident is not recorded (contract open question 2)."
 
   - id: "pt:operation/incident-intake-and-reporting/approve-incident-report"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed, guarantee 1 in part, the confirmation input is a proposed row and two codes are draft."
     purpose: "Confirm a drafted reported incident, which then passes to SRE."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "Settled (steward survey, Data Management & Security 5; contract open questions 1 and 7): in hours a customer's report of a suspected security incident goes to SRE; out of hours it goes straight to Security operations & incident response, from Support request handling. How soon a report is passed on is not promised (contract, after guarantee 8)."
 
   - id: "pt:operation/incident-intake-and-reporting/propose-customer-incident-notice"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed, precondition 3 in part, the status input is a proposed row and one code is draft (contract open question 3)."
     purpose: "Draft a notice to the customers an incident or a non-breach data loss affects: what happened, what was done and what it means for them, while it runs or at its close."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: "How status and affected customers reach Customer support is open (contract open question 3). How customers are told of a breach is settled (contract open question 5; open register pt-056): not through this operation."
 
   - id: "pt:operation/incident-intake-and-reporting/approve-customer-incident-notice"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed, precondition 3 in part, one input and one output are proposed rows and two codes are draft (contract open question 6)."
     purpose: "Approve a drafted customer incident notice, which then goes to the affected customers."
     kind: command
     when_to_use: >-
@@ -236,6 +247,8 @@ operations:
     open_note: "This capability alone delivers the approved emergency message (second confirmation cycle, The Board's answer C-24, 10 December 2026; open register 2, Q-141): Support request handling no longer does. The approved message governs and is not adapted by the team (Management steward survey, Strategy & Governance 10); a changed text gives mgmt.not-ready.communication-not-approved."
 
   - id: "pt:operation/incident-intake-and-reporting/list-reported-incidents"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed, guarantee 1 in part, its only fact is a proposed row and its not-found code is draft (contract open question 8)."
     purpose: "List reported incidents passed to SRE and the notices sent to affected customers, by incident, customer or period."
     kind: query
     when_to_use: >-
@@ -269,6 +282,8 @@ operations:
 
 events:
   - id: "pt:event/incident-intake-and-reporting/reported-incident"
+    proposed: true
+    proposed_note: "The contract row carries the fact with a proposed part (confirmed by the Support specialist) and a proposed \"when it is available\" cell."
     direction: emits
     fact: "The reported incident"
     personal_data: true

@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/signature-routing.
 
 id: "bss:tools/operations/signature-routing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/delegated-contract-signatory
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/signature-routing"
 contract: "bss:catalog/contract/signature-routing"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/signature-routing/check-contract-against-signature-limit"
+    proposed: true
+    proposed_note: "Guarantee 5 and part of guarantee 8 are proposed; the limit has no dollar cap."
     purpose: "Tell whether a final contract is within the published delegated signature limit or above it."
     kind: query
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "The limit's measure is defined per contract type (fourth open register, bss4-050, C-01, C-02) but it has no dollar value, so a purchase contract has nothing to be checked against yet (contract open question 4). Notices, and terminations and assignments other than a sale's, follow guarantee 18 (fifth open register, bss5-045)."
 
   - id: "bss:operation/signature-routing/record-routing-result"
+    proposed: true
+    proposed_note: "Two draft codes; the hand-over to requesters with no row is open (contract open question 3)."
     purpose: "Record the result of the check for a final contract and tell the team that asked."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Who signs within the limit is decided (Legal 1 and R-02: the Delegated contract signatory, on Governance's list of signatories; the signing is the capability bss:capability/delegated-contract-signing, bss-013); the result goes to the team that asked, and for requesters with no context-map row the hand-over is still open (contract open question 3)."
 
   - id: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
+    proposed: true
+    proposed_note: "Its output The contract for signature is a Proposed row of the contract between domains; two draft codes."
     purpose: "Send a final contract found above the delegated signature limit to the Management Team's Governance for signature."
     kind: command
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
     open_note: "Closed by Legal 1 (7 December 2026): there is one check, here, which the Product Team's routing calls, so a customer contract above the limit goes this way. A sale's terminations and assignments go straight to Management Team signature and do not use this operation."
 
   - id: "bss:operation/signature-routing/record-signature-outcome"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; two draft codes."
     purpose: "Record what came back from Governance for a contract that was sent on, signed or returned with reasons, and tell the team that asked."
     kind: command
     when_to_use: >-
@@ -193,6 +204,8 @@ operations:
     open_note: "For a Product Team's vendor contract the outcome goes to Outside service contracting (Finance 12). For other requesters no context-map row names anything coming back from Governance, and what a team may do with a return with reasons is open (cross-domain contract open question 2; entry open question 6)."
 
   - id: "bss:operation/signature-routing/read-routing-result"
+    proposed: true
+    proposed_note: "Draft code bss.not-found.no-signature-routing-result."
     purpose: "Read the recorded routing result, and the signature outcome where there is one, for a contract."
     kind: query
     when_to_use: >-
@@ -232,6 +245,8 @@ operations:
 
 events:
   - id: "bss:event/signature-routing/contract-above-delegated-limit"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact only in a Proposed row (Exposed, row 1)."
     direction: emits
     fact: "The contract for signature"
     personal_data: true

@@ -1,4 +1,6 @@
-# Tool design for the capability "Team vendor exit planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/team-vendor-exit-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # "vendor exit plan" are proposed names.
 
 id: "pt:tools/operations/team-vendor-exit-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-vendor-exit-planning"
 contract: "pt:catalog/contract/team-vendor-exit-planning"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
+    proposed: true
+    proposed_note: "Open; part of guarantee 2 is Proposed; cites draft codes pt.undecided.vendor-exit-at-product-end and pt.not-found.team-vendor-not-found."
     purpose: "Draft the dependency assessment and the exit plan for one team vendor."
     kind: command
     when_to_use: >-
@@ -95,6 +100,8 @@ operations:
     open_note: "Contract open questions 2, 5 and 6: the plan at a product's end, what an assessment tests, and planning before the provider is a team vendor. Settled for this operation (contract open question 4, narrowed in open register 2, confirmation 16): its inputs from SRE and Product engineering travel on drawn rows, so pt.undecided.vendor-exit-handover-not-agreed is no longer raised here; read-vendor-exit-plan keeps it for readers outside the subdomain."
 
   - id: "pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan"
+    proposed: true
+    proposed_note: "Cites draft code pt.not-found.vendor-exit-plan-not-found."
     purpose: "Record that the team has agreed the drafted assessment and plan by consensus, so that they stand for the team vendor."
     kind: command
     when_to_use: >-
@@ -144,6 +151,8 @@ operations:
     open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. R-37 governs over Finance 15 and Finance 7 (confirmed by The Board, K-14, 10 December 2026). The specification's scenarios are reworded; the graph's journey-stage roles are not yet changed. Once approved, the plan goes to DevOps as pt:event/team-vendor-exit-planning/vendor-exit-plan-approved on the row 'The decision to leave the vendor (the approved vendor exit plan)' (pt3-032), under pt:catalog/contract/purchasing-outside-services-to-devops-vendor-exit-plan (fourth open register, pt4-027). Vendor data recovery (DevOps) consumes it."
 
   - id: "pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is Proposed; cites draft codes pt.declined.vendor-exit-plan-not-accepted and pt.not-found.vendor-exit-plan-not-found."
     purpose: "Decline the drafted plan so that it does not stand."
     kind: command
     when_to_use: >-
@@ -188,6 +197,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/team-vendor-exit-planning/read-vendor-exit-plan"
+    proposed: true
+    proposed_note: "Open; part of guarantee 2 is Proposed; cites draft code pt.undecided.vendor-exit-handover-not-agreed (contract open question 4)."
     purpose: "Read the approved dependency assessment and exit plan for one team vendor."
     kind: query
     when_to_use: >-
@@ -233,6 +244,8 @@ events:
     counterpart: "pt:subdomain/devops"
     operation: "pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan"
   - id: "bss:event/vendor-dependency-advice/vendor-dependency-advice"
+    proposed: true
+    proposed_note: "The contract between domains carries vendor advice only in a Proposed row (B19, open)."
     direction: consumes
     fact: "Approved advice on a vendor dependency: a fallback source, the return of the team's data and a planned way out (advice only, never a drafted plan)"
     personal_data: false
@@ -240,6 +253,8 @@ events:
     counterpart: "bss:subdomain/vendor-management"
     operation: "pt:operation/team-vendor-exit-planning/propose-vendor-exit-plan"
   - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "The contract between domains carries vendor advice only in a Proposed row (B19, open)."
     direction: consumes
     fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship; consumed here for the exit side only"
     personal_data: false

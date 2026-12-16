@@ -1,4 +1,6 @@
-# Tool design for the capability "Service level performance reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-level-performance-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # here sets a service level, names a shortfall, decides a remedy or carries coaching content.
 
 id: "bss:tools/operations/service-level-performance-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-level-performance-reporting"
 contract: "bss:catalog/contract/service-level-performance-reporting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-level-performance-reporting/issue-performance-report"
+    proposed: true
+    proposed_note: "Precondition 2, part of guarantee 1, guarantee 6 and two input rows are proposed in the contract, and four undecided codes are draft; no service level has a value or a measure."
     purpose: "Issue a service's service level performance report from its recorded requests and responses."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Contract open questions 2 to 5: what a service level promises, how and over what period performance is measured, where a response is recorded, when a level counts as slipping and the AI summary of misses are not decided."
 
   - id: "bss:operation/service-level-performance-reporting/read-performance-report"
+    proposed: true
+    proposed_note: "The input row \"The period measured\" is proposed in the contract and the readers code is draft."
     purpose: "Read a service's issued service level performance report."
     kind: query
     when_to_use: >-

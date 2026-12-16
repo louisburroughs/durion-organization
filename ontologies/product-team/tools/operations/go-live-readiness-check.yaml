@@ -1,4 +1,6 @@
-# Tool design for the capability "Go-live readiness check". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/go-live-readiness-check, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # is the Site reliability engineer (9 December 2026).
 
 id: "pt:tools/operations/go-live-readiness-check"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/go-live-readiness-check"
 contract: "pt:catalog/contract/go-live-readiness-check"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/go-live-readiness-check/propose-go-live"
+    proposed: true
+    proposed_note: "The input row \"The team's own recorded targets\" is proposed in part: where the targets are recorded is open."
     purpose: "Run the checks that a recovery rehearsal has been recorded as met and that monitoring works, and draft the go-live for approval."
     kind: command
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: "The Delivery engineer approves the go-live, not the role that ran the check (third open register, R-35, pt3-075); the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026). Running the checks is not gated; only the go-live is."
 
   - id: "pt:operation/go-live-readiness-check/approve-go-live"
+    proposed: true
+    proposed_note: "The code pt.not-found.go-live-check-not-found is draft."
     purpose: "Approve a drafted go-live so that the product may serve its first customers."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "Approver settled: the Delivery engineer (third open register, R-35, pt3-075, 10 December 2026)."
 
   - id: "pt:operation/go-live-readiness-check/decline-go-live"
+    proposed: true
+    proposed_note: "The code pt.not-found.go-live-check-not-found is draft."
     purpose: "Decline a drafted go-live so that the product does not serve its first customers."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/go-live-readiness-check/read-go-live-check"
+    proposed: true
+    proposed_note: "The code pt.not-found.go-live-check-not-found is draft."
     purpose: "Read the result of the go-live check and whether the go-live is approved."
     kind: query
     when_to_use: >-

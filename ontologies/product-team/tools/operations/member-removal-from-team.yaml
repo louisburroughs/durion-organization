@@ -1,4 +1,6 @@
-# Tool design for the capability "Member removal from team". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/member-removal-from-team, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16).
 
 id: "pt:tools/operations/member-removal-from-team"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/member-removal-from-team"
 contract: "pt:catalog/contract/member-removal-from-team"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/member-removal-from-team/record-removal-raised"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed."
     purpose: "Record that members have raised that a member should leave the team, as the first step, so that a TMLU review follows before the team's consensus decision."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Settled by the steward survey, Management 10 and 12 (7 December 2026): the removal is raised and recorded first, then reviewed; resolution is a condition of deciding it, not of raising it, and is checked by record-member-removed."
 
   - id: "pt:operation/member-removal-from-team/record-member-removed"
+    proposed: true
+    proposed_note: "Open (contract open questions 3, 4 and 6); guarantee 4 is proposed and two undecided codes are draft."
     purpose: "Record that the team has decided by consensus that the member leaves the team, so the person is no longer a member."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "Contract open questions 4 (what a removal leads to) and 6 (the TMLU record). Settled: the member whose removal is decided stands aside and is heard first (Management other 18; open register pt-099); a removal without consensus follows the consensus-failure route, facilitation then escalation by any member (Strategy & Governance 7). Second-register confirmation 16."
 
   - id: "pt:operation/member-removal-from-team/check-removal"
+    proposed: true
+    proposed_note: "pt.not-found.removal-not-found is draft."
     purpose: "Tell whether a removal is before the team or has been decided for a member."
     kind: query
     when_to_use: >-

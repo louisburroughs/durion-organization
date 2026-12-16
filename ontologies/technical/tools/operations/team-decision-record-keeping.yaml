@@ -1,4 +1,6 @@
-# Tool design for the capability "Team decision record keeping" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/team-decision-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # retention period or a legal hold.
 
 id: "tech:tools/operations/team-decision-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/team-decision-record-keeping"
 contract: "tech:catalog/contract/team-decision-record-keeping"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/team-decision-record-keeping/record-team-decision"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; it cites two draft undecided codes."
     purpose: "Record a decision the Technical Team reached by consensus in the team's decision record."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Whether an entry stands before review, what the review does with a wrong entry, and whether an entry carries a status are open (contract open questions 1, 2 and 4)."
 
   - id: "tech:operation/team-decision-record-keeping/list-team-decisions"
+    proposed: true
+    proposed_note: "It cites the draft code tech.undecided.decision-record-access (contract open question 7)."
     purpose: "List the decisions in the team's decision record, with those recorded since the last review."
     kind: query
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Who in the team and outside it may read the record is open (contract open question 7); the graph has no role id for a team member as such."
 
   - id: "tech:operation/team-decision-record-keeping/read-team-decision"
+    proposed: true
+    proposed_note: "It cites the draft codes tech.not-found.team-decision-not-recorded and tech.undecided.decision-record-access."
     purpose: "Read one decision in the team's decision record."
     kind: query
     when_to_use: >-
@@ -133,6 +142,8 @@ operations:
     open_note: "Who may read the record is open (contract open question 7)."
 
   - id: "tech:operation/team-decision-record-keeping/record-legal-hold"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.team-decision-not-recorded; how a hold reaches the team is not described (contract open question 5)."
     purpose: "Record that a legal hold is applied to, or lifted from, the team's decision record."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
     open_note: "How the hold reaches the team and how the team confirms it back are not described (contract open question 5)."
 
   - id: "tech:operation/team-decision-record-keeping/dispose-decision-record"
+    proposed: true
+    proposed_note: "No retention period is set, a figure still to be set; it cites two draft codes."
     purpose: "Dispose of a decision record when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-

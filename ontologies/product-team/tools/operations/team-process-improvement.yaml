@@ -1,4 +1,6 @@
-# Tool design for the capability "Team process improvement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/team-process-improvement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # responsibilities, or runs a walk.
 
 id: "pt:tools/operations/team-process-improvement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-process-improvement"
 contract: "pt:catalog/contract/team-process-improvement"
@@ -57,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/team-process-improvement/propose-process-change"
+    proposed: true
+    proposed_note: "The input row for a lesson from a walk is Proposed; draft code pt.undecided.process-review-names-member; open question 2."
     purpose: "Put a proposed change to how the team works to the members, with what prompted it; an AI agent may draft it."
     kind: command
     when_to_use: >-

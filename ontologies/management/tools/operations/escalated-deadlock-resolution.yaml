@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/escalated-deadlock-resolution"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/escalated-deadlock-resolution"
 contract: "mgmt:catalog/contract/escalated-deadlock-resolution"
@@ -89,6 +92,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed in its second half (a summary of the steps is never the outcome)."
     purpose: "Record the resolution the Management Team has reached by consensus on an escalated decision."
     kind: command
     when_to_use: >-
@@ -145,6 +150,8 @@ operations:
     open_note: "Settled: the resolution is the Management Team's consensus (Strategy & Governance 6), and it binds the team only on a decision that belongs to the team, after the team and Business Support's facilitation both failed; on a hiring decision it is input and the matter goes back to the team (The Board, E-2 and K-03, 10 December 2026). The Management Team's Consensus facilitator records the decision (R-12, 11 December 2026); the CEO stays accountable for the process (R-20). A team never sends a dispute to the board; the board weighs in only when the Management Team cannot reach consensus, and the Management Team's Consensus facilitator records the referral in own-deadlock-handling's hand-over-matter-to-board, widened with 'whose matter' (K-07; mgmt4-035 A; contract open question 6). A person with a stake declares it, may give facts when asked, then leaves the discussion and takes no part in the consensus (P-40); a disputed stake goes to Governance's intake (or, for someone in Governance, to Employment & separation) (Team Management 10 and 9 as amended; contract guarantee 14). A withdrawal by the team stops the resolution (pt4-038)."
 
   - id: "mgmt:operation/escalated-deadlock-resolution/hand-over-outcome"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed in its second half; the escalation rows are still to be redrawn two-way (contract open question 1)."
     purpose: "Return the Management Team's decision on an escalated matter, or the answer of the board of directors where the Management Team could not agree, to the team that escalated it."
     kind: command
     when_to_use: >-
@@ -203,6 +210,8 @@ operations:
     open_note: "The Management Team's decision, and the board's answer where the Management Team could not agree, travel back on the rows that carried the matter out, made two-way; the cartographer redraws them under E-0 to E-3 (contract open question 1). Two events carry the return (pt5-042 A, X23, tech5-037 A, fifth open register, 11 December 2026): management-decision-returned for the Management Team's decision and board-answer-returned for the board's answer, each saying whether it binds or, on a hiring decision, is input only. The five contracts between domains on the escalation rows now list the return events."
 
   - id: "mgmt:operation/escalated-deadlock-resolution/issue-stall-notice"
+    proposed: true
+    proposed_note: "Open: the operation's name is to be confirmed and no source names its caller (contract open question 8)."
     purpose: "Tell the team that escalated a matter that the Management Team has not decided it, and which step it is at."
     kind: command
     when_to_use: >-
@@ -365,6 +374,8 @@ events:
     counterpart: "tech:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
   - id: "bss:event/escalation-to-management-team/own-hiring-decision-escalated"
+    proposed: true
+    proposed_note: "The contract between domains marks the row \"The escalated hiring decision\" Proposed in what else it holds."
     direction: consumes
     fact: "Business Support's own hiring decisions escalated when consensus is still not reached after facilitation"
     personal_data: true
@@ -372,6 +383,8 @@ events:
     counterpart: "bss:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/escalated-deadlock-resolution/read-escalated-decision"
   - id: "tech:event/escalation-to-management/matter-escalated"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed."
     direction: consumes
     fact: "A matter other than a hiring decision that the Technical Team still cannot agree after Business Support's facilitation"
     personal_data: true
@@ -386,6 +399,8 @@ events:
     counterpart: "pt:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
   - id: "tech:event/escalation-to-management/escalation-withdrawn"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed (candidate wording)."
     direction: consumes
     fact: "That the Technical Team's escalated matter is settled in the team, and when; nothing more"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Technology transfer support". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/technology-transfer-support, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # does work in a product, approves or requires anything of a team, or tracks a change to its date.
 
 id: "tech:tools/operations/technology-transfer-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/technology-transfer-support"
 contract: "tech:catalog/contract/technology-transfer-support"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/technology-transfer-support/issue-transfer-guidance"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 3 and part of guarantee 1 are Proposed; teams other than Product Teams are open (contract open question 1); three draft codes."
     purpose: "Give a Product Team that asked for help the Portability method steward's guidance for its own transfer or for applying the method for a mandatory change."
     kind: command
     when_to_use: >-
@@ -92,6 +97,8 @@ operations:
     open_note: "Contract open questions 1 and 5: teams other than Product Teams, and advice before a team's decision. Whether the method binds is settled (Experimentation & Innovation 8: it is offered)."
 
   - id: "tech:operation/technology-transfer-support/record-transfer-support"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2, the output row \"The record of support\" and the input \"What the team reports back\" are Proposed; its code is draft."
     purpose: "Record the support given to a team, with the team and the method, for Portability pattern capture."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Contract open question 2: what the team reports back is not recorded."
 
   - id: "tech:operation/technology-transfer-support/read-transfer-support"
+    proposed: true
+    proposed_note: "Precondition 4, guarantee 2 and the output row \"The record of support\" are Proposed; its code is draft."
     purpose: "Read the support recorded for a team or a method, or learn that none is recorded."
     kind: query
     when_to_use: >-

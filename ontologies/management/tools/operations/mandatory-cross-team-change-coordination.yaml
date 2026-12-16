@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/mandatory-cross-team-change-coordination.
 # Scope: declaring a change every Product Team must make by a fixed date as mandatory, and tracking each
 # team's progress to that date (journey mgmt:journey/supplier-exit, stage 5).
 id: "mgmt:tools/operations/mandatory-cross-team-change-coordination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-16, C-30 item 4) and ROUND-3-OUTCOME.md (Q-052).
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-026).
 
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/propose-mandatory-change"
+    proposed: true
+    proposed_note: "Open (contract open question 3); two inputs are Proposed in whole or in part and two codes are draft."
     purpose: "Prepare a change that every Product Team must make, with its proposed fixed date, for a person to declare."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "The output is only prepared until the Management Team declares it. The exit is decided first (Shared Operations 5). How a fixed date is chosen and whether teams other than the Product Teams are bound are open (contract open question 3; entry open question 7)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/publish-mandatory-change"
+    proposed: true
+    proposed_note: "Open: no contract carries the start of the method to the Technical Team; two codes are draft."
     purpose: "Declare a prepared change mandatory and publish it, with its fixed date, to every Product Team."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. For a change whose basis is a legal obligation, Compliance declares and this operation only publishes it (conflict 13). The start of the method reaches the Technical Team on the context-map row 'A declared mandatory change out, which starts the method'; no cross-domain contract or event exists for that direction yet."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-team-progress"
+    proposed: true
+    proposed_note: "Open (contract open question 5); the input row \"A team's progress\" is Proposed in part: what progress consists of."
     purpose: "Record a Product Team's reported progress toward the fixed date of a declared change."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "What shows the change done is decided (Delivery Practices & Tooling 6: the tooling's check result or the team's own proof). What a team's progress consists of is open (contract open question 5). The Technical Team's report that it cannot be ready in time is recorded by record-readiness-notice (The Board, C-16, 10 December 2026)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-method-and-tooling"
+    proposed: true
+    proposed_note: "Open; cites the draft code mgmt.undecided.mandatory-change-method-and-tooling-route."
     purpose: "Record, against a declared change, the method and the tooling the Technical Team supplies for it."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "Added in confirm-apply (point 23, 10 December 2026) so the Technical Team's two events have a consumer; draft name. Decided (fifth open register, mgmt5-026): the method and the tooling go directly from the Technical Team to the Product Teams (the tooling on the widened row 'CI/CD practices & pipeline tooling ...; the tooling for a mandatory change, as help to meet it', tech4-073 link 1 A for the method); Shared services management passes neither on and keeps the declared change, the late-tooling notice and readiness tracking (record-readiness-notice). The Technical Team's report that it cannot be ready in time is recorded by record-readiness-notice."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-readiness-notice"
+    proposed: true
+    proposed_note: "Open: no contract realizes the row for a late method; mgmt.not-found.mandatory-change-not-found sits on a Proposed error row."
     purpose: "Record the Technical Team's notice that the method or tooling a declared mandatory change counts on cannot be ready by the fixed date."
     kind: command
     when_to_use: >-
@@ -228,6 +241,8 @@ operations:
     open_note: "Added by the second confirmation cycle (The Board, C-16, 10 December 2026); draft name. For tooling, the late notice is realized by the Technical Team's cross-domain contract tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice (fourth open register, tech4-059), which carries facts and no event ids, so no event is consumed. For a late method no contract realizes the row yet."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-what-gives-way"
+    proposed: true
+    proposed_note: "Open: which role records the decision (Management domain map open question 13), and the contract with the Product Teams does not name the outcome."
     purpose: "Record what the Management Team decided gives way when the Technical Team cannot be ready: a moved fixed date, a narrowed scope, or teams proceeding with their own method or proof."
     kind: command
     when_to_use: >-
@@ -279,6 +294,8 @@ operations:
     open_note: "Added by the second confirmation cycle (The Board, C-16, 10 December 2026); draft name. Which role records the Management Team's decision is a role question (open question 13). The outcome is an output fact: the cross-domain contract with the Product Teams does not yet name it, and none exists for the Technical Team's direction, so no event is emitted."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/read-change-progress"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the output \"The late teams\" is Proposed and mgmt.undecided.missed-fixed-date-handling is draft."
     purpose: "Tell, for a declared change, which Product Teams have shown it done and which are late against the fixed date."
     kind: query
     when_to_use: >-
@@ -326,6 +343,8 @@ events:
     counterpart: "pt:subdomain/project-management"
     operation: "mgmt:operation/mandatory-cross-team-change-coordination/publish-mandatory-change"
   - id: "pt:event/mandatory-change-planning/progress-reported"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a Proposed row, \"The team's progress\"."
     direction: consumes
     fact: "A team's progress"
     personal_data: false

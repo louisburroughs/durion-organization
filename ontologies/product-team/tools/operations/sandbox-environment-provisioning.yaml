@@ -1,4 +1,6 @@
-# Tool design for the capability "Sandbox environment provisioning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/sandbox-environment-provisioning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # production or customer data is placed in one while the rule is undecided.
 
 id: "pt:tools/operations/sandbox-environment-provisioning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/sandbox-environment-provisioning"
 contract: "pt:catalog/contract/sandbox-environment-provisioning"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/sandbox-environment-provisioning/publish-sandbox-template"
+    proposed: true
+    proposed_note: "The template and limits input rows are proposed and contract open question 3 is open."
     purpose: "Publish the sandbox template and limits from which sandboxes are created."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Contract open question 3: what the template and limits hold, and how a change to them is agreed."
 
   - id: "pt:operation/sandbox-environment-provisioning/issue-sandbox"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantees 1 and 2 are proposed and contract open question 4 is open."
     purpose: "Create a sandbox from the template for a member who needs a non-production environment."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Contract open question 4: use from outside the team, other than a Technical Team validation run the team chooses to host (settled, guarantee 7; third open register pt3-034)."
 
   - id: "pt:operation/sandbox-environment-provisioning/dispose-sandbox"
+    proposed: true
+    proposed_note: "Contract open question 2 (retirement and cost) is open and the code pt.not-found.sandbox-not-found is draft."
     purpose: "Remove a sandbox that is no longer needed."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: "Contract open question 2: retirement of sandboxes nobody asks to remove, and their cost."
 
   - id: "pt:operation/sandbox-environment-provisioning/hand-over-product-material"
+    proposed: true
+    proposed_note: "The operation name in guarantee 8 is proposed and its two error codes are draft."
     # Proposal name (fifth open register, pt5-059, bss5-041, X16; R-06 and P-14 answered by The Board).
     purpose: "Mask the personal data in product material inside the team's environment, state the masking, and hand the material over to a Technical Team sandbox or for reverse engineering."
     kind: command
@@ -214,6 +225,8 @@ operations:
     open_note: "Proposal name (pt5-059). The two Technical receiving routes and their context-map rows are not drawn; for reverse engineering, P-69 keeps tooling reading inside the team's environment. Personal-data flag of the masked output rests on P-14's method; Privacy & data protection to confirm."
 
   - id: "pt:operation/sandbox-environment-provisioning/list-sandboxes"
+    proposed: true
+    proposed_note: "The code pt.not-found.sandbox-not-found is draft."
     purpose: "List the team's sandboxes."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU review" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tmlu-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # of the team's own TMLU records.
 
 id: "tech:tools/operations/tmlu-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tmlu-review"
 contract: "tech:catalog/contract/tmlu-review"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/tmlu-review/check-commitment-evidence"
+    proposed: true
+    proposed_note: "The row \"Evidence of what was agreed, gathered\" is proposed; it cites a draft code; how far the rule on TMLU content (C-04) reaches is open."
     purpose: "Gather the evidence of what was agreed and of delivered work against a member's commitments, to prepare a review."
     kind: query
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Who in the team reads the content of a member's TMLU is decided (Talent Development other 12: the member, the affected colleagues and whoever holds the TMLU record; role parked); an AI agent or any other reader gets tech.not-permitted.tmlu-content-stays-in-the-team, and tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16). Still open: whether a review needs the evidence of delivered work outside a shortfall. How far the rule that no AI agent reads the content of a TMLU (C-04) reaches for this operation is open (approval round 7)."
 
   - id: "tech:operation/tmlu-review/record-review-result"
+    proposed: true
+    proposed_note: "Guarantee 1 and the result rows are proposed; it cites four draft codes."
     purpose: "Record that people have reviewed a member's TMLU and which result they reached: confirmed, or a revision needed."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: "Contract open questions 1, 3 and 5: where a revision goes after an advancement, whether the review may itself revise a TMLU, and who takes part. Who decides an advancement is closed (Talent Development 1: the team's consensus), so tech.undecided.advancement-decision-not-defined is no longer raised (open register 2, confirmation 16). Where the result is recorded and for how long is open question 11."
 
   - id: "tech:operation/tmlu-review/read-review-status"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.tmlu-record-not-found, on a failure row the contract marks proposed."
     purpose: "Read a fact about a review: that a member's TMLU has been reviewed and which result it had."
     kind: query
     when_to_use: >-

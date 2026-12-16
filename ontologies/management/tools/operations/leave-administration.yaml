@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/leave-administration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/leave-administration"
 contract: "mgmt:catalog/contract/leave-administration"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/leave-administration/record-leave"
+    proposed: true
+    proposed_note: "Three draft undecided codes; the Outputs row on what leave means for pay and benefits is proposed, and timing agreement is open."
     purpose: "Record leave an employee has requested or taken, and what then remains."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Whether anyone agrees the timing of leave, what happens to a request outside the entitlement, and what the member's team is told of ordinary leave are open (a long absence and the return are settled: steward survey Human Resources 16, contract guarantee 7) (contract error behaviour; entry open questions 5 and 6). How leave reaches the pay run is open (entry open question 8)."
 
   - id: "mgmt:operation/leave-administration/check-leave-entitlement"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part; two draft codes; no leave rules or leave benefits are published."
     purpose: "Say what leave an employee is entitled to under the rules published for where the person works."
     kind: query
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "No leave rules are published for any work location and no leave benefit is recorded (entry open questions 3 and 4)."
 
   - id: "mgmt:operation/leave-administration/read-leave-record"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.leave-record-not-found on a proposed error row."
     purpose: "Read an employee's leave requested, taken and remaining."
     kind: query
     when_to_use: >-
@@ -135,6 +144,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/leave-administration/hand-over-leave-balance-at-separation"
+    proposed: true
+    proposed_note: "Two draft codes; whether unused leave is paid, carried or lost is open (contract open question 1)."
     purpose: "State a leaving person's remaining leave balance, up to the end of employment, for the settlement of final pay."
     kind: command
     when_to_use: >-
@@ -178,6 +189,8 @@ operations:
     open_note: "Whether unused leave is paid, carried or lost, and by when, is open (contract open question 1). Final pay is handed over by Offboarding for every leaver (steward survey Human Resources 2)."
 
   - id: "mgmt:operation/leave-administration/record-long-absence"
+    proposed: true
+    proposed_note: "The Inputs row on a long absence is proposed; two draft codes; what makes an absence long is open."
     purpose: "Record that an employee is on a long absence, and the return, so that the leave is administered."
     kind: command
     when_to_use: >-

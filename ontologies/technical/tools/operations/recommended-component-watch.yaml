@@ -1,4 +1,6 @@
-# Tool design for the capability "Recommended component watch". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/recommended-component-watch, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Build-or-buy evaluation (steward survey, Architecture & Standards 13).
 
 id: "tech:tools/operations/recommended-component-watch"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/recommended-component-watch"
 contract: "tech:catalog/contract/recommended-component-watch"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/recommended-component-watch/record-outside-change"
+    proposed: true
+    proposed_note: "Guarantees 1 and 6 are Proposed, the input on the limits of unattended watching is a Proposed row and three cited codes are draft."
     purpose: "Record that a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affects a component the Technical Team has recommended."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 6: what counts as a recommendation, the limits, unreadable sources. Vendor failure is decided (Architecture & Standards 13)."
 
   - id: "tech:operation/recommended-component-watch/propose-recommendation-review"
+    proposed: true
+    proposed_note: "The input on advice on changed licence terms is a Proposed row, three cited codes are draft, and contract open question 4 is open."
     purpose: "Put the recommendation an outside change affects up for review in Build-or-buy evaluation, with the watch's proposal to confirm, change or withdraw it."
     kind: command
     when_to_use: >-
@@ -175,6 +182,8 @@ operations:
     open_note: "Closed by the steward survey (Architecture & Standards 13): the approval is Build-or-buy evaluation's."
 
   - id: "tech:operation/recommended-component-watch/list-outside-changes"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, two cited codes are draft, and contract open question 7 is open."
     purpose: "List the outside changes recorded and the recommendations put up for review, for the review afterwards or for shared vendor selection."
     kind: query
     when_to_use: >-

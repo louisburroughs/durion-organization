@@ -1,4 +1,6 @@
-# Tool design for the capability "Revenue and cost forecasting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/revenue-and-cost-forecasting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # the operating budget, sets a price or writes to the books.
 
 id: "pt:tools/operations/revenue-and-cost-forecasting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/revenue-and-cost-forecasting"
 contract: "pt:catalog/contract/revenue-and-cost-forecasting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/revenue-and-cost-forecasting/propose-forecast"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.undecided.forecast-periods-undefined and two draft not-ready codes (contract open questions 2 to 4)."
     purpose: "Draft the product's projected revenue and costs for the coming periods, with the assumptions the projection rests on."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 4: the periods a forecast covers, what it must contain, and the inputs no context-map row carries."
 
   - id: "pt:operation/revenue-and-cost-forecasting/approve-forecast"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.not-found.forecast-not-found (contract open question 6)."
     purpose: "Approve the drafted forecast and its assumptions so that it is the product's forecast."
     kind: command
     when_to_use: >-
@@ -138,6 +145,8 @@ operations:
     open_note: "Contract open question 6: what happens to the earlier approved forecast. Settled (steward survey, Finance 7): the forecast stands on this approval, with no consensus of the team."
 
   - id: "pt:operation/revenue-and-cost-forecasting/decline-forecast"
+    proposed: true
+    proposed_note: "Cites draft code pt.not-found.forecast-not-found."
     purpose: "Decline the drafted forecast so that it does not stand."
     kind: command
     when_to_use: >-
@@ -181,6 +190,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/revenue-and-cost-forecasting/read-forecast"
+    proposed: true
+    proposed_note: "Open; cites draft codes pt.undecided.forecast-periods-undefined and pt.undecided.forecast-handover-not-agreed (contract open question 4)."
     purpose: "Read the product's forecast of revenue and costs, its assumptions and whether it is approved."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Product brand management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-brand-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # brand, or assigns intellectual property.
 
 id: "pt:tools/operations/product-brand-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-brand-management"
 contract: "pt:catalog/contract/product-brand-management"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-brand-management/propose-product-brand"
+    proposed: true
+    proposed_note: "Open: material naming both brands, positioning as a condition, what a product brand consists of (contract open questions 1, 5 and 6); two input rows are Proposed; draft code mgmt.undecided.corporate-and-product-brand-boundary."
     purpose: "Shape a draft product brand beside the corporate brand, for the team to agree."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Settled: corporate brand rules do not bind a product brand (Go-to-Market 12). Still open, contract open questions 1, 5 and 6: material naming both brands, positioning as a condition, what a product brand consists of."
 
   - id: "pt:operation/product-brand-management/record-product-brand"
+    proposed: true
+    proposed_note: "Open: whether a new product brand must be notified for IP recording (contract open question 2)."
     purpose: "Record the product brand the team agreed by consensus, so that it stands as the team's product brand."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "Contract open question 2: notice for IP recording. Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9; contract open question 3)."
 
   - id: "pt:operation/product-brand-management/request-corporate-brand-change"
+    proposed: true
+    proposed_note: "Open: no context-map row carries the request (contract open question 1); draft code pt.undecided.product-brand-handover-not-agreed."
     purpose: "Ask Brand & corporate communications for a change or new element in the corporate brand that the product brand needs."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "Contract open question 1: no context-map row carries the request to Brand & corporate communications."
 
   - id: "pt:operation/product-brand-management/read-product-brand"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.product-brand-not-found, on an error row the contract marks Proposed."
     purpose: "Read the team's product brand, or the current draft, and whether the team has agreed it."
     kind: query
     when_to_use: >-

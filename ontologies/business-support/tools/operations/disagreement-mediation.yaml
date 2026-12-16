@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/disagreement-mediation (label: Conflict coaching), for
 # pt:journey/member-removal, stage 1.
 # Kept visible: conflict coaching is a service people ask for and never a gate; it gives no
@@ -10,9 +12,10 @@
 # Advice 8).
 
 id: "bss:tools/operations/disagreement-mediation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/disagreement-mediation"
 contract: "bss:catalog/contract/disagreement-mediation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/disagreement-mediation/record-conflict-coaching-request"
+    proposed: true
+    proposed_note: "Guarantee 6 and the input row \"That a removal has been raised\" are proposed; what intake may record is open (contract open questions 2 and 5) and two draft codes are cited."
     purpose: "Record the receipt of a request for conflict coaching that reached Business Support through Service request intake."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "What intake may record of the request (contract open question 5) and whether the Conflict coach is told that a removal has been raised (contract open question 2) are open."
 
   - id: "bss:operation/disagreement-mediation/record-conflict-coaching-given"
+    proposed: true
+    proposed_note: "Guarantee 6 and part of guarantee 1 are proposed; what may be kept is open (contract open question 4; draft code bss.undecided.conflict-coaching-engagement-end)."
     purpose: "Record that conflict coaching took place, as a fact about the engagement and nothing of its content."
     kind: command
     when_to_use: >-

@@ -1,13 +1,16 @@
-# Tool design for the capability "Innovation generalization". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/innovation-generalization, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: pt:journey/local-innovation-sharing, stage 6, and the capability contract only.
 id: "tech:tools/operations/innovation-generalization"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-generalizer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/innovation-generalization"
 contract: "tech:catalog/contract/innovation-generalization"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/innovation-generalization/propose-generalization"
+    proposed: true
+    proposed_note: "Guarantee 2, the output row and the inputs \"Experiment results and lessons\" and \"The result of the local trial\" are Proposed; contract open questions 1, 3 and 4; six draft codes."
     purpose: "Restate a received innovation out of its origin team's terms in general terms and put the draft generalization to the Innovation generalizer."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open questions 1, 3 and 4: what puts an innovation forward with no Technical Team experiment, whether IP recording comes first, and which data may be carried into a draft."
 
   - id: "tech:operation/innovation-generalization/approve-generalization"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 2 are Proposed; its code is draft."
     purpose: "Approve a draft generalization, so that it stands as a generalized innovation available for cross-context validation."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/innovation-generalization/decline-generalization"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"That the draft generalization was declined\" are Proposed; both codes are draft."
     purpose: "Decline a draft generalization that does not keep the original meaning, so that it stands for nothing."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/innovation-generalization/read-generalized-innovation"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 2 are Proposed."
     purpose: "Find the approved generalized innovation for a received innovation."
     kind: query
     when_to_use: >-

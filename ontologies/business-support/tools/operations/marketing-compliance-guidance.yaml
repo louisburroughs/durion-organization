@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/marketing-compliance-guidance.
 
 id: "bss:tools/operations/marketing-compliance-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/marketing-compliance-guidance"
 contract: "bss:catalog/contract/marketing-compliance-guidance"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/marketing-compliance-guidance/propose-constraints"
+    proposed: true
+    proposed_note: "The jurisdictions code is draft on a *Proposed* error row; which states and whether Canada are covered is open (contract open question 6)."
     purpose: "Draft the advertising, consent and privacy constraints into a marketing method or template, for approval."
     kind: command
     when_to_use: >-
@@ -128,6 +133,8 @@ operations:
     open_note: "Teams using a flagged or updated method or template are told on the published-once row 'marketing methods, templates, training', Out to the team (contract open question 4, settled; Marketing & Analytics Enablement 3; bss.undecided.template-update-notice-to-teams retired; reading confirmed by The Board, C-11 item 6). The confirmations now cross on the rows 'confirmation of new or changed constraints' from Regulatory & compliance advisory and from Privacy & data protection. The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
+    proposed: true
+    proposed_note: "Its output row is *Proposed* and its code is draft: no register links methods and templates to obligations (contract open question 3)."
     purpose: "Find which published marketing methods and templates carry a constraint that changed."
     kind: query
     when_to_use: >-
@@ -160,6 +167,8 @@ operations:
     open_note: "No register links methods and templates to the obligations they carry (contract open question 3). An affected method or template is flagged as carrying a superseded constraint until its update is approved (Marketing & Analytics Enablement 3)."
 
   - id: "bss:operation/marketing-compliance-guidance/read-built-in-constraints"
+    proposed: true
+    proposed_note: "Whether the constraints reach a team on their own, outside the published method or template, is not recorded; the contract's output row names no Product Team reader."
     purpose: "See which approved constraints a published marketing method or template carries, and what each rests on."
     kind: query
     when_to_use: >-
@@ -199,6 +208,8 @@ operations:
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
+    proposed: true
+    proposed_note: "The Management contract carries the fact only in a *Proposed* row, and which contract the event cites is not confirmed (mgmt3-054)."
     direction: consumes
     fact: "That a new version of the obligations register has been published"
     personal_data: false

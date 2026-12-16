@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/analytics-method-library.
 
 id: "bss:tools/operations/analytics-method-library"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/analytics-method-library"
 contract: "bss:catalog/contract/analytics-method-library"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/analytics-method-library/propose-method-release"
+    proposed: true
+    proposed_note: "Guarantee 2 is *Proposed* in part, two rows are *Proposed*, and the code for sharing a team's practice is draft (contract open question 5)."
     purpose: "Prepare a new or revised shared analytics method for approval."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "The sharing of a team's practice is open (contract open question 5). The data-use check before publication and revision or retirement at review are decided (Marketing & Analytics Enablement 1 and 4)."
 
   - id: "bss:operation/analytics-method-library/approve-method-release"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are *Proposed* in part, and the decline code is draft."
     purpose: "Approve a proposed analytics method so that it is published in the shared library."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "The Management subdomain that receives the methods is Strategy (decided, open register mgmt-086); how a published method is listed in the service catalog has no context-map row (open question 3)."
 
   - id: "bss:operation/analytics-method-library/read-published-method"
+    proposed: true
+    proposed_note: "Guarantee 2 is *Proposed* in part, and the not-approved code is draft."
     purpose: "Pick up a published shared analytics method."
     kind: query
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "Management's use of the methods sits in Strategy (decided, open register mgmt-086). No row carries the methods to the Technical Team, so none of its roles is a caller."
 
   - id: "bss:operation/analytics-method-library/propose-review-outcome"
+    proposed: true
+    proposed_note: "Its output, the proposed review outcome, is not a row of the contract's Outputs table."
     purpose: "At the library's scheduled review, mark each published analytics method to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
@@ -210,6 +221,8 @@ operations:
     open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Analytics methods steward proposes and approves the marks for analytics methods, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Settled in the fourth open register: the Analytics methods steward records the review date at publication and brings it forward on six months without use (R-04, bss4-077). Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/analytics-method-library/approve-review-outcome"
+    proposed: true
+    proposed_note: "The decline code is draft, and its input is not a row of the contract."
     purpose: "Approve the proposed marks of a scheduled review of the analytics method library."
     kind: command
     when_to_use: >-
@@ -252,6 +265,8 @@ operations:
     open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), on the row 'Business analytics methods & training to Service catalog & service levels, review marks (keep, revise, retire)' (Business Support context map, section 1). No event is written for it."
 
   - id: "bss:operation/analytics-method-library/withdraw-retired-method"
+    proposed: true
+    proposed_note: "The archive's retention figure is not yet set (contract open question 2)."
     purpose: "Move a retired analytics method from the shared library to the archive when its 90-day notice period ends."
     kind: command
     when_to_use: >-
@@ -291,6 +306,8 @@ operations:
     open_note: "Added in the fourth open register (bss4-035; P-02 sets the 90 days and the archive). The capability's mode asks for approval before effect, so the steward confirms the move; the retirement itself was approved at the review. Retention (fifth open register, bss5-036 A and P-15 A): Records management & retention's retention schedule covers the archive, and this subdomain keeps it; the archive keeps a method for one retention period for retired reference material, counted from the date it is withdrawn. The figure is not yet set. The steward's confirmation before effect stays (bss5-038). A move asked for before the notice period ends is refused with bss.not-ready.notice-period-not-ended (bss5-039)."
 
   - id: "bss:operation/analytics-method-library/read-archived-method"
+    proposed: true
+    proposed_note: "The archive's retention figure is not yet set (contract open question 2)."
     purpose: "Read a retired analytics method from the archive, for reference only."
     kind: query
     when_to_use: >-

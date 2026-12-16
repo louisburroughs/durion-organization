@@ -1,4 +1,6 @@
-# Tool design for the capability "Member selection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/member-selection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # employs anyone. No AI agent may call any operation here (mode human-only).
 
 id: "bss:tools/operations/member-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/member-selection"
 contract: "bss:catalog/contract/member-selection"
@@ -126,6 +129,8 @@ operations:
     open_note: "Settled: the row Membership & hiring to People-practice training & materials (bss3-028) has its contract, bss:catalog/contract/people-practice-training-materials-to-bss-membership-hiring-training, and the request travels as bss:event/member-selection/training-requested (fourth open register, bss4-014)."
 
   - id: "bss:operation/member-selection/list-candidates"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed and rests on the mode, and open question 5 (lawful selection criteria) is open."
     purpose: "List the candidates for the vacancy with what the team learned of them and any requested screening result, for the members' own deliberation."
     kind: query
     when_to_use: >-
@@ -164,6 +169,8 @@ operations:
     open_note: "Contract open question 2 is settled (steward survey, Team Management 3): a member who screened takes part as an ordinary member. Still open, open question 5: lawful selection criteria have no rule in a catalog (US federal first, then the states involved, not listed; Canada differs by province)."
 
   - id: "bss:operation/member-selection/record-team-selection"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed, two draft codes are cited (own-selection-not-by-consensus, own-personal-stake-in-decision), and open questions 4 and 6 are open."
     purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
     kind: command
     when_to_use: >-

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/service-agreement-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22) and ROUND-2-OUTCOME.md (Q-111, W-55).
 
 capability: "mgmt:capability/service-agreement-management"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/service-agreement-management/propose-agreement-change"
+    proposed: true
+    proposed_note: "The input row \"The case for the change\" is Proposed and two undecided codes are draft; whether a changed agreement is checked against service standards is open (contract open question 3)."
     purpose: "Draft the changed or withdrawn service agreement for a Business Support service from the change Business Support has decided."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "A withdrawal that moves a responsibility goes to the steward first (Service Management 6). Whether a changed agreement is checked against service standards is open (contract open question 3); for a new service the check comes first (Service Management 5), in propose-service-agreement and record-service-agreement."
 
   - id: "mgmt:operation/service-agreement-management/record-agreed-change"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.service-withdrawal-moves-responsibility is draft, on a Proposed error row; the route itself is decided (Service Management 6)."
     purpose: "Record a changed or withdrawn service agreement once both sides have agreed it, making it the agreement in force."
     kind: command
     when_to_use: >-
@@ -141,6 +148,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/service-agreement-management/propose-service-agreement"
+    proposed: true
+    proposed_note: "What a drafted agreement contains is open (entry open question 6; contract open question 4)."
     purpose: "Draft the first service agreement for a new service from the service levels the providing team drafted."
     kind: command
     when_to_use: >-
@@ -277,6 +286,8 @@ operations:
     open_note: "Added by the second confirmation cycle (The Board, C-21, 10 December 2026). The term is 12 months, renewing after the service performance review (P-46, third open register); a missed review gives a short extension of up to 3 months (P-06, fourth open register). No event: a renewal that changes nothing leaves the agreement in force as it was; a renewal with changes emits through record-agreed-change."
 
   - id: "mgmt:operation/service-agreement-management/record-agreement-realignment"
+    proposed: true
+    proposed_note: "Guarantee 14 is Proposed in part (the id of the event it emits); the realignment at once is decided (C-22)."
     purpose: "Record the change to an existing service agreement that a changed service standard makes, at once."
     kind: command
     when_to_use: >-
@@ -332,6 +343,8 @@ events:
     counterpart: "bss:subdomain/service-catalog-service-levels"
     operation: "mgmt:operation/service-agreement-management/record-service-agreement"
   - id: "mgmt:event/service-agreement-management/agreement-realigned"
+    proposed: true
+    proposed_note: "The contract marks the event id Proposed (guarantee 14) and no contract between domains carries the fact."
     direction: emits
     fact: "The realigned service agreement: the agreement id, its version and the service standard that caused the realignment"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Model adoption record". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/model-adoption-record, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # team, or changes a team's ontology. Adoptions of recommended items stay in the one register.
 
 id: "tech:tools/operations/model-adoption-record"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/model-adoption-record"
 contract: "tech:catalog/contract/model-adoption-record"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/model-adoption-record/record-adoption"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part, tech.undecided.registered-model-versioning-not-defined is a draft code, and the route and versioning are open (contract open questions 2 and 3)."
     purpose: "Record that a team has adopted a registered model, in the version the registry entry names, once the team has approved the adoption."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "How an adoption reaches the record and the versioning convention are open (contract open questions 2 and 3). A decision not to adopt is settled (Knowledge Engineering 6) and recorded by record-shared-non-adoption, never by this operation (open-register-2 tech2-022)."
 
   - id: "tech:operation/model-adoption-record/record-shared-non-adoption"
+    proposed: true
+    proposed_note: "Its only output, the row \"A recorded decision not to adopt\", is proposed in the contract; that the operation exists is decided (Knowledge Engineering 6)."
     purpose: "Record a team's decision not to adopt a registered model, with its reason, when the team has chosen to share it; never as an adoption."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Added 10 December 2026 (open-register-2 FINAL-SET tech2-022; Knowledge Engineering 6)."
 
   - id: "tech:operation/model-adoption-record/list-recorded-adopters"
+    proposed: true
+    proposed_note: "It cites tech.not-found.registered-model-not-found, whose only error row in the contract is proposed."
     purpose: "List the teams recorded as having adopted a registered model, each with its version, or that none is recorded."
     kind: query
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/model-adoption-record/read-adoption"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part and tech.not-found.model-adoption-not-found is a draft code on a proposed error row."
     purpose: "Read whether a named team is recorded as having adopted a registered model, and in which version."
     kind: query
     when_to_use: >-

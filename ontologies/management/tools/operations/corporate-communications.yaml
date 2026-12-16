@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/corporate-communications"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-communications"
 contract: "mgmt:catalog/contract/corporate-communications"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-communications/propose-communication"
+    proposed: true
+    proposed_note: "Open: no row brings the matter in; the Inputs row \"The matter to communicate\" is Proposed in its \"From\" cell."
     purpose: "Draft a communication in the corporation's name for an outside audience, from the matter to be communicated."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "No context-map row brings the matter in from another domain, (entry open question 7). A sale is announced only after signature (Strategy & Governance 9)."
 
   - id: "mgmt:operation/corporate-communications/approve-communication"
+    proposed: true
+    proposed_note: "Open: who approves which kind of message; the code mgmt.undecided.communication-approver-by-kind is draft."
     purpose: "Approve a drafted communication as what the corporation says."
     kind: command
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Who approves which kind of message is not decided (journey gap; entry open question 1)."
 
   - id: "mgmt:operation/corporate-communications/decline-communication"
+    proposed: true
+    proposed_note: "Open: what follows a withholding; the row of mgmt.declined.communication-withheld is Proposed in \"What the caller does next\"."
     purpose: "Withhold a drafted communication, with reasons."
     kind: command
     when_to_use: >-
@@ -133,6 +142,8 @@ operations:
     open_note: "What follows a withholding beyond the draft not being released is not recorded."
 
   - id: "mgmt:operation/corporate-communications/publish-communication"
+    proposed: true
+    proposed_note: "Open: the channel, and one step or two; the code mgmt.undecided.communication-channel-and-audience is draft."
     purpose: "Release an approved communication that has passed the disclosure gate to its outside audience."
     kind: command
     when_to_use: >-
@@ -177,6 +188,8 @@ operations:
     open_note: "Precondition 4 applies to an emergency message only. The channel is not decided, and whether approval and release are one step or two is not stated (contract open questions 1 and 4)."
 
   - id: "mgmt:operation/corporate-communications/list-communications"
+    proposed: true
+    proposed_note: "Its only code, mgmt.not-found.communication-not-found, is draft."
     purpose: "List the communications released in the corporation's name, and the drafts awaiting the gate, approval or release."
     kind: query
     when_to_use: >-

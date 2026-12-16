@@ -1,4 +1,6 @@
-# Tool design for the capability "Term sheet negotiation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/term-sheet-negotiation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # company agrees a term sheet; agreeing files nothing and receives no capital.
 
 id: "mgmt:tools/operations/term-sheet-negotiation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/term-sheet-negotiation"
 contract: "mgmt:catalog/contract/term-sheet-negotiation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/term-sheet-negotiation/propose-term-comparison"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed (it rests on the candidate mode)."
     purpose: "Model the terms on offer and compare options for the people who negotiate."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Legal support is outside legal counsel's (Finance & Investor Relations 2); this operation gives no legal advice."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-term-assessment"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.terms-outside-capital-plan (contract open question 4)."
     purpose: "Record the assessment of the terms on offer against the capital plan."
     kind: command
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "What follows when the terms do not fit the capital plan is open (contract open question 4)."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-term-sheet-agreed"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.signing-authority-not-defined; what follows a board refusal is open."
     purpose: "Record that a person who may bind the company has agreed a term sheet with a prospective investor."
     kind: command
     when_to_use: >-
@@ -172,6 +181,8 @@ operations:
     open_note: "Approval, legal support and the compliance gate are settled (Finance & Investor Relations 2 and 14). Settled: the Chief executive officer signs financing documents as the board authorises (R-03, K-12). Still open: what the authorisation must state (contract open question 1) and what follows a board refusal. The callers are the candidate roles of the graph, not a statement of who may sign."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-negotiation-ended"
+    proposed: true
+    proposed_note: "Draft codes mgmt.declined.term-sheet-not-agreed and mgmt.withdrawn.prospective-investor-withdrew."
     purpose: "Record that a negotiation ended without a term sheet."
     kind: command
     when_to_use: >-

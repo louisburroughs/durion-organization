@@ -1,4 +1,6 @@
-# Tool design for the capability "Support request handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-request-handling, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # not here.
 
 id: "pt:tools/operations/support-request-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-request-handling"
 contract: "pt:catalog/contract/support-request-handling"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/support-request-handling/record-request"
+    proposed: true
+    proposed_note: "The code pt.undecided.privacy-request-routing-from-support is draft (contract open questions 5 and 6)."
     purpose: "Take in a customer's support request from a support channel and triage it."
     kind: command
     when_to_use: >-
@@ -145,6 +150,8 @@ operations:
     open_note: "Settled by the steward survey (Customer Experience 6): the agreed support service design sets the limits, and until it is agreed a person handles every request."
 
   - id: "pt:operation/support-request-handling/hand-over-case"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-request-not-found is draft."
     purpose: "Hand an escalated, disputed or sensitive case, or one outside the set limits, to the Support specialist."
     kind: command
     when_to_use: >-
@@ -184,6 +191,8 @@ operations:
     open_note: "Settled by the steward survey (Customer Experience 6): the agreed support service design sets what makes a case escalated, disputed or sensitive."
 
   - id: "pt:operation/support-request-handling/list-requests"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-request-not-found is draft and who may read support records is open (contract open question 6)."
     purpose: "List support requests and their recorded resolutions, by customer, period or state."
     kind: query
     when_to_use: >-

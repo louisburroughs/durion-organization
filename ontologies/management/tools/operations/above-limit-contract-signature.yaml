@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/above-limit-contract-signature"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/above-limit-contract-signature"
 contract: "mgmt:catalog/contract/above-limit-contract-signature"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/above-limit-contract-signature/propose-contract-review"
+    proposed: true
+    proposed_note: "Open: the limits have draft values only and what the review tests is not recorded; the Outputs row \"The review of the contract\" is Proposed and two codes are draft."
     purpose: "Prepare the review of a contract passed on for signature above a team's delegated signature limit, with its issues flagged."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "The limits have draft values only (P-31, P-62), not yet published, and the upper dollar cap has no figure until the first operating budget (P-02, P-03); what the review tests is not recorded (contract open question 3)."
 
   - id: "mgmt:operation/above-limit-contract-signature/approve-signature"
+    proposed: true
+    proposed_note: "Open: who on the list signs which contract; the Outputs row \"The record of the signature decision\" is Proposed and three codes are draft."
     purpose: "Record that an authorized signatory has decided to sign the contract and has signed it for the corporation."
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "The board's resolution before a transaction is signed is settled (Strategy & Governance 9), and corporate contracts with no team limit are signed here (Strategy & Governance 5). Still open: who on the list signs which contract, and where the signed contract is registered (contract open question 3; entry open question 6). The signed contract also returns to a Product Team where one brought it."
 
   - id: "mgmt:operation/above-limit-contract-signature/decline-signature"
+    proposed: true
+    proposed_note: "The code mgmt.declined.contract-returned-with-reasons is draft and the Outputs row \"The record of the signature decision\" is Proposed."
     purpose: "Return a contract unsigned to the team that brought it, with reasons."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: "What a team may do after a return is not recorded (entry, Exceptions). The return also goes to a Product Team where one brought the contract."
 
   - id: "mgmt:operation/above-limit-contract-signature/read-signature-decision"
+    proposed: true
+    proposed_note: "Its only output row and its only code (mgmt.not-found.signature-decision-not-found) are Proposed."
     purpose: "Read whether a contract passed on for signature is signed, returned or still awaiting a decision."
     kind: query
     when_to_use: >-
@@ -199,6 +210,8 @@ operations:
 
 events:
   - id: "bss:event/signature-routing/contract-above-delegated-limit"
+    proposed: true
+    proposed_note: "The contract between domains carries \"The contract for signature\" in a Proposed row."
     direction: consumes
     fact: "The contract for signature"
     personal_data: true

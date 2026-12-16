@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/benefits-programme-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/benefits-programme-design"
 contract: "mgmt:catalog/contract/benefits-programme-design"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/benefits-programme-design/hand-over-design-brief"
+    proposed: true
+    proposed_note: "The brief's input and output rows are proposed and all three cited codes are draft."
     purpose: "Hand the design brief for the benefits programme to the benefits adviser, so that options can be prepared."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "An adviser receives aggregates only and is engaged in advance through Procurement (steward survey Human Resources 17 and 18). Who the adviser is in kind is open (entry open question 2), and no context-map row links Organizational well-being and Procurement."
 
   - id: "mgmt:operation/benefits-programme-design/record-adviser-options"
+    proposed: true
+    proposed_note: "Precondition 1 and the adviser-options input row are proposed and the cited code is draft."
     purpose: "Record the options the benefits adviser hands back."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/benefits-programme-design/propose-benefits-programme"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantees 1 and 2 are proposed and three cited codes are draft."
     purpose: "Prepare a benefits programme from the adviser's options for a person to choose and approve."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "Whether the Management Team's consensus decision or an approval of the cost is also needed is open (contract open question 3)."
 
   - id: "mgmt:operation/benefits-programme-design/approve-benefits-programme"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantees 1 and 2 are proposed and three cited codes are draft."
     purpose: "Approve a proposed benefits programme, so that its plans are the benefit plans on offer."
     kind: command
     when_to_use: >-
@@ -187,6 +198,8 @@ operations:
     open_note: "Whether a further agreement or cost approval is needed before a plan is on offer is open (contract open question 3). Declining is recorded by not approving; mgmt.declined.benefits-programme-not-approved is returned to the proposer."
 
   - id: "mgmt:operation/benefits-programme-design/read-plans-on-offer"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed and the code mgmt.not-ready.no-benefit-plan-on-offer is draft."
     purpose: "Read the benefit plans on offer under the approved programme."
     kind: query
     when_to_use: >-

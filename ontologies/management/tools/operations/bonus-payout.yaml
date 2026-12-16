@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/bonus-payout"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/bonus-payout"
 contract: "mgmt:catalog/contract/bonus-payout"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/bonus-payout/record-bonus-allocations"
+    proposed: true
+    proposed_note: "The source of the bonus portion is open and the row for mgmt.not-ready.bonus-allocation-facts-missing is proposed."
     purpose: "Take the bonus allocations a team has passed on into Payroll & benefits, as allocated."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Profit participation allocation hands the allocations over (Product Team Finance 4), the Technical Team's allocations cross on its own cross-domain contract, but no cross-domain contract or event carries the Business Support and Management Teams' (contract open question 7), and the source of the bonus portion is open. Nothing is tested against the corporate bonus rules (Product Team Finance 3)."
 
   - id: "mgmt:operation/bonus-payout/issue-bonuses-for-payment"
+    proposed: true
+    proposed_note: "The withholding input is a proposed row and the pay cycle and the approval before money moves are open."
     purpose: "Pass the recorded bonuses to payroll so that each is paid to the person it names, as allocated."
     kind: command
     when_to_use: >-
@@ -132,6 +139,8 @@ operations:
     open_note: "The checks before paying (recorded decision, current employee or leaver paid pro rata, team member, total within the bonus portion) and what follows a failed check (only the failing item is returned, with reasons) are settled (steward survey Human Resources 13; Product Team Finance 3). A leaver's part is counted in calendar days (contract guarantee 6; P-08, fourth open register). No code yet names a failing item for team membership or the total. The pay cycle and where the approval before money moves sits are open (contract open question 4). The cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
 
   - id: "mgmt:operation/bonus-payout/check-bonus-payout"
+    proposed: true
+    proposed_note: "The output \"That the team's bonuses have been paid\" is a proposed row and who receives it is open."
     purpose: "Say whether the bonuses a team allocated have been paid."
     kind: query
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
 
 events:
   - id: "pt:event/bonus-structure-design/bonus-allocations-agreed"
+    proposed: true
+    proposed_note: "The fact names the period, which the contract between domains carries only in the proposed part of its row."
     direction: consumes
     fact: "The bonus allocations, a correction, or nothing allocated: the bonus each member is to be paid, with the team and the period they are for"
     personal_data: true

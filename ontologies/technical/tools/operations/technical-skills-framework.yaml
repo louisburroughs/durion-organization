@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "tech:tools/operations/technical-skills-framework"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/technical-skills-framework"
 contract: "tech:catalog/contract/technical-skills-framework"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/technical-skills-framework/read-skills-framework"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; code tech.not-ready.skills-framework-revision-not-approved is draft."
     purpose: "Read the approved technical skills and levels."
     kind: query
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the framework to Talent acquisition. Who else may read it is not recorded (entry, open question 9)."
 
   - id: "tech:operation/technical-skills-framework/propose-framework-revision"
+    proposed: true
+    proposed_note: "No precondition for drafting is recorded; what starts a revision is open (contract open question 4)."
     purpose: "Draft or revise the skill and level descriptions, for approval."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "No precondition for drafting is recorded; whether the definition of role competencies starts a revision is open (contract open question 4). Decided that the framework must fit the published competencies (Human Resources 12)."
 
   - id: "tech:operation/technical-skills-framework/approve-framework-revision"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are proposed; three draft codes; who approves is open (contract open questions 1 and 3)."
     purpose: "Approve a drafted revision so that it stands as the technical skills framework."
     kind: command
     when_to_use: >-

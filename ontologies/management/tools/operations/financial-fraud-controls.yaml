@@ -1,4 +1,6 @@
-# Tool design for the capability "Financial fraud controls" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/financial-fraud-controls, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # make no finding about a person, and no control is invented where none is recorded.
 
 id: "mgmt:tools/operations/financial-fraud-controls"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/financial-fraud-controls"
 contract: "mgmt:catalog/contract/financial-fraud-controls"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/financial-fraud-controls/record-transaction-check"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; what the controls are is open (contract open question 1)."
     purpose: "Check a transaction against the controls for its area and record the result."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). The AI's limit is settled with it: it may hold, never reject (Confirmation 16 of open register 2 retires mgmt.undecided.fraud-control-ai-limits-not-set; a control asked to reject returns mgmt.not-permitted.release-by-requester). Open: what the controls are (contract open question 1). The release is issue-held-transaction-release; the code for an uncleared alert is to be added (knock-on notes)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-fraud-alert"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in the contract."
     purpose: "Raise an alert for an anomaly a control has found."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Settled (Finance & Investor Relations 9): findings reach Compliance without names, except a finding implicating someone in Accounting & financial reporting, handed over by name for an outside investigator. No context-map row yet carries findings to Compliance."
 
   - id: "mgmt:operation/financial-fraud-controls/list-fraud-alerts"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 4 are proposed in the contract and its only code is draft."
     purpose: "List the alerts raised for an area or a period, with what became of each."
     kind: query
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: "Which security, privacy and retention rules bind the alerts is open (contract open question 8)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-held-transaction-release"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 4 are proposed in the contract; the code mgmt.not-found.fraud-alert-not-found is draft."
     mode: ai-led-human-approved
     purpose: "Release a payment, claim or card spend a control has held, by a role other than the one that requested it."
     kind: command

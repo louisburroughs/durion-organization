@@ -1,4 +1,6 @@
-# Tool design for the capability "Pipeline tooling provision". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/pipeline-tooling-provision, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No vendor or product is named.
 
 id: "tech:tools/operations/pipeline-tooling-provision"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/pipeline-tooling-provision"
 contract: "tech:catalog/contract/pipeline-tooling-provision"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/pipeline-tooling-provision/propose-release"
+    proposed: true
+    proposed_note: "Part of precondition 1 and guarantee 2 are proposed in the contract; tech.undecided.pipeline-tooling-route-not-agreed is draft (contract open question 2)."
     purpose: "Draft a release of pipeline tooling and its practice, built and tested in a tools-development sandbox, for the Pipeline tooling engineer to approve."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "How the need and the sandbox reach this subdomain is open (contract open question 2)."
 
   - id: "tech:operation/pipeline-tooling-provision/approve-release"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and tech.not-found.pipeline-tooling-release-not-found is draft; the approver is decided."
     purpose: "Approve a drafted release, so that it may be made available to the Product Teams."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "The error code for an approval by the builder is in errors.md (`tech.declined.pipeline-tooling-release-approved-by-builder`)."
 
   - id: "tech:operation/pipeline-tooling-provision/decline-release"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"That a drafted release was declined\" are proposed in the contract; two codes are draft."
     purpose: "Decline a drafted release, so that no team receives it."
     kind: command
     when_to_use: >-
@@ -207,6 +216,8 @@ operations:
     open_note: "Released directly on the row 'pipeline tooling, CI checks', with Semantic Versioning (decision, Delivery Practices & Tooling 4). The error code for a release without a version number is in errors.md (`tech.not-ready.pipeline-tooling-release-not-versioned`)."
 
   - id: "tech:operation/pipeline-tooling-provision/issue-fault-warning"
+    proposed: true
+    proposed_note: "It cites tech.not-found.pipeline-tooling-release-not-found, a draft code on a proposed error row; guarantee 8 is decided."
     purpose: "Warn the adopters of a release of pipeline tooling that it is faulty, using the one register of recommendations and adoptions."
     kind: command
     when_to_use: >-
@@ -245,6 +256,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-tooling-provision/read-release"
+    proposed: true
+    proposed_note: "It cites tech.not-found.pipeline-tooling-release-not-found, a draft code on a proposed error row."
     purpose: "Read an available release of pipeline tooling and the practice it carries out."
     kind: query
     when_to_use: >-

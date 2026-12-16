@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/mediation-suitability-screening (label: Conflict coaching
 # suitability check), for mgmt:journey/escalated-deadlock-resolution, stage 2.
 # Kept visible: the capability is human-only, so no AI agent may call any operation. The
@@ -7,9 +9,10 @@
 # Only the team, date and result of a check are kept (OUTCOME.md, conflict 3).
 
 id: "bss:tools/operations/mediation-suitability-screening"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/mediation-suitability-screening"
 contract: "bss:catalog/contract/mediation-suitability-screening"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/mediation-suitability-screening/record-kind-of-matter"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed and three draft codes are cited (contract open questions 2 and 3)."
     purpose: "Record the Conflict coach's judgement of whether a matter is a disagreement coaching can help with or a conduct or wage complaint."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Sales target setting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/sales-target-setting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # consensus; Business Support sets no target; no modelled scenario is a target.
 
 id: "pt:tools/operations/sales-target-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/sales-target-setting"
 contract: "pt:catalog/contract/sales-target-setting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/sales-target-setting/propose-sales-targets"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed; open: period, measures and targets by named customer (contract open questions 1, 2 and 6); three draft undecided codes."
     purpose: "Record a draft of the sales targets and the measures used to track them, for the team to agree."
     kind: command
     when_to_use: >-
@@ -111,6 +116,8 @@ operations:
     open_note: "Settled: targets reach the budget only as the revenue expectation (Marketing & Analytics Enablement other 18); agreed targets are reopened only by the team's consensus (Management 7; contract guarantee 7)."
 
   - id: "pt:operation/sales-target-setting/read-sales-targets"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.sales-targets-not-found, on an error row the contract marks Proposed."
     purpose: "Read the team's sales targets and their measures, or a draft marked as a draft."
     kind: query
     when_to_use: >-

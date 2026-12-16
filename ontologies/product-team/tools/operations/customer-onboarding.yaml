@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer onboarding". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-onboarding, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # is handed back; onboarding agrees no terms.
 
 id: "pt:tools/operations/customer-onboarding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/onboarding-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-onboarding"
 contract: "pt:catalog/contract/customer-onboarding"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-onboarding/record-onboarding-plan"
+    proposed: true
+    proposed_note: "The code pt.undecided.handover-to-onboarding-not-agreed is draft and three input rows have a proposed \"from\" cell; how the agreed terms arrive is open (contract open question 4)."
     purpose: "Record the onboarding plan and the setup requirements a customer's agreed terms call for, and pass on the training need."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "Contract open question 4: how the agreed terms arrive. Code `pt.not-ready.expansion-setup-not-requested` is defined in errors.md (steward survey, Customer Experience 2)."
 
   - id: "pt:operation/customer-onboarding/request-setup-work"
+    proposed: true
+    proposed_note: "The code pt.undecided.migrated-customer-data-handling-rules is draft; the handling rules for the customer's data are open (contract open question 5)."
     purpose: "Ask DevOps for the environment and data migration, and Product engineering for the integrations, that the recorded setup calls for."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "Contract open question 5: handling rules for the customer's data on its way to migration. The customer's own user accounts at setup are asked of DevOps with the environment and created in Customer environment and data migration (open register 4, pt4-060; contract open question 8 settled). Contact with the customer's people is led here; an integration is handed back only after the Product engineer role approves it and DevOps deploys it through Release deployment (steward survey, Product Development 9 and 10)."
 
   - id: "pt:operation/customer-onboarding/record-configuration"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-onboarding-not-found is draft, on a proposed error row."
     purpose: "Record that the product has been configured for the customer as the setup requirements state."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-onboarding/record-customer-acceptance"
+    proposed: true
+    proposed_note: "The input row \"The customer's answer\" has a proposed \"from\" cell: its route from customers is on no recorded link (entry open question 9)."
     purpose: "Record that the setup was put to the customer for acceptance, and the customer's answer."
     kind: command
     when_to_use: >-
@@ -204,6 +215,8 @@ operations:
     open_note: "Settled by the steward survey (Customer Experience 1). Codes `pt.not-ready.acceptance-criteria-not-agreed`, `pt.declined.setup-not-accepted` and `pt.declined.setup-refused-twice` are defined in errors.md."
 
   - id: "pt:operation/customer-onboarding/hand-over-to-customer-success"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-onboarding-not-found is draft, on a proposed error row."
     purpose: "Record that onboarding has ended and pass the customer's ongoing relationship to Customer success & accounts."
     kind: command
     when_to_use: >-
@@ -236,6 +249,8 @@ operations:
     open_note: "Settled by the steward survey (Customer Experience 1). Code `pt.not-ready.setup-not-accepted` is defined in errors.md."
 
   - id: "pt:operation/customer-onboarding/read-onboarding"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-onboarding-not-found is draft, on a proposed error row."
     purpose: "Read a customer's onboarding: the plan, what was asked of DevOps and Product engineering, what has been handed back and the customer's answer."
     kind: query
     when_to_use: >-

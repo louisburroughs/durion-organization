@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Readiness review".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/readiness-review, to the template
@@ -6,9 +9,10 @@
 # Kept visible: no operation here decides an advancement or a transfer, or lists, selects or moves a member.
 
 id: "tech:tools/operations/readiness-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/readiness-review"
 contract: "tech:catalog/contract/readiness-review"
@@ -21,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/readiness-review/record-mentoring-evidence"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; code tech.withdrawn.person-left-during-development is draft; what the evidence holds is open."
     purpose: "Record the Mentor's evidence of a member's growth through mentoring, for a readiness review."
     kind: command
     when_to_use: >-
@@ -58,6 +64,8 @@ operations:
     open_note: "What the evidence holds is open (entry, open question 7). Who may ask for a review and when is settled (tech4-072)."
 
   - id: "tech:operation/readiness-review/check-evidence-against-criteria"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; no criteria are published (contract open question 1)."
     purpose: "Set the Mentor's evidence against the published criteria, for the Capability assessor to judge."
     kind: query
     when_to_use: >-
@@ -96,6 +104,8 @@ operations:
     open_note: "Whether transfer has criteria of its own is open (contract open question 2)."
 
   - id: "tech:operation/readiness-review/record-readiness-finding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; two draft codes; the member's part and a disputed finding are open (contract open questions 3 and 4)."
     purpose: "Record the Capability assessor's judgement that a member is ready, or not ready, to advance or to transfer."
     kind: command
     when_to_use: >-
@@ -147,6 +157,8 @@ operations:
     open_note: "Who judges is decided (Capability assessor with the Mentor's input) and a finding to advance goes to the team's consensus (Talent Development 1 and 3); the period after which a finding lapses is 12 months (P-80); who may ask for a review and when is settled (tech4-072); still open: the member's part and a disputed finding (contract open questions 3 and 4). No context-map row carries the finding to Consensus decisions & escalation yet."
 
   - id: "tech:operation/readiness-review/read-readiness-finding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; code tech.not-ready.readiness-not-judged-by-assessor is draft."
     purpose: "Read whether a member has been found ready, or not ready, to advance or to transfer."
     kind: query
     when_to_use: >-

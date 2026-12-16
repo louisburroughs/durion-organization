@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-incident-escalation, for one journey only:
 # declaring and coordinating an emergency (mgmt:journey/cross-team-emergency, stage 1).
 #
@@ -7,9 +9,10 @@
 # an outside message. The Management Team's declaration comes back as an input fact.
 
 id: "bss:tools/operations/security-incident-escalation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-incident-escalation"
 contract: "bss:catalog/contract/security-incident-escalation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-incident-escalation/check-escalation-criteria"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and it cites the draft code bss.undecided.security-incident-escalation-criteria; no escalation criteria are set."
     purpose: "Flag a recorded security incident that may cross teams or may not wait for consensus, for the Security incident responder to judge."
     kind: query
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "The escalation criteria are not set (contract open question 1)."
 
   - id: "bss:operation/security-incident-escalation/record-emergency-referral"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"The record of the referral and of what came back\" are Proposed and it cites two draft codes."
     purpose: "Refer a security incident that crosses teams or cannot wait for consensus to the Management Team's Enterprise risk, with what is known."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "What the referral holds about people is open (contract open question 4); the criteria are not set (open question 1)."
 
   - id: "bss:operation/security-incident-escalation/record-emergency-coordination"
+    proposed: true
+    proposed_note: "Precondition 3 and its output row are Proposed and it cites two draft codes; who runs which part under a declared emergency is open."
     purpose: "Record what came back from Enterprise risk on a referral: the declaration or the decision not to declare, and binding decisions that bind Business Support."
     kind: command
     when_to_use: >-
@@ -145,6 +154,8 @@ operations:
     open_note: "Who runs which part of the response under a declared emergency, and which binding decisions reach Business Support, are open (contract open questions 2 and 5); closure is undefined on the Management Team's side."
 
   - id: "bss:operation/security-incident-escalation/read-emergency-referral"
+    proposed: true
+    proposed_note: "Precondition 5 and its output row are Proposed and it cites a draft code."
     purpose: "Read a referral and what came back on it."
     kind: query
     when_to_use: >-

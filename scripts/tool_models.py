@@ -85,6 +85,8 @@ class Operation(Record):
     approval: Approval = None
     open: StrictBool = None
     open_note: StrictStr = None
+    proposed: StrictBool = None              # true: no decision settles the operation (approval round 7)
+    proposed_note: StrictStr = None          # the term, code, row or open point it rests on
     note: StrictStr = None
 
 
@@ -96,6 +98,8 @@ class Event(Record):
     counterpart: NodeId
     cross_domain_contract: CatalogId
     personal_data: StrictBool
+    proposed: StrictBool = None              # true: its contract row does not settle the event
+    proposed_note: StrictStr = None
 
 
 class OperationsFile(Record):
@@ -103,6 +107,7 @@ class OperationsFile(Record):
     status: Status
     steward: StrictStr
     version: Version
+    decision: StrictStr = None               # the Decisions from review row that accepted the file
     capability: NodeId
     contract: CatalogId
     mode: Mode

@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-request-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
@@ -11,9 +13,10 @@
 # intake (People Enablement 1).
 
 id: "bss:tools/operations/service-request-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-request-intake"
 contract: "bss:catalog/contract/service-request-intake"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-request-intake/record-service-request"
+    proposed: true
+    proposed_note: "The last clause of guarantee 4 is proposed in the contract and three codes are draft; contract open questions 5 and 6."
     purpose: "Record a team's request for a Business Support service, as the person who asked worded it."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "What happens to a request for a service the catalog does not list, and to a request withdrawn or changed, is open (contract open question 5); so is what the record may hold of a request for conflict coaching or individual coaching (6). Usage reporting receives the request without the names of the people asking."
 
   - id: "bss:operation/service-request-intake/hand-over-service-request"
+    proposed: true
+    proposed_note: "Part of guarantee 4 and guarantee 6 are proposed in the contract, three codes are draft, and three outputs are not rows of the contract; no contract between domains is written."
     purpose: "Route a recorded request to the Business Support domain that provides the service."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "The context-map rows to Coaching & Advice are decided (Coaching & Advice 4) and are in the maps; no cross-domain contract is written (contract open question 1). What the review of a misroute covers is open (3)."
 
   - id: "bss:operation/service-request-intake/read-service-request"
+    proposed: true
+    proposed_note: "The code for no request recorded is draft; who may read a request for conflict or individual coaching is open (contract open questions 6 and 7)."
     purpose: "Read whether a team's request is recorded and to which domain it was routed."
     kind: query
     when_to_use: >-
@@ -170,6 +179,8 @@ operations:
     open_note: "Whether a team may read only its own requests, and whether a request for conflict or individual coaching may be read by anyone but the person who asked, are not stated in the sources (contract open questions 6 and 7)."
 
   - id: "bss:operation/service-request-intake/list-routed-service-requests"
+    proposed: true
+    proposed_note: "Guarantee 6 and the output row \"Routings for review\" are proposed in the contract; the review rests on the mode."
     purpose: "List which requests were routed to which domain, for the review afterwards."
     kind: query
     when_to_use: >-

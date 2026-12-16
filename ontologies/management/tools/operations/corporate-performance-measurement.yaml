@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/corporate-performance-measurement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-performance-measurement"
 contract: "mgmt:catalog/contract/corporate-performance-measurement"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-performance-measurement/propose-measure"
+    proposed: true
+    proposed_note: "Open: which measures are kept; two codes are draft."
     purpose: "Put forward a draft definition of a corporate performance measure with a proposed baseline, or a change to one."
     kind: command
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Which measures are kept is open (entry, open question 2); they are decided by Management Team consensus (Strategy & Governance 1), and the proposal goes to the accountable role, to put to the team."
 
   - id: "mgmt:operation/corporate-performance-measurement/approve-measure"
+    proposed: true
+    proposed_note: "Open: a goal changed while a measure rests on it; the code mgmt.undecided.goal-changed-while-measured is draft."
     purpose: "Decide a proposed measure's definition and baseline, so that it is monitored."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "A goal changed while a measure rests on it is open; who decides is settled (Management Team consensus, Strategy & Governance 1). The approver is the accountable role, confirming the record only."
 
   - id: "mgmt:operation/corporate-performance-measurement/record-measure-value"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2 and 5 are Proposed; three codes are draft."
     purpose: "Compute a defined measure's value from its sources and record it against the baseline."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: "How often measures are monitored, and whether a period that is not closed may be used, are open (entry, open questions 2 and 5)."
 
   - id: "mgmt:operation/corporate-performance-measurement/read-measures"
+    proposed: true
+    proposed_note: "Guarantees 2 and 5 are Proposed; two codes are draft."
     purpose: "See the corporate performance measures: definition, baseline, current value and progress."
     kind: query
     when_to_use: >-

@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/market-and-competitor-research-methods.
 
 id: "bss:tools/operations/market-and-competitor-research-methods"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/market-and-competitor-research-methods"
 contract: "bss:catalog/contract/market-and-competitor-research-methods"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/market-and-competitor-research-methods/propose-method"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row are *Proposed*, and the code for the legal limits of competitor research is draft (contract open question 4)."
     purpose: "Prepare a new or revised market or competitor research method for approval."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Legal limits on competitor research have no source (contract open question 4). Revision is a new release through this operation and retirement an approved mark at the scheduled review (contract guarantee 5 and open question 3, settled; Marketing & Analytics Enablement 4; bss.undecided.method-revision-or-retirement retired); which capability marks these methods at the review is open (contract open question 2)."
 
   - id: "bss:operation/market-and-competitor-research-methods/approve-method"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 3 are *Proposed*, and two codes are draft (contract open question 2)."
     purpose: "Approve a proposed research method so that it is among the methods teams pick up."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "Whether the approved methods are then published through the Marketing method library is open (contract open question 2)."
 
   - id: "bss:operation/market-and-competitor-research-methods/read-methods"
+    proposed: true
+    proposed_note: "Guarantee 3 is *Proposed*, and the not-approved code is draft."
     purpose: "Pick up the approved market and competitor research methods."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Team process improvement" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-process-improvement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # changes a service agreement or a published service level, or reads a measure that names a member.
 
 id: "bss:tools/operations/team-process-improvement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-process-improvement"
 contract: "bss:catalog/contract/team-process-improvement"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-process-improvement/read-process-measures"
+    proposed: true
+    proposed_note: "The delivery figures' route and whether a measure may show a member's work are open (contract open questions 1 and 4); one code is draft."
     purpose: "Read the figures that show how the Business Support Team's own processes perform."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "The figures' route into Project management and whether a measure may show a member's work are open (contract open questions 1 and 4)."
 
   - id: "bss:operation/team-process-improvement/propose-process-change"
+    proposed: true
+    proposed_note: "The code bss.undecided.own-service-review-handover is draft; the review result's route is open (contract open question 1)."
     purpose: "Draft a change to one of the team's own processes and put it to the team's consensus decision."
     kind: command
     when_to_use: >-
@@ -143,6 +150,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/team-process-improvement/list-process-changes"
+    proposed: true
+    proposed_note: "The output row for the state of improvement actions is Proposed and two codes are draft."
     purpose: "List the process changes the team adopted and whether each has been carried out."
     kind: query
     when_to_use: >-

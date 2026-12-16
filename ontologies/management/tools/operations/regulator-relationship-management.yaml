@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/regulator-relationship-management.
 id: "mgmt:tools/operations/regulator-relationship-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/regulator-relationship-management"
 contract: "mgmt:catalog/contract/regulator-relationship-management"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/regulator-relationship-management/record-dealing"
+    proposed: true
+    proposed_note: "Guarantee 4 (part) and guarantee 5 are Proposed; open (contract open questions 2 and 3); three draft codes."
     purpose: "Take the record of a filing, an inspection or an inquiry into the history of dealings with that regulator or agency."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "What the review tests and the limits the AI works within are open, and so is how dealings had outside Compliance arrive (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/regulator-relationship-management/read-regulator-history"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part."
     purpose: "Read which regulators and agencies the corporation deals with and the history of dealings with one of them."
     kind: query
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/regulator-relationship-management/list-entries-awaiting-review"
+    proposed: true
+    proposed_note: "Draft code regulator-history-review-not-defined; the review exists only because of the mode."
     purpose: "List what was recorded in the history and has not yet been reviewed by the Compliance officer."
     kind: query
     when_to_use: >-

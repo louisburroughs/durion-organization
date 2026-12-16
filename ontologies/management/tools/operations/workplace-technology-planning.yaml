@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-technology-planning.
 # Scope: stating the requirements for a new or replacement internal system the workplace
 # technology plan calls for (journey mgmt:journey/internal-system-lifecycle, stage 1).
 id: "mgmt:tools/operations/workplace-technology-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-planner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-040, mgmt5-080).
 
 capability: "mgmt:capability/workplace-technology-planning"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workplace-technology-planning/propose-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The drafted system requirements\" are Proposed and six codes are draft; guarantees 4 and 5 are decided."
     purpose: "Draft the requirements for an internal system the plan calls for, from the owning function's needs, for the Workplace technology planner to approve."
     kind: command
     when_to_use: >-
@@ -90,6 +95,8 @@ operations:
     open_note: "How the needs of any other owning function cross, which function owns any other system, and what follows when needs conflict or do not fit the funding are open (contract open questions 2, 3 and 5)."
 
   - id: "mgmt:operation/workplace-technology-planning/approve-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (whether the planner's approval stays beside the owning function's acceptance, contract open question 1); precondition 5 and guarantees 6 to 8 are decided (Shared Operations 12)."
     purpose: "Approve drafted system requirements, so that they stand for sourcing to work from."
     kind: command
     when_to_use: >-
@@ -142,6 +149,8 @@ operations:
     open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1)."
 
   - id: "mgmt:operation/workplace-technology-planning/decline-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.declined.system-requirements-not-accepted is draft."
     purpose: "Decline drafted system requirements, so that they do not stand."
     kind: command
     when_to_use: >-
@@ -177,6 +186,8 @@ operations:
     open_note: "On what grounds requirements are declined is not recorded (contract, error behaviour)."
 
   - id: "mgmt:operation/workplace-technology-planning/read-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.not-ready.system-requirements-not-approved is draft."
     purpose: "Give the approved requirements for an internal system, or tell that none stands yet."
     kind: query
     when_to_use: >-

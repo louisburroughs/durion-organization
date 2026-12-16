@@ -1,4 +1,6 @@
-# Tool design for the capability "Accessibility design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/accessibility-design, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # here claims that the product conforms to any law or requirement.
 
 id: "pt:tools/operations/accessibility-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/accessibility-design"
 contract: "pt:catalog/contract/accessibility-design"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/accessibility-design/check-design-accessibility"
+    proposed: true
+    proposed_note: "Guarantee 4 and the input row \"The binding accessibility requirements\" are proposed, the code pt.undecided.binding-accessibility-requirements is draft, and what the checks are run against is open (open question 1)."
     purpose: "Run automated accessibility checks on a drafted design or build and return what they found."
     kind: query
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "Contract open question 1: what the checks are run against."
 
   - id: "pt:operation/accessibility-design/record-accessibility-review"
+    proposed: true
+    proposed_note: "Guarantee 4 and the name of the output row \"The accessibility review\" are proposed, and the code pt.undecided.binding-accessibility-requirements is draft (open question 1)."
     purpose: "Record the Product designer's accessibility review of a design, with any barrier found."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "Contract open question 1: binding requirements, and so where an exception is possible."
 
   - id: "pt:operation/accessibility-design/read-accessibility-review"
+    proposed: true
+    proposed_note: "The code pt.not-found.accessibility-review-not-found is draft and the name of the output row \"The accessibility review\" is proposed."
     purpose: "Read the accessibility review recorded for a design."
     kind: query
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
 
 events:
   - id: "tech:event/accessibility-practice-guidance/accessibility-practice-offered"
+    proposed: true
+    proposed_note: "The contract between domains has no Exposed row for offered accessibility practice; whether one is added is open (its open question 1)."
     direction: consumes
     fact: "Offered accessibility practice"
     personal_data: false

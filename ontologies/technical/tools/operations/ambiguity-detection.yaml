@@ -1,4 +1,6 @@
-# Tool design for the capability "Ambiguity detection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ambiguity-detection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # runs a domain agent for a team or requires a team to apply the method.
 
 id: "tech:tools/operations/ambiguity-detection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ambiguity-detection"
 contract: "tech:catalog/contract/ambiguity-detection"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ambiguity-detection/propose-ambiguity-detection-method"
+    proposed: true
+    proposed_note: "The input row for the need for a method is proposed in the contract; contract open questions 1 and 3 are open."
     purpose: "Draft a version of the method by which domain agents find ambiguous or conflicting terms and rules and raise them as open questions, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 1 and 3: the Ontology methodologist's criteria are not yet written, and no context-map row carries a Product Team's need into Domain agent methods. Settled: the criteria come first (AI & Agent Engineering 10)."
 
   - id: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
+    proposed: true
+    proposed_note: "Contract open question 6 is open (the publication route has no row); the not-found code is draft."
     purpose: "Approve a drafted version of the ambiguity-detection method so that it is available to Product Teams."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Contract open question 6: the route of publication through Packaging & dissemination has no row. Settled: the Agent methods engineer approves a version once it has passed a trial and a missed-ambiguity test (AI & Agent Engineering 10; contract open question 4); P-84 sets seeded passages, the six kinds and the 80% mark; P-26 (fourth open register, tech4-078) names the three kinds every seeded case of which must be found: a contradiction, a rule without an actor, condition or limit, and an unnamed jurisdiction."
 
   - id: "tech:operation/ambiguity-detection/decline-ambiguity-detection-method"
+    proposed: true
+    proposed_note: "The code tech.not-found.ambiguity-detection-method-not-found is draft."
     purpose: "Decline a drafted version that lets an agent resolve an ambiguity, pick a winner or fill a gap, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ambiguity-detection/read-ambiguity-detection-method"
+    proposed: true
+    proposed_note: "The code tech.not-found.ambiguity-detection-method-not-found is draft."
     purpose: "Read the approved ambiguity-detection method a Product Team may apply to its own ontology work."
     kind: query
     when_to_use: >-

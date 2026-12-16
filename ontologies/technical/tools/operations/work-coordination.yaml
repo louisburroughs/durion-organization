@@ -1,4 +1,6 @@
-# Tool design for the capability "Work coordination". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/work-coordination, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # operation settles a clash between domains, changes the work plan or reopens a decision.
 
 id: "tech:tools/operations/work-coordination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/work-coordination"
 contract: "tech:catalog/contract/work-coordination"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/work-coordination/list-dependencies-and-hand-offs"
+    proposed: true
+    proposed_note: "Guarantee 2 and the row \"The dependencies and hand-offs, and whether each was met\" are proposed."
     purpose: "List the dependencies and hand-offs between pieces of the team's planned work, and whether each was met."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/work-coordination/notify-dependency-or-hand-off-due"
+    proposed: true
+    proposed_note: "Precondition 2 (in part), guarantee 1 and the output row \"A coordination prompt\" are proposed; it cites a draft code."
     purpose: "Prompt the Work coordinator that a dependency is due or at risk, or a hand-off is ready or late."
     kind: event
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "Contract open question 4: whether a prompt names a member, and what an AI agent may read to watch dependencies."
 
   - id: "tech:operation/work-coordination/record-dependency-met"
+    proposed: true
+    proposed_note: "Precondition 2 (in part) and guarantee 2 are proposed; it cites the draft code tech.not-found.work-dependency-not-in-plan."
     purpose: "Record that a dependency or hand-off between pieces of planned work was met, or is not met."
     kind: command
     when_to_use: >-
@@ -131,6 +140,8 @@ operations:
     open_note: "Contract open question 2 is closed (Team Management 14): the team replans in Team work planning and reports a remaining gap to Team risk reporting; tech.undecided.unmet-dependency-follow-up-not-defined is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/work-coordination/record-priority-clash"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part; it cites the draft code tech.not-found.work-dependency-not-in-plan."
     purpose: "Record a clash between pieces of planned work in different domains and put it to the members, with any options an AI agent drafted."
     kind: command
     when_to_use: >-
@@ -165,6 +176,8 @@ operations:
     open_note: "Contract open question 1 is closed (Team Management 1; open register tech-065): the clash goes to the members whose work is affected, and to the whole team's consensus only as a dispute; tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/work-coordination/record-agreed-priorities"
+    proposed: true
+    proposed_note: "Open: whether the Consensus facilitator stays a caller is not stated by R-53."
     purpose: "Record the priorities the members agreed for a clash, for Team work planning to replan from."
     kind: command
     when_to_use: >-
@@ -198,6 +211,8 @@ operations:
     open_note: "Who agrees is closed (Team Management 1: the members whose work is affected; whole-team consensus only for a dispute), so tech.undecided.priority-clash-agreement-route-not-defined is no longer raised (open register 2, confirmation 16). The agreement is recorded by the capability's accountable role, the Work coordinator; the approval stays with the members affected (R-53, 10 December 2026; no new role). Whether the Consensus facilitator stays a caller, for a dispute settled by whole-team consensus, is not stated by R-53."
 
   - id: "tech:operation/work-coordination/record-decision-dependencies"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed; it cites two codes that are not accepted."
     purpose: "Record, for coordination, the dependencies and hand-offs that a recorded team decision or a binding emergency decision creates across the team's domains."
     kind: command
     when_to_use: >-

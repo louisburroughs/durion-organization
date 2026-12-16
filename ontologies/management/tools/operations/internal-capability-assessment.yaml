@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/internal-capability-assessment.
 id: "mgmt:tools/operations/internal-capability-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/internal-capability-assessment"
 contract: "mgmt:catalog/contract/internal-capability-assessment"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/internal-capability-assessment/read-capability-assessment"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.capability-assessment-not-made is draft; who may read an assessment made for a transaction is open."
     purpose: "Read the approved assessment of the corporation's own operations, finances, risks and competencies."
     kind: query
     when_to_use: >-
@@ -46,6 +51,8 @@ operations:
     open_note: "Who may read an assessment made for a transaction in negotiation is not recorded (contract open question 4), so no unattended read is designed."
 
   - id: "mgmt:operation/internal-capability-assessment/propose-capability-assessment"
+    proposed: true
+    proposed_note: "Open: what the assessment covers; four Inputs rows and the Outputs row are Proposed and three codes are draft."
     purpose: "Compile the assessment from the financial position, the enterprise risk picture, the state of the products and the technical competencies, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "What the assessment must cover and how two of its sources reach Strategy are open (contract open questions 1 and 3)."
 
   - id: "mgmt:operation/internal-capability-assessment/approve-capability-assessment"
+    proposed: true
+    proposed_note: "Open: approval with a source missing; two codes are draft."
     purpose: "Approve a compiled assessment so that strategy may rely on it."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "Whether an assessment may be approved with a source missing is open (contract open question 3)."
 
   - id: "mgmt:operation/internal-capability-assessment/decline-capability-assessment"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.capability-assessment-not-made is draft."
     purpose: "Return a compiled assessment unapproved, with the reasons."
     kind: command
     when_to_use: >-

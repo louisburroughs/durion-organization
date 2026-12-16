@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Budget planning advice".
 #
 # Written to the Technical Team's proposed template
@@ -9,9 +12,10 @@
 # The capability's other journeys were not examined (contract, first paragraph).
 
 id: "bss:tools/operations/budget-planning-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/budget-planning-advice"
 contract: "bss:catalog/contract/budget-planning-advice"
@@ -24,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/budget-planning-advice/propose-budget-advice"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-ready.draft-budget-missing and bss.undecided.advice-for-other-teams, both on Error behaviour rows the contract marks Proposed."
     purpose: "Prepares, for a team that has asked, a review of its draft operating budget against its actual product results, as proposed advice that is not yet given to the team."
     kind: command
     when_to_use: >-
@@ -92,6 +98,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/budget-planning-advice/approve-budget-advice"
+    proposed: true
+    proposed_note: "The output row Record of the advice is Proposed in the contract (open question 4)."
     purpose: "A person confirms the proposed advice, and with that it is given to the team as advice."
     kind: command
     when_to_use: >-
@@ -136,6 +144,8 @@ operations:
 
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
+    proposed: true
+    proposed_note: "No operation of the file emits it and the contract between domains does not name the event; which operation sends the request is open."
     direction: consumes
     fact: "That a team asks for budget planning advice, with its draft operating budget or the change to it, and the product results, forecast and recorded spend it has assembled (Financial Advisory 7)"
     personal_data: false
@@ -143,6 +153,8 @@ events:
     counterpart: "pt:subdomain/team-budget-pl"
     operation: "bss:operation/budget-planning-advice/propose-budget-advice"
   - id: "bss:event/budget-planning-advice/budget-advice"
+    proposed: true
+    proposed_note: "The Exposed row Budget advice is Proposed in part in its when cell (the service level is open)."
     direction: emits
     fact: "Advice on whether the plan fits the team's operating budget and, when it does not, that alternatives are offered"
     personal_data: false

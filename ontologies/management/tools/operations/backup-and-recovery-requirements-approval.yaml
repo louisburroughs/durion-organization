@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/backup-and-recovery-requirements-approval"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/backup-and-recovery-requirements-approval"
 contract: "mgmt:catalog/contract/backup-and-recovery-requirements-approval"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/backup-and-recovery-requirements-approval/propose-assessment"
+    proposed: true
+    proposed_note: "The input \"The reliability practices the requirements build on\" is a Proposed row of the contract."
     purpose: "Draft an assessment of proposed product backup and recovery requirements for completeness and cost, with the check against security policies and obligations, and pass it to Technical standards approval for the Management Team's decision."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Settled by Shared Operations 1 and 2: this is a review step, the check against security policies and obligations is part of it, and Standards runs no consultation of its own. The approve and decline operations moved to Technical standards approval."
 
   - id: "mgmt:operation/backup-and-recovery-requirements-approval/check-requirements"
+    proposed: true
+    proposed_note: "Open (contract open question 6); the output to a Product Team is a Proposed part and mgmt.undecided.requirements-route-to-product-reliability is draft."
     purpose: "Show which approved backup and recovery requirements apply, so that the corporate continuity plan or a product's backups can be checked against them."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
 
 events:
   - id: "tech:event/backup-and-recovery-requirements-proposal/backup-and-recovery-requirements-proposed"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: what the requirements hold is open (its open question 2)."
     direction: consumes
     fact: "The proposed backup and recovery requirements"
     personal_data: false

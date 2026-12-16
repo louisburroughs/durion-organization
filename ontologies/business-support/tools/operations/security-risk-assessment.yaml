@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-risk-assessment.
 
 id: "bss:tools/operations/security-risk-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-risk-assessment"
 contract: "bss:catalog/contract/security-risk-assessment"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-risk-assessment/propose-security-risk-assessment"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and one input row are Proposed and it cites the draft code bss.undecided.security-risk-rating-scale."
     purpose: "Identify and rate the security risks of a matter and prepare the recommended treatment for approval."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "No rating scale is defined (contract open question 4), and how a team's request and description arrive is open (open question 1)."
 
   - id: "bss:operation/security-risk-assessment/approve-security-risk-assessment"
+    proposed: true
+    proposed_note: "Guarantee 2 and part of guarantee 3 and the approval record are Proposed, and it cites three draft codes."
     purpose: "Approve a proposed assessment so that it is passed to the owner of the matter and the rated risk to Enterprise risk."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Decided (Data Management & Security 12): for a vendor the result comes before the team's choice and reaches contract drafting as recommended terms; no context-map row carries it to a Product Team or to Contract support yet (contract open question 1); whether every rated risk goes to Enterprise risk is open (guarantee 3)."
 
   - id: "bss:operation/security-risk-assessment/read-security-risk-assessment"
+    proposed: true
+    proposed_note: "Guarantee 2 and its error rows are Proposed (three draft codes); no row carries an assessment to a Product Team."
     purpose: "Read an approved assessment: the risks identified, their ratings and the recommended treatment."
     kind: query
     when_to_use: >-

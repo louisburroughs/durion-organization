@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/employment-eligibility-verification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/employment-eligibility-verification"
 contract: "mgmt:catalog/contract/employment-eligibility-verification"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/employment-eligibility-verification/request-eligibility-verification"
+    proposed: true
+    proposed_note: "The source of the jurisdiction where the person will work is open."
     purpose: "Ask for the selected person's right to work in the jurisdiction to be verified against the published condition."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "The source of the jurisdiction is open. Preconditions 2 and 3 are the contract's own; no further order between the offer, the checks and the approval is built in."
 
   - id: "mgmt:operation/employment-eligibility-verification/record-verification-outcome"
+    proposed: true
+    proposed_note: "The evidence input is a proposed row and the law is evidenced at US and Canadian federal level only."
     purpose: "Record whether the published condition on the right to work is met, and report that answer, and nothing else, to intake."
     kind: command
     when_to_use: >-

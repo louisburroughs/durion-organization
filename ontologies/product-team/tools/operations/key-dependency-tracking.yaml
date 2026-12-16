@@ -1,4 +1,6 @@
-# Tool design for the capability "Key dependency tracking". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/key-dependency-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # a responsibility, changes a TMLU, changes access or hires anyone.
 
 id: "pt:tools/operations/key-dependency-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/key-dependency-tracking"
 contract: "pt:catalog/contract/key-dependency-tracking"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/key-dependency-tracking/propose-key-dependency-findings"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 3 and 6); precondition 1 and guarantees 1 and 2 are proposed; two draft codes."
     purpose: "Prepare the list of places where the product's operation, knowledge or critical access rests with a single holder, each with a proposed remedy."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open questions 1, 3 and 6: no agreed message carries the sources; what makes an account critical or a dependency a threat is not defined; whether vendor dependencies are tracked here."
 
   - id: "pt:operation/key-dependency-tracking/approve-key-dependency-findings"
+    proposed: true
+    proposed_note: "Open (contract open questions 4 and 5); preconditions 1 and 2 and guarantees 1 and 2 are proposed; one draft code."
     purpose: "Agree the findings and their remedies so that they stand as the team's key dependencies."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus. Who speaks for a team that has lost most of its people is settled (Product Evolution 11)."
 
   - id: "pt:operation/key-dependency-tracking/record-dependency-reduced"
+    proposed: true
+    proposed_note: "Open (contract open question 1): the source of \"a remedy has been carried out\" is open; precondition 2 is proposed; two draft codes."
     purpose: "Record that a listed dependency is shared or documented and that cover is in place."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Contract open question 1 and the journey gap on spreading critical access: no agreed message says a remedy has been carried out."
 
   - id: "pt:operation/key-dependency-tracking/read-key-dependencies"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2 and 7); two draft codes, one of them pt.undecided.key-dependency-report-not-agreed."
     purpose: "Read the team's agreed key dependencies, their remedies and which are reduced."
     kind: query
     when_to_use: >-

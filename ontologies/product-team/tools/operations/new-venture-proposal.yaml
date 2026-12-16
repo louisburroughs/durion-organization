@@ -1,4 +1,6 @@
-# Tool design for the capability "New venture proposal". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/new-venture-proposal, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # here authorizes or starts a venture, and none makes the team's consensus for it.
 
 id: "pt:tools/operations/new-venture-proposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/new-venture-proposal"
 contract: "pt:catalog/contract/new-venture-proposal"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/new-venture-proposal/propose-venture-proposal"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); precondition 1 is proposed in part; one draft code."
     purpose: "Assemble the venture proposal from the approved opportunity assessment, the proposed ontology and the business model outline."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Contract open questions 2 and 3: whether each part is a condition, and what a proposal must contain. Incubation criteria are set per venture at authorization, not here (fourth open register P-36, C-08; guarantee 5)."
 
   - id: "pt:operation/new-venture-proposal/hand-over-venture-proposal"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 4); precondition 1 is proposed in part; two draft codes."
     purpose: "Submit the venture proposal the team agreed by consensus to make to Product portfolio management for the Management Team's decision."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open questions 2 and 4: whether each part is a condition of submission; withdrawal and resubmission."
 
   - id: "pt:operation/new-venture-proposal/record-venture-decision"
+    proposed: true
+    proposed_note: "Open (contract open question 7); the draft code pt.not-found.venture-proposal-not-found."
     purpose: "Record the Management Team's decision on the venture as received by the proposing team: authorized, or declined with reasons."
     kind: command
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
     open_note: "Contract open question 7: whether the decision received is also entered in the team decision record."
 
   - id: "pt:operation/new-venture-proposal/read-venture-proposal"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.venture-proposal-not-found."
     purpose: "Read a venture proposal, whether it has been submitted, and the decision on it if one has come back."
     kind: query
     when_to_use: >-

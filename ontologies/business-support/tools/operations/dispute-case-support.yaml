@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/dispute-case-support.
 
 id: "bss:tools/operations/dispute-case-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/dispute-case-support"
 contract: "bss:catalog/contract/dispute-case-support"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/dispute-case-support/record-case-history"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 5 are proposed in the contract; four draft codes."
     purpose: "Record the contract history and the earlier advice found for a case Disputes & claims runs."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Where earlier advice is kept, and how the dispute and the signed contract reach the Legal domain, are open (contract open questions 1 and 2)."
 
   - id: "bss:operation/dispute-case-support/hand-over-case-question"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 6 are proposed in the contract; five draft codes."
     purpose: "Put the question a case raises, with the confidential history, to the third-party expert service."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Decided (Risk & Compliance 15): a case question goes to the service for the first reading, beside intake, and not once Disputes & claims has instructed outside counsel; the error code for that refusal is still to be defined. What may go to the service when a case identifies a person, and whether what is passed stays protected from disclosure, are open (contract open questions 4 and 6)."
 
   - id: "bss:operation/dispute-case-support/record-case-analysis"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open (contract open question 5)."
     purpose: "Record the legal analysis the third-party expert service returns for a case."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "What happens when the service cannot deliver, and whether the analysis is kept, where and for how long, are open (contract open question 5)."
 
   - id: "bss:operation/dispute-case-support/hand-over-case-support"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 5 and 6 are proposed in the contract; three draft codes."
     purpose: "Give Disputes & claims the legal analysis, contract history and earlier advice found for a case it runs."
     kind: command
     when_to_use: >-
@@ -204,6 +215,8 @@ operations:
     open_note: "Whether anything may go directly to outside counsel, and whether support continues until the dispute is resolved, are open (contract open questions 1 and 7)."
 
   - id: "bss:operation/dispute-case-support/read-case-support"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; draft code bss.not-found.no-case-support-recorded."
     purpose: "Read what was supplied as case support for a dispute or claim."
     kind: query
     when_to_use: >-

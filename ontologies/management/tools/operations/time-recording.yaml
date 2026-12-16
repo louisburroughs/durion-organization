@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/time-recording"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/time-recording"
 contract: "mgmt:catalog/contract/time-recording"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/time-recording/record-time-worked"
+    proposed: true
+    proposed_note: "The Inputs row Time worked is proposed; two draft undecided codes."
     purpose: "Record the time an employee worked."
     kind: command
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: "Time is recorded for every employee (steward survey Human Resources 7). Who records it and whether anyone confirms it are open (contract open question 1). The accountable role is the only caller named until that is decided."
 
   - id: "mgmt:operation/time-recording/check-time-record-against-rules"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part; two draft codes; no wage and hour rules are published."
     purpose: "Say whether an employee's time record meets the wage and hour rules published for where the person works."
     kind: query
     when_to_use: >-
@@ -92,6 +99,8 @@ operations:
     open_note: "No wage and hour rules are published for any work location (entry open question 7)."
 
   - id: "mgmt:operation/time-recording/hand-over-time-worked-for-pay-period"
+    proposed: true
+    proposed_note: "Two draft codes; the pay period is not defined."
     purpose: "Supply the time worked in a closed pay period to payroll."
     kind: command
     when_to_use: >-
@@ -129,6 +138,8 @@ operations:
     open_note: "The pay period and what the supplied time holds are open (contract open question 2; entry open question 3). Payroll processing's design has no input for time worked yet."
 
   - id: "mgmt:operation/time-recording/read-time-record"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.time-record-not-found on a proposed error row."
     purpose: "Read an employee's time record."
     kind: query
     when_to_use: >-

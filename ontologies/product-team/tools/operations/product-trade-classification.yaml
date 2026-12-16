@@ -1,4 +1,6 @@
-# Tool design for the capability "Product trade classification". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-trade-classification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # classification screens nobody. No personal data is involved.
 
 id: "pt:tools/operations/product-trade-classification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-trade-classification"
 contract: "pt:catalog/contract/product-trade-classification"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-trade-classification/propose-classification"
+    proposed: true
+    proposed_note: "Precondition 4, part of precondition 1 and guarantee 6 are proposed and contract open questions 1, 4 and 5 are open."
     purpose: "Prepare a trade classification of the team's product from its described technical characteristics."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "What the team classifies against, and which changes call for reclassification, are open (contract open questions 1 and 4)."
 
   - id: "pt:operation/product-trade-classification/approve-classification"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2 and 6 are proposed and contract open question 6 is open."
     purpose: "Approve a proposed classification and record it as the product's trade classification."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Whether the approving person may be the one who described the product is open (contract open question 6)."
 
   - id: "pt:operation/product-trade-classification/decline-classification"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.declined.product-classification-not-accepted is draft."
     purpose: "Decline a proposed classification, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-trade-classification/hand-over-classification"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed and the code pt.not-ready.product-classification-not-approved is draft."
     purpose: "Pass the product's approved classification back to Compliance under the trade-compliance programme."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "Settled: the Management contract compliance-to-product-engineering-trade-compliance-programme-and-classification governs the whole row, including the classification back (Q-032), and Compliance records the classification as given (Legal 15). The approval before hand-over is still proposed (contract precondition 3)."
 
   - id: "pt:operation/product-trade-classification/read-classification"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and its two error codes are draft."
     purpose: "Show the product's current trade classification, what it rests on and whether a proposal awaits approval."
     kind: query
     when_to_use: >-

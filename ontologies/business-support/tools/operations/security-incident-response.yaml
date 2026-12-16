@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-incident-response, for one journey only:
 # advising a team when a vendor fails to deliver (bss:journey/vendor-failure-advice, stage 2).
 #
@@ -7,9 +9,10 @@
 # investigate and document. No command here runs without a person.
 
 id: "bss:tools/operations/security-incident-response"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-incident-response"
 contract: "bss:catalog/contract/security-incident-response"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-incident-response/record-security-incident"
+    proposed: true
+    proposed_note: "The input row \"The vendor's account of its incident\" is Proposed and it cites three draft codes (contract open questions 1 to 4)."
     purpose: "Open the record of a security incident from a team's report, and start joint handling with the affected Product Team's SRE."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Decided that triage confirms before response starts and how customer reports arrive (Data Management & Security 5). Still open: the criteria triage applies, how the vendor's account arrives, and the escalation criteria (contract open questions 1 to 4)."
 
   - id: "bss:operation/security-incident-response/record-containment-and-recovery"
+    proposed: true
+    proposed_note: "It cites the draft code bss.undecided.outside-incident-responder-engagement on a Proposed error row (contract open questions 5 and 7)."
     purpose: "Record a containment or recovery decision of the Security incident responder and the steps agreed with the Product Team."
     kind: command
     when_to_use: >-
@@ -152,6 +159,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/security-incident-response/read-security-incident"
+    proposed: true
+    proposed_note: "Precondition 5 is Proposed and who may read which part of the record is open (contract open question 6)."
     purpose: "Read the record of a security incident: what is known, decided and done."
     kind: query
     when_to_use: >-
@@ -188,6 +197,8 @@ operations:
 
 events:
   - id: "bss:event/security-incident-response/joint-incident-handling"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" cell is Proposed in part (how fast is open)."
     direction: emits
     fact: "Coordination of a security incident affecting the product, with the containment and recovery decisions"
     personal_data: false

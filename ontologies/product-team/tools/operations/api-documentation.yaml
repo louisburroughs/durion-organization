@@ -1,4 +1,6 @@
-# Tool design for the capability "API documentation" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/api-documentation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # record-explanatory-text, which is unattended and reviewed afterwards.
 
 id: "pt:tools/operations/api-documentation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/api-documentation"
 contract: "pt:catalog/contract/api-documentation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/api-documentation/publish-api-documentation"
+    proposed: true
+    proposed_note: "Input rows \"The implementation metadata\" and \"The documentation tooling\" (From) are proposed in the contract and the code pt.provider-unavailable.api-documentation-tooling-unavailable is draft."
     purpose: "Generate and publish the human-readable and machine-readable API documentation from the product's implementation metadata."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Decided 10 December 2026 (third open register, pt3-043.4): generated from the implementation metadata and checked against the contracts; a difference is a finding, not a stop (contract guarantee 8)."
 
   - id: "pt:operation/api-documentation/check-api-documentation"
+    proposed: true
+    proposed_note: "The code pt.not-found.api-operation-not-found is draft."
     purpose: "Check that every operation is documented completely and in step with its approved contract."
     kind: query
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 8 and 10): stale means out of step with the capability contract or the OpenAPI document, and is reported, not rejected. The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/api-documentation/record-explanatory-text"
+    proposed: true
+    proposed_note: "Guarantee 4 and the rows \"Explanatory text\" and \"The review afterwards\" are proposed in the contract; the limits and the review's timing are open (contract open question 2)."
     purpose: "Write an operation's explanatory text with AI, within set limits, for review afterwards."
     kind: command
     when_to_use: >-

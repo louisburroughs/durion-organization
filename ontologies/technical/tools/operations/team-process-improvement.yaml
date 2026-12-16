@@ -1,4 +1,6 @@
-# Tool design for the capability "Team process improvement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/team-process-improvement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # records a change the team has not agreed by consensus, changes the work plan, or runs a walk.
 
 id: "tech:tools/operations/team-process-improvement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/team-process-improvement"
 contract: "tech:catalog/contract/team-process-improvement"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/team-process-improvement/list-process-measurements"
+    proposed: true
+    proposed_note: "Precondition 4 and the input row \"Measurements of how the team works\" are proposed; it cites the draft code tech.undecided.process-measures-not-defined."
     purpose: "List the measurements of how the Technical Team's own processes perform."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Contract open questions 3 and 4: no measures are defined, and whether one may concern a member is not recorded."
 
   - id: "tech:operation/team-process-improvement/propose-process-change"
+    proposed: true
+    proposed_note: "It cites the draft code tech.undecided.service-review-handover-not-defined (contract open question 2)."
     purpose: "Put a proposed change to how the team works to the members, with what prompted it; an AI agent may draft it."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "Contract open question 2: how a review finding reaches Project management."
 
   - id: "tech:operation/team-process-improvement/record-agreed-process-change"
+    proposed: true
+    proposed_note: "It cites the draft code tech.undecided.service-review-improvement-binding-not-defined (contract open question 1)."
     purpose: "Record that the team agreed a change to how it works by consensus, and pass it on to be recorded in the decision record and put into practice."
     kind: command
     when_to_use: >-
@@ -136,6 +145,8 @@ operations:
     open_note: "Contract open question 1: whether an improvement action agreed with the Management Team binds the team."
 
   - id: "tech:operation/team-process-improvement/hand-over-agreed-change-for-sharing"
+    proposed: true
+    proposed_note: "It cites tech.not-found.process-change-not-found on a failure row the contract marks proposed."
     purpose: "Make an agreed change to how the team works available to Cross-team improvement sharing."
     kind: command
     when_to_use: >-

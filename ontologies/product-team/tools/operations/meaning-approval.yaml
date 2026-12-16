@@ -1,4 +1,6 @@
-# Tool design for the capability "Meaning approval" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/meaning-approval, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # role below is the graph's accountable role, a candidate.
 
 id: "pt:tools/operations/meaning-approval"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/meaning-approval"
 contract: "pt:catalog/contract/meaning-approval"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/meaning-approval/list-proposed-entries"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.proposed-entry-not-found, whose error row is proposed."
     purpose: "List the proposed terms, policies, invariants, state models and specifications waiting for approval."
     kind: query
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/meaning-approval/check-proposed-entry"
+    proposed: true
+    proposed_note: "Whether passing the checks is a condition of approval is open (contract open question 4), the input row \"The evidence behind it\" is proposed in part, and two draft codes are cited."
     purpose: "Prepare the consistency checks of a proposed entry against the catalog and a summary of its evidence, for the person deciding."
     kind: query
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "Whether passing the checks is a condition of approval is open (contract open question 4)."
 
   - id: "pt:operation/meaning-approval/approve-proposed-entry"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.proposed-entry-not-found, whose error row is proposed; who approves is decided (Product Ontology 1)."
     purpose: "Approve a proposed entry, so it becomes part of the product's approved catalog."
     kind: command
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 1): the first model by the team's consensus, ordinary entries under the team's decision rights. The error codes for missing decision rights (`pt.not-ready.decision-rights-not-agreed`) and a first model not agreed (`pt.not-ready.first-model-not-agreed-by-team`) are defined in errors.md."
 
   - id: "pt:operation/meaning-approval/decline-proposed-entry"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.proposed-entry-not-found, and the output row \"That an entry is declined\" is proposed in part (with the reason)."
     purpose: "Decline a proposed entry; it is not part of the approved catalog and earlier meaning is unchanged."
     kind: command
     when_to_use: >-

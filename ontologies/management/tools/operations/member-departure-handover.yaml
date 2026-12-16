@@ -1,4 +1,6 @@
-# Tool design for the capability "Member departure handover" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/member-departure-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # or opens a vacancy.
 
 id: "mgmt:tools/operations/member-departure-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/member-departure-handover"
 contract: "mgmt:catalog/contract/member-departure-handover"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/member-departure-handover/propose-handover-inventory"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 5); guarantee 6 is proposed, two undecided codes are draft and the long-absence input row is proposed in part."
     purpose: "Draft the handover inventory for a departing or long-absent Management Team member: the responsibilities held, the open commitments and the documented knowledge."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "Contract open questions 2 and 5: how the team learns of a departure other than a resignation, and what makes an absence long. Where commitments are read from is settled (third open register mgmt3-061, option B). A member who cannot hand over is settled (steward survey decision, Team Management 5): the inventory is made from what is documented."
 
   - id: "mgmt:operation/member-departure-handover/record-handover"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 6); guarantee 6 and the confirmation input are proposed and two codes are draft."
     purpose: "Record the handover as done: carry out the allocation the team decided in Responsibility allocation, note which responsibilities are gaps, and pass on the open commitments, the gaps and what the member could not hand over."
     kind: command
     when_to_use: >-
@@ -149,6 +156,8 @@ operations:
     open_note: "Contract open questions 2 and 6: the report of access nobody else holds now has a context-map row to Workplace technology & support (Team Management 5) but no cross-domain contract or event; who confirms. Settled (Conflict 2; Shared Operations 14; second open register, Confirmation 16): the handover is planned before the departure takes effect and does not delay access revocation; a sole-held secret goes to break-glass custody (contract guarantee 9); mgmt.undecided.access-and-shared-secrets-in-handover removed."
 
   - id: "mgmt:operation/member-departure-handover/read-handover"
+    proposed: true
+    proposed_note: "mgmt.not-found.departure-handover-not-started is draft and its error row is proposed."
     purpose: "Read where a member's handover stands: what is listed, which responsibilities are held or covered, which are gaps."
     kind: query
     when_to_use: >-

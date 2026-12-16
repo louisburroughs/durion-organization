@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/out-of-hours-security-response, for one journey only:
 # responding to a security incident (bss:journey/security-incident-response, stage 1).
 #
@@ -7,9 +9,10 @@
 # someone approves. No break-glass access is held or used here.
 
 id: "bss:tools/operations/out-of-hours-security-response"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/out-of-hours-security-response"
 contract: "bss:catalog/contract/out-of-hours-security-response"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/out-of-hours-security-response/check-out-of-hours-triage"
+    proposed: true
+    proposed_note: "Working hours and how fast are open (contract open question 1); three draft codes."
     purpose: "Triage a security alert or report received outside working hours and find the reachable Security incident responder."
     kind: query
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). The rotation is held by the Security incident responder, in turn, with the Access administrator contributing (The Board, 10 December 2026, R-08). Still open: working hours and how fast (contract open question 1)."
 
   - id: "bss:operation/out-of-hours-security-response/notify-out-of-hours-responder"
+    proposed: true
+    proposed_note: "How the role on call is reached and how long to wait are open (contract open questions 1 and 2); it cites the draft code bss.undecided.out-of-hours-reachability."
     purpose: "Bring in the reachable Security incident responder for an alert or report outside working hours."
     kind: event
     when_to_use: >-
@@ -94,6 +101,8 @@ operations:
     open_note: "Decided: an on-call rotation of roles answers, and no answer escalates to the Management Team's emergency route (Data Management & Security 5). Still open: how the role on call is reached and how long to wait before escalating (contract open questions 1 and 2)."
 
   - id: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed in the contract; no route to Workplace technology & support (contract open question 3); two draft codes."
     purpose: "Start the incident response outside working hours, as the reachable Security incident responder, and bring in the Product Team for an incident in its product."
     kind: command
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
 
 events:
   - id: "bss:event/out-of-hours-security-response/product-team-reached"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row whose \"when available\" part (how fast) is proposed."
     direction: emits
     fact: "Coordination of a security incident affecting the product, started outside working hours"
     personal_data: false

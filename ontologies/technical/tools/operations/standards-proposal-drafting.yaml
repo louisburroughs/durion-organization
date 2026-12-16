@@ -1,4 +1,6 @@
-# Tool design for the capability "Standards proposal drafting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/standards-proposal-drafting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Every command waits for the Standards proposer BEFORE it takes effect.
 
 id: "tech:tools/operations/standards-proposal-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/standards-proposal-drafting"
 contract: "tech:catalog/contract/standards-proposal-drafting"
@@ -68,6 +71,8 @@ operations:
     open_note: "Q-123 (confirmed 10 December 2026): this capability holds the one intake (Experimentation & Innovation 7); no capability is added. The rows are settled (tech3-032), it is the stage 1 intake of technical-standard-proposal and standard-retirement (tech3-026), and its mode stays AI-led, human-approved (tech3-048); third open register, 10 December 2026."
 
   - id: "tech:operation/standards-proposal-drafting/propose-standard-draft"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the code mgmt.undecided.working-standard-drafting-route is draft, and contract open question 6 is open."
     purpose: "Draft, with AI, a technical standard, a revision to an approved one or the retirement of one, and put it to the Standards proposer."
     kind: command
     when_to_use: >-
@@ -131,6 +136,8 @@ operations:
     open_note: "Contract open question 6: drafting from a regulatory requirement. The one intake for teams' requests is held here, in record-standard-request (Q-123)."
 
   - id: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are Proposed and the code tech.undecided.standard-proposal-content-not-defined is draft; the approver is decided."
     purpose: "Approve a draft as the Technical Team's proposal and submit it to Standards."
     kind: command
     when_to_use: >-
@@ -192,6 +199,8 @@ operations:
     open_note: "Contract open question 4: what a proposal holds. Resubmission after a return is settled (tech3-046): a new version answering each of Standards' recorded reasons, no limit. The teams a proposal would bind are heard first and their comments recorded (Shared Operations 2)."
 
   - id: "tech:operation/standards-proposal-drafting/decline-standard-draft"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 3, the only terms it cites, are Proposed, and one cited code is draft."
     purpose: "Decline a draft, so that nothing is submitted to Standards."
     kind: command
     when_to_use: >-
@@ -231,6 +240,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/standards-proposal-drafting/read-standard-proposal"
+    proposed: true
+    proposed_note: "By when Standards decides is open, and its one code sits on an error row the contract marks Proposed."
     purpose: "Read a submitted proposal and the decision Standards returned on it."
     kind: query
     when_to_use: >-
@@ -270,6 +281,8 @@ operations:
 
 events:
   - id: "tech:event/standards-proposal-drafting/standard-proposed"
+    proposed: true
+    proposed_note: "The Exposed row for a proposed standard or revision is Proposed in part (what a proposal holds)."
     direction: emits
     fact: "A proposed standard or revision"
     personal_data: false
@@ -277,6 +290,8 @@ events:
     counterpart: "mgmt:subdomain/standards"
     operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
   - id: "tech:event/standards-proposal-drafting/retirement-proposed"
+    proposed: true
+    proposed_note: "The Exposed row for a proposal to retire a standard is Proposed in part (what it holds, whether it names a successor)."
     direction: emits
     fact: "A proposal to retire a standard"
     personal_data: false
@@ -284,6 +299,8 @@ events:
     counterpart: "mgmt:subdomain/standards"
     operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
   - id: "mgmt:event/technical-standards-approval/proposal-approved"
+    proposed: true
+    proposed_note: "The Required row for Standards' decision is Proposed in part (by when Standards decides)."
     direction: consumes
     fact: "Standards' decision on the proposal"
     personal_data: false
@@ -291,6 +308,8 @@ events:
     counterpart: "mgmt:subdomain/standards"
     operation: "tech:operation/standards-proposal-drafting/read-standard-proposal"
   - id: "mgmt:event/technical-standards-approval/proposal-returned"
+    proposed: true
+    proposed_note: "The Required row for Standards' decision is Proposed in part (by when Standards decides)."
     direction: consumes
     fact: "Standards' decision on the proposal"
     personal_data: false

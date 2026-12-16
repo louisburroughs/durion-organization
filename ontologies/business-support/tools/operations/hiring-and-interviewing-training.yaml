@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/hiring-and-interviewing-training.
 
 id: "bss:tools/operations/hiring-and-interviewing-training"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/hiring-and-interviewing-training"
 contract: "bss:catalog/contract/hiring-and-interviewing-training"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/hiring-and-interviewing-training/propose-materials-release"
+    proposed: true
+    proposed_note: "Open: what the materials must say about lawful interviewing and selection, and the corporate hiring procedures, are not defined (contract open questions 3 and 4)."
     purpose: "Prepare a release of the hiring and interviewing materials, and of the screening guides that follow the same practices."
     kind: command
     when_to_use: >-
@@ -130,6 +135,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/hiring-and-interviewing-training/read-current-materials"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part (training offered, not required), and it cites the draft code materials-release-under-revision."
     purpose: "Pick up the current released hiring and interviewing materials or screening guides."
     kind: query
     when_to_use: >-
@@ -177,6 +184,8 @@ operations:
     open_note: "bss.not-ready.materials-release-under-revision is a notice, not a refusal: on every read of a release marked 'under revision' the read succeeds and returns the release with its mark (open register bss2-047)."
 
   - id: "bss:operation/hiring-and-interviewing-training/record-training-delivered"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part, and the error row for an outside provider that cannot deliver is Proposed and open."
     purpose: "Record that a team that asked for hiring and interviewing training has been trained."
     kind: command
     when_to_use: >-

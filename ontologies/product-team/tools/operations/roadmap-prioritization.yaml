@@ -1,4 +1,6 @@
-# Tool design for the capability "Roadmap prioritization". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/roadmap-prioritization, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # no AI agent acts without a person present.
 
 id: "pt:tools/operations/roadmap-prioritization"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/roadmap-prioritization"
 contract: "pt:catalog/contract/roadmap-prioritization"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3, 4 and 6); two undecided codes, pt.undecided.new-product-scope-boundary and mgmt.undecided.themes-changed-while-relied-on."
     purpose: "Record a proposed order of improvements within the product's existing scope, with what informed it, for the team's consensus decision."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: "Contract open questions 2, 3, 4 and 6: what a roadmap must contain, where the existing scope ends, which inputs must be present, and that no context-map row carries the proposal to the team's consensus decision."
 
   - id: "pt:operation/roadmap-prioritization/record-agreed-roadmap"
+    proposed: true
+    proposed_note: "Open (contract open questions 8 and 9); the draft code pt.not-found.prioritization-proposal-not-found."
     purpose: "Record the order of improvements the team has agreed by consensus as the product's roadmap."
     kind: command
     when_to_use: >-
@@ -138,6 +145,8 @@ operations:
     open_note: "Contract open questions 8 and 9: what follows when the team still cannot reach consensus, and how long an earlier agreed roadmap is kept. An agreed roadmap is reopened only by a new consensus decision (Management 7)."
 
   - id: "pt:operation/roadmap-prioritization/read-roadmap"
+    proposed: true
+    proposed_note: "Open (contract open question 1): no contract between domains carries the agreed roadmap to the forecast; the draft code pt.not-found.prioritization-proposal-not-found."
     purpose: "Read the product's agreed roadmap, or a prioritization proposal and whether the team has agreed it."
     kind: query
     when_to_use: >-
@@ -182,6 +191,8 @@ operations:
 
 events:
   - id: "pt:event/customer-need-synthesis/need-stated"
+    proposed: true
+    proposed_note: "The contract row \"Stated needs\" is proposed in part: when a stated need is available, and whether a person confirms it first."
     direction: consumes
     fact: "The stated need"
     personal_data: false

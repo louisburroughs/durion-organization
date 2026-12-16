@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "tech:tools/operations/new-hire-onboarding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/onboarding-guide
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/new-hire-onboarding"
 contract: "tech:catalog/contract/new-hire-onboarding"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/new-hire-onboarding/record-handover-received"
+    proposed: true
+    proposed_note: "What is handed over and what the team may hold about the person are open (contract open question 3)."
     purpose: "Record that a person whose placement the role holder decided and whom the Technical Team admitted by consensus (no comparison) has been handed to the team for onboarding."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "What the Management Team hands over and what the Technical Team may hold about the person are open (contract open question 3). The code for a person not admitted (`tech.not-ready.person-not-admitted-by-team`) is in the error vocabulary; the admission is recorded in Placed person admission (`tech:capability/placed-person-admission`, leftovers L1)."
 
   - id: "tech:operation/new-hire-onboarding/check-readiness"
+    proposed: true
+    proposed_note: "Two draft codes; whether onboarding waits for devices and accounts is open (entry open question 5)."
     purpose: "Check whether an existing tools-development sandbox, lab access, and devices and accounts are ready for a person to be onboarded."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "Whether onboarding waits for devices and accounts is open (entry, open question 5). No context-map row carries the lab environment to onboarding (contract open question 4)."
 
   - id: "tech:operation/new-hire-onboarding/record-welcome"
+    proposed: true
+    proposed_note: "No content, checklist or time limit for onboarding is recorded (entry open question 7); two draft codes."
     purpose: "Record that the person has been welcomed and works in the Technical Team's lab environment."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "No content, checklist or time limit for onboarding is recorded (entry, open question 7); which steps are scripted under the secondary mode is not recorded (contract open question 5)."
 
   - id: "tech:operation/new-hire-onboarding/hand-over-to-assessment"
+    proposed: true
+    proposed_note: "When onboarding ends is open (contract open question 2); code tech.withdrawn.person-left-during-onboarding is draft."
     purpose: "Pass the onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended."
     kind: command
     when_to_use: >-

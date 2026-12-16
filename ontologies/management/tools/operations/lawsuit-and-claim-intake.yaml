@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/lawsuit-and-claim-intake.
 id: "mgmt:tools/operations/lawsuit-and-claim-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/lawsuit-and-claim-intake"
 contract: "mgmt:catalog/contract/lawsuit-and-claim-intake"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+    proposed: true
+    proposed_note: "Open (when a vendor issue becomes a claim, contract open question 8); draft codes vendor-issue-to-claim-handover and jurisdictions-not-listed."
     purpose: "Prepare the record of a lawsuit, claim or legal demand by or against the corporation, for a role holder to confirm."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "Served papers come on the row Governance to Disputes & claims, passed on the day received (third open register, mgmt3-043); the old code retires. When a vendor issue or a supplier's debt becomes a claim is not defined, so vendor-issue-to-claim-handover is raised here, narrowed (mgmt3-044; contract open question 8)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/approve-claim-record"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); the output row to Accounting & financial reporting is Proposed; two draft codes."
     purpose: "Confirm a prepared claim record, which records the claim, tells Enterprise risk and starts its handling."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "No context-map row carries the claim to Accounting & financial reporting, and what passes back to Employment & separation for a claim by an employee or former employee is open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/propose-legal-hold-request"
+    proposed: true
+    proposed_note: "Open: what a legal hold request must hold is not recorded (contract open question 5)."
     purpose: "Prepare the legal hold request for a recorded claim, for a role holder to confirm."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: "What a legal hold request must hold is not recorded (contract open question 5)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/approve-legal-hold-request"
+    proposed: true
+    proposed_note: "Open (contract open questions 4 and 5); draft code legal-hold-release-not-defined."
     purpose: "Confirm a prepared legal hold request, which sends it directly to Records management & retention."
     kind: command
     when_to_use: >-
@@ -250,6 +261,8 @@ operations:
 
 events:
   - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
+    proposed: true
+    proposed_note: "Part B point B3 is open: the accepted contract names Escalated chargeback takeover as the receiving capability."
     direction: consumes
     fact: "A chargeback handed back, with its evidence"
     personal_data: true

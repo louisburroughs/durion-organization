@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/legal-awareness-training.
 
 id: "bss:tools/operations/legal-awareness-training"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/legal-awareness-training"
 contract: "bss:catalog/contract/legal-awareness-training"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/legal-awareness-training/hand-over-training-content"
+    proposed: true
+    proposed_note: "How the need arrives and what the service does are open; three draft codes."
     purpose: "Ask the third-party expert service to supply or check the legal content of a training on a recurring legal constraint."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Whether the service supplies the content, checks it, or both, and which outside party it is (contract open question 4); how the training need arrives (open question 2)."
 
   - id: "bss:operation/legal-awareness-training/record-service-training-content"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Record the legal content the third-party expert service supplied or checked for a training."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "What happens when the service cannot deliver is open (contract open question 5)."
 
   - id: "bss:operation/legal-awareness-training/propose-training-release"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; draft code bss.undecided.jurisdictions-involved-not-listed."
     purpose: "Prepare new or revised legal awareness training, or a notice of a change in the law, from the service's content for the Regulatory advisor's approval."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: "Training is required only where the law requires it and Compliance publishes it (Legal 6). Compliance declares a mandatory change from a legal obligation and Shared services management publishes it (conflict 13, answer B); the notice states the change and no date (bss.undecided.legal-change-to-mandatory-change retired, second open register confirmation 16). Still open: the training format input has no context-map row (contract open question 2)."
 
   - id: "bss:operation/legal-awareness-training/approve-training-release"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; two draft codes; no row carries training to a team."
     purpose: "Approve a proposed legal awareness training release or notice so that teams can take it."
     kind: command
     when_to_use: >-
@@ -211,6 +222,8 @@ operations:
     open_note: "No context-map row carries training or a notice to any team, so the receiving subdomain is open (contract open question 2)."
 
   - id: "bss:operation/legal-awareness-training/read-approved-training"
+    proposed: true
+    proposed_note: "Draft code bss.not-found.no-legal-awareness-training-published."
     purpose: "Take approved legal awareness training, or look up which approved training exists."
     kind: query
     when_to_use: >-
@@ -247,6 +260,8 @@ operations:
     open_note: "No context-map row carries the training to Product Teams, the Technical Team or the Management Team, so none of their roles is listed as a caller (contract open question 2)."
 
   - id: "bss:operation/legal-awareness-training/record-training-delivered"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; draft code bss.undecided.legal-awareness-training-handover-message."
     purpose: "Record that approved legal awareness training, or a notice of a change in the law, was delivered to the teams."
     kind: command
     when_to_use: >-
@@ -294,6 +309,8 @@ operations:
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
+    proposed: true
+    proposed_note: "The Management contract carries the fact only in a Proposed row (Exposed, row 2)."
     direction: consumes
     fact: "That a new version of the obligations register has been published"
     personal_data: false

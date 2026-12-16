@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer screening referral". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-screening-referral, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # by a person. A prospect's details can name a person.
 
 id: "pt:tools/operations/customer-screening-referral"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-screening-referral"
 contract: "pt:catalog/contract/customer-screening-referral"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-screening-referral/request-screening"
+    proposed: true
+    proposed_note: "Open: which details are passed (Proposed in the contract between domains, row \"The party to be screened\"); draft code pt.undecided.prospect-data-safeguards."
     purpose: "Refer a prospective customer to Compliance for trade screening."
     kind: command
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "Settled: the referral crosses on the row 'Sales & customer contracts: Trade-screening referrals; the result back' (contract open question 1). Still open: which details are passed (prospect data safeguards)."
 
   - id: "pt:operation/customer-screening-referral/record-screening-result"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.screening-referral-not-found; nothing else."
     purpose: "Record the result Compliance returned against the prospect in Sales & customer contracts, tell the Account executive, and close the opportunity on a blocked result."
     kind: command
     when_to_use: >-
@@ -90,6 +97,8 @@ operations:
     open_note: "Settled: a blocked result binds and closes the opportunity (steward survey, Go-to-Market 2); the result arrives on the row 'Sales & customer contracts: Trade-screening referrals; the result back' (contract open question 1)."
 
   - id: "pt:operation/customer-screening-referral/check-screening-status"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.screening-referral-not-found; nothing else."
     purpose: "Tell whether a prospect has been referred, what result has come back, and so whether signature, activation or billing may go ahead."
     kind: query
     when_to_use: >-
@@ -123,6 +132,8 @@ operations:
     open_note: "Settled: a clear result is a condition of signing, of activation and of billing a self-service sign-up, not of negotiation (steward survey, Go-to-Market 2)."
 
   - id: "pt:operation/customer-screening-referral/issue-blocked-prospect-message"
+    proposed: true
+    proposed_note: "Open: the wording of the message is not fixed and evidence on disclosure to a blocked party is needed (open register pt-023)."
     purpose: "Tell a blocked prospect the one fixed message: Durion cannot go ahead with the sale."
     kind: command
     when_to_use: >-
@@ -161,6 +172,8 @@ operations:
 
 events:
   - id: "mgmt:event/sanctions-and-export-screening/screening-result"
+    proposed: true
+    proposed_note: "The contract row is Proposed in part: where the result is held and for how long."
     direction: consumes
     fact: "The screening result for a prospective customer a Product Team referred"
     personal_data: true

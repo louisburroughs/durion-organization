@@ -1,4 +1,6 @@
-# Tool design for the capability "Plan and subscription design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/plan-and-subscription-design, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # service levels are read from the contract register, never recorded anew.
 
 id: "pt:tools/operations/plan-and-subscription-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/plan-and-subscription-design"
 contract: "pt:catalog/contract/plan-and-subscription-design"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/plan-and-subscription-design/record-plan-definition"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are Proposed; open: what a plan definition holds (contract open question 1); draft code pt.undecided.plan-definition-content."
     purpose: "Record a drafted plan definition: what the plan includes and the service levels and guarantees it offers."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "What a plan definition holds is open (contract open question 1). Settled: SRE confirms a plan's service levels before the team agrees it (steward survey, Go-to-Market 6); the confirmation is given by `pt:capability/plan-service-level-confirmation` in SRE (open register pt-052)."
 
   - id: "pt:operation/plan-and-subscription-design/publish-agreed-plans"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed; draft code pt.not-found.plan-definition-not-found on a Proposed error row."
     purpose: "Make the plans the team has agreed stand as the product's plans, for pricing, sales and billing setup."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Settled: every plan needs the team's consensus after SRE's confirmation (steward survey, Go-to-Market 6); existing subscribers keep their terms until renewal (Go-to-Market 14)."
 
   - id: "pt:operation/plan-and-subscription-design/read-plan-definition"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.plan-definition-not-found, on an error row the contract marks Proposed."
     purpose: "Read the product's plans as the team has agreed them, or a draft marked as a draft."
     kind: query
     when_to_use: >-

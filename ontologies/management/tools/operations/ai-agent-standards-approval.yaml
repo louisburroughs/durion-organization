@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/ai-agent-standards-approval"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/ai-agent-standards-approval"
 contract: "mgmt:catalog/contract/ai-agent-standards-approval"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/ai-agent-standards-approval/propose-review"
+    proposed: true
+    proposed_note: "The input \"The agent methods the requirements build on\" is a Proposed row of the contract; no context-map row carries it."
     purpose: "Prepare, with AI help, a review of proposed AI agent requirements, with the check against security policies and obligations, and pass it to Technical standards approval for the Management Team's decision."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Settled by Shared Operations 1 and 2: this is a review step, the check against security policies and obligations is part of it, and Standards runs no consultation of its own. The approve and decline operations moved to Technical standards approval."
 
   - id: "mgmt:operation/ai-agent-standards-approval/check-requirements"
+    proposed: true
+    proposed_note: "Open (contract open question 7); its only output is a Proposed row and mgmt.not-found.no-approved-ai-agent-requirements is draft."
     purpose: "Show which approved AI agent requirements apply, so that an agent, a tool exposure or a risk report can be checked against them."
     kind: query
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
 
 events:
   - id: "tech:event/ai-agent-standards-proposal/ai-agent-requirements-proposed"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: what the requirements hold is open (its open question 2)."
     direction: consumes
     fact: "The proposed AI agent requirements"
     personal_data: false

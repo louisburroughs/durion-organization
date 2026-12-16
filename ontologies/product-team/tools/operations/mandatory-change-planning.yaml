@@ -1,4 +1,6 @@
-# Tool design for the capability "Mandatory change planning" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/mandatory-change-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # mandatory change aside, decides a trade-off, or does work in the product.
 
 id: "pt:tools/operations/mandatory-change-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/mandatory-change-planning"
 contract: "pt:catalog/contract/mandatory-change-planning"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/mandatory-change-planning/propose-plan"
+    proposed: true
+    proposed_note: "Open (contract open questions 5 and 6); guarantee 2 is proposed and mgmt.undecided.mandatory-change-method-and-tooling-route is draft."
     purpose: "Draft a plan that fits a declared mandatory change against the team's other commitments, toward its fixed date."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Whether a mandatory change enters the roadmap first, and how the method and tooling reach the team, are open (contract open questions 5 and 6)."
 
   - id: "pt:operation/mandatory-change-planning/approve-plan"
+    proposed: true
+    proposed_note: "Open (contract open question 3); precondition 2 and guarantee 1 are proposed and two codes are draft."
     purpose: "Approve the drafted plan, so that the mandatory change, and any re-planning the team has decided, become the team's planned work."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "The graph says the members approve; whether that is a consensus decision, each member's own approval or the accountable role's is open (contract open question 3)."
 
   - id: "pt:operation/mandatory-change-planning/propose-progress-report"
+    proposed: true
+    proposed_note: "Open (contract open question 1); guarantee 2 is proposed and three undecided codes are draft."
     purpose: "Draft the team's report of progress toward making and showing the mandatory change by the fixed date."
     kind: command
     when_to_use: >-
@@ -175,6 +184,8 @@ operations:
     open_note: "What progress holds, how often it is reported and what shows the change done are open (contract open question 1)."
 
   - id: "pt:operation/mandatory-change-planning/approve-progress-report"
+    proposed: true
+    proposed_note: "Open (contract open question 1); two undecided codes are draft and the approval rests only on the mode."
     purpose: "Approve the drafted progress report and send it back to Shared services management."
     kind: command
     when_to_use: >-
@@ -214,6 +225,8 @@ operations:
     open_note: "What progress holds and how often it is reported are open (contract open question 1)."
 
   - id: "pt:operation/mandatory-change-planning/read-plan"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed."
     purpose: "Read where the team's plan for a mandatory change stands: drafted, approved as planned work, and the progress last reported."
     kind: query
     when_to_use: >-
@@ -249,6 +262,8 @@ operations:
 
 events:
   - id: "pt:event/mandatory-change-planning/progress-reported"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a Proposed row, \"The team's progress\"."
     direction: emits
     fact: "How far the team has come toward making and showing the change by the fixed date"
     personal_data: false

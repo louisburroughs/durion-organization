@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/above-limit-purchase-decision (The Board, C-15; Q-024).
 id: "mgmt:tools/operations/above-limit-purchase-decision"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/above-limit-purchase-decision"
 contract: "mgmt:catalog/contract/above-limit-purchase-decision"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/above-limit-purchase-decision/propose-purchase-review"
+    proposed: true
+    proposed_note: "Open: the outside-buying limit has a draft value and no published figure; \"The review of the request\" is no row of the contract."
     purpose: "Check a request to buy above the outside-buying limit against the limit and prepare it for decision."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "The CEO decides; the Corporate secretary records the exception and returns it to the team (The Board, R-31)."
 
   - id: "mgmt:operation/above-limit-purchase-decision/decline-purchase-exception"
+    proposed: true
+    proposed_note: "The code mgmt.declined.above-limit-purchase-not-approved is draft; its row's \"What the caller does next\" is Proposed."
     purpose: "Return a request to buy above the limit unapproved to the team, with reasons."
     kind: command
     when_to_use: >-

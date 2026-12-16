@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Transfer candidate availability".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/transfer-candidate-availability, to the template
@@ -6,9 +9,10 @@
 # Kept visible: no operation here selects, assigns, places or moves a member, or decides a transfer.
 
 id: "tech:tools/operations/transfer-candidate-availability"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/transfer-candidate-availability"
 contract: "tech:catalog/contract/transfer-candidate-availability"
@@ -21,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/transfer-candidate-availability/propose-availability-profile"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part and guarantee 5 is proposed; what a profile holds is open (contract open question 2)."
     purpose: "Prepare the profile of a member found ready to transfer, from the readiness evidence, for the member and the Talent pathway steward to confirm."
     kind: command
     when_to_use: >-
@@ -65,6 +71,8 @@ operations:
     open_note: "What a profile holds and who may see it are open (contract open question 2)."
 
   - id: "tech:operation/transfer-candidate-availability/approve-listing"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 5 are proposed and guarantee 1 is proposed in part; two draft codes."
     purpose: "Approve the listing of a ready member whose profile the member has confirmed, so that the member is available for selection."
     kind: command
     when_to_use: >-
@@ -112,6 +120,8 @@ operations:
     open_note: "Whether the member's confirmation and the steward's approval are one step or two, and in which order, is open (contract open question 6). The Business Support side of the link is open (contract open question 3)."
 
   - id: "tech:operation/transfer-candidate-availability/list-available-members"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; code tech.undecided.availability-for-cover-or-redeployment-not-defined is draft."
     purpose: "List the members available for selection, or those that match a need a receiving team has."
     kind: query
     when_to_use: >-
@@ -165,6 +175,8 @@ operations:
     open_note: "Product portfolio management is shown the same view as a selecting team when it forms or rebuilds a team (C-29; contract guarantee 7); the Chief technology officer asks and reads, with the Portfolio steward contributing (R-54, third open register). A request for cover or redeployment raises tech.undecided.availability-for-cover-or-redeployment-not-defined (tech3-038; contract open question 8). The Business Support caller rests on the Technical context map's row alone (contract open question 3)."
 
   - id: "tech:operation/transfer-candidate-availability/withdraw-listing"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed and guarantee 1 is proposed in part; code tech.withdrawn.member-no-longer-available is draft."
     purpose: "End a member's listing, so that the member is no longer shown as available for selection."
     kind: command
     when_to_use: >-

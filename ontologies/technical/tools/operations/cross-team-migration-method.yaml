@@ -1,4 +1,6 @@
-# Tool design for the capability "Cross-team migration method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/cross-team-migration-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # services management, never a request to approve.
 
 id: "tech:tools/operations/cross-team-migration-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/cross-team-migration-method"
 contract: "tech:catalog/contract/cross-team-migration-method"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/cross-team-migration-method/propose-migration-method"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (it rests on the mode)."
     purpose: "Draft the method for a declared mandatory change, for the Portability method steward to decide."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "The declaration reaches the Technical Team on the two-way row with Shared services management (tech3-043); the replacement vendor and the tooling have their own rows (tech4-073 links 2 and 3), and the former undecided code for them is retired (tech5-014). The method does not wait for the replacement (The Board, P-22, fifth open register)."
 
   - id: "tech:operation/cross-team-migration-method/issue-migration-method"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed; whether \"every team\" includes Business Support and the Technical Team is open (draft code mgmt.undecided.mandatory-change-team-scope)."
     purpose: "Supply the method the Portability method steward has decided to Shared services management, for the declared change and its fixed date."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "That the method is offered and supplied only after a trial is settled (Experimentation & Innovation 8; codes tech.declined.migration-method-trial-declined and tech.declined.migration-method-offered-not-required, open register 2, tech2-035); a method that cannot be ready by the fixed date raises tech.not-ready.migration-method-late-for-fixed-date and Shared services management is told (guarantee 7; open register 2, tech2-034, Proposal). The method reaches the Product Teams as help on the widened technology transfer support row and CI/CD on its own row (tech4-073); whether 'every team' includes Business Support and the Technical Team stays open (mgmt.undecided.mandatory-change-team-scope)."
 
   - id: "tech:operation/cross-team-migration-method/read-migration-method"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed."
     purpose: "Read the method supplied for a declared mandatory change, or learn that none has been supplied."
     kind: query
     when_to_use: >-

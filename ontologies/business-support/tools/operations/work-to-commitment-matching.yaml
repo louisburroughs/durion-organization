@@ -1,4 +1,6 @@
-# Tool design for the capability "Work-to-commitment matching" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/work-to-commitment-matching, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # matches that acceptance (the mode still needs a named role to confirm before effect).
 
 id: "bss:tools/operations/work-to-commitment-matching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/work-to-commitment-matching"
 contract: "bss:catalog/contract/work-to-commitment-matching"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/work-to-commitment-matching/list-unmatched-work"
+    proposed: true
+    proposed_note: "Guarantee 5 and the output row for the unmatched work are Proposed in part and one code is draft (contract open question 4)."
     purpose: "List the planned work that no member's commitments cover or that no member has accepted."
     kind: query
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/work-to-commitment-matching/propose-work-match"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed in part (policy point 4)."
     purpose: "Propose which planned work matches which member's recorded commitments."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/work-to-commitment-matching/approve-work-match"
+    proposed: true
+    proposed_note: "The code bss.not-ready.own-matching-member-not-confirmed is draft; what follows when a member does not accept is open (contract open question 3)."
     purpose: "Record a match the member has accepted within the agreed plan, so that the work is recorded as matched."
     kind: command
     when_to_use: >-

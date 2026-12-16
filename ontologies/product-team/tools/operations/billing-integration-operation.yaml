@@ -1,4 +1,6 @@
-# Tool design for the capability "Billing integration operation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/billing-integration-operation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # (Finance & Investor Relations 5).
 
 id: "pt:tools/operations/billing-integration-operation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/billing-integration-operation"
 contract: "pt:catalog/contract/billing-integration-operation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/billing-integration-operation/record-service-stop-or-resumption"
+    proposed: true
+    proposed_note: "The code pt.provider-unavailable.standard-billing-service-not-reachable is draft, and which facts on a customer's means of payment pass is open (open question 4)."
     purpose: "Apply in the product a stop or resumption of a customer's service that Revenue collection & billing operations has set, and report back."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/billing-integration-operation/propose-integration-change"
+    proposed: true
+    proposed_note: "Guarantee 4 and the input row \"A drafted change to the integration\" are proposed, and which changes need approval is open (open question 6)."
     purpose: "Draft a change to how the product is connected to the standard billing service."
     kind: command
     when_to_use: >-
@@ -143,6 +150,8 @@ operations:
     open_note: "Contract open question 6: which changes need approval. The configuration split was settled by Go-to-Market 5 (open register 2, confirmation 16)."
 
   - id: "pt:operation/billing-integration-operation/approve-integration-change"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 4 and the input row \"The approval of the change\" are proposed, and the codes pt.not-found.billing-integration-change-not-found and pt.not-ready.billing-integration-change-not-approved are draft."
     purpose: "Approve a drafted change so that the integration carries it."
     kind: command
     when_to_use: >-
@@ -186,6 +195,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/billing-integration-operation/decline-integration-change"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed, and the codes pt.declined.billing-integration-change-not-accepted and pt.not-found.billing-integration-change-not-found are draft."
     purpose: "Decline a drafted change so that it does not stand."
     kind: command
     when_to_use: >-

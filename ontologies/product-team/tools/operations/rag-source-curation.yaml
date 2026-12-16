@@ -1,4 +1,6 @@
-# Tool design for the capability "RAG source curation" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/rag-source-curation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # nothing changes in the RAG until the Practitioner researcher approves it.
 
 id: "pt:tools/operations/rag-source-curation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/rag-source-curation"
 contract: "pt:catalog/contract/rag-source-curation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/rag-source-curation/propose-source"
+    proposed: true
+    proposed_note: "Two draft undecided codes are cited (licence clearance, curation for adopted agent tooling; contract open questions 1 and 2), and guarantee 6 is proposed in part."
     purpose: "Propose a reference source for the product's RAG, with a summary, where it comes from and what is known of its licence."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Who clears a licence for non-software material, and what curation does for adopted agent tooling, are open (contract open questions 1 and 2)."
 
   - id: "pt:operation/rag-source-curation/approve-source"
+    proposed: true
+    proposed_note: "It cites the draft code pt.undecided.reference-material-licence-clearance, the source of the input row \"The licence\" is proposed in part, and guarantee 6 is proposed in part."
     purpose: "Confirm a proposed source's licence and accept it as evidence, so it is recorded in the RAG manifest and held."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/rag-source-curation/decline-source"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in part (no review is recorded before approval); the operation uses the other part."
     purpose: "Decline a proposed source; it is not held."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/rag-source-curation/record-source-review"
+    proposed: true
+    proposed_note: "No review period is set (contract open question 3); precondition 3 and guarantees 4 and 6 are proposed in whole or in part, and two draft codes are cited."
     purpose: "Record that a held source has been reviewed for currency, and the date of the review."
     kind: command
     when_to_use: >-
@@ -177,6 +188,8 @@ operations:
     open_note: "No review period is set (contract open question 3)."
 
   - id: "pt:operation/rag-source-curation/withdraw-source"
+    proposed: true
+    proposed_note: "It cites the draft codes pt.undecided.catalog-entries-on-withdrawn-source and pt.not-ready.rag-source-change-not-approved, and precondition 3 and guarantee 6 are proposed in part."
     purpose: "Remove a held source that has been superseded or is no longer licensed."
     kind: command
     when_to_use: >-
@@ -215,6 +228,8 @@ operations:
     open_note: "Decided 9 December 2026 (open register pt-006): see contract guarantee 7; the note is recorded by pt:operation/catalog-version-history/record-source-withdrawal-note."
 
   - id: "pt:operation/rag-source-curation/read-source"
+    proposed: true
+    proposed_note: "The contract's error row for pt.not-found.rag-source-not-found is proposed, and precondition 3 is proposed in part (a review)."
     purpose: "Read a held source with its provenance, licence and the date it was last reviewed."
     kind: query
     when_to_use: >-

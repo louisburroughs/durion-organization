@@ -1,4 +1,6 @@
-# Tool design for the capability "User guide and help content authoring". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/user-guide-and-help-content-authoring, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and no content describes the product beyond the approved catalog.
 
 id: "pt:tools/operations/user-guide-and-help-content-authoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/user-guide-and-help-content-authoring"
 contract: "pt:catalog/contract/user-guide-and-help-content-authoring"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/user-guide-and-help-content-authoring/propose-content"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed and three codes are draft (contract open questions 3, 5 and 7)."
     purpose: "Draft a guide or a piece of help content for a stated need, from the published language."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Contract open questions 3, 5 and 7: the release notice, publishing catalog content, personal data in content. The launch request is settled (contract open question 2): it arrives on the row from Marketing. Content Help content currency found lagging is rewritten here, approved in step with the catalog and published at release (steward survey, Product Ontology 14)."
 
   - id: "pt:operation/user-guide-and-help-content-authoring/approve-content"
+    proposed: true
+    proposed_note: "Guarantees 3 and 4 are proposed, precondition 3 in part and three codes are draft (contract open questions 1 and 6)."
     purpose: "Approve a drafted guide or piece of help content after checking it, so that it can be published; or decline it."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "Contract open questions 1 and 6: the legal accessibility standard and the disclosure gate. The channel and where accessibility is checked are settled (steward survey, Shared Operations other 19; Customer Experience 11; Go-to-Market 11); code `pt.not-ready.help-content-accessibility-not-checked` is defined in errors.md."
 
   - id: "pt:operation/user-guide-and-help-content-authoring/notify-content-published"
+    proposed: true
+    proposed_note: "Its only precondition, 3, is proposed in part (the approval rests on the mode)."
     purpose: "Tell Customer support that approved help content has been published and what it now says."
     kind: event
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/user-guide-and-help-content-authoring/read-content"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed and the code pt.not-found.help-content-not-found is draft."
     purpose: "Read a guide or piece of help content and whether it is approved."
     kind: query
     when_to_use: >-
@@ -196,6 +207,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/user-guide-and-help-content-authoring/check-release-content-readiness"
+    proposed: true
+    proposed_note: "The code pt.not-found.help-content-not-found is draft."
     purpose: "Confirm explicitly whether the help content asked for a release being launched has been approved."
     kind: query
     when_to_use: >-
@@ -229,6 +242,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    proposed: true
+    proposed_note: "The fact's second half, that the published language has changed, rests on a proposed row of the contract between domains."
     direction: consumes
     fact: "The published language, and that it has changed"
     personal_data: false

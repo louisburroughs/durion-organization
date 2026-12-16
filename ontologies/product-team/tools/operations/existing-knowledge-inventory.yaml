@@ -1,4 +1,6 @@
-# Tool design for the capability "Existing knowledge inventory" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/existing-knowledge-inventory, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # until the Practitioner researcher approves the inventory.
 
 id: "pt:tools/operations/existing-knowledge-inventory"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/existing-knowledge-inventory"
 contract: "pt:catalog/contract/existing-knowledge-inventory"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/existing-knowledge-inventory/propose-inventory"
+    proposed: true
+    proposed_note: "Guarantees 6 and 10 and input rows \"The existing artifacts\" and \"The proposed ontology, for a new venture\" (From) are proposed in the contract; three codes are draft."
     purpose: "List every existing artifact of the product and propose its kind, target, authority, currency and whether it is generated."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Artifacts holding personal data (Product Ontology 4) and Technical Team drafts (Product Ontology 17) are decided."
 
   - id: "pt:operation/existing-knowledge-inventory/record-artifact-judgement"
+    proposed: true
+    proposed_note: "The code pt.not-found.inventory-not-found is draft."
     purpose: "Record the confirmed authority and currency of an artifact in the inventory."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/existing-knowledge-inventory/approve-inventory"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract."
     purpose: "Approve the inventory, so it stands and its currency judgements pass to Catalog stewardship & change control."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/existing-knowledge-inventory/decline-inventory"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed, the decline part of input row \"The approval or decline\" is proposed and the code pt.declined.inventory-not-accepted is draft."
     purpose: "Decline the inventory as incomplete or wrong; nothing is handed on."
     kind: command
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/existing-knowledge-inventory/read-inventory"
+    proposed: true
+    proposed_note: "The code pt.not-found.inventory-not-found is draft."
     purpose: "Read the inventory: each artifact with its kind, target, authority, currency and whether it is generated."
     kind: query
     when_to_use: >-
@@ -237,6 +250,8 @@ operations:
 
 events:
   - id: "tech:event/reverse-engineer-existing-product/method-version-approved"
+    proposed: true
+    proposed_note: "The contract between domains marks \"when it is available\" of the row \"The reverse engineering method and tooling\" as proposed."
     direction: consumes
     fact: "The approved method and tooling"
     personal_data: false

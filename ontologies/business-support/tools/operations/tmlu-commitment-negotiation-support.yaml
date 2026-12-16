@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-commitment-negotiation-support.
 
 id: "bss:tools/operations/tmlu-commitment-negotiation-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-commitment-negotiation-support"
 contract: "bss:catalog/contract/tmlu-commitment-negotiation-support"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-commitment-negotiation-support/request-facilitation"
+    proposed: true
+    proposed_note: "What may be recorded at intake is open (contract open question 1); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Ask Business Support to facilitate a TMLU negotiation between a member and the team."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "What may be recorded of a request at intake is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 6, closed); callers are candidate roles. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/propose-wording-options"
+    proposed: true
+    proposed_note: "What may be kept of the options and what AI may be given are open (contract open questions 4 and 8; draft code bss.undecided.tmlu-facilitation-note-content)."
     purpose: "Offer the member and the team options for how a commitment could be worded."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "What may be kept of the options and of what was said, without holding a TMLU record, is open (contract open question 4); what AI may be given of a negotiation is open (contract open question 8)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/record-facilitation-ended"
+    proposed: true
+    proposed_note: "The output row \"That the facilitation has ended\" is proposed and what the record may hold is open (contract open question 4)."
     purpose: "Record that the facilitation of a negotiation has ended, as a fact about it and nothing of its content."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
     open_note: "What the record of a facilitation may hold is open (contract open question 4). A negotiation without agreement records nothing and goes to consensus facilitation, then to the Management Team for a decision (steward survey, Coaching & Advice 1 and 12; The Board, E-0 to E-3); a Business Support Team member's renegotiation after a held review needs the consensus of the member and the team and, failing it, goes to facilitation by a Coaching & Advice member, then to the Management Team for a decision (bss-118; Board answer 8, open register 2, tech2-017; E-0)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/read-facilitation-status"
+    proposed: true
+    proposed_note: "Its only output, \"That the facilitation has ended\", is a proposed row of the contract."
     purpose: "See whether a facilitation the team asked for has been received, is under way or has ended."
     kind: query
     when_to_use: >-
@@ -172,6 +183,8 @@ operations:
 
 events:
   - id: "bss:event/tmlu-commitment-negotiation-support/facilitation-ended"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact only in a proposed row (Exposed row 3; B8)."
     direction: emits
     fact: "That the facilitation has ended"
     personal_data: true

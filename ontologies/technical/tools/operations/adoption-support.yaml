@@ -1,4 +1,6 @@
-# Tool design for the capability "Adoption support". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/adoption-support, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # request and its decision to adopt are input facts, never requests to approve.
 
 id: "tech:tools/operations/adoption-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/adoption-support"
 contract: "tech:catalog/contract/adoption-support"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/adoption-support/record-demonstration"
+    proposed: true
+    proposed_note: "Guarantee 1 and the recording part of the output row \"The demonstration\" are Proposed; contract open questions 1 and 4; draft code tech.undecided.adoption-support-for-a-team-without-a-row."
     purpose: "Record that a recommended or packaged item was shown working to a team that asked to see it."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4). The Innovation generalizer confirms a demonstration is honest (The Board, R-51; contract open question 6). Its two error codes are defined and listed here (open register 2, tech2-035)."
 
   - id: "tech:operation/adoption-support/record-adoption-help"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The adoption help given\" are Proposed; contract open question 1; one draft undecided code."
     purpose: "Record the help given to a team while it adopts an item it has decided to adopt."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Division with Component adoption support for recommended frameworks is open (contract open question 1)."
 
   - id: "tech:operation/adoption-support/read-routine-adoption-answer"
+    proposed: true
+    proposed_note: "The output row \"An answer to a routine question\" is Proposed; which questions are routine is open (contract open question 3); the unattended answer rests on the secondary mode."
     purpose: "Answer a routine question from a team about adopting a recommended or packaged item."
     kind: query
     when_to_use: >-
@@ -160,6 +169,8 @@ operations:
     open_note: "Which questions are routine, and what answers may rest on, is not recorded (contract open question 3)."
 
   - id: "tech:operation/adoption-support/list-adoption-help"
+    proposed: true
+    proposed_note: "Precondition 4 and the output row \"The adoption help given\" are Proposed; its code is draft."
     purpose: "List the demonstrations and help given, by item and team."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Member departure handover". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/member-departure-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # own TMLU records.
 
 id: "bss:tools/operations/member-departure-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/member-departure-handover"
 contract: "bss:catalog/contract/member-departure-handover"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/member-departure-handover/list-open-responsibilities-and-work"
+    proposed: true
+    proposed_note: "Guarantees 3 and 8 are Proposed, the code departure-or-absence-notice-to-team is draft, and open question 2 is open."
     purpose: "List the responsibilities, commitments and work in progress of a departing or long-absent member that no remaining member has yet agreed to take."
     kind: query
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open question 2: how the team learns of a departure it did not start or of a long absence is not recorded."
 
   - id: "bss:operation/member-departure-handover/record-responsibility-reallocation"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed, two draft codes are cited (taking-member-not-agreed, return-from-long-absence), and open questions 5 and 8 are open."
     purpose: "Record that a remaining member has agreed to take a responsibility or commitment of the departing or absent member, for good or for the absence."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "Contract open questions 5 and 8: whether cover in a long absence is a consensus decision, and the return from a long absence. Settled: a departing member's responsibilities are reallocated by the team's consensus (Data Management & Security 8); a responsibility no present member takes stays open until the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 11; Team Management 9); a taking member's access is granted in Identity & access management, not here (guarantees 7 and 12; Data Management & Security 9)."
 
   - id: "bss:operation/member-departure-handover/record-work-in-progress-handover"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code taking-member-not-agreed is draft."
     purpose: "Record that a piece of the departing or absent member's work in progress has been handed over to the member who takes it."
     kind: command
     when_to_use: >-
@@ -170,6 +179,8 @@ operations:
     open_note: "Settled: the handover is planned to finish before the departure takes effect and revocation is not held back by it (Data Management & Security 8; Conflict 2); a handover the member cannot take part in, or one unfinished at the departure, continues from preserved records and break-glass custody (guarantee 13; Conflict 2); the team names sole-held access and shared secrets and finds a second holder before removal (guarantee 12; Data Management & Security 9)."
 
   - id: "bss:operation/member-departure-handover/read-handover-status"
+    proposed: true
+    proposed_note: "Guarantee 8 is Proposed, and how Identity & access management is told is open (open question 1)."
     purpose: "Read whether a member's departure or absence handover is complete, and how much is still open."
     kind: query
     when_to_use: >-

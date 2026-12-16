@@ -1,4 +1,6 @@
-# Tool design for the capability "Team risk reporting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -15,9 +17,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, mgmt4-042, P-22)
 
 id: "mgmt:tools/operations/team-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-risk-reporting"
 contract: "mgmt:catalog/contract/team-risk-reporting"
@@ -30,6 +33,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-risk-reporting/list-team-risk-inputs"
+    proposed: true
+    proposed_note: "The input row \"Top risks\" is proposed in part (a budget risk from Team budget & profit-share allocation)."
     purpose: "List the risk inputs the Management Team holds for the cycle under P-32's headings: top risks (a budget risk among them, when there is one), AI agent risk, delivery risk, security and vendor dependencies, the residual key-person dependency in aggregate, and changes and treatments since the last report."
     kind: query
     when_to_use: >-
@@ -89,6 +94,8 @@ operations:
     open_note: "Settled: the inputs follow P-32's list (fourth open register mgmt4-042; contract open question 4) and a team risk is defined (P-22; contract guarantee 11); mgmt.undecided.team-risk-not-defined is no longer raised."
 
   - id: "mgmt:operation/team-risk-reporting/propose-team-risk-report"
+    proposed: true
+    proposed_note: "The input row \"Top risks\" is proposed in part (a budget risk from Team budget & profit-share allocation)."
     purpose: "Draft the Management Team's one risk report for the cycle from its inputs, saying no risk when there is none, for the team to agree."
     kind: command
     when_to_use: >-
@@ -204,6 +211,8 @@ operations:
     open_note: "Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026): the work coordinator owns the capability; the responsibilities steward and the consensus facilitator contribute."
 
   - id: "mgmt:operation/team-risk-reporting/hand-over-team-risk-report"
+    proposed: true
+    proposed_note: "Open: no contract between domains carries the row to Enterprise risk; mgmt.not-found.team-risk-report-not-found is draft."
     purpose: "Send the Management Team's agreed risk report to Enterprise risk, for the enterprise risk register."
     kind: command
     when_to_use: >-
@@ -244,6 +253,8 @@ operations:
     open_note: "The context map shows the row Project management to Enterprise risk (Q-083). No event is written: no cross-domain contract carries the row."
 
   - id: "mgmt:operation/team-risk-reporting/read-team-risk-report"
+    proposed: true
+    proposed_note: "mgmt.not-found.team-risk-report-not-found is draft and its error row is proposed."
     purpose: "Read the Management Team's agreed risk report for a cycle."
     kind: query
     when_to_use: >-
@@ -276,6 +287,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/team-risk-reporting/record-risk-insight"
+    proposed: true
+    proposed_note: "Open (contract open question 5): no contract between domains carries the insight back, so no consumes entry is written."
     purpose: "Take in the risk insight Enterprise risk shares back on the Management Team's reported risks, for the team's own use."
     kind: command
     when_to_use: >-

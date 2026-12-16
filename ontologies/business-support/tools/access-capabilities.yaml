@@ -1,8 +1,8 @@
 # Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # A bundle marked `described: true` is kept as written; the others are drafts.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: bss:tools/access-capabilities
-status: draft
+status: accepted
 access_capabilities:
 - id: bss:access/access-exception-decision
   label: Deciding access outside the policy's rules
@@ -1018,7 +1018,6 @@ access_capabilities:
   description: Give teams expense advice, pass a team's budget on for sourcing advice, and review the advice given afterwards.
   described: true
   permissions:
-  - bss:permission/expense-advice/hand-over-team-budget
   - bss:permission/expense-advice/list-expense-advice
   basis: owned_by
   roles:

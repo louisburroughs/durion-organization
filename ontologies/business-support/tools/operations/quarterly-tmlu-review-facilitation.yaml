@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/quarterly-tmlu-review-facilitation, for
 # bss:journey/quarterly-tmlu-review, stages 1 and 2. Support with a review is a service a
 # team asks for and never a gate. No operation stores a TMLU, a review's result or anything said.
 
 id: "bss:tools/operations/quarterly-tmlu-review-facilitation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/quarterly-tmlu-review-facilitation"
 contract: "bss:catalog/contract/quarterly-tmlu-review-facilitation"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/quarterly-tmlu-review-facilitation/request-review-support"
+    proposed: true
+    proposed_note: "What intake may record is open (contract open question 1); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Ask Business Support to support the review of a member's TMLU."
     kind: command
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 4, closed); callers are candidate roles. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/request-review-reminders"
+    proposed: true
+    proposed_note: "The output is no row of the contract's Outputs table, and how long dates are held and whether a team may withdraw them is not recorded."
     purpose: "Ask TMLU facilitation to hold the team's review dates and remind it when a review falls due."
     kind: command
     when_to_use: >-
@@ -91,6 +98,8 @@ operations:
     open_note: "How long dates are held, and whether a team may withdraw them so that they are no longer held, is not recorded (contract open question 2 covers the interval only); callers are candidate roles."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/notify-review-due"
+    proposed: true
+    proposed_note: "It cites the draft code bss.undecided.tmlu-review-due-date-not-known, whose error row is proposed."
     purpose: "Remind a team that a member's TMLU review falls due."
     kind: event
     when_to_use: >-
@@ -128,6 +137,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/propose-review-agenda"
+    proposed: true
+    proposed_note: "The input row \"Material for an agenda\", the output row \"Agenda for the review\" and part of guarantee 2 are proposed; what AI may be given is open (contract open question 5)."
     purpose: "Prepare an agenda for a review conversation, for the team to use or leave."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
     open_note: "What AI may be given to prepare an agenda is open (contract open question 5)."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/record-support-ended"
+    proposed: true
+    proposed_note: "The output row \"That the support has ended\" is proposed and what a note may hold is open (contract open question 7)."
     purpose: "Record that the support of a review has ended, as a fact about it and nothing of its content."
     kind: command
     when_to_use: >-
@@ -205,6 +218,8 @@ operations:
     open_note: "What a facilitator's note of a review may hold is open (contract open question 7)."
 
   - id: "bss:operation/quarterly-tmlu-review-facilitation/read-support-status"
+    proposed: true
+    proposed_note: "Its only output, \"That the support has ended\", is a proposed row of the contract."
     purpose: "See whether support with a review has been asked for, is under way or has ended."
     kind: query
     when_to_use: >-

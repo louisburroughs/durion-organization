@@ -1,4 +1,6 @@
-# Tool design for the capability "Deadlock escalation" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/deadlock-escalation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -38,9 +40,10 @@
 #   of directors, 11 December 2026.
 
 id: "pt:tools/operations/deadlock-escalation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/deadlock-escalation"
 contract: "pt:catalog/contract/deadlock-escalation"
@@ -160,6 +163,8 @@ operations:
     open_note: "Settled (fourth open register, 11 December 2026): the Management Team's Consensus facilitator receives the escalation (R-12; pt4-085); an escalation holds P-35's six items (pt4-076); a deadlock is persistent once facilitation has ended and the team still has no consensus (P-34; pt4-075). Settled earlier: facilitation before every escalation and any member may escalate (Strategy & Governance 7; P-17); an unfulfilled commitment is escalated only after a TMLU review or direct renegotiation (steward survey, Management 10); the Consensus facilitator sends it (E-3; R-42)."
 
   - id: "pt:operation/deadlock-escalation/withdraw-escalation"
+    proposed: true
+    proposed_note: "pt.not-found.no-escalated-issue is draft and its error row is proposed."
     purpose: "Withdraw an escalation because the team has reached consensus on the issue itself before the Management Team's decision came back, and tell Governance only that the matter is settled in the team, and when."
     kind: command
     when_to_use: >-
@@ -202,6 +207,8 @@ operations:
     open_note: "Added by pt4-038 (fourth open register, FINAL-SET, 11 December 2026), from pt-management's candidate wording, consented to by mgmt-strategy-governance and bss-coaching-advice. Nothing changes on the Business Support side."
 
   - id: "pt:operation/deadlock-escalation/record-escalation-outcome"
+    proposed: true
+    proposed_note: "pt.not-found.no-escalated-issue is draft and its error row is proposed."
     purpose: "Record the Management Team's decision, or the board of directors' answer given on the Management Team's referral, on an issue the team escalated, and route it back to the team."
     kind: command
     when_to_use: >-
@@ -253,6 +260,8 @@ operations:
     open_note: "Settled (fourth open register, 11 December 2026): a decision that arrives after a withdrawal is not recorded and raises pt.withdrawn.escalated-issue-resolved-in-team (pt4-038); the board of directors' answer on a referral is recorded as 'the board of directors' answer, given on the Management Team's referral' (bss4-059; C54); stall notices (P-09). Settled (fifth open register, pt5-042, X23): the three return events are consumed here. Settled earlier (E-0 to E-3; K-03, K-04)."
 
   - id: "pt:operation/deadlock-escalation/read-escalation"
+    proposed: true
+    proposed_note: "pt.not-found.no-escalated-issue is draft and its error row is proposed."
     purpose: "Read where an unresolved issue stands: drafted, escalated, stalled, withdrawn, or returned with an outcome."
     kind: query
     when_to_use: >-

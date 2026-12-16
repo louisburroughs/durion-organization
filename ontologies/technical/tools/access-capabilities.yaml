@@ -1,8 +1,8 @@
 # Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # A bundle marked `described: true` is kept as written; the others are drafts.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: tech:tools/access-capabilities
-status: draft
+status: accepted
 access_capabilities:
 - id: tech:access/accessibility-practice-reading-for-standards
   label: Read accessibility practice for the standards path

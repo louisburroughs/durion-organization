@@ -1,4 +1,6 @@
-# Tool design for the capability "Help content currency". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/help-content-currency, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and no content is brought ahead of the approved catalog.
 
 id: "pt:tools/operations/help-content-currency"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/help-content-currency"
 contract: "pt:catalog/contract/help-content-currency"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/help-content-currency/check-content-currency"
+    proposed: true
+    proposed_note: "Three input rows are proposed and three codes are draft; notice of a release has no context-map row (contract open question 3)."
     purpose: "Check guides, help content and training against a currency signal and identify the content that lags the published language."
     kind: query
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "Contract open question 3: notice of a release has no context-map row."
 
   - id: "pt:operation/help-content-currency/list-lagging-content"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed and the code pt.not-found.content-update-not-found is draft."
     purpose: "List the content still recorded as lagging, with the signal behind each and any update awaiting approval."
     kind: query
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/help-content-currency/propose-content-update"
+    proposed: true
+    proposed_note: "The code pt.undecided.publication-outside-the-team is draft."
     purpose: "Draft an update that brings lagging content in step with the published language, for the accountable role's check."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "Settled (steward survey, Product Ontology 14): this capability finds affected content and User guide and help content authoring rewrites it, so the draft this operation holds is the one authoring supplies."
 
   - id: "pt:operation/help-content-currency/approve-content-update"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 4 are proposed and six codes are draft; contract open questions 4, 6 and 7 are open."
     purpose: "Approve a drafted update after checking it, so that the content is in step; or decline it."
     kind: command
     when_to_use: >-
@@ -211,6 +222,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    proposed: true
+    proposed_note: "The contract between domains marks the row \"That the published language has changed\" proposed."
     direction: consumes
     fact: "The published language, and that it has changed"
     personal_data: false

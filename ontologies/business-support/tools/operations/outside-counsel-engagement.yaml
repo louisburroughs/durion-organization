@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/outside-counsel-engagement.
 
 id: "bss:tools/operations/outside-counsel-engagement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/outside-counsel-engagement"
 contract: "bss:catalog/contract/outside-counsel-engagement"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/outside-counsel-engagement/hand-over-counsel-brief"
+    proposed: true
+    proposed_note: "The outside-buying limit has no dollar cap (draft code bss.undecided.delegated-limit-values); two more draft codes."
     purpose: "Give an external law firm the brief for a specialist need."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Business Support buys from its own team budget, against the published outside-buying limit, before every engagement for its own legal work, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2; Q-105, second confirmation cycle; bss.undecided.outside-counsel-buying-and-budget retired). The Regulatory advisor decides the need and buys (R-02, bss3-070). What may go to the firm when a brief identifies a person are open (contract open question 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined."
 
   - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.external-law-firm-not-delivered; keeping is open (contract open question 7)."
     purpose: "Record the advice or drafting an external law firm returns for a brief."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Whether the firm's advice is kept, where and for how long is open (contract open question 7)."
 
   - id: "bss:operation/outside-counsel-engagement/issue-translated-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.external-law-firm-not-delivered; contract open question 6."
     purpose: "Give the one who needs it the firm's specialist advice in Durion's own terms."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "Whether advice may pass beyond the Legal domain, and to whom, is open (contract open question 6)."
 
   - id: "bss:operation/outside-counsel-engagement/read-translated-advice"
+    proposed: true
+    proposed_note: "Draft code bss.not-found.no-specialist-advice-recorded."
     purpose: "Read the translated specialist advice for a need that was briefed."
     kind: query
     when_to_use: >-

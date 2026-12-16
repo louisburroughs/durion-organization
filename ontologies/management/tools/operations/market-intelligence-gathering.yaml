@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/market-intelligence-gathering"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/market-intelligence-gathering"
 contract: "mgmt:catalog/contract/market-intelligence-gathering"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/market-intelligence-gathering/record-market-intelligence"
+    proposed: true
+    proposed_note: "The codes market-source-not-available, market-intelligence-sources-and-frequency and market-material-licence-terms are Proposed; sources and frequency are open."
     purpose: "Record market intelligence collected from industry analysts and associations, with its interpretation."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Which sources, how often, who reviews and when, and the licence terms of outside material are open (entry, open questions 2, 7 and 8)."
 
   - id: "mgmt:operation/market-intelligence-gathering/record-strategic-account-input"
+    proposed: true
+    proposed_note: "Guarantee 3 and the codes account-input-not-gathered-by-a-person and key-account-input-route-and-customer-data are Proposed."
     purpose: "Record what a key account has said, in a conversation a person held, that bears on strategy."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "Key-account input comes through the Product Team that holds the relationship (Strategy & Governance 2); whether it may name a customer is open (entry, open question 4). The primary mode's rule makes this command unattended; the graph's secondary mode (AI-assisted) is the one that fits it, since a person holds the conversation."
 
   - id: "mgmt:operation/market-intelligence-gathering/read-market-intelligence"
+    proposed: true
+    proposed_note: "The codes market-intelligence-not-gathered and market-intelligence-review are Proposed; contract open question 2 is open."
     purpose: "See the market intelligence and strategic account input gathered so far."
     kind: query
     when_to_use: >-

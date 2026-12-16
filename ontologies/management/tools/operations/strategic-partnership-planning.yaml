@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/strategic-partnership-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/strategic-partnership-planning"
 contract: "mgmt:catalog/contract/strategic-partnership-planning"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/strategic-partnership-planning/record-potential-partner"
+    proposed: true
+    proposed_note: "The code partner-handover-not-agreed is Proposed; contract open question 3 is open."
     purpose: "Record a potential strategic partner, identified in Strategy or brought by a team or an investor."
     kind: command
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: "Routes from the teams and from Existing investor relations into Strategy are open (contract open question 3). A research partnership comes in as the Technical Team's request (Q-084, mgmt4-052); mgmt.undecided.research-partnership-as-strategic-partnership is retired."
 
   - id: "mgmt:operation/strategic-partnership-planning/propose-partnership-plan"
+    proposed: true
+    proposed_note: "The input row \"Alliances and joint plans\" is Proposed: the strategic partners' row carries no agreed message."
     purpose: "Put an assessment of the partner's fit with the corporate goals and a draft partnership plan before the decision."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Settled: the draft goes to the Management Team's consensus (Strategy & Governance 1). Open: the strategic partners' row carries no agreed message (Inputs, 'Alliances and joint plans')."
 
   - id: "mgmt:operation/strategic-partnership-planning/record-partnership-decision"
+    proposed: true
+    proposed_note: "The code partner-withdrew-before-agreement is Proposed; contract open question 4 is open."
     purpose: "Record the decision to pursue the partnership or decline the opportunity, with the reasons."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "The decision is the Management Team's consensus (Strategy & Governance 1); what is kept when a partner withdraws is open (contract open question 4)."
 
   - id: "mgmt:operation/strategic-partnership-planning/hand-over-partnership-plan"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part and the codes partner-handover-not-agreed and partnership-after-screening-block are Proposed."
     purpose: "Take a partnership the decision says to pursue forward to screening and to negotiation of terms."
     kind: command
     when_to_use: >-
@@ -181,6 +192,8 @@ operations:
     open_note: "No context-map row carries the partner to Compliance, Enterprise risk or Business Support's Contract support (contract open question 3); what follows a block in screening is open (open question 4)."
 
   - id: "mgmt:operation/strategic-partnership-planning/read-partnership-plan"
+    proposed: true
+    proposed_note: "Its only code, mgmt.not-found.partnership-plan-not-found, is a draft code on a Proposed row."
     purpose: "Read where a potential partnership stands: recorded, proposed, to be pursued, taken forward or declined."
     kind: query
     when_to_use: >-

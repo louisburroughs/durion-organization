@@ -1,4 +1,6 @@
-# Tool design for the capability "Financial fraud investigation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/financial-fraud-investigation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # nothing; and no finding crosses to another domain over a link nobody has agreed.
 
 id: "mgmt:tools/operations/financial-fraud-investigation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/financial-fraud-investigation"
 contract: "mgmt:catalog/contract/financial-fraud-investigation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/financial-fraud-investigation/record-investigation"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract and two undecided codes are draft."
     purpose: "Take up a fraud alert or a report of suspected financial fraud as an investigation and record where it stands."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9), where controller-fraud-outside-investigation replaces this capability at stages 4 and 5 of the branch controller-implicated (second open register, mgmt2-032, mgmt2-097); the hand-over is refused here with mgmt.not-permitted.controller-fraud-investigated-in-finance. On that branch Compliance requests the legal hold (mgmt2-034) and holds the hold notice; Accounting & financial reporting is told only what to preserve (Confirmation 5, 10 December 2026). On the main route an employee's conduct goes to Employment & separation (Confirmation 20; contract open question 3); how records are preserved on the main route is open (contract open question 4)."
 
   - id: "mgmt:operation/financial-fraud-investigation/record-findings"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; the code mgmt.undecided.fraud-report-to-authorities is draft."
     purpose: "Record the facts and the loss the investigation has established."
     kind: command
     when_to_use: >-
@@ -152,6 +159,8 @@ operations:
     open_note: "Rows run from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15), to Employment & separation (Confirmation 20, 10 December 2026) and to Enterprise risk on the main branch (second confirmation cycle, Q-026: the loss and the risk entry only, received at mgmt:operation/enterprise-risk-register/record-risk-report, and, where the loss may be insured, at the input 'Notice of a loss that may be insured' of insurance-programme-management/hand-over-claim-notification), drawn by the cartographer. The rows to Employment & separation and to Enterprise risk have cross-domain contracts and events (third open register, mgmt3-017); the row to Disputes & claims has one since the fourth open register (mgmt4-006: mgmt:catalog/contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss). mgmt.undecided.fraud-findings-handover-not-agreed is retired with no replacement (Q-042). The failure and the loss are reported to Disputes & claims on the decided row and intake decides whether it is a claim; mgmt.undecided.vendor-issue-to-claim-handover is no longer raised here (third open register, mgmt3-044). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
 
   - id: "mgmt:operation/financial-fraud-investigation/read-findings"
+    proposed: true
+    proposed_note: "Precondition 4 and its input row are proposed in the contract and its only code is draft."
     purpose: "Read an investigation's record and findings."
     kind: query
     when_to_use: >-
@@ -191,6 +200,8 @@ events:
     counterpart: "mgmt:subdomain/employment-separation"
     operation: "mgmt:operation/financial-fraud-investigation/hand-over-findings"
   - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id, the risk entry and the area of the loss as proposed."
     direction: emits
     fact: "The loss and the risk entry, for Enterprise risk"
     personal_data: false
@@ -198,6 +209,8 @@ events:
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "mgmt:operation/financial-fraud-investigation/hand-over-findings"
   - id: "mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id as proposed (a draft name)."
     direction: emits
     fact: "A report of a failure by a supplier or another party"
     personal_data: true

@@ -1,4 +1,6 @@
-# Tool design for the capability "Service level definition". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-level-definition, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # charge to a team, or makes a service level a condition of anything.
 
 id: "bss:tools/operations/service-level-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-level-definition"
 contract: "bss:catalog/contract/service-level-definition"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-level-definition/propose-service-level"
+    proposed: true
+    proposed_note: "Two undecided codes are draft, the AI analysis is a proposed part of the output row, and the Technical Team subdomain that sends its draft is not recorded."
     purpose: "Draft a service level proposal for one service of the reviewed offer, with the analysis of past performance and demand behind it."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open questions 1, 5 and 10: what a level promises, whether the capacity plan binds the level, and the level of a retired method during its notice period. The reviewed offer arrives on the review-marks rows (contract open question 4, closed); a service with no agreement in force is settled (Q-111, contract open question 2, closed)."
 
   - id: "bss:operation/service-level-definition/record-service-level"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract and the performance-measure code is draft."
     purpose: "Record the service level the Service catalog owner has set for a service, in step with the service agreement in force."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "Contract open questions 1 and 3: what a level promises, and whether a change goes through the Management Team's service agreement lifecycle first. Publishing without an agreement in force is settled (Q-111)."
 
   - id: "bss:operation/service-level-definition/publish-service-level"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract and two codes are draft; how teams are told of a change is open."
     purpose: "Publish the set service levels of the offer with the one service catalog, for every team."
     kind: command
     when_to_use: >-

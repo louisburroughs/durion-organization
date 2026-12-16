@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/obligations-register-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/obligations-register-publication"
 contract: "mgmt:catalog/contract/obligations-register-publication"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/obligations-register-publication/hand-over-identification-request"
+    proposed: true
+    proposed_note: "Open (who instructs counsel, entry open question 6); draft codes counsel-identification-not-delivered and jurisdictions-not-listed."
     purpose: "Hand to outside counsel the question of whether and how a new or changed obligation binds the corporation."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "There is one outside counsel relationship (steward survey, Business Support, Legal 17 and People Enablement 17), but who instructs it for this work is not stated (entry, open question 6), and the places an obligation may depend on are not listed (open question 4)."
 
   - id: "mgmt:operation/obligations-register-publication/record-reserved-matter-referral"
+    proposed: true
+    proposed_note: "Open: contract open question 8, and no scenario covers the step."
     purpose: "Record in Compliance a reserved matter a team refers itself, and pass a sanctions or export-control matter on to the trade-compliance programme."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Proposal (fifth open register, mgmt5-015, consent; caller the Compliance officer). What Compliance does with a recorded matter that is not a new or changed obligation is not decided (contract open question 8). No scenario covers the step yet."
 
   - id: "mgmt:operation/obligations-register-publication/record-counsel-identification"
+    proposed: true
+    proposed_note: "Open (counsel cannot say); draft code counsel-identification-not-delivered."
     purpose: "Record what outside counsel reports back: whether and how the obligation binds the corporation."
     kind: command
     when_to_use: >-
@@ -135,6 +144,8 @@ operations:
     open_note: "What happens when counsel cannot say whether an obligation binds is open (contract, error behaviour)."
 
   - id: "mgmt:operation/obligations-register-publication/propose-register-version"
+    proposed: true
+    proposed_note: "Open (entry open questions 2 and 7); draft codes published-form-of-obligations and jurisdictions-not-listed."
     purpose: "Draft a new version of the obligations register: each binding obligation with its required controls."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "The form an obligation is published in is not yet a catalog entry (entry, open question 2), and who defines the required controls is open (open question 7)."
 
   - id: "mgmt:operation/obligations-register-publication/approve-register-version"
+    proposed: true
+    proposed_note: "Open (what the approval covers, entry open question 9); draft code obligation-change-notice."
     purpose: "Approve a drafted version of the obligations register, which publishes it for every domain."
     kind: command
     when_to_use: >-
@@ -254,6 +267,8 @@ operations:
     open_note: "What the approval covers (the match with counsel's identification, or the legal judgement itself) is open (entry, open question 9), as is how a changed obligation reaches a domain no context-map row covers and that does not read the register directly. People-practice training & materials reads it directly (People Enablement 3)."
 
   - id: "mgmt:operation/obligations-register-publication/read-published-obligations"
+    proposed: true
+    proposed_note: "Draft code jurisdictions-not-listed."
     purpose: "Read the obligations and required controls of the last published version that apply to a subject and place."
     kind: query
     when_to_use: >-
@@ -299,6 +314,8 @@ operations:
     open_note: "The callers listed are the roles on the links the context maps carry, the People-practice trainer, who reads the register directly (steward survey, Business Support, People Enablement 3), and the Marketing methods steward (owner of bss:capability/marketing-compliance-guidance), for whom Marketing methods & training reads it directly on the row Compliance to Marketing methods & training (second confirmation cycle, Q-097)."
 
   - id: "mgmt:operation/obligations-register-publication/read-required-condition-entry"
+    proposed: true
+    proposed_note: "Open (the Talent acquisition caller is a candidate); draft code jurisdictions-not-listed."
     purpose: "Give Talent acquisition the register entry of a condition of employment the law requires, so that the published condition cites it."
     kind: query
     when_to_use: >-
@@ -338,6 +355,8 @@ operations:
 
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a Proposed row (Exposed, row 2); mgmt3-054 is not confirmed."
     direction: emits
     fact: "That a new version of the obligations register has been published"
     personal_data: false

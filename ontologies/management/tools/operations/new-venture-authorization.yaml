@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/new-venture-authorization"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/new-venture-authorization"
 contract: "mgmt:catalog/contract/new-venture-authorization"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/new-venture-authorization/read-venture-decision"
+    proposed: true
+    proposed_note: "The code venture-decision-not-found is Proposed; contract open questions 4 and 5 are open."
     purpose: "Read the recorded decision on a venture proposal: authorized, or declined with reasons."
     kind: query
     when_to_use: >-
@@ -51,6 +56,8 @@ operations:
     open_note: "Which roles in Finance & Investor Relations and in the Technical Team read the decision is open: no context-map row carries it to them (contract open questions 4 and 5), so they are not callers."
 
   - id: "mgmt:operation/new-venture-authorization/propose-proposal-evaluation"
+    proposed: true
+    proposed_note: "The rows for the two views and for \"The evaluation of the proposal\", and the codes themes-and-goals-not-set and venture-authorization-criteria, are Proposed."
     purpose: "Prepare an evaluation of a venture proposal and its assumptions for the members who decide."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "No criteria for judging a proposal are recorded (entry open question 2)."
 
   - id: "mgmt:operation/new-venture-authorization/record-venture-decision"
+    proposed: true
+    proposed_note: "The code venture-decision-other-than-authorized-or-declined is Proposed; contract open question 6 is open."
     purpose: "Record the Management Team's decision on a venture proposal: authorized, or declined with the reasons."
     kind: command
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
     open_note: "The authorization is the Management Team's consensus decision (Strategy & Governance 1, 12). A member with a personal stake declares it and stands aside; it is judged and recorded only if disputed, in the Management Team's decision conflict handling (Team Management 10; Confirmation 16 of open register 2). How this record sits beside the Management Team's own decision record is open (contract open question 6)."
 
   - id: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.venture-decision-not-found is a draft code on a Proposed row."
     purpose: "Return the recorded venture decision, with the reasons for a decline, to the proposing team."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/new-venture-authorization/record-venture-envelope"
+    proposed: true
+    proposed_note: "Guarantee 13 is Proposed in part (the review figures, P-36); no source names the operation or its caller."
     purpose: "Record the funding record of an authorized Product Team venture (its amount, time box and milestones) and send a copy to Accounting & financial reporting."
     kind: command
     when_to_use: >-

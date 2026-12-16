@@ -1,4 +1,6 @@
-# Tool design for the capability "Refund and credit issuance" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/refund-and-credit-issuance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # is never approved, changed or refused here.
 
 id: "mgmt:tools/operations/refund-and-credit-issuance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/refund-and-credit-issuance"
 contract: "mgmt:catalog/contract/refund-and-credit-issuance"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.credit-or-refund-above-pricing-limit (the dollar cap is a figure still to be set); how far Shared Operations 15 and conflict 15 reach is open."
     purpose: "Issue to the customer, through central billing, a service credit or refund a Product Team has decided and passed on."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule (pro rata, no minimum, to the original payment method within 30 days after the end date: P-36, draft), discretionary credits as decided, billing ends after. Above the team pricing limit, issued only with the recorded exception that comes with the decision; without it pt.not-ready.above-limit-item-not-decided (mgmt3-047). What the decided credit or refund carries is open (contract open question 3). A wind-down refund without the retirement decision returns mgmt.not-ready.retirement-decision-not-received. No Product Team role is a caller: the decision is an input fact. How far the rule that a person confirms each irreversible or outward effect when AI works with no person present reaches this operation is open (Shared Operations 15; conflict 15)."
 
   - id: "mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.refund-failed-or-returned; the output That the credit or refund was issued is a proposed shape (contract open questions 5 and 6)."
     purpose: "Record that the billing provider has carried out a credit or refund, and pass it on to be recorded against the team's revenue."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "How the credit or refund reaches the finance system, and what carries the outcome back to the team, are open (contract open questions 5 and 6)."
 
   - id: "mgmt:operation/refund-and-credit-issuance/check-credit-or-refund"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.credit-or-refund-not-found; the output is a proposed shape (contract open question 6)."
     purpose: "Check what has become of a decided credit or refund: passed on, issued, or stopped on an open question."
     kind: query
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
 
 events:
   - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    proposed: true
+    proposed_note: "The contract row The decided credit or refund is proposed in part: what else it carries is open."
     direction: consumes
     fact: "The decided credit or refund"
     personal_data: true

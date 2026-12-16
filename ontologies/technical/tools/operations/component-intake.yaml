@@ -1,4 +1,6 @@
-# Tool design for the capability "Component intake". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/component-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # product or requires a team to adopt it. No vendor or component is named in this file.
 
 id: "tech:tools/operations/component-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/component-intake"
 contract: "tech:catalog/contract/component-intake"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/component-intake/propose-component-intake"
+    proposed: true
+    proposed_note: "The input \"The intake check\" is Proposed in part, tech.undecided.intake-criteria-not-defined is draft, and contract open question 1 is open."
     purpose: "Prepare an intake check of a candidate component handed over for the maintained reusable set."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "The intake criteria beyond a licence record and a standing outcome are open (contract open question 1). The licence record and standing outcome are decided (Architecture & Standards 8)."
 
   - id: "tech:operation/component-intake/approve-component-intake"
+    proposed: true
+    proposed_note: "Two codes are draft, and whether a component taken in is thereby recommended is open (contract open question 5)."
     purpose: "Accept a candidate component into the maintained reusable set, taking on the lasting duty to maintain it."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Whether a component taken in is thereby recommended is open (contract open question 5)."
 
   - id: "tech:operation/component-intake/decline-component-intake"
+    proposed: true
+    proposed_note: "The output's recipient is Proposed, two codes are draft, and where a declined candidate goes next is open (contract open question 3)."
     purpose: "Decline a candidate component, so that it is not taken into the maintained reusable set."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Where a declined candidate goes next is open (contract open question 3); the output has no destination."
 
   - id: "tech:operation/component-intake/withdraw-pending-intake"
+    proposed: true
+    proposed_note: "tech.not-found.intake-check-not-found is draft, and the error row for tech.not-found.component-not-in-reusable-set is Proposed."
     purpose: "Stop the pending intake of a candidate component whose build-or-buy outcome has been withdrawn, and send a component already in the set for review without removing it."
     kind: command
     when_to_use: >-
@@ -210,6 +221,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/component-intake/check-component-intake"
+    proposed: true
+    proposed_note: "The contract marks the error row for tech.not-found.component-not-in-reusable-set Proposed, though the code is accepted (reading A2)."
     purpose: "Check whether a component is in the maintained reusable set."
     kind: query
     when_to_use: >-
@@ -246,6 +259,8 @@ operations:
 
 events:
   - id: "tech:event/innovation-packaging/packaged-innovation-handed-over"
+    proposed: true
+    proposed_note: "The Exposed row \"A packaged innovation\" is Proposed in part: what a package holds is not recorded."
     direction: consumes
     fact: "A packaged innovation the Innovation disseminator has approved"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Escalation to Management" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/escalation-to-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # team's decision.
 
 id: "tech:tools/operations/escalation-to-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/escalation-to-management"
 contract: "tech:catalog/contract/escalation-to-management"
@@ -98,6 +101,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/escalation-to-management/record-facilitation-request-closed"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.facilitation-request-not-recorded, on a failure row the contract marks proposed."
     purpose: "Close the team's record of a facilitation request when Business Support's notice that help has ended arrives."
     kind: command
     when_to_use: >-
@@ -254,6 +259,8 @@ operations:
 
   # Fifth open register, tech5-038 (11 December 2026): candidate wording, as the Product Team's pt4-038.
   - id: "tech:operation/escalation-to-management/withdraw-escalation"
+    proposed: true
+    proposed_note: "The output row \"The withdrawal\" is proposed in part: its event id is candidate wording (tech5-038)."
     purpose: "Withdraw an escalation because the team has reached consensus on the issue itself before the Management Team's decision came back, and tell Governance only that the matter is settled in the team, and when."
     kind: command
     when_to_use: >-
@@ -341,6 +348,8 @@ events:
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
   # Fourth open register, tech4-021: any other matter (Proposed event id).
   - id: "tech:event/escalation-to-management/matter-escalated"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed."
     direction: emits
     fact: "A matter other than a hiring decision that the team still cannot agree after Business Support's facilitation"
     personal_data: true
@@ -349,6 +358,8 @@ events:
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
   # Fifth open register, tech5-038: the withdrawal (candidate wording).
   - id: "tech:event/escalation-to-management/escalation-withdrawn"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed (candidate wording)."
     direction: emits
     fact: "That the escalated matter is settled in the team, and when; nothing more"
     personal_data: false

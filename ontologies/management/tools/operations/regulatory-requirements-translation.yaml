@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/regulatory-requirements-translation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/regulatory-requirements-translation"
 contract: "mgmt:catalog/contract/regulatory-requirements-translation"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/regulatory-requirements-translation/propose-working-standard"
+    proposed: true
+    proposed_note: "Open (contract open question 2: who drafts); two inputs are Proposed rows and four codes are draft."
     purpose: "Draft, from a regulatory requirement Compliance handed over, a working standard that meets it, or a finding that existing approved standards already meet it."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Translation starts only after the obligation is published (Risk & Compliance 12). Whether Standards drafts or the Technical Team proposes is open (contract open question 2)."
 
   - id: "mgmt:operation/regulatory-requirements-translation/approve-working-standard"
+    proposed: true
+    proposed_note: "Open (entry open questions 2 and 9); two codes are draft."
     purpose: "Approve a drafted working standard, passing it to publication, or approve a finding that existing standards already meet the requirement, recording it."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "The CTO's agreement is required (Shared Operations 1). What the approval covers, and whether the approval stays here if the Technical Team proposes the working standard, are open (entry, open questions 2 and 9)."
 
   - id: "mgmt:operation/regulatory-requirements-translation/check-requirement-coverage"
+    proposed: true
+    proposed_note: "Its only output, \"The requirement's coverage\", is a Proposed row and its only code is draft."
     purpose: "Show which approved working standards or existing standards meet a given regulatory requirement."
     kind: query
     when_to_use: >-

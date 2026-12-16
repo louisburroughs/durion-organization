@@ -1,4 +1,6 @@
-# Tool design for the capability "New member onboarding" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/new-member-onboarding, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # member, and never decides whether the employment continues.
 
 id: "mgmt:tools/operations/new-member-onboarding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/new-member-onboarding"
 contract: "mgmt:catalog/contract/new-member-onboarding"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/new-member-onboarding/read-onboarding-context"
+    proposed: true
+    proposed_note: "Open (contract open question 1): no context-map row carries Business Support's onboarding materials, and the output is no row of the contract's Outputs table."
     purpose: "Read what a new Management Team member is to be brought into: the team's planned work, the responsibilities the member takes on and any onboarding materials."
     kind: query
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "No context-map row carries Business Support's onboarding materials to the Management Team's Membership & hiring (contract open question 1). The Technical Team's hand-over for a member moving into the Management Team is read here (fourth open register tech4-069); its event is consumed under the cross-domain contract written in the fifth open register (tech5-045)."
 
   - id: "mgmt:operation/new-member-onboarding/record-onboarding-start"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 5); its output row and the set-up input row are proposed."
     purpose: "Record that a newly employed Management Team member's onboarding has started."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Contract open questions 1 and 5: no context-map row carries the joiner's set-up from Workplace technology & support, and whether onboarding waits for it is open. The employee arrives on the row Talent acquisition -> Membership & hiring, under mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes."
 
   - id: "mgmt:operation/new-member-onboarding/record-onboarding-completion"
+    proposed: true
+    proposed_note: "Open (contract open question 2); its output row and both error rows are proposed and mgmt.undecided.onboarding-completion-not-defined is draft."
     purpose: "Record that the new member can carry their responsibilities and onboarding is complete."
     kind: command
     when_to_use: >-

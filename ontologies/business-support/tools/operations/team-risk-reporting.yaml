@@ -1,4 +1,6 @@
-# Tool design for the capability "Team risk reporting" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # coordinator role has approved it.
 
 id: "bss:tools/operations/team-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-risk-reporting"
 contract: "bss:catalog/contract/team-risk-reporting"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-risk-reporting/list-team-risks"
+    proposed: true
+    proposed_note: "The input row on responsibilities without cover is Proposed; whether a key-person dependency is reported is open (contract open question 5)."
     purpose: "List the risks to the team's own delivery and budget that plan and budget data show and that have not yet been reported."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Settled: what a team risk is (The Board, P-22, option A, fourth open register; contract guarantee 9). Still open: whether a key-person dependency in a small team can be put without pointing to one member (contract open question 5)."
 
   - id: "bss:operation/team-risk-reporting/propose-team-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part, two input rows are Proposed and the code bss.undecided.own-key-person-dependency-risk-reporting is draft."
     purpose: "Draft the list of risks to the team's delivery and budget, for the Business Support work coordinator to approve."
     kind: command
     when_to_use: >-
@@ -138,6 +145,8 @@ operations:
     open_note: "When reporting happens is settled (quarterly, P-32; no separate report between quarters, bss4-060). What a report holds is set at headline level by P-32 (top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes, treatments), and what a team risk is and how it is rated by P-22 (fourth open register). How key-person risk is put without pointing to one member in a small team stays open (contract open question 5)."
 
   - id: "bss:operation/team-risk-reporting/approve-team-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part and two codes are draft; whether treatment or the team's consensus comes first is open (contract open question 4)."
     purpose: "Approve a drafted risk list, so that the team's risks are reported to the Management Team, in Enterprise risk."
     kind: command
     when_to_use: >-
@@ -186,6 +195,8 @@ operations:
     open_note: "The report reaches Enterprise risk on the row Project management to Enterprise risk and mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report (third open register, bss3-044). Whether the team's treatment must be agreed first, and whether the report needs the team's consensus beyond the work coordinator's approval (that contract says the team agrees its report by its own consensus), are open (contract open question 4)."
 
   - id: "bss:operation/team-risk-reporting/read-team-risk-report"
+    proposed: true
+    proposed_note: "It rests on the Proposed half of guarantee 1 and the code bss.not-found.own-team-risk-report-not-found is draft."
     purpose: "Read an approved report of the team's own delivery and budget risks."
     kind: query
     when_to_use: >-
@@ -221,6 +232,8 @@ operations:
     open_note: "Settled (third open register, bss3-044): the row Project management to Enterprise risk carries the report, so the Enterprise risk officer reads it."
 
   - id: "bss:operation/team-risk-reporting/record-risk-insight"
+    proposed: true
+    proposed_note: "Its open note keeps the operation a Proposal; the terms insight is given in are open in the risk insight sharing contract (open question 5)."
     purpose: "Take in the risk insight Enterprise risk shares back on the team's reported risks, for the team's own use."
     kind: command
     when_to_use: >-
@@ -258,6 +271,8 @@ operations:
 
 events:
   - id: "bss:event/team-risk-reporting/team-risk-report-approved"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a decided row but marks the event id Proposed (its open question 1)."
     direction: emits
     fact: "The approved report of the team's delivery and budget risks for the quarter, or 'no risk', in the team's own terms"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/legal-hold-handling, for one journey only:
 # recovering technology from a leaver (mgmt:journey/workplace-leaver-recovery, stage 4).
 #
@@ -7,9 +9,10 @@
 # the hold covers and its release, never whether the requester may ask.
 
 id: "bss:tools/operations/legal-hold-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/legal-hold-handling"
 contract: "bss:catalog/contract/legal-hold-handling"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/legal-hold-handling/check-legal-hold"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; it cites the draft code bss.undecided.legal-hold-holder-confirmation."
     purpose: "Find out whether a legal hold covers the records named."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Decided (Data Management & Security 14): each disposal checks for holds again when it takes effect, so every holder calls it; only this journey's roles are listed. The check travels on the hold-notice rows, one list of holders per team (Data Management & Security 14; open register bss-059, mgmt2-027); no cross-domain contract is written for them (contract open question 2). The leaver journey's stage order is still to be brought in line (6)."
 
   - id: "bss:operation/legal-hold-handling/propose-hold-scope"
+    proposed: true
+    proposed_note: "What a request and a scope contain is open (contract open question 5); it cites the draft code bss.not-found.record-holder-not-identified."
     purpose: "Draft what a requested legal hold covers: which kinds of record, held where."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "What a request and a scope contain, and what they record about a person, are open (contract open question 5). A departure alone is not a request: only Legal, Disputes & claims and Compliance may request a hold (Business Support domain map, \"Who may request a legal hold\"), so a departure with no such request is refused as bss.not-permitted.legal-hold-requester-not-recognised."
 
   - id: "bss:operation/legal-hold-handling/approve-hold-scope"
+    proposed: true
+    proposed_note: "Guarantee 8 is proposed in the contract; how a holder confirms is open (contract open question 3); two draft codes."
     purpose: "Approve what a legal hold covers, so that the hold is placed and each holder is told to suspend disposal."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "The notice goes to every holder on the hold-notice rows, one list of holders per team (Data Management & Security 14; open register bss-059, mgmt2-027); the outputs name the holder this journey names and Compliance for an outside fraud investigation (The Board, point 5). No cross-domain contract is written for the rows (contract open question 2). How a holder confirms is open (3). Whether more than this role's approval is needed is open (9)."
 
   - id: "bss:operation/legal-hold-handling/propose-hold-release"
+    proposed: true
+    proposed_note: "It cites the draft code bss.not-found.no-legal-hold-recorded."
     purpose: "Draft the lifting of a legal hold whose matter has ended."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "Decided (Data Management & Security 13): only the requester that placed the hold may ask to lift it. The output is the hold's scope put to the approver for release."
 
   - id: "bss:operation/legal-hold-handling/approve-hold-release"
+    proposed: true
+    proposed_note: "Guarantee 8 is proposed in the contract; two draft codes."
     purpose: "Approve the lifting of a legal hold, so that the holders are told and the records return to the retention schedule."
     kind: command
     when_to_use: >-

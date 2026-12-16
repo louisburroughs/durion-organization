@@ -1,4 +1,6 @@
-# Tool design for the capability "Research method piloting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/research-method-piloting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # approves or stops a team's research. No operation's output carries personal data.
 
 id: "tech:tools/operations/research-method-piloting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/research-method-piloting"
 contract: "tech:catalog/contract/research-method-piloting"
@@ -109,6 +112,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/research-method-piloting/record-pilot-observations"
+    proposed: true
+    proposed_note: "Precondition 3 and the consent input are proposed in part, four codes sit on proposed error rows, and contract open questions 3 and 7 are open."
     purpose: "Record what was seen of the method in use during a pilot with domain practitioners, without their personal details."
     kind: command
     when_to_use: >-
@@ -189,6 +194,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/research-method-piloting/record-pilot-result"
+    proposed: true
+    proposed_note: "Two draft undecided codes are cited, the output \"The pilot result\" is proposed in part, and its route to Adoption documentation is open (entry open question 5)."
     purpose: "Record the Practitioner research methodologist's judgement of how the piloted method worked, against the success criteria written before the pilot, as passed or not passed."
     kind: command
     when_to_use: >-
@@ -233,6 +240,8 @@ operations:
     open_note: "How the result reaches Adoption documentation is open (contract open question 5). What a pilot must show is settled: criteria written before it starts (Knowledge Engineering 8)."
 
   - id: "tech:operation/research-method-piloting/read-pilot-result"
+    proposed: true
+    proposed_note: "The contract row \"The pilot result\" is proposed in part (how the result reaches Adoption documentation)."
     purpose: "Read the recorded pilot result of a method."
     kind: query
     when_to_use: >-

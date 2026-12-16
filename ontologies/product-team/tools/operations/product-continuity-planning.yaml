@@ -1,4 +1,6 @@
-# Tool design for the capability "Product continuity planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-continuity-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # intentions is open.
 
 id: "pt:tools/operations/product-continuity-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-continuity-planning"
 contract: "pt:catalog/contract/product-continuity-planning"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-continuity-planning/propose-continuity-plan"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 5); three undecided codes."
     purpose: "Draft or bring up to date the product's continuity plan for the members to discuss."
     kind: command
     when_to_use: >-
@@ -94,6 +99,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs. The transfer plan is held here (Product Evolution 14); the Continuity steward's update between reviews stands without consensus (Product Evolution 1)."
 
   - id: "pt:operation/product-continuity-planning/record-continuity-plan-agreed"
+    proposed: true
+    proposed_note: "Open (contract open question 5); two draft codes, one of them pt.undecided.team-side-without-members."
     purpose: "Record that the members have agreed, or not agreed, the proposed continuity plan."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "Contract open question 5: no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1); when the members cannot agree at a review the earlier plan stays and the matter follows the consensus-failure route (contract open question 4; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-continuity-planning/record-vendor-failure-notice"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.continuity-plan-not-found; its output's personal-data cell is open (contract open question 3)."
     purpose: "Record a vendor failure notice against the matching vendor dependency and mark the plan as needing review."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-continuity-planning/check-continuity-coverage"
+    proposed: true
+    proposed_note: "Open (contract open question 2); two draft codes, one of them pt.undecided.continuity-plan-content."
     purpose: "Check a proposed or agreed plan for places where support of the product is not covered."
     kind: query
     when_to_use: >-
@@ -203,6 +214,8 @@ operations:
     open_note: "Contract open question 2: what a plan must cover is not defined, so what counts as uncovered is open."
 
   - id: "pt:operation/product-continuity-planning/read-continuity-plan"
+    proposed: true
+    proposed_note: "Open (contract open question 3); the draft code pt.not-found.continuity-plan-not-found."
     purpose: "Read the team's agreed continuity plan, and whether a proposal is waiting for the members' agreement."
     kind: query
     when_to_use: >-

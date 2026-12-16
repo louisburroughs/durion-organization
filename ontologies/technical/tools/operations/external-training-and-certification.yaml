@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "tech:tools/operations/external-training-and-certification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/external-training-and-certification"
 contract: "tech:catalog/contract/external-training-and-certification"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/external-training-and-certification/propose-training-arrangement"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part and guarantee 2 is proposed; two inputs are open; one draft code."
     purpose: "Propose a course or certification from a training provider for a skill in a member's development plan that mentoring and experiments do not cover."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "A paid arrangement is checked against the team's agreed budget at approval (Talent Development 8); the purchase route is decided (tech-061) and there is no separate limit: the agreed training budget line is the limit (P-82, third open register)."
 
   - id: "tech:operation/external-training-and-certification/approve-training-arrangement"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed and guarantee 3 is proposed in part; how the arrangement reaches Payables is open (contract open question 3)."
     purpose: "Approve a proposed training arrangement so that it stands as the member's arrangement."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "The Mentor approves; a paid arrangement is checked against the team's agreed budget (Talent Development 8). The purchase route is decided (tech-061: the team buys within the agreed line, no further approval; procurement advice is advice, not a gate). No separate limit: the agreed training budget line is the limit, and above it the team decides by consensus (P-82, third open register), raised as `tech.not-ready.training-outside-agreed-budget-line`. Open: how the arrangement reaches Payables (output to 'open'; contract open question 3)."
 
   - id: "tech:operation/external-training-and-certification/record-training-completion"
+    proposed: true
+    proposed_note: "Precondition 4 is proposed in part; four draft codes; a course not completed is open (contract open question 5)."
     purpose: "Note that a member completed an approved course or obtained the certification, for application in experiments."
     kind: command
     when_to_use: >-
@@ -178,6 +187,8 @@ operations:
     open_note: "The completion is kept in the Technical Team's own record (Talent Development 5). What follows a course not completed or a provider that cannot deliver is open (contract open question 5)."
 
   - id: "tech:operation/external-training-and-certification/read-training-arrangement"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and guarantee 3 is proposed in part; two draft codes."
     purpose: "Read a member's training arrangement and whether it is completed."
     kind: query
     when_to_use: >-

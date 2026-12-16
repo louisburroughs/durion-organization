@@ -1,4 +1,6 @@
-# Tool design for the capability "Innovation sharing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/innovation-sharing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Technical Team to approve anything.
 
 id: "pt:tools/operations/innovation-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/innovation-sharing"
 contract: "pt:catalog/contract/innovation-sharing"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/innovation-sharing/propose-innovation-write-up"
+    proposed: true
+    proposed_note: "Open (contract open question 3): what a write-up must contain; the draft code pt.undecided.innovation-write-up-content-undefined."
     purpose: "Draft the write-up of an innovation held in Local innovation, for handing to the Technical Team."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open question 3: what a write-up must contain. IP recording runs alongside sharing inside Durion and comes before any outside disclosure (P-65, contract guarantee 13). What the harvest covers and when it comes are settled (Product Evolution 10); a trial is optional (Experimentation & Innovation 14)."
 
   - id: "pt:operation/innovation-sharing/approve-innovation-write-up"
+    proposed: true
+    proposed_note: "Open (contract open questions 5 and 7); two draft codes."
     purpose: "Decide to hand the drafted write-up over, so that the innovation is with the Technical Team; or decline it."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "Contract open questions 5 and 7: whether the Technical Team may decline at intake, and which Technical subdomain receives it. Settled: the Innovation liaison approves alone (Product Evolution 1); the outcome and credit come back (Product Evolution 5)."
 
   - id: "pt:operation/innovation-sharing/record-innovation-outcome-and-adoption-report"
+    proposed: true
+    proposed_note: "The accepted code pt.not-found.innovation-not-found sits on an error row the contract marks proposed."
     purpose: "Record, against the innovation in Local innovation, the outcome and credit, the experiment's findings and the adoption report the Technical Team sent back."
     kind: command
     when_to_use: >-
@@ -182,6 +191,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/innovation-sharing/read-innovation-sharing"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.innovation-write-up-not-found."
     purpose: "Read the write-up of an innovation and whether it has been approved and handed over."
     kind: query
     when_to_use: >-
@@ -216,6 +227,8 @@ operations:
 
 events:
   - id: "pt:event/innovation-sharing/innovation-shared"
+    proposed: true
+    proposed_note: "The contract row \"The shared innovation\" is proposed in part: what the write-up must contain is open (open question 3)."
     direction: emits
     fact: "The shared innovation: the approved write-up of an innovation discovered in the team, in the team's own terms"
     personal_data: false

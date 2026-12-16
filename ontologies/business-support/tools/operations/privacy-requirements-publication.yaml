@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/privacy-requirements-publication.
 
 id: "bss:tools/operations/privacy-requirements-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/privacy-requirements-publication"
 contract: "bss:catalog/contract/privacy-requirements-publication"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/privacy-requirements-publication/propose-privacy-requirements"
+    proposed: true
+    proposed_note: "Three of its four inputs are Proposed rows, guarantee 2 is Proposed in part and it cites the draft code bss.undecided.privacy-jurisdictions-in-scope."
     purpose: "Draft new or changed privacy requirements from the legal requirements that privacy law places on Durion."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "The legal requirements are read from Compliance's obligations register (Legal 14); requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; for any other matter no requirement is written yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-privacy-requirements"
+    proposed: true
+    proposed_note: "The output row \"The record of the approval\" is Proposed and it cites three draft codes; destinations and what the approval covers are open (contract open questions 2 and 5)."
     purpose: "Approve proposed privacy requirements so that they are published once, for every team."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "A context-map row carries the requirements to one Product Team subdomain only; every other destination is open (contract open question 2). What the approval covers, and whether more than this role's approval is needed, is open (open question 5)."
 
   - id: "bss:operation/privacy-requirements-publication/propose-requirement-explanation"
+    proposed: true
+    proposed_note: "Three of its error rows are Proposed (two draft codes) and no context-map row carries the question (contract open question 2)."
     purpose: "Prepare, for a team or role that asked, which published privacy requirements bear on its question and why, with the offer of help to meet them."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Decided (People Enablement 4): the journey's privacy step is this explanation, on request, and the trainer's own check of a release at approval; the confirmation of privacy constraints in a new or changed method follows Marketing & Analytics Enablement 2 (guarantee 8). Requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; for any other matter no requirement is published yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-requirement-explanation"
+    proposed: true
+    proposed_note: "The output row \"The record of the approval\" is Proposed and it cites two draft codes; the hand-over of the explanation has no row."
     purpose: "Approve a proposed explanation so that it is passed to the team or role that asked, with the offer of help to meet the requirements."
     kind: command
     when_to_use: >-
@@ -202,6 +213,8 @@ operations:
     open_note: "No context-map row carries an explanation to People Enablement (contract open question 2); the receiving subdomain is the one the materials-upkeep journey names."
 
   - id: "bss:operation/privacy-requirements-publication/read-privacy-requirements"
+    proposed: true
+    proposed_note: "Both of its error rows are Proposed and guarantee 2 is Proposed in part; which roles read the requirements is open (contract open question 2)."
     purpose: "Read the published privacy requirements, or the approved explanation given for a question."
     kind: query
     when_to_use: >-

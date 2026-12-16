@@ -1,4 +1,6 @@
-# Tool design for the capability "Team work planning" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-work-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # reads the content of a TMLU or takes in the reason for an absence.
 
 id: "bss:tools/operations/team-work-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-work-planning"
 contract: "bss:catalog/contract/team-work-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-work-planning/read-work-plan"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed in part and the error row for its code bss.not-found.own-work-plan-not-found is Proposed."
     purpose: "Read the Business Support Team's current work plan."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/team-work-planning/propose-work-plan"
+    proposed: true
+    proposed_note: "Input rows 1 and 5 are Proposed in part, guarantee 5 is Proposed in part and two codes are draft (contract open question 1)."
     purpose: "Draft the team's work plan, or a revision of it, and put it forward for the team's consensus."
     kind: command
     when_to_use: >-

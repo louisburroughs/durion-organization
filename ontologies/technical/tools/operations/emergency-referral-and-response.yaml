@@ -1,4 +1,6 @@
-# Tool design for the capability "Emergency referral and response" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/emergency-referral-and-response, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # declares, leads or closes an emergency: those sit in Enterprise risk (Management Team).
 
 id: "tech:tools/operations/emergency-referral-and-response"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/emergency-referral-and-response"
 contract: "tech:catalog/contract/emergency-referral-and-response"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/emergency-referral-and-response/propose-emergency-referral"
+    proposed: true
+    proposed_note: "Precondition 1 (in part), guarantee 3 and the output row \"A drafted referral\" are proposed; it cites two draft undecided codes."
     purpose: "Draft the referral of a matter that crosses teams or cannot wait for consensus, with what is known of it."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "What kind of matter the Technical Team can refer, and the criteria, are open (contract open questions 1 and 3)."
 
   - id: "tech:operation/emergency-referral-and-response/hand-over-emergency-referral"
+    proposed: true
+    proposed_note: "Preconditions 1 (in part) and 2 and guarantee 3 are proposed; it cites three draft codes."
     purpose: "Refer to the Management Team (Enterprise risk) a matter a person in the team has judged crosses teams or cannot wait for consensus."
     kind: command
     when_to_use: >-
@@ -138,6 +145,8 @@ operations:
     open_note: "Settled (open register 2, mgmt2-046): the closure is an input from Enterprise risk (contract open question 4, closed)."
 
   - id: "tech:operation/emergency-referral-and-response/record-binding-decision-action"
+    proposed: true
+    proposed_note: "It cites the draft codes mgmt.undecided.emergency-binding-decision-scope and tech.undecided.binding-decision-needs-production-operation (contract open question 5)."
     purpose: "Record a binding emergency decision that binds the Technical Team and what the team did to carry it out."
     kind: command
     when_to_use: >-
@@ -180,6 +189,8 @@ operations:
     open_note: "What a binding decision may cover and whether it may require production operation are open (contract open question 5)."
 
   - id: "tech:operation/emergency-referral-and-response/read-emergency-referral"
+    proposed: true
+    proposed_note: "It reads the drafted state, and the output row \"A drafted referral\" is proposed in the contract."
     purpose: "Read where a referral stands: drafted, referred, declared or not declared, and which binding decisions bind the team."
     kind: query
     when_to_use: >-

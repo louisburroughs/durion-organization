@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/unresolved-issue-handover, for
 # mgmt:journey/escalated-deadlock-resolution, stage 4.
 # Kept visible: the capability is human-only, so no AI agent may call any operation. The
@@ -6,9 +8,10 @@
 # consensus facilitation and not an escalation, both of which stay the team's own.
 
 id: "bss:tools/operations/unresolved-issue-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/unresolved-issue-handover"
 contract: "bss:catalog/contract/unresolved-issue-handover"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/unresolved-issue-handover/hand-over-unresolved-issue"
+    proposed: true
+    proposed_note: "Guarantee 5 and the input row \"The agreement of the people coached\" are proposed; two draft codes are cited (contract open questions 1 to 3)."
     purpose: "Pass on to consensus facilitation that a collective issue exists which conflict coaching could not settle."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Whether the people coached must agree and what the message may name are open (contract open questions 1 and 2); where the hand-over belongs in the journey is open (contract open question 3)."
 
   - id: "bss:operation/unresolved-issue-handover/read-unresolved-issue"
+    proposed: true
+    proposed_note: "What the Consensus facilitator does on receipt is open (contract open question 4; draft code bss.undecided.unresolved-issue-handover-receipt)."
     purpose: "See that an unresolved collective issue has been passed on to consensus facilitation."
     kind: query
     when_to_use: >-

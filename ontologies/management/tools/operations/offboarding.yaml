@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/offboarding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/offboarding"
 contract: "mgmt:catalog/contract/offboarding"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/offboarding/record-departure"
+    proposed: true
+    proposed_note: "The Inputs row That the person has died is proposed: from whom a death reaches offboarding is open."
     purpose: "Record that a person is leaving, and by which way of leaving, so that offboarding starts."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs). Each team's resignation arrives under that team's cross-domain contract (events below); the Employment and separation officer receives it (R-24)."
 
   - id: "mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.separation-obligations-by-work-location; the date of final pay is open."
     purpose: "Pass the ending of a leaving person's pay and benefits to Payroll & benefits."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "The overlap with termination execution is settled (steward survey Human Resources 2: offboarding hands over final pay for every leaver); the date and what is owed by work location remain open."
 
   - id: "mgmt:operation/offboarding/request-leaver-recovery"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.leaver-signal-not-defined; when the leaver signal is given is open (contract open question 2)."
     purpose: "Give the leaver signal, asking Workplace technology & support to recover devices and close accounts."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management (steward survey Human Resources 2 and 4; conflict 1); access is revoked when the departure takes effect (conflict 2) and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). It carries the person reference and the leaving date only (fifth open register, mgmt5-009). No context-map row carries it to Workplace technology & support; the row to Governance is drawn (Strategy & Governance 8). When it is given is open, including whether before a terminated person is told (contract open question 2)."
 
   - id: "mgmt:operation/offboarding/propose-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; draft code mgmt.undecided.close-out-with-items-outstanding."
     purpose: "Prepare the close-out of a leaving person's employment for approval."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "Whether a close-out can be proposed with pay, benefits or equipment outstanding is open (contract open question 4)."
 
   - id: "mgmt:operation/offboarding/approve-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; two draft codes; contract open questions 4 and 5 are open."
     purpose: "Approve the close-out of a leaving person's employment."
     kind: command
     when_to_use: >-
@@ -224,6 +237,8 @@ operations:
     open_note: "What closing means for the employment record is open (contract open question 5). Whether the close-out may be approved while a device is still out stays open (contract open question 4). What the team is told is settled (Product Team Management 15; operation issue-departure-notice-to-team)."
 
   - id: "mgmt:operation/offboarding/decline-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; draft code mgmt.declined.close-out-not-approved."
     purpose: "Decline a proposed close-out, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -340,6 +355,8 @@ operations:
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row \"The member's resignation\" is Proposed in part: what else it holds, and any time limit in its when-available cell."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -347,6 +364,8 @@ events:
     counterpart: "pt:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
   - id: "bss:event/resignation-receipt/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row for the resignation is Proposed in part (what else it holds, and any time limit in its when-available cell), and it names no event id."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -354,6 +373,8 @@ events:
     counterpart: "bss:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
   - id: "tech:event/membership-change-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The Technical Team's side holds it proposed: the contract names no event id and what the resignation holds is open."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -383,6 +404,8 @@ events:
     operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
   # Fifth open register, mgmt5-034 and P-11: the event id is a Proposal of mgmt-shared-operations.
   - id: "mgmt:event/workplace-asset-register/overdue-device-decision-requested"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id a Proposal (fifth open register, stage 2)."
     direction: consumes
     fact: "The renewed request for a decision on an overdue device"
     personal_data: false

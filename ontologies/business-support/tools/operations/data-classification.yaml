@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/data-classification, for one journey only:
 # checking a vendor against security and privacy requirements
 # (bss:journey/vendor-security-assessment, stage 2).
@@ -8,9 +10,10 @@
 # never the team's purchase.
 
 id: "bss:tools/operations/data-classification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/data-classification"
 contract: "bss:catalog/contract/data-classification"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/data-classification/propose-classification"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; no classification scheme is recorded (contract open question 1); three draft codes."
     purpose: "Propose a classification for the data a vendor will touch, against the classification scheme."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The scheme and the route by which the data's description arrives are open (contract open questions 1 and 3)."
 
   - id: "bss:operation/data-classification/approve-classification"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; what follows a disagreement with a contributing role is open (contract open question 5); one draft code."
     purpose: "Approve a proposed classification so that it stands and is available to those who apply the controls."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "What follows a disagreement with a contributing role is open (contract open question 5)."
 
   - id: "bss:operation/data-classification/read-classification"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; it cites the draft code bss.not-ready.data-classification-not-approved."
     purpose: "Read the approved classification of the data a vendor will touch."
     kind: query
     when_to_use: >-

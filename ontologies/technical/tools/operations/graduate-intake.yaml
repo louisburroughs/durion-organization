@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Graduate intake".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/graduate-intake, to the template
@@ -6,9 +9,10 @@
 # Kept visible: no operation here hires, selects, places or assesses anybody.
 
 id: "tech:tools/operations/graduate-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/onboarding-guide
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/graduate-intake"
 contract: "tech:catalog/contract/graduate-intake"
@@ -21,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/graduate-intake/record-graduate-received"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed (what a graduate hire is, contract open question 3); two draft codes."
     purpose: "Record that a graduate hire whose placement the role holder decided and whom the Technical Team admitted by consensus (no comparison) has been received for onboarding."
     kind: command
     when_to_use: >-
@@ -67,6 +73,8 @@ operations:
     open_note: "What a graduate hire is is open (contract open question 3). The code for a graduate not admitted (`tech.not-ready.person-not-admitted-by-team`) is in the error vocabulary."
 
   - id: "tech:operation/graduate-intake/record-intake-arrangements"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed; code tech.withdrawn.person-left-during-onboarding is draft; what an intake record holds is open."
     purpose: "Record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled."
     kind: command
     when_to_use: >-
@@ -108,6 +116,8 @@ operations:
     open_note: "What an intake record holds, and which steps follow fixed rules under the secondary mode, is not recorded (entry, open question 6)."
 
   - id: "tech:operation/graduate-intake/hand-over-to-onboarding"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed; the output row \"Feedback on graduates\" is proposed and its personal-data cell is open; two draft codes."
     purpose: "Pass a received graduate hire, with the assigned guide and the scheduled initial assessment, on to onboarding."
     kind: command
     when_to_use: >-
@@ -148,6 +158,8 @@ operations:
     open_note: "Where intake ends and New-hire onboarding starts is open (contract open question 5). Feedback is given from Talent Development's facts, to a research partner only after Management agreement and a research agreement (Talent Development 11); what may be shared about a named graduate is open, so nothing about a named person is sent (contract open question 4)."
 
   - id: "tech:operation/graduate-intake/list-graduates-in-intake"
+    proposed: true
+    proposed_note: "Its input \"The graduate hire, received for intake\" is no row of the contract's tables and rests on proposed precondition 3."
     purpose: "List the graduate hires received and not yet passed on to onboarding, with what is still to be arranged for each."
     kind: query
     when_to_use: >-

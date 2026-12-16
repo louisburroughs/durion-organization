@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology rule correction method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ontology-rule-correction-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # only once the Ontology methodologist approves it.
 
 id: "tech:tools/operations/ontology-rule-correction-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ontology-rule-correction-method"
 contract: "tech:catalog/contract/ontology-rule-correction-method"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ontology-rule-correction-method/propose-method-revision"
+    proposed: true
+    proposed_note: "Precondition 4 and the shared-case input are proposed in the contract, three draft undecided codes are cited, and contract open questions 2, 3 and 4 are open."
     purpose: "Draft a revision of the method for correcting an accepted entry found wrong and tracing what was built on it, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 4: the moment a version is in force, telling customers, and shared cases."
 
   - id: "tech:operation/ontology-rule-correction-method/approve-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output \"The correction method for agents\" are proposed, the not-found code is a draft, and agents' pick-up is open (contract open question 5)."
     purpose: "Approve a drafted revision so that it becomes the correction method version offered to Product Teams."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Contract open question 5: agents' pick-up. Open question 1 settled 10 December 2026 (third open register, tech3-036): the method reaches Catalog stewardship & change control on its own row and cross-domain contract, and approval emits tech:event/ontology-rule-correction-method/method-version-approved (open question 6, Q-126)."
 
   - id: "tech:operation/ontology-rule-correction-method/decline-method-revision"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.rule-correction-method-revision-not-found sits on a proposed error row."
     purpose: "Decline a drafted revision, so that the last approved version stays the correction method."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ontology-rule-correction-method/read-method"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract (the method's outline is not agreed)."
     purpose: "Read the approved version of the correction method and what it changed."
     kind: query
     when_to_use: >-

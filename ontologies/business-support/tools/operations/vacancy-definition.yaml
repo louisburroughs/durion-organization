@@ -1,4 +1,6 @@
-# Tool design for the capability "Vacancy definition". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/vacancy-definition, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # Its result binds: no vacancy is opened until the hire fits the existing budget.
 
 id: "bss:tools/operations/vacancy-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/vacancy-definition"
 contract: "bss:catalog/contract/vacancy-definition"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/vacancy-definition/propose-role-description"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.hiring-procedures-not-defined is draft and what a role description holds is open (contract open questions 4 and 5)."
     purpose: "Draft the description of the role the team needs to fill, from the identified staffing need and the published role."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open question 5: what a role description holds beyond the published role (that the team agrees it by consensus is settled, steward survey, Team Management 4). Open question 4: the procedures are not defined."
 
   - id: "bss:operation/vacancy-definition/approve-role-description"
+    proposed: true
+    proposed_note: "The code bss.declined.role-description-not-accepted is draft."
     purpose: "Record the role description the team agreed by consensus, so that the vacancy can be asked to be opened on it."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: "Closed by the steward survey, Team Management 4: the team agrees the role description by consensus, and the membership coordinator confirms the record."
 
   - id: "bss:operation/vacancy-definition/request-vacancy-opening"
+    proposed: true
+    proposed_note: "The output row for the vacancy is Proposed in part and two codes are draft (contract open questions 1, 2 and 9)."
     purpose: "Ask for the team's vacancy to be opened under the corporate hiring procedures, on the approved role description."
     kind: command
     when_to_use: >-
@@ -184,6 +193,8 @@ operations:
     open_note: "Contract open questions 1 and 2: whether opening needs a Management Team step and of whom it is asked; no agreed message carries a Business Support vacancy. Open question 9: how the result of the budget check reaches this capability, and no error code is defined for a vacancy asked to be opened with no result known."
 
   - id: "bss:operation/vacancy-definition/read-vacancy"
+    proposed: true
+    proposed_note: "The code bss.undecided.own-vacancy-withdrawn-or-changed is draft; a withdrawn or changed vacancy has no rule (contract open question 7)."
     purpose: "Read the team's vacancy: its published role, its approved role description and whether it is opened."
     kind: query
     when_to_use: >-

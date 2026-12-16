@@ -1,4 +1,6 @@
-# Tool design for the capability "Tax planning" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/tax-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # adviser and AI assist; the Financial controller decides the plan; nothing is paid, filed or booked here.
 
 id: "mgmt:tools/operations/tax-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/tax-planning"
 contract: "mgmt:catalog/contract/tax-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/tax-planning/read-tax-plan"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; draft code mgmt.not-found.tax-plan-not-found; what a plan holds is open (contract open question 1)."
     purpose: "Read the decided tax plan: the obligations due by jurisdiction and the expected tax payments."
     kind: query
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: "What a tax plan holds is open (contract open question 1)."
 
   - id: "mgmt:operation/tax-planning/hand-over-planning-request"
+    proposed: true
+    proposed_note: "Part of precondition 2 and precondition 3 are proposed; draft code mgmt.undecided.outside-tax-firm-engagement."
     purpose: "Ask the outside adviser for advice on a tax position, with the published tax rules and the jurisdictions concerned."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "The adviser is the one outside tax firm (Finance & Investor Relations 11). How it is engaged, and how employees' places arrive, are open (contract open questions 2, 3 and 5)."
 
   - id: "mgmt:operation/tax-planning/record-adviser-advice"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 4 are proposed; draft code mgmt.provider-unavailable.tax-planning-advice-not-delivered."
     purpose: "Record the advice the outside adviser hands back on a tax position."
     kind: command
     when_to_use: >-
@@ -132,6 +141,8 @@ operations:
     open_note: "What follows when the adviser does not deliver or a date is at risk is open."
 
   - id: "mgmt:operation/tax-planning/record-tax-plan"
+    proposed: true
+    proposed_note: "Part of precondition 2, precondition 4 and guarantee 4 are proposed; draft code mgmt.undecided.tax-plan-content-and-cycle."
     purpose: "Record the tax plan the Financial controller has decided."
     kind: command
     when_to_use: >-
@@ -177,6 +188,8 @@ operations:
     open_note: "What a plan holds, whether it goes beyond the Financial controller, and how a jurisdiction reaches Compliance are open (contract open questions 1, 6 and 7)."
 
   - id: "mgmt:operation/tax-planning/hand-over-expected-tax-payments"
+    proposed: true
+    proposed_note: "Precondition 4 is proposed; draft code mgmt.undecided.expected-tax-payments-handover (contract open question 4)."
     purpose: "Pass the expected tax payments of a decided plan to Capital planning for the cash plan."
     kind: command
     when_to_use: >-

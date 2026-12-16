@@ -1,4 +1,6 @@
-# Tool design for the capability "Component advisory and withdrawal". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/component-advisory-and-withdrawal, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # release, or requires a team to act. No vendor or product is named in this file.
 
 id: "tech:tools/operations/component-advisory-and-withdrawal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/component-advisory-and-withdrawal"
 contract: "tech:catalog/contract/component-advisory-and-withdrawal"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/component-advisory-and-withdrawal/propose-component-advisory"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are Proposed in part, two codes are draft, and who confirms the fault is open (contract open questions 1 and 6)."
     purpose: "Draft an advisory for a faulty shared component, with the proposal to correct or to withdraw, for the Component maintainer to approve."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "Who confirms the fault is open (contract open question 6). Adoption counts from shipped-component records and a vulnerability's single notice is Vulnerability tracking's (Data Management & Security 6); how a correction or withdrawal is joined to it is open (contract open question 1)."
 
   - id: "tech:operation/component-advisory-and-withdrawal/approve-component-advisory"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are Proposed in part, two codes are draft, and contract open question 5 is open."
     purpose: "Approve a drafted advisory and decide whether the faulty release is to be corrected or withdrawn."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "Withdrawing the standard billing integration is open (contract open question 5). The security rating is not waited for (Data Management & Security 6)."
 
   - id: "tech:operation/component-advisory-and-withdrawal/decline-component-advisory"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part and three codes are draft."
     purpose: "Decline a drafted advisory, so that no team is sent it."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/component-advisory-and-withdrawal/issue-component-advisory"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are Proposed in part, two undecided codes are draft, and no row carries the advisory out (contract open questions 2 and 4)."
     purpose: "Send an approved advisory to every adopting team the register shows, and ask Component maintenance and release for a corrected release where correction was decided."
     kind: command
     when_to_use: >-
@@ -215,6 +226,8 @@ operations:
     open_note: "No context-map row is shown to carry the advisory to Product engineering or to Business Support, and what a team must do after it is open (contract open questions 2 and 4)."
 
   - id: "tech:operation/component-advisory-and-withdrawal/withdraw-component-release"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part, and withdrawing the standard billing integration is open (contract open question 5)."
     purpose: "Withdraw a faulty release of a shared component, so that it is available to no team for embedding."
     kind: command
     when_to_use: >-
@@ -260,6 +273,8 @@ operations:
     open_note: "Withdrawing the standard billing integration, which every product embeds, is open (contract open question 5)."
 
   - id: "tech:operation/component-advisory-and-withdrawal/read-component-advisory"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part, one code is draft, and the readers outside the Technical Team are on no context-map row (contract open question 4)."
     purpose: "Read the advisories issued for a shared component, what each decided, and which teams were sent each."
     kind: query
     when_to_use: >-

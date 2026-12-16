@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer analysis". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-analysis, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # base and decide nothing.
 
 id: "pt:tools/operations/customer-analysis"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-analysis"
 contract: "pt:catalog/contract/customer-analysis"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-analysis/record-customer-findings"
+    proposed: true
+    proposed_note: "Cites precondition 2 (Proposed); open: contract open question 2; two draft undecided codes."
     purpose: "Analyse the customer base from prepared data and record the findings on segments, acquisition and retention."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Settled: method and version recorded (Go-to-Market 8); approval before use for a decision (Go-to-Market 9). Still open: what customer data may be used, and whether a finding may name a person (contract open question 2)."
 
   - id: "pt:operation/customer-analysis/read-customer-findings"
+    proposed: true
+    proposed_note: "Cites precondition 2 (Proposed); open: contract open question 3; two draft codes."
     purpose: "Read recorded findings on the customer base."
     kind: query
     when_to_use: >-

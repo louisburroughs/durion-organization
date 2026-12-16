@@ -1,4 +1,6 @@
-# Tool design for the capability "Central revenue collection" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/central-revenue-collection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # else; a receipt that cannot be attributed is in no team's revenue.
 
 id: "mgmt:tools/operations/central-revenue-collection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/central-revenue-collection"
 contract: "mgmt:catalog/contract/central-revenue-collection"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/central-revenue-collection/record-collected-revenue"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.revenue-by-team-content-not-defined is draft; contract open question 2 is open."
     purpose: "Record a payment collected through the standard billing service and attribute it to the team that earned it."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "A receipt that cannot be attributed waits in a suspense account (Finance & Investor Relations 7); at a wind-down, 12 months, then returned to the payer if known, otherwise as unclaimed-property law requires (P-38, draft); record-suspense-money-return does that (fourth open register, mgmt4-005). The code that says so is to be added (knock-on notes). Whether refunds, credits, chargebacks and sales tax are taken out before attribution is open (contract open question 2)."
 
   - id: "mgmt:operation/central-revenue-collection/hand-over-revenue-by-team"
+    proposed: true
+    proposed_note: "Two undecided codes are draft; how revenue passes to the finance system is open (contract open question 3)."
     purpose: "Pass revenue by team on to Accounting & financial reporting, to be recorded in each team's books."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "How revenue passes from the billing service to the separate finance system is not covered by any capability (contract open question 3)."
 
   - id: "mgmt:operation/central-revenue-collection/hand-over-cash-receipts"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.cash-receipts-content-not-defined is draft; what cash receipts contain is open."
     purpose: "Supply the cash collected centrally to Capital planning as cash receipts."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
     open_note: "What cash receipts contain and how often they are supplied are open (contract open question 2)."
 
   - id: "mgmt:operation/central-revenue-collection/read-collected-revenue"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.collected-revenue-not-found is draft; whether a Product Team role may read is open."
     purpose: "Read what has been collected and attributed for a product."
     kind: query
     when_to_use: >-
@@ -170,6 +181,8 @@ operations:
     open_note: "Whether a Product Team role may read the revenue collected for its own product has no context-map row behind it (contract open question 4); no Product Team role is a caller."
 
   - id: "mgmt:operation/central-revenue-collection/record-suspense-money-return"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.unclaimed-property-state-not-known is draft; the 12-month period (P-38) needs evidence and state law is not researched."
     purpose: "After 12 months in the suspense account at a product's wind-down, return unmatched money to the payer if known, or hold it for handling as unclaimed-property law requires."
     kind: command
     when_to_use: >-

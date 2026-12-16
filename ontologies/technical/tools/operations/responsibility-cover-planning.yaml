@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility cover planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/responsibility-cover-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a leave, holds the reason for an absence or grants access to an account.
 
 id: "tech:tools/operations/responsibility-cover-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/responsibility-cover-planning"
 contract: "tech:catalog/contract/responsibility-cover-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/responsibility-cover-planning/list-single-holder-dependencies"
+    proposed: true
+    proposed_note: "The input row \"Tool and sandbox access held by one member\" is proposed; how far the rule on TMLU content (C-04) reaches is open."
     purpose: "List the responsibilities, knowledge and tool or sandbox access that only one Technical Team member holds."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "The source of the view of tool and sandbox access is open (contract open question 2). How far the rule that no AI agent reads the content of a TMLU (C-04) reaches for this operation is open (approval round 7)."
 
   - id: "tech:operation/responsibility-cover-planning/propose-cover-arrangement"
+    proposed: true
+    proposed_note: "It cites the draft codes tech.undecided.long-absence-not-defined and tech.undecided.absence-notice-route."
     purpose: "Propose which member could cover a single-holder dependency, or an absent member's responsibilities."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "What counts as a long absence and how its notice reaches the team are open (contract open questions 1 and 4)."
 
   - id: "tech:operation/responsibility-cover-planning/approve-cover-arrangement"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-ready.cover-not-agreed."
     purpose: "Record a proposed cover arrangement the covering member has agreed to; that agreement is the approval."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/responsibility-cover-planning/record-cover-gap"
+    proposed: true
+    proposed_note: "Open: what makes a cover gap one that needs a new member (contract open questions 5 and 6)."
     purpose: "Record a dependency no present member can cover and pass it on as a cover gap that needs a new member."
     kind: command
     when_to_use: >-
@@ -190,6 +201,8 @@ operations:
   # Fourth open register, tech4-024 (11 December 2026): the Technical side of the two-way row
   # Responsibilities & TMLUs <-> Workplace technology & support (mgmt3-041), as pt4-039 did for the Product Team.
   - id: "tech:operation/responsibility-cover-planning/request-emergency-access"
+    proposed: true
+    proposed_note: "It cites mgmt.not-found.critical-account-not-registered on an error row the contract between domains marks proposed; the request event id is a Proposal (mgmt5-071)."
     purpose: "Ask Workplace technology & support to use emergency (break-glass) access to a critical account whose holder is unavailable."
     kind: command
     when_to_use: >-
@@ -241,6 +254,8 @@ operations:
   # Fifth open register, mgmt5-008 and mgmt5-071: the record of a use comes back. Operation named by
   # tech-team-management (a Proposal), mirroring Business Support's and the Product Team's.
   - id: "tech:operation/responsibility-cover-planning/record-emergency-access-use"
+    proposed: true
+    proposed_note: "The contract between domains marks this consuming operation a Proposal (mgmt5-008); its caller is named by no source."
     purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
     kind: command
     when_to_use: >-
@@ -279,6 +294,8 @@ operations:
 
 events:
   - id: "tech:event/responsibility-cover-planning/emergency-access-requested"
+    proposed: true
+    proposed_note: "The contract between domains carries this event id only as a proposed part (mgmt5-071)."
     direction: emits
     fact: "The request to use emergency access"
     personal_data: true

@@ -1,4 +1,6 @@
-# Tool design for the capability "Market and competitor analysis". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/market-and-competitor-analysis, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # nothing. No operation here sets a positioning or a price, or authorizes a venture.
 
 id: "pt:tools/operations/market-and-competitor-analysis"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/market-and-competitor-analysis"
 contract: "pt:catalog/contract/market-and-competitor-analysis"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/market-and-competitor-analysis/propose-market-study"
+    proposed: true
+    proposed_note: "Open: contract open questions 2 to 6; two draft undecided codes."
     purpose: "Prepare a market study for a market question: the market, its size and the competing or substitute products."
     kind: command
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "Settled: method and version recorded (Go-to-Market 8); approval by the Business analyst role before use (Go-to-Market 9). Settled: Marketing studies a new product idea's market, used where it exists and not a condition (Product Evolution 9). Still open, contract open questions 1 to 6: the context-map row to New product & ontology proposals, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
 
   - id: "pt:operation/market-and-competitor-analysis/approve-market-study"
+    proposed: true
+    proposed_note: "Open: whether the team agrees a study by consensus and when a study is too old (contract open question 7)."
     purpose: "Approve a prepared market study, after checking it, so that it can inform positioning and pricing."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Contract open question 7: whether the team agrees a study by consensus, and when an approved study is too old to rely on."
 
   - id: "pt:operation/market-and-competitor-analysis/read-market-study"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.market-study-not-found; nothing else."
     purpose: "Read the market study for a market question and whether it is approved."
     kind: query
     when_to_use: >-

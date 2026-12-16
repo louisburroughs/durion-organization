@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/risk-insight-sharing.
 id: "mgmt:tools/operations/risk-insight-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/risk-insight-sharing"
 contract: "mgmt:catalog/contract/risk-insight-sharing"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/risk-insight-sharing/issue-risk-insight"
+    proposed: true
+    proposed_note: "Precondition 2 and the input row The limits of sharing are Proposed; open (contract open questions 2, 4 and 6); four draft codes."
     purpose: "Share with a domain or team that reported risk the part of the enterprise risk picture that concerns it."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Insight goes back to every reporter over its own row (steward survey Risk & Compliance 6); every periodic reporter's row now carries 'risk insight back', the Management Team's own Project management row included, and the Product Teams' separate delivery-risk row is removed (second confirmation cycle, Q-047, Q-078 and Q-083), so mgmt.undecided.risk-insight-link-not-agreed is no longer raised here. The insight goes as the event risk-insight-issued (fourth open register, mgmt4-041). No limits are set, so sharing still stops on those (contract open question 2). The recipient and the review are open (open questions 4 and 6)."
 
   - id: "mgmt:operation/risk-insight-sharing/read-risk-insight"
+    proposed: true
+    proposed_note: "Open, and the output row Risk insight is Proposed in part: the receiving role (contract open questions 1 and 4)."
     purpose: "Read the risk insight that was shared with a domain or team."
     kind: query
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Which role reads insight in each domain or team is not recorded; only the Enterprise risk officer is listed until the links and recipients are agreed (contract open questions 1 and 4)."
 
   - id: "mgmt:operation/risk-insight-sharing/list-insight-awaiting-review"
+    proposed: true
+    proposed_note: "Open (contract open question 6); draft code risk-insight-review-not-defined."
     purpose: "List the insight that was shared and has not yet been reviewed by the Enterprise risk officer."
     kind: query
     when_to_use: >-

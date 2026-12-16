@@ -1,4 +1,6 @@
-# Tool design for the capability "Secure coding". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/secure-coding, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # or decides an exception to an approved standard.
 
 id: "pt:tools/operations/secure-coding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/secure-coding"
 contract: "pt:catalog/contract/secure-coding"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/secure-coding/propose-security-change"
+    proposed: true
+    proposed_note: "The input row for rated security-test findings is proposed and contract open question 5 is open."
     purpose: "Draft a change to the product that meets a published security policy or an approved standard, or hardens the product after a security incident."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open question 5: how rated security-test findings reach Product engineering."
 
   - id: "pt:operation/secure-coding/check-security-change"
+    proposed: true
+    proposed_note: "No policy content or approved standard is written (contract open questions 2 and 4) and two undecided codes are draft."
     purpose: "Check a drafted security change against the published security policies and the approved standards."
     kind: query
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "Contract open questions 2 and 4: no policy content or approved standard is written, and the status of security standards is undecided. Interim exceptions to a security policy are asked of Security policy & risk (Data Management & Security 11; contract open question 3)."
 
   - id: "pt:operation/secure-coding/approve-security-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.security-change-not-found is draft."
     purpose: "Approve a drafted security change, so that it is passed to DevOps as a release."
     kind: command
     when_to_use: >-
@@ -184,6 +193,8 @@ operations:
     open_note: "Settled 7 December 2026 (Product Development 2): while the incident is open, Security operations & incident response confirms a hardening before release."
 
   - id: "pt:operation/secure-coding/decline-security-change"
+    proposed: true
+    proposed_note: "The codes pt.declined.security-change-not-accepted and pt.not-found.security-change-not-found are draft."
     purpose: "Decline a drafted security change, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -220,6 +231,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/secure-coding/read-security-changes"
+    proposed: true
+    proposed_note: "The code pt.not-found.security-change-not-found is draft."
     purpose: "Read the drafted, approved and declined security changes for the product, with their check results."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Credit and refund advice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/credit-and-refund-advice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # or decision.
 
 id: "bss:tools/operations/credit-and-refund-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-credit-financial-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/credit-and-refund-advice"
 contract: "bss:catalog/contract/credit-and-refund-advice"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/credit-and-refund-advice/issue-financial-effect-advice"
+    proposed: true
+    proposed_note: "Cites two draft codes, uses the Proposed rows The team's budget and Record of the advice, and the cap has no dollar amount until the first operating budget (P-03)."
     purpose: "Give a team advice on what a service credit or refund it is considering or has promised does to its costs, product P&L and profit participation."
     kind: command
     when_to_use: >-
@@ -106,6 +111,8 @@ operations:
     open_note: "Contract open question 2: whether the review comes before or after the team receives the advice is not decided; open question 5: publication of the limit and the dollar amount of its cap. Decided 11 December 2026 (fourth open register): one month's fees (P-17), the cap as a rule (P-03), the 12-month history stated by the team (bss4-045). Decided earlier: the effect on profit participation runs through the P&L (third open register, P-20); the limit and its measure (P-31, P-64); what it supplies to the team's budget tracking is nothing (survey decision, Product Team Finance 10); without product results partial advice goes out (Q-090); above the team pricing limit the advice states the effect and that it is above the limit, and the team's request goes to Governance, never from here (Q-093; Go-to-Market 7). Second confirmation cycle, 10 December 2026."
 
   - id: "bss:operation/credit-and-refund-advice/read-financial-effect-advice"
+    proposed: true
+    proposed_note: "Cites the draft code bss.not-found.no-financial-effect-advice-given and reads a record that is a Proposed row (contract open question 8)."
     purpose: "Read the advice given on the financial effect of a service credit or refund."
     kind: query
     when_to_use: >-
@@ -141,6 +148,8 @@ operations:
     open_note: "Whether and where the advice is recorded is open (contract open question 8), and which roles may read advice on another team's credit or refund is not recorded; the roles listed are those the graph names."
 
   - id: "bss:operation/credit-and-refund-advice/list-financial-effect-advice"
+    proposed: true
+    proposed_note: "Both its codes are draft and the review afterwards is open (contract open question 2)."
     purpose: "List the advice given on the financial effect of service credits and refunds, for the review afterwards."
     kind: query
     when_to_use: >-
@@ -176,6 +185,8 @@ operations:
 
 events:
   - id: "bss:event/credit-and-refund-advice/financial-effect-advice"
+    proposed: true
+    proposed_note: "The Exposed row Advice on the financial effect is Proposed in part in its when cell (the service level is open)."
     direction: emits
     fact: "Advice on the financial effect of a service credit or refund the team is considering or has promised"
     personal_data: true

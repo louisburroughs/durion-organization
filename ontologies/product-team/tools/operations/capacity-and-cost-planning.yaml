@@ -1,4 +1,6 @@
-# Tool design for the capability "Capacity and cost planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/capacity-and-cost-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # the operating budget, buys capacity from a provider or changes production.
 
 id: "pt:tools/operations/capacity-and-cost-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/capacity-and-cost-planning"
 contract: "pt:catalog/contract/capacity-and-cost-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/capacity-and-cost-planning/propose-capacity-plan"
+    proposed: true
+    proposed_note: "The input row \"Usage trends\" and part of guarantee 2 are proposed, the code pt.undecided.capacity-plan-periods-undefined is draft, and the periods a plan covers are open (open questions 2 and 5)."
     purpose: "Draft a forecast of production load, the infrastructure capacity to meet it and the forecast of what that capacity costs."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Contract open questions 2 and 5: the periods a plan covers, what it must contain, and usage trends, which no context-map row carries."
 
   - id: "pt:operation/capacity-and-cost-planning/approve-capacity-plan"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed, the code pt.not-found.capacity-plan-not-found is draft, and what happens to the earlier approved plan is open (open question 4)."
     purpose: "Approve the drafted capacity plan and its cost forecast so that they are the product's capacity plan and its production and infrastructure cost forecast."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "The cost forecast goes to Revenue and cost forecasting on the context-map row 'Capacity cost' (Finance 6); no cross-domain contract is written for that row. Contract open question 4: what happens to the earlier approved plan. Question 1 is settled (Finance 7): the plan stands on this approval and commits no spend until the agreed budget holds it."
 
   - id: "pt:operation/capacity-and-cost-planning/decline-capacity-plan"
+    proposed: true
+    proposed_note: "The decline part of guarantee 2 is proposed, and the codes pt.declined.capacity-plan-not-accepted and pt.not-found.capacity-plan-not-found are draft."
     purpose: "Decline the drafted capacity plan so that it does not stand."
     kind: command
     when_to_use: >-
@@ -158,6 +167,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/capacity-and-cost-planning/read-capacity-plan"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed, the codes pt.not-found.capacity-plan-not-found and pt.undecided.capacity-plan-periods-undefined are draft, and the periods are open (open question 2)."
     purpose: "Read the product's capacity plan, its load forecast and its production and infrastructure cost forecast, and whether they are approved."
     kind: query
     when_to_use: >-

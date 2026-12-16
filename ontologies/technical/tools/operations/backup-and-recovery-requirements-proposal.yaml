@@ -1,4 +1,6 @@
-# Tool design for the capability "Backup and recovery requirements proposal". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/backup-and-recovery-requirements-proposal, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # corporate continuity plan; the requirements are drafted in Backup and recovery practice (tech2-030).
 
 id: "tech:tools/operations/backup-and-recovery-requirements-proposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/backup-and-recovery-requirements-proposal"
 contract: "tech:catalog/contract/backup-and-recovery-requirements-proposal"
@@ -31,6 +34,8 @@ operations:
 # (permissions.yaml and access-capabilities.yaml are assembled by generate_tools.py).
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed, two undecided codes are draft, and contract open questions 1 and 4 are open."
     purpose: "Approve drafted backup and recovery requirements as the Technical Team's proposal and submit them to Standards."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Contract open questions 1 and 4: testable form, content. Resubmission after a return is settled (tech3-046, third open register): a new version answering each of Standards' recorded reasons, no limit. Open question 5 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output \"Drafted backup and recovery requirements, declined\" are Proposed, and one code is draft."
     purpose: "Decline drafted backup and recovery requirements, so that nothing is submitted to Standards."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal"
+    proposed: true
+    proposed_note: "By when Standards decides is open, and the error row for tech.not-found.standard-proposal-not-found is Proposed."
     purpose: "Read submitted backup and recovery requirements and the decision Standards returned on them."
     kind: query
     when_to_use: >-
@@ -158,6 +167,8 @@ operations:
 
 events:
   - id: "tech:event/backup-and-recovery-requirements-proposal/backup-and-recovery-requirements-proposed"
+    proposed: true
+    proposed_note: "The Exposed row is Proposed in part: what the requirements hold is open (open question 2 of the contract between domains)."
     direction: emits
     fact: "Proposed backup and recovery requirements"
     personal_data: false

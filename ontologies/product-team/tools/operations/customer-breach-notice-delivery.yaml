@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer breach notice delivery". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-breach-notice-delivery, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # each delivery is recorded and reported back to Privacy & data protection.
 
 id: "pt:tools/operations/customer-breach-notice-delivery"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-breach-notice-delivery"
 contract: "pt:catalog/contract/customer-breach-notice-delivery"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-breach-notice-delivery/issue-breach-notice"
+    proposed: true
+    proposed_note: "The code pt.not-ready.breach-notice-row-not-recorded is draft, on a proposed error row; who tells individuals and the governing law are evidence still needed (contract open questions 1 and 2, pt2-020)."
     purpose: "Deliver the approved breach notice, unchanged, in writing to each affected customer's recorded notice contact and post the same text to the customer's open support channel; record each delivery and report it to Privacy & data protection."
     kind: command
     when_to_use: >-

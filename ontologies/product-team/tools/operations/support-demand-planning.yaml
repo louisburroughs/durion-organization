@@ -1,4 +1,6 @@
-# Tool design for the capability "Support demand planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-demand-planning, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # management or comes from Business analytics while no context-map row carries it.
 
 id: "pt:tools/operations/support-demand-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-demand-planning"
 contract: "pt:catalog/contract/support-demand-planning"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/support-demand-planning/record-forecast"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part and three codes are draft (contract open questions 1, 4 and 5)."
     purpose: "Forecast the volume of support requests for a period and record the forecast."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Forecast periods, analysis from Business analytics and the reviewing role are open (contract open questions 1, 4 and 5)."
 
   - id: "pt:operation/support-demand-planning/record-comparison"
+    proposed: true
+    proposed_note: "Both codes are draft."
     purpose: "Compare actual support request volume with the forecast for a period that has passed, and record the comparison."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/support-demand-planning/record-effort-needed"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, guarantee 1 in part and four codes are draft (contract open questions 2, 3 and 5)."
     purpose: "Work out from the forecast the support effort needed and record it for the team's review."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: "How volume becomes effort, the hand-over to Project management and the review are open (contract open questions 2, 3 and 5)."
 
   - id: "pt:operation/support-demand-planning/list-forecasts"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-demand-forecast-not-found is draft and no row carries the read to the Work coordinator (contract open question 3)."
     purpose: "List the recorded forecasts, comparisons and effort needed, by period."
     kind: query
     when_to_use: >-

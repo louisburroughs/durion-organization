@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/reserved-authority-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/reserved-authority-definition"
 contract: "mgmt:catalog/contract/reserved-authority-definition"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/reserved-authority-definition/propose-definition-change"
+    proposed: true
+    proposed_note: "Its output, \"The drafted definition, awaiting agreement\", is no row of the contract's Outputs."
     purpose: "Draft the reserved and delegated decision rights, or a change to them, for people to agree."
     kind: command
     when_to_use: >-
@@ -49,6 +54,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/reserved-authority-definition/publish-definition"
+    proposed: true
+    proposed_note: "The output row \"The definition in force\" is Proposed in part (each team's Consensus decisions and escalation); contract open question 2 is open."
     purpose: "Bring an agreed definition of reserved and delegated decision rights into force."
     kind: command
     when_to_use: >-
@@ -93,6 +100,8 @@ operations:
     open_note: "Who agrees is settled (Strategy & Governance 1); no context-map row carries the definition to a team (contract open question 2)."
 
   - id: "mgmt:operation/reserved-authority-definition/read-definition"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part and the code reserved-authority-definition-not-in-force is Proposed."
     purpose: "Read the definition of reserved and delegated decision rights in force."
     kind: query
     when_to_use: >-
@@ -123,6 +132,8 @@ operations:
     open_note: "Which roles in the other teams read the definition is for their domain agents."
 
   - id: "mgmt:operation/reserved-authority-definition/check-matter"
+    proposed: true
+    proposed_note: "Part of precondition 2, the From of the input row \"A matter a team asks about\" and the code reserved-authority-definition-not-in-force are Proposed."
     purpose: "Say whether a kind of decision is reserved to the Management Team or delegated to the team."
     kind: query
     when_to_use: >-

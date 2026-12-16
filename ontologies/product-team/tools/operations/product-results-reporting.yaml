@@ -1,4 +1,6 @@
-# Tool design for the capability "Product results reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/product-results-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # funding request to Product portfolio management: Finance 9).
 
 id: "pt:tools/operations/product-results-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-results-reporting"
 contract: "pt:catalog/contract/product-results-reporting"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-results-reporting/propose-product-results-report"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 7); the draft code pt.undecided.product-results-content-undefined."
     purpose: "Draft the product results report from the product's figures and the usage and results analysis."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 7: which results a report holds and for which period, where the figures come from, and whether the analysis can identify a customer or a person."
 
   - id: "pt:operation/product-results-reporting/approve-product-results-report"
+    proposed: true
+    proposed_note: "Open (contract open question 4); the draft code pt.not-found.product-results-report-not-found."
     purpose: "Approve the drafted product results report so that it may be handed to the Management Team."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Contract open question 4: whether the team must also agree the report by consensus before it is handed over."
 
   - id: "pt:operation/product-results-reporting/decline-product-results-report"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.product-results-report-not-found."
     purpose: "Decline the drafted product results report so that it does not stand."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-results-reporting/hand-over-product-results-report"
+    proposed: true
+    proposed_note: "Open (contract open question 4); the draft code pt.not-found.product-results-report-not-found."
     purpose: "Hand the approved product results report to Product portfolio management."
     kind: command
     when_to_use: >-
@@ -194,6 +205,8 @@ operations:
     open_note: "Contract open question 4: whether the team must agree the report by consensus is not recorded. A request for funding beyond the team's budget is not sent here (Finance 9)."
 
   - id: "pt:operation/product-results-reporting/record-portfolio-decisions-received"
+    proposed: true
+    proposed_note: "Open (contract open questions 5 and 7); the draft code pt.undecided.portfolio-decision-contested-by-team."
     purpose: "Record the portfolio decisions, funding and capacity the Management Team has passed to the team, as they were received."
     kind: command
     when_to_use: >-
@@ -235,6 +248,8 @@ operations:
     open_note: "Contract open questions 5 and 7: what the team may do about a portfolio decision, and what the capacity received contains."
 
   - id: "pt:operation/product-results-reporting/read-product-results-exchange"
+    proposed: true
+    proposed_note: "Open (contract open question 3): the third output's destination is open; three draft codes."
     purpose: "Read the product results report and whether it is approved and handed over, and the portfolio decisions, funding and capacity received."
     kind: query
     when_to_use: >-
@@ -280,6 +295,8 @@ operations:
 
 events:
   - id: "pt:event/product-results-reporting/product-results-reported"
+    proposed: true
+    proposed_note: "The contract row \"The product results report\" is proposed in part: which other results, for which period and how often (open question 3)."
     direction: emits
     fact: "The product results report: a product's results, as the Roadmap steward approved them"
     personal_data: false

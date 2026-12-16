@@ -1,4 +1,6 @@
-# Tool design for the capability "Knowledge graph and catalog method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/knowledge-graph-and-catalog-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # methodologist approves it.
 
 id: "tech:tools/operations/knowledge-graph-and-catalog-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/knowledge-graph-and-catalog-method"
 contract: "tech:catalog/contract/knowledge-graph-and-catalog-method"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/knowledge-graph-and-catalog-method/propose-method-revision"
+    proposed: true
+    proposed_note: "Preconditions 3 and 4 are proposed, guarantee 1 in part, two draft codes are cited, and the graph types and quality criteria are open (contract open questions 1 and 2)."
     purpose: "Draft a revision of the method for moving agreed meaning into the knowledge graph and the catalog, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 1 and 2: product graph types and quality criteria."
 
   - id: "tech:operation/knowledge-graph-and-catalog-method/approve-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed, guarantee 1 in part, and one draft code is cited; that the Ontology methodologist approves is decided (precondition 1)."
     purpose: "Approve a drafted revision so that it becomes the method version offered to Product Teams."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/knowledge-graph-and-catalog-method/decline-method-revision"
+    proposed: true
+    proposed_note: "It relies on the proposed part of guarantee 1 and cites two draft codes."
     purpose: "Decline a drafted revision, so that the last approved version stays the method."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/knowledge-graph-and-catalog-method/read-method"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed, guarantee 1 in part, and two draft codes are cited."
     purpose: "Read the approved version of the method and what it changed."
     kind: query
     when_to_use: >-

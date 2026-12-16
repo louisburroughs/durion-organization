@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/non-hire-record-disposal.
 
 id: "bss:tools/operations/non-hire-record-disposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/non-hire-record-disposal"
 contract: "bss:catalog/contract/non-hire-record-disposal"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/non-hire-record-disposal/record-end-of-hiring"
+    proposed: true
+    proposed_note: "Open: what counts as a non-hire record is not defined (contract open question 4)."
     purpose: "Record that a team's hiring has ended, so the records of candidates who were not hired fall under the retention schedule."
     kind: command
     when_to_use: >-
@@ -95,6 +100,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/non-hire-record-disposal/dispose-non-hire-records"
+    proposed: true
+    proposed_note: "The output \"Evidence of disposal\" is a Proposed row of the contract; whether law requires another period is evidence still owed (bss3-089)."
     purpose: "Dispose of the non-hire records Candidate screening support holds once the retention period has passed, and produce evidence of the disposal."
     kind: command
     when_to_use: >-

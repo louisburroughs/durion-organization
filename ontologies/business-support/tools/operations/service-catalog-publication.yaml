@@ -1,4 +1,6 @@
-# Tool design for the capability "Service catalog publication". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-catalog-publication, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # charge to a team, or makes a listing a condition of anything.
 
 id: "bss:tools/operations/service-catalog-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-catalog-publication"
 contract: "bss:catalog/contract/service-catalog-publication"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-catalog-publication/propose-catalog-change"
+    proposed: true
+    proposed_note: "The input rows \"Usage evidence\" and \"The service level for the service\" are proposed in the contract; the approver rests on the mode."
     purpose: "Draft a change to a catalog listing, for the Service catalog owner to approve."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Contract open question 1: the Technical party is settled (tech:subdomain/packaging-dissemination through tech:capability/technical-service-offering; open-register-2 bss2-056), but no cross-domain contract is written for the Technical Team's service catalog row."
 
   - id: "bss:operation/service-catalog-publication/approve-catalog-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and two codes are draft; contract open questions 2 to 4."
     purpose: "Approve a drafted catalog change so that it is published in the one service catalog."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 4: where the catalog lands in the Management Team, what happens when a change is declined, and how teams are told of a change are not decided."
 
   - id: "bss:operation/service-catalog-publication/read-service-catalog"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and the code for a change not approved is draft."
     purpose: "Read the published service catalog: the services listed and how to request each."
     kind: query
     when_to_use: >-

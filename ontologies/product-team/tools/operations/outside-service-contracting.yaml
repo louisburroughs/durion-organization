@@ -1,4 +1,6 @@
-# Tool design for the capability "Outside service contracting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/outside-service-contracting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -6,9 +8,10 @@
 # Kept visible: no operation here signs a contract or binds the corporation.
 
 id: "pt:tools/operations/outside-service-contracting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/outside-service-contracting"
 contract: "pt:catalog/contract/outside-service-contracting"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/outside-service-contracting/request-contract"
+    proposed: true
+    proposed_note: "Open; the destination of the Outputs row \"The request for a contract\" is Proposed; cites draft code pt.undecided.vendor-contract-handover-not-agreed."
     purpose: "Ask the Business Support Team for a contract with an outside service provider, giving the deal facts."
     kind: command
     when_to_use: >-
@@ -125,6 +130,8 @@ operations:
     open_note: "Added by the fourth open register (bss4-029): the request and the vendor's evidence travel as one event, consumed in Business Support's Vendor security requirements."
 
   - id: "pt:operation/outside-service-contracting/record-agreed-terms"
+    proposed: true
+    proposed_note: "Open; whether accepting the terms needs consensus is open (contract open question 5); cites draft code pt.undecided.vendor-contract-handover-not-agreed."
     purpose: "Record that terms are agreed with the outside service provider, and that nothing is signed."
     kind: command
     when_to_use: >-
@@ -165,6 +172,8 @@ operations:
     open_note: "Contract open question 5: whether accepting the agreed terms needs the team's consensus."
 
   - id: "pt:operation/outside-service-contracting/check-signature-limit"
+    proposed: true
+    proposed_note: "Open; cites draft code bss.undecided.delegated-limit-values, a figure still to be set (contract open question 4)."
     purpose: "Check whether the agreed contract is within or above the published delegated signature limit."
     kind: query
     when_to_use: >-
@@ -204,6 +213,8 @@ operations:
     open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own. A renegotiated contract or signed amendment that changes price, term, scope or terms is checked again, as a new contract, on its new total value and term (contract precondition 5; fourth open register, pt4-054)."
 
   - id: "pt:operation/outside-service-contracting/hand-over-contract-for-signature"
+    proposed: true
+    proposed_note: "Open; cites draft codes bss.undecided.delegated-limit-values and pt.undecided.vendor-contract-handover-not-agreed (contract open question 3)."
     purpose: "Pass the agreed contract on for signature: under the delegated authority within the limit, to the Management Team above it."
     kind: command
     when_to_use: >-
@@ -277,6 +288,8 @@ operations:
 
 events:
   - id: "pt:event/outside-service-contracting/vendor-check-requested"
+    proposed: true
+    proposed_note: "The contract between domains marks the event that carries the request as Proposed (a draft name)."
     direction: emits
     fact: "The team's request for a vendor security check: which vendor, for what purchase or renewal, with the vendor's evidence"
     personal_data: false
@@ -284,6 +297,8 @@ events:
     counterpart: "bss:subdomain/security-policy-risk"
     operation: "pt:operation/outside-service-contracting/request-vendor-check"
   - id: "bss:event/vendor-selection-guidance/vendor-selection-guidance"
+    proposed: true
+    proposed_note: "The contract between domains carries vendor advice only in a Proposed row (B19, open)."
     direction: consumes
     fact: "Guidance on the criteria and steps for the team's choice of vendor, as advice"
     personal_data: false

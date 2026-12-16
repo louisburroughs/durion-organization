@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU negotiation" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tmlu-negotiation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # and none agrees or records the TMLU itself.
 
 id: "tech:tools/operations/tmlu-negotiation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tmlu-negotiation"
 contract: "tech:catalog/contract/tmlu-negotiation"
@@ -61,6 +64,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-opened"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; it cites the draft code tech.not-permitted.tmlu-negotiation-by-ai-agent."
     purpose: "Record that the negotiation of a member's TMLU has been opened between the member and the team."
     kind: command
     when_to_use: >-
@@ -112,6 +117,8 @@ operations:
     open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched raises the reused codes of Mentoring & skill growth (open register 2, tech2-034)."
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; it cites the same draft code; what the TMLU procedures require is open (contract open question 4)."
     purpose: "Record that the member and the team have negotiated the member's commitments, ready for the agreement of the member and the affected colleagues."
     kind: command
     when_to_use: >-

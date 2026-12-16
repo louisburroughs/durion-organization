@@ -1,10 +1,13 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/joiner-and-leaver-setup.
 # Scope: the joiner side (journey mgmt:journey/new-hire-employment, stage 8), and of the leaver side the request to revoke access and the closing of accounts (Shared Operations 14; The Board, C-23).
 id: "mgmt:tools/operations/joiner-and-leaver-setup"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-23).
 
 capability: "mgmt:capability/joiner-and-leaver-setup"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-signal"
+    proposed: true
+    proposed_note: "Open (contract open question 1: what the signal carries); mgmt.undecided.joiner-signal-not-defined is draft."
     purpose: "Record that Talent acquisition has signalled a new employee to equip, and start the joiner setup."
     kind: command
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "The joiner signal goes on signing (Human Resources 6). What it carries is open (contract open question 1), and no context-map row carries it (open question 3)."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/request-joiner-access"
+    proposed: true
+    proposed_note: "Open: what the request says about the access needed is a Proposed part of its output row; one code is draft."
     purpose: "Ask Identity & access management for the access a new employee needs."
     kind: command
     when_to_use: >-
@@ -90,6 +97,8 @@ operations:
     open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Only payroll, finance or billing access needs an approval: the owning function's role approves, and Identity & access management checks and grants it as a separate step (Shared Operations 13; The Board, R-16, K-08). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-equipped"
+    proposed: true
+    proposed_note: "Open (contract open question 4); the output \"That the new employee is equipped\" is Proposed and two codes are draft."
     purpose: "Record that the new employee has a working device, the company software and the accounts, all within the policies."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: "Settled by Shared Operations 13 (contract, guarantee 5): the need names the licence, never the joiner."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/request-leaver-access-revocation"
+    proposed: true
+    proposed_note: "Open (contract open question 6): which subdomain signals a move or a hire not going ahead is a Proposed part of that input row."
     purpose: "On a departure, a move between teams or a hire that does not go ahead, ask for the person's access to be revoked (for a leaver, at once), put any account only the leaver held into break-glass custody, and hold closing, releasing and wiping until the legal hold check clears."
     kind: command
     when_to_use: >-
@@ -261,6 +272,8 @@ operations:
     open_note: "Added by open register 2 (mgmt2-051) from guarantees 6 and 11. Closing a leaver's account counts as irreversible, so the Workplace technology administrator approves before it takes effect (The Board, C-23, 10 December 2026; Shared Operations 15). Recovering a leaver's device sits in Device provisioning and lifecycle (record-device-recovery, C-20); wiping and disposal in Equipment disposal."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
+    proposed: true
+    proposed_note: "Cites the draft code mgmt.not-ready.access-not-granted, and its output is not a row of the contract."
     purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."
     kind: query
     when_to_use: >-

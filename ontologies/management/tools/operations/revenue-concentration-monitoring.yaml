@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/revenue-concentration-monitoring.
 id: "mgmt:tools/operations/revenue-concentration-monitoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/revenue-concentration-monitoring"
 contract: "mgmt:catalog/contract/revenue-concentration-monitoring"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-thresholds"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; open (contract open question 1); the thresholds are figures still to be set."
     purpose: "Record the thresholds and rules revenue concentration is measured against."
     kind: command
     when_to_use: >-
@@ -48,6 +53,8 @@ operations:
     open_note: "No threshold or rule is recorded, and how dependence is measured is not defined (contract open question 1)."
 
   - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-measure"
+    proposed: true
+    proposed_note: "Guarantees 2 and 4 are Proposed; open (contract open questions 1, 2 and 4); four draft codes."
     purpose: "Measure revenue concentration from the revenue data against the thresholds in force, and feed the exposure into the enterprise risk register."
     kind: command
     when_to_use: >-
@@ -88,6 +95,8 @@ operations:
     open_note: "Neither precondition can hold today: no thresholds are set and the source of revenue by customer is not agreed (contract open questions 1 and 2). How often the measure is made is open (open question 4)."
 
   - id: "mgmt:operation/revenue-concentration-monitoring/read-concentration-exposure"
+    proposed: true
+    proposed_note: "Open (contract open question 3); draft code customer-named-in-concentration-measure."
     purpose: "Read the measured exposure from dependence on large clients and key accounts, and the thresholds it was measured against."
     kind: query
     when_to_use: >-

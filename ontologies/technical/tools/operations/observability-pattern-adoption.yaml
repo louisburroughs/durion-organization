@@ -1,4 +1,6 @@
-# Tool design for the capability "Observability pattern adoption". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/observability-pattern-adoption, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/observability-pattern-adoption"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/observability-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/observability-pattern-adoption"
 contract: "tech:catalog/contract/observability-pattern-adoption"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/observability-pattern-adoption/propose-observability-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 and the rows \"The fit with reliability practices\" and \"The drafted practice, awaiting approval\" are proposed in the contract; tech.undecided.telemetry-personal-data-handling is draft."
     purpose: "Draft an observability practice from a reference architecture's observability pattern, for the Observability tooling engineer to approve."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "What personal data a practice may tell a team to capture is open (contract open question 5). No tooling is drafted here: Monitoring tooling provision supplies it (fourth open register, tech4-061)."
 
   - id: "tech:operation/observability-pattern-adoption/approve-observability-practice"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; three codes are draft; what the approval checks is open (contract open question 3)."
     purpose: "Approve a drafted observability practice, so that it is offered to every Product Team's SRE."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "What 'faithful and practical' is checked against, and the Reliability practice engineer's part, are open (contract open question 3)."
 
   - id: "tech:operation/observability-pattern-adoption/decline-observability-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; two codes are draft."
     purpose: "Decline a drafted observability practice, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -160,6 +169,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/observability-pattern-adoption/list-observability-practices"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are proposed in the contract; two codes are draft (contract open question 1)."
     purpose: "List the observability practices offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -199,6 +210,8 @@ operations:
 
 events:
   - id: "tech:event/observability-pattern-adoption/observability-practice-offered"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: when the practice is available."
     direction: emits
     fact: "An offered observability practice"
     personal_data: false

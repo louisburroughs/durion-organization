@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility allocation" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/responsibility-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # consensus decision. What an AI agent shows is not an allocation.
 
 id: "tech:tools/operations/responsibility-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/responsibility-allocation"
 contract: "tech:catalog/contract/responsibility-allocation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/responsibility-allocation/read-allocation"
+    proposed: true
+    proposed_note: "Open: where the allocation is recorded, and for how long, is not stated (contract open question 5)."
     purpose: "Read which Technical Team member holds which responsibility."
     kind: query
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Contract open question 5: where the allocation is recorded, and for how long, is not stated."
 
   - id: "tech:operation/responsibility-allocation/check-allocation-load-and-gaps"
+    proposed: true
+    proposed_note: "The row \"The members' load and skills, and the gaps in the allocation\" is proposed in the contract (open question 6)."
     purpose: "Show the members' load and skills and the gaps in the allocation, to help the members agree."
     kind: query
     when_to_use: >-

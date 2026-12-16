@@ -1,4 +1,6 @@
-# Tool design for the capability "Reverse engineer existing product". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/reverse-engineer-existing-product, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # meaning, changes the product's ontology or code, or marks an artifact's currency.
 
 id: "tech:tools/operations/reverse-engineer-existing-product"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/reverse-engineer-existing-product"
 contract: "tech:catalog/contract/reverse-engineer-existing-product"
@@ -65,6 +68,8 @@ operations:
     open_note: "Contract open question 2 set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-method-revision"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.reverse-engineering-revision-not-found sits on a proposed error row."
     purpose: "Approve or decline a drafted revision of the method and tooling."
     kind: command
     when_to_use: >-
@@ -137,6 +142,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/reverse-engineer-existing-product/propose-ontology-drafts"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed, and the masking method and which role masks are open (contract open question 2)."
     purpose: "Run the approved tooling on a product's named artifacts for a stage and put the resulting ontology drafts to the team for review."
     kind: command
     when_to_use: >-
@@ -203,6 +210,8 @@ operations:
     open_note: "Contract open question 2: masking before use added 11 December 2026 (fourth open register, C-05, a rule of Business Support's privacy policy). Who masks and how it is recorded settled 11 December 2026 (fifth open register, bss5-041, pt5-059, X16): the Product Team masks in its one hand-over operation and states it (the masking statement input); each draft states it (guarantee 9, pt5-060). The masking method (bss5-063) and which role masks (bss5-073) are still open. Set 10 December 2026 (third open register, P-69 A, draft; evidence still needed): tech.undecided.artifact-personal-data-handling-not-defined removed. Open question 1 settled: code and stories by Product Ontology 17, decision records and business-rule documents on 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board); tech.undecided.reverse-engineering-run-by-technical-team-not-agreed removed."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.ontology-drafts-not-found sits on a proposed error row, and the receiving subdomains are open (contract open question 3)."
     purpose: "Accept or decline ontology drafts into the team's own working drafts."
     kind: command
     when_to_use: >-
@@ -246,6 +255,8 @@ operations:
 
 events:
   - id: "tech:event/reverse-engineer-existing-product/method-version-approved"
+    proposed: true
+    proposed_note: "In the contract between domains the row \"The reverse engineering method and tooling\" is proposed in when it is available."
     direction: emits
     fact: "The approved method and tooling"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Approved knowledge publishing" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/approved-knowledge-publishing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # team.
 
 id: "pt:tools/operations/approved-knowledge-publishing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/approved-knowledge-publishing"
 contract: "pt:catalog/contract/approved-knowledge-publishing"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+    proposed: true
+    proposed_note: "Guarantee 4, input row \"That approved meaning has changed\" and output row \"That the published language has changed\" are proposed in the contract."
     purpose: "Make the approved entries of the catalog available as the product's published language."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/approved-knowledge-publishing/read-published-language"
+    proposed: true
+    proposed_note: "The error row for pt.not-found.published-language-entry-not-found is proposed in the contract."
     purpose: "Read what the published language says about a term or rule of the product."
     kind: query
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/approved-knowledge-publishing/check-published-language"
+    proposed: true
+    proposed_note: "Guarantee 4 and output row \"That the published language has changed\" are proposed in the contract."
     purpose: "Tell whether the published language matches the approved catalog, and which catalog version it was published from."
     kind: query
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-for-grounded-answers"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false
@@ -160,6 +171,8 @@ events:
     counterpart: "pt:subdomain/customer-support"
     operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
   - id: "pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false
@@ -167,6 +180,8 @@ events:
     counterpart: "pt:subdomain/marketing"
     operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
   - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false

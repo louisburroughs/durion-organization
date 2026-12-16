@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/disclosure-policy"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/disclosure-policy"
 contract: "mgmt:catalog/contract/disclosure-policy"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/disclosure-policy/propose-policy-change"
+    proposed: true
+    proposed_note: "Open: the content of the policy is not recorded (contract open question 4), which is the operation's own point."
     purpose: "Draft the disclosure policy, or a change to it, for people to decide."
     kind: command
     when_to_use: >-
@@ -46,6 +51,8 @@ operations:
     open_note: "The content of the policy is not recorded (contract open question 4). The Management Team decides it by consensus (Strategy & Governance 1)."
 
   - id: "mgmt:operation/disclosure-policy/publish-policy"
+    proposed: true
+    proposed_note: "Open: a change while the policy is relied on; the code mgmt.undecided.disclosure-policy-changed-while-relied-on is draft."
     purpose: "Bring a decided disclosure policy into force and make it known to those who prepare material for outside audiences."
     kind: command
     when_to_use: >-
@@ -84,6 +91,8 @@ operations:
     open_note: "Only Existing investor relations has a context-map row for the policy (contract open question 1)."
 
   - id: "mgmt:operation/disclosure-policy/read-policy"
+    proposed: true
+    proposed_note: "The error row of mgmt.not-found.disclosure-policy-not-in-force is Proposed in the contract."
     purpose: "Read the disclosure policy in force."
     kind: query
     when_to_use: >-
@@ -115,6 +124,8 @@ operations:
     open_note: "Which roles outside the Management Team may read the policy is not recorded."
 
   - id: "mgmt:operation/disclosure-policy/check-material"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed and the code mgmt.undecided.disclosure-gate-scope is draft."
     purpose: "Compare material for an outside audience with the disclosure policy in force and say what the policy allows."
     kind: query
     when_to_use: >-
@@ -150,6 +161,8 @@ operations:
     open_note: "Which material must pass the gate is not defined (contract open question 4)."
 
   - id: "mgmt:operation/disclosure-policy/record-check-outcome"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed and the code mgmt.undecided.material-left-without-passing-gate is draft."
     purpose: "Record the disclosure gate's one decision for a piece of material: cleared, or held back with the reason."
     kind: command
     when_to_use: >-

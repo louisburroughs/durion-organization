@@ -1,4 +1,6 @@
-# Tool design for the capability "On-call and operating procedures". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/on-call-and-operating-procedures, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # agreed, decides a transfer or sets a commitment in a TMLU.
 
 id: "pt:tools/operations/on-call-and-operating-procedures"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/on-call-and-operating-procedures"
 contract: "pt:catalog/contract/on-call-and-operating-procedures"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/on-call-and-operating-procedures/record-on-call-duty"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantees 1 and 2 are proposed, three codes are draft, and what happens when nobody agrees and the terms of on-call are open (open questions 2 to 4)."
     purpose: "Record which members have agreed among themselves to take on on-call duty for the product."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Contract open questions 2 to 4: what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs. Cover during a transfer is settled: both teams hold on-call for an overlap (Product Evolution 14 and 15, guarantee 6)."
 
   - id: "pt:operation/on-call-and-operating-procedures/propose-runbook"
+    proposed: true
+    proposed_note: "Guarantee 3 and the input row \"A drafted or updated runbook\" are proposed; the approval rests on the mode."
     purpose: "Draft or update a runbook for running the product or handling an incident."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/on-call-and-operating-procedures/approve-runbook"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 3 and the rows \"The approval of the runbook\" and \"The approved runbooks\" are proposed, the code pt.not-found.on-call-arrangement-or-runbook-not-found is draft, and re-approval in a receiving team is open (open question 6)."
     purpose: "Approve a drafted runbook so that the members on call work from it."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "Contract open question 6: whether a runbook approved in the handing-over team must be approved again in the receiving team."
 
   - id: "pt:operation/on-call-and-operating-procedures/decline-runbook"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed, and the codes pt.declined.runbook-not-accepted and pt.not-found.on-call-arrangement-or-runbook-not-found are draft."
     purpose: "Decline a drafted runbook so that it does not stand."
     kind: command
     when_to_use: >-
@@ -185,6 +196,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/on-call-and-operating-procedures/read-on-call-and-runbooks"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 3 and its output rows are proposed, two codes are draft, and no context-map row carries the runbooks to Product succession & continuity (open question 4)."
     purpose: "Read who is on call for the product and the approved runbooks they work from."
     kind: query
     when_to_use: >-

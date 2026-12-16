@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/data-catalog-maintenance, for one journey only:
 # producing records for an inquiry, audit or dispute (bss:journey/records-production, stage 4).
 #
@@ -6,9 +8,10 @@
 # nothing, and it takes over no product ontology.
 
 id: "bss:tools/operations/data-catalog-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/data-catalog-maintenance"
 contract: "bss:catalog/contract/data-catalog-maintenance"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/data-catalog-maintenance/record-catalog-entry"
+    proposed: true
+    proposed_note: "Both input rows and the catalog-format half of precondition 1 are proposed in the contract; two draft codes."
     purpose: "Record or update a business data asset's entry in the catalog: what it means and where it lives."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (open register bss-078, 9 December 2026): the Data steward approves a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (contract guarantee 8); routine additions and refreshes stay unattended with a sample reviewed after the effect. Decided (open register-2 bss2-011, 10 December 2026, source ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md): for those kinds of change only, this command records the change after approve-catalog-change has approved it, the capability's ai-led-human-approved secondary mode (same pattern as mgmt-082 (b))."
 
   - id: "bss:operation/data-catalog-maintenance/approve-catalog-change"
+    proposed: true
+    proposed_note: "It cites precondition 1, whose second half (the catalog format is known) is proposed in the contract."
     mode: ai-led-human-approved
     purpose: "Approve, before it takes effect, a catalog change that settles a disagreement between two records or changes an asset's owner, classification or meaning."
     kind: command
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/data-catalog-maintenance/record-personal-data-marking"
+    proposed: true
+    proposed_note: "What the data inventory holds and when it passes is not recorded (entry open question 7); marking unattended with review afterwards follows the mode."
     purpose: "Mark a catalog entry as describing an asset that holds personal data, so that it is part of the data inventory."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: "What the data inventory holds and when it passes to Privacy & data protection is not recorded (entry, open question 7)."
 
   - id: "bss:operation/data-catalog-maintenance/check-records-location"
+    proposed: true
+    proposed_note: "Part of guarantee 4 and guarantee 5 are proposed in the contract; three draft codes."
     purpose: "Say where the records a production request calls for live, as far as the catalog's entries record it, and which it has no entry for."
     kind: query
     when_to_use: >-
@@ -191,6 +202,8 @@ operations:
     open_note: "Whether the catalog describes records held by other teams is open (contract open question 3)."
 
   - id: "bss:operation/data-catalog-maintenance/list-entries-for-review"
+    proposed: true
+    proposed_note: "How many entries are sampled, how often and what follows an entry found wrong are figures and rules still to be set (contract open question 4)."
     purpose: "List a sample of recorded entries for the Data steward's review after they were recorded."
     kind: query
     when_to_use: >-

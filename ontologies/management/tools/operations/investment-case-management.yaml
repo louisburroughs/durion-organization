@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/investment-case-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/investment-case-management"
 contract: "mgmt:catalog/contract/investment-case-management"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/investment-case-management/read-investment-case"
+    proposed: true
+    proposed_note: "The error row for mgmt.not-found.investment-case-not-found is Proposed; who else may read a case is open."
     purpose: "Read the current approved investment case for a product and its Product Team."
     kind: query
     when_to_use: >-
@@ -48,6 +53,8 @@ operations:
     open_note: "Whether the people and pay framework steward reads the cases for workforce planning is open (contract open question 1), so that role is not a caller. Whether a Product Team reads the case about its own product is open (entry open question 3)."
 
   - id: "mgmt:operation/investment-case-management/propose-investment-case"
+    proposed: true
+    proposed_note: "Precondition 2 and the error rows for product-results-missing, themes-and-goals-not-set and investment-case-not-aligned-with-themes are Proposed."
     purpose: "Draft or refresh the investment case for a product and its Product Team from the product's results, the themes and goals and the funding envelope."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "What a case that does not fit its envelope or does not follow the themes becomes is open (contract error behaviour)."
 
   - id: "mgmt:operation/investment-case-management/approve-investment-case"
+    proposed: true
+    proposed_note: "Precondition 2 and the codes investment-case-contested-by-team and investment-case-not-aligned-with-themes are Proposed; the approval step rests on the mode."
     purpose: "Approve a drafted investment case so that it becomes the current case for the product and its Product Team."
     kind: command
     when_to_use: >-
@@ -138,6 +147,8 @@ operations:
     open_note: "The Chief executive officer contributes alignment with the corporate strategy (graph); whether that is a second approval is not recorded. How a Product Team takes part is open (entry open question 3)."
 
   - id: "mgmt:operation/investment-case-management/decline-investment-case"
+    proposed: true
+    proposed_note: "Its only code, mgmt.declined.investment-case-not-accepted, is a draft code on a Proposed row."
     purpose: "Decline a drafted investment case so that it does not stand and is not sent."
     kind: command
     when_to_use: >-
@@ -170,6 +181,8 @@ operations:
       what_is_approved: "That the drafted case is declined."
 
   - id: "mgmt:operation/investment-case-management/hand-over-investment-case"
+    proposed: true
+    proposed_note: "The error row for mgmt.not-found.investment-case-not-found is Proposed; contract open question 5 is open."
     purpose: "Send the approved investment case to Capital planning as the single message from the portfolio."
     kind: command
     when_to_use: >-
@@ -205,6 +218,8 @@ operations:
     open_note: "Whether a case may be sent while an earlier approved case is under revision is open (contract open question 5). The mode's rule puts an approval on the sending as well as on the case; whether the two are one approval is for the Technical Team's method and the steward."
 
   - id: "mgmt:operation/investment-case-management/record-funding-request-decision"
+    proposed: true
+    proposed_note: "Marked open: the operation id and the event id are draft names (Confirmation 17)."
     purpose: "Decide a Product Team's request for extra funding with Capital planning, and send the decision back to the team."
     kind: command
     when_to_use: >-

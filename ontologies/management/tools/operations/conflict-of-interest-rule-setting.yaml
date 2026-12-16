@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/conflict-of-interest-rule-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/conflict-of-interest-rule-setting"
 contract: "mgmt:catalog/contract/conflict-of-interest-rule-setting"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/conflict-of-interest-rule-setting/propose-rule-change"
+    proposed: true
+    proposed_note: "The Inputs row \"Feedback from applying the rule\" is Proposed; it has no context-map row (contract open question 3)."
     purpose: "Draft the conflict-of-interest rule, or a change to it, for people to decide."
     kind: command
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "The feedback input has no context-map row (contract open question 3); the rule's content and who decides it are settled (policy, points 4 to 8; Strategy & Governance 1 and 3)."
 
   - id: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
+    proposed: true
+    proposed_note: "Open: a change in the middle of a decision; the code mgmt.undecided.conflict-of-interest-rule-changed-mid-decision is draft."
     purpose: "Bring a decided conflict-of-interest rule into force and make it known to every team."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "No row carries the rule to the Management Team's own Consensus decisions & escalation, and a change mid-decision is open (contract open question 3; entry open questions); who decides is settled (Strategy & Governance 1 and 3)."
 
   - id: "mgmt:operation/conflict-of-interest-rule-setting/read-rule"
+    proposed: true
+    proposed_note: "The Outputs row \"The conflict-of-interest rule in force\" is Proposed in part (the Management Team's own Consensus decisions and escalation)."
     purpose: "Read the conflict-of-interest rule in force."
     kind: query
     when_to_use: >-

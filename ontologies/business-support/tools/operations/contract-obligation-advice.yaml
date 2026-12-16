@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/contract-obligation-advice.
 
 id: "bss:tools/operations/contract-obligation-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/contract-obligation-advice"
 contract: "bss:catalog/contract/contract-obligation-advice"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/contract-obligation-advice/hand-over-contract-question"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract; four draft codes."
     purpose: "Put a team's question about a signed contract, with the contract, to the third-party expert service."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "No context-map row carries the contract in, or the question in from any subdomain but Customer success & accounts and, for an evaluation trial's licence terms, the two Technical subdomains (tech4-046, bss5-042); what may go to the service when a contract names a person is open (contract open questions 1 and 3)."
 
   - id: "bss:operation/contract-obligation-advice/record-service-contract-reading"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open (contract open question 7)."
     purpose: "Record the reading of the contract's obligations that the third-party expert service returns."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "Whether the reading and the advice are kept, where and for how long is open (contract open question 7)."
 
   - id: "bss:operation/contract-obligation-advice/propose-obligation-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put written advice, drawn from the service's reading, before the Contract counsel."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/contract-obligation-advice/approve-obligation-advice"
+    proposed: true
+    proposed_note: "Two draft codes; advice to other subdomains has no row (contract open question 1)."
     purpose: "Approve the written advice so that it is given to the team that asked."
     kind: command
     when_to_use: >-
@@ -260,6 +271,8 @@ events:
     counterpart: "pt:subdomain/customer-success-accounts"
     operation: "bss:operation/contract-obligation-advice/approve-obligation-advice"
   - id: "tech:event/practical-experimentation/unclear-licence-terms-referred"
+    proposed: true
+    proposed_note: "The Technical contract marks the event id Proposed."
     direction: consumes
     fact: "The team's question"
     personal_data: false

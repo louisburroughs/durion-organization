@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/health-and-safety-obligation-tracking.
 id: "mgmt:tools/operations/health-and-safety-obligation-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/health-and-safety-obligation-tracking"
 contract: "mgmt:catalog/contract/health-and-safety-obligation-tracking"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; draft code mgmt.undecided.jurisdictions-not-listed; no obligation is published for any place yet."
     purpose: "Make the published health and safety obligations known to Organizational well-being, as published."
     kind: event
     when_to_use: >-
@@ -48,6 +53,8 @@ operations:
     open_note: "No obligation is published for any place yet, and how a new version is made known is not recorded (cross-domain contract open questions 3 and 5)."
 
   - id: "mgmt:operation/health-and-safety-obligation-tracking/propose-health-and-safety-content"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; two draft codes; how where people work reaches Compliance is open (contract open question 4)."
     purpose: "Prepare, from the incident facts Organizational well-being reported back, the health and safety content of a filing or a report to an authority, for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "How where people work reaches Compliance is open (contract open question 4). Decided 7 December 2026: incident facts identify no person, and the report goes through Regulatory filings and inspections with one approval of the whole filing (steward survey Risk & Compliance 7 and 10)."
 
   - id: "mgmt:operation/health-and-safety-obligation-tracking/check-health-and-safety-obligations"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; draft code mgmt.undecided.jurisdictions-not-listed."
     purpose: "Check which health and safety obligations apply, what reporting each requires and where its tracking stands."
     kind: query
     when_to_use: >-

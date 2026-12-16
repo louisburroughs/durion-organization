@@ -1,4 +1,6 @@
-# Tool design for the capability "Commercial results reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/commercial-results-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # is kept apart from them, and the report decides nothing.
 
 id: "pt:tools/operations/commercial-results-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/commercial-results-reporting"
 contract: "pt:catalog/contract/commercial-results-reporting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/commercial-results-reporting/record-commercial-results-report"
+    proposed: true
+    proposed_note: "Cites precondition 2 and guarantee 3 (Proposed); open: contract open questions 1, 4, 5 and 6; three draft undecided codes."
     purpose: "Compute the product's commercial results for a period from prepared data and record the report, against the team's goals or as baselines."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open questions 1, 4, 5 and 6: what the report holds, the periods, the reporting standard and customer data. Settled (third open register pt3-048): billing and revenue data come from Revenue collection & billing operations on their own row (contract open question 2); its contract and event are written; this capability's place as a receiver is Proposed in that contract."
 
   - id: "pt:operation/commercial-results-reporting/read-commercial-results-report"
+    proposed: true
+    proposed_note: "Cites precondition 2 and guarantee 3 (Proposed); open: contract open questions 3 and 7; two draft codes."
     purpose: "Read the commercial results report for a period: the figures and, apart from them, the commentary."
     kind: query
     when_to_use: >-

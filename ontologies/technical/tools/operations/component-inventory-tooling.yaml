@@ -1,4 +1,6 @@
-# Tool design for the capability "Component inventory tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/component-inventory-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # The mode is deterministic: no approval block. No vendor or product is named.
 
 id: "tech:tools/operations/component-inventory-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/component-inventory-tooling"
 contract: "tech:catalog/contract/component-inventory-tooling"
@@ -63,6 +66,8 @@ operations:
     open_note: "Who approves a release is decided (decision, Delivery Practices & Tooling 4; contract precondition 1). Whether a team must use the tooling is not this operation's own point and is in open_questions (contract open question 6)."
 
   - id: "tech:operation/component-inventory-tooling/list-shipped-components"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 1 and the input row \"The rules of the listing\" are proposed in the contract; two codes are draft (contract open questions 1 and 5)."
     purpose: "List, from a build, the third-party and open-source components and versions the release ships, by code."
     kind: query
     when_to_use: >-

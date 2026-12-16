@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/above-limit-price-decision (open register item pt-022).
 id: "mgmt:tools/operations/above-limit-price-decision"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/above-limit-price-decision"
 contract: "mgmt:catalog/contract/above-limit-price-decision"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/above-limit-price-decision/propose-price-review"
+    proposed: true
+    proposed_note: "Open: the team pricing limit has a draft value and no published figure; \"The review of the request\" is no row of the contract."
     purpose: "Check a request for a price, credit or refund against the team pricing limit and prepare it for decision."
     kind: command
     when_to_use: >-
@@ -106,6 +111,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/above-limit-price-decision/decline-price-exception"
+    proposed: true
+    proposed_note: "The code mgmt.declined.above-limit-price-not-approved is draft; its row's \"What the caller does next\" is Proposed."
     purpose: "Return a request unapproved to the team, with reasons."
     kind: command
     when_to_use: >-
@@ -148,6 +155,8 @@ events:
   # Open register 4, mgmt4-011 and pt4-023: the above-limit credit or refund request and Governance's answer,
   # on the Product Team's cross-domain contract (agreed by mgmt-strategy-governance). The request id is accepted (pt5-053 A, fifth open register).
   - id: "pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested"
+    proposed: true
+    proposed_note: "The contract between domains marks the sending operation in the fact's row Proposed."
     direction: consumes
     fact: "An above-limit credit or refund, for decision"
     personal_data: true
@@ -155,6 +164,8 @@ events:
     counterpart: "pt:subdomain/customer-success-accounts"
     operation: "mgmt:operation/above-limit-price-decision/propose-price-review"
   - id: "mgmt:event/above-limit-price-decision/price-exception-decided"
+    proposed: true
+    proposed_note: "Entry on decline-price-exception: the contract between domains marks the consuming operation in the fact's row Proposed."
     direction: emits
     fact: "Governance's answer on an above-limit credit or refund: approved as a recorded exception, or declined with reasons"
     personal_data: true
@@ -162,6 +173,8 @@ events:
     counterpart: "pt:subdomain/customer-success-accounts"
     operation: "mgmt:operation/above-limit-price-decision/approve-price-exception"
   - id: "mgmt:event/above-limit-price-decision/price-exception-decided"
+    proposed: true
+    proposed_note: "Entry on decline-price-exception: the contract between domains marks the consuming operation in the fact's row Proposed."
     direction: emits
     fact: "Governance's answer on an above-limit credit or refund: approved as a recorded exception, or declined with reasons"
     personal_data: true

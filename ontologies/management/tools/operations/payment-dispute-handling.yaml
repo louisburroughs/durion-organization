@@ -1,4 +1,6 @@
-# Tool design for the capability "Payment dispute handling" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/payment-dispute-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # of a hand-over (the graph's secondary mode) is named as an input fact, not as an operation.
 
 id: "mgmt:tools/operations/payment-dispute-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/payment-dispute-handling"
 contract: "mgmt:catalog/contract/payment-dispute-handling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/payment-dispute-handling/read-payment-dispute"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.payment-dispute-not-found."
     purpose: "Read a payment dispute: the chargeback, its evidence, its state and its outcome."
     kind: query
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/payment-dispute-handling/record-payment-dispute"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.payment-dispute-limits-not-set; no limit is set (contract open question 3)."
     purpose: "Record a chargeback or payment dispute the billing provider reports."
     kind: command
     when_to_use: >-
@@ -89,6 +96,8 @@ operations:
     open_note: "Whether a chargeback is within the set limits cannot be told: none is set (contract open question 3)."
 
   - id: "mgmt:operation/payment-dispute-handling/request-chargeback-evidence"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.payment-dispute-not-found."
     purpose: "Ask the Product Team concerned for the facts of the customer's account and service for a chargeback."
     kind: command
     when_to_use: >-
@@ -124,6 +133,8 @@ operations:
     open_note: "Settled: The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16), on the existing two-way row 'Requests for chargeback evidence; the evidence back' (Management and Product Team context maps; second open register, pt2-034); the evidence comes back from pt:capability/customer-contract-register's hand-over-chargeback-evidence. The Product Team's Account executive (pt:role/account-executive) supplies the evidence (The Board, R-38, third open register, 10 December 2026)."
 
   - id: "mgmt:operation/payment-dispute-handling/issue-chargeback-response"
+    proposed: true
+    proposed_note: "Precondition 5 is proposed; draft code mgmt.undecided.payment-dispute-limits-not-set; how far Shared Operations 15 and conflict 15 reach is open."
     purpose: "Send the response to a routine chargeback, with its evidence, through the billing provider."
     kind: command
     when_to_use: >-
@@ -169,6 +180,8 @@ operations:
     open_note: "The limits, the customer data the provider may receive and response deadlines are open (contract open questions 3 and 7). How far the rule that a person confirms each irreversible or outward effect when AI works with no person present reaches this operation is open (Shared Operations 15; conflict 15)."
 
   - id: "mgmt:operation/payment-dispute-handling/record-chargeback-outcome"
+    proposed: true
+    proposed_note: "Draft codes mgmt.not-found.payment-dispute-not-found and mgmt.undecided.revenue-by-team-content-not-defined; what is passed to the books is open (contract open questions 5 and 6)."
     purpose: "Record the provider's decision on a routine chargeback, won or accepted, and pass the reversed revenue and dispute costs to Accounting & financial reporting."
     kind: command
     when_to_use: >-
@@ -208,6 +221,8 @@ operations:
     open_note: "What is passed to the books, and whether the team or the customer is told, are open (contract open questions 5 and 6)."
 
   - id: "mgmt:operation/payment-dispute-handling/hand-over-handed-back-chargeback"
+    proposed: true
+    proposed_note: "Draft codes mgmt.not-found.payment-dispute-not-found and mgmt.undecided.customer-data-in-chargeback-handover; approval of a hand-over is open (contract open question 4)."
     purpose: "Hand a chargeback the billing provider has handed back to Durion, with its evidence, to Disputes & claims as a legal claim."
     kind: command
     when_to_use: >-

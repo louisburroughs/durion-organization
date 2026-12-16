@@ -1,4 +1,6 @@
-# Tool design for the capability "Account expansion". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/account-expansion, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # expansion agrees no terms, sets no price and changes no subscription.
 
 id: "pt:tools/operations/account-expansion"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/account-expansion"
 contract: "pt:catalog/contract/account-expansion"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/account-expansion/record-expansion-opportunity"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract and two undecided codes are draft; contract open questions 1 and 4 are open."
     purpose: "Record that an existing customer could use more of the product, and what shows it."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "What use of usage data to propose an expansion is permitted, and the link from Business analytics, are open (contract open questions 1 and 4)."
 
   - id: "pt:operation/account-expansion/record-pursuit-decision"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and the code pt.undecided.expansion-beyond-set-plans is draft; which expansions commit capacity is open (contract open question 5)."
     purpose: "Record the Customer success partner's decision to pursue an expansion opportunity with the customer, or not to."
     kind: command
     when_to_use: >-
@@ -91,6 +98,8 @@ operations:
     open_note: "Pursuing an expansion that commits the team's capacity needs the team's consensus (steward survey, Go-to-Market 15); which expansions commit capacity, and where the consensus is recorded, are open (contract open question 5)."
 
   - id: "pt:operation/account-expansion/record-proposal-outcome"
+    proposed: true
+    proposed_note: "The input row \"The current terms\" is proposed and four codes are draft; contract open questions 1, 3 and 6 are open."
     purpose: "Record the proposal put to the customer and the customer's answer: accepted and brought to be agreed, or declined and closed."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "No context-map row carries the expansion to Sales & customer contracts; an opportunity beyond the set plans and a withdrawal are open (contract open questions 1, 3 and 6)."
 
   - id: "pt:operation/account-expansion/read-expansion-opportunity"
+    proposed: true
+    proposed_note: "The code pt.not-found.expansion-opportunity-not-found is draft, on a proposed error row."
     purpose: "Read an expansion opportunity: what shows it, the decision, the proposal and how it ended."
     kind: query
     when_to_use: >-

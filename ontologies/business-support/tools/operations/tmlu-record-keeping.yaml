@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU record keeping" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # team's own TMLU records, and no AI agent may call one that reads or changes content.
 
 id: "bss:tools/operations/tmlu-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-record-keeping"
 contract: "bss:catalog/contract/tmlu-record-keeping"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-record-keeping/record-negotiated-tmlu"
+    proposed: true
+    proposed_note: "Guarantee 2 and the input row for the TMLU procedures are Proposed (contract open question 4)."
     purpose: "Record negotiated commitments as the member's current TMLU in the team's own TMLU records."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "What a record holds and whether earlier versions are kept depend on the TMLU procedures (contract open question 4). Agreement by consensus before recording is settled (steward survey, Team Management 5)."
 
   - id: "bss:operation/tmlu-record-keeping/read-tmlu-record"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, who else in the team may read is open and the code bss.undecided.own-tmlu-record-access-within-the-team is draft."
     purpose: "Read the content of a member's current TMLU from the team's own TMLU records."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "Who in the team may see what, and the member's own reading of the record, are not decided (contract open question 3). Project management reads commitment facts only, never this content (steward survey, Team Management 8)."
 
   - id: "bss:operation/tmlu-record-keeping/check-tmlu-record"
+    proposed: true
+    proposed_note: "The fact-only rule it gives effect to is the Proposed guarantee 2."
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last recorded, never its content."
     kind: query
     when_to_use: >-
@@ -139,6 +148,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-record-keeping/read-commitment-facts"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, and Data Management & Security has still to confirm the list P-09 widened."
     purpose: "Give Work-to-commitment matching the facts about a member's commitments that matching may read: capacity, availability and the names of the team responsibilities the member holds or covers, never the content of the TMLU."
     kind: query
     when_to_use: >-
@@ -175,6 +186,8 @@ operations:
     open_note: "Settled: matching reads commitment facts only, never TMLU content (steward survey, Team Management 8; contract guarantee 8). Settled since: the commitment facts are capacity, availability and the names of the team responsibilities the member holds or covers; names only, never what was committed or how well (The Board, P-09, 10 December 2026; bss3-056; marked 'needs evidence': whether any state privacy law where members work limits reading them is not checked). Decided by Business Support with Data Management & Security's agreement (open register 2, bss2-060): an AI agent that proposes matches in Work-to-commitment matching reads only these facts, through this operation, under an access grant limited to this operation and recorded in Identity & access management; P-09 widens the list that agreement covered, which Data Management & Security is to confirm."
 
   - id: "bss:operation/tmlu-record-keeping/record-delivered-work-evidence"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; when the evidence is passed on and how long it is kept are open (contract open question 2)."
     purpose: "Record, with the team's own TMLU records, evidence of work a member has delivered, for the member's TMLU review."
     kind: command
     when_to_use: >-
@@ -208,6 +221,8 @@ operations:
     open_note: "Settled: evidence of delivered work goes to the TMLU record keeper (steward survey, Team Management 8; contract guarantee 9). Still open: when Project management passes it on (Work-to-commitment matching contract, open question 7) and how long it is kept (contract open question 2)."
 
   - id: "bss:operation/tmlu-record-keeping/record-tmlu-record-closed"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, what closing does is open and the code bss.undecided.own-tmlu-record-closing is draft (contract open question 6)."
     purpose: "Record that the TMLU record of a member who has left the team is closed and no longer current."
     kind: command
     when_to_use: >-
@@ -242,6 +257,8 @@ operations:
     open_note: "What closing does to the record, and what becomes of the record of a member who transfers, are not decided (contract open question 6)."
 
   - id: "bss:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and The Board kept the operation a draft Proposal (C-05 A); no contract between domains carries the original out."
     purpose: "Hand the original of a member's TMLU to Governance once a termination case concerning that member has started, and record the fact of the hand-over."
     kind: command
     when_to_use: >-
@@ -283,6 +300,8 @@ operations:
     open_note: "The rule is settled (contract guarantee 10; open register 2, CONFIRMATIONS point 2), and so are who tells the team (Employment & separation, after the member; The Board, C-01 A; Q-036) and the marked copy the team keeps (guarantee 11; Q-033). Settled since: the notice comes in on its contract and event (bss3-015), and the marked copy is kept exactly as long as the team's TMLU record it belongs to, under the same schedule and hold check, and disposed of with it (The Board, P-44, 10 December 2026). Open: no cross-domain contract or event for the original out. The operation stays a draft Proposal (The Board, C-05 A); its name was chosen by bss-team-management."
 
   - id: "bss:operation/tmlu-record-keeping/record-legal-hold"
+    proposed: true
+    proposed_note: "How a hold reaches the team and how the team confirms it are open (contract open questions 1 and 9)."
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
     kind: command
     when_to_use: >-
@@ -315,6 +334,8 @@ operations:
     open_note: "A legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12). How the hold reaches the team and how the team confirms it are open (contract open questions 1 and 9)."
 
   - id: "bss:operation/tmlu-record-keeping/dispose-tmlu-record"
+    proposed: true
+    proposed_note: "It is open on its own point, the retention schedule's route to the team and state law not checked (contract open question 1; E-02)."
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-

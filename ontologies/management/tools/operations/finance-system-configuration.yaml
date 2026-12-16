@@ -1,4 +1,6 @@
-# Tool design for the capability "Finance system configuration" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/finance-system-configuration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # never sets or alters a funding envelope, and platform work is not done here.
 
 id: "mgmt:tools/operations/finance-system-configuration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/finance-system-configuration"
 contract: "mgmt:catalog/contract/finance-system-configuration"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/finance-system-configuration/check-envelope-configuration"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; the code mgmt.undecided.funding-envelope-content-not-defined is draft."
     purpose: "Check whether the finance system can hold a funding envelope against a product and team."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "What is configured for an envelope follows what a funding envelope contains, which is not defined (contract open question 3)."
 
   - id: "mgmt:operation/finance-system-configuration/propose-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; the code mgmt.undecided.funding-envelope-content-not-defined is draft."
     purpose: "Prepare a change to the finance system's configuration so that it can hold funding envelopes against the products and teams concerned."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "A change is prepared only after the allocation is approved and when an envelope needs new accounts or forms (Finance & Investor Relations 3). What is configured for an envelope is open (contract open question 3)."
 
   - id: "mgmt:operation/finance-system-configuration/approve-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; how a test is recorded is open (contract open question 1)."
     purpose: "Approve a prepared change so that it takes effect in the finance system."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Testing, reversal and segregation are settled (Finance & Investor Relations 3); how a test is recorded is open (contract open question 1). A role holder who configures holds no permission to post entries."
 
   - id: "mgmt:operation/finance-system-configuration/decline-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Decline a prepared change, so that the finance system keeps the configuration it held."
     kind: command
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/finance-system-configuration/record-configuration-change-test"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; how a test is run is open (contract open question 1)."
     purpose: "Record that a prepared change has been tested and with what result, so that the approver can read it before the change takes effect."
     kind: command
     when_to_use: >-
@@ -242,6 +255,8 @@ operations:
     open_note: "How a test is run is open (contract open question 1). Added from open register item mgmt-040 (Finance & Investor Relations 3)."
 
   - id: "mgmt:operation/finance-system-configuration/withdraw-configuration-change"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.finance-system-change-not-approved is draft, on a proposed error row."
     purpose: "Reverse a change in effect, so that the finance system holds the configuration it held before the change."
     kind: command
     when_to_use: >-

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/regulatory-filings-and-inspections"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/regulatory-filings-and-inspections"
 contract: "mgmt:catalog/contract/regulatory-filings-and-inspections"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/regulatory-filings-and-inspections/propose-filing"
+    proposed: true
+    proposed_note: "Guarantee 4 (part) and guarantee 7 are Proposed; open (contract open question 6); draft code jurisdictions-not-listed."
     purpose: "Prepare a routine compliance filing from the published obligation and the content its owning subdomains supplied, for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "Which filings fall due is not published, and by which link owning subdomains supply content is not recorded (contract open question 6). Beside Offering filings this capability prepares nothing: Compliance's part in an offering is the securities and offering rules on the row to New investor relations and the compliance gate (Finance & Investor Relations 14); an offering filing brought here is declined as kept in another subdomain (second confirmation cycle, Q-047, 10 December 2026)."
 
   - id: "mgmt:operation/regulatory-filings-and-inspections/approve-filing"
+    proposed: true
+    proposed_note: "Guarantee 4 (part) and the input row The signature are Proposed; open (contract open questions 3 and 4); two draft codes."
     purpose: "Approve a prepared routine compliance filing, which submits it to the regulator or government agency and records it."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Who signs, whether the approver and the signatory are the same role, and what follows a late or rejected filing are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/regulatory-filings-and-inspections/record-notice-triage"
+    proposed: true
+    proposed_note: "Open (contract open question 2); draft code routine-notice-or-inquiry."
     purpose: "Record a notice or the announcement of an inspection from a regulator, and whether it is routine or opens an inquiry or audit."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "The line between a routine inspection or notice and an inquiry or audit is not defined for authorities other than tax (contract open question 2). For tax, a routine question on a filed return goes to Tax & statutory filings and an assessment, enquiry or audit to the government inquiry response (steward survey Risk & Compliance 10; contract guarantee 9)."
 
   - id: "mgmt:operation/regulatory-filings-and-inspections/record-inspection-outcome"
+    proposed: true
+    proposed_note: "Draft code routine-notice-or-inquiry."
     purpose: "Record a routine inspection and its findings, and pass the findings on for control remediation follow-up."
     kind: command
     when_to_use: >-

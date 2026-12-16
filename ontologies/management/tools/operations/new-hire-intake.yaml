@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/new-hire-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/new-hire-intake"
 contract: "mgmt:catalog/contract/new-hire-intake"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/new-hire-intake/record-selected-hire"
+    proposed: true
+    proposed_note: "Inputs row The selected hire is proposed in part; two draft undecided codes."
     purpose: "Record that a team has handed over the person it selected, and for which published role."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Which facts about the selected person are handed over, and how Business Support's applicant record reaches Human Resources, are open (contract open question 4). Whether the receipt and the approval are one capability or two is not stated (open question 1)."
 
   - id: "mgmt:operation/new-hire-intake/propose-hire-decision"
+    proposed: true
+    proposed_note: "Four draft codes on proposed error rows; whether a selection outside the procedures counts as a condition is open."
     purpose: "Prepare the approval or the decline of a selected hire from the published conditions and the reported outcomes."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "The order is settled (open register mgmt-094; contract guarantee 4): the conditional offer, then eligibility verification and any background check, then the hire approval, then the employment agreement. Whether a selection outside the procedures, the budget or a published rate counts as a condition is open (entry, open question 1)."
 
   - id: "mgmt:operation/new-hire-intake/approve-hire"
+    proposed: true
+    proposed_note: "Outputs row on the hire approval is proposed in part; draft code mgmt.undecided.conditions-not-defined."
     purpose: "Approve a selected hire that meets every published condition, on condition that employment eligibility is verified."
     kind: command
     when_to_use: >-
@@ -174,6 +183,8 @@ operations:
     open_note: "Settled (third open register, mgmt3-064 option A): no hire is approved until the conditions of employment are published; conditions the law requires, such as eligibility verification, apply in any case. Still open: what the team is told beyond the approval. The order is settled (open register mgmt-094; contract guarantee 4)."
 
   - id: "mgmt:operation/new-hire-intake/decline-hire"
+    proposed: true
+    proposed_note: "Outputs row and the error row for published-condition-not-met are proposed in part: what the team is told and what follows for the vacancy are open."
     purpose: "Decline a selected hire on the published condition that is not met."
     kind: command
     when_to_use: >-
@@ -224,6 +235,8 @@ operations:
     open_note: "What the team is told beyond the condition, and what happens to the vacancy and the selection, are open (contract Outputs and error behaviour)."
 
   - id: "mgmt:operation/new-hire-intake/hand-over-employee"
+    proposed: true
+    proposed_note: "When a person counts as employed is open (contract open question 3)."
     purpose: "Hand the new employee back to the team and pass the new hire on to be kept."
     kind: command
     when_to_use: >-
@@ -271,6 +284,8 @@ operations:
     open_note: "A person becomes a team member on the first day after eligibility is verified (steward survey Human Resources 6). When a person counts as employed is open (contract open question 3). Eligibility is verified before the approval and the agreement (mgmt-094); where it is not met the conditional offer lapses and nothing is handed to the team (mgmt-095)."
 
   - id: "mgmt:operation/new-hire-intake/hand-over-joiner-signal"
+    proposed: true
+    proposed_note: "What the joiner signal carries is not recorded, and no context-map row carries it."
     purpose: "Give the joiner signal when a new hire's employment agreement is signed, so that the person is equipped and access follows by rule."
     kind: command
     when_to_use: >-
@@ -368,6 +383,8 @@ operations:
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains carries the selected hire only in a proposed row."
     direction: consumes
     fact: "The selected hire and the published role the person was selected for"
     personal_data: true

@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent requirements drafting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-requirements-drafting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # sets a team's autonomy level or judges a team's agent.
 
 id: "tech:tools/operations/agent-requirements-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-requirements-drafting"
 contract: "tech:catalog/contract/agent-requirements-drafting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-requirements-drafting/record-agent-requirements-draft"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; contract open question 2 is open (the route of the policies); the policy-route code is draft."
     purpose: "Record a draft of the AI agent requirements, written with AI help, awaiting the Agent tooling engineer's confirmation."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open question 2: the route of the policies. Settled: drafting sits here, not in AI agent standards proposal (AI & Agent Engineering 5; Architecture & Standards 4)."
 
   - id: "tech:operation/agent-requirements-drafting/approve-agent-requirements-draft"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 1 are proposed; the not-found code is draft."
     purpose: "Confirm a draft of the AI agent requirements, so that it may be put forward and read as the confirmed draft."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-requirements-drafting/propose-agent-requirements"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed; the not-confirmed and not-found codes are draft."
     purpose: "Hand the confirmed draft to AI agent standards proposal, in Technical standards, to be put forward as a standard."
     kind: command
     when_to_use: >-
@@ -144,6 +153,8 @@ operations:
     open_note: "Settled: the draft goes to AI agent standards proposal on the context-map row to Technical standards (AI & Agent Engineering 5; Architecture & Standards 4; contract guarantee 7). The row has no cross-domain contract yet (contract open question 1)."
 
   - id: "tech:operation/agent-requirements-drafting/read-agent-requirements"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; the not-confirmed and not-found codes are draft."
     purpose: "Read the confirmed draft of the AI agent requirements, to propose it or to consider a revision."
     kind: query
     when_to_use: >-

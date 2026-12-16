@@ -1,4 +1,6 @@
-# Tool design for the capability "Vendor security requirements guidance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/vendor-security-requirements-guidance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -13,9 +15,10 @@
 # The team's request is an input fact.
 
 id: "bss:tools/operations/vendor-security-requirements-guidance"
-status: draft
-steward: TBD
-version: 0.2.0
+status: accepted
+steward: bss:role/vendor-security-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/vendor-security-requirements-guidance"
 contract: "bss:catalog/contract/vendor-security-requirements-guidance"
@@ -28,6 +31,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"
+    proposed: true
+    proposed_note: "Cites three draft codes, among them bss.not-found.no-vendor-security-requirement-published; where the request comes from is Proposed (contract open questions 3 and 8)."
     purpose: "Explain to a team which published vendor security requirements apply to a vendor, what they ask, and which evidence the check asks the vendor for."
     kind: query
     when_to_use: >-
@@ -89,6 +94,8 @@ operations:
     open_note: "An explanation reaches a team without a prior review (mode AI-autonomous, C-28). The team that asks is 'open': no context-map row links it to Vendor management advice (contract open question 3). Which evidence is acceptable is open in Security policy & risk (contract open question 4), so the help names what the published requirements ask for and decides nothing about acceptability."
 
   - id: "bss:operation/vendor-security-requirements-guidance/read-vendor-check-result"
+    proposed: true
+    proposed_note: "Cites the accepted code bss.not-found.no-vendor-check-result on an error row the contract marks Proposed; the record of a result is open (contract open question 9)."
     purpose: "Read the result of a vendor check signed off in Security policy & risk, so that it can be explained to the team."
     kind: query
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"
+    proposed: true
+    proposed_note: "The contract between domains carries the published requirements only in a Proposed row (Exposed row 1)."
     direction: consumes
     fact: "That new or changed vendor security requirements have been approved and published"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Service satisfaction measurement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-satisfaction-measurement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # & materials, not here (steward survey, People Enablement 6).
 
 id: "bss:tools/operations/service-satisfaction-measurement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-satisfaction-measurement"
 contract: "bss:catalog/contract/service-satisfaction-measurement"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-satisfaction-measurement/request-satisfaction-answer"
+    proposed: true
+    proposed_note: "Three undecided codes are draft and no context-map row carries the question to a team."
     purpose: "Put the satisfaction question to a team about a request it made and that has been handled."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 6: no context-map row carries the question to a team (the graph's subdomain is used as the destination); when a request counts as handled, and how often and what teams are asked, are not defined."
 
   - id: "bss:operation/service-satisfaction-measurement/record-satisfaction-answer"
+    proposed: true
+    proposed_note: "Two undecided codes are draft and no context-map row carries the answer."
     purpose: "Record what a team said about how well its request was handled."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open question 5: whether an answer holds personal data, how long it is kept and what law limits its collection are not recorded."
 
   - id: "bss:operation/service-satisfaction-measurement/publish-satisfaction-result"
+    proposed: true
+    proposed_note: "The codes for no answers and for the follow-up on a poor result are draft; what the review afterwards covers is open."
     purpose: "Report the satisfaction result for a service, summarised from teams' answers, alongside usage and service level performance."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: "Contract open questions 4 and 5: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data. No decision settles this flag; the round 7 review left it a proposal."
 
   - id: "bss:operation/service-satisfaction-measurement/read-satisfaction-result"
+    proposed: true
+    proposed_note: "Two codes are draft, and the level at which a result is reported has no source."
     purpose: "Read the reported satisfaction result for a service."
     kind: query
     when_to_use: >-

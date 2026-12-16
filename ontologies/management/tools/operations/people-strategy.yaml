@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/people-strategy"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/people-strategy"
 contract: "mgmt:catalog/contract/people-strategy"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/people-strategy/record-strategy-draft"
+    proposed: true
+    proposed_note: "Two Inputs rows are proposed; draft code mgmt.undecided.people-strategy-content-not-defined."
     purpose: "Record a drafted people strategy for the company as a whole, in line with the corporate themes and goals."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "What a people strategy holds is not recorded (contract open question 3), and two of the three inputs are open."
 
   - id: "mgmt:operation/people-strategy/propose-strategy-for-agreement"
+    proposed: true
+    proposed_note: "The Outputs row on the drafted strategy is proposed in part; draft code mgmt.not-found.people-strategy-not-set."
     purpose: "Put the drafted people strategy to the Management Team for its consensus decision."
     kind: command
     when_to_use: >-
@@ -91,6 +98,8 @@ operations:
     open_note: "No context-map row or cross-domain contract carries the draft to Consensus decisions & escalation (contract open question 1), and that the strategy is a consensus decision rests on the candidate journey (open question 2)."
 
   - id: "mgmt:operation/people-strategy/record-agreed-strategy"
+    proposed: true
+    proposed_note: "The Outputs row on the agreed strategy is proposed in part; it cites mgmt.declined.consensus-not-reached on a proposed error row."
     purpose: "Record that the Management Team has agreed the people strategy, so that it stands and can be carried forward."
     kind: command
     when_to_use: >-
@@ -125,6 +134,8 @@ operations:
     open_note: "Whether the agreed strategy also leaves Human Resources (to the teams or to Business Support) is open (contract open question 5)."
 
   - id: "mgmt:operation/people-strategy/read-agreed-strategy"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.people-strategy-not-set on a proposed error row."
     purpose: "Read the people strategy the Management Team has agreed."
     kind: query
     when_to_use: >-

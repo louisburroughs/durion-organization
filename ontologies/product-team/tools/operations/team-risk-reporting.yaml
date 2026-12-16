@@ -1,4 +1,6 @@
-# Tool design for the capability "Team risk reporting" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/team-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -19,9 +21,10 @@
 #   cross-domain contract mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report; pt5-022:
 #   the cycle is stated in Enterprise risk's entry and contract), stage 2, 11 December 2026.
 id: "pt:tools/operations/team-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-risk-reporting"
 contract: "pt:catalog/contract/team-risk-reporting"
@@ -34,6 +37,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/team-risk-reporting/list-team-risk-inputs"
+    proposed: true
+    proposed_note: "Its output, the inputs for the cycle as aggregates, is no row of the contract's Outputs table."
     purpose: "List the risk inputs the team holds for the cycle: financial risks, vendor risk results and the residual key-person dependency."
     kind: query
     when_to_use: >-
@@ -194,6 +199,8 @@ operations:
     open_note: "Settled (R-34, The Board's choice, 10 December 2026): the Consensus facilitator records the team's consensus on the report; the Work coordinator sends it (hand-over-team-risk-report; R-26)."
 
   - id: "pt:operation/team-risk-reporting/hand-over-team-risk-report"
+    proposed: true
+    proposed_note: "The id of the event it sends is still marked a Proposal in the contract between domains with Enterprise risk."
     purpose: "Send the team's agreed risk report to Enterprise risk, for the enterprise risk register."
     kind: command
     when_to_use: >-
@@ -305,6 +312,8 @@ operations:
 
 events:
   - id: "pt:event/team-risk-reporting/team-risk-report-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a decided row but marks the event id a Proposal."
     direction: emits
     fact: "The team's agreed risk report for the quarter, or 'no risk', in the team's own terms; key-person risk in aggregate only"
     personal_data: false

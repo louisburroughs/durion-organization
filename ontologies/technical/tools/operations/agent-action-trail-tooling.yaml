@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent action trail tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-action-trail-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # halts an agent or judges an action: the Product Team and Business Support do that.
 
 id: "tech:tools/operations/agent-action-trail-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-action-trail-tooling"
 contract: "tech:catalog/contract/agent-action-trail-tooling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-action-trail-tooling/propose-agent-action-trail-tooling"
+    proposed: true
+    proposed_note: "Contract open questions 1, 2 and 4 are open; two undecided codes are draft; two inputs have no agreed source."
     purpose: "Build trail tooling, and its reader, that records an agent's action, tool and ontology rule in a tools-development sandbox and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 4: route of a team's need, retention rules for agent logs, and corporate systems. Settled: the split with observability (AI & Agent Engineering 6); test data is synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts only (P-78, third open register)."
 
   - id: "tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling"
+    proposed: true
+    proposed_note: "Contract open questions 1 and 5 are open; the not-found code and two undecided codes are draft."
     purpose: "Approve built trail tooling as complete, so that Product Teams can rely on it to trace their agents."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: "Contract open questions 1 and 5: no row carries the tooling to a Product Team; the register entry goes on the row 'released versions for the one register; adopting teams back' (AI & Agent Engineering 1); what a complete trail contains. Settled: this capability approves build and release (AI & Agent Engineering 8)."
 
   - id: "tech:operation/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring"
+    proposed: true
+    proposed_note: "The not-found code is draft, and no contract between domains is written for the row."
     purpose: "Offer the trail tooling and its reader, once demonstrated in a sandbox and released, to Reliability & observability practices to fit into the monitoring tooling."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: "Settled: the context-map row 'released trail tooling and its reader' carries it to Reliability & observability practices (AI & Agent Engineering 6). No contract between domains is written for the row yet."
 
   - id: "tech:operation/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval"
+    proposed: true
+    proposed_note: "The code tech.not-found.agent-action-trail-tooling-not-found is draft."
     purpose: "Withdraw the approval of trail tooling whose later validation or packaging failed, so that it is not available as released."
     kind: command
     when_to_use: >-
@@ -202,6 +213,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-action-trail-tooling/decline-agent-action-trail-tooling"
+    proposed: true
+    proposed_note: "The code tech.not-found.agent-action-trail-tooling-not-found is draft."
     purpose: "Decline built trail tooling, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -241,6 +254,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-action-trail-tooling/read-agent-action-trail-tooling"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the caller and the input source); the not-found code is draft."
     purpose: "Read the approved trail tooling and what it records."
     kind: query
     when_to_use: >-

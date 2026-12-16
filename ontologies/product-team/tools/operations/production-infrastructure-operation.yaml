@@ -1,4 +1,6 @@
-# Tool design for the capability "Production infrastructure operation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/production-infrastructure-operation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # break-glass access, decides a transfer or buys anything from a provider.
 
 id: "pt:tools/operations/production-infrastructure-operation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/production-infrastructure-operation"
 contract: "pt:catalog/contract/production-infrastructure-operation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/production-infrastructure-operation/propose-production-change"
+    proposed: true
+    proposed_note: "The input row \"Reliability requirements for the infrastructure\" is proposed."
     purpose: "Draft a change to the product's production hosting, services or providers."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Settled (third open register pt3-047, contract guarantee 10): an automatic adjustment inside approved limits needs no approval and is not drafted here; a change outside them is."
 
   - id: "pt:operation/production-infrastructure-operation/approve-production-change"
+    proposed: true
+    proposed_note: "Precondition 2 and part of guarantee 3 are proposed and contract open questions 1 and 4 are open."
     purpose: "Approve a drafted change to production, or a drafted access request, so that it takes effect or is passed on."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Contract open questions 1 and 4: which team's Delivery engineer approves in a transfer, and what happens while a provider is unavailable."
 
   - id: "pt:operation/production-infrastructure-operation/decline-production-change"
+    proposed: true
+    proposed_note: "Part of guarantee 3 is proposed and the code pt.not-found.production-change-not-found is draft."
     purpose: "Decline a drafted change to production, or a drafted access request, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/production-infrastructure-operation/request-production-access"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3, part of guarantee 3 and guarantee 4 are proposed and contract open questions 1, 5 and 6 are open."
     purpose: "Pass a member's need for access to production, or for its removal, to Identity & access management as an access request."
     kind: command
     when_to_use: >-
@@ -216,6 +227,8 @@ operations:
     open_note: "Contract open questions 1, 5 and 6: which team's Delivery engineer approves in a transfer (both teams holding access for an overlap is settled, Product Evolution 14 and 15; when it ends is settled by P-54, third open register: one full on-call rotation carried alone by the receiving team, at the latest 30 days after the hand-over is confirmed, then removal of the handing-over members' access is requested here; guarantee 9), the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
 
   - id: "pt:operation/production-infrastructure-operation/read-production-state"
+    proposed: true
+    proposed_note: "The code pt.not-found.production-change-not-found is draft."
     purpose: "Read what the product's production consists of, whether it runs as last approved, and the drafts awaiting approval."
     kind: query
     when_to_use: >-

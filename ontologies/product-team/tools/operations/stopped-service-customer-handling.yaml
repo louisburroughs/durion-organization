@@ -1,4 +1,6 @@
-# Tool design for the capability "Stopped-service customer handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/stopped-service-customer-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # waives service, gives credit or sends billing's notice.
 
 id: "pt:tools/operations/stopped-service-customer-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/stopped-service-customer-handling"
 contract: "pt:catalog/contract/stopped-service-customer-handling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/stopped-service-customer-handling/read-stopped-service-status"
+    proposed: true
+    proposed_note: "Both codes are draft and how the team reads the status is open (contract open question 1)."
     purpose: "Read whether central billing has stopped or resumed a customer's service for non-payment."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "How the team reads the status, directly or through the embedded billing integration, is open (contract open question 1)."
 
   - id: "pt:operation/stopped-service-customer-handling/issue-stopped-service-answer"
+    proposed: true
+    proposed_note: "Guarantees 1 and 6 are proposed in part and five codes are draft (contract open questions 2, 3 and 7)."
     purpose: "Answer a customer's question about service stopped or resumed for non-payment from the status, naming payment as what restores it, and record the answer."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "The restoration steps, the plan state and what is kept of the answer are open (contract open questions 2, 3 and 7). A question on when a stopped subscription ends is answered with P-34's rule (90 days after the stop, reminders at 30 and 60 days); pt.undecided.off-boarding-after-non-payment is no longer raised (open register 4, pt4-022)."
 
   - id: "pt:operation/stopped-service-customer-handling/hand-over-disputed-enquiry"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in part (the Support specialist takes the case) and one code is draft."
     purpose: "Pass a customer's dispute of the stop or the charge to the Support specialist, who sends a dispute of the stop to Revenue collection & billing operations."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open: false
 
   - id: "pt:operation/stopped-service-customer-handling/notify-stopped-account"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in part and one code is draft (contract open question 5)."
     purpose: "Tell Customer success & accounts that an account's service has stopped or resumed for non-payment."
     kind: event
     when_to_use: >-

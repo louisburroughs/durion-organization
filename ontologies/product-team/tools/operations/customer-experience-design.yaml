@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer experience design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/customer-experience-design, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # nothing here designs or changes the product's interface.
 
 id: "pt:tools/operations/customer-experience-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-experience-design"
 contract: "pt:catalog/contract/customer-experience-design"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-experience-design/propose-design"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and the code pt.not-found.customer-experience-design-not-found is draft; what a design contains is open (contract open question 4)."
     purpose: "Draft or revise the customer experience design and improvement plan."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Contract open question 4: what a design and an improvement plan contain."
 
   - id: "pt:operation/customer-experience-design/record-agreed-design"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and the code pt.not-found.customer-experience-design-not-found is draft."
     purpose: "Record the customer experience design and improvement plan the team has agreed by consensus."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-experience-design/record-alignment"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and guarantee 7 is proposed in part; contract open questions 1 and 2 are open."
     purpose: "Record whether an update to the product's design system or interface fits the agreed customer experience, with the differences found."
     kind: command
     when_to_use: >-
@@ -144,6 +153,8 @@ operations:
     open_note: "Contract open questions 1 and 2: which side changes on a difference and whether rollout waits, and no row to Product design & UX. Settled (steward survey, Product Development 13): a clash is settled by the team's consensus, and with no agreed design the alignment is recorded as not applicable."
 
   - id: "pt:operation/customer-experience-design/read-design"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-experience-design-not-found is draft, on a proposed error row."
     purpose: "Read the agreed customer experience design and improvement plan, or a draft and its alignments."
     kind: query
     when_to_use: >-

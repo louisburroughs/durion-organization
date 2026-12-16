@@ -1,4 +1,6 @@
-# Tool design for the capability "Budget-to-actuals tracking" (Business Support Team's own). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/budget-to-actuals-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # changes only by the team's consensus; the work plan only when a revision is approved.
 
 id: "bss:tools/operations/budget-to-actuals-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/budget-to-actuals-tracking"
 contract: "bss:catalog/contract/budget-to-actuals-tracking"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/budget-to-actuals-tracking/record-budget-comparison"
+    proposed: true
+    proposed_note: "The period compared is a Proposed input row (open question 2) and two draft codes are cited (own-tracking-period-not-defined, own-tracking-of-another-teams-spend)."
     purpose: "Set the spend reported back to the team against its operating budget and keep the comparison."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open question 2: the period compared is not recorded. Open question 3: that all actuals from the books are compared is settled (steward survey, Team Management 11), and the context-map row from Accounting & financial reporting carries them; whether payroll cost is aggregated is open. Open question 6: whether the comparison shows a person's spend."
 
   - id: "bss:operation/budget-to-actuals-tracking/read-budget-comparison"
+    proposed: true
+    proposed_note: "The period compared is a Proposed input row and two draft codes are cited (own-budget-comparison-not-found, own-tracking-of-another-teams-spend)."
     purpose: "Read how the team's reported spend stands against its operating budget."
     kind: query
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "Contract open question 6: whether the comparison shows which person claimed or spent, and so who in the team may read it, is not decided."
 
   - id: "bss:operation/budget-to-actuals-tracking/record-spend-divergence"
+    proposed: true
+    proposed_note: "What counts as a divergence is a Proposed input row (open question 1) and two draft codes are cited."
     purpose: "Record that the team's spending diverges from its operating budget and pass the divergence on for the adjustment of the team's plans."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Product-ontology guideline drafting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/product-ontology-guideline-drafting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # which hears Product Teams' ontology stewards before it submits.
 
 id: "tech:tools/operations/product-ontology-guideline-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/product-ontology-guideline-drafting"
 contract: "tech:catalog/contract/product-ontology-guideline-drafting"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/product-ontology-guideline-drafting/propose-guideline-change"
+    proposed: true
+    proposed_note: "A team's request as a case for change has no intake or context-map row (contract input \"The case for change\", proposed part; entry open question 1)."
     purpose: "Draft a new or changed product-ontology rule, with its source and tag, and put it to the Ontology methodologist."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Still open: a team's request has no intake or context-map row (entry, open question 1). Contract open question 3 settled 10 December 2026 (third open register, tech3-046): a returned change is redrafted as a new version through the same route, answering each of Standards' recorded reasons (precondition 7); tech.undecided.standard-proposal-resubmission-after-decline replaced by tech.declined.resubmission-without-response-to-reasons. Open question 4 settled 10 December 2026 (open-register-2 confirm-apply ROUND-2-OUTCOME.md Q-126, confirmed by The Board): a guideline's retirement is drafted here; tech.undecided.guideline-retirement-drafting-not-defined removed."
 
   - id: "tech:operation/product-ontology-guideline-drafting/approve-guideline-change"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.guideline-change-not-found sits on a proposed error row."
     purpose: "Approve a drafted guideline change so that it can go forward for approval as a standard."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/product-ontology-guideline-drafting/decline-guideline-change"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.guideline-change-not-found sits on a proposed error row."
     purpose: "Decline a drafted guideline change, so that it goes nowhere."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/product-ontology-guideline-drafting/hand-over-guideline-change"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.guideline-change-not-found sits on a proposed error row."
     purpose: "Hand an approved guideline change to Technical standards, which submits it to Standards for approval as a standard."
     kind: command
     when_to_use: >-
@@ -207,6 +218,8 @@ operations:
     open_note: "Settled: the route is through Technical standards, submitted by tech:capability/standards-proposal-drafting (FINAL-SET.md tech-043); Product Teams' ontology stewards are heard there before submission (Product Ontology 18; Shared Operations 2; tech2-034, tech.not-ready.binding-teams-not-heard). tech.undecided.standards-consultation-before-submission removed (open-register-2 CONFIRMATIONS.md point 15)."
 
   - id: "tech:operation/product-ontology-guideline-drafting/read-guideline-change"
+    proposed: true
+    proposed_note: "The output \"The case for change and each rule's source\" is a proposed row with no receiver, the not-found code is a draft, and contract open question 5 is open."
     purpose: "Read an approved guideline change, with its case for change and the source of each rule."
     kind: query
     when_to_use: >-

@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/escalated-chargeback-takeover.
 # Scope: taking over, as a legal claim, a chargeback the third-party billing provider has handed back
 # (journey pt:journey/customer-dispute-referral, stage 2).
 id: "mgmt:tools/operations/escalated-chargeback-takeover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/escalated-chargeback-takeover"
 contract: "mgmt:catalog/contract/escalated-chargeback-takeover"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/escalated-chargeback-takeover/propose-takeover"
+    proposed: true
+    proposed_note: "Guarantee 7 and the input row \"The history of the customer's account\" are proposed; two draft codes; the approval block rests on the mode."
     purpose: "Assemble a handed-back chargeback's evidence and history into a claim file, so that Lawsuit and claim intake records it as a claim on the hand-back alone."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Recorded through Lawsuit and claim intake on the hand-back alone (steward survey, Product Team, Go-to-Market 17); the approval stays until the graph's mode is settled. What the hand-over must hold and the account history link are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/escalated-chargeback-takeover/decline-takeover"
+    proposed: true
+    proposed_note: "The output row \"The file sent back for correction\" is proposed in part (who corrects it, contract open question 2); draft code."
     purpose: "Send a claim file back for correction, with the reason; the claim stays recorded and the takeover is not refused."
     kind: command
     when_to_use: >-

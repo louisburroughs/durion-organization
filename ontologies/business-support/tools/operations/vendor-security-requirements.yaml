@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/vendor-security-requirements.
 
 id: "bss:tools/operations/vendor-security-requirements"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/vendor-security-requirements"
 contract: "bss:catalog/contract/vendor-security-requirements"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/vendor-security-requirements/propose-vendor-security-requirements"
+    proposed: true
+    proposed_note: "Precondition 1, part of guarantee 2 and its input row are Proposed, and its error row is Proposed."
     purpose: "Draft new or changed security requirements that vendors must meet, from the published security policies."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "No security policy and no vendor security requirement is written yet (contract open question 7); what starts a change is not recorded."
 
   - id: "bss:operation/vendor-security-requirements/approve-vendor-security-requirements"
+    proposed: true
+    proposed_note: "Precondition 1, guarantee 1, part of guarantee 2 and both output rows are Proposed, and it cites two draft codes."
     purpose: "Approve proposed vendor security requirements so that they are published."
     kind: command
     when_to_use: >-
@@ -101,6 +108,8 @@ operations:
     open_note: "A context-map row carries the requirements to Vendor management advice only; every other destination is open (contract open question 2)."
 
   - id: "bss:operation/vendor-security-requirements/propose-vendor-assessment-result"
+    proposed: true
+    proposed_note: "It cites two draft codes; which evidence is acceptable is open (contract open question 4)."
     purpose: "Assess a vendor's evidence against the published requirements and prepare the result for approval."
     kind: command
     when_to_use: >-
@@ -160,6 +169,8 @@ operations:
     open_note: "Decided (The Board, 10 December 2026, C-27; Q-100 option (a)): this capability holds the vendor check; Vendor security requirements guidance only explains, helps gather evidence and reads the signed-off result (contract guarantee 11, open question 6). Which evidence is acceptable is open (open question 4). The Security risk architect signs off (R-11). A vendor that receives no personal or restricted data needs only a self-declaration recorded with the purchase, and a renewal is re-checked only on a change, after 24 months or after an incident (P-13; contract guarantee 13)."
 
   - id: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
+    proposed: true
+    proposed_note: "The output row \"The record of the approval\" is Proposed and it cites two draft codes; the approver is decided (R-11)."
     purpose: "Approve a proposed assessment result so that it is passed to the team that asked."
     kind: command
     when_to_use: >-
@@ -208,6 +219,8 @@ operations:
     open_note: "Decided (The Board, 10 December 2026, R-11): the Security risk architect signs off; the Privacy officer contributes where personal data is involved. Decided (bss3-024): one event, vendor-assessment-result-approved, for every reader. Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms. Decided (C-27; Q-100): the sign-off is held here, and a Product Team gets the result on its own two-way row; no row carries it to the Technical Team or to Contract support yet (contract open question 2). Decided (Legal 3): a result of not met is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the approval signs off the result, not the purchase."
 
   - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
+    proposed: true
+    proposed_note: "The output row \"The published vendor security requirements\" is Proposed and it cites two draft codes."
     purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
     kind: query
     when_to_use: >-
@@ -258,6 +271,8 @@ operations:
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"
+    proposed: true
+    proposed_note: "The contract between domains carries the published requirements only in a Proposed row."
     direction: emits
     fact: "That new or changed vendor security requirements have been approved and published"
     personal_data: false
@@ -280,6 +295,8 @@ events:
     operation: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
   # Fifth open register, stage 2 (pt-finance row): the Product Team's request for a vendor check.
   - id: "pt:event/outside-service-contracting/vendor-check-requested"
+    proposed: true
+    proposed_note: "The contract marks the event id Proposed (a draft name); the request itself is a decided row."
     direction: consumes
     fact: "The team's request for a vendor security check: which vendor, for what purchase or renewal, with the vendor's evidence"
     personal_data: false

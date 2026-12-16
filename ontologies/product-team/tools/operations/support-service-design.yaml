@@ -1,4 +1,6 @@
-# Tool design for the capability "Support service design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-service-design, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # while no context-map row carries it.
 
 id: "pt:tools/operations/support-service-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-service-design"
 contract: "pt:catalog/contract/support-service-design"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/support-service-design/propose-design"
+    proposed: true
+    proposed_note: "Three codes are draft and its output goes to no recorded place (contract open questions 3, 4 and 7)."
     purpose: "Propose the support service's channels, hours, priorities, escalation procedures and tools, for the team's agreement."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "The proposal goes to the team's consensus over no recorded row; escalation alignment and the rest of a design's content are open (contract open questions 3, 4 and 7). AI limits and the self-service channel are settled (steward survey, Customer Experience 6; Shared Operations other 19), and the read of promised service levels is settled (open register 2, pt2-023)."
 
   - id: "pt:operation/support-service-design/record-agreed-design"
+    proposed: true
+    proposed_note: "The code pt.undecided.support-design-to-team-decision-handover-not-agreed is draft (contract open questions 3 and 9)."
     purpose: "Record a support service design the team has agreed by consensus as the way the product's support works."
     kind: command
     when_to_use: >-
@@ -139,6 +146,8 @@ operations:
     open_note: "The team's decision reaches Customer support, and a tool need reaches Purchasing & outside services, over no recorded row (contract open questions 3 and 9)."
 
   - id: "pt:operation/support-service-design/read-design"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-service-design-not-found is draft."
     purpose: "Read the support service design in force, or a proposed one."
     kind: query
     when_to_use: >-

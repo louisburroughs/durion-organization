@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/external-training-programme-sourcing, for
 # bss:journey/external-training-programme-adoption, stages 2 and 5 (stage 1 moved out:
 # steward survey People Enablement 7).
@@ -6,9 +8,10 @@
 # holds anything about an individual.
 
 id: "bss:tools/operations/external-training-programme-sourcing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/external-training-programme-sourcing"
 contract: "bss:catalog/contract/external-training-programme-sourcing"
@@ -23,6 +26,8 @@ operations:
   # record-training-gap was removed: gap identification moved to the materials feedback and
   # upkeep work (steward survey People Enablement 7).
   - id: "bss:operation/external-training-programme-sourcing/record-provider-comparison"
+    proposed: true
+    proposed_note: "The input \"Sourcing options and comparison of quotes\" is Proposed in the contract; two draft codes."
     purpose: "Record the training providers and programmes searched and compared against the stated gap."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "How sourcing advice and the quote comparison reach this subdomain is open (contract open question 5); whether marketing and analytics programmes are covered is open (contract open question 9)."
 
   - id: "bss:operation/external-training-programme-sourcing/record-fit-judgment"
+    proposed: true
+    proposed_note: "The output row \"Judgment of fit\" is Proposed in part (to the capabilities that check, contract and buy: open); who decides and who buys is decided (People Enablement 9)."
     purpose: "Record the people-practice trainer's judgment that a provider's programme fits the gap, or that none does."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Who decides and who buys are decided (People Enablement 9). No hand-over of the judgment to the checking, contracting and budget capabilities is designed: no context-map row carries it."
 
   - id: "bss:operation/external-training-programme-sourcing/propose-adapted-programme"
+    proposed: true
+    proposed_note: "Three draft codes on Proposed error rows (adaptation rights, participant data, programme not delivered); contract open questions 6, 7 and 8."
     purpose: "Hand the provider's programme, adapted to Durion's practices and frameworks, to the people-practice training that teams receive."
     kind: command
     when_to_use: >-
@@ -168,6 +177,8 @@ operations:
     open_note: "The provider's checks come before adoption and the contract (Q-101; precondition 4). A provider that receives no personal or restricted data is checked by a self-declaration only, recorded with the purchase, and a renewal is re-checked only on a change, after 24 months or after an incident (P-13, third open register; guarantee 13 of `vendor-security-requirements`); the former vendor-check error code is no longer cited here (fourth open register, bss4-022; bss5-014). Still open: what the provider permits Durion to change, and how an adapted programme is released to teams (contract open questions 6, 7 and 8)."
 
   - id: "bss:operation/external-training-programme-sourcing/list-outside-programmes"
+    proposed: true
+    proposed_note: "Its only output, \"Programmes brought in\", is a Proposed row of the contract; three draft codes."
     purpose: "List the outside programmes that have been brought in."
     kind: query
     when_to_use: >-

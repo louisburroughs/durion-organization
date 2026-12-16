@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/sanctions-and-export-screening.
 id: "mgmt:tools/operations/sanctions-and-export-screening"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/trade-compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/sanctions-and-export-screening"
 contract: "mgmt:catalog/contract/sanctions-and-export-screening"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/sanctions-and-export-screening/record-party-screening"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 5); the input row The party to be screened is Proposed in part; four draft codes."
     purpose: "Screen a referred party against the restrictions the programme covers and record the result."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "What the programme covers is not recorded, so no party can be cleared today (contract open question 1). The routes for Procurement's vendors, billing records and self-service sign-ups have no context-map row (open question 5). A team's own vendor is screened at selection on request, and contract drafting waits for the result (steward survey Risk & Compliance 12; contract guarantee 7). Rescreening on a list change is not decided."
 
   - id: "mgmt:operation/sanctions-and-export-screening/record-match-decision"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); draft code action-after-screening-match."
     purpose: "Record what the Trade compliance officer decides follows a match: the party is cleared or blocked."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "What must follow a true match (a report, a licence application), and what happens to a live subscription, are not modelled (contract open question 3). For a prospective customer a blocked result binds and closes the opportunity, and signing and activation wait for the result (steward survey, Product Team, Go-to-Market 2; contract guarantee 8); what blocked obliges for a vendor is open (open question 2)."
 
   - id: "mgmt:operation/sanctions-and-export-screening/read-screening-result"
+    proposed: true
+    proposed_note: "Open (contract open question 6); the input row The party to be screened is Proposed in part (which facts)."
     purpose: "Read the result of a screening: cleared, a match awaiting a decision, or blocked."
     kind: query
     when_to_use: >-
@@ -160,6 +169,8 @@ operations:
 
 events:
   - id: "mgmt:event/sanctions-and-export-screening/screening-result"
+    proposed: true
+    proposed_note: "The contract row is Proposed in part: where the result is held and for how long."
     direction: emits
     fact: "The screening result for a prospective customer a Product Team referred"
     personal_data: true

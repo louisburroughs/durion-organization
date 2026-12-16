@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/dispute-settlement-and-resolution.
 id: "mgmt:tools/operations/dispute-settlement-and-resolution"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/dispute-settlement-and-resolution"
 contract: "mgmt:catalog/contract/dispute-settlement-and-resolution"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/dispute-settlement-and-resolution/record-settlement-decision"
+    proposed: true
+    proposed_note: "Four draft undecided codes; signature within limits and the consent terms are open; the dollar figures wait for the first operating budget (P-01)."
     purpose: "Record that a person has decided the corporation settles a dispute on stated terms, or withdraws its own claim or defence."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Decided (steward survey Risk & Compliance 13, 14): within limits Disputes & claims decides, above a limit the CEO with signature in Governance, the board for material matters; an insured claim follows the policy's consent terms. Open: the limits, signature within limits and the consent terms (contract open questions 1, 2 and 5). The hand-over of an above-limit settlement to Governance is `hand-over-above-limit-settlement` (open register, mgmt-041). The calling role records a decision; it is not thereby the decider."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/hand-over-above-limit-settlement"
+    proposed: true
+    proposed_note: "Draft codes mgmt.not-ready.settlement-awaits-ceo-decision and mgmt.undecided.settlement-decision-authority; the dollar figures are not set."
     purpose: "Hand a settlement, pursuit or agency penalty that is above a delegated limit to Governance for the CEO's decision and signature, or a material matter for the board."
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 13. The lead's limit is 1% and the material line 5% of the annual operating budget per matter, with the dollar figures fixed when the first operating budget is approved (fourth open register, P-01); what makes a matter material is set (third open register, P-24); the calling role is the Disputes and claims lead (R-18). The permission is assembled by `generate_tools.py`."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/request-service-credit-decision"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-ready.service-credit-not-decided."
     purpose: "Ask the Product Team's Customer success & accounts to decide a service credit that a settlement would include."
     kind: command
     when_to_use: >-
@@ -158,6 +167,8 @@ operations:
     open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 13; the row to Customer success & accounts is in the context map. The permission is assembled by `generate_tools.py`."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/record-dispute-outcome"
+    proposed: true
+    proposed_note: "Four draft undecided codes; no row to Accounting & financial reporting or to Governance; appeal and release of the hold are open (contract open questions 4, 6 and 7)."
     purpose: "Record how a dispute ended (settlement, judgment or withdrawal) and what the corporation owes or is owed, and pass that to Enterprise risk."
     kind: command
     when_to_use: >-
@@ -214,6 +225,8 @@ operations:
     open_note: "Payment is through Payables as a payment due (Risk & Compliance other 16; contract open question 3 settled); which Payables capability takes it is open. No row carries the books or board reporting; appeal and the release of the hold are open (contract open questions 4, 6 and 7)."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/read-dispute-outcome"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.dispute-outcome-not-recorded."
     purpose: "Read how a dispute ended and what the corporation owes or is owed under it."
     kind: query
     when_to_use: >-

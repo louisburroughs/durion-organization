@@ -1,8 +1,8 @@
 # Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # A bundle marked `described: true` is kept as written; the others are drafts.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: mgmt:tools/access-capabilities
-status: draft
+status: accepted
 access_capabilities:
 - id: mgmt:access/above-limit-contract-review
   label: Reviewing a contract above a delegated limit
@@ -591,7 +591,6 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/escalated-chargeback-takeover/propose-takeover
-  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
   - mgmt:permission/escalated-chargeback-takeover/decline-takeover
   - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
   basis: owned_by
@@ -2217,7 +2216,6 @@ access_capabilities:
   permissions:
   - mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
   - mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
-  - mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
   - mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
   basis: owned_by
   roles:

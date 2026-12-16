@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility allocation" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/responsibility-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # No operation negotiates or records a TMLU, or grants, moves or removes access.
 
 id: "bss:tools/operations/responsibility-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/responsibility-allocation"
 contract: "bss:catalog/contract/responsibility-allocation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/responsibility-allocation/list-responsibility-spread"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed, the code own-responsibilities-list-source is draft, and open question 3 is open."
     purpose: "List which member carries which of the team's responsibilities, and which responsibilities no member carries."
     kind: query
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "The graph's secondary mode lets AI show the spread and gaps; the human-only rule of the method allows no AI agent, so none is allowed here. The source of the list of responsibilities is open (contract open question 3)."
 
   - id: "bss:operation/responsibility-allocation/record-responsibility-allocation"
+    proposed: true
+    proposed_note: "Guarantees 1, 2 and 3 are Proposed and four draft codes are cited."
     purpose: "Record that a member has agreed to carry a responsibility of the team."
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "Every allocation needs the team's consensus (Team Management 4 and 5), and a responsibility no present member takes goes to the team's consensus between a staffing need and outside help (Team Management 9). Open: in what record an allocation is kept (contract open question 4), and what follows when the member and the team do not agree first responsibilities (open question 2)."
 
   - id: "bss:operation/responsibility-allocation/withdraw-responsibility-allocation"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed, two draft codes are cited, and the operation is a proposed shape (open question 5)."
     purpose: "Record that a member no longer carries a responsibility, so that it is shown as not allocated."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Proposed shape: the contract's third output (responsibilities no member carries) needs a way to arise; where this ends and Member departure handover starts is open (contract open question 5)."
 
   - id: "bss:operation/responsibility-allocation/request-emergency-access"
+    proposed: true
+    proposed_note: "Its error code sits on a Proposed error row of the contract between domains, and whether Responsibility cover planning should hold it is open (open question 9)."
     purpose: "Ask, in Workplace technology & support, for the use of emergency (break-glass) access to a registered critical account whose holder is absent or has left."
     kind: command
     when_to_use: >-
@@ -208,6 +219,8 @@ operations:
     open_note: "Mirror of pt:operation/responsibility-allocation/request-emergency-access (pt4-039; bss-team-management's Proposal, named as worded there). Caller decided by The Board (R-06, option A). The record of the use comes back as mgmt:event/break-glass-access-custody/emergency-access-used and is taken in by record-emergency-access-use (fifth open register, mgmt5-008). Open: whether Responsibility cover planning should hold the operation instead (contract open question 9)."
 
   - id: "bss:operation/responsibility-allocation/record-emergency-access-use"
+    proposed: true
+    proposed_note: "The operation and its caller are a Proposal named by no decision (open question 4)."
     purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Practitioner observation method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/practitioner-observation-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # makes a finding a rule. No operation touches personal data.
 
 id: "tech:tools/operations/practitioner-observation-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/practitioner-observation-method"
 contract: "tech:catalog/contract/practitioner-observation-method"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/practitioner-observation-method/propose-observation-method-revision"
+    proposed: true
+    proposed_note: "The consent and jurisdiction codes are drafts on proposed rows, and contract open questions 1 and 5 are open."
     purpose: "Draft a new or revised version of the observation method, with what it changes and why, for the Practitioner research methodologist to approve or decline."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "How consent to be observed is recorded and which jurisdictions apply are open (contract open questions 1 and 5). What attributed evidence names is settled: a pseudonymous research record (contract guarantee 4; Product Ontology 4)."
 
   - id: "tech:operation/practitioner-observation-method/approve-observation-method-revision"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in part, two draft codes are cited, and how teams learn of a new version is open (contract open question 4)."
     purpose: "Approve a drafted revision so that it becomes the observation method offered to Product Teams and to Domain agent methods."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "How teams learn of a new version is open (contract open question 4). A new observation method is piloted before it is offered (contract guarantee 7; Knowledge Engineering 8)."
 
   - id: "tech:operation/practitioner-observation-method/decline-observation-method-revision"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.observation-method-revision-not-found sits on a proposed error row."
     purpose: "Decline a drafted revision, so that the version approved before stays the observation method."
     kind: command
     when_to_use: >-

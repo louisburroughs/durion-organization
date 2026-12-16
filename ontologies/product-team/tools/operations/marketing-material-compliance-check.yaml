@@ -1,4 +1,6 @@
-# Tool design for the capability "Marketing material compliance check". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/marketing-material-compliance-check, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # released or used; Business Support gives guidance and checks nothing.
 
 id: "pt:tools/operations/marketing-material-compliance-check"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/marketing-material-compliance-check"
 contract: "pt:catalog/contract/marketing-material-compliance-check"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/marketing-material-compliance-check/propose-compliance-check-result"
+    proposed: true
+    proposed_note: "Open: which advertising and marketing-consent rules apply (contract open question 2); draft code pt.undecided.marketing-compliance-check-before-release."
     purpose: "Check a drafted piece of marketing material against Business Support's marketing compliance guidance and fixed disclosure and consent checklists, and propose whether it passes."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Which advertising and marketing-consent rules apply, by channel and jurisdiction, is not recorded (contract open question 2). The Product marketer is accountable (open register confirmations, point 3, 9 December 2026) and approves release."
 
   - id: "pt:operation/marketing-material-compliance-check/approve-compliance-check-result"
+    proposed: true
+    proposed_note: "Proposed with the mode: the propose-and-approve pair and its two inputs are not rows of the contract's tables."
     purpose: "Approve the proposed check result so that the piece is recorded as having passed and may be released or used."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/marketing-material-compliance-check/decline-compliance-check-result"
+    proposed: true
+    proposed_note: "Open: material in circulation that fails a re-check (contract open question 4); the decline half of the mode's pair."
     purpose: "Decline the proposed check result: the piece has not passed and is changed or dropped."
     kind: command
     when_to_use: >-

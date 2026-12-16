@@ -1,4 +1,6 @@
-# Tool design for the capability "Team process improvement" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-process-improvement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # names a member.
 
 id: "mgmt:tools/operations/team-process-improvement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-process-improvement"
 contract: "mgmt:catalog/contract/team-process-improvement"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-process-improvement/read-process-measures"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 2); precondition 4 and the measurements input row are proposed and two undecided codes are draft."
     purpose: "Read the measurements that show how the Management Team's own processes perform."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "No measures for the team's processes are defined, and whether a measure may show a member's work is open (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/team-process-improvement/propose-process-change"
+    proposed: true
+    proposed_note: "The input row \"Measurements of how the team works\" is proposed (no measures are defined, contract open question 1)."
     purpose: "Draft a change to one of the Management Team's own processes and put it to the team's consensus decision."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/team-process-improvement/record-process-change"
+    proposed: true
+    proposed_note: "Open (contract open question 3); mgmt.undecided.executive-outcome-carrying-out is draft."
     purpose: "Record a process change the Management Team adopted by consensus and pass the work it needs to team work planning."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
     open_note: "Whether an outcome the CEO or the CTO decides on a deadlocked process change is recorded as adopted is open (contract open question 3)."
 
   - id: "mgmt:operation/team-process-improvement/list-process-changes"
+    proposed: true
+    proposed_note: "mgmt.not-found.process-change-not-found is draft and its error row is proposed."
     purpose: "List the process changes the Management Team adopted and whether each is in use."
     kind: query
     when_to_use: >-

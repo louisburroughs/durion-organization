@@ -1,13 +1,16 @@
-# Tool design for the capability "Reuse readiness assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/reuse-readiness-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: pt:journey/local-innovation-sharing, stage 6, and the capability contract only.
 id: "tech:tools/operations/reuse-readiness-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-generalizer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/reuse-readiness-assessment"
 contract: "tech:catalog/contract/reuse-readiness-assessment"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/reuse-readiness-assessment/check-validation-evidence"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"The summary of the validation evidence\" are Proposed; contract open question 1."
     purpose: "Gather the approved validation result and the packaging and adoption view of a generalized innovation into a summary for the person deciding."
     kind: query
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Contract open question 1: in this journey no validation stage produces the approved validation result."
 
   - id: "tech:operation/reuse-readiness-assessment/record-readiness-judgement"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; no criterion for ready and nothing on what follows not ready (contract open questions 2 and 3); three draft undecided codes."
     purpose: "Record the Innovation generalizer's judgement that a generalized, validated innovation is ready, or not ready, to be packaged for other teams."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open questions 2 and 3: no criterion for ready, and nothing recorded about what follows not ready. The origin team is told by Product Team innovation intake (contract open question 4, settled by tech-079)."
 
   - id: "tech:operation/reuse-readiness-assessment/read-readiness-judgement"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; its code is draft."
     purpose: "Find the recorded readiness judgement for a generalized innovation."
     kind: query
     when_to_use: >-

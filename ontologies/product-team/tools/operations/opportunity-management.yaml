@@ -1,4 +1,6 @@
-# Tool design for the capability "Opportunity management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/opportunity-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and binds nobody. A lead can name a person at the prospect.
 
 id: "pt:tools/operations/opportunity-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/opportunity-management"
 contract: "pt:catalog/contract/opportunity-management"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/opportunity-management/record-lead-qualification"
+    proposed: true
+    proposed_note: "Open: what makes a lead qualified and what may be kept about a prospect (contract open questions 2 and 5); two draft undecided codes."
     purpose: "Record the Account executive's decision that a lead is, or is not, a sales opportunity to pursue."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "What makes a lead qualified, and what may be kept about a prospect, are open (contract open questions 2 and 5)."
 
   - id: "pt:operation/opportunity-management/record-opportunity-outcome"
+    proposed: true
+    proposed_note: "Open: what follows a prospect's withdrawal; draft codes pt.not-found.opportunity-not-found and pt.withdrawn.prospect-withdrew on Proposed error rows."
     purpose: "Record that an opportunity is closed as won or as lost, or closed on a blocked trade-screening result."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "Settled: an expansion is won on signature and subscription change, with consensus before committing capacity (Go-to-Market 15); a new customer is won when the signed contract is recorded in the register (Q-134). Still open: what follows a prospect's withdrawal."
 
   - id: "pt:operation/opportunity-management/request-contract-for-deal"
+    proposed: true
+    proposed_note: "Open: the route of the request (contract open question 3); draft code bss.not-ready.contract-deal-facts-not-given on a Proposed error row."
     purpose: "Ask for a contract for the deal and hand the deal facts to Contract support."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Whether the request goes through Service request intake or straight to Contract support is not stated (contract open question 3)."
 
   - id: "pt:operation/opportunity-management/read-opportunity"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.opportunity-not-found, on an error row the contract marks Proposed."
     purpose: "Read an opportunity and its recorded outcome."
     kind: query
     when_to_use: >-

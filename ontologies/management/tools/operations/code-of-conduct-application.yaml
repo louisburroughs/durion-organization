@@ -1,4 +1,6 @@
-# Tool design for the capability "Code of conduct application". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/code-of-conduct-application, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # operation here (mode human-only).
 
 id: "mgmt:tools/operations/code-of-conduct-application"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/code-of-conduct-application"
 contract: "mgmt:catalog/contract/code-of-conduct-application"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/code-of-conduct-application/record-conduct-concern"
+    proposed: true
+    proposed_note: "Open (contract open question 2); guarantee 5 and the error row for mgmt.not-found.code-of-conduct-not-in-force are proposed."
     purpose: "Record a conduct concern in the Management Team's own work or decisions, recognized against the code Governance sets."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Contract open question 2: how the code reaches the team. When the concern is about the facilitator, another member holds that role for the case (steward survey decision, Team Management 9)."
 
   - id: "mgmt:operation/code-of-conduct-application/hand-over-complaint-referral"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 8); guarantee 5 is proposed and mgmt.undecided.conduct-complaint-referral-link-not-agreed is draft."
     purpose: "Refer a complaint about a Management Team member, or a concern the members have not settled, to Governance's intake; or, where it is about someone working in Governance or about the whole team, to complaint intake in Employment & separation."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Contract open question 3: no context-map row carries the referral to Governance or to Employment & separation, so no event is written; who decides that a concern has not been settled, or has become a complaint, is not recorded. A C-level subject or a mixed complaint goes to the board (open register mgmt2-013); no output to the board is written because the route (directly or through Governance's intake) is not recorded (contract open question 8)."
 
   - id: "mgmt:operation/code-of-conduct-application/record-in-team-handling"
+    proposed: true
+    proposed_note: "Guarantee 5 and the error row for mgmt.not-found.code-of-conduct-not-in-force are proposed."
     purpose: "Record only that a conduct concern that was not a complaint has been settled by the members concerned in conversation and is closed."
     kind: command
     when_to_use: >-

@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/company-software-administration.
 # Scope: setting up the company software for a new employee
 # (journey mgmt:journey/workplace-joiner-equipping, stage 4).
 id: "mgmt:tools/operations/company-software-administration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/company-software-administration"
 contract: "mgmt:catalog/contract/company-software-administration"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/company-software-administration/propose-software-setup"
+    proposed: true
+    proposed_note: "Open (contract open question 2: what the bundle holds); the output \"The proposed set-up\" is Proposed and two codes are draft."
     purpose: "Prepare the set-up of the company software for a new employee, for the Workplace technology administrator to approve."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "A new employee gets the standard bundle with no per-joiner approval and set-up waits for a missing licence (Shared Operations 13; mgmt-081 confirmed the mode pair on 9 December 2026); what the bundle holds is open (contract open question 2). Approval stays only on changes to payroll, finance or billing access, which the owning function's role approves (The Board, K-08: R-16 replaces mgmt-081 on who approves), with Identity & access management checking and granting it as a separate step; not here."
 
   - id: "mgmt:operation/company-software-administration/approve-software-setup"
+    proposed: true
+    proposed_note: "Open: it remains only for software outside the bundle, which is open; its input and output rows are Proposed."
     purpose: "Approve a proposed set-up, so that the company software may be set up for the new employee."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "The standard bundle needs no per-joiner approval (Shared Operations 13; mgmt-081) and its content is set by kind (The Board, P-25). This operation remains only for software outside the bundle, which is open. A change to payroll, finance or billing access is not approved here (third open register, A3): the owning function's role approves and Identity & access management checks and grants it as a separate step (The Board, R-16, confirmed as K-08 on 10 December 2026, replacing mgmt-081, which put the approval in Identity & access management). The owning function's role for each system is not named by a role id."
 
   - id: "mgmt:operation/company-software-administration/decline-software-setup"
+    proposed: true
+    proposed_note: "Open: grounds for declining are not recorded; mgmt.declined.software-setup-not-accepted is draft on a Proposed row."
     purpose: "Decline a proposed set-up, so that it is not carried out."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "On what grounds a set-up is declined is not recorded (contract, error behaviour)."
 
   - id: "mgmt:operation/company-software-administration/record-software-setup"
+    proposed: true
+    proposed_note: "Open (contract open question 6); the output \"The use of a licence\" is Proposed and mgmt.not-ready.software-setup-not-approved is draft."
     purpose: "Carry out an approved set-up and record that the new employee has the company software."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "Who is told that the software is set up, whether the use of a licence is reported directly or read from the asset register, and what follows when the hire does not go ahead are open (contract open question 6; tracking entry open question 1)."
 
   - id: "mgmt:operation/company-software-administration/check-software-setup"
+    proposed: true
+    proposed_note: "Cites the draft code mgmt.not-ready.software-setup-not-approved, on a Proposed row that rests on the mode's approval."
     purpose: "Tell where the set-up of a new employee's company software stands: proposed, approved, declined, set up, or waiting for a licence."
     kind: query
     when_to_use: >-

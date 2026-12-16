@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer training delivery". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-training-delivery, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
 
 id: "pt:tools/operations/customer-training-delivery"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/education-content-author
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-training-delivery"
 contract: "pt:catalog/contract/customer-training-delivery"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-training-delivery/propose-course-material"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; the legal accessibility standard is open (contract open question 1)."
     purpose: "Draft course material for a stated training need, from the published language."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open question 1: the legal accessibility standard (when the check is made is settled, open register pt-108). A launch request from Marketing is settled (open register 3, pt3-046 code 71)."
 
   - id: "pt:operation/customer-training-delivery/approve-course-material"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2 and 3 are proposed and two codes are draft; contract open questions 1 and 4 are open."
     purpose: "Approve drafted course material after checking it, so that it can be used to train customers; or decline it."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Contract open questions 1 and 4: the legal accessibility standard (when the check is made is settled: at approval, open register pt-108; the guidance comes from the Technical Team, Customer Experience 11), publication outside the team and the disclosure gate."
 
   - id: "pt:operation/customer-training-delivery/record-training-delivered"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 4 are proposed and four codes are draft; whether attendees are recorded is open (contract open question 2)."
     purpose: "Record that training for a need was delivered to a customer's users from approved course material, and what delivering it showed."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: "Contract open questions 2 and 3: the record of who was trained, and the route to customers."
 
   - id: "pt:operation/customer-training-delivery/read-training"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.customer-training-not-found is draft."
     purpose: "Read the training for a need: its course material, whether the material is approved, and whether it was delivered."
     kind: query
     when_to_use: >-

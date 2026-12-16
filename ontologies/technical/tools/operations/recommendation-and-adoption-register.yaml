@@ -1,4 +1,6 @@
-# Tool design for the capability "Recommendation and adoption register". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/recommendation-and-adoption-register, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # product's own record of what it ships. No vendor or product is named in this file.
 
 id: "tech:tools/operations/recommendation-and-adoption-register"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/recommendation-and-adoption-register"
 contract: "tech:catalog/contract/recommendation-and-adoption-register"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/recommendation-and-adoption-register/record-recommendation"
+    proposed: true
+    proposed_note: "The code tech.undecided.what-counts-as-a-recommendation is draft and contract open question 1 is open."
     purpose: "Enter in the one register that the Technical Team recommends a component, a framework or a packaged innovation, or that a recommendation is confirmed, changed or withdrawn."
     kind: command
     when_to_use: >-
@@ -117,6 +122,8 @@ operations:
     open_note: "Callers follow The Board's answer R-28 (third open register, 10 December 2026): the adopting team records an adoption, by the Product engineer in a Product Team and the Workplace technology administrator for a corporate adoption; the Component maintainer and Innovation disseminator no longer call it. Read with 'read, not reported' (Architecture & Standards 9), settled in the fourth open register (tech4-048 (a), 11 December 2026): the Product engineer records from the team's own shipped-component record and nothing else is asked of the team; a corporate adoption is entered directly, on the mgmt4-055 row. Each adoption row has a cross-domain contract written by the sending side (fifth open register, tech5-033 A: pt5-027, mgmt5-080). A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), and the records come in on the row 'Shipped-component records, read for adoption' (open register 2, pt2-018); the mode is deterministic while a role still calls the operation."
 
   - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
+    proposed: true
+    proposed_note: "The output row is Proposed in part (readers in other teams), two cited codes are draft, and contract open questions 3 and 4 are open."
     purpose: "List the teams the register shows as having adopted a recommended item."
     kind: query
     when_to_use: >-
@@ -154,6 +161,8 @@ operations:
     open_note: "Readers in other teams, and when the register is reconciled with what products ship, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/recommendation-and-adoption-register/read-register-entry"
+    proposed: true
+    proposed_note: "The code tech.undecided.register-access-from-other-teams is draft and contract open question 4 is open."
     purpose: "Read what the register shows for an item: that it is recommended, the standing of the recommendation and the teams recorded as having adopted it."
     kind: query
     when_to_use: >-
@@ -189,6 +198,8 @@ operations:
     open_note: "Readers in other teams are open (contract open question 4)."
 
   - id: "tech:operation/recommendation-and-adoption-register/dispose-register-entry"
+    proposed: true
+    proposed_note: "Its input and output are Proposed rows, no retention period is set and the retention-period code is draft."
     purpose: "Dispose of a register entry when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-

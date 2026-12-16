@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/anonymised-pattern-sharing, for
 # mgmt:journey/engagement-and-retention-review, stage 3.
 # Kept visible: no operation stores or passes on anything said in coaching, and nothing is
 # handed to the Management Team's Talent retention until a context-map row carries it.
 
 id: "bss:tools/operations/anonymised-pattern-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/anonymised-pattern-sharing"
 contract: "bss:catalog/contract/anonymised-pattern-sharing"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/anonymised-pattern-sharing/propose-pattern-wording"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 3 and the output row \"Suggested wording\" are proposed in the contract, and bss.undecided.coaching-content-given-to-ai is a draft code."
     purpose: "Suggest wording for a pattern the coach has already stripped of what was said and of anything naming people."
     kind: command
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/anonymised-pattern-sharing/record-anonymised-pattern"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"That a pattern was withheld\" are proposed; the anonymisation test is open (contract open question 2) and two draft codes are cited."
     purpose: "Record a pattern the coach has judged not to identify any person or engagement, or record that one was withheld."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "The test for adequate anonymisation is not decided (contract open question 2). No separate privacy check is required before a pattern is shared inside Business Support (The Board, P-16, bss3-063; contract guarantee 8), so bss.undecided.privacy-check-before-pattern-sharing is no longer raised."
 
   - id: "bss:operation/anonymised-pattern-sharing/hand-over-anonymised-pattern"
+    proposed: true
+    proposed_note: "Part of precondition 5 and the input row \"Ask for patterns at a review point\" are proposed; recipients outside Coaching & Advice are open (contract open question 1)."
     purpose: "Share a recorded anonymised pattern with a recipient a context-map row carries it to."
     kind: command
     when_to_use: >-
@@ -142,6 +151,8 @@ operations:
     open_note: "Recipients outside Coaching & Advice, including Talent retention, are open (contract open question 1); People-practice training & materials is open (contract open question 5)."
 
   - id: "bss:operation/anonymised-pattern-sharing/list-anonymised-patterns"
+    proposed: true
+    proposed_note: "It cites the draft code bss.undecided.anonymised-pattern-recipient, whose error row is proposed."
     purpose: "List the anonymised patterns shared with the caller's subdomain."
     kind: query
     when_to_use: >-

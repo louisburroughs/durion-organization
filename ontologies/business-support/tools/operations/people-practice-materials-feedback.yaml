@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/people-practice-materials-feedback.
 #
 # Kept visible: nothing here revises a material or buys a programme.
 
 id: "bss:tools/operations/people-practice-materials-feedback"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/people-practice-materials-feedback"
 contract: "bss:catalog/contract/people-practice-materials-feedback"

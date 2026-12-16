@@ -1,4 +1,6 @@
-# Tool design for the capability "Technical Team placement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/technical-team-placement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # person on prepared options alone, decides pay, or makes or ends an employment.
 
 id: "mgmt:tools/operations/technical-team-placement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/technical-team-placement"
 contract: "mgmt:catalog/contract/technical-team-placement"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/technical-team-placement/propose-placement-options"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft code mgmt.undecided.developing-employee-proposal-and-consent."
     purpose: "Prepare options for placing a new hire or a developing employee in the Technical Team, for a role holder to decide."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Who proposes a developing employee and with whose consent is not decided (contract Inputs; entry, open question 2). What the options weigh is not recorded."
 
   - id: "mgmt:operation/technical-team-placement/record-placement"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; two draft undecided codes."
     purpose: "Record a role holder's decision that a person is placed in the Technical Team, as a new hire or as a developing employee."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "No further selection by the Technical Team is needed (steward survey Human Resources 8); the Technical Team admits the placed person by consensus, with no comparison (conflict 7); a declined placement returns here for a new decision (point 1; record-placement-decline). What the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
 
   - id: "mgmt:operation/technical-team-placement/record-placement-decline"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; the error row for placement-not-decided is proposed."
     purpose: "Record that the Technical Team declined a placement, so that the placement returns to the role holder as an uncompleted placement."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: "No waiting period applies before asking again: a further ask must state what changed, and a new readiness finding or assessment counts as a change (third open register, P-73); no count of declines is kept (L2). Decline records are kept 2 years from the decline, or until 1 year after employment ends if later (P-74). The Technical Team keeps the decline record (tech5-041); this fact of a decline is how Human Resources knows the Technical Team declined the person, so that Employment & separation sends the end of that person's employment (date and person reference only, no reason) to the Technical Team's Membership & hiring, and only for a person it declined (fifth open register, tech5-042 part 2). No operation or event id carries that fact yet."
 
   - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft code mgmt.withdrawn.placement-withdrawn."
     purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."
     kind: command
     when_to_use: >-
@@ -190,6 +201,8 @@ operations:
     open_note: "Which further facts about the placed person cross is open (entry, open question 3), as is the handling when a placement is withdrawn."
 
   - id: "mgmt:operation/technical-team-placement/read-placement"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft code mgmt.not-found.no-placement-recorded."
     purpose: "Read whether a person is placed in the Technical Team, and whether as a new hire or as a developing employee."
     kind: query
     when_to_use: >-
@@ -235,6 +248,8 @@ events:
     operation: "mgmt:operation/technical-team-placement/hand-over-placed-person"
   # Fifth open register, tech5-018: the event id is a Proposal of tech-team-management.
   - id: "tech:event/placed-person-admission/placement-declined"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id a Proposal (tech5-018)."
     direction: consumes
     fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
     personal_data: true

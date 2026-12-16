@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU negotiation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/tmlu-negotiation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # commitments only into Responsibilities & TMLUs.
 
 id: "pt:tools/operations/tmlu-negotiation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/tmlu-negotiation"
 contract: "pt:catalog/contract/tmlu-negotiation"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/tmlu-negotiation/check-negotiation-due"
+    proposed: true
+    proposed_note: "Its output, that a negotiation is due or open for a member, is no row of the contract's Outputs table."
     purpose: "Check whether a TMLU negotiation is due or open for a member of the team."
     kind: query
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/tmlu-negotiation/record-negotiation-opened"
+    proposed: true
+    proposed_note: "The input row for the team's responsibilities is Proposed; draft code pt.undecided.team-side-without-members; open questions 2, 5 and 6."
     purpose: "Record that a member's TMLU negotiation with the team is open."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Contract open questions 2 (who holds the team's side in a rebuilt team), 5 (the line with TMLU review) and 6 (whether Responsibility allocation comes first)."
 
   - id: "pt:operation/tmlu-negotiation/request-facilitation"
+    proposed: true
+    proposed_note: "What the facilitator is told is open (contract open question 7); the input that the facilitation has ended is a Proposed row of the contract between domains."
     purpose: "Ask the Business Support Team to facilitate a member's open TMLU negotiation."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "Contract open question 7: what the TMLU facilitator is told about the member and the negotiation is not recorded; the output is marked personal data until it is."
 
   - id: "pt:operation/tmlu-negotiation/record-negotiated-commitments"
+    proposed: true
+    proposed_note: "Draft code pt.undecided.tmlu-procedures-undefined; contract open questions 3 and 10."
     purpose: "Record that the member and the team have negotiated the member's commitments, and pass them on to be agreed and kept."
     kind: command
     when_to_use: >-
@@ -204,6 +215,8 @@ events:
     operation: "pt:operation/tmlu-negotiation/record-negotiated-commitments"
   # Open register 2, Q-052 (consent round 2; confirmed by The Board 10 December 2026).
   - id: "bss:event/tmlu-commitment-negotiation-support/facilitation-ended"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact only in a Proposed row."
     direction: consumes
     fact: "That the facilitation has ended"
     personal_data: true
@@ -214,6 +227,8 @@ events:
   # emitter; Business Support's contract (open question 6) leaves it to be agreed with pt-management, so
   # bss-coaching-advice confirms it and adds the consumes entry on its side.
   - id: "pt:event/tmlu-negotiation/facilitation-requested"
+    proposed: true
+    proposed_note: "The event id is not yet agreed with Business Support (open question 6 of the contract between domains), and no consuming entry exists."
     direction: emits
     fact: "That the team asks for facilitation of a TMLU negotiation"
     personal_data: true

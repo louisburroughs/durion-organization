@@ -1,4 +1,6 @@
-# Tool design for the capability "Escalation to Management Team" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/escalation-to-management-team, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # on the Management side (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md).
 
 id: "bss:tools/operations/escalation-to-management-team"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/escalation-to-management-team"
 contract: "bss:catalog/contract/escalation-to-management-team"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/escalation-to-management-team/propose-escalation-record"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed and rests on the mode, and what the record holds is open (open questions 7 and 11)."
     purpose: "Draft the escalation record of an unresolved issue: what the issue is and which steps the team has already taken."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "What an escalation record holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 7); so is whether it and the process history are one report (open question 11)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-escalation"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed, and the output row for the escalated issue is Proposed in part (open question 7)."
     purpose: "Send an issue the team cannot resolve by consensus, after facilitation, to the Management Team (Governance) for a decision."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "A hiring decision travels on bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated; any other matter, a first TMLU not agreed included, on bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters (fourth open register, bss4-016). The Management role that receives it is the Management Team's Consensus facilitator (mgmt:role/management-consensus-facilitator; The Board, R-12, fourth open register). Where the Management Team has not decided, it tells the team at once if it finds it cannot agree, and in any case after 10 working days and every 10 working days after that, saying only that the matter has stalled and at which step (The Board, P-09, fourth open register); the matter stays escalated and undecided in the team. The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
+    proposed: true
+    proposed_note: "Draft code own-emergency-referral-route, the Proposed event on the referral output row, and open question 2."
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: "The row exists: Business Support context map, Management Team table, 'Consensus decisions & escalation | Referral of a possible emergency, to Enterprise risk'. A risk the team finds between quarterly risk reports that cannot wait for the next report is referred here, not reported as a team risk (fourth open register, bss4-060). The row's cross-domain contract and event are written: bss:catalog/contract/consensus-decisions-escalation-to-enterprise-risk-emergency-referral, event bss:event/escalation-to-management-team/emergency-referred (a Proposal; fifth open register, W row bss5-022). Still open: what makes an issue one that cannot wait, and who in the team may refer it (contract open question 2)."
 
   - id: "bss:operation/escalation-to-management-team/record-escalation-outcome"
+    proposed: true
+    proposed_note: "Two draft codes (own-escalated-issue-not-found, own-escalated-issue-resolved-in-team) and open question 10."
     purpose: "Record the Management Team's decision on an escalated issue, or the board's answer given on the Management Team's referral."
     kind: command
     when_to_use: >-
@@ -209,6 +220,8 @@ operations:
     open_note: "Settled: The board's answer, where the Management Team could not agree, reaches the team on the row that carries the Management Team's decision back and is recorded here as 'The board's answer, given on the Management Team's referral' (fourth open register, bss4-059; contract guarantee 10). Still open: what follows when the team resolves the issue itself (contract open question 10), The three events coming back are named and consumed here: management-decision-returned, board-answer-returned and escalation-stalled (fifth open register, pt5-042, mgmt5-006). The team sends nothing to the board of directors (guarantee 9; E-0, E-3), so no record-board-referral operation is added (bss3-043 superseded)."
 
   - id: "bss:operation/escalation-to-management-team/read-escalation"
+    proposed: true
+    proposed_note: "Its only error is the draft code own-escalated-issue-not-found, on a Proposed error row."
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
     kind: query
     when_to_use: >-
@@ -244,6 +257,8 @@ operations:
 
 events:
   - id: "bss:event/escalation-to-management-team/own-hiring-decision-escalated"
+    proposed: true
+    proposed_note: "The contract row for the escalated hiring decision is Proposed in part: what else it holds is open (that contract's open question 2)."
     direction: emits
     fact: "Business Support's own hiring decisions escalated when consensus is still not reached after facilitation"
     personal_data: true
@@ -251,6 +266,8 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "bss:operation/escalation-to-management-team/hand-over-escalation"
   - id: "bss:event/escalation-to-management-team/matter-escalated"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed."
     direction: emits
     fact: "A matter of the Business Support Team other than a hiring decision (a first TMLU not agreed included) that it cannot resolve by consensus after facilitation, what it is and which steps have been taken"
     personal_data: true
@@ -258,6 +275,8 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "bss:operation/escalation-to-management-team/hand-over-escalation"
   - id: "bss:event/escalation-to-management-team/emergency-referred"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed."
     direction: emits
     fact: "That the Business Support Team has an issue that crosses teams or cannot wait for consensus, and what is known of it"
     personal_data: true

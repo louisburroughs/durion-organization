@@ -1,4 +1,6 @@
-# Tool design for the capability "Staffing needs identification". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/staffing-needs-identification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # a consensus decision of its own (decision of 5 December 2026, Management domain map).
 
 id: "bss:tools/operations/staffing-needs-identification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/staffing-needs-identification"
 contract: "bss:catalog/contract/staffing-needs-identification"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/staffing-needs-identification/check-staffing-need-inputs"
+    proposed: true
+    proposed_note: "Its only error code, bss.not-ready.staffing-need-inputs-missing, is draft, and its output is not a row of the contract's Outputs table."
     purpose: "Check that the demand view and the view of work against commitments are there to work a staffing need out from."
     kind: query
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/staffing-needs-identification/propose-staffing-need"
+    proposed: true
+    proposed_note: "What makes a shortfall a staffing need is open (contract open question 2); two codes are draft."
     purpose: "Draft the skills and roles the team lacks, from the demand view and the view of work against commitments."
     kind: command
     when_to_use: >-
@@ -146,6 +153,8 @@ operations:
     open_note: "Closed by the steward survey, Team Management 4: the accountable role confirms the wording of the drafted need; no separate approval or consensus on the need is asked for."
 
   - id: "bss:operation/staffing-needs-identification/decline-staffing-need"
+    proposed: true
+    proposed_note: "What is recorded when no need is stated is open (contract open question 6)."
     purpose: "A person declines the drafted staffing need, so that no need is stated from that draft."
     kind: command
     when_to_use: >-

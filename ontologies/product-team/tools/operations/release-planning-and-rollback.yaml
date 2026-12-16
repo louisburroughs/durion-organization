@@ -1,4 +1,6 @@
-# Tool design for the capability "Release planning and rollback". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/release-planning-and-rollback, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # Management Team, or tells customers themselves what a release changes.
 
 id: "pt:tools/operations/release-planning-and-rollback"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/release-planning-and-rollback"
 contract: "pt:catalog/contract/release-planning-and-rollback"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/release-planning-and-rollback/propose-release-plan"
+    proposed: true
+    proposed_note: "Guarantee 1 and the planned work input row are proposed and contract open questions 2 and 4 are open."
     purpose: "Draft a plan for a release: its deployment risk weighed and its way back prepared."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "Contract open question 2: how a higher-risk release is agreed; open question 4: planned work has no row."
 
   - id: "pt:operation/release-planning-and-rollback/approve-release-plan"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are proposed and contract open question 2 is open."
     purpose: "Accept a release plan's deployment risk, so that the release is ready for Release deployment."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Contract open question 2: whether this acceptance is the approval for deployment Release deployment needs."
 
   - id: "pt:operation/release-planning-and-rollback/decline-release-plan"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and its two error codes are draft."
     purpose: "Decline a release plan, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/release-planning-and-rollback/propose-roll-back"
+    proposed: true
+    proposed_note: "The failed-deployment state is open and the receiver of the drafted roll-back is not recorded."
     purpose: "Draft the roll-back of a release to its prepared way back, when it has failed or a product incident calls for it."
     kind: command
     when_to_use: >-
@@ -213,6 +224,8 @@ operations:
     open_note: "Contract open question 6 and the failed-deployment state stay open; who decides a roll-back during an incident was settled 7 December 2026 (Product Development 1)."
 
   - id: "pt:operation/release-planning-and-rollback/approve-roll-back"
+    proposed: true
+    proposed_note: "The code pt.provider-unavailable.cloud-or-technology-provider-unavailable is draft."
     purpose: "Approve a drafted roll-back, so that production returns to the version the way back leads to."
     kind: command
     when_to_use: >-
@@ -260,6 +273,8 @@ operations:
     open_note: "Settled 7 December 2026 (Product Development 1)."
 
   - id: "pt:operation/release-planning-and-rollback/issue-release-notice"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed and contract open questions 3 and 4 are open."
     purpose: "Tell Customer support what a release changes before it goes to production."
     kind: command
     when_to_use: >-
@@ -298,6 +313,8 @@ operations:
     open_note: "Contract open questions 3 and 4: notice to customers themselves; no context-map row from DevOps to Customer support."
 
   - id: "pt:operation/release-planning-and-rollback/issue-periodic-delivery-risk-input"
+    proposed: true
+    proposed_note: "What the input draws on is not recorded, so the operation stays open."
     purpose: "Send the team's periodic delivery-risk input, the deployment risk weighed across the period's releases, to Project management for the team's risk report."
     kind: command
     when_to_use: >-
@@ -339,6 +356,8 @@ operations:
     open_note: "Contract open question 7: content and frequency are set by P-32 (third open register; quarterly, delivery risk among the listed contents); what the input draws on is still not recorded. Carried on the new row DevOps -> Project management (open register 2, pt2-017; to be drawn) and the edge release-planning-and-rollback precedes team-risk-reporting (pt2-036)."
 
   - id: "pt:operation/release-planning-and-rollback/read-release-plans"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and the code pt.not-found.release-plan-not-found is draft."
     purpose: "Read release plans, their accepted risk, their way back and any roll-back."
     kind: query
     when_to_use: >-

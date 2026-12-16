@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/legal-obligation-tracking.
 
 id: "bss:tools/operations/legal-obligation-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/legal-obligation-tracking"
 contract: "bss:catalog/contract/legal-obligation-tracking"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/legal-obligation-tracking/hand-over-obligation-change"
+    proposed: true
+    proposed_note: "How a change comes to be known and which states are in scope are open; three draft codes."
     purpose: "Put a change in the law to the third-party expert service, to say whether and how it binds Durion."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "How a change in the law comes to be known, and which states and provinces are in scope, are open (contract open questions 3 and 4)."
 
   - id: "bss:operation/legal-obligation-tracking/record-service-obligation-assessment"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Record the third-party expert service's assessment of whether and how a change binds Durion."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/legal-obligation-tracking/propose-obligation-view-change"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; two draft codes."
     purpose: "Put the change, as the service assessed it and with its jurisdiction, before the Regulatory advisor to be passed to Compliance."
     kind: command
     when_to_use: >-
@@ -142,6 +151,8 @@ operations:
     open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is open."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; draft code bss.declined.obligation-view-change-not-accepted."
     purpose: "Approve an assessed change so that it is passed to Compliance, which updates the register, and to Contract support where a template carries the regulatory terms it touches."
     kind: command
     when_to_use: >-

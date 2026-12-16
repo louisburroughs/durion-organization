@@ -1,11 +1,14 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/access-review, for one journey only:
 # a running internal system (mgmt:journey/internal-system-lifecycle, stage 5).
 
 id: "bss:tools/operations/access-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/access-review"
 contract: "bss:catalog/contract/access-review"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/access-review/list-access-held"
+    proposed: true
+    proposed_note: "Whether the accounts row covers every account at review time is open (contract open question 1); two draft codes."
     purpose: "List the access each person's and each agent's identity holds on a system or to data, for a review."
     kind: query
     when_to_use: >-
@@ -51,6 +56,8 @@ operations:
     open_note: "Whether the row from Workplace technology & support covers every account on a system at review time is open (contract open question 1)."
 
   - id: "bss:operation/access-review/propose-access-review-result"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract; no access policy is written and who confirms need is open; two draft codes."
     purpose: "Compare the access held with the access policy and prepare, for confirmation, whether each access is still needed and which removals follow."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "No access policy is written (contract open question 4); who confirms need is open (open question 2); whether usage may be read is open (open question 7)."
 
   - id: "bss:operation/access-review/approve-access-review-result"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract; who is told the result is open; three draft codes."
     purpose: "Confirm a proposed review so that it stands and the access no longer needed is passed on for removal."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "Who beyond Identity & access management is told the result is open (contract open question 1)."
 
   - id: "bss:operation/access-review/read-access-review-result"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; the review period is not decided; four draft codes."
     purpose: "Read a confirmed review: for each access held, whether it is still needed."
     kind: query
     when_to_use: >-

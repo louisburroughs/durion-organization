@@ -1,4 +1,6 @@
-# Tool design for the capability "Backup and recovery practice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/backup-and-recovery-practice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/backup-and-recovery-practice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reliability-practice-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/backup-and-recovery-practice"
 contract: "tech:catalog/contract/backup-and-recovery-practice"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-practice"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed in the contract; two undecided codes are draft (contract open questions 2 and 5)."
     purpose: "Draft a backup and recovery practice and its tooling, for the Reliability practice engineer to accept or decline."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "A practice before any approval is open (contract open question 2), and whether the tooling runs the check definitions (contract open question 5). The approved requirements come in on the drawn row from Standards (third open register, tech3-010); the check definitions on the widened Technical-internal row (fourth open register, tech4-058); the split with Monitoring tooling provision is settled (tech4-061: backup and restore tooling stays here)."
 
   - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements"
+    proposed: true
+    proposed_note: "The input row for the corporate continuity plan is proposed in the contract and tech.undecided.backup-requirements-input-route is draft."
     purpose: "Draft the backup and recovery requirements a product must meet, the only drafting of them, for Backup and recovery requirements proposal to submit to Standards after Business Support's review (open register tech-042; open register 2, tech2-030)."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "The continuity-plan input stays open (open register 2, tech2-030)."
 
   - id: "tech:operation/backup-and-recovery-practice/record-recovery-demonstration"
+    proposed: true
+    proposed_note: "Precondition 1 and the two recovery demonstration rows are proposed in the contract; two codes are draft (contract open question 6)."
     purpose: "Record that backing up, restoring and recovering with a drafted practice was demonstrated in a tools-development sandbox, and whether it worked."
     kind: command
     when_to_use: >-
@@ -174,6 +183,8 @@ operations:
     open_note: "Whether a demonstration must come before acceptance, and which data may enter the sandbox, are open (contract open question 6; tools-development sandbox policy)."
 
   - id: "tech:operation/backup-and-recovery-practice/publish-backup-recovery-practice"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantee 1 are proposed in the contract; three codes are draft; what is checked before acceptance is open (contract open question 6)."
     purpose: "Accept a drafted backup and recovery practice and offer it, with its tooling, to every Product Team."
     kind: command
     when_to_use: >-
@@ -223,6 +234,8 @@ operations:
     open_note: "What is checked before acceptance is open (contract open question 6). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE and the 'pipeline tooling, CI checks' row (open register tech-074)."
 
   - id: "tech:operation/backup-and-recovery-practice/decline-backup-recovery-practice"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed in the contract; two codes are draft."
     purpose: "Decline a drafted backup and recovery practice, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -263,6 +276,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/backup-and-recovery-practice/list-backup-recovery-practices"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are proposed in the contract; tech.not-found.no-backup-recovery-practice-offered is draft."
     purpose: "List the backup and recovery practices and tooling offered to Product Teams."
     kind: query
     when_to_use: >-

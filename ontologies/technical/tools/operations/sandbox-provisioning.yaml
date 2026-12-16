@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from tech:catalog/contract/sandbox-provisioning.
 id: "tech:tools/operations/sandbox-provisioning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/sandbox-provisioning"
 contract: "tech:catalog/contract/sandbox-provisioning"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/sandbox-provisioning/issue-sandbox"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3 and the inputs \"The sandbox definition\" and \"That sandbox infrastructure is available\" are Proposed; evidence on public data about people is still needed; three draft codes."
     purpose: "Set up a non-production tools-development sandbox from its definition, for a stated need."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "How the need arrives, what a definition holds and where infrastructure comes from are open (contract open questions 1, 4 and 5); which data may enter is decided (P-78, K-21, P-21, C-05; contract guarantee 6); public data that relates to an identifiable person counts as personal data and stays out (P-21, fifth open register); Canada federal law supports that rule (tech:rag/research-note-public-data-about-people-california-and-canada, finding 2); it still needs evidence for US federal and state law (tech4-093; California known only from a search summary). The ready sandbox goes to the role that stated the need; to a role in another domain no context-map row carries it (contract open question 6)."
 
   - id: "tech:operation/sandbox-provisioning/record-lab-environment-ready"
+    proposed: true
+    proposed_note: "No context-map row carries the lab-access request, the grant back or the hand-over to Onboarding & capability assessment (contract open questions 2 and 6); one draft code."
     purpose: "Make the lab-access request for a person being onboarded into the Technical Team to join an existing tools-development sandbox, and record that the lab environment is ready once Identity & access management has granted the access."
     kind: command
     when_to_use: >-
@@ -138,6 +145,8 @@ operations:
     open_note: "Settled (Talent Development other 14): the person joins an existing sandbox and the access is granted in Identity & access management. Still open: no context-map row carries the lab-access request to Identity & access management and the grant back, or the hand-over to Onboarding & capability assessment (contract open questions 2 and 6). The two error codes the decision needs are tech.declined.person-sandbox-access-not-granted-here and tech.not-ready.lab-access-not-granted (open register 2, tech2-034)."
 
   - id: "tech:operation/sandbox-provisioning/check-sandbox-ready"
+    proposed: true
+    proposed_note: "Draft codes tech.not-found.sandbox-not-found and tech.not-ready.sandbox-infrastructure-not-available; everything else it cites is decided."
     purpose: "Tell whether a sandbox, or a lab environment for a person being onboarded, is ready, or what its set-up is waiting for."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Financial statement preparation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/financial-statement-preparation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # nothing here releases anything outside the company.
 
 id: "mgmt:tools/operations/financial-statement-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/financial-statement-preparation"
 contract: "mgmt:catalog/contract/financial-statement-preparation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/financial-statement-preparation/propose-financial-statements"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; which statements and standards are open (contract open question 3)."
     purpose: "Draft the financial statements of a closed period from the books and put them to the accountable role holder."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Which statements, to which standards and for which periods are open (contract open question 3)."
 
   - id: "mgmt:operation/financial-statement-preparation/approve-financial-statements"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; who else approves is open (contract open question 4)."
     purpose: "Approve drafted statements as the company's financial statements for the period."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Whether anyone beyond the accountable role holder approves is open (contract open question 4). Board-approved statements go to Tax & statutory filings (Finance & Investor Relations 12); how the board's approval reaches this operation is not recorded."
 
   - id: "mgmt:operation/financial-statement-preparation/decline-financial-statements"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and both codes are draft."
     purpose: "Decline drafted statements."
     kind: command
     when_to_use: >-
@@ -142,6 +151,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/financial-statement-preparation/read-financial-statements"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; the code mgmt.undecided.audited-statements-for-a-raise is draft."
     purpose: "Read the company's approved financial statements for a period."
     kind: query
     when_to_use: >-
@@ -181,6 +192,8 @@ operations:
     open_note: "Whether statements given in a raise must be audited is open (contract open question 5)."
 
   - id: "mgmt:operation/financial-statement-preparation/record-audit-answer"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.correction-of-approved-statements is draft; contract open questions 2 and 6 are open."
     purpose: "Record what the accountable role holder gave the outside auditor in answer to a request."
     kind: command
     when_to_use: >-

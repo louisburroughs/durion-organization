@@ -1,4 +1,6 @@
-# Tool design for the capability "Standards publication and guidance" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/standards-publication-and-guidance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # versions or retires a standard, decides an exception, or approves or gates a team's choice.
 
 id: "tech:tools/operations/standards-publication-and-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/standards-publication-and-guidance"
 contract: "tech:catalog/contract/standards-publication-and-guidance"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/standards-publication-and-guidance/publish-standard-guidance"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed, the code mgmt.undecided.standard-version-and-transition-rules is draft, and contract open questions 4 and 5 are open."
     purpose: "Publish guidance to the teams on meeting an approved, published standard, naming its testable checks."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Contract open questions 4 and 5: a review that finds guidance wrong, new versions. The boundary with Standards' publication is decided (Architecture & Standards 5)."
 
   - id: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed (given unattended and reviewed afterwards, which rests on the mode)."
     purpose: "Show a proposed standard to the teams, marked as advice that binds nobody; mark it \"returned\" with the reason once Standards returns it."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open question 3 closed (third open register, tech3-047, 10 December 2026): a proposal may be shown, marked \"proposed, not approved\", from its submission to Standards until Standards decides (contract precondition 2). The hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech2-034)."
 
   - id: "tech:operation/standards-publication-and-guidance/issue-guidance-answer"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 5 are Proposed, its question input and its output are Proposed rows and one cited code is draft."
     purpose: "Answer a team's question on meeting an approved standard."
     kind: command
     when_to_use: >-
@@ -175,6 +184,8 @@ operations:
     open_note: "Contract open questions 2 and 4: the route for a team's question, and a review that finds an answer wrong."
 
   - id: "tech:operation/standards-publication-and-guidance/list-standards-guidance"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed, its output is a Proposed row and the code tech.not-found.standard-guidance-not-found is draft."
     purpose: "List the approved standards that have guidance, the proposals shown as advice, and what was given since the last review."
     kind: query
     when_to_use: >-

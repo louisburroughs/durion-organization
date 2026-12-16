@@ -1,4 +1,6 @@
-# Tool design for the capability "Imposed change assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/imposed-change-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # operation orders the roadmap or changes the product.
 
 id: "pt:tools/operations/imposed-change-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/imposed-change-assessment"
 contract: "pt:catalog/contract/imposed-change-assessment"
@@ -60,6 +63,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/imposed-change-assessment/record-imposed-change-assessment"
+    proposed: true
+    proposed_note: "What an assessment holds is open (open question 2)."
     purpose: "Record the Product engineer's assessment of an imposed change, so it is available to Roadmap prioritization."
     kind: command
     when_to_use: >-
@@ -90,6 +95,8 @@ operations:
     open_note: "Contract open question 2: what an assessment holds. The row is decided (open register 2, pt2-050): the existing row Product engineering -> Product roadmap & improvement, Assessment of an imposed change (Product Evolution 3)."
 
   - id: "pt:operation/imposed-change-assessment/read-imposed-change-assessment"
+    proposed: true
+    proposed_note: "The code pt.not-found.imposed-change-assessment-not-found is draft."
     purpose: "Read the recorded assessment of an imposed change."
     kind: query
     when_to_use: >-

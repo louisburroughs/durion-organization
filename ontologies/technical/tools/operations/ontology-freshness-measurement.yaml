@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology freshness measurement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ontology-freshness-measurement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # change control. The Technical Team runs it only in its tools-development sandboxes.
 
 id: "tech:tools/operations/ontology-freshness-measurement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ontology-freshness-measurement"
 contract: "tech:catalog/contract/ontology-freshness-measurement"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ontology-freshness-measurement/check-ontology-freshness"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantee 1 are proposed, four draft codes are cited, and contract open questions 1, 4 and 6 are open."
     purpose: "Compare a named ontology's entries with their review dates and their sources' dates and versions, and give the freshness report."
     kind: query
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "Contract open questions 1, 4 and 6: the freshness criteria, unreadable source dates, and the tool catalog against the deployed API version. The effect of a stale entry at release and results shared back are settled (Knowledge Engineering 2 and 9)."
 
   - id: "tech:operation/ontology-freshness-measurement/publish-freshness-tooling"
+    proposed: true
+    proposed_note: "Two draft codes are cited, and the freshness criteria and the route from validation are open (contract open questions 1 and 7)."
     purpose: "Offer a validated version of the freshness tooling for Product Teams to run on their own ontologies."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "The criteria the tooling tests are not set, and the route from validation is not on the context map (contract open questions 1 and 7)."
 
   - id: "tech:operation/ontology-freshness-measurement/list-offered-freshness-tooling"
+    proposed: true
+    proposed_note: "tech.not-found.ontology-validation-tooling-not-offered is a draft code."
     purpose: "List the freshness tooling versions offered to Product Teams, or that none is offered yet."
     kind: query
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
 
 events:
   - id: "tech:event/ontology-freshness-measurement/freshness-tooling-offered"
+    proposed: true
+    proposed_note: "The row \"A version of the freshness tooling\" has its kind of fact proposed in the contract between domains; the freshness criteria are open."
     direction: emits
     fact: "That a validated version of the freshness tooling is offered"
     personal_data: false

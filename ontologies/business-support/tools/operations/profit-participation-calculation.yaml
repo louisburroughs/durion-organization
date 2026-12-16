@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Profit participation calculation".
 #
 # Written to the Technical Team's proposed template
@@ -9,9 +12,10 @@
 # contract only. The capability's other journeys were not examined.
 
 id: "bss:tools/operations/profit-participation-calculation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/profit-participation-calculator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/profit-participation-calculation"
 contract: "bss:catalog/contract/profit-participation-calculation"
@@ -24,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/profit-participation-calculation/propose-profit-participation"
+    proposed: true
+    proposed_note: "Cites three draft codes, two input rows are Proposed in part, and no percentage or reserve figure is set."
     purpose: "Calculates a team's profit participation by applying the profit participation rules in force to its product-level P&L view, as a result that is not yet issued or returned."
     kind: command
     when_to_use: >-
@@ -100,6 +106,8 @@ operations:
     open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); both stop with their own code (`bss.not-ready.product-has-no-profit`, `bss.not-ready.period-not-closed`). Service credits and refunds are not a separate input: they reach the view through the books, in the period recorded (third open register, P-20). Still open: whether allocated costs are checked apart from the view."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
+    proposed: true
+    proposed_note: "Cites the draft code bss.declined.profit-participation-result-not-accepted and the output row Record of the calculation is Proposed."
     purpose: "A person in Business Support reviews and accepts the calculated result, and with that the calculated allocation is returned to Accounting & financial reporting for confirmation against the books. Nothing is issued to the team by this operation."
     kind: command
     when_to_use: >-
@@ -148,6 +156,8 @@ operations:
     open_note: "Split from the issue operation (open register bss-081). Still open: whether a figure can name a member, and the record (contract open questions 6 and 9); the profit participation statement is not defined (open question 5)."
 
   - id: "bss:operation/profit-participation-calculation/issue-profit-participation"
+    proposed: true
+    proposed_note: "The output row The team's profit participation is Proposed in part (the profit participation statement that would carry it is not defined)."
     purpose: "Issues the team its profit participation, only after Accounting & financial reporting has confirmed the calculated allocation against the books."
     kind: command
     when_to_use: >-
@@ -243,6 +253,8 @@ operations:
     open_note: "Added by open register bss-088 (Financial Advisory 9). The Management Team's cross-domain contract carries the receiving side."
 
   - id: "bss:operation/profit-participation-calculation/read-profit-participation"
+    proposed: true
+    proposed_note: "Both its codes are draft and whether the result is kept is open (contract open question 9)."
     purpose: "Reads a team's issued profit participation."
     kind: query
     when_to_use: >-
@@ -280,6 +292,8 @@ operations:
 
 events:
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    proposed: true
+    proposed_note: "The Exposed row of the contract between domains is proposed in part (the statement is not defined, and when and how often is open)."
     direction: emits
     fact: "A team's profit participation, calculated under the profit participation rules in force"
     personal_data: false
@@ -301,6 +315,8 @@ events:
     counterpart: "mgmt:subdomain/team-budget"
     operation: "bss:operation/profit-participation-calculation/issue-profit-participation"
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    proposed: true
+    proposed_note: "The Exposed row of the contract between domains is proposed in part, in its when cell (who sets the percentage is not recorded)."
     direction: emits
     fact: "Business Support's own share of company-wide distributable profit, calculated under the same rules on the P-12 base, approved by a different person (R-01) and confirmed by Accounting & financial reporting (fifth open register, bss5-052)"
     personal_data: false

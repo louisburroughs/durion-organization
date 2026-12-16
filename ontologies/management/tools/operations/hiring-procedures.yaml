@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/hiring-procedures"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/hiring-procedures"
 contract: "mgmt:catalog/contract/hiring-procedures"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/hiring-procedures/read-hiring-procedures"
+    proposed: true
+    proposed_note: "The output for training and screening criteria is a proposed row and the code mgmt.undecided.hiring-procedures-not-defined is draft."
     purpose: "Read the published corporate hiring procedures a team hires within."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "Contract open questions 1 and 2: the content of the procedures and where they are published are not defined. The output to Business Support has no context-map row (open question 3)."
 
   - id: "mgmt:operation/hiring-procedures/propose-procedures-revision"
+    proposed: true
+    proposed_note: "Precondition 3 and the lesson-or-request input row are proposed and the cited code is draft."
     purpose: "Prepare a revision of the hiring procedures from a changed employment rule or a request."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "Precondition 3 is open: which role approves the procedures is a candidate only. The approver here is the capability's candidate owner."
 
   - id: "mgmt:operation/hiring-procedures/approve-procedures-revision"
+    proposed: true
+    proposed_note: "Precondition 3 (which role approves) and an output row are proposed and the cited code is draft."
     purpose: "Approve a proposed revision so that it becomes the published hiring procedures."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
 
 events:
   - id: "mgmt:event/hiring-procedures/hiring-procedures-published"
+    proposed: true
+    proposed_note: "The contract between domains carries the hiring procedures only in a proposed row."
     direction: emits
     fact: "The published hiring procedures"
     personal_data: false

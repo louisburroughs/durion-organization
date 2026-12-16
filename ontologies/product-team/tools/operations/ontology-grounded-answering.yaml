@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology-grounded answering". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/ontology-grounded-answering, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # approved it; telling customers given a wrong answer is not designed here.
 
 id: "pt:tools/operations/ontology-grounded-answering"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/ontology-grounded-answering"
 contract: "pt:catalog/contract/ontology-grounded-answering"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/ontology-grounded-answering/check-grounding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part, its only output is a proposed row and two codes are draft."
     purpose: "Check whether the published language answers a customer's question, and which approved entries it would rest on."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
       on_behalf_of: required
 
   - id: "pt:operation/ontology-grounded-answering/issue-answer"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed, guarantees 1 and 2 in part, two codes are draft and the sampling is open (contract open questions 3 and 7)."
     purpose: "Compose and give an answer to a customer's question from the published language, recording the entries and versions it rests on."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Which role samples answers, how often and what follows a wrong sample are open (contract open question 3); whether an answer record may name a person is open (open question 7). A suspected catalog error travels on the widened row to Catalog stewardship & change control (open register 4, pt4-062); pt.undecided.support-patterns-to-catalog-handover-not-agreed is no longer raised here."
 
   - id: "pt:operation/ontology-grounded-answering/list-answers-on-entry"
+    proposed: true
+    proposed_note: "Two codes are draft and how customers given a wrong answer are found is open (contract open question 1)."
     purpose: "List the reusable answers that rest on a given approved catalog entry, for following a correction."
     kind: query
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
     open_note: "How customers given a wrong answer are found is open (contract open question 1); Support request handling tells them (Product Ontology 13; contract guarantee 7). The correction notice crosses on the grounded-answers row (open register pt-106)."
 
   - id: "pt:operation/ontology-grounded-answering/record-reusable-answer"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part, one code is draft and where reusable answers are kept is open (contract open question 5)."
     purpose: "Record a reusable answer composed from the published language, or recompose one from the corrected version of an entry it rested on."
     kind: command
     when_to_use: >-
@@ -197,6 +208,8 @@ operations:
     open_note: "Whether reusable answers are kept in Customer support or are help content is open (contract open question 5)."
 
   - id: "pt:operation/ontology-grounded-answering/withdraw-reusable-answer"
+    proposed: true
+    proposed_note: "The code pt.not-found.reusable-answer-not-found is draft."
     purpose: "Withdraw a reusable answer that rested on a corrected entry and that the corrected version no longer supports."
     kind: command
     when_to_use: >-
@@ -236,6 +249,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-for-grounded-answers"
+    proposed: true
+    proposed_note: "The fact's second half, that the published language has changed, rests on a proposed row of the contract between domains."
     direction: consumes
     fact: "The published language, and that it has changed"
     personal_data: false

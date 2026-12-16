@@ -1,4 +1,6 @@
-# Tool design for the capability "Delivery pipeline operation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/delivery-pipeline-operation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # is deployed that is not approved for deployment.
 
 id: "pt:tools/operations/delivery-pipeline-operation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/delivery-pipeline-operation"
 contract: "pt:catalog/contract/delivery-pipeline-operation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/delivery-pipeline-operation/record-pipeline-run"
+    proposed: true
+    proposed_note: "The route of the input row \"The tooling for the mandatory change\" is proposed, the codes pt.undecided.mandatory-change-progress-handover and pt.provider-unavailable.cloud-or-technology-provider-unavailable are draft, and how progress reaches Project management is open (open questions 3 and 5)."
     purpose: "Run the team's pipeline on a built change and record whether it built and passed its checks."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: "Contract open question 5: how progress reaches Project management. Completion evidence is settled (Delivery Practices & Tooling 6; Architecture & Standards 14; confirmation 16). Whether the tooling binds was settled 7 December 2026 (Product Development 3)."
 
   - id: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
+    proposed: true
+    proposed_note: "Guarantee 2 and part of guarantee 9 are proposed, the input row \"A drafted pipeline change\" is proposed, and the code mgmt.undecided.mandatory-change-method-and-tooling-route is draft (open questions 3 and 4)."
     purpose: "Draft a change to the team's pipeline, including taking in tooling the Technical Team has made available."
     kind: command
     when_to_use: >-
@@ -155,6 +162,8 @@ operations:
     open_note: "Contract open questions 3 and 4: route of the tooling, and who approves beyond the accountable role."
 
   - id: "pt:operation/delivery-pipeline-operation/approve-pipeline-change"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 2 and the input row \"The approval of a pipeline change\" are proposed, and the codes pt.not-found.pipeline-change-not-found and pt.not-ready.pipeline-change-not-approved are draft."
     purpose: "Approve a drafted pipeline change, so that it stands in the team's pipeline."
     kind: command
     when_to_use: >-
@@ -196,6 +205,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/delivery-pipeline-operation/decline-pipeline-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, and the codes pt.declined.pipeline-change-not-accepted and pt.not-found.pipeline-change-not-found are draft."
     purpose: "Decline a drafted pipeline change, so that the pipeline runs as before."
     kind: command
     when_to_use: >-
@@ -232,6 +243,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/delivery-pipeline-operation/read-pipeline-runs"
+    proposed: true
+    proposed_note: "The code pt.not-found.pipeline-change-not-found is draft."
     purpose: "Read the recorded pipeline results for a change or for the product."
     kind: query
     when_to_use: >-
@@ -295,6 +308,8 @@ events:
     counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
     operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
   - id: "tech:event/mcp-catalog-refresh/catalog-refresh-step-offered"
+    proposed: true
+    proposed_note: "The contract row \"An offered catalog refresh step\" is proposed in its \"when it is available\" cell (whether the MCP generators row also carries it)."
     direction: consumes
     fact: "That a catalog refresh step is offered as pipeline tooling, with the released generator version it runs"
     personal_data: false
@@ -309,6 +324,8 @@ events:
     counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
     operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
   - id: "tech:event/release-and-roll-back-practice/release-and-roll-back-tooling-available"
+    proposed: true
+    proposed_note: "The contract row \"An offered release and roll-back practice, and its tooling\" is proposed in its \"when it is available\" cell (the accepting role is proposed)."
     direction: consumes
     fact: "The release and roll-back tooling"
     personal_data: false
@@ -316,6 +333,8 @@ events:
     counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
     operation: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
   - id: "tech:event/contract-compatibility-checking/fault-warning-issued"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed (fifth open register, pt5-030)."
     direction: consumes
     fact: "A warning of a fault in a released version of the contract compatibility check"
     personal_data: false

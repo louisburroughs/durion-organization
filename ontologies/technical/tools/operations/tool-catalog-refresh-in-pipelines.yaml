@@ -1,4 +1,6 @@
-# Tool design for the capability "Tool-catalog refresh in pipelines". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tool-catalog-refresh-in-pipelines, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # decides a product agent's tools or requires a team to use a step.
 
 id: "tech:tools/operations/tool-catalog-refresh-in-pipelines"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tool-catalog-refresh-in-pipelines"
 contract: "tech:catalog/contract/tool-catalog-refresh-in-pipelines"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/tool-catalog-refresh-in-pipelines/record-refresh-step"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; contract open questions 1, 4 and 6 are open; three codes are draft."
     purpose: "Package a released generator version as a catalog refresh step in a tools-development sandbox."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "Contract open questions 1 and 4: the line with MCP catalog refresh, and the API version the refresh describes. Settled: an operation lacking documentation or a permissions.yaml entry is left out and reported without stopping delivery (AI & Agent Engineering 4; contract guarantee 5); stale documentation is a report finding (Q-006); a stale permission entry gets no tool, the rest is refreshed and the entry is named as a pre-release report finding, never edited or deleted, and delivery stops only where an approved standard or an adopted check makes it blocking (fourth open register, tech4-062, option A; contract guarantee 5)."
 
   - id: "tech:operation/tool-catalog-refresh-in-pipelines/publish-refresh-step"
+    proposed: true
+    proposed_note: "Precondition 4 is proposed; contract open questions 2 and 5 are open; three codes are draft."
     purpose: "Make a packaged catalog refresh step available to CI/CD practices & pipeline tooling."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Contract open questions 2 and 5: the onward route to Product Teams, and whether a test result is needed first (precondition 4)."
 
   - id: "tech:operation/tool-catalog-refresh-in-pipelines/list-refresh-steps"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; the output that no step is available yet is a proposed row; the not-found code is draft."
     purpose: "List the catalog refresh steps made available and the released generator version each runs, or that none is available yet."
     kind: query
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
 
 events:
   - id: "tech:event/tool-catalog-refresh-in-pipelines/catalog-refresh-step-released"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: whether a test result is needed first is open."
     direction: emits
     fact: "That a catalog refresh step is available, with the released generator version it runs"
     personal_data: false

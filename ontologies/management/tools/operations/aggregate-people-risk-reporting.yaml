@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/aggregate-people-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/aggregate-people-risk-reporting"
 contract: "mgmt:catalog/contract/aggregate-people-risk-reporting"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/aggregate-people-risk-reporting/propose-people-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 2 and the engagement-signals input are proposed and two cited codes are draft."
     purpose: "Compile a people-risk report from the aggregate signals supplied, in Human Resources' own terms, for a person to approve."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Which signals a report contains, how they arrive from Talent retention and Employment & separation, and the level of aggregation are open (contract open questions 1 and 2). A team's own people-risk signal is not taken in here: it reaches Enterprise risk in the team's own approved report (Risk & Compliance 5 and 7; contract open question 3, settled)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed and the code mgmt.not-found.people-risk-report-not-found is draft."
     purpose: "Approve a compiled people-risk report and pass it to Enterprise risk."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "A group too small to hide a person is merged or withheld, with the reason given to Enterprise risk, under mgmt.not-permitted.fact-identifies-a-person (Risk & Compliance 7; Q-044, second confirmation cycle, 10 December 2026). A group of fewer than 5 is too small (P-15; contract guarantee 8). The Management Team has no exception: while under 5, its figures are merged first into the corporate group, then into a company-wide total; if still under 5, withheld. Role facts may still be reported at role level (contract guarantee 9; fourth open register, mgmt4-048)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row are proposed, both codes are draft and the grounds are open."
     purpose: "Record that a compiled people-risk report is not approved, and why, so that nothing from it reaches Enterprise risk."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "On which grounds, beyond a person being identifiable, a report may be left unapproved, and what then reaches Enterprise risk for the period, are open (contract open question 4)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/read-people-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and two cited codes are draft."
     purpose: "Read a people-risk report: the approved report, or inside Organizational well-being one awaiting approval."
     kind: query
     when_to_use: >-
@@ -195,6 +206,8 @@ operations:
 
 events:
   - id: "mgmt:event/aggregate-people-risk-reporting/aggregate-people-risk-reported"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row proposed in part (which signals it must contain and how often)."
     direction: emits
     fact: "The approved people-risk report"
     personal_data: false

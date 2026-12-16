@@ -1,4 +1,6 @@
-# Tool design for the capability "Glossary drafting" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/glossary-drafting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # has reviewed it. No operation approves meaning.
 
 id: "pt:tools/operations/glossary-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/glossary-drafting"
 contract: "pt:catalog/contract/glossary-drafting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/glossary-drafting/propose-term-entry"
+    proposed: true
+    proposed_note: "Input row \"Terms as customers meet them in help content\" is proposed and the codes pt.undecided.product-languages-not-defined and pt.undecided.help-content-terms-handover-not-agreed are draft."
     purpose: "Draft a term entry from the evidence: definition, what it is not, owner domain and synonyms."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "The product's languages and the route for terms from help content are open (contract open questions 1 and 3)."
 
   - id: "pt:operation/glossary-drafting/approve-term-entry"
+    proposed: true
+    proposed_note: "Precondition 1 is proposed in part and the codes pt.not-ready.domain-model-not-agreed and pt.not-found.term-entry-not-found sit on proposed error rows."
     purpose: "Accept a reviewed term entry and put it forward to Meaning approval."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/glossary-drafting/decline-term-entry"
+    proposed: true
+    proposed_note: "The code pt.not-found.term-entry-not-found is draft."
     purpose: "Return a drafted term entry; it does not go forward."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/glossary-drafting/list-term-entries"
+    proposed: true
+    proposed_note: "The code pt.not-found.term-entry-not-found is draft."
     purpose: "List drafted and put-forward term entries, with whether each has been reviewed."
     kind: query
     when_to_use: >-

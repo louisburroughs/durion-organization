@@ -1,4 +1,6 @@
-# Tool design for the capability "Contract signature routing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/contract-signature-routing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # ids are stable, and only the purposes and wording change.
 
 id: "pt:tools/operations/contract-signature-routing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/contract-signature-routing"
 contract: "pt:catalog/contract/contract-signature-routing"
@@ -162,6 +165,8 @@ operations:
     open_note: "Settled (open register pt-021, bss-017): the row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where P-41 already asks for it. Settled (C-01): non-standard terms go to the Management Team whatever the value."
 
   - id: "pt:operation/contract-signature-routing/record-signature-result"
+    proposed: true
+    proposed_note: "Open: what the team may do with a contract the Management Team returns and what follows a withdrawal; three draft codes on error rows marked Proposed."
     purpose: "Record that a routed contract was signed, or was returned with reasons, so the team knows the result."
     kind: command
     when_to_use: >-

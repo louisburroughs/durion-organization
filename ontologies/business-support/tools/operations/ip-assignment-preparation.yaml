@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/ip-assignment-preparation.
 
 id: "bss:tools/operations/ip-assignment-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/ip-assignment-preparation"
 contract: "bss:catalog/contract/ip-assignment-preparation"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/ip-assignment-preparation/hand-over-ip-assignment-instruction"
+    proposed: true
+    proposed_note: "The input row The other party to the assignment is proposed; four draft codes."
     purpose: "Instruct the third-party expert service to draft an assignment of intellectual property into or out of Durion."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Whether the service is the context map's External law firms party, how the need arrives, and what may go to the service when the other party is a person are open (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/ip-assignment-preparation/record-drafted-ip-assignment"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open."
     purpose: "Record the assignment the third-party expert service drafted for an instruction that was handed over."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Whether a draft is kept, where and for how long is open (entry open question 10)."
 
   - id: "bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put the drafted assignment, checked against the need, the IP clauses and the recorded assets, before the IP recorder."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment"
+    proposed: true
+    proposed_note: "Draft code bss.declined.ip-assignment-draft-not-accepted; what the approval covers is open (contract open question 6)."
     purpose: "The IP recorder approves the prepared assignment for hand-over, so that it passes to Product portfolio management for the Management Team's approval."
     kind: command
     when_to_use: >-
@@ -230,6 +241,8 @@ operations:
 
 events:
   - id: "bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed (Events, row 1)."
     direction: emits
     fact: "The prepared IP assignment"
     personal_data: true

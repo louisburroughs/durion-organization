@@ -1,4 +1,6 @@
-# Tool design for the capability "Generator validation for other languages". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/generator-validation-for-other-languages, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # shows in the two approve operations, which no AI agent may call.
 
 id: "tech:tools/operations/generator-validation-for-other-languages"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/generator-validation-for-other-languages"
 contract: "tech:catalog/contract/generator-validation-for-other-languages"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/generator-validation-for-other-languages/check-catalog-equivalence"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed; contract open questions 3 and 5 are open; two codes are draft."
     purpose: "Run a generator in another language and a released reference generator version on the same inputs in a tools-development sandbox and compare their MCP tool catalogs."
     kind: query
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "Contract open question 3: no agreed reference inputs."
 
   - id: "tech:operation/generator-validation-for-other-languages/propose-equivalence-test-suite"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; contract open question 3 is open (no equivalence criterion); two codes are draft."
     purpose: "Put forward a test suite written with AI for comparing the two catalogs."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Contract open question 3: what counts as equivalent is not recorded."
 
   - id: "tech:operation/generator-validation-for-other-languages/approve-equivalence-test-suite"
+    proposed: true
+    proposed_note: "Precondition 5 and guarantee 2 are proposed; the suite-not-approved code is draft; it exists only through the secondary mode."
     purpose: "Approve an AI-written test suite so that a finding may rest on it."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/generator-validation-for-other-languages/approve-difference-finding"
+    proposed: true
+    proposed_note: "Precondition 6 and guarantee 2 are proposed; contract open question 3 is open; two codes are draft."
     purpose: "Approve the finding on a difference between the two catalogs that the comparison cannot explain."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "Contract open question 3: no equivalence criterion is recorded."
 
   - id: "tech:operation/generator-validation-for-other-languages/record-equivalence-finding"
+    proposed: true
+    proposed_note: "Preconditions 5 and 6 and guarantee 2 are proposed; contract open questions 3 and 4 are open; five codes are draft."
     purpose: "Record that a generator in another language is, or is not, equivalent to a named reference generator version, with the differences found."
     kind: command
     when_to_use: >-
@@ -240,6 +253,8 @@ operations:
     open_note: "Contract open questions 3 and 4: the equivalence criterion and the route of the difference report. Settled: after a specification change a generator is marked not yet validated (AI & Agent Engineering 4)."
 
   - id: "tech:operation/generator-validation-for-other-languages/read-equivalence-finding"
+    proposed: true
+    proposed_note: "Contract open question 4 is open (no row carries the finding to a Product Team); the not-found code is draft."
     purpose: "Read the equivalence finding recorded for a generator in another language and the reference version it names."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Service usage recording". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/service-usage-recording, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # refuses a request, charges a team or says anything about a team's hiring.
 
 id: "bss:tools/operations/service-usage-recording"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/service-usage-recording"
 contract: "bss:catalog/contract/service-usage-recording"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/service-usage-recording/record-service-usage"
+    proposed: true
+    proposed_note: "Guarantee 2 and two input rows are proposed in the contract, and five codes are draft; the fixed rules for recording are not recorded."
     purpose: "Record a team's recorded service request as service usage."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Contract open questions 1, 2, 3 and 5: when usage is recorded and what is recorded beyond the request, the fixed rules, which teams' requests are recorded, and confidential, unlisted, withdrawn or changed requests are not decided."
 
   - id: "bss:operation/service-usage-recording/read-service-usage"
+    proposed: true
+    proposed_note: "The readers code is draft (contract open question 4)."
     purpose: "Read the recorded service usage of a team or a service."
     kind: query
     when_to_use: >-

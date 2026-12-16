@@ -1,4 +1,6 @@
-# Tool design for the capability "Tooling needs gathering". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tooling-needs-gathering, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # here puts a need on the research agenda, commits work or collects usage signals unattended.
 
 id: "tech:tools/operations/tooling-needs-gathering"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tooling-needs-gathering"
 contract: "tech:catalog/contract/tooling-needs-gathering"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/tooling-needs-gathering/record-tooling-need"
+    proposed: true
+    proposed_note: "Part of precondition 2 is Proposed; how a Product Team's need reaches Packaging & dissemination is open (contract open question 1); two draft codes."
     purpose: "Record a tooling need a team has stated, with the team it came from, so that it is a candidate topic for the research agenda."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Contract open question 1: how a Product Team's need reaches Packaging & dissemination."
 
   - id: "tech:operation/tooling-needs-gathering/propose-tooling-need"
+    proposed: true
+    proposed_note: "Guarantee 2 and its input and output rows are Proposed; the scope of usage signals is not set (contract open question 3); two draft codes."
     purpose: "Draw a possible need from usage signals or survey answers, for the Innovation disseminator to record or leave."
     kind: command
     when_to_use: >-
@@ -96,6 +103,8 @@ operations:
     open_note: "Contract open question 3: the scope of usage signals is not set; the secondary AI-autonomous mode is not designed until it is."
 
   - id: "tech:operation/tooling-needs-gathering/withdraw-tooling-need"
+    proposed: true
+    proposed_note: "Draft code tech.not-found.tooling-need-not-found; everything else it cites is decided."
     purpose: "Take a need out of the current view when the team that stated it no longer has it."
     kind: command
     when_to_use: >-
@@ -127,6 +136,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/tooling-needs-gathering/list-tooling-needs"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; whether Shared services management may read the view is open (contract open question 2); both codes are draft."
     purpose: "List the stated tooling needs in the current view, each with the team it came from."
     kind: query
     when_to_use: >-

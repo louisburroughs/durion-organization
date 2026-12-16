@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/personal-data-inventory, for one journey only:
 # notifying a personal data breach (bss:journey/personal-data-breach-notification, stage 1).
 #
@@ -7,9 +9,10 @@
 # is the Privacy officer's, in Breach notification.
 
 id: "bss:tools/operations/personal-data-inventory"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/personal-data-inventory"
 contract: "bss:catalog/contract/personal-data-inventory"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/personal-data-inventory/record-inventory-entry"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are proposed in the contract; jurisdictions and the routes for declarations are open (contract open questions 1 to 4); two draft codes."
     purpose: "Record or update, for a product or corporate process, the kinds of personal data it holds, whose data it is and the jurisdictions it falls under."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Jurisdictions, the routes for declarations and corporate processes, and what 'whose data it is' means are open (contract open questions 1 to 4)."
 
   - id: "bss:operation/personal-data-inventory/check-personal-data-involved"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in the contract; two draft codes."
     purpose: "Say which kinds of personal data an incident's scope touches, whose they are and the jurisdictions they fall under, and what has no entry."
     kind: query
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/personal-data-inventory/list-entries-for-review"
+    proposed: true
+    proposed_note: "How often the review happens and what follows an entry found wrong are open (contract open question 5); one draft code."
     purpose: "List the entries recorded since the last review, with their jurisdiction entries, for the Privacy officer's periodic review."
     kind: query
     when_to_use: >-

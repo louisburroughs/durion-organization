@@ -1,4 +1,6 @@
-# Tool design for the capability "Member TMLU agreement" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/member-tmlu-agreement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-050)
 
 id: "mgmt:tools/operations/member-tmlu-agreement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/member-tmlu-agreement"
 contract: "mgmt:catalog/contract/member-tmlu-agreement"
@@ -62,6 +65,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/member-tmlu-agreement/propose-tmlu-draft"
+    proposed: true
+    proposed_note: "Open: two input rows are proposed, what counts as a stale term is not recorded, and how far the rule that no AI agent reads TMLU content reaches is open (K-09)."
     purpose: "Prepare a draft of a member's commitments, or flag a term that is stale, for the member and the team to work from."
     kind: command
     when_to_use: >-
@@ -111,6 +116,8 @@ operations:
     open_note: "What counts as a stale term and how often a TMLU is reviewed are not recorded (entry open question 7); the procedures input stays open (contract open question 3). No AI agent reads the content of a member's TMLU (K-09); how far that rule reaches, to drafting or to flagging a stale term, is open."
 
   - id: "mgmt:operation/member-tmlu-agreement/record-tmlu-agreed"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the facilitation input is proposed and two undecided codes are draft."
     purpose: "Record that the member and the rest of the team have agreed the member's TMLU, and keep it in the team's own TMLU records."
     kind: command
     when_to_use: >-

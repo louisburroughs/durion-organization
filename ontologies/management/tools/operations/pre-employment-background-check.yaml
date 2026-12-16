@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/pre-employment-background-check"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/pre-employment-background-check"
 contract: "mgmt:catalog/contract/pre-employment-background-check"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/pre-employment-background-check/hand-over-check-request"
+    proposed: true
+    proposed_note: "Two Inputs rows are proposed; two draft codes; the person's part in the check is open."
     purpose: "Hand a background check on a selected person to the outside screening provider, limited to what the published condition covers."
     kind: command
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "The person's part in the check is open. The check starts after the conditional offer is accepted (precondition 4; open register mgmt-094); whether an error code for an offer not yet accepted is added is open (contract open question 2)."
 
   - id: "mgmt:operation/pre-employment-background-check/record-provider-findings"
+    proposed: true
+    proposed_note: "Draft code mgmt.provider-unavailable.background-check-not-delivered on a proposed error row."
     purpose: "Record what the screening provider reports back, inside the holding subdomain."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Results are held in the restricted store of Employment & separation, which alone reads it, for one year from the record or action, with a legal hold suspending disposal (third open register, P-43; US federal only). A provider holding results outside Human Resources stays parked (contract open question 1)."
 
   - id: "mgmt:operation/pre-employment-background-check/propose-check-outcome"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.background-check-consent-or-dispute."
     purpose: "Read the findings against the published condition and prepare the answer: met or not met."
     kind: command
     when_to_use: >-
@@ -138,6 +147,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/pre-employment-background-check/approve-check-outcome"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.background-check-consent-or-dispute; what the team is told on a decline is open (contract open question 3)."
     purpose: "Confirm whether the published condition is met and report that answer, and nothing more, to intake."
     kind: command
     when_to_use: >-

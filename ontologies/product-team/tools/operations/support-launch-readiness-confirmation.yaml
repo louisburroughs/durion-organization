@@ -1,4 +1,6 @@
-# Tool design for the capability "Support launch readiness confirmation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-launch-readiness-confirmation, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # the capability does not decide whether the launch waits.
 
 id: "pt:tools/operations/support-launch-readiness-confirmation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-launch-readiness-confirmation"
 contract: "pt:catalog/contract/support-launch-readiness-confirmation"

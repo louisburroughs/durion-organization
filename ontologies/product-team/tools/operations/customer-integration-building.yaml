@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer integration building". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/customer-integration-building, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # (contract open question 1).
 
 id: "pt:tools/operations/customer-integration-building"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-integration-building"
 contract: "pt:catalog/contract/customer-integration-building"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-integration-building/propose-customer-integration"
+    proposed: true
+    proposed_note: "The input rows on the contracts an integration is built to and on the data handling rules are proposed, and four codes are draft (open questions 2, 6 and 8)."
     purpose: "Build an integration a new customer's setup needs, in the customer's environment, and put it to the accountable role."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: "Contract open questions 2, 6 and 8: data handling rules, standards and the governing contract. An unbuildable integration is settled (third open register pt3-047, guarantee 8): 'What was not built' goes to Customer onboarding & education, which decides with the customer what follows; nothing changes in production. The customer contact route was settled 7 December 2026 (Product Development 10)."
 
   - id: "pt:operation/customer-integration-building/approve-customer-integration"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-integration-not-found is draft, and what exactly the Product engineer approves is open (open question 7)."
     purpose: "Approve a built integration, so that it is handed back to Customer onboarding as part of the setup for the customer's acceptance."
     kind: command
     when_to_use: >-
@@ -147,6 +154,8 @@ operations:
     open_note: "Contract open question 7: what exactly is approved. The hand-back travels on pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work, Required row 'The integrations built'. Release before hand-back was settled 7 December 2026 (Product Development 9)."
 
   - id: "pt:operation/customer-integration-building/decline-customer-integration"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-integration-not-found is draft."
     purpose: "Decline a built integration, so that it does not stand and nothing is handed back."
     kind: command
     when_to_use: >-
@@ -190,6 +199,8 @@ operations:
     open_note: "Settled (third open register pt3-047, contract guarantee 8): nothing changes in production; Customer onboarding & education decides with the customer what follows."
 
   - id: "pt:operation/customer-integration-building/read-customer-integrations"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-integration-not-found is draft."
     purpose: "Read which integrations a customer's setup needs, which are built and approved, and which were not built."
     kind: query
     when_to_use: >-

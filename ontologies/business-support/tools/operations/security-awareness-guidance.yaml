@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-awareness-guidance, for one journey only:
 # equipping a new joiner (mgmt:journey/workplace-joiner-equipping, stage 6).
 #
@@ -8,9 +10,10 @@
 # joiner or the joiner's access waits on.
 
 id: "bss:tools/operations/security-awareness-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-awareness-guidance"
 contract: "bss:catalog/contract/security-awareness-guidance"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-awareness-guidance/issue-security-guidance"
+    proposed: true
+    proposed_note: "Precondition 3, guarantees 2 and 5 and four rows it uses are Proposed, and it cites four draft codes."
     purpose: "Give a person an explanation of the published security policy that covers the question, naming the policy."
     kind: command
     when_to_use: >-
@@ -86,6 +91,8 @@ operations:
     open_note: "Who the guidance goes to and by which route is open (contract open questions 1 and 2), so the question's source and the guidance's destination are marked open. Whether a set first-day explanation exists is open (6). The Workplace support agent is listed as a caller because the stage names that role only."
 
   - id: "bss:operation/security-awareness-guidance/read-awareness-material"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the row \"Approved awareness material\" are Proposed and it cites a draft code."
     purpose: "Read the approved awareness material and the published policy it explains."
     kind: query
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "The policies are published for every team, so every role would read the material; only this journey's roles and the contributing role are listed (contract open question 1)."
 
   - id: "bss:operation/security-awareness-guidance/list-guidance-given"
+    proposed: true
+    proposed_note: "Guarantee 6 and its row \"The guidance given, for review\" are Proposed and it cites a draft code."
     purpose: "List what guidance was given and from which policy and material, for the review of outcomes."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "API documentation standards". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/api-documentation-standards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # pipeline, or makes an unapproved standard binding on any team.
 
 id: "tech:tools/operations/api-documentation-standards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/api-contract-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/api-documentation-standards"
 contract: "tech:catalog/contract/api-documentation-standards"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/api-documentation-standards/propose-api-documentation-standards-revision"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"A drafted revision, awaiting approval\" are proposed in the contract; tech.undecided.api-documentation-standards-route-to-teams is draft."
     purpose: "Draft a revision of the API documentation standards from the gaps found, and put it to the API contract steward."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Gap reports from Product Teams and the relation to guide 5 are open (contract open questions 2 and 5)."
 
   - id: "tech:operation/api-documentation-standards/approve-api-documentation-standards-revision"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantees 1 and 2 are proposed in the contract; three codes are draft; where an approved revision goes is open (contract open question 1)."
     purpose: "Approve a drafted revision, so that it is ready to be proposed for standards approval."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "Where an approved revision goes, Technical standards or elsewhere, is open (contract open question 1)."
 
   - id: "tech:operation/api-documentation-standards/decline-api-documentation-standards-revision"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed in the contract; two codes are draft."
     purpose: "Decline a drafted revision, so that it goes nowhere and the standards in force stay as they are."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/api-documentation-standards/read-api-documentation-standards"
+    proposed: true
+    proposed_note: "Three codes are draft; the route to Product Team roles and the version rule are open (contract open questions 2 and 6)."
     purpose: "Read the current API documentation standards, with whether Standards has approved them or they are advice."
     kind: query
     when_to_use: >-

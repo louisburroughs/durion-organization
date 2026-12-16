@@ -1,8 +1,8 @@
 # For each glossary term: the capabilities, rules, operations and documents it leads to. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Generated whole. Never edit by hand: change the glossary, the graph or operations/.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: tech:tools/lexicon
-status: draft
+status: accepted
 language_default: en
 entries:
 - key: tech:term/accessibility-practice

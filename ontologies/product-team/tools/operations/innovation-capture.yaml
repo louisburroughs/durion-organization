@@ -1,4 +1,6 @@
-# Tool design for the capability "Innovation capture". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/innovation-capture, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # record waits on.
 
 id: "pt:tools/operations/innovation-capture"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/innovation-capture"
 contract: "pt:catalog/contract/innovation-capture"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/innovation-capture/record-innovation"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2, 3 and 5); precondition 1 is proposed in part and guarantee 2 is proposed; four undecided codes."
     purpose: "Record an innovation discovered in the team in Local innovation, in the team's own terms."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 1, 2, 3 and 5: what follows a record found wrong, what a record may hold, whether Intellectual property support is told, and discoveries with no context-map row."
 
   - id: "pt:operation/innovation-capture/list-innovations"
+    proposed: true
+    proposed_note: "The accepted code pt.not-found.innovation-not-found sits on an error row the contract marks proposed."
     purpose: "List the innovations held in Local innovation, with whether each has been reviewed."
     kind: query
     when_to_use: >-

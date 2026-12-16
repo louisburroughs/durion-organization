@@ -1,4 +1,6 @@
-# Tool design for the capability "Product Team innovation intake". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/product-team-innovation-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # property. A Product Team's sharing is an input fact, never a request to approve.
 
 id: "tech:tools/operations/product-team-innovation-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/product-team-innovation-intake"
 contract: "tech:catalog/contract/product-team-innovation-intake"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/product-team-innovation-intake/record-innovation-received"
+    proposed: true
+    proposed_note: "Guarantee 2 and the input on recording as Durion intellectual property are Proposed; contract open questions 3 and 6; four draft codes."
     purpose: "Record that an innovation a Product Team shared is received, with its origin team and in that team's own terms."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "What a harvest holds beyond innovations, data in what is shared and other sources are open (contract open questions 3 and 6; entry, open questions 3, 6 and 8). A local trial is optional (Experimentation & Innovation 14)."
 
   - id: "tech:operation/product-team-innovation-intake/record-early-generalization-view"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; where intake ends is open (contract open question 4); four draft codes."
     purpose: "Record a person's early view of how far a received innovation could be generalized."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Where intake ends and Practical experimentation begins and withdrawal are open (contract open question 4; entry, open question 7)."
 
   - id: "tech:operation/product-team-innovation-intake/hand-over-outcome-and-credit"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; two draft codes."
     purpose: "Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/product-team-innovation-intake/hand-over-experiment-findings"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; two draft codes."
     purpose: "Hand the origin team the findings of an experiment on the innovation it shared, on the row to Local innovation."
     kind: command
     when_to_use: >-
@@ -203,6 +214,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/product-team-innovation-intake/hand-over-meaning-query"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; both codes are draft."
     purpose: "Hand the origin team the Innovation generalizer's question about what its innovation means, before a draft generalization is approved."
     kind: command
     when_to_use: >-
@@ -240,6 +253,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/product-team-innovation-intake/record-origin-team-advice"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; who answers for the origin team is a role question; its code is draft."
     purpose: "Record the origin team's answer to a meaning query as advice, for Innovation generalization."
     kind: command
     when_to_use: >-
@@ -272,6 +287,8 @@ operations:
     open_note: "Who answers for the origin team is a role question (pt:role/innovation-liaison is a candidate only; open register 2, tech2-044)."
 
   - id: "tech:operation/product-team-innovation-intake/read-received-innovation"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed; its code is draft."
     purpose: "Read one received innovation, with its origin team and any early view of generalization."
     kind: query
     when_to_use: >-
@@ -339,6 +356,8 @@ operations:
 
 events:
   - id: "pt:event/innovation-sharing/innovation-shared"
+    proposed: true
+    proposed_note: "The contract between domains marks part of the Exposed row \"The shared innovation\" Proposed (what the write-up must contain, open question 3)."
     direction: consumes
     fact: "The shared innovation: the approved write-up of an innovation discovered in the team, in the team's own terms"
     personal_data: false

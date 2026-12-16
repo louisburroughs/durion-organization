@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/consensus-facilitation, for
 # bss:journey/new-team-self-management-start, stage 5.
 # Kept visible: facilitation is a service a team asks for and never a gate. No operation stores
@@ -8,9 +10,10 @@
 # (steward survey, Coaching & Advice 4); this file records its receipt and reports when help ends.
 
 id: "bss:tools/operations/consensus-facilitation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/consensus-facilitation"
 contract: "bss:catalog/contract/consensus-facilitation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/consensus-facilitation/record-facilitation-request"
+    proposed: true
+    proposed_note: "What intake may record is open (contract open question 6); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Record the receipt of a team's request for consensus facilitation that reached Business Support through Service request intake."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "The context-map rows are drawn for every team and have cross-domain contracts (bss3-042); what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
 
   - id: "bss:operation/consensus-facilitation/issue-facilitation-offer"
+    proposed: true
+    proposed_note: "The input \"That a new team has been formed\" is no row of the contract and its source is open (contract open question 3)."
     purpose: "Offer a newly formed team facilitation of its first consensus decisions at start-up."
     kind: command
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "The source of the input is open: how Coaching & Advice learns a team has been formed is not defined (contract open question 3)."
 
   - id: "bss:operation/consensus-facilitation/propose-discussion-plan"
+    proposed: true
+    proposed_note: "The output row \"Agenda and summary of the options\" and parts of guarantees 1 and 2 are proposed; bss.undecided.facilitation-content-given-to-ai is a draft code."
     purpose: "Prepare an agenda and a summary of the options for a facilitated discussion, for the facilitator to use or leave."
     kind: command
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
     open_note: "What AI may be given of what a team says is open (contract open question 5)."
 
   - id: "bss:operation/consensus-facilitation/record-facilitation-given"
+    proposed: true
+    proposed_note: "The part \"by a person\" of guarantee 1 is proposed and what else may be kept is open (contract open question 4; draft code bss.undecided.consensus-facilitation-end-and-note)."
     purpose: "Record that a facilitated discussion took place for a team, as a fact about the engagement and nothing of its content."
     kind: command
     when_to_use: >-

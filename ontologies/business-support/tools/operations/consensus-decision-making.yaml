@@ -1,4 +1,6 @@
-# Tool design for the capability "Consensus decision-making" (Business Support Team's own). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/consensus-decision-making, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -25,9 +27,10 @@
 #   and the matter goes back to the team (E-2, K-03); no operation here records it as the team's decision.
 
 id: "bss:tools/operations/consensus-decision-making"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/consensus-decision-making"
 contract: "bss:catalog/contract/consensus-decision-making"
@@ -40,6 +43,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/consensus-decision-making/request-team-decision"
+    proposed: true
+    proposed_note: "Draft code own-personal-stake-in-decision, the Proposed part of the code-and-rule input row, and open questions 4 and 11."
     purpose: "Bring a collective matter to the Business Support Team for a decision by consensus."
     kind: command
     when_to_use: >-
@@ -102,6 +107,8 @@ operations:
     open_note: "Contract open question 3: a member with a personal stake declares it and stands aside, and a stake every decider shares does not stop the decision (mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance, points 4 and 5); what happens for a candidate for membership is open. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 11: no error code is defined for a decision on opening a vacancy asked for before the budget result is known."
 
   - id: "bss:operation/consensus-decision-making/record-consensus-outcome"
+    proposed: true
+    proposed_note: "Draft code own-personal-stake-in-decision, and open questions 1 and 5 (what counts as consensus, no time limit)."
     purpose: "Record how a matter ended: the team reached consensus on it, it stays undecided, or the Management Team decided it after the team escalated it."
     kind: command
     when_to_use: >-

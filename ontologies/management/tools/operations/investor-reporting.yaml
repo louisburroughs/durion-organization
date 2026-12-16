@@ -1,4 +1,6 @@
-# Tool design for the capability "Investor reporting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/investor-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # information approved under the disclosure policy reaches investors and shareholders.
 
 id: "mgmt:tools/operations/investor-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/investor-reporting"
 contract: "mgmt:catalog/contract/investor-reporting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/investor-reporting/propose-investor-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and three undecided codes are draft."
     purpose: "Draft a report to investors and shareholders from the use of capital, the portfolio progress and the financial statements, or from the recorded outcome of a vote, and put it to the accountable role holder."
     kind: command
     when_to_use: >-
@@ -91,6 +96,8 @@ operations:
     open_note: "What a report must contain and when it is due, figures of an open period, and what is reported about a company-level transaction are open (contract open questions 1 and 3; entry open question 4)."
 
   - id: "mgmt:operation/investor-reporting/approve-investor-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; how the report passes the disclosure gate is not recorded."
     purpose: "Approve a drafted report that has passed the disclosure gate, for delivery to investors and shareholders."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "How the report passes the disclosure gate and what the gate tests are not recorded (contract open question 4)."
 
   - id: "mgmt:operation/investor-reporting/decline-investor-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Decline a drafted report."
     kind: command
     when_to_use: >-
@@ -168,6 +177,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/investor-reporting/issue-investor-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; contract open question 6 is open."
     purpose: "Deliver an approved report to investors and shareholders."
     kind: command
     when_to_use: >-
@@ -213,6 +224,8 @@ operations:
     open_note: "Whether every investor receives the same report, and whether a reported outcome may show how a named investor voted, are open (entry open question 7; contract open question 6)."
 
   - id: "mgmt:operation/investor-reporting/read-investor-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Read a report that was approved for investors and shareholders."
     kind: query
     when_to_use: >-

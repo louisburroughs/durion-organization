@@ -1,4 +1,6 @@
-# Tool design for the capability "Product design system upkeep". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/product-design-system-upkeep, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # implements or deploys a change, or claims accessibility conformance.
 
 id: "pt:tools/operations/product-design-system-upkeep"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-design-system-upkeep"
 contract: "pt:catalog/contract/product-design-system-upkeep"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-design-system-upkeep/check-design-system-consistency"
+    proposed: true
+    proposed_note: "Guarantee 5 and the output row for the inconsistencies found are proposed and its not-found code is draft."
     purpose: "Find where the product's interface or design system departs from the product's design system, or from a shared release being taken in."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-design-system-upkeep/propose-design-system-change"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 5 and the drafted change row are proposed and contract open question 3 is open."
     purpose: "Draft a change to the product's design system, with AI help, for the Product designer's approval."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Contract open question 3: which accessibility requirements bind the product."
 
   - id: "pt:operation/product-design-system-upkeep/approve-design-system-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.design-system-change-not-found is draft."
     purpose: "Approve a drafted change, so that it is current in the product's design system and, once its checks are done, becomes planned work for Product engineering."
     kind: command
     when_to_use: >-
@@ -180,6 +189,8 @@ operations:
     open_note: "Settled 7 December 2026 (Product Development 13)."
 
   - id: "pt:operation/product-design-system-upkeep/decline-design-system-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.design-system-change-not-found is draft."
     purpose: "Decline a drafted change, so that the product's design system stays as it was."
     kind: command
     when_to_use: >-
@@ -216,6 +227,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-design-system-upkeep/read-product-design-system"
+    proposed: true
+    proposed_note: "The drafted change output row is proposed and the code pt.not-found.product-design-system-not-found is draft."
     purpose: "Read the product's current design system and the drafted changes awaiting the Product designer."
     kind: query
     when_to_use: >-

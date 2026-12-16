@@ -1,4 +1,6 @@
-# Tool design for the capability "Profit-share allocation" (Business Support Team's own). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/profit-share-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -14,9 +16,10 @@
 #   but no context-map row carries it yet.
 
 id: "bss:tools/operations/profit-share-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/profit-share-allocation"
 contract: "bss:catalog/contract/profit-share-allocation"
@@ -29,6 +32,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/profit-share-allocation/propose-allocation"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed, four draft codes are cited, and open questions 3, 5 and 8 are open."
     purpose: "Put a proposed division of the team's profit share among its members to the team for its consensus decision."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "Contract open questions 3, 5 and 8: other uses of the share, a member's personal stake, and whether the allocation must add up to the share are not decided. A membership change in the period follows P-08 (bss5-052)."
 
   - id: "bss:operation/profit-share-allocation/record-agreed-allocation"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed, the code own-profit-share-allocation-by-ai-agent is draft, and open questions 1, 6 and 9 are open."
     purpose: "Record the allocation of the team's profit share that the team has agreed by consensus."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Settled by the steward survey: the agreed allocation reaches Bonus payout by the one route every team's allocation takes, with the recorded decision (Management, Human Resources 13), and a failed consensus follows the common route (Technical, Team Management 2), which since The Board's E-0 to E-3 (10 December 2026) ends in a Management Team decision that binds the team. Still open: whether that decision goes to Bonus payout in place of the team's recorded decision (contract open question 6); no context-map row carries the allocation to Payroll & benefits, so no hand-over operation or event is written (contract open question 1); what the Team decision log holds of the allocation (open question 9)."
 
   - id: "bss:operation/profit-share-allocation/read-agreed-allocation"
+    proposed: true
+    proposed_note: "The code own-profit-share-allocation-not-found is draft, and who else may read the whole allocation is not recorded."
     purpose: "Read the allocation of the team's profit share that the team agreed for a period."
     kind: query
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
 
 events:
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    proposed: true
+    proposed_note: "The contract row for the share is Proposed in part in its when-available cell (not before a percentage is set), which follows the strict reading."
     direction: consumes
     fact: "The Business Support Team's own share of company-wide distributable profit, issued once confirmed against the books (P-12)"
     personal_data: false

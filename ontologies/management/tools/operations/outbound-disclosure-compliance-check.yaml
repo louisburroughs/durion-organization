@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/outbound-disclosure-compliance-check"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/outbound-disclosure-compliance-check"
 contract: "mgmt:catalog/contract/outbound-disclosure-compliance-check"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/outbound-disclosure-compliance-check/propose-check-result"
+    proposed: true
+    proposed_note: "Open (entry open questions 2 and 3); three draft codes, among them disclosure-gate-scope."
     purpose: "Check material for an outside audience against the published obligations and prepare the result for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Which material must come to the gate, and what the check does when no obligation is published for the subject and place, are open (entry, open questions 2 and 3)."
 
   - id: "mgmt:operation/outbound-disclosure-compliance-check/approve-clearance"
+    proposed: true
+    proposed_note: "Open (contract open question 1); draft code compliance-check-without-published-obligations."
     purpose: "Approve the result that the material meets the published obligations, which passes Compliance's half of the disclosure gate."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "The outcome is an input to the gate's one decision in Disclosure policy, and Governance tells the one who brought the material (Strategy & Governance 10; confirmations of 10 December 2026, point 16). No context-map row carries the outcome to Governance yet (contract open question 1)."
 
   - id: "mgmt:operation/outbound-disclosure-compliance-check/decline-clearance"
+    proposed: true
+    proposed_note: "Open (entry open question 4); draft code material-not-cleared-against-obligations."
     purpose: "Return the material for change, or stop it, naming the published obligation the result rests on."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: "What tells returned for change from stopped, and whether stopped material may be brought again, are open (entry, open question 4)."
 
   - id: "mgmt:operation/outbound-disclosure-compliance-check/read-check-outcome"
+    proposed: true
+    proposed_note: "Draft code material-changed-after-compliance-clearance."
     purpose: "Read the approved outcome of Compliance's half of the disclosure gate for a piece of material."
     kind: query
     when_to_use: >-

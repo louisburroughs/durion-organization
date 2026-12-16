@@ -1,4 +1,6 @@
-# Tool design for the capability "Delegated limits publication". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/delegated-limits-publication, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # waives a limit, decides whether a contract is within one, or asks anyone to approve a read.
 
 id: "bss:tools/operations/delegated-limits-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-catalog-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/delegated-limits-publication"
 contract: "bss:catalog/contract/delegated-limits-publication"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/delegated-limits-publication/publish-limits"
+    proposed: true
+    proposed_note: "Guarantee 7 and the input row \"Explanatory wording\" are proposed in the contract, and three undecided codes are draft; no limit has a dollar figure yet."
     purpose: "Publish in the service catalog a limit as the Management Team set it."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Contract open questions 3, 5 and 6: the limits' values, the check of explanatory wording and whether publication passes through an approved catalog change are not decided. The message from Governance is settled (limits-set, Q-051 (4))."
 
   - id: "bss:operation/delegated-limits-publication/read-published-limits"
+    proposed: true
+    proposed_note: "Three undecided codes are draft (limit values, the hand-over message, the route to teams); contract open questions 1 and 4."
     purpose: "Read the limits as they stand in the service catalog."
     kind: query
     when_to_use: >-

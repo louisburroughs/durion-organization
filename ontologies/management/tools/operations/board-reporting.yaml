@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/board-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/board-reporting"
 contract: "mgmt:catalog/contract/board-reporting"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/board-reporting/read-board-decision"
+    proposed: true
+    proposed_note: "Open: who may read a decision on a matter about a person (contract open question 3); two codes are draft."
     purpose: "Read what the board decided on a matter that was put to it."
     kind: query
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "Who may read a board decision on a matter about a person is not recorded; the callers are the candidate roles of the subdomains that put the matters named in the entry. The capital allocation goes to the board (Finance & Investor Relations 2)."
 
   - id: "mgmt:operation/board-reporting/propose-board-pack"
+    proposed: true
+    proposed_note: "Guarantee 2 and the Inputs row \"Technology reporting\" are Proposed; the code mgmt.undecided.board-pack-with-reporting-missing is draft."
     purpose: "Assemble a board pack from the measures and findings supplied and the matters put for the board's approval, and put it to the accountable role holder."
     kind: command
     when_to_use: >-
@@ -141,6 +148,8 @@ operations:
     open_note: "Whether a pack may be assembled without the cycle's measures or findings is open (contract error behaviour), and no context-map row carries most matters to Governance. Which matters go to the board is settled (Strategy & Governance 1; Finance & Investor Relations 2)."
 
   - id: "mgmt:operation/board-reporting/approve-board-pack"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and the code mgmt.declined.board-pack-not-approved is draft; the approval step rests on the mode."
     purpose: "Approve the assembled board pack as what the board will receive."
     kind: command
     when_to_use: >-
@@ -177,6 +186,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/board-reporting/issue-board-pack"
+    proposed: true
+    proposed_note: "Open: the disclosure gate, the advisors and the auditor's route; guarantee 2 is Proposed and two codes are draft."
     purpose: "Pass the approved board pack to the board."
     kind: command
     when_to_use: >-
@@ -215,6 +226,8 @@ operations:
     open_note: "Whether the pack passes the disclosure gate, whether advisors receive what directors receive, and whether the outside auditor reports to the board through the pack or directly are open (entry open questions 6, 7 and 11). A pack that holds a matter about a person carries personal data."
 
   - id: "mgmt:operation/board-reporting/record-board-decision"
+    proposed: true
+    proposed_note: "Open: no context-map row to Capital planning, Procurement or Accounting; the code mgmt.declined.board-approval-not-given is draft."
     purpose: "Record the board's oversight or approval of a matter as the board gave it, and bring it back to where the matter sits."
     kind: command
     when_to_use: >-
@@ -273,6 +286,8 @@ operations:
     open_note: "The decision goes back to Capital planning (Finance & Investor Relations 2) and to Procurement for larger capital items (Shared Operations 9), but no context-map row carries either yet, nor one to Accounting & financial reporting; what a subdomain may do after the board does not approve is open (contract open question 3; entry open question 4)."
 
   - id: "mgmt:operation/board-reporting/issue-shared-emergency-notice"
+    proposed: true
+    proposed_note: "Open: the form of the notice is not recorded, which is the operation's own point."
     purpose: "Tell the board at once that the shared part of a declared emergency is the board's to decide, because the CEO and the CTO cannot agree it in the time the emergency allows."
     kind: command
     when_to_use: >-
@@ -319,6 +334,8 @@ operations:
 
 events:
   - id: "mgmt:event/risk-appetite-reporting/risk-appetite-reporting"
+    proposed: true
+    proposed_note: "The contract between domains marks the row \"The risk appetite reporting\" Proposed in part (what the report contains and when it is available)."
     direction: consumes
     fact: "The approved report of the aggregate risk position against the risk appetite"
     personal_data: false

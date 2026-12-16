@@ -1,4 +1,6 @@
-# Tool design for the capability "Revenue expectation forecasting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/revenue-expectation-forecasting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a price or a plan, agrees or changes the operating budget, or writes to the books.
 
 id: "pt:tools/operations/revenue-expectation-forecasting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/revenue-expectation-forecasting"
 contract: "pt:catalog/contract/revenue-expectation-forecasting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/revenue-expectation-forecasting/propose-revenue-expectations"
+    proposed: true
+    proposed_note: "Open: the periods, the content and where subscription numbers are read from (contract open questions 2, 3 and 5); draft code pt.undecided.revenue-expectation-periods-undefined."
     purpose: "Draft what the product is expected to earn from the team's prices, plans and subscription numbers, with the assumptions the draft rests on."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: the periods covered, what the expectations must contain, and where subscription numbers are read from. Settled (third open register pt3-027): the effect of a pricing option the team has not agreed is never drafted here as revenue expectations; offered as such, it is declined (pt.declined.option-effect-not-revenue-expectations; contract guarantee 5)."
 
   - id: "pt:operation/revenue-expectation-forecasting/approve-revenue-expectations"
+    proposed: true
+    proposed_note: "Open: what happens to earlier approved expectations (contract open question 4); draft code pt.not-found.revenue-expectations-not-found on a Proposed error row."
     purpose: "Approve the drafted revenue expectations and their assumptions so that they are the product's revenue expectations."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Settled (steward survey, Finance 7; contract open question 1): revenue expectations stand on the Pricing steward's approval, not on the team's consensus. Still open, contract open question 4: what happens to the earlier approved ones."
 
   - id: "pt:operation/revenue-expectation-forecasting/decline-revenue-expectations"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.revenue-expectations-not-found, on an error row the contract marks Proposed."
     purpose: "Decline the drafted revenue expectations so that they do not stand."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/revenue-expectation-forecasting/read-revenue-expectations"
+    proposed: true
+    proposed_note: "Cites the draft codes pt.not-found.revenue-expectations-not-found and pt.undecided.revenue-expectation-periods-undefined, on Proposed error rows."
     purpose: "Read the product's revenue expectations, their assumptions and whether they are approved."
     kind: query
     when_to_use: >-

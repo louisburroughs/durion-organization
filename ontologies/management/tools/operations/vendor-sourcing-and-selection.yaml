@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/vendor-sourcing-and-selection.
 # Scope: finding, comparing and choosing a supplier for a need of the corporation
 # (journey mgmt:journey/benefits-programme-renewal, stage 3; mgmt:journey/corporate-purchase, stage 2).
 id: "mgmt:tools/operations/vendor-sourcing-and-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/vendor-sourcing-and-selection"
 contract: "mgmt:catalog/contract/vendor-sourcing-and-selection"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/vendor-sourcing-and-selection/request-supplier-offers"
+    proposed: true
+    proposed_note: "The input rows \"That the need and budget are confirmed\" and \"The requirements\" are Proposed and three codes are draft; guarantees 5, 6 and 9 are decided."
     purpose: "Ask suppliers for quotes or proposals for a stated need of the corporation."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Whether a confirmed budget is a condition and what a need must state are open (contract open question 1). Where a decision gives the choice of a provider to another domain (Human Resources 18; Strategy & Governance 8), Procurement still asks for offers and contracts (contract guarantee 9)."
 
   - id: "mgmt:operation/vendor-sourcing-and-selection/propose-supplier-choice"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and two codes are draft; what a choice is measured against is open."
     purpose: "Compare the quotes and proposals received for a need and propose a supplier for the Corporate buyer to approve."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "What a choice is measured against is open (entry open question 5). The output named 'The chosen supplier' is only proposed until approve-supplier-choice."
 
   - id: "mgmt:operation/vendor-sourcing-and-selection/approve-supplier-choice"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and two codes are draft; whether this approval and the order's are one or two is open (contract open question 4)."
     purpose: "Approve a proposed choice, so that the supplier stands as chosen for the need."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: "Who approves a choice, and whether this approval and the approval of the order are one or two, is open (contract open question 4); the approver here is the capability's candidate owner. For a benefits provider, its relation to the approval of the programme is open (contract open question 3)."
 
   - id: "mgmt:operation/vendor-sourcing-and-selection/decline-supplier-choice"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"The declined choice\" are Proposed; two codes are draft."
     purpose: "Decline a proposed choice, so that no supplier stands as chosen."
     kind: command
     when_to_use: >-
@@ -196,6 +207,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/vendor-sourcing-and-selection/check-supplier-choice"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and the code mgmt.not-found.supplier-choice-not-found is draft."
     purpose: "Tell whether a supplier has been chosen for a need of the corporation, or what the choice is waiting for."
     kind: query
     when_to_use: >-

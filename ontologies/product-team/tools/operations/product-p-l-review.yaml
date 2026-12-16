@@ -1,4 +1,6 @@
-# Tool design for the capability "Product P&L review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/product-p-l-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal),
@@ -8,9 +10,10 @@
 # team. The books stay with the Management Team.
 
 id: "pt:tools/operations/product-p-l-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-p-l-review"
 contract: "pt:catalog/contract/product-p-l-review"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-p-l-review/read-explained-p-l"
+    proposed: true
+    proposed_note: "Open; cites draft code mgmt.undecided.team-books-readers (contract open question 2)."
     purpose: "Read the team's product P&L for a closed period as Business Support reported and explained it."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open question 2: whether the team reads its own books. (Open question 1, where the explained P&L arrives, is settled by Financial Advisory 3.)"
 
   - id: "pt:operation/product-p-l-review/record-p-l-reading"
+    proposed: true
+    proposed_note: "Open; guarantee 2 is Proposed; cites draft code pt.undecided.p-l-reading-found-wrong-at-review."
     purpose: "Record the team's reading of its product P&L for the closed period: its results and what drove them."
     kind: command
     when_to_use: >-

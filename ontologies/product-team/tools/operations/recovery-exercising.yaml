@@ -1,4 +1,6 @@
-# Tool design for the capability "Recovery exercising". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/recovery-exercising, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # register, mgmt4-056 row 3).
 
 id: "pt:tools/operations/recovery-exercising"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/recovery-exercising"
 contract: "pt:catalog/contract/recovery-exercising"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/recovery-exercising/propose-recovery-result"
+    proposed: true
+    proposed_note: "Part of guarantee 4 is proposed and contract open question 3 (a rehearsal touching production) is open."
     purpose: "Run a scripted rehearsal of the product's recovery from backup and draft its result against the approved requirements."
     kind: command
     when_to_use: >-
@@ -125,6 +130,8 @@ operations:
     open_note: "Settled 7 December 2026 (Product Development 6): no go-live without a passed rehearsal, against approved requirements or the team's recorded targets."
 
   - id: "pt:operation/recovery-exercising/decline-recovery-result"
+    proposed: true
+    proposed_note: "The code pt.declined.recovery-result-not-accepted is draft."
     purpose: "Decline a drafted rehearsal result so that it does not stand."
     kind: command
     when_to_use: >-
@@ -162,6 +169,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/recovery-exercising/read-recovery-results"
+    proposed: true
+    proposed_note: "The code pt.not-found.recovery-result-not-found is draft."
     purpose: "Read the product's recorded recovery results and shortfalls, and the drafts awaiting confirmation."
     kind: query
     when_to_use: >-

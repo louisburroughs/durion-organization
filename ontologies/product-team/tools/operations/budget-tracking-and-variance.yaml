@@ -1,4 +1,6 @@
-# Tool design for the capability "Budget tracking and variance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/budget-tracking-and-variance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # budget, approves or stops spending, or writes to the books.
 
 id: "pt:tools/operations/budget-tracking-and-variance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/budget-tracking-and-variance"
 contract: "pt:catalog/contract/budget-tracking-and-variance"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/budget-tracking-and-variance/record-budget-comparison"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.undecided.budget-tracking-period-undefined; the usage report's \"Needed\" cell is Proposed."
     purpose: "Compare the actuals for a period with the agreed budget and record the comparison with its variances."
     kind: command
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: "Contract open question 2: the periods. Settled (Finance 8 and 10): actuals, with the cost of issued credits and refunds, come from the books, and the team makes the comparison. A code for actuals not yet received is needed in errors.md; no event until a cross-domain contract carries the actuals."
 
   - id: "pt:operation/budget-tracking-and-variance/read-budget-comparison"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.undecided.variance-thresholds-undefined (contract open question 1)."
     purpose: "Read the comparison of actuals with the agreed budget for a period, and its variances."
     kind: query
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open question 1: no thresholds are set. Settled (contract open question 4; Q-130, second confirmation cycle, 10 December 2026): the comparison leaves the team only inside the team's own request for advice (Financial Advisory 7), so only Product Team roles are callers and pt.undecided.budget-comparison-handover-not-agreed is no longer raised."
 
   - id: "pt:operation/budget-tracking-and-variance/record-unplanned-need"
+    proposed: true
+    proposed_note: "Open; who may state an unplanned need is the Proposed part of the Inputs row (contract open question 7)."
     purpose: "State a need the agreed budget may not cover, with its cost."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: "Contract open question 7: who may state an unplanned need."
 
   - id: "pt:operation/budget-tracking-and-variance/check-need-against-budget"
+    proposed: true
+    proposed_note: "Cites draft code pt.undecided.budget-tracking-period-undefined on a Proposed error row."
     purpose: "Check whether what remains of the agreed budget covers a stated need."
     kind: query
     when_to_use: >-
@@ -316,6 +327,8 @@ events:
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "pt:operation/budget-tracking-and-variance/record-funding-decision"
   - id: "mgmt:event/team-spend-reporting/spend-report"
+    proposed: true
+    proposed_note: "The contract between domains marks the schedule and the period in the row's \"when available\" cell as Proposed."
     direction: consumes
     fact: "The team's supplier, expense and company-card spend for the period, set against its budget, as information"
     personal_data: true

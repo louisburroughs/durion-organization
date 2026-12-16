@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-procedure-guidance, for
 # tech:journey/first-tmlu-agreement, stage 2.
 # Kept visible: guidance is a service a team asks for and never a gate. The team's question
@@ -8,9 +10,10 @@
 # (open register 2, bss2-002).
 
 id: "bss:tools/operations/tmlu-procedure-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-procedure-guidance"
 contract: "bss:catalog/contract/tmlu-procedure-guidance"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-procedure-guidance/check-procedures-received"
+    proposed: true
+    proposed_note: "Its output is no row of the contract's Outputs table; the contract states it only as precondition 1 and an error."
     purpose: "See whether the TMLU procedures have reached TMLU facilitation from Governance."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-procedure-guidance/issue-procedure-explanation"
+    proposed: true
+    proposed_note: "Two draft codes on proposed error rows are cited, and the output row \"That the procedures do not answer the question\" is proposed in part (contract open questions 1, 3 and 6)."
     purpose: "Give a team an explanation of what the TMLU procedures say on its question."
     kind: command
     when_to_use: >-
@@ -147,6 +154,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-procedure-guidance/issue-facilitator-help"
+    proposed: true
+    proposed_note: "What makes a case unusual is not recorded and what is kept of the help is open (contract open questions 4 and 6)."
     purpose: "Give the team that asked a person's help in applying the TMLU procedures to an unusual case."
     kind: command
     mode: "ai-assisted"
@@ -190,6 +199,8 @@ operations:
     open_note: "What makes a case unusual is not recorded (contract open question 4); what is kept of the help is open (contract open question 6). The output reaches the asking team's Responsibilities & TMLUs; for the Technical and Management Teams on the row drawn under decisions row bss-065."
 
   - id: "bss:operation/tmlu-procedure-guidance/read-procedure-explanation"
+    proposed: true
+    proposed_note: "Whether explanations are kept at all is open (contract open question 6; draft code bss.undecided.tmlu-procedure-explanation-record)."
     purpose: "Read an explanation that was given to the team that asked."
     kind: query
     when_to_use: >-

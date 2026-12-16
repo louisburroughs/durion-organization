@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer account reviews". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-account-reviews, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # with the customer. A review decides nothing that sits in another capability.
 
 id: "pt:tools/operations/customer-account-reviews"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-account-reviews"
 contract: "pt:catalog/contract/customer-account-reviews"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-account-reviews/check-review-evidence"
+    proposed: true
+    proposed_note: "Guarantee 1 and two input rows are proposed and three undecided codes are draft; contract open questions 1, 4 and 5 are open."
     purpose: "Gather the account's health, usage evidence, any at-risk flag and support history, to prepare a review or a diagnosis."
     kind: query
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "When a review falls due, which data may be used, and how evidence arrives from Business analytics and the register are open (contract open questions 1, 4 and 5)."
 
   - id: "pt:operation/customer-account-reviews/record-review-outcome"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and two codes are draft; whether signals may name a person is open (contract open question 5)."
     purpose: "Record the outcome of a review held with the customer and the follow-up actions agreed, and pass its signals to Customer feedback & discovery."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Whether signals may name a person is open (contract open question 5). Settled by the steward survey (Customer Experience 3): recovery actions are recorded as follow-ups, the next review checks their result, and a declined review or accepted risk is recorded with its reasons and the team told."
 
   - id: "pt:operation/customer-account-reviews/record-diagnosed-cause"
+    proposed: true
+    proposed_note: "The code pt.undecided.customer-feedback-personal-data is draft; whether a cause or signal may name a person is open (contract open question 5)."
     purpose: "Record the cause of an at-risk account as diagnosed with the customer, for the recovery actions and as a customer signal."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Whether a cause or signal may name a person is open (contract open question 5). Where recovery actions are agreed and what follows a declined diagnosis are settled by the steward survey (Customer Experience 3 and 4)."
 
   - id: "pt:operation/customer-account-reviews/read-account-review"
+    proposed: true
+    proposed_note: "The code pt.not-found.account-review-not-found is draft."
     purpose: "Read a review's outcome and follow-up actions, or a diagnosed cause, for an account."
     kind: query
     when_to_use: >-

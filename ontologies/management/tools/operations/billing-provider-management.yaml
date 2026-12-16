@@ -1,4 +1,6 @@
-# Tool design for the capability "Billing provider management" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/billing-provider-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # no console access and changes no configuration; a person deals with the provider.
 
 id: "mgmt:tools/operations/billing-provider-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/billing-provider-management"
 contract: "mgmt:catalog/contract/billing-provider-management"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/billing-provider-management/record-provider-matter"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in the contract; the code mgmt.undecided.provider-matter-to-procurement-handover is draft."
     purpose: "Record a matter in the billing provider's handling of card payments or sales tax that is to be taken up with the provider."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Who else may state a matter, and how a vendor performance matter reaches Procurement, are open (contract open questions 1 and 5)."
 
   - id: "mgmt:operation/billing-provider-management/request-provider-action"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 2 and 7 are proposed in the contract; what customer data may be shared is open."
     purpose: "Put a recorded matter to the billing provider."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "What customer data may be shared with the provider is open (contract open question 6)."
 
   - id: "mgmt:operation/billing-provider-management/record-provider-outcome"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed in the contract; the code mgmt.undecided.sales-tax-work-division-with-oversight is draft."
     purpose: "Record what became of a matter once the billing provider has answered, and make the provider's sales tax handling available for review."
     kind: command
     when_to_use: >-
@@ -133,6 +142,8 @@ operations:
     open_note: "What is kept about an outcome, and what the sales tax review needs, are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/billing-provider-management/read-provider-matter"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Read a matter raised with the billing provider and what became of it."
     kind: query
     when_to_use: >-

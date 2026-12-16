@@ -1,4 +1,6 @@
-# Tool design for the capability "OpenAPI specification generation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/openapi-specification-generation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # checks' (CI/CD practices & pipeline tooling), not an operation here.
 
 id: "tech:tools/operations/openapi-specification-generation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/api-contract-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/openapi-specification-generation"
 contract: "tech:catalog/contract/openapi-specification-generation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/openapi-specification-generation/publish-openapi-generation-tooling"
+    proposed: true
+    proposed_note: "The input row \"The MCP generators' requirements on the document\" is proposed in the contract and which specification version is used is open."
     purpose: "Make a release of the OpenAPI generation tooling available, saying what it generates from and what the OpenAPI document holds."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open question 4: the OpenAPI version and the MCP generators' requirements. The route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, Q-126, extending tech2-032)."
 
   - id: "tech:operation/openapi-specification-generation/issue-openapi-document"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in the contract; three codes are draft (contract open question 3)."
     purpose: "Generate a product's OpenAPI document from its API source in the team's own pipeline."
     kind: command
     when_to_use: >-

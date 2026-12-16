@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/reporting-standards-definition.
 
 id: "bss:tools/operations/reporting-standards-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/reporting-standards-definition"
 contract: "bss:catalog/contract/reporting-standards-definition"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/reporting-standards-definition/propose-reporting-standard"
+    proposed: true
+    proposed_note: "Guarantee 2 and two rows are *Proposed*, and the code for the cause of an inconsistency is draft (contract open question 3)."
     purpose: "Draft a new, changed or clarified reporting standard and its common metric definitions."
     kind: command
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "The cause of an inconsistency is open (contract open question 3). How a standard is agreed is decided (Marketing & Analytics Enablement 10)."
 
   - id: "bss:operation/reporting-standards-definition/publish-reporting-standard"
+    proposed: true
+    proposed_note: "Precondition 2 in part and guarantee 2 are *Proposed*, and two codes are draft; which standards are needed company-wide is open (contract open question 1)."
     purpose: "Publish a settled reporting standard once for every team and for Product economics & profit participation."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "Which standards are needed for company-wide reporting, and who says so (contract open question 1); the hand-over to Standards crosses on the row 'Reporting standards needed for company-wide reporting, for Standards' approval'; publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
 
   - id: "bss:operation/reporting-standards-definition/read-published-standard"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are *Proposed*, a code is draft, and its input is not a row of the contract (contract open question 6)."
     purpose: "Pick up the published reporting standards and common metric definitions."
     kind: query
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "No context-map row carries the standards to the Management Team, so none of its roles is a caller (contract open question 6). Whether a team must report to a standard is decided: only one Standards has approved binds (Marketing & Analytics Enablement 10)."
 
   - id: "bss:operation/reporting-standards-definition/withdraw-retired-standard"
+    proposed: true
+    proposed_note: "Its input is not a row of the contract, and how a Standards-approved standard is retired is open (contract open question 8)."
     purpose: "Move a retired reporting standard from the published standards to the archive when its 90-day notice period ends."
     kind: command
     when_to_use: >-
@@ -186,6 +197,8 @@ operations:
     open_note: "Proposal, added in the fifth open register (bss5-037; P-02 sets the 90 days and the archive). The steward confirms the move before effect (bss5-038). Retention (bss5-036 A, P-15 A): Records management & retention's retention schedule covers the archive and this subdomain keeps it; the archive keeps a standard for one retention period for retired reference material, counted from the date it is withdrawn; the figure is not yet set. How the retirement of a standard Standards has approved for company-wide reporting works is still open (entry; Marketing & Analytics Enablement 10)."
 
   - id: "bss:operation/reporting-standards-definition/read-archived-standard"
+    proposed: true
+    proposed_note: "Its input is not a row of the contract, and the archive's retention figure is not yet set."
     purpose: "Read a retired reporting standard from the archive, for reference only."
     kind: query
     when_to_use: >-

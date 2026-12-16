@@ -1,4 +1,6 @@
-# Tool design for the capability "Fixed-asset accounting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/fixed-asset-accounting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # workplace asset register is never changed from here.
 
 id: "mgmt:tools/operations/fixed-asset-accounting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/fixed-asset-accounting"
 contract: "mgmt:catalog/contract/fixed-asset-accounting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/fixed-asset-accounting/record-asset-acquisition"
+    proposed: true
+    proposed_note: "Three undecided codes are draft; no accounting policy is recorded (contract open questions 1 and 3)."
     purpose: "Enter an asset the corporation has acquired in the financial register and record its acquisition in the books."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The accounting policy and the hand-over of the report are open (contract open questions 1 and 3)."
 
   - id: "mgmt:operation/fixed-asset-accounting/record-depreciation"
+    proposed: true
+    proposed_note: "Two undecided codes are draft; no depreciation rule is recorded (contract open question 1)."
     purpose: "Record a period's depreciation in the books for the assets in the financial register, by the rule in force."
     kind: command
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: "No depreciation rule is recorded (contract open question 1)."
 
   - id: "mgmt:operation/fixed-asset-accounting/propose-asset-judgement"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract and three undecided codes are draft."
     purpose: "Prepare a capitalisation or a disposal of an asset for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "A product's assets at a wind-down, and which entries count as judgements, are open (contract open questions 2 and 5)."
 
   - id: "mgmt:operation/fixed-asset-accounting/approve-asset-judgement"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in part in the contract; who may approve is open (contract open question 5)."
     purpose: "Approve a proposed capitalisation or disposal, so that it is recorded in the books and shown in the financial register."
     kind: command
     when_to_use: >-
@@ -197,6 +208,8 @@ operations:
     open_note: "Who may approve is open (contract open question 5)."
 
   - id: "mgmt:operation/fixed-asset-accounting/decline-asset-judgement"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract and both codes are draft."
     purpose: "Decline a proposed capitalisation or disposal, so that it does not stand and the books are unchanged."
     kind: command
     when_to_use: >-
@@ -232,6 +245,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/fixed-asset-accounting/read-financial-asset-register"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract and both codes are draft."
     purpose: "Read the financial register: an asset as it stands, or a proposed judgement and what became of it."
     kind: query
     when_to_use: >-

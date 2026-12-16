@@ -1,4 +1,6 @@
-# Tool design for the capability "Marketing materials production". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/marketing-materials-production, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and no piece describes the product beyond the approved catalog.
 
 id: "pt:tools/operations/marketing-materials-production"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/marketing-materials-production"
 contract: "pt:catalog/contract/marketing-materials-production"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/marketing-materials-production/propose-material"
+    proposed: true
+    proposed_note: "Open: positioning as a condition, naming a person, publishing catalog content (contract open questions 5, 6 and 7); draft code pt.undecided.publication-outside-the-team on a Proposed error row."
     purpose: "Draft a piece of marketing material for a stated need, from the published language."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open questions 5, 6 and 7: positioning as a condition, naming a person, publishing catalog content. Settled: corporate brand rules do not bind material that carries the product brand only (pt-110; Go-to-Market 12); the rule for a piece naming both brands stays a Proposal (contract guarantee 7)."
 
   - id: "pt:operation/marketing-materials-production/approve-material"
+    proposed: true
+    proposed_note: "Open: which advertising and marketing-consent rules a piece must meet (contract open question 1); draft code pt.undecided.marketing-compliance-check-before-release."
     purpose: "Approve a drafted piece after checking it, so that it can be released; or decline it."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Contract open question 1: which advertising and marketing-consent rules a piece must meet is open; who checks is settled (Marketing material compliance check; Marketing & Analytics Enablement 8). Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9; contract open question 2)."
 
   - id: "pt:operation/marketing-materials-production/read-material"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.marketing-material-not-found, on an error row the contract marks Proposed."
     purpose: "Read a piece of marketing material and whether it is approved."
     kind: query
     when_to_use: >-

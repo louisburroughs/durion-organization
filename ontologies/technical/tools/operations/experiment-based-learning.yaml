@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Experiment-based learning".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/experiment-based-learning, to the template
@@ -9,9 +12,10 @@
 # tools-development sandbox, records experiment findings, recommends anything or changes a TMLU.
 
 id: "tech:tools/operations/experiment-based-learning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/experiment-based-learning"
 contract: "tech:catalog/contract/experiment-based-learning"
@@ -24,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/experiment-based-learning/list-fitting-experiments"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; code tech.not-found.no-experiment-fits-plan is draft."
     purpose: "List the experiments members can join that may fit a member's agreed development plan, for the Mentor to choose from."
     kind: query
     when_to_use: >-
@@ -65,6 +71,8 @@ operations:
     open_note: "Where a gap goes when nothing fits the plan is open (contract open question 2)."
 
   - id: "tech:operation/experiment-based-learning/record-learning-experiment"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 1 are proposed and guarantee 2 is proposed in part; two draft codes."
     purpose: "Record the Mentor's choice of an experiment for a member's learning, so that the member works on it alongside the Mentor."
     kind: command
     when_to_use: >-
@@ -130,6 +138,8 @@ operations:
     open_note: "The researcher agrees to host (Talent Development 8); the member's own agreement is needed (tech-061, FINAL-SET.md; the code `tech.not-ready.member-has-not-agreed-to-join-experiment` is in the error vocabulary). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary. Access to the sandbox is requested through Sandbox provisioning and granted in Identity & access management (Talent Development other 14; CONFIRMATIONS.md point 16); until granted the operation stops on `tech.not-ready.lab-access-not-granted`."
 
   - id: "tech:operation/experiment-based-learning/record-evidence-of-growth"
+    proposed: true
+    proposed_note: "What the evidence holds and an experiment ending early are open (contract open questions 3 and 4); code tech.undecided.experiment-ends-during-learning is draft."
     purpose: "Record the Mentor's evidence of the member's growth from the work on a learning experiment, for the check of progress against the plan."
     kind: command
     when_to_use: >-
@@ -168,6 +178,8 @@ operations:
     open_note: "What the evidence holds, and what follows when the experiment ends early, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/experiment-based-learning/read-learning"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; code tech.not-ready.learning-experiment-not-chosen-by-mentor is draft."
     purpose: "Read which experiments a member is learning on, with which Mentor, and the evidence of growth recorded."
     kind: query
     when_to_use: >-

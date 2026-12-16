@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/onboarding-and-feedback-materials.
 
 id: "bss:tools/operations/onboarding-and-feedback-materials"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/onboarding-and-feedback-materials"
 contract: "bss:catalog/contract/onboarding-and-feedback-materials"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/onboarding-and-feedback-materials/propose-materials-release"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part and guarantee 5 is Proposed; three draft codes."
     purpose: "Prepare a new or revised release of the onboarding and feedback materials."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "What the materials must say after a change in employment law is open (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3). How the change and the explanation reach this subdomain is decided (People Enablement 3)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/approve-materials-release"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed; two draft codes on Proposed error rows (release not accepted, revised during use)."
     purpose: "Approve a proposed release so that it becomes the current onboarding and feedback materials."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). Teams and screeners are told what changed on approval (People Enablement 5)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/read-current-materials"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part and guarantee 5 is Proposed; two draft codes."
     purpose: "Pick up the current released onboarding and feedback materials."
     kind: query
     when_to_use: >-
@@ -173,6 +182,8 @@ operations:
     open_note: "Roles of the Technical and Management Teams use the materials in their own journeys, and no context-map row carries people-practice training to either team (contract open question 7); they are not listed as callers. bss.not-ready.materials-release-under-revision is a notice, not a refusal: on every read of a release marked 'under revision' the read succeeds and returns the release with its mark (open register bss2-047)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/record-training-delivered"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part; three draft codes."
     purpose: "Record that a team that asked for onboarding or feedback training has been trained."
     kind: command
     when_to_use: >-

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/offer-of-employment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/offer-of-employment"
 contract: "mgmt:catalog/contract/offer-of-employment"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/offer-of-employment/propose-offer"
+    proposed: true
+    proposed_note: "Inputs row on the published conditions is proposed in part; draft code mgmt.undecided.conditions-not-defined."
     purpose: "Prepare the corporation's offer to the selected person from the published role, base pay and conditions."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "What the offer states beyond the published role, base pay and conditions, and how long it stays open, are open (contract open question 4)."
 
   - id: "mgmt:operation/offer-of-employment/approve-offer"
+    proposed: true
+    proposed_note: "The Inputs row on approval to make the offer is proposed; draft code mgmt.undecided.offer-authority-not-named."
     purpose: "Approve the offer for the corporation so that it is made to the selected person."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Which role may make an offer that binds the corporation is open (contract Inputs and open question 3; Governance keeps the list). The approver here is the capability's candidate owner, not a decision."
 
   - id: "mgmt:operation/offer-of-employment/record-offer-answer"
+    proposed: true
+    proposed_note: "Two draft undecided codes; what the team is told of the answer is open (contract open question 5)."
     purpose: "Record that the selected person accepts or declines the offer, and tell intake."
     kind: command
     when_to_use: >-

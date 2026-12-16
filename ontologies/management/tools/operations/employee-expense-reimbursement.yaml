@@ -1,4 +1,6 @@
-# Tool design for the capability "Employee expense reimbursement" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/employee-expense-reimbursement, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # The expense rules are not recorded anywhere, so every operation that needs them is open.
 
 id: "mgmt:tools/operations/employee-expense-reimbursement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/employee-expense-reimbursement"
 contract: "mgmt:catalog/contract/employee-expense-reimbursement"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/employee-expense-reimbursement/record-expense-claim"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.expense-claim-team-not-stated is draft; how a claim reaches Payables is open (contract open question 3)."
     purpose: "Record an employee's expense claim and the team it belongs to."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "How a claim reaches Payables and who may make one are open: no role in a graph is the claiming employee, so the claimant is not a caller (contract open question 3)."
 
   - id: "mgmt:operation/employee-expense-reimbursement/check-expense-claim"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 3 are proposed in the contract; the expense rules are recorded nowhere."
     purpose: "Check a recorded claim against the expense rules: within them, or outside them and held for a role holder."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "The expense rules, and whether the team confirms a claim, are open (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/employee-expense-reimbursement/issue-expense-reimbursement"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 3 are proposed in the contract; the expense rules, the payment route and the AI limits are open."
     purpose: "Reimburse a claim that is within the expense rules, charge it to its team and pass it on for recording."
     kind: command
     when_to_use: >-

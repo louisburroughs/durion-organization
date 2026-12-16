@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/ip-registration-preparation.
 
 id: "bss:tools/operations/ip-registration-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/ip-registration-preparation"
 contract: "bss:catalog/contract/ip-registration-preparation"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction"
+    proposed: true
+    proposed_note: "The input row The proposal to register is proposed; three draft codes."
     purpose: "Instruct the third-party expert service to prepare an application to register a recorded IP asset."
     kind: command
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "How a proposal arrives, who chooses what is registered and where, and what may go to the service when a person is identified are open (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/ip-registration-preparation/record-prepared-ip-registration-application"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open."
     purpose: "Record the application the third-party expert service prepared for an instruction that was handed over."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Whether the application is kept, where and for how long is open (entry open question 11)."
 
   - id: "bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application"
+    proposed: true
+    proposed_note: "Draft code bss.declined.ip-registration-application-not-accepted; what the approval covers is open."
     purpose: "The IP recorder approves the prepared application, so that it is put forward for Management Team approval."
     kind: command
     when_to_use: >-
@@ -136,6 +145,8 @@ operations:
     open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). The cross-domain contract for that row is widened to registrations, keeping its id, and the event prepared-ip-registration-for-approval is emitted here (second confirmation cycle, Q-107); it is consumed by approve-ip-registration of Product portfolio management's approval capability. What the IP recorder's approval covers stays open."
 
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
+    proposed: true
+    proposed_note: "Who files and how fees are paid are open (contract open question 4); two draft codes."
     purpose: "File an application the Management Team has approved with the offices."
     kind: command
     when_to_use: >-
@@ -183,6 +194,8 @@ operations:
     open_note: "A filing waits for an executed assignment where one is needed (Strategy & Governance 13); the error code for that wait is still to be defined. Who files (the outside service or Intellectual property support) and how fees reach Payables are open (contract open question 4)."
 
   - id: "bss:operation/ip-registration-preparation/record-ip-registration-outcome"
+    proposed: true
+    proposed_note: "Prosecution is open (draft code bss.undecided.ip-registration-office-action-handling)."
     purpose: "Record the offices' outcome, granted or refused, and pass it to IP recording."
     kind: command
     when_to_use: >-
@@ -218,6 +231,8 @@ operations:
     open_note: "Prosecution (the offices' objections and requests) is open (contract open question 4)."
 
   - id: "bss:operation/ip-registration-preparation/read-prepared-ip-registration-application"
+    proposed: true
+    proposed_note: "Its only input, The proposal to register, is a Proposed row of the contract."
     purpose: "Read a prepared application the IP recorder has approved, with its filing state and outcome."
     kind: query
     when_to_use: >-
@@ -251,6 +266,8 @@ operations:
 
 events:
   - id: "bss:event/ip-registration-preparation/prepared-ip-registration-for-approval"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed (Events, row 2)."
     direction: emits
     fact: "The prepared IP registration application"
     personal_data: false

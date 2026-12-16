@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer off-boarding automation tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/customer-off-boarding-automation-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # carries out or approves an off-boarding: the Product Team does that, on its own product.
 
 id: "tech:tools/operations/customer-off-boarding-automation-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/off-boarding-automation-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/customer-off-boarding-automation-tooling"
 contract: "tech:catalog/contract/customer-off-boarding-automation-tooling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/customer-off-boarding-automation-tooling/propose-off-boarding-tools"
+    proposed: true
+    proposed_note: "Contract open questions 2 and 6 are open; the steps-to-automate and process-not-supplied codes are draft."
     purpose: "Put forward off-boarding tools built to the supplied process and tested in a sandbox, for the Off-boarding automation engineer to approve."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "Contract open questions 2 and 6: the steps to automate, and how a change or fault arrives. Settled: the data rules and privacy check arrive inside the process supplied from Contract support (Data Management & Security 15); test data (P-78, third open register)."
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/approve-off-boarding-tools"
+    proposed: true
+    proposed_note: "Contract open question 6 is open (the fault route); the release-and-fault-route and process-not-supplied codes are draft."
     purpose: "Approve built off-boarding tools, so that they are available to the Product Teams to run on their own products."
     kind: command
     when_to_use: >-
@@ -145,6 +152,8 @@ operations:
     open_note: "Settled (contract open question 5): the context-map rows to Reusable frameworks & components and Generalization & validation are recorded (AI & Agent Engineering 1 and 11); this capability approves the release, the full innovation path applies, and every released version goes in the one register (AI & Agent Engineering 1, 8 and 11)."
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/decline-off-boarding-tools"
+    proposed: true
+    proposed_note: "The code tech.declined.off-boarding-tools-not-accepted is draft."
     purpose: "Decline built off-boarding tools, so that the build does not stand and reaches no team."
     kind: command
     when_to_use: >-
@@ -187,6 +196,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval"
+    proposed: true
+    proposed_note: "The code tech.not-found.no-off-boarding-tools-available is draft."
     purpose: "Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change."
     kind: command
     when_to_use: >-
@@ -225,6 +236,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (a Technical Team role when live data is returned); three codes are draft."
     purpose: "Find the approved off-boarding tools and the process they were built to."
     kind: query
     when_to_use: >-

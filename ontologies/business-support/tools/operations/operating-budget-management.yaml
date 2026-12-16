@@ -1,4 +1,6 @@
-# Tool design for the capability "Operating budget management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/operating-budget-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # and the result is about a planned vacancy, never about a person.
 
 id: "bss:tools/operations/operating-budget-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/operating-budget-management"
 contract: "bss:catalog/contract/operating-budget-management"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/operating-budget-management/check-vacancy-budget-fit"
+    proposed: true
+    proposed_note: "The input row for the cost of the planned vacancy is Proposed in part (how it is made up), and open questions 3 and 4 are open."
     purpose: "Set the cost of a planned vacancy against the team's operating budget and say whether it fits."
     kind: query
     when_to_use: >-

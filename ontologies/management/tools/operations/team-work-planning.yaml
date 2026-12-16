@@ -1,4 +1,6 @@
-# Tool design for the capability "Team work planning" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-work-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # work on direction from the CEO or the CTO about a hiring decision.
 
 id: "mgmt:tools/operations/team-work-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-work-planning"
 contract: "mgmt:catalog/contract/team-work-planning"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-work-planning/propose-work-plan"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 5); the recorded-decision input row is proposed and four undecided codes are draft."
     purpose: "Draft or revise the plan of the Management Team's own work, including the work that carries a recorded outcome out."
     kind: command
     when_to_use: >-
@@ -136,6 +141,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/team-work-planning/read-work-plan"
+    proposed: true
+    proposed_note: "The contract's error row for mgmt.not-found.team-work-plan-not-found is proposed."
     purpose: "Read the Management Team's current work plan."
     kind: query
     when_to_use: >-

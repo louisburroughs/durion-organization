@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/risk-appetite-reporting.
 id: "mgmt:tools/operations/risk-appetite-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/risk-appetite-reporting"
 contract: "mgmt:catalog/contract/risk-appetite-reporting"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/risk-appetite-reporting/propose-risk-position-report"
+    proposed: true
+    proposed_note: "Open (the thresholds are not set, contract open question 1); draft codes risk-appetite-not-set and risk-position-with-reports-missing."
     purpose: "Draft the report of the aggregate risk position against the risk appetite, from the enterprise risk picture."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "The risk appetite's thresholds are not set and the board has approved none, so no position can be measured today (contract open question 1). A shortfall above appetite triggers the immediate report (Finance & Investor Relations 4); the reporting period and reporting with a report missing are open (open questions 3 and 4)."
 
   - id: "mgmt:operation/risk-appetite-reporting/approve-risk-position-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; open (contract open question 5); draft code risk-position-report-not-found."
     purpose: "Approve the drafted report, so that it reaches Governance as the risk appetite reporting."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "What the approval tests is open (contract open question 5). A position above the appetite is reported to Governance at once and Governance tells the board at once (contract guarantee 7; Management domain map, Decisions from review, 7 December 2026)."
 
   - id: "mgmt:operation/risk-appetite-reporting/decline-risk-position-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; draft codes risk-position-report-not-accepted and risk-position-report-not-found."
     purpose: "Decline the drafted report, so that it does not stand and nothing reaches Governance."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/risk-appetite-reporting/read-risk-appetite-reporting"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; draft code risk-position-report-not-approved."
     purpose: "Read the approved report of the risk position against the risk appetite."
     kind: query
     when_to_use: >-
@@ -185,6 +196,8 @@ operations:
 
 events:
   - id: "mgmt:event/risk-appetite-reporting/risk-appetite-reporting"
+    proposed: true
+    proposed_note: "The contract row is Proposed in part: what the report contains, how it is measured and when the periodic report is available."
     direction: emits
     fact: "The approved report of the aggregate risk position against the risk appetite"
     personal_data: false

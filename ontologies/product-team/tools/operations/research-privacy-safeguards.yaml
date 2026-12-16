@@ -1,4 +1,6 @@
-# Tool design for the capability "Research privacy safeguards" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/research-privacy-safeguards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # retention period.
 
 id: "pt:tools/operations/research-privacy-safeguards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/research-privacy-safeguards"
 contract: "pt:catalog/contract/research-privacy-safeguards"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/research-privacy-safeguards/check-research-against-requirements"
+    proposed: true
+    proposed_note: "Which jurisdictions apply is open (contract open question 2), and bss.undecided.privacy-jurisdictions-in-scope is a draft code."
     purpose: "Show which published privacy requirements bear on a planned round of practitioner research, and what is not covered."
     kind: query
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Which jurisdictions apply is open (contract open question 2). Whether the Technical Team's safeguards bind was decided 7 December 2026 (Knowledge Engineering 1)."
 
   - id: "pt:operation/research-privacy-safeguards/record-safeguards-applied"
+    proposed: true
+    proposed_note: "Guarantee 6 (no AI agent obtains consent or decides what to collect without a person) is proposed and rests on the mode."
     purpose: "Record how a round of practitioner research applies the published requirements: what is collected and how it is kept."
     kind: command
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Each practitioner's consent is recorded by record-practitioner-consent (open register pt-102)."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-consent"
+    proposed: true
+    proposed_note: "The law behind the form of consent is open (states not known), and the written-or-electronic form and the separate yes for an AI agent still need evidence (P-60)."
     purpose: "Record, per practitioner, that consent was obtained before the research method is chosen and before any session."
     kind: command
     when_to_use: >-
@@ -130,6 +139,8 @@ operations:
     open_note: "Added 9 December 2026 (open register pt-102). The form of consent was decided 10 December 2026 (third open register, P-60, draft; contract guarantee 14). The separate yes for recording and what the consent must say rest on pt:rag/research-note-research-participants-consent-and-payments, findings 2 and 4; the written-or-electronic form and the separate yes for an AI agent still need evidence. Open: the law behind it (states not known)."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-withdrawal"
+    proposed: true
+    proposed_note: "What happens to records already made is open (contract open question 8), and pt.not-found.research-records-not-found is a draft code."
     purpose: "Record that a practitioner has withdrawn from the research, so that nothing more is recorded from them."
     kind: command
     when_to_use: >-
@@ -162,6 +173,8 @@ operations:
     open_note: "Added 10 December 2026 (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner. Open: what happens to records already made (Business Support's privacy policy, policy content)."
 
   - id: "pt:operation/research-privacy-safeguards/record-new-use-consent"
+    proposed: true
+    proposed_note: "The operation is a Proposal of the fifth open register (pt5-058) that no decision confirms, and P-42 still needs evidence (pt5-083)."
     purpose: "Record a practitioner's fresh, separate consent to a new use of research material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
     kind: command
     when_to_use: >-
@@ -232,6 +245,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/research-privacy-safeguards/list-research-records"
+    proposed: true
+    proposed_note: "The retention periods need evidence, a record kind neither P-12 nor P-52 covers is open (contract open question 3), and two draft codes are cited."
     purpose: "List the research records the team holds, with whether a legal hold covers each and whether its period has passed."
     kind: query
     when_to_use: >-
@@ -267,6 +282,8 @@ operations:
     open_note: "The periods are cited as draft (P-52 for session recordings and masked notes, P-12 for other raw material, consent records as long as the material plus 12 months; third open register P-12, P-52, K-20; fourth open register pt4-065, C-03; contract guarantee 4; needs evidence). Open: a record kind neither covers (contract open question 3). The periods are cited by the id of Business Support's retention schedule entry, bss:catalog/capability/retention-schedule-management, 'Research records' (pt5-064) and the legal hold travels on the row settled by pt5-065 (contract open question 5)."
 
   - id: "pt:operation/research-privacy-safeguards/dispose-research-records"
+    proposed: true
+    proposed_note: "The retention periods need evidence, a record kind neither P-12 nor P-52 covers is open (contract open question 3), and two draft codes are cited."
     purpose: "Dispose of research records whose period has passed and which no legal hold covers."
     kind: command
     when_to_use: >-

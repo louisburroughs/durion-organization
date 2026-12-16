@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/compliant-path-design, for bss:journey/method-application-help, stage 4.
 #
 # Kept visible: the team's request is an input fact, and the team's choice of a path is
 # its own. No operation approves, refuses or chooses the team's plan.
 
 id: "bss:tools/operations/compliant-path-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/compliant-path-design"
 contract: "bss:catalog/contract/compliant-path-design"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/compliant-path-design/hand-over-path-question"
+    proposed: true
+    proposed_note: "Open (who asks and what may go to the service); two draft codes; the jurisdictions input is a Proposed row."
     purpose: "Put a team's blocked plan, and what blocks it, to the third-party expert service, asking what would be compliant."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "Which subdomain asks in this journey, and by which link, is open (contract open question 1); what may go to the service when a plan involves personal data is open (5)."
 
   - id: "bss:operation/compliant-path-design/record-path-advice"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; what follows non-delivery is open."
     purpose: "Record what the third-party expert service returns on what would be compliant."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "What follows when the service cannot deliver is open (contract open question 6). Where it finds no compliant alternative, the advice is recorded and the team decides with it on record (Marketing & Analytics Enablement 15); the error code for that case is still to be defined."
 
   - id: "bss:operation/compliant-path-design/propose-compliant-alternatives"
+    proposed: true
+    proposed_note: "Guarantees 4 and 6 are proposed in the contract."
     purpose: "Give the team the compliant alternatives worked out with it, each naming the constraints it meets, their jurisdictions and any open point."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the compliant-path design row's subdomain; in method help the asker is the team's Marketing or Business analytics, or a Management Team subdomain, reached on the one team-level row that names the asking subdomain in the message (open register bss-064; bss.undecided.compliant-path-handover-message retired, second open register confirmation 16)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; how long the record is kept is open."
     purpose: "Read the compliant alternatives given to a team."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Research partnership coordination". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/research-partnership-coordination, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # anything about a person.
 
 id: "tech:tools/operations/research-partnership-coordination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/research-partnership-coordination"
 contract: "tech:catalog/contract/research-partnership-coordination"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/research-partnership-coordination/record-research-partnership"
+    proposed: true
+    proposed_note: "What a partnership record holds is open; the error row for tech.declined.not-a-research-partner is Proposed in the contract."
     purpose: "Record that Durion works with a university or member of the research community on a shared research question."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "A research partnership needs the Management Team's agreement before anything is shared (Talent Development 11; asked with request-partnership-agreement, checked at record-partner-exchange). What a partnership record holds is open. Strategy agrees, by Management Team consensus (Q-084)."
 
   - id: "tech:operation/research-partnership-coordination/record-partner-exchange"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed (it rests on the mode); two draft codes."
     purpose: "Record what a person has shared with a research partner, or received from one, in the course of the joint work."
     kind: command
     when_to_use: >-
@@ -118,6 +125,8 @@ operations:
     open_note: "Management agreement and a research agreement are needed before anything is shared (Talent Development 11); what the agreement must settle is The Board's P-14, and what may be shared is what the signed agreement lets each side share. Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
 
   - id: "tech:operation/research-partnership-coordination/record-shared-results"
+    proposed: true
+    proposed_note: "The output row \"That the partnership is closed or renewed\" is Proposed; publication of results is open (contract open question 5); three draft codes."
     purpose: "Record the shared results of the joint research when it is completed."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: "Publication of results and their review, and what closes or renews a partnership, are not covered (contract open question 5)."
 
   - id: "tech:operation/research-partnership-coordination/request-partnership-agreement"
+    proposed: true
+    proposed_note: "Draft code tech.not-found.research-partnership-not-found; the contract's error row for tech.declined.not-a-research-partner is Proposed."
     purpose: "Ask Strategy for the Management Team's agreement to a recorded research partnership, and record the answer when it comes back."
     kind: command
     when_to_use: >-
@@ -199,6 +210,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/research-partnership-coordination/request-research-agreement"
+    proposed: true
+    proposed_note: "The output row carries a Proposed event id and the event for the agreement back is not named; one draft code."
     purpose: "Ask Contract support for a research agreement with the named partner of a recorded partnership, and record the signed agreement, or that none was made, when it comes back."
     kind: command
     when_to_use: >-
@@ -240,6 +253,8 @@ operations:
     open_note: "The event id for the request is Proposed here; the event for the agreement back is not yet named by Business Support (bss4-034)."
 
   - id: "tech:operation/research-partnership-coordination/list-research-partnerships"
+    proposed: true
+    proposed_note: "Draft code tech.not-found.research-partnership-not-found; everything else it cites is decided."
     purpose: "List the recorded research partnerships with their shared research questions and whether shared results are recorded."
     kind: query
     when_to_use: >-
@@ -288,6 +303,8 @@ events:
     counterpart: "mgmt:subdomain/strategy"
     operation: "tech:operation/research-partnership-coordination/request-partnership-agreement"
   - id: "tech:event/research-partnership-coordination/research-agreement-requested"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed, and part of the Exposed row is Proposed."
     direction: emits
     fact: "Request for a research agreement with a named partner"
     personal_data: true

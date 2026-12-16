@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent evaluation tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-evaluation-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # release, chooses or connects a model, or halts an agent: the Product Team does that.
 
 id: "tech:tools/operations/agent-evaluation-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-evaluation-tooling"
 contract: "tech:catalog/contract/agent-evaluation-tooling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-evaluation-tooling/propose-agent-evaluation-tooling"
+    proposed: true
+    proposed_note: "Contract open questions 1, 2 and 5 are open; the code tech.undecided.evaluation-tooling-for-replacement-model is draft."
     purpose: "Build evaluation tooling that evaluates against the criteria a Product Team supplies, in a tools-development sandbox, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open questions 1 and 2: the route of a team's request, and a replacement model. Settled: test data (P-78, third open register); the Product Team supplies the criteria; drafts are not criteria (AI & Agent Engineering 5)."
 
   - id: "tech:operation/agent-evaluation-tooling/approve-agent-evaluation-tooling"
+    proposed: true
+    proposed_note: "Contract open question 1 is open; the not-found code and the route-to-teams code are draft."
     purpose: "Approve built evaluation tooling, so that Product Teams can rely on it to evaluate their agents."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "Contract open question 1: the tooling's own row to Product engineering and SRE is decided (Product Development 5) and in the Technical context map, but not yet in the Product Team's; the register entry goes on the row 'released versions for the one register; adopting teams back' (AI & Agent Engineering 1). Settled: this capability approves build and release; released versions go in the one register (AI & Agent Engineering 8 and 1)."
 
   - id: "tech:operation/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval"
+    proposed: true
+    proposed_note: "The code tech.not-found.agent-evaluation-tooling-not-found is draft."
     purpose: "Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released."
     kind: command
     when_to_use: >-
@@ -170,6 +179,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-evaluation-tooling/decline-agent-evaluation-tooling"
+    proposed: true
+    proposed_note: "The code tech.not-found.agent-evaluation-tooling-not-found is draft."
     purpose: "Decline built evaluation tooling, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -209,6 +220,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-evaluation-tooling/read-agent-evaluation-tooling"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the caller and the input source); the not-found code is draft."
     purpose: "Read the approved evaluation tooling and the criteria it evaluates against."
     kind: query
     when_to_use: >-

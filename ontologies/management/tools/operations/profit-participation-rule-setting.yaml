@@ -1,4 +1,6 @@
-# Tool design for the capability "Profit participation rule-setting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/profit-participation-rule-setting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # a case, none is supplied in its place.
 
 id: "mgmt:tools/operations/profit-participation-rule-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/profit-participation-rule-setting"
 contract: "mgmt:catalog/contract/profit-participation-rule-setting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/profit-participation-rule-setting/read-rules-in-force"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; what the rules contain is open."
     purpose: "Read the profit participation rules in force, with the period from which each applies."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "What the rules contain is open (entry, open question 4). No context-map row lets a team or Payroll & benefits read the rules from here, so their roles are not callers (contract open question 2)."
 
   - id: "mgmt:operation/profit-participation-rule-setting/check-rule-for-move"
+    proposed: true
+    proposed_note: "The input row The kind of move and the output row are proposed in part (no source, no context-map row); a rule decision per move and the reverse move are open (contract open questions 5 and 6)."
     purpose: "Check which profits a member shares in after a kind of move between teams, under the rules in force."
     kind: query
     when_to_use: >-
@@ -86,6 +93,8 @@ operations:
     open_note: "The eligibility set-up in Payroll & benefits requires the published time-split rule (Human Resources 14), so the rule goes there; no context-map row links the two subdomains on profit participation yet (contract open question 2). The rule's wording is not published. Whether the journey means a rule decision per move is open (open question 5). The reverse move carries no guarantee (open question 6)."
 
   - id: "mgmt:operation/profit-participation-rule-setting/propose-rule"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; draft codes mgmt.undecided.profit-definitions-not-set and mgmt.undecided.management-profit-share-not-set."
     purpose: "Prepare a proposed rule or change, with its modelled effect on the teams' shares."
     kind: command
     when_to_use: >-
@@ -126,6 +135,8 @@ operations:
     open_note: "Who may raise a need, and through what, is open (entry, open question 7)."
 
   - id: "mgmt:operation/profit-participation-rule-setting/record-rule-in-force"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 7 are proposed; draft code mgmt.undecided.profit-rule-approval-not-defined."
     purpose: "Record a rule that a person holding the accountable role has set, with the period from which it applies."
     kind: command
     when_to_use: >-
@@ -168,6 +179,8 @@ operations:
     open_note: "Who approves the rules for the Product, Business Support and Technical Team shares is not stated (contract error behaviour). No approval block is written until it is; the board's approval of the Management Team's rules is taken as an input fact."
 
   - id: "mgmt:operation/profit-participation-rule-setting/publish-rules-in-force"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed."
     purpose: "Make the rules in force, or a change to them, known to Business Support to apply."
     kind: command
     when_to_use: >-

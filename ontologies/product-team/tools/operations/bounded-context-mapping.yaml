@@ -1,4 +1,6 @@
-# Tool design for the capability "Bounded context mapping" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/bounded-context-mapping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # records anything in the catalog.
 
 id: "pt:tools/operations/bounded-context-mapping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/bounded-context-mapping"
 contract: "pt:catalog/contract/bounded-context-mapping"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/bounded-context-mapping/propose-context-map-draft"
+    proposed: true
+    proposed_note: "Input row \"Ontology methods and coaching\" is proposed in the contract."
     purpose: "Puts a drafted context map forward: the product's bounded contexts, the links between them and each link's integration pattern."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/bounded-context-mapping/check-context-map"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed and the codes pt.not-found.context-map-not-found and pt.not-ready.design-rule-departure-reason-not-recorded are draft; the design rules are not approved standards (contract open question 4)."
     purpose: "Checks a drafted context map against the context-mapping design rules and gives each departure as a finding, with whether its reason is recorded."
     kind: query
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open question 4: the design rules checked are proposed, not approved standards."
 
   - id: "pt:operation/bounded-context-mapping/record-context-map-agreed"
+    proposed: true
+    proposed_note: "Precondition 3, input row \"The team's agreement\" (From) and output row \"The agreed context map\" (To, in part) are proposed in the contract; two codes are draft."
     purpose: "Records that the team has agreed the context map, which makes it part of the agreed model for Catalog stewardship & change control and leaves its links for Contract definition."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "The map needs the team's consensus (decided 7 December 2026, Product Ontology 1)."
 
   - id: "pt:operation/bounded-context-mapping/read-context-map"
+    proposed: true
+    proposed_note: "The code pt.not-found.context-map-not-found is draft."
     purpose: "Gives the product's context map and says whether it is agreed or a draft."
     kind: query
     when_to_use: >-

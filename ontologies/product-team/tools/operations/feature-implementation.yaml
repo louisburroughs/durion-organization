@@ -1,4 +1,6 @@
-# Tool design for the capability "Feature implementation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/feature-implementation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a contract or a plan, or tracks a mandatory change to its date.
 
 id: "pt:tools/operations/feature-implementation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/feature-implementation"
 contract: "pt:catalog/contract/feature-implementation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/feature-implementation/propose-feature-change"
+    proposed: true
+    proposed_note: "The route of the input row \"The tooling for the mandatory change\" is proposed, and the codes pt.undecided.approved-standards-not-written and mgmt.undecided.mandatory-change-method-and-tooling-route are draft (open question 2)."
     purpose: "Build a change to the product from planned work, to the approved catalog and contracts, for the Product engineer's approval."
     kind: command
     when_to_use: >-
@@ -92,6 +97,8 @@ operations:
     open_note: "Contract open question 2: how the method and tooling reach Product engineering. Whether they bind was settled 7 December 2026 (Product Development 3: optional inputs)."
 
   - id: "pt:operation/feature-implementation/approve-feature-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.feature-change-not-found is draft."
     purpose: "Approve a built change, so that it stands and is passed to DevOps as a release."
     kind: command
     when_to_use: >-
@@ -142,6 +149,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/feature-implementation/decline-feature-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.feature-change-not-found is draft."
     purpose: "Decline a built change, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -178,6 +187,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/feature-implementation/read-feature-changes"
+    proposed: true
+    proposed_note: "The output row \"How far the change has come\" is proposed, the codes pt.not-found.feature-change-not-found and pt.undecided.progress-from-product-engineering-not-agreed are draft, and no row carries progress back (open question 3)."
     purpose: "Read the built, approved and declined changes for the product, and how far each piece of planned work has come."
     kind: query
     when_to_use: >-

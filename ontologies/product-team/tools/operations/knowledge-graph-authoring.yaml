@@ -1,4 +1,6 @@
-# Tool design for the capability "Knowledge graph authoring" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/knowledge-graph-authoring, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # Domain modeler approves it.
 
 id: "pt:tools/operations/knowledge-graph-authoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/knowledge-graph-authoring"
 contract: "pt:catalog/contract/knowledge-graph-authoring"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/knowledge-graph-authoring/propose-graph-change"
+    proposed: true
+    proposed_note: "The input row \"Operations and permissions\" is proposed, pt.undecided.product-graph-types-not-agreed is a draft code, and node and edge types are open (contract open question 1)."
     purpose: "Prepare a change to the knowledge graph: concept nodes from catalog entries and the typed edges between them."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Concept nodes wait for approved meaning (decided 7 December 2026, Product Ontology 2). Still open: node and edge types (contract open question 1)."
 
   - id: "pt:operation/knowledge-graph-authoring/check-graph-change"
+    proposed: true
+    proposed_note: "It cites the draft codes pt.not-found.graph-change-not-found and pt.provider-unavailable.graph-validation-tooling-unavailable, whose error rows are proposed."
     purpose: "Run the validation tooling on the graph with a prepared change, and give the result."
     kind: query
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/knowledge-graph-authoring/approve-graph-change"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.graph-change-not-found, whose error row is proposed; the Domain modeler's approval is decided."
     purpose: "Approve a prepared graph change, so it is merged into the knowledge graph."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/knowledge-graph-authoring/decline-graph-change"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.graph-change-not-found, whose error row is proposed."
     purpose: "Decline a prepared graph change; the knowledge graph is unchanged."
     kind: command
     when_to_use: >-

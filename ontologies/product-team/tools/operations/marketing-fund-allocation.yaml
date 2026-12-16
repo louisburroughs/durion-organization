@@ -1,4 +1,6 @@
-# Tool design for the capability "Marketing fund allocation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/marketing-fund-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal),
@@ -9,9 +11,10 @@
 # budget; an AI agent only models the options.
 
 id: "pt:tools/operations/marketing-fund-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/marketing-fund-allocation"
 contract: "pt:catalog/contract/marketing-fund-allocation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/marketing-fund-allocation/propose-marketing-commitment"
+    proposed: true
+    proposed_note: "Open; two Proposed input rows; cites draft codes pt.undecided.marketing-commitment-beyond-marketing-portion and pt.undecided.profit-share-split-without-distributable-profit."
     purpose: "Draft a proposed commitment of the agreed marketing portion to named marketing work, with the options modelled, for the team's decision."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 4 and 5: a commitment larger than the marketing portion, and what named marketing work is. Funding without a profit share is settled (Go-to-Market 13)."
 
   - id: "pt:operation/marketing-fund-allocation/record-marketing-commitment"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.undecided.marketing-fund-carry-over (contract open question 3)."
     purpose: "Record the commitment of the marketing fund to named marketing work that the team has agreed, and make it available to Marketing."
     kind: command
     when_to_use: >-

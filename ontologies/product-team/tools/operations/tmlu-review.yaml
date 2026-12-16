@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/tmlu-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # The content of a TMLU stays in the team's own TMLU records.
 
 id: "pt:tools/operations/tmlu-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/tmlu-review"
 contract: "pt:catalog/contract/tmlu-review"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/tmlu-review/read-review-status"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part, and the roles that receive the fact are a Proposed cell of Outputs row 4."
     purpose: "Read whether a member's TMLU has been reviewed, or a review is open, and which result it had."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/tmlu-review/record-review-opened"
+    proposed: true
+    proposed_note: "Two draft undecided codes (the review interval, how a review is conducted); contract open question 2."
     purpose: "Record that a review of a member's TMLU is open, and on which occasion."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open question 2 (the interval, who may ask and who takes part). Settled by the steward survey (7 December 2026): a review or direct renegotiation comes before a removal or an escalated unfulfilled commitment (Management 10); on a raised removal the review follows its recording, a member with no TMLU skips it with a recorded reason and an open review closes as overtaken (Management 12)."
 
   - id: "pt:operation/tmlu-review/propose-commitment-comparison"
+    proposed: true
+    proposed_note: "Guarantee 2 and both input rows are Proposed; how far the rule that no AI agent reads the content of a TMLU reaches is open."
     purpose: "Prepare, for the people who review, a comparison of the member's commitments with delivered work."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided. How far the rule that no AI agent reads the content of a TMLU reaches (C-04; K-09) is open (approval round 7, 16 December 2026)."
 
   - id: "pt:operation/tmlu-review/request-review-facilitation"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part; what the facilitator or a coach is told is open (contract open question 9)."
     purpose: "Ask the Business Support Team to facilitate a member's open TMLU review, or pass on the member's own request for individual coaching."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "Contract open question 9: what the TMLU facilitator or a coach is told about the member is not recorded; the outputs are marked personal data until it is."
 
   - id: "pt:operation/tmlu-review/record-review-result"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the input row for the review conversation are Proposed; two draft undecided codes."
     purpose: "Record the result the member and the team reached in the review: the TMLU is confirmed, or a revision is needed."
     kind: command
     when_to_use: >-

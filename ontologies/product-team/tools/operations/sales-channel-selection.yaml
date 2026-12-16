@@ -1,4 +1,6 @@
-# Tool design for the capability "Sales channel selection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/sales-channel-selection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # sales-partner channel is selected while sales partners are out of scope.
 
 id: "pt:tools/operations/sales-channel-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/sales-channel-selection"
 contract: "pt:catalog/contract/sales-channel-selection"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/sales-channel-selection/propose-sales-channels"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are Proposed; open: what a channel is and how the proposal reaches consensus (contract open questions 1 and 5); two draft undecided codes."
     purpose: "Record a channel proposal, the sales channels the Account executive puts to the team to agree."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Settled: a new product rests on market evidence and baselines (Go-to-Market 8). Still open: what a channel is, and how the proposal reaches the team's consensus (contract open questions 1 and 5)."
 
   - id: "pt:operation/sales-channel-selection/publish-agreed-sales-channels"
+    proposed: true
+    proposed_note: "Open: the output row \"Notice of a channel change for existing customers\" is Proposed in part (no context-map row to Customer success & accounts), and whether the channels enter the team decision record (contract open questions 4 and 6)."
     purpose: "Make the sales channels the team has agreed by consensus stand as the team's sales channels, for Marketing to align to."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Settled: existing customers keep their terms until renewal (Go-to-Market 14). Still open: no context-map row carries the notice to Customer success & accounts (contract open question 4), and whether the channels are entered in the team decision record (open question 6)."
 
   - id: "pt:operation/sales-channel-selection/read-sales-channels"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.sales-channels-not-found, on an error row the contract marks Proposed."
     purpose: "Read the team's sales channels, or a channel proposal marked as a proposal."
     kind: query
     when_to_use: >-

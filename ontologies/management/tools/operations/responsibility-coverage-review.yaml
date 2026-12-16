@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility coverage review" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/responsibility-coverage-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # assessment; it decides nothing.
 
 id: "mgmt:tools/operations/responsibility-coverage-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/responsibility-coverage-review"
 contract: "mgmt:catalog/contract/responsibility-coverage-review"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/responsibility-coverage-review/propose-coverage-findings"
+    proposed: true
+    proposed_note: "Open (contract open question 2; which role proposes a finding, Management domain map open question 7); mgmt.undecided.overcommitment-measure is draft."
     purpose: "Draft the findings of a coverage review: which Management Team subdomains have no member responsible for them."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "Contract open questions 2 and 3: overcommitment and members' commitments. Which role proposes a finding stays open (Management domain map, open question 7)."
 
   - id: "mgmt:operation/responsibility-coverage-review/approve-coverage-findings"
+    proposed: true
+    proposed_note: "Open (contract open question 1): who confirms a finding that names no member; mgmt.declined.coverage-finding-not-accepted is draft."
     purpose: "Record the confirmation of proposed coverage findings by the member concerned, so that they stand and are passed on to Responsibility allocation."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Contract open question 1: who confirms a finding that names no member. A gap goes to Membership & hiring only after reallocation has not closed it (steward survey decision, Team Management 6). The role facts go to Team risk reporting, in the residual key-person dependency field (mgmt4-048; fifth open register mgmt5-036)."
 
   - id: "mgmt:operation/responsibility-coverage-review/read-coverage-findings"
+    proposed: true
+    proposed_note: "mgmt.not-found.coverage-review-not-made is draft."
     purpose: "Read the confirmed findings of the latest coverage review."
     kind: query
     when_to_use: >-

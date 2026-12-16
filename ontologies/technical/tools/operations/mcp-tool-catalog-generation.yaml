@@ -1,4 +1,6 @@
-# Tool design for the capability "MCP tool catalog generation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/mcp-tool-catalog-generation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # (pt:capability/mcp-catalog-generation).
 
 id: "tech:tools/operations/mcp-tool-catalog-generation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mcp-tool-catalog-generation"
 contract: "tech:catalog/contract/mcp-tool-catalog-generation"
@@ -76,6 +79,8 @@ operations:
     open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 4 and Product Ontology 8: an operation lacking documentation or a permissions entry is left out, named and the catalog marked incomplete, without stopping delivery."
 
   - id: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
+    proposed: true
+    proposed_note: "The code tech.not-found.generator-version-not-found is draft; the rest is decided."
     purpose: "Approve the release of a tested generator version so that Product Teams may run it."
     kind: command
     when_to_use: >-
@@ -130,6 +135,8 @@ operations:
     open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 3, 8 and 1: release waits on the permission-mapping test; the owning capability approves the release; the released version is entered in the one register. No standard setting the rules is approved yet (not-ready error), and the context-map row to the register is drawn."
 
   - id: "tech:operation/mcp-tool-catalog-generation/check-generator-permission-mapping"
+    proposed: true
+    proposed_note: "Contract open question 2 is open (no standard setting the rules is approved); the not-found code is draft."
     purpose: "Test a generator version's permission mapping against the permission-mapping rules of the approved standard before release."
     kind: query
     when_to_use: >-
@@ -170,6 +177,8 @@ operations:
     open_note: "No standard setting the permission-mapping rules is approved yet, and the context-map rows for the referral to Security operations & incident response and for the hand-over to Identity & access management are decided (open-register tech-052); the referral row is drawn (contract open question 3)."
 
   - id: "tech:operation/mcp-tool-catalog-generation/withdraw-generator-approval"
+    proposed: true
+    proposed_note: "The code tech.not-found.generator-version-not-found is draft."
     purpose: "Withdraw the approval of a generator version whose later validation or packaging failed, so that it is not offered as released."
     kind: command
     when_to_use: >-
@@ -207,6 +216,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mcp-tool-catalog-generation/decline-generator-release"
+    proposed: true
+    proposed_note: "The code tech.not-found.generator-version-not-found is draft."
     purpose: "Decline the release of a generator version, so that it is not released."
     kind: command
     when_to_use: >-
@@ -247,6 +258,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mcp-tool-catalog-generation/read-released-generator"
+    proposed: true
+    proposed_note: "The code tech.not-found.generator-version-not-found is draft."
     purpose: "Read a released generator version and what it reads and produces, for a team to run on its own files."
     kind: query
     when_to_use: >-
@@ -297,6 +310,8 @@ events:
     counterpart: "tech:subdomain/api-documentation-contract-tooling"
     operation: "tech:operation/mcp-tool-catalog-generation/propose-generator-version"
   - id: "tech:event/permissions-file-tooling/permissions-file-tooling-released"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: the file format is open."
     direction: consumes
     fact: "That a release of the permissions file tooling is available, with what it checks and the file format it expects"
     personal_data: false

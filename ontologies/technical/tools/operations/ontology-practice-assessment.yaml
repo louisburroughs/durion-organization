@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology practice assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ontology-practice-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # stands only once the Ontology methodologist approves it.
 
 id: "tech:tools/operations/ontology-practice-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ontology-practice-assessment"
 contract: "tech:catalog/contract/ontology-practice-assessment"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ontology-practice-assessment/list-assessment-inputs"
+    proposed: true
+    proposed_note: "Precondition 5 is proposed, two draft codes are cited, and contract open questions 3 and 4 are open."
     purpose: "Gather the quality measurements and method lessons available for an assessment, each with what it was measured against."
     kind: query
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open questions 3 and 4: lesson content, stated needs route. Product Teams' results are settled (Knowledge Engineering 9)."
 
   - id: "tech:operation/ontology-practice-assessment/propose-assessment"
+    proposed: true
+    proposed_note: "Guarantees 1 and 4 are proposed, precondition 4 in part, one draft code is cited, and the quality criteria are open (contract open question 2)."
     purpose: "Draft a practice assessment from the gathered evidence and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Contract open question 2: quality criteria. Coverage meaning settled (Experimentation & Innovation 9); tech.undecided.coverage-meaning-not-agreed removed (open-register-2 CONFIRMATIONS.md point 16)."
 
   - id: "tech:operation/ontology-practice-assessment/approve-assessment"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantees 1 and 4 are proposed (the approver rests on the mode) and one draft code is cited."
     purpose: "Approve a drafted assessment, with the gaps judged worth a method change, so that it is used to revise the methods."
     kind: command
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ontology-practice-assessment/decline-assessment"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and two draft codes are cited."
     purpose: "Decline a drafted assessment, so that no method revision starts from it."
     kind: command
     when_to_use: >-
@@ -206,6 +217,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ontology-practice-assessment/read-assessment"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantees 1 and 4 are proposed and three draft codes are cited."
     purpose: "Read an approved practice assessment and the gaps it names."
     kind: query
     when_to_use: >-

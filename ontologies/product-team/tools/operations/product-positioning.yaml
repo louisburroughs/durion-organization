@@ -1,4 +1,6 @@
-# Tool design for the capability "Product positioning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-positioning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # team agreed.
 
 id: "pt:tools/operations/product-positioning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-positioning"
 contract: "pt:catalog/contract/product-positioning"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-positioning/propose-positioning"
+    proposed: true
+    proposed_note: "Open: what a positioning must state and whether a market study is a condition (contract open questions 3 and 4); the input rows \"The market study\" and \"Corporate brand usage rules\" are Proposed in part."
     purpose: "Draft a positioning, who the product is for and how it is described, for the team to agree."
     kind: command
     when_to_use: >-
@@ -122,6 +127,8 @@ operations:
     open_note: "Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9; contract open question 2)."
 
   - id: "pt:operation/product-positioning/read-positioning"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.positioning-not-found, on an error row the contract marks Proposed."
     purpose: "Read the team's positioning, or the current draft, and whether the team has agreed it."
     kind: query
     when_to_use: >-
@@ -157,6 +164,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning"
+    proposed: true
+    proposed_note: "The contract between domains marks the row \"That the published language has changed\" Proposed; only \"The published language\" is a decided row."
     direction: consumes
     fact: "The published language, and that it has changed"
     personal_data: false

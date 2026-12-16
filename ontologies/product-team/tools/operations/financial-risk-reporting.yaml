@@ -1,4 +1,6 @@
-# Tool design for the capability "Financial risk reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/financial-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # goes to the team's risk report (L3: pt:capability/team-risk-reporting) and no event is written.
 
 id: "pt:tools/operations/financial-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/financial-risk-reporting"
 contract: "pt:catalog/contract/financial-risk-reporting"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/financial-risk-reporting/propose-financial-risk-report"
+    proposed: true
+    proposed_note: "Open; precondition 1 is Proposed; cites draft code pt.undecided.financial-risk-criteria-undefined."
     purpose: "Draft a report of the financial risks identified in the product's budget, forecast and P&L, for the accountable role to approve."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open questions 4, 5 and 7: what counts as a financial risk, whether the report carries the team's response, and people costs."
 
   - id: "pt:operation/financial-risk-reporting/approve-financial-risk-report"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 1 are Proposed in the contract."
     purpose: "Approve the drafted report so that it is the team's financial risk report."
     kind: command
     when_to_use: >-
@@ -169,6 +176,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/financial-risk-reporting/read-financial-risk-report"
+    proposed: true
+    proposed_note: "Open; guarantee 1 and part of guarantee 5 are Proposed; cites draft code pt.undecided.financial-risk-report-handover-not-agreed."
     purpose: "Read the team's approved financial risk report."
     kind: query
     when_to_use: >-
@@ -204,6 +213,8 @@ operations:
     open_note: "Contract open questions 2 and 3: no context-map row carries the report outside the team, so only Product Team roles are callers."
 
   - id: "pt:operation/financial-risk-reporting/hand-over-financial-risk-report"
+    proposed: true
+    proposed_note: "Precondition 1, guarantee 1 and part of guarantee 5 are Proposed in the contract."
     purpose: "Pass the team's approved financial risk report to the team's risk report, which goes to Enterprise risk (L3)."
     kind: command
     when_to_use: >-

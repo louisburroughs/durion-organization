@@ -1,4 +1,6 @@
-# Tool design for the capability "Architecture and framework selection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/architecture-and-framework-selection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # advice as binding, buys anything or lets an AI agent record a choice alone.
 
 id: "pt:tools/operations/architecture-and-framework-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/architecture-and-framework-selection"
 contract: "pt:catalog/contract/architecture-and-framework-selection"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+    proposed: true
+    proposed_note: "Guarantee 5 and the input row on deployment, operability, reliability and observability considerations are proposed, and the code pt.undecided.approved-standards-not-written is draft (open question 1)."
     purpose: "Draft an architecture or framework choice for the product, with the options researched, the approved standards that apply and the business decision it implements."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open question 1: no approved standard is written to check the draft against."
 
   - id: "pt:operation/architecture-and-framework-selection/record-architecture-decision"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed, the codes pt.not-ready.standards-exception-not-decided and pt.undecided.approved-standards-not-written sit on proposed error rows, and where the record is kept is open (open question 3)."
     purpose: "Record an agreed architecture or framework choice, within the approved standards or on a granted exception, with the business decision it implements."
     kind: command
     when_to_use: >-
@@ -206,6 +213,8 @@ operations:
     open_note: "No event: the Technical receiving side takes the request as an input fact and consumes no event (fourth open register, pt4-070)."
 
   - id: "pt:operation/architecture-and-framework-selection/record-exception-decision"
+    proposed: true
+    proposed_note: "The code pt.not-found.architecture-decision-not-found is draft, and what a refusal means for work already built is open (open question 4)."
     purpose: "Record Standards' decision on the team's request for an exception, and apply it to the product's recorded choice."
     kind: command
     when_to_use: >-
@@ -240,6 +249,8 @@ operations:
     open_note: "Contract open question 4: what a refusal means for work already built while the request was pending."
 
   - id: "pt:operation/architecture-and-framework-selection/read-architecture-decisions"
+    proposed: true
+    proposed_note: "The code pt.not-found.architecture-decision-not-found is draft."
     purpose: "Read the product's recorded architecture decisions, the exceptions they rest on and the requests awaiting Standards."
     kind: query
     when_to_use: >-

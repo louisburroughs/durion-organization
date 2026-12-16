@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: pt:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:
@@ -4291,7 +4291,7 @@ permissions:
   kind: query
   operations:
   - pt:operation/outside-service-contracting/check-signature-limit
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Lets the holder see whether an agreed vendor contract is within or above the published delegated signature limit.
@@ -4721,7 +4721,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-continuity-planning/record-vendor-failure-notice
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Record a vendor failure notice from SRE against the vendor the product depends on and mark the continuity plan for review; it starts no exit and changes no budget.
@@ -5141,7 +5141,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-retirement-execution/propose-retirement-plan
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: 'Lets the holder draw up the plan for a retirement the Management Team has decided: the steps, the customer contracts to end and the data to return, keep or delete. Nothing reaches a customer.'

@@ -1,4 +1,6 @@
-# Tool design for the capability "AI-assisted interview method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ai-assisted-interview-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # a jurisdiction. No operation touches personal data.
 
 id: "tech:tools/operations/ai-assisted-interview-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ai-assisted-interview-method"
 contract: "tech:catalog/contract/ai-assisted-interview-method"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ai-assisted-interview-method/propose-interview-method"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed, three draft codes are cited, and consent, jurisdictions and pilot feedback are open (contract open questions 1, 2 and 5)."
     purpose: "Draft a new or revised interview method or interview guide, stating the practitioner research safeguards it carries."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "How and when consent is obtained in an interview, which jurisdictions apply, and what a pilot feeds back are open (contract open questions 1, 2 and 5)."
 
   - id: "tech:operation/ai-assisted-interview-method/publish-interview-method"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 4 are proposed, two draft codes are cited, and the notice of a change is open (contract open question 4)."
     purpose: "Set a drafted revision as the AI-assisted interview method and make it available to Product Teams and Domain agent methods."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Telling teams and Domain agent methods that the method changed has no capability (contract open question 4)."
 
   - id: "tech:operation/ai-assisted-interview-method/read-interview-method"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed and tech.not-found.interview-method-not-found is a draft code."
     purpose: "Read the AI-assisted interview method that has been set, with the safeguards it carries."
     kind: query
     when_to_use: >-

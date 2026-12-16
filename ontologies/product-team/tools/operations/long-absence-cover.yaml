@@ -1,4 +1,6 @@
-# Tool design for the capability "Long-absence cover" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/long-absence-cover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079); register-product-team.md (pt-097)
 id: "pt:tools/operations/long-absence-cover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/long-absence-cover"
 contract: "pt:catalog/contract/long-absence-cover"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/long-absence-cover/read-cover-plan"
+    proposed: true
+    proposed_note: "Open (contract open question 6); the continuity output row is proposed and pt.not-found.cover-plan-not-found is draft."
     purpose: "Read the cover proposed and agreed for an absent member's responsibilities."
     kind: query
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "Contract open question 6: what the Continuity steward takes from the cover for the product's continuity is not recorded."
 
   - id: "pt:operation/long-absence-cover/propose-cover-plan"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2 and 7); pt.undecided.long-absence-not-defined is draft."
     purpose: "Propose which colleague could take on each of the absent member's responsibilities."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 7: the context-map row for the notice, what makes an absence long, and what an AI agent may read. That the team is told the fact only, from Payroll & benefits, was settled by Human Resources 16 (7 December 2026)."
 
   - id: "pt:operation/long-absence-cover/record-cover-arrangement"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 5); pt.undecided.cover-effect-on-tmlu is draft."
     purpose: "Record that a colleague covers one of the absent member's responsibilities, on the colleague's own agreement."
     kind: command
     when_to_use: >-
@@ -185,6 +194,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/long-absence-cover/record-hand-back"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 4); pt.undecided.hand-back-on-return-not-defined and pt.undecided.cover-effect-on-tmlu are draft."
     purpose: "Record that the responsibilities are back with the returned member and that the cover has ended."
     kind: command
     when_to_use: >-
@@ -228,6 +239,8 @@ operations:
     open_note: "Contract open questions 3 and 4: how a partial or contested hand-back is agreed, and whether a TMLU review is a condition of it. That the hand-back sits here was settled by the steward survey, Management 16 (7 December 2026)."
 
   - id: "pt:operation/long-absence-cover/record-cover-ended-after-non-return"
+    proposed: true
+    proposed_note: "pt.not-found.cover-plan-not-found is draft and its error row is proposed."
     purpose: "End the cover when the member does not return, once the team has reallocated the responsibilities by consensus."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Catalog error correction" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/catalog-error-correction, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # either side.
 
 id: "pt:tools/operations/catalog-error-correction"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/catalog-error-correction"
 contract: "pt:catalog/contract/catalog-error-correction"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/catalog-error-correction/propose-entry-correction"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part and input rows \"What relies on the entry\" and \"The approved assessment\" (From) are proposed; what counts as the finding is open (contract open question 5)."
     purpose: "Draft the correction of an approved catalog entry found wrong, with the notice of what was wrong and since when."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "What counts as the finding that the rule, not the tool exposure or the model, is the cause is not recorded (contract open question 5)."
 
   - id: "pt:operation/catalog-error-correction/approve-entry-correction"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part and the code pt.not-found.entry-correction-not-found is draft."
     purpose: "Approve a drafted correction and its notice, so the corrected entry stands as a new version."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 1): approved under the team's decision rights. The approver is recorded as the team or a role id, never a person (third open register, R-44)."
 
   - id: "pt:operation/catalog-error-correction/decline-entry-correction"
+    proposed: true
+    proposed_note: "The code pt.not-found.entry-correction-not-found is draft."
     purpose: "Decline a drafted correction; the approved catalog is unchanged."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/catalog-error-correction/issue-correction-notice"
+    proposed: true
+    proposed_note: "Input row \"What relies on the entry\" and output row \"The correction notice\" (To, in part) are proposed in the contract."
     purpose: "Tell what relies on the corrected entry what was wrong and since when."
     kind: command
     when_to_use: >-
@@ -227,6 +238,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/catalog-error-correction/read-correction-notice"
+    proposed: true
+    proposed_note: "The code pt.not-found.entry-correction-not-found is draft."
     purpose: "Read what was wrong in a corrected entry and since when."
     kind: query
     when_to_use: >-
@@ -264,6 +277,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/catalog-error-correction/hand-over-scope-change"
+    proposed: true
+    proposed_note: "Output row \"A rule needing remodeling\" (To) is proposed in the contract and the code pt.not-found.entry-correction-not-found is draft."
     purpose: "Hand a wrong rule that cannot be put right without remodeling to Product roadmap & improvement, as a scope change."
     kind: command
     when_to_use: >-

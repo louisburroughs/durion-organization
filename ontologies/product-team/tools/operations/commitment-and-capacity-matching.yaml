@@ -1,4 +1,6 @@
-# Tool design for the capability "Commitment and capacity matching" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/commitment-and-capacity-matching, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 id: "pt:tools/operations/commitment-and-capacity-matching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/commitment-and-capacity-matching"
 contract: "pt:catalog/contract/commitment-and-capacity-matching"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/commitment-and-capacity-matching/read-commitment-matches"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 7); pt.not-found.commitment-match-not-found and pt.undecided.budget-input-from-matching are draft."
     purpose: "Read which planned work is matched to which member's commitment, and which planned work is unmatched."
     kind: query
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Contract open questions 1 and 7: what exactly passes to Revenue and cost forecasting (the matching feeds the forecast, never the budget directly: steward survey, Finance 6), and where a match is recorded and for how long, are not stated."
 
   - id: "pt:operation/commitment-and-capacity-matching/propose-commitment-match"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 5); the capacity input row is proposed, the commitments row is proposed in part, and two undecided codes are draft."
     purpose: "Compare the planned work with the members' recorded commitments and propose matches, showing the work no commitment covers."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: what capacity is, what follows for unmatched work, and what an AI agent may read of a TMLU. The rule that no AI agent reads the content of a TMLU is recorded for the Technical Team (C-04) and for a Management Team member's read (K-09); how far that rule reaches is open."
 
   - id: "pt:operation/commitment-and-capacity-matching/approve-commitment-match"
+    proposed: true
+    proposed_note: "Open (contract open question 7): which role records a match; pt.not-ready.commitment-match-not-approved is draft."
     purpose: "Approve a proposed match that the member whose commitment it is has accepted, so that the planned work is matched."
     kind: command
     when_to_use: >-

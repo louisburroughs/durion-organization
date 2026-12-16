@@ -1,4 +1,6 @@
-# Tool design for the capability "Product results explanation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 #
 # Written to the Technical Team's proposed template
 # (ontologies/_templates/tool-operations.yaml): a method, not an approved
@@ -13,9 +15,10 @@
 # team decides.
 
 id: "bss:tools/operations/product-results-explanation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/product-results-explanation"
 contract: "bss:catalog/contract/product-results-explanation"
@@ -28,6 +31,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/product-results-explanation/propose-results-explanation"
+    proposed: true
+    proposed_note: "Cites five draft codes and one accepted code on a Proposed row, and what stage 2 hands over is Proposed (contract open question 1)."
     purpose: "Prepares an explanation of a team's numbers: what drove the period's results, how its profit participation was derived and, after a change of rule or limit, what the change does to them, as a proposal that is not yet given to the team."
     kind: command
     when_to_use: >-
@@ -105,6 +110,8 @@ operations:
     open_note: "Decided (survey decisions, Financial Advisory 3, 9 and 11; open register bss-080): it lands in Team budget & P&L; every affected team is told of a change before the effective date; a dispute's route; review before issue as propose and approve operations. Still open in this design: outputs and events for the Technical, Business Support and Management Teams wait on a cross-domain contract row that carries the explanation of a change to that team; the context-map rows exist (the receiving subdomain is Team budget & profit-share allocation in each, open register bss-069); and what stage 2 hands over (contract open question 1)."
 
   - id: "bss:operation/product-results-explanation/approve-results-explanation"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed in part: the review of an explanation with no pay-related figure follows the mode."
     purpose: "A person in Business Support accepts the proposed explanation, and with that it is given to the team."
     kind: command
     when_to_use: >-
@@ -147,6 +154,8 @@ operations:
     open_note: "Open register bss-080: split from the propose operation. Where the explanation lands in the Technical, Business Support and Management Teams is in this file's open questions."
 
   - id: "bss:operation/product-results-explanation/list-product-results-explanations"
+    proposed: true
+    proposed_note: "Both its codes are draft and the record it reads is open (contract open question 8)."
     purpose: "Lists the explanations given to teams, for the review afterwards."
     kind: query
     when_to_use: >-

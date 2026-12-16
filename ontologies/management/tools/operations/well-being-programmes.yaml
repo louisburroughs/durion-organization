@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/well-being-programmes"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/well-being-programmes"
 contract: "mgmt:catalog/contract/well-being-programmes"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/well-being-programmes/record-programme"
+    proposed: true
+    proposed_note: "Guarantee 1 and the Inputs and Outputs rows on the programme are proposed."
     purpose: "Record a well-being programme as designed and as running for the remote workforce."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "What a programme holds, whether it needs any agreement beyond the accountable role's, and how it is announced are open (contract open questions 2 and 4; entry open question 9)."
 
   - id: "mgmt:operation/well-being-programmes/read-programme"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 1 are proposed; one draft code."
     purpose: "Read a well-being programme that is recorded, and whether it is running."
     kind: query
     when_to_use: >-
@@ -90,6 +97,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/well-being-programmes/record-support-made-available"
+    proposed: true
+    proposed_note: "Two draft undecided codes; how long support lasts and what it holds are open."
     purpose: "Record that well-being support has been made available to the people an event concerns."
     kind: command
     when_to_use: >-
@@ -130,6 +139,8 @@ operations:
     open_note: "Support starts at the announcement and covers those who leave and those who stay (steward survey Human Resources 4); it is delivered by providers chosen here and contracted in advance by Procurement (steward survey Human Resources 18). How long it lasts after employment ends, support for a family, and what it holds are open (contract open question 2). Support in a long absence or after a death is not designed here."
 
   - id: "mgmt:operation/well-being-programmes/read-take-up-in-aggregate"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed; two draft codes; the aggregation level for take-up is not decided."
     purpose: "Read the take-up and effect of a programme or of support, in aggregate."
     kind: query
     when_to_use: >-

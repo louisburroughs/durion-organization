@@ -1,4 +1,6 @@
-# Tool design for the capability "Security policy incorporation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/security-policy-incorporation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # makes a proposed standard binding, or checks an MCP generator's permission mapping.
 
 id: "tech:tools/operations/security-policy-incorporation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/security-policy-incorporation"
 contract: "tech:catalog/contract/security-policy-incorporation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/security-policy-incorporation/propose-security-policy-incorporation"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the input on privacy requirements is a Proposed row and one cited code is draft."
     purpose: "Map the clauses of a published security policy into a draft technical standard and put the mapping to the Standards proposer."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Privacy requirements are open (contract open question 2). The permission-mapping check in the generator release is decided to sit in MCP tool generation (AI & Agent Engineering 3); a request for it here is refused with the code tech.declined.generator-check-sits-in-mcp-tool-generation (open register 2, confirmations point 16)."
 
   - id: "tech:operation/security-policy-incorporation/approve-security-policy-incorporation"
+    proposed: true
+    proposed_note: "Two cited codes are draft and contract open questions 3 and 5 are open; that the Standards proposer confirms is decided."
     purpose: "Confirm that a mapped draft carries the published policy with nothing lost or altered, so that the proposal can go on to Standards."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Whether Business Support also confirms the mapping, and what follows a revision of the policy, are open (contract open questions 3 and 5)."
 
   - id: "tech:operation/security-policy-incorporation/decline-security-policy-incorporation"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, its output is a Proposed row and the code tech.declined.security-policy-incorporation-not-accepted is draft."
     purpose: "Decline a mapped draft that loses or alters something in the published policy, so that it is not carried into the proposal."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/security-policy-incorporation/read-security-policy-incorporation"
+    proposed: true
+    proposed_note: "The code tech.not-ready.security-policy-incorporation-not-confirmed is draft, and who else may read is open (contract open questions 1 and 5)."
     purpose: "Read which published security policy a proposed standard incorporates, as confirmed, or learn that none is confirmed."
     kind: query
     when_to_use: >-

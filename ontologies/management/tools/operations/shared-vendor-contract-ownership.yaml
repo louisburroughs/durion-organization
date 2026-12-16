@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/shared-vendor-contract-ownership.
 # Scope: holding the signed contract with a vendor every product depends on, and making it known
 # (journey bss:journey/contract-request-to-signature, stage 8).
 id: "mgmt:tools/operations/shared-vendor-contract-ownership"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19).
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-027, mgmt5-028).
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
+    proposed: true
+    proposed_note: "Guarantee 3 and parts of the input rows \"The signed contract\" and \"The technical judgement on the vendor's fit\" are Proposed; four codes are draft."
     purpose: "Record that the signed contract with a vendor every product depends on is held in Procurement and the relationship owned there."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Which register holds the signed copy, what makes a vendor shared, and how the signed copy reaches Procurement are open (contract open questions 1 and 4; entry open question 2)."
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+    proposed: true
+    proposed_note: "The output row \"The contract with a vendor every product depends on\" is Proposed and the code mgmt.undecided.shared-vendor-contract-content-for-teams is draft."
     purpose: "Make the contract held with a vendor every product depends on known to the Product Teams."
     kind: command
     when_to_use: >-
@@ -145,6 +152,8 @@ operations:
     open_note: "Added by the fourth open register (P-16, bss4-070). A team's own vendor account moves to Procurement once the vendor is listed as shared (Shared Operations 7; L4-25); this operation moves no account itself. No error code is needed for the rule itself. Fifth open register: use arrives from Payables (mgmt5-027); the listing emits shared-vendor-listed to the Product Teams and to Sourcing & purchasing advice (mgmt5-028)."
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract-end"
+    proposed: true
+    proposed_note: "The output row \"That the contract has ended\" is Proposed in part (whether Product Teams are told) and the code mgmt.undecided.vendor-exit-data-return is draft; guarantees 8 and 12 are decided."
     purpose: "Record that the contract with a shared vendor has ended, once the Management Team has decided the exit and, for a replacement, every product has switched or has an agreed fallback."
     kind: command
     when_to_use: >-
@@ -186,6 +195,8 @@ operations:
     open_note: "Added by open register 2 (mgmt2-051) from guarantees 8 and 12. How Durion's data comes back, and whether the Product Teams are told of the end on the row 'Contracts with vendors every product depends on', are open (contract open questions 3 and 6)."
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/read-shared-vendor-contract"
+    proposed: true
+    proposed_note: "The codes mgmt.undecided.shared-vendor-not-defined and mgmt.undecided.vendor-exit-data-return are draft, on Proposed error rows."
     purpose: "Tell whether a signed contract with a named shared vendor is held in Procurement, and where the work around it sits."
     kind: query
     when_to_use: >-
@@ -226,6 +237,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/shared-vendor-contract-ownership/hand-over-contract-facts"
+    proposed: true
+    proposed_note: "When a vendor issue becomes a claim is not defined (the term \"Claim\" is Proposed in the contract between domains, mgmt3-044); the hand-over itself is decided (guarantee 15, C-19)."
     purpose: "Hand the contract with a shared vendor, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim."
     kind: command
     when_to_use: >-
@@ -271,6 +284,8 @@ events:
     counterpart: "mgmt:subdomain/disputes-claims"
     operation: "mgmt:operation/shared-vendor-contract-ownership/hand-over-contract-facts"
   - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held"
+    proposed: true
+    proposed_note: "The contract row \"The contract with a vendor every product depends on\" is Proposed in part (what a team receives) and the receiving capability is open."
     direction: emits
     fact: "The contract with a vendor every product depends on"
     personal_data: false
@@ -285,6 +300,8 @@ events:
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing"
   - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed"
+    proposed: true
+    proposed_note: "Only the entry with counterpart bss:subdomain/sourcing-purchasing, which cites a capability contract, no contract between domains being written for that row; the entry to pt:subdomain/purchasing-outside-services is decided."
     direction: emits
     fact: "The list of shared vendors"
     personal_data: false
@@ -292,6 +309,8 @@ events:
     counterpart: "bss:subdomain/sourcing-purchasing"
     operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-listing"
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
+    proposed: true
+    proposed_note: "The Technical contract row \"The selection of the vendor\" is Proposed in part (what the selection holds beyond the vendor and the component)."
     direction: consumes
     fact: "The selection of the vendor"
     personal_data: false

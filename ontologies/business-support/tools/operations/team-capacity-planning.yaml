@@ -1,4 +1,6 @@
-# Tool design for the capability "Team capacity planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-capacity-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # decisions, by consensus.
 
 id: "bss:tools/operations/team-capacity-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-capacity-planning"
 contract: "bss:catalog/contract/team-capacity-planning"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-capacity-planning/propose-capacity-balance"
+    proposed: true
+    proposed_note: "What capacity is measured from and when a difference is a shortfall are open (contract open questions 2 and 3); three codes are draft."
     purpose: "Draft a balance of the team's available capacity against expected demand for its services."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4 is settled (steward survey, Team Management 4): the team agrees the balance by consensus."
 
   - id: "bss:operation/team-capacity-planning/approve-capacity-balance"
+    proposed: true
+    proposed_note: "The code bss.undecided.capacity-shortfall-measure is draft and the measure is open (contract open question 3)."
     purpose: "Record the capacity balance the team agreed by consensus, so that it stands and any shortfall is made known as a possible staffing need."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Closed in part by the steward survey, Team Management 4: the team agrees the balance by consensus and the work coordinator confirms the record. Still open: how capacity and demand are measured (contract open question 3)."
 
   - id: "bss:operation/team-capacity-planning/read-capacity-balance"
+    proposed: true
+    proposed_note: "Its input, the services or the period asked about, is not a row of the contract; no source says how a balance is scoped."
     purpose: "Read the approved capacity balance and any shortfall it shows."
     kind: query
     when_to_use: >-

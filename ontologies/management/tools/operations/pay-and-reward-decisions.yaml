@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/pay-and-reward-decisions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-084)
 
 capability: "mgmt:capability/pay-and-reward-decisions"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/pay-and-reward-decisions/check-pay-within-published-rates"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.high-wage-area-adjustment; the first Inputs row is proposed in part."
     purpose: "Check whether a pay for a published role is the published rate for that role."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/pay-and-reward-decisions/record-pay-and-reward-decision"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in part; three draft undecided codes; what reward covers is open."
     purpose: "Apply the published rate of the role an employee holds by rule, record the pay and reward decision and pass it to Payroll & benefits to be paid."
     kind: command
     when_to_use: >-

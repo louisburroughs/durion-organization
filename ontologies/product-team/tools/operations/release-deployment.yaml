@@ -1,4 +1,6 @@
-# Tool design for the capability "Release deployment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/release-deployment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # mandatory change to its date or selects a vendor.
 
 id: "pt:tools/operations/release-deployment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/release-deployment"
 contract: "pt:catalog/contract/release-deployment"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/release-deployment/check-release-ready"
+    proposed: true
+    proposed_note: "How a higher-risk release is agreed is open (contract open question 1) and the code pt.not-found.release-not-found is draft."
     purpose: "Check that a release exists, is approved for deployment and, for a mandatory change, that the change has been declared."
     kind: query
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Contract open question 1: how a higher-risk release is agreed. Who approves a release was settled 7 December 2026 (Product Development 9)."
 
   - id: "pt:operation/release-deployment/publish-release-to-production"
+    proposed: true
+    proposed_note: "Part of precondition 1 and the deployment record row are proposed and contract open questions 1, 3 and 6 are open."
     purpose: "Deploy an approved release to production through the team's pipeline."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "Contract open questions 3 and 6: no row carries a mandatory change's progress from DevOps; the state of production after a failed deployment is not defined."
 
   - id: "pt:operation/release-deployment/notify-deployment"
+    proposed: true
+    proposed_note: "Its only input, the deployment record, is a proposed row of the contract."
     purpose: "Tell SRE that a deployment is under way or done, so production health is watched."
     kind: event
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/release-deployment/read-deployment-record"
+    proposed: true
+    proposed_note: "The deployment record output row is proposed and the code pt.not-found.release-not-found is draft."
     purpose: "Read which releases were deployed, when, and with what result."
     kind: query
     when_to_use: >-

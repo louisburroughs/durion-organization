@@ -1,4 +1,6 @@
-# Tool design for the capability "MCP catalog generation" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/mcp-catalog-generation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # operation decides which tools are exposed or grants access.
 
 id: "pt:tools/operations/mcp-catalog-generation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/mcp-catalog-generation"
 contract: "pt:catalog/contract/mcp-catalog-generation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in part (adds no tool, permission or description the inputs do not hold), pt.provider-unavailable.mcp-generators-unavailable is a draft code, and no event id exists for the two-way row with DevOps."
     purpose: "Generate the MCP tool catalog and its lexicon in the delivery pipeline, after implementation, from OpenAPI.yaml and permissions.yaml, holding every documented operation, and make it available to Product engineering."
     kind: command
     when_to_use: >-
@@ -127,6 +132,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 8 and 10): missing inputs are left out and named; stale inputs are reported to the release decision, not rejected."
 
   - id: "pt:operation/mcp-catalog-generation/read-mcp-tool-catalog"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.mcp-tool-catalog-not-found, whose error row is proposed."
     purpose: "Read the generated MCP tool catalog and whether it was given as complete."
     kind: query
     when_to_use: >-

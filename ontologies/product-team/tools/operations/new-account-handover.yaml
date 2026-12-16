@@ -1,4 +1,6 @@
-# Tool design for the capability "New account handover". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/new-account-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # ones the confirmed register entry holds.
 
 id: "pt:tools/operations/new-account-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/new-account-handover"
 contract: "pt:catalog/contract/new-account-handover"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/new-account-handover/hand-over-new-account"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (the review afterwards rests on the mode); two draft undecided codes; the trigger and the hand-over to onboarding are open (contract open questions 1 and 2)."
     purpose: "Assemble a won customer's agreed terms from the register and pass the new account to Customer success & accounts."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "The fixed trigger of the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2). Settled: an active subscription is not a condition (steward survey, Go-to-Market 3); a customer is won when its signed contract is recorded in the register (second open register, Q-134)."
 
   - id: "pt:operation/new-account-handover/read-new-account-handover"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.new-account-handover-not-found, on a Proposed error row; the output row \"The same, for onboarding\" is Proposed."
     purpose: "Read a handover: the new account and the agreed terms passed with it."
     kind: query
     when_to_use: >-

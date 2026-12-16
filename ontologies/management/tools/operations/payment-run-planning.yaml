@@ -1,4 +1,6 @@
-# Tool design for the capability "Payment run planning" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/payment-run-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and no operation here executes a payment or moves cash.
 
 id: "mgmt:tools/operations/payment-run-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/payment-run-planning"
 contract: "mgmt:catalog/contract/payment-run-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/payment-run-planning/read-payment-run"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-found.payment-run-not-prepared."
     purpose: "Read an approved payment run, as the payment run to execute."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "Whether a role in Payroll & benefits may read a payroll's run is open: the funding route is decided (Human Resources 14), but no context-map row links the two subdomains yet."
 
   - id: "mgmt:operation/payment-run-planning/propose-payment-run"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft codes mgmt.undecided.payments-held-outside-cash-plan and mgmt.undecided.payment-run-schedule-not-defined."
     purpose: "Schedule a payment run from the payments due against the cash plan and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "A payroll's funding is approved here (Human Resources 14). When runs are made, what one run carries and which payments wait are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/payment-run-planning/approve-payment-run"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-found.payment-run-not-prepared."
     purpose: "Approve a prepared payment run that fits within the cash plan, so that it is passed to Payables to execute."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: "Release is settled: it sits in Treasury controls administration with a separate role (Finance & Investor Relations 4). A payroll's funding is approved here, released in Treasury controls administration and paid by Payables (Human Resources 14). Still open: whether the approver may be the role holder the run was prepared for (open question 5). Whether two authorizations are needed is the bank mandate's content."
 
   - id: "mgmt:operation/payment-run-planning/decline-payment-run"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.declined.payment-run-not-approved; what follows a decline is open (contract open question 5)."
     purpose: "Decline a prepared payment run, so that it does not stand and nothing is passed on."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Renewal and exit advice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/renewal-and-exit-advice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # relationship. The team's request is an input fact.
 
 id: "bss:tools/operations/renewal-and-exit-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/renewal-and-exit-advice"
 contract: "bss:catalog/contract/renewal-and-exit-advice"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/renewal-and-exit-advice/propose-renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.undecided.renewal-advice-facts-handover and bss.undecided.advice-for-other-teams; four inputs are Proposed in part (contract open questions 2 and 6). Approval before release is decided (precondition 3, guarantee 2)."
     purpose: "Prepare advice on whether and how to renew, renegotiate or end a vendor relationship, for approval."
     kind: command
     when_to_use: >-
@@ -109,6 +114,8 @@ operations:
     open_note: "Contract open questions 2 and 6: what the advice is prepared from, and whether it waits for contract obligation advice. Settled: customer contracts are pointed to Contract support (Legal 8; guarantee 11); no security re-check comes first (bss4-022; contract open question 5)."
 
   - id: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "Its output \"The record of the approval\" is a Proposed row and it cites the draft code bss.undecided.renewal-advice-facts-handover (contract open question 7)."
     purpose: "Approve prepared advice so that it is given to the team that asked."
     kind: command
     when_to_use: >-
@@ -149,6 +156,8 @@ operations:
     open_note: "What the approval covers is not recorded (contract open question 7); the advice crosses on a row that names another subdomain (3)."
 
   - id: "bss:operation/renewal-and-exit-advice/decline-renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "Its code bss.declined.renewal-and-exit-advice-not-accepted is draft, and its error row and only output are Proposed (contract open question 7)."
     purpose: "Decline prepared advice so that it is not given to the team."
     kind: command
     when_to_use: >-
@@ -234,6 +243,8 @@ operations:
     open_note: "Decided (second open register bss2-052): this operation is the deterministic part (the capability's secondary mode) and has no approval before effect; the Vendor relationship advisor reviews it after it is sent. The approval before release of the advice itself (propose-, approve-, decline-renewal-and-exit-advice) is unchanged. Timing settled: 30 days before the notice date, then 7 days before if still not ready (P-06, third open register, 10 December 2026); at once for a notice date stated fewer than 30 days ahead, a single warning if 7 days or less (fourth open register bss4-040)."
 
   - id: "bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "Cites the draft code bss.not-found.no-renewal-and-exit-advice-given; the record of the advice is a Proposed row (contract open question 10)."
     purpose: "Read the approved advice on a vendor relationship that came up for decision."
     kind: query
     when_to_use: >-
@@ -268,6 +279,8 @@ operations:
 
 events:
   - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    proposed: true
+    proposed_note: "The contract between domains carries vendor advice only in a Proposed row (Exposed, \"Vendor advice\"; open question 2)."
     direction: emits
     fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship"
     personal_data: false

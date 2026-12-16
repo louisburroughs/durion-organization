@@ -1,4 +1,6 @@
-# Tool design for the capability "Renewal management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/renewal-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # signs nothing and changes no subscription.
 
 id: "pt:tools/operations/renewal-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/renewal-management"
 contract: "pt:catalog/contract/renewal-management"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/renewal-management/list-upcoming-renewals"
+    proposed: true
+    proposed_note: "Both codes are draft; the notice period and the row that carries the renewal date are open (contract open questions 1 and 2)."
     purpose: "List the customers whose subscriptions approach their renewal."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "How far ahead a renewal approaches, and the link that carries the renewal date, are open (contract open questions 1 and 2)."
 
   - id: "pt:operation/renewal-management/record-renewal-preparation"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed, precondition 2 in part and three codes are draft (contract open questions 2 and 3)."
     purpose: "Record the material prepared for a renewal conversation: the account's health, the current terms and the plans and prices."
     kind: command
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: "Whether a subscription that renews under the plan's rules passes through here is open (contract open question 3). An existing customer keeps its terms until renewal and is told of a changed price, plan or channel, and moved at renewal, in this preparation (steward survey, Go-to-Market 14)."
 
   - id: "pt:operation/renewal-management/record-renewal-outcome"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are proposed and five codes are draft (contract open questions 1, 4 and 5)."
     purpose: "Record the outcome of the renewal conversation the Customer success partner held: a renewal to be agreed, or a non-renewal."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "No context-map row carries the renewal to Sales & customer contracts; a non-renewal the team wants and a changed outcome are open (contract open questions 1, 4 and 5)."
 
   - id: "pt:operation/renewal-management/read-renewal"
+    proposed: true
+    proposed_note: "The code pt.not-found.renewal-not-found is draft."
     purpose: "Read a customer's renewal: its preparation and its recorded outcome."
     kind: query
     when_to_use: >-

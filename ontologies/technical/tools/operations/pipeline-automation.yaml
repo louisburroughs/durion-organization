@@ -1,4 +1,6 @@
-# Tool design for the capability "Pipeline automation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/pipeline-automation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # tooling, packages it as pipeline steps, runs it in a team's pipeline or approves a team's release.
 
 id: "tech:tools/operations/pipeline-automation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/pipeline-automation"
 contract: "tech:catalog/contract/pipeline-automation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/pipeline-automation/propose-pipeline-automation"
+    proposed: true
+    proposed_note: "The input row for what is to be automated is proposed in part (a team's request has no row, contract open question 2)."
     purpose: "Build a release of automation in a tools-development sandbox and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "Contract open question 2: a team's request. Settled: a failed step is a result reported to the Product Team, which sets whether it stops its own pipeline or release (guarantee 6; tech5-061); test data (K-21; P-78)."
 
   - id: "tech:operation/pipeline-automation/approve-pipeline-automation"
+    proposed: true
+    proposed_note: "The not-found code is draft; the approving role is taken as proposed in the contract (open question 4)."
     purpose: "Approve a built release of the automation, so that it may be handed to CI/CD practices & pipeline tooling."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-automation/decline-pipeline-automation"
+    proposed: true
+    proposed_note: "The not-found code is draft; the approving role is taken as proposed in the contract (open question 4)."
     purpose: "Decline a built release of the automation, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-automation/hand-over-pipeline-automation"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the onward route to a Product Team); the not-found code is draft."
     purpose: "Hand an approved release of the automation to CI/CD practices & pipeline tooling on the row 'automation'."
     kind: command
     when_to_use: >-
@@ -190,6 +201,8 @@ operations:
     open_note: "Contract open question 1: the onward route from CI/CD practices & pipeline tooling to a Product Team is not recorded."
 
   - id: "tech:operation/pipeline-automation/read-pipeline-automation"
+    proposed: true
+    proposed_note: "The code tech.not-found.pipeline-automation-not-found is draft."
     purpose: "Read the approved releases of the automation and what each runs."
     kind: query
     when_to_use: >-

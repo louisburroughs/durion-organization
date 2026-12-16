@@ -1,4 +1,6 @@
-# Tool design for the capability "Opportunity assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/opportunity-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # No operation here starts a venture or commits funding or people.
 
 id: "pt:tools/operations/opportunity-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/opportunity-assessment"
 contract: "pt:catalog/contract/opportunity-assessment"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/opportunity-assessment/propose-opportunity-assessment"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); the input \"Customer and usage analysis\" is a proposed row of the contract."
     purpose: "Assemble the case for a referred new product idea: who it would serve and why it falls outside the existing product's scope."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Contract open questions 2 and 3: what an assessment must contain beyond evidence of customer needs, and whether customer evidence may identify anyone. Other origins are settled (Product Evolution 7). Incubation criteria are set per venture at authorization, not here (fourth open register P-36, C-08)."
 
   - id: "pt:operation/opportunity-assessment/approve-opportunity-assessment"
+    proposed: true
+    proposed_note: "The error row for pt.declined.idea-within-existing-product-scope is proposed in part: how the idea gets to Product roadmap & improvement is open (contract open question 4)."
     purpose: "Approve the assembled case so that it can support a venture proposal."
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "Settled: the Venture proposer approves alone, consensus is for the proposal (Product Evolution 1); evidence of customer needs is a condition (Product Evolution 8). The code for missing evidence is `pt.not-ready.opportunity-customer-evidence-missing`."
 
   - id: "pt:operation/opportunity-assessment/read-opportunity-assessment"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.opportunity-assessment-not-found."
     purpose: "Read the opportunity assessment for a new product idea and whether it is approved."
     kind: query
     when_to_use: >-

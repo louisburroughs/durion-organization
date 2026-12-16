@@ -1,4 +1,6 @@
-# Tool design for the capability "Team and consolidated bookkeeping" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-and-consolidated-bookkeeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Team Management 11; Technical Talent Development other 16).
 
 id: "mgmt:tools/operations/team-and-consolidated-bookkeeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-and-consolidated-bookkeeping"
 contract: "mgmt:catalog/contract/team-and-consolidated-bookkeeping"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/record-book-entry"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; draft code mgmt.undecided.bookkeeping-ai-limits-not-set; the limits AI works within are open."
     purpose: "Record revenue, a payment or payroll costs in the books of the team they belong to and in the consolidated accounts."
     kind: command
     when_to_use: >-
@@ -92,6 +97,8 @@ operations:
     open_note: "The limits AI works within, what the review at the close tests, an item for a closed period and a cost shared by several teams are open (contract error behaviour; entry open questions 3, 4, 6 and 7). Registering a team's agreed budget is decided and has its own operation, record-agreed-budget."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/record-agreed-budget"
+    proposed: true
+    proposed_note: "The input row The team's accounts in the books is proposed in part; no code names a budget sent without a recorded consensus decision."
     purpose: "Register a team's agreed operating budget in its books, as a fact the team owns."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "Decided that the budget is registered (Finance 8; Team Management 11; Talent Development other 16). A Product Team's agreed budget arrives on the event pt:event/operating-budget-planning/agreed-budget-handed-over, emitted by pt:operation/operating-budget-planning/hand-over-agreed-budget, under the cross-domain contract on the row 'The team's agreed budget, registered' (second open register, pt2-027). Open: no context-map row yet carries the budget from the Business Support, Technical and Management Teams' budget subdomains, and no code yet names a budget sent without a recorded consensus decision."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/read-team-books"
+    proposed: true
+    proposed_note: "Draft codes mgmt.undecided.open-period-team-actuals and mgmt.undecided.team-books-readers (contract open questions 3 and 5)."
     purpose: "Read a team's books and actuals for a period."
     kind: query
     when_to_use: >-
@@ -193,6 +202,8 @@ operations:
     open_note: "Each team's actuals go back to it from the books (Finance 8 and 10; Team Management 11), so each team's budget steward reads its own team's actuals. Whether actuals of an open period may be given, whether a team's books can show one person's pay, and who else may read them are open (contract open questions 3 and 5); no context-map row yet carries the actuals to a team."
 
   - id: "mgmt:operation/team-and-consolidated-bookkeeping/check-team-accounts"
+    proposed: true
+    proposed_note: "The input Which team is not a row of the contract's Inputs table, and the row The team's accounts in the books is proposed in part."
     purpose: "Check whether a team has its accounts in the books."
     kind: query
     when_to_use: >-
@@ -229,12 +240,16 @@ operations:
 
 events:
   - id: "mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals"
+    proposed: true
+    proposed_note: "The contract row A team's actuals is proposed in its when-available cell (actuals of a period not closed); which operation emits the event is open."
     direction: emits
     fact: "Team books and actuals"
     personal_data: true
     cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals"
     counterpart: "bss:subdomain/product-economics-profit-participation"
   - id: "pt:event/operating-budget-planning/agreed-budget-handed-over"
+    proposed: true
+    proposed_note: "The contract row The agreed budget is proposed in its when-available cell (the record approved as matching the agreement)."
     direction: consumes
     fact: "A Product Team's operating budget, agreed by consensus and recorded, handed over to be registered in its books"
     personal_data: false

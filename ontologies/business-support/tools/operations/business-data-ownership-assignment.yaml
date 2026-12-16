@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/business-data-ownership-assignment, for one journey:
 # recovering from customer data loss without a security breach
 # (bss:journey/non-breach-customer-data-loss, stage 3).
@@ -7,9 +9,10 @@
 # accountability is recorded only once the people concerned agree it.
 
 id: "bss:tools/operations/business-data-ownership-assignment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/business-data-ownership-assignment"
 contract: "bss:catalog/contract/business-data-ownership-assignment"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/business-data-ownership-assignment/propose-ownership"
+    proposed: true
+    proposed_note: "Guarantee 1 and part of guarantee 2 are proposed in the contract; what an owner and a steward are is open (contract open question 2)."
     purpose: "Suggest, from the data catalog, an owner and a steward for a business data asset."
     kind: command
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Decided (Data Management & Security 16): customer data inside a product is recorded as the Product Team's. What an owner and a steward are is open (contract open question 2)."
 
   - id: "bss:operation/business-data-ownership-assignment/record-ownership"
+    proposed: true
+    proposed_note: "Guarantee 1 and part of guarantee 2 are proposed in the contract; the agreement input is a proposed row; two draft codes."
     purpose: "Record the owner and steward of a business data asset once the people concerned have agreed the owner's accountability."
     kind: command
     when_to_use: >-

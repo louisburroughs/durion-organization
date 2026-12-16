@@ -1,4 +1,6 @@
-# Tool design for the capability "Team rebuild cooperation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/team-rebuild-cooperation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # any operation, and no operation has an approval block.
 
 id: "pt:tools/operations/team-rebuild-cooperation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-rebuild-cooperation"
 contract: "pt:catalog/contract/team-rebuild-cooperation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/team-rebuild-cooperation/check-formation-or-rebuild"
+    proposed: true
+    proposed_note: "Draft code pt.undecided.membership-return-point; who judges that the test for the return is met is open (contract open question 3)."
     purpose: "Check whether Product portfolio management is forming or rebuilding the team's membership, or membership is in the team's own hands."
     kind: query
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Contract open questions 1 and 3: no cross-domain contract is written for the notice's context-map row, and who judges that the test for the return is met is not defined."
 
   - id: "pt:operation/team-rebuild-cooperation/record-team-account"
+    proposed: true
+    proposed_note: "Draft code pt.undecided.team-side-without-members; contract open questions 4 and 6."
     purpose: "Record, for the Portfolio steward, what the team knows of its remaining membership and the product's continuity needs during the rebuild."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Contract open questions 1 (no cross-domain contract is written for the context-map rows that carry the account and the objections), 4 (who holds the team's side) and 6 (what the account holds about named members). Settled by the steward survey, Management 5 (7 December 2026): the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides."
 
   - id: "pt:operation/team-rebuild-cooperation/hand-over-formed-member"
+    proposed: true
+    proposed_note: "Open: what happens when a person chosen does not join (contract open question 7)."
     purpose: "Pass a formed member who has joined the team on to New member onboarding and to Responsibilities & TMLUs."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Contract open question 1 (how the formed members reach the team) and open question 7 (a person chosen who does not join)."
 
   - id: "pt:operation/team-rebuild-cooperation/record-membership-return"
+    proposed: true
+    proposed_note: "Two draft undecided codes; precondition 3 is open in part (who judges that the test is met)."
     purpose: "Record that membership decisions have passed back to the team, so the team's own selection and hiring apply again."
     kind: command
     when_to_use: >-

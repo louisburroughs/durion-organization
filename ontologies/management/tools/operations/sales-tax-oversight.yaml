@@ -1,4 +1,6 @@
-# Tool design for the capability "Sales tax oversight" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/sales-tax-oversight, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # up with the provider and files nothing; no rule of the check is recorded yet.
 
 id: "mgmt:tools/operations/sales-tax-oversight"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/sales-tax-oversight"
 contract: "mgmt:catalog/contract/sales-tax-oversight"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-check"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 7 are proposed; draft code mgmt.undecided.sales-tax-check-rule-not-defined."
     purpose: "Compare the billing provider's sales tax figures with the books and record whether they agree."
     kind: command
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "The rule of the check, and what the check does at the set-up of a new place, are open (contract open questions 1 and 2). A plan's set-up is no longer here (Finance & Investor Relations 13)."
 
   - id: "mgmt:operation/sales-tax-oversight/issue-sales-tax-difference"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 7 are proposed; draft code mgmt.undecided.sales-tax-work-division-with-oversight."
     purpose: "Flag a difference between the provider's sales tax figures and the books for review."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "Settled: Tax & statutory filings decides each difference, then the books or the billing service configuration are corrected (Finance & Investor Relations 13). Still open: the division with billing provider management (contract open question 4). The operation for Tax & statutory filings' decision is record-sales-tax-difference-decision (open register item mgmt-040); its permission is added with scripts/generate_tools.py."
 
   - id: "mgmt:operation/sales-tax-oversight/list-sales-tax-checks"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 1 are proposed; draft code mgmt.not-found.sales-tax-check-not-found."
     purpose: "List the checks recorded for a period, with their results and the differences flagged."
     kind: query
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision"
+    proposed: true
+    proposed_note: "Precondition 4 is proposed; draft code mgmt.not-found.sales-tax-check-not-found; which role decides is a parked role question."
     mode: ai-led-human-approved
     purpose: "Record Tax & statutory filings' decision on a flagged sales tax difference, so that the books or the billing service configuration may then be corrected."
     kind: command

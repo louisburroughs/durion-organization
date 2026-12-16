@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/team-coaching, for bss:journey/new-member-onboarding, stage 2.
 # Kept visible: coaching is a service a team asks for and never a gate. No operation stores
 # anything that was said in coaching.
 
 id: "bss:tools/operations/team-coaching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/team-coaching"
 contract: "bss:catalog/contract/team-coaching"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/team-coaching/request-team-coaching"
+    proposed: true
+    proposed_note: "What may be recorded of a request is open (contract open question 4); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Ask Business Support to coach a whole team on working without managers."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "What may be recorded of a request for a confidential service is open (contract open question 4); callers in other teams are not defined because this contract was written for the Business Support Team's own onboarding (contract open question 7)."
 
   - id: "bss:operation/team-coaching/propose-session-plan"
+    proposed: true
+    proposed_note: "The output row \"Session plan and materials\", guarantee 5 and part of guarantee 2 are proposed; two draft codes are cited."
     purpose: "Prepare a plan and materials for a coaching session, for the coach to use or leave."
     kind: command
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "What AI may be given of what a team says is open (contract open question 5)."
 
   - id: "bss:operation/team-coaching/record-coaching-given"
+    proposed: true
+    proposed_note: "The output row \"That the coaching was given\" and guarantee 5 are proposed; what may be kept is open (contract open question 3)."
     purpose: "Record that coaching was given to a team, as a fact about the engagement and nothing of its content."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/team-coaching/read-coaching-status"
+    proposed: true
+    proposed_note: "Its only output, \"That the coaching was given\", is a proposed row of the contract."
     purpose: "See whether coaching a team asked for has been received or given."
     kind: query
     when_to_use: >-

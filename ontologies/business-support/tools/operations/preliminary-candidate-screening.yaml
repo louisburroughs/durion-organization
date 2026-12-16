@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/preliminary-candidate-screening.
 
 id: "bss:tools/operations/preliminary-candidate-screening"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/preliminary-candidate-screening"
 contract: "bss:catalog/contract/preliminary-candidate-screening"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/preliminary-candidate-screening/propose-screening-result"
+    proposed: true
+    proposed_note: "Open: the source of the screening criteria (contract open question 2); two draft codes (screening-criteria, no-candidate-passed-filter)."
     purpose: "Filter the candidates for a team's open role and prepare the result, with the reasons each candidate passed the filter, for a person to review."
     kind: command
     when_to_use: >-
@@ -101,6 +106,8 @@ operations:
     open_note: "The source of the screening criteria is open (contract open question 2; their check before screening is decided, guarantee 11), what the reasons must contain is open (6), as is a screening where no candidate passed (7). A reference check is not part of screening (guarantee 10); its decline code is listed here."
 
   - id: "bss:operation/preliminary-candidate-screening/approve-screening-result"
+    proposed: true
+    proposed_note: "Open: whether the law requires human review of each result is evidence still needed (contract open question 3)."
     purpose: "Approve a proposed screening result and its reasons so that it is handed back to the requesting team."
     kind: command
     when_to_use: >-
@@ -157,6 +164,8 @@ operations:
     open_note: "Whether human review of each result is required by law is open (contract open question 3). The screened candidates go to the requesting team only (the team that asked; the outputs list every team that may ask); for the other teams' own hiring the cross-domain contracts are written (fourth open register, bss4-014)."
 
   - id: "bss:operation/preliminary-candidate-screening/read-screening-result"
+    proposed: true
+    proposed_note: "Two draft codes on Proposed error rows (candidates-not-passed, screening-result-challenge)."
     purpose: "Let the requesting team read the screening result and reasons handed back for its own role."
     kind: query
     when_to_use: >-

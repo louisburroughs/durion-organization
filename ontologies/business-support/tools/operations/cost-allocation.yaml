@@ -1,4 +1,6 @@
-# Tool design for the capability "Cost allocation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/cost-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Management Team keeps them; no operation sets a pay rate or decides anything for a team.
 
 id: "bss:tools/operations/cost-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/cost-allocation"
 contract: "bss:catalog/contract/cost-allocation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/cost-allocation/record-cost-allocation"
+    proposed: true
+    proposed_note: "Cites the draft code bss.not-ready.team-books-and-actuals-not-received and the interim method is not written down (contract open question 2)."
     purpose: "Apply the agreed cost allocation method to the costs handed over and hold the allocated costs for each product."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). The agreed method's content is decided (fifth open register, P-29 A: direct costs only) and where it is set is decided (Management Finance & Investor Relations 10). Still open: what the interim method is, which has not been written down (contract open question 2), and whether the costs handed over show one person's pay (contract open question 4)."
 
   - id: "bss:operation/cost-allocation/read-cost-allocation"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-found.no-cost-allocation-made and bss.undecided.cost-allocation-readers."
     purpose: "Read the costs allocated to each product."
     kind: query
     when_to_use: >-

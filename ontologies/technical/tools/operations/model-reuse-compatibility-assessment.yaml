@@ -1,4 +1,6 @@
-# Tool design for the capability "Model reuse compatibility assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/model-reuse-compatibility-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No operation changes a registered model or a team's ontology, adopts a model or authorizes reuse.
 
 id: "tech:tools/operations/model-reuse-compatibility-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/model-reuse-compatibility-assessment"
 contract: "tech:catalog/contract/model-reuse-compatibility-assessment"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/model-reuse-compatibility-assessment/check-meaning-differences"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed, precondition 2 in part, two draft codes are cited, and the compatibility criteria are open (contract open question 1)."
     purpose: "Compare a registered model's definitions with a product's terms and flag where their meanings differ."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open question 1: the compatibility criteria."
 
   - id: "tech:operation/model-reuse-compatibility-assessment/record-compatibility-judgement"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part, three draft codes are cited, and who authorizes reuse and where the judgement is kept are open (contract open questions 2 and 3)."
     purpose: "Record the adopting team's compatibility judgement for a named registered model and product, with any meaning differences."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "Contract open questions 2 and 3: who authorizes reuse, and where the judgement is kept."
 
   - id: "tech:operation/model-reuse-compatibility-assessment/read-compatibility-judgement"
+    proposed: true
+    proposed_note: "tech.not-found.compatibility-judgement-not-found is a draft code and where the judgement is kept is open (contract open question 3)."
     purpose: "Read the compatibility judgement recorded for a registered model and a product."
     kind: query
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "Contract open question 3: where the judgement is kept."
 
   - id: "tech:operation/model-reuse-compatibility-assessment/publish-compatibility-method"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed, one draft code is cited, and the compatibility criteria are open (contract open question 1)."
     purpose: "Make a version of the compatibility method available, with the criteria it uses once they are written."
     kind: command
     when_to_use: >-

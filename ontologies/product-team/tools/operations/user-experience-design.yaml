@@ -1,4 +1,6 @@
-# Tool design for the capability "User experience design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/user-experience-design, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # design to build with no person present, and nothing here builds the product.
 
 id: "pt:tools/operations/user-experience-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/user-experience-design"
 contract: "pt:catalog/contract/user-experience-design"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/user-experience-design/propose-design"
+    proposed: true
+    proposed_note: "The discovery findings input row is proposed and contract open question 2 is open."
     purpose: "Draft the user flows, interactions and interface for a piece of planned work."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Contract open question 2: how discovery findings reach design."
 
   - id: "pt:operation/user-experience-design/record-feasibility-input"
+    proposed: true
+    proposed_note: "Guarantee 4 and the feasibility input row are proposed."
     purpose: "Record the Product engineer's feasibility input on a drafted design."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/user-experience-design/record-design"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed and contract open question 4 (no row to catalog change) is open."
     purpose: "Record a drafted design as the one Product engineering is to build."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: "Contract open question 4: no row to Catalog stewardship & change control."
 
   - id: "pt:operation/user-experience-design/read-design"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed and the code pt.not-ready.design-not-recorded is draft."
     purpose: "Read the recorded design, or the draft, for a piece of planned work."
     kind: query
     when_to_use: >-
@@ -188,6 +199,8 @@ operations:
 
 events:
   - id: "tech:event/design-method-guidance/design-method-offered"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" is marked Proposed."
     direction: consumes
     fact: "An offered design method"
     personal_data: false

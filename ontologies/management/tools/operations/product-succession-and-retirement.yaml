@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/product-succession-and-retirement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/product-succession-and-retirement"
 contract: "mgmt:catalog/contract/product-succession-and-retirement"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/product-succession-and-retirement/read-succession-decision"
+    proposed: true
+    proposed_note: "The code succession-decision-not-found is Proposed; contract open question 2 is open."
     purpose: "Read the recorded decision on the succession, transfer or retirement of a product."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "No context-map row carries the decision to Employment & separation or to the money side, so those reads have no agreed message behind them (contract open question 2)."
 
   - id: "mgmt:operation/product-succession-and-retirement/propose-succession-options"
+    proposed: true
+    proposed_note: "The input row \"Analysis and a transition plan\" and the code succession-decision-criteria are Proposed."
     purpose: "Put analysis of a product and a transition plan for each option before the Management Team."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "The decision is reached by the Management Team's consensus (Strategy & Governance 11)."
 
   - id: "mgmt:operation/product-succession-and-retirement/publish-succession-decision"
+    proposed: true
+    proposed_note: "Marked open: which Product Team subdomain receives the decision, and no contract between domains covers it (contract open question 3)."
     purpose: "Return the recorded decision to the product's team, which carries it out."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: "The context-map row names New product & ontology proposals as the Product Team end, the graph Product succession & continuity; no cross-domain contract covers succession decisions (contract open question 3)."
 
   - id: "mgmt:operation/product-succession-and-retirement/issue-departure-signal"
+    proposed: true
+    proposed_note: "The codes departure-signal-not-agreed and redeployment-before-separation are Proposed; no row carries the signal."
     purpose: "Signal to Employment & separation that a decided retirement or transfer means people will leave."
     kind: command
     when_to_use: >-
@@ -208,6 +219,8 @@ events:
     operation: "mgmt:operation/product-succession-and-retirement/record-succession-decision"
   # Open register 4, pt4-030: the confirmation back; id named by mgmt-strategy-governance (pt5-028, fifth open register), consumed by pt:operation/product-retirement-execution/record-retirement-complete.
   - id: "mgmt:event/product-succession-and-retirement/retirement-completion-confirmed"
+    proposed: true
+    proposed_note: "The contract between domains marks \"or say which step it does not accept as done\" Proposed; the confirmation itself is decided."
     direction: emits
     fact: "Product portfolio management's confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as complete), or which step it does not accept as done"
     personal_data: false

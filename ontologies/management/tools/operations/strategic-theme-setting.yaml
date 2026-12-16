@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/strategic-theme-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/strategic-theme-setting"
 contract: "mgmt:catalog/contract/strategic-theme-setting"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/strategic-theme-setting/read-themes-and-goals"
+    proposed: true
+    proposed_note: "The error row for themes-and-goals-not-set is Proposed in part (what a follower does meanwhile); contract open question 2 is open."
     purpose: "Read the corporate themes and goals currently set."
     kind: query
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "No context-map row carries the themes and goals to Talent acquisition, so the people and pay framework steward's read has no agreed message behind it (contract open question 2). Which Product Team role reads the themes is a candidate (cross-domain contract, open question 1)."
 
   - id: "mgmt:operation/strategic-theme-setting/propose-themes-and-goals"
+    proposed: true
+    proposed_note: "The input row \"Strategic account input\" is Proposed in part: which Product Team subdomain sends it."
     purpose: "Put a draft of the corporate themes and goals, with the evidence it draws on, before the Management Team."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "The key-account input's Product Team subdomain is not named (contract Inputs); the decision rights are settled (Strategy & Governance 1)."
 
   - id: "mgmt:operation/strategic-theme-setting/record-themes-and-goals"
+    proposed: true
+    proposed_note: "The accepted code mgmt.declined.consensus-not-reached sits on an error row the contract marks Proposed."
     purpose: "Record the themes and goals the Management Team has agreed as the corporate themes and goals."
     kind: command
     when_to_use: >-
@@ -138,6 +147,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/strategic-theme-setting/publish-themes-and-goals"
+    proposed: true
+    proposed_note: "The code themes-changed-while-relied-on is Proposed; contract open question 5 is open."
     purpose: "Pass the themes and goals that are set to Product portfolio management, Capital planning and the Product Teams."
     kind: command
     when_to_use: >-

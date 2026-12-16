@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU review" (Business Support Team's own). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # The content of a TMLU stays in the team's own TMLU records.
 
 id: "bss:tools/operations/tmlu-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-review"
 contract: "bss:catalog/contract/tmlu-review"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-review/read-review-status"
+    proposed: true
+    proposed_note: "Guarantee 4 and the output row for a fact about the review are Proposed; the code bss.not-found.own-tmlu-review-not-found is draft."
     purpose: "Read whether a member's commitments have been reviewed, or a review is open, and which result it had."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-review/record-review-opened"
+    proposed: true
+    proposed_note: "Two undecided codes are draft, the interval is open (contract open question 2), and how far the rule on AI agents and TMLU content reaches is open (B31)."
     purpose: "Record that a review of a member's commitments is open, and on which occasion."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Contract open question 2 (the interval and who takes part). Open question 3 is settled: a commitment missed by its agreed date, raised by any member (steward survey, Team Management 7). How far the rule that no AI agent reads the content of a TMLU reaches (recorded for the Technical Team, C-04, and for a Management Team member's read, K-09) is open."
 
   - id: "bss:operation/tmlu-review/propose-commitment-flag"
+    proposed: true
+    proposed_note: "Guarantees 2 and 4 and two input rows are Proposed and three codes are draft; what an AI agent may read of a TMLU is open (contract open question 6; B31)."
     purpose: "Prepare, for the people who review, a flag of a commitment that appears not to fit the work delivered."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided. How far the rule that no AI agent reads the content of a TMLU reaches (recorded for the Technical Team, C-04, and for a Management Team member's read, K-09) is open."
 
   - id: "bss:operation/tmlu-review/record-review-result"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1, 2, 4 and 7 are Proposed and seven codes are draft."
     purpose: "Record the result the member and the rest of the team reached: the commitments stand, or a commitment is to be renegotiated."
     kind: command
     when_to_use: >-

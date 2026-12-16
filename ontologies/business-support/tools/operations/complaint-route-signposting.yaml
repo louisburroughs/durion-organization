@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/complaint-route-signposting, for
 # mgmt:journey/management-member-complaint, stage 1.
 # Kept visible: the mode is deterministic (looking up the published route) with human-only as a
@@ -6,9 +8,10 @@
 # queries; nothing is recorded, and nothing is reported to Human Resources or Governance.
 
 id: "bss:tools/operations/complaint-route-signposting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/complaint-route-signposting"
 contract: "bss:catalog/contract/complaint-route-signposting"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/complaint-route-signposting/read-complaint-routes"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed; where the routes are published is open (contract open questions 1 and 3) and a draft code is cited."
     purpose: "Show the complaint routes the Management Team has decided, so a coach states them consistently."
     kind: query
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "Where the routes are published is open (contract open question 3), and so is the route for a complaint about a Management Team member whose responsibilities are in Governance (open question 1)."
 
   - id: "bss:operation/complaint-route-signposting/check-complaint-route"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and four draft undecided codes are cited (contract open questions 1, 2, 4 and 7)."
     purpose: "Find which complaint route applies to a conduct or wage concern raised in coaching."
     kind: query
     when_to_use: >-

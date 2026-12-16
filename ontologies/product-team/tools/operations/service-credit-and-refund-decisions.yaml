@@ -1,4 +1,6 @@
-# Tool design for the capability "Service credit and refund decisions". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/service-credit-and-refund-decisions, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 
 id: "pt:tools/operations/service-credit-and-refund-decisions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/service-credit-and-refund-decisions"
 contract: "pt:catalog/contract/service-credit-and-refund-decisions"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, guarantee 13 in part, four codes are draft and the team pricing limit's figure is still to be set."
     purpose: "Prepare the credit or refund case for a customer and recommend a decision: the request or case, what the contract obliges, any advice received and what is recommended."
     kind: command
     when_to_use: >-
@@ -96,6 +101,8 @@ operations:
     open_note: "The team pricing limit's value and measure are draft (P-31, P-64) and not yet published in the service catalog; no row brings the contract's terms or the limit to Customer success & accounts (contract open questions 1 and 3)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed, precondition 3 in part and four codes are draft (contract open questions 2, 6 and 7)."
     purpose: "Approve the decision on a case; a decided credit or refund is then passed to Revenue collection & billing operations to be issued through central billing."
     kind: command
     when_to_use: >-
@@ -152,6 +159,8 @@ operations:
 
   # Open register 3, pt3-025 (ROUND-2-OUTCOME 2.1): the command that sends an above-limit credit or refund to Governance.
   - id: "pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed, two codes are draft and the limit has no published figure."
     purpose: "Send a credit or refund the team plans above the team pricing limit to Governance, as a request for a recorded exception."
     kind: command
     when_to_use: >-
@@ -197,6 +206,8 @@ operations:
     open_note: "The request event id pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested is accepted (open register 5, pt5-053) and Governance's tool design consumes it (mgmt:operation/above-limit-price-decision). The draft limit (P-31, P-64, P-17; dollar-cap rule P-03) is not yet published in the service catalog. In pt:journey/service-credit-or-refund this is the branch above-limit-credit-or-refund at stage 4 (open register 4, pt4-057)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
+    proposed: true
+    proposed_note: "Its only guarantee, 2, is proposed and both codes are draft."
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
     kind: command
     when_to_use: >-
@@ -239,6 +250,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/service-credit-and-refund-decisions/read-credit-or-refund-case"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.credit-or-refund-case-not-found is draft."
     purpose: "Read a credit or refund case: the request, what the contract obliges, the recommendation, and whether a decision is approved and passed on."
     kind: query
     when_to_use: >-
@@ -274,6 +287,8 @@ operations:
 
 events:
   - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    proposed: true
+    proposed_note: "The contract row's kind of fact has a proposed part (what else it carries, open question 1)."
     direction: emits
     fact: "The decided credit or refund"
     personal_data: true
@@ -282,6 +297,8 @@ events:
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
   # Open register 4, pt4-023 and mgmt4-011: the above-limit request and Governance's answer. Request id accepted (open register 5, pt5-053).
   - id: "pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested"
+    proposed: true
+    proposed_note: "The contract row marks the sending operation proposed; the fact and the event id are decided (pt5-053)."
     direction: emits
     fact: "An above-limit credit or refund, for decision"
     personal_data: true
@@ -289,6 +306,8 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund"
   - id: "mgmt:event/above-limit-price-decision/price-exception-decided"
+    proposed: true
+    proposed_note: "The contract row marks the consuming operation proposed; the fact and the event id are decided (pt3-025, mgmt3-047)."
     direction: consumes
     fact: "Governance's answer on an above-limit credit or refund"
     personal_data: true
@@ -303,6 +322,8 @@ events:
     counterpart: "bss:subdomain/contract-support"
     operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
   - id: "bss:event/credit-and-refund-advice/financial-effect-advice"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" cell has a proposed part (the service level is open)."
     direction: consumes
     fact: "Advice on the financial effect"
     personal_data: true

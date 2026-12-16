@@ -1,4 +1,6 @@
-# Tool design for the capability "Technical risk reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/technical-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # team's architecture decision, or takes over a Product Team's own risk report.
 
 id: "tech:tools/operations/technical-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/technical-risk-reporting"
 contract: "tech:catalog/contract/technical-risk-reporting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/technical-risk-reporting/list-risks-found-in-decisions"
+    proposed: true
+    proposed_note: "Its inputs are Proposed in part, three cited codes are draft, and contract open questions 2 and 3 are open."
     purpose: "List the technical risks that recorded architecture decisions show and that have not yet been reported."
     kind: query
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "What a technical risk is, and whose recorded decisions are read, are open (contract open questions 2 and 3)."
 
   - id: "tech:operation/technical-risk-reporting/propose-technical-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, two inputs are Proposed rows and five cited codes are draft."
     purpose: "Draft a report of technical risk found in recorded architecture decisions, for the Reference architect to approve."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "A risk in a Product Team's decisions, what a technical risk is, when reporting happens and which other kinds of risk are reported here are open (contract open questions 1, 3, 4 and 5)."
 
   - id: "tech:operation/technical-risk-reporting/approve-technical-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, the code tech.declined.technical-risk-report-not-accepted is draft, and contract open question 9 is open."
     purpose: "Approve a drafted report, so that the technical risk in it is reported to the Management Team, in Enterprise risk."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: "Whether a report may name the people who took a decision is open (contract open question 9); the personal-data flags are false on the footing that it does not."
 
   - id: "tech:operation/technical-risk-reporting/read-technical-risk-report"
+    proposed: true
+    proposed_note: "Its only guarantee, 1, is Proposed, two cited codes are draft, and contract open question 6 is open."
     purpose: "Read an approved report of technical risk found in architecture decisions."
     kind: query
     when_to_use: >-
@@ -208,6 +219,8 @@ operations:
 
 events:
   - id: "tech:event/technical-risk-reporting/technical-risk-reported"
+    proposed: true
+    proposed_note: "The Exposed row for the technical risk, reported, is Proposed in part (how a risk is described and rated)."
     direction: emits
     fact: "The technical risk, reported"
     personal_data: false

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/executive-decision-list"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/executive-decision-list"
 contract: "mgmt:catalog/contract/executive-decision-list"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/executive-decision-list/check-matter"
+    proposed: true
+    proposed_note: "Open: who decides when the listed executive is a party; the code mgmt.undecided.listed-decider-party-to-matter is draft."
     purpose: "Say whether a matter is on the executive decision list, and so whether it belongs to a named executive or stays a consensus decision."
     kind: query
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/executive-decision-list/propose-list-change"
+    proposed: true
+    proposed_note: "Open: which other decisions belong to the CEO or the CTO; the Outputs row \"The drafted change to the list\" is Proposed in its \"To\" cell."
     purpose: "Draft a change to the executive decision list from a proposal or from the board's decision on a C-level role."
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "Which other decisions belong to the CEO or the CTO is tabled, and what a C-level role change does to the list is not recorded (entry open questions 1 and 7)."
 
   - id: "mgmt:operation/executive-decision-list/approve-list-change"
+    proposed: true
+    proposed_note: "Guarantee 5 and the Inputs row \"The approval of the updated list\" are Proposed (the mode)."
     purpose: "Approve a decided change so that the updated list comes into force and is published."
     kind: command
     when_to_use: >-
@@ -179,6 +188,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/executive-decision-list/decline-list-change"
+    proposed: true
+    proposed_note: "The code mgmt.declined.executive-decision-list-change-not-approved is draft; the operation exists because of the approval step."
     purpose: "Set aside a drafted change that does not state the change as decided, so the list in force stands."
     kind: command
     when_to_use: >-

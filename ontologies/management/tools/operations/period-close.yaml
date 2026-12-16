@@ -1,4 +1,6 @@
-# Tool design for the capability "Period close" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/period-close, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # an assumption when a product ends.
 
 id: "mgmt:tools/operations/period-close"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/period-close"
 contract: "mgmt:catalog/contract/period-close"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/period-close/propose-period-close"
+    proposed: true
+    proposed_note: "Guarantees 2 and 7 are proposed; draft code mgmt.undecided.financial-period-not-defined; what a period is stays open (contract open questions 1 to 3)."
     purpose: "Prepare the close of a period that has ended, with its reconciliations and accruals run, for a role holder to approve."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Settled: participation to the end date, suspense for late money (Finance & Investor Relations 7), with a 90-day window after the end in which supplier invoices and receipts go to the closing accounts before participation is finalised (P-37, draft), and the fraud-alert condition (Finance & Investor Relations 9; code mgmt.not-ready.fraud-alerts-not-cleared). Still open: what a period is, what else must be complete before a close, and closing a team's accounts for good (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/period-close/approve-period-close"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.period-close-not-found; what announces the close is open (contract open question 6)."
     purpose: "Approve a proposed close, so that the period's books are closed and its actuals are final."
     kind: command
     when_to_use: >-
@@ -127,6 +134,8 @@ operations:
     open_note: "Settled: the Financial controller approves a close (contract open question 5). What announces the close is open (contract open question 6)."
 
   - id: "mgmt:operation/period-close/decline-period-close"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft codes mgmt.not-found.period-close-not-found and mgmt.declined.period-close-not-accepted."
     purpose: "Decline a proposed close, so that the period stays open and the close can be proposed again."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/period-close/check-period-closed"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.entry-for-closed-period."
     purpose: "Check whether a period is closed, so that its actuals can be relied on as final."
     kind: query
     when_to_use: >-

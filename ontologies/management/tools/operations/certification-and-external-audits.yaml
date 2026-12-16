@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/certification-and-external-audits.
 # Scope: working with standards and certification bodies on certifications and the audits that maintain
 # them (journeys mgmt:journey/control-testing-cycle, stage 3; mgmt:journey/certification-and-external-audit).
 id: "mgmt:tools/operations/certification-and-external-audits"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/certification-and-external-audits"
 contract: "mgmt:catalog/contract/certification-and-external-audits"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/certification-and-external-audits/propose-audit-evidence"
+    proposed: true
+    proposed_note: "Open (contract open question 4); cites guarantee 1 (Proposed) and the draft code mgmt.undecided.certification-evidence-link-not-agreed."
     purpose: "Gather, with AI help, the evidence that a certification's requirements are met, for the Standards steward to review."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "How records and readiness results reach Standards, and whether evidence may show a person, are open (contract open question 4; entry open question 8). Who decides to seek a certification is decided (Risk & Compliance 9)."
 
   - id: "mgmt:operation/certification-and-external-audits/approve-audit-evidence"
+    proposed: true
+    proposed_note: "Cites guarantee 1 (Proposed, rests on the mode) and the draft code mgmt.not-ready.audit-evidence-not-reviewed."
     purpose: "Record that the Standards steward has reviewed the gathered evidence, so that it may be handed to the certification body."
     kind: command
     when_to_use: >-
@@ -92,6 +99,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/certification-and-external-audits/hand-over-audit"
+    proposed: true
+    proposed_note: "Open (contract open question 5: who signs); cites precondition 3 and guarantees 1 and 2 (Proposed) and three draft codes."
     purpose: "Hand an audit, with its reviewed evidence, to the certification body engaged for the certification."
     kind: command
     when_to_use: >-
@@ -132,6 +141,8 @@ operations:
     open_note: "The body is bought in Procurement (Shared Operations 7). Standards deals with the body, not Compliance (Risk & Compliance 9). Who signs the engagement is open (contract open question 5)."
 
   - id: "mgmt:operation/certification-and-external-audits/record-audit-outcome"
+    proposed: true
+    proposed_note: "Open: whether a finding may name a person; cites the draft code mgmt.provider-unavailable.certification-body-not-delivering."
     purpose: "Record the certification body's outcome of an audit, and its findings, as coming from the body."
     kind: command
     when_to_use: >-
@@ -166,6 +177,8 @@ operations:
     open_note: "Findings, a refusal and a loss go to Compliance as shortfalls on the context-map row from Standards (Shared Operations 3; Risk & Compliance 9; contract open question 4). Still open: whether a finding may name a person."
 
   - id: "mgmt:operation/certification-and-external-audits/read-certification-status"
+    proposed: true
+    proposed_note: "Open: who receives the status outside Standards (a Proposed part of the output row); mgmt.not-found.certification-not-found is draft."
     purpose: "Tell which certifications stand as gained or kept on a certification body's outcome, and which audits are handed over and waiting."
     kind: query
     when_to_use: >-

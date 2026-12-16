@@ -1,4 +1,6 @@
-# Tool design for the capability "Non-payment service stop" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/non-payment-service-stop, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # resumed only on payment; the Product Team sees the status and does not act.
 
 id: "mgmt:tools/operations/non-payment-service-stop"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/non-payment-service-stop"
 contract: "mgmt:catalog/contract/non-payment-service-stop"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/non-payment-service-stop/record-service-stop"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.what-a-stop-withholds is draft; what a stop withholds is open."
     purpose: "Stop a customer's service when a failed payment is still unpaid after follow-up, and publish the status for the Product Team."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "The route and the division with the Product Team are settled (Finance & Investor Relations 5). What a stop withholds is open."
 
   - id: "mgmt:operation/non-payment-service-stop/record-service-resumption"
+    proposed: true
+    proposed_note: "The 4-hour figure (P-33) still needs evidence, so the operation stays open."
     purpose: "Resume a stopped customer's service once the overdue fee is collected, and publish the status for the Product Team."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Route settled (Finance & Investor Relations 5) and pending resumption settled (6). The set time before an incident is 4 hours after the payment is confirmed (The Board, P-33, third open register, draft, needs evidence). Fourth open register, pt4-058 (b): the product's billing integration holds the guarantee to apply at once and report back; Revenue collection & billing operations counts the 4 hours and raises the incident; the Product Team's Incident response carries no P-33 wording."
 
   - id: "mgmt:operation/non-payment-service-stop/issue-customer-notice"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.non-payment-notice-not-defined is draft; the resumption notice's content is not set."
     purpose: "Tell the customer, mostly in-app, that service has stopped or resumed for non-payment."
     kind: command
     when_to_use: >-
@@ -142,6 +151,8 @@ operations:
     open_note: "The stop notice's content and channels are set by The Board's P-08 (fifth open register, 11 December 2026, draft): one fixed list of facts, in-app and by email. The resumption notice's content is still open (contract open question 4), so mgmt.undecided.non-payment-notice-not-defined stays for it only. Whether a state's law asks for more is not checked (E-03 parked)."
 
   - id: "mgmt:operation/non-payment-service-stop/read-stopped-service-status"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.stopped-service-status-not-found is draft, on a proposed error row."
     purpose: "Read whether a customer's service is stopped or has been resumed for non-payment."
     kind: query
     when_to_use: >-
@@ -175,6 +186,8 @@ operations:
     open_note: "The status includes 'paid, resumption pending', which AI may answer from (Finance & Investor Relations 6). Whether Customer success & accounts reads the status here as well as Customer support is open (cross-domain contract open question 1)."
 
   - id: "mgmt:operation/non-payment-service-stop/record-subscription-end"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.stopped-service-status-not-found is draft; the 90-day figure (P-34) needs evidence."
     purpose: "Record that a subscription stopped for non-payment past the set period has ended, and pass it to the Product Team for off-boarding."
     kind: command
     when_to_use: >-
@@ -207,6 +220,8 @@ operations:
     open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 6). The period is 90 days after the stop, with in-app and email reminders at 30 and 60 days (The Board, P-34, third open register, draft, needs evidence), sent by issue-stopped-subscription-reminder (fourth open register, mgmt4-004). The Product Team's record-subscription-end cites P-34 by reference (pt4-048, option C). The end reaches the Product Team through the off-boarding on row 112, widened (fifth open register, pt5-063)."
 
   - id: "mgmt:operation/non-payment-service-stop/issue-stopped-subscription-reminder"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in part in the contract, its only code is draft, and state law is not checked (E-03 parked)."
     purpose: "Remind the customer, in-app and by email, 30 and 60 days after a stop for non-payment, that the subscription is still stopped and ends 90 days after the stop unless the overdue fee is paid."
     kind: command
     when_to_use: >-

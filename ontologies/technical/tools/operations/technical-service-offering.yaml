@@ -1,13 +1,16 @@
-# Tool design for the capability "Technical service offering". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/technical-service-offering, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: mgmt:journey/service-agreement-lifecycle, stage 2, and the capability contract only.
 id: "tech:tools/operations/technical-service-offering"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/technical-service-offering"
 contract: "tech:catalog/contract/technical-service-offering"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/technical-service-offering/propose-offering-description"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; contract open questions 1 and 2; two draft undecided codes."
     purpose: "Draft a description of a Technical Team service from what the team offers and put it to the Innovation disseminator for approval."
     kind: command
     when_to_use: >-
@@ -88,6 +93,8 @@ operations:
     open_note: "Contract open questions 1 and 2: what a description holds, and where proposed service levels are drafted."
 
   - id: "tech:operation/technical-service-offering/approve-offering-description"
+    proposed: true
+    proposed_note: "Whether the catalog lists Technical Team services is open and neither row has a contract between domains (contract open questions 3 and 5); two draft codes."
     purpose: "Approve a drafted offering description, so that it passes to Service catalog & service levels and to Shared services management."
     kind: command
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "Contract open questions 3 and 5: whether the catalog lists Technical Team services, and no cross-domain contract for either row."
 
   - id: "tech:operation/technical-service-offering/decline-offering-description"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; what follows a decline at a renewal is open (contract open question 4); its code is draft."
     purpose: "Decline a drafted offering description, so that it is not passed on."
     kind: command
     when_to_use: >-
@@ -175,6 +184,8 @@ operations:
     open_note: "Contract open question 4: what follows a decline when a renewal is falling due."
 
   - id: "tech:operation/technical-service-offering/read-offering-description"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; its code is draft."
     purpose: "Find the approved description of a Technical Team service."
     kind: query
     when_to_use: >-

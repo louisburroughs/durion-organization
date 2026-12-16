@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/legal-hold-requests, for bss:journey/legal-hold, stage 1.
 #
 # Kept visible: a need raised by Disputes & claims or Compliance is not a command here.
@@ -6,9 +8,10 @@
 # capability makes the Legal domain's own requests only.
 
 id: "bss:tools/operations/legal-hold-requests"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/legal-hold-requester
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/legal-hold-requests"
 contract: "bss:catalog/contract/legal-hold-requests"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/legal-hold-requests/hand-over-hold-scope-question"
+    proposed: true
+    proposed_note: "Three draft codes; where records are held has no row (contract open question 3)."
     purpose: "Put to the third-party expert service the question of which records, systems and people a hold for a matter must cover."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "What may go to the service when a matter identifies a person is open (contract open question 4); how the requester learns where records are held is open (3)."
 
   - id: "bss:operation/legal-hold-requests/record-hold-scope-advice"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; what counts as urgent is open."
     purpose: "Record the outside service's view of what a hold must cover."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "An urgent hold may be requested without the service's view and confirmed after (Data Management & Security 13); the view recorded later confirms or corrects it. What counts as urgent is open (contract open question 5)."
 
   - id: "bss:operation/legal-hold-requests/propose-hold-request"
+    proposed: true
+    proposed_note: "What a request must contain is open (draft code bss.undecided.legal-hold-request-content)."
     purpose: "Draft the Legal domain's legal hold request from the outside service's view."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "What a request must contain, and what it may record about a person, is open (contract open question 1)."
 
   - id: "bss:operation/legal-hold-requests/approve-hold-request"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; draft code bss.declined.hold-request-not-approved."
     purpose: "Approve a drafted legal hold request so that it goes directly to Records management & retention."
     kind: command
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
     open_note: "Whether anything comes back once the hold is placed is open (contract open question 6)."
 
   - id: "bss:operation/legal-hold-requests/request-hold-lifting"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; two draft codes."
     purpose: "Ask Records management & retention to lift a hold the Legal domain requested, once the matter has ended."
     kind: command
     when_to_use: >-
@@ -248,6 +261,8 @@ operations:
     open_note: "The row carries a request to lift, by the requester that placed the hold (Data Management & Security 13; open register bss-048)."
 
   - id: "bss:operation/legal-hold-requests/list-hold-requests"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; draft code bss.not-found.no-legal-hold-recorded."
     purpose: "List the Legal domain's legal hold requests and requests to lift, with the view and approval behind each."
     kind: query
     when_to_use: >-

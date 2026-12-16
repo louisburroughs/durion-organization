@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/analytics-data-use-guidance.
 
 id: "bss:tools/operations/analytics-data-use-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/analytics-data-use-guidance"
 contract: "bss:catalog/contract/analytics-data-use-guidance"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/analytics-data-use-guidance/read-data-use-guidance"
+    proposed: true
+    proposed_note: "Two draft codes and the *Proposed* route of the output row; the states and provinces in scope and the route to teams are open (contract open questions 1 and 4)."
     purpose: "Answer a team's question on using business data in its own analysis from approved guidance and the published requirements."
     kind: query
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The default is decided: de-identified data, and identifiable customer data only where the contract and the applicable state or provincial law allow (Marketing & Analytics Enablement 11). Which states or provinces apply is not recorded (contract open question 1); whether the row 'analytics methods, training' carries this guidance to teams is open (open question 4)."
 
   - id: "bss:operation/analytics-data-use-guidance/propose-data-use-guidance"
+    proposed: true
+    proposed_note: "Guarantees 2 and 5 and the draft output row are *Proposed*, and two undecided codes are draft (contract open question 5)."
     purpose: "Draft new, revised or privacy-sensitive data-use guidance, or the data-use check of a draft analytics method, for approval."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "What holds between a requirement change and the revised guidance is open (contract open question 5). The method check as a condition of publication is decided (Marketing & Analytics Enablement 1)."
 
   - id: "bss:operation/analytics-data-use-guidance/approve-data-use-guidance"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2 and 5 are *Proposed*, and the decline code is draft."
     purpose: "Approve drafted data-use guidance so that it is issued to teams."
     kind: command
     when_to_use: >-

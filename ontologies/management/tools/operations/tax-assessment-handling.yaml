@@ -1,4 +1,6 @@
-# Tool design for the capability "Tax assessment handling" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/tax-assessment-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # until a person has approved it; a legal hold is asked for through Compliance only.
 
 id: "mgmt:tools/operations/tax-assessment-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/tax-assessment-handling"
 contract: "mgmt:catalog/contract/tax-assessment-handling"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/tax-assessment-handling/propose-assessment-supply"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.routine-notice-or-inquiry (contract open questions 1 and 7)."
     purpose: "Assemble the facts and records asked for in a tax assessment, enquiry or audit, and any need for a legal hold, for the accountable role holder's approval."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "How the opening of the matter and what is asked for reach Tax & statutory filings, and what personal data a supply may hold, are open (contract open questions 1 and 7)."
 
   - id: "mgmt:operation/tax-assessment-handling/approve-assessment-supply"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-found.tax-assessment-supply-not-found."
     purpose: "Approve the facts and records assembled, or the need for a legal hold, to go to Compliance."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "Whether more than the accountable role holder's approval is needed is open (entry open question 7)."
 
   - id: "mgmt:operation/tax-assessment-handling/decline-assessment-supply"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.declined.tax-facts-and-records-not-approved."
     purpose: "Decline the facts and records assembled, or the need for a legal hold."
     kind: command
     when_to_use: >-
@@ -171,6 +180,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/tax-assessment-handling/hand-over-facts-and-records"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.personal-data-in-tax-records-supply (contract open questions 4 and 7)."
     purpose: "Supply the approved facts and records for the tax matter to Compliance."
     kind: command
     when_to_use: >-
@@ -211,6 +222,8 @@ operations:
     open_note: "What personal data a supply may hold, and the route of a contested assessment, are open (contract open questions 4 and 7)."
 
   - id: "mgmt:operation/tax-assessment-handling/hand-over-legal-hold-need"
+    proposed: true
+    proposed_note: "What the need for a legal hold must state is open (contract open question 5), and the operation's error row for an unapproved need is proposed in the contract."
     purpose: "Make the need for a legal hold on the records concerned known to Compliance."
     kind: command
     when_to_use: >-
@@ -249,6 +262,8 @@ operations:
     open_note: "What the need must state, and who asks for the hold's release, are open (contract open question 5). The personal-data flag is a precaution."
 
   - id: "mgmt:operation/tax-assessment-handling/read-assessment-supply"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-found.tax-assessment-supply-not-found."
     purpose: "Read what has been assembled, approved and supplied for a tax matter, and whether the need for a legal hold was made known."
     kind: query
     when_to_use: >-
@@ -289,6 +304,8 @@ events:
     counterpart: "mgmt:subdomain/compliance"
     operation: "mgmt:operation/tax-assessment-handling/hand-over-facts-and-records"
   - id: "mgmt:event/tax-assessment-handling/need-for-a-legal-hold"
+    proposed: true
+    proposed_note: "The contract row The need for a legal hold is proposed in part: what the need must state is open."
     direction: emits
     fact: "The need for a legal hold"
     personal_data: true

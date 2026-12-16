@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/applicant-record-keeping.
 
 id: "bss:tools/operations/applicant-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/applicant-record-keeping"
 contract: "bss:catalog/contract/applicant-record-keeping"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/applicant-record-keeping/record-screening-step"
+    proposed: true
+    proposed_note: "Open: the input \"Privacy requirements for candidate data\" is Proposed in the contract, and it cites two draft codes (no-applicant-record-held, candidate-privacy-requirements)."
     purpose: "Add to a screened role's applicant record what was received or done and what came of it."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "What the record contains is open (contract open question 5) and the privacy requirements are not written (2). The selected person's record goes to Human Resources on the team's hand-over notice (guarantee 8); the receiving subdomain (Talent acquisition) is to be confirmed and no cross-domain contract or event carries the notice or the record yet (1)."
 
   - id: "bss:operation/applicant-record-keeping/read-applicant-record"
+    proposed: true
+    proposed_note: "Guarantee 4, the output \"Sight of the record for its own role\" and the input \"Access rules for applicant records\" are Proposed in the contract; three draft codes."
     purpose: "Show the applicant record of one screened role to the team that asked for the screening, or to the role that keeps it."
     kind: query
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Who may see the record besides the requesting team for its own role is open (entry, open question 8)."
 
   - id: "bss:operation/applicant-record-keeping/list-applicant-records"
+    proposed: true
+    proposed_note: "The input \"Access rules for applicant records\" is Proposed in the contract; two draft codes."
     purpose: "List which screened roles have an applicant record held in Candidate screening support, without showing their content."
     kind: query
     when_to_use: >-

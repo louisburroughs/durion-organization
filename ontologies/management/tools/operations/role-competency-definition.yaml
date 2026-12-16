@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/role-competency-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/role-competency-definition"
 contract: "mgmt:catalog/contract/role-competency-definition"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/role-competency-definition/read-role-competencies"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; draft code mgmt.not-ready.role-competencies-not-approved."
     purpose: "Read the approved competencies a published role requires."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Competencies are published with each role (steward survey Human Resources 12). No context-map row carries them to the other teams (contract open question 2)."
 
   - id: "mgmt:operation/role-competency-definition/check-need-against-published-roles"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; draft code mgmt.undecided.new-role-request."
     purpose: "Compare a described need for a role with the competencies of the published roles, to find whether an existing role fits."
     kind: query
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Guarantee 5 is open: how a need is matched is not decided (contract open question 3)."
 
   - id: "mgmt:operation/role-competency-definition/propose-role-competencies"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.new-role-request on a proposed error row."
     purpose: "Draft the competencies a role requires, for approval."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "The skills framework must fit the competencies and a team's request is decided by the Management Team (steward survey Human Resources 12). How fast a request is answered is open (contract open question 3)."
 
   - id: "mgmt:operation/role-competency-definition/approve-role-competencies"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; one draft code; contract open question 5 on who approves is open."
     purpose: "Approve drafted competencies so that they stand as the competencies of the role."
     kind: command
     when_to_use: >-

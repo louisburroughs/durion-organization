@@ -1,4 +1,6 @@
-# Tool design for the capability "Conduct and conflict-of-interest application". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/conduct-and-conflict-of-interest-application, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # or investigates a conduct complaint.
 
 id: "tech:tools/operations/conduct-and-conflict-of-interest-application"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/conduct-and-conflict-of-interest-application"
 contract: "tech:catalog/contract/conduct-and-conflict-of-interest-application"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule"
+    proposed: true
+    proposed_note: "Open: the content of the code and the rule is not recorded (contract open question 1)."
     purpose: "Read the code of conduct and the conflict-of-interest rule that Governance sets, as they have reached the team."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "The content of the code and the rule is not recorded (contract open question 1). The graph has no role for a member of the team, so only the Consensus facilitator is named as caller (entry, open question 9)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/record-interest-declaration"
+    proposed: true
+    proposed_note: "Open: what counts as an interest and where the record is held are not recorded (contract open questions 1 and 4)."
     purpose: "Record that a member has personally declared an interest in a matter the team is deciding."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "What follows a declaration is settled for every team until Governance's rule exists: the member stands aside (guarantee 8; Board answer 9; open register 2, tech2-012). What counts as an interest is not recorded (contract open question 1); where the record is held and who may see it is proposed only (open question 4)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/record-standing-aside"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-ready.too-few-members-to-decide; too few members outside a selection is open (contract open question 5)."
     purpose: "Record that a member who declared an interest has personally stood aside from the decision."
     kind: command
     when_to_use: >-

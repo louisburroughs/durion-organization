@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-needs-identification, for
 # bss:journey/new-member-onboarding (stage 3, its own needs stage since open register 2, bss2-001)
 # and tech:journey/first-tmlu-agreement (stage 1).
@@ -6,9 +8,10 @@
 # stores a need, a list of needs, a TMLU or anything that was said.
 
 id: "bss:tools/operations/tmlu-needs-identification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-needs-identification"
 contract: "bss:catalog/contract/tmlu-needs-identification"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-needs-identification/request-support"
+    proposed: true
+    proposed_note: "What intake may record is open (contract open question 1); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Ask Business Support to support a team in identifying the needs its members' TMLUs must cover."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "What intake may record is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 5, closed); the Business Support Team's own case is settled (steward survey, Coaching & Advice 6). Callers are candidate roles."
 
   - id: "bss:operation/tmlu-needs-identification/propose-needs-list-draft"
+    proposed: true
+    proposed_note: "Whether the list or a note of it would be a TMLU record is open (contract open question 3; draft code bss.undecided.tmlu-needs-list-held-outside-team)."
     purpose: "Offer the team structure, prompts and a draft list of needs, to use or leave."
     kind: command
     when_to_use: >-
@@ -101,6 +108,8 @@ operations:
     open_note: "What may be kept of the draft and of what was said is open (contract open question 3); what AI may be given is open (contract open question 8)."
 
   - id: "bss:operation/tmlu-needs-identification/record-support-ended"
+    proposed: true
+    proposed_note: "The output row \"That the support has ended\" is proposed and what the record may hold is open (contract open question 3)."
     purpose: "Record that the support for a team's needs identification has ended, as a fact about it and nothing of its content."
     kind: command
     when_to_use: >-
@@ -134,6 +143,8 @@ operations:
     open_note: "What the record of the support may hold, and whether it names a member, is open (contract open question 3)."
 
   - id: "bss:operation/tmlu-needs-identification/read-support-status"
+    proposed: true
+    proposed_note: "Its only output, \"That the support has ended\", is a proposed row of the contract."
     purpose: "See whether support a team asked for has been received, is under way or has ended."
     kind: query
     when_to_use: >-

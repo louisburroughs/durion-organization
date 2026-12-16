@@ -1,4 +1,6 @@
-# Tool design for the capability "Cost driver analysis". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 #
 # Written to the Technical Team's proposed template
 # (ontologies/_templates/tool-operations.yaml): a method, not an approved
@@ -9,9 +11,10 @@
 # only. The capability's other journeys were not examined.
 
 id: "bss:tools/operations/cost-driver-analysis"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/cost-driver-analysis"
 contract: "bss:catalog/contract/cost-driver-analysis"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/cost-driver-analysis/propose-cost-driver-analysis"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row Proposed cost driver analysis are Proposed in the contract, and its three codes are draft."
     purpose: "Finds and measures what drives a product's costs from the team books and actuals, as a proposal that nobody may rely on yet."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/cost-driver-analysis/approve-cost-driver-analysis"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row Record of the analysis are Proposed, and bss.declined.cost-driver-analysis-not-accepted is draft."
     purpose: "A person confirms the proposed cost driver analysis, and with that it is available to ground pricing, expense and budget advice."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Only the record of the analysis is open (contract open question 7). The analysis reaches the team in 'team P&L explained' (survey decision, Financial Advisory 3)."
 
   - id: "bss:operation/cost-driver-analysis/read-cost-driver-analysis"
+    proposed: true
+    proposed_note: "Cites guarantee 3, which is Proposed, and the draft codes bss.not-found.no-cost-driver-analysis-made and bss.not-ready.cost-driver-analysis-not-approved."
     purpose: "Reads the reviewed cost driver analysis of a product, to ground pricing, expense or budget advice."
     kind: query
     when_to_use: >-

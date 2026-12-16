@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: bss:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:
@@ -571,7 +571,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/budget-to-actuals-tracking/record-spend-divergence
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: May record that the team's spending diverges from its budget and pass that on to work planning; it revises no plan and changes no budget.
@@ -1656,16 +1656,6 @@ permissions:
   ai_agent: none
   description: Lets a person accept proposed expense advice so that it is given to the team as advice; it never approves or refuses the team's expense, and an AI agent cannot hold it.
   described: true
-- id: bss:permission/expense-advice/hand-over-team-budget
-  capability: bss:capability/expense-advice
-  kind: command
-  operations:
-  - bss:operation/expense-advice/hand-over-team-budget
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: Lets the holder pass a team's budget to Sourcing & purchasing advice so that sourcing advice works within it; open until it is decided what is passed on and on whose say.
-  described: true
 - id: bss:permission/expense-advice/list-expense-advice
   capability: bss:capability/expense-advice
   kind: query
@@ -2041,7 +2031,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/ip-recording/record-ip-asset
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: unattended
   description: Lets the holder, or an AI agent acting for the IP recorder with no person present, record an asset that may be Durion intellectual property with its origin, for the IP recorder's review afterwards. It assigns nothing and decides no ownership.
@@ -2051,7 +2041,7 @@ permissions:
   kind: query
   operations:
   - bss:operation/ip-recording/check-ip-asset-origin
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: unattended
   description: Lets the holder see which material in an asset's origin is of third-party origin, from contract IP clauses, licence clearance records and the licences of a team's reference material. It changes nothing.
@@ -2091,7 +2081,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: with_person
   description: Send the third-party legal expert service an instruction to prepare an application to register one of Durion's recorded IP assets.
@@ -2401,7 +2391,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/legal-hold-requests/request-hold-lifting
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: with_person
   description: Ask Records management & retention to lift a hold the Legal domain requested, once the matter has ended.
@@ -2971,7 +2961,7 @@ permissions:
   kind: command
   operations:
   - bss:operation/off-boarding-process-development/record-off-boarding-feedback
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Lets the holder record what a team that carried out an off-boarding says about how the process works, without anything that identifies a customer or a person.

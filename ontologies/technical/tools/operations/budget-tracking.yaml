@@ -1,4 +1,6 @@
-# Tool design for the capability "Budget tracking" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/budget-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # What counts as a variance is not set; no operation applies an assumed measure.
 
 id: "tech:tools/operations/budget-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/budget-tracking"
 contract: "tech:catalog/contract/budget-tracking"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/budget-tracking/record-spend-against-budget"
+    proposed: true
+    proposed_note: "The input rows for the spend report (in part) and the period are proposed in the contract; it cites the draft code mgmt.undecided.spend-reporting-period."
     purpose: "Set the Technical Team's reported spend for a period against its operating budget and keep the resulting budget position."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: the period, the missing cross-domain contract, and what the report holds."
 
   - id: "tech:operation/budget-tracking/read-budget-position"
+    proposed: true
+    proposed_note: "It cites mgmt.not-found.spend-report-not-issued on a failure row the contract marks proposed."
     purpose: "Read the Technical Team's spending for a period compared with its operating budget, and what is left."
     kind: query
     when_to_use: >-
@@ -118,6 +125,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/budget-tracking/check-budget-variance"
+    proposed: true
+    proposed_note: "The input row \"What counts as a variance\" is proposed; it cites the draft code tech.undecided.budget-variance-not-defined."
     purpose: "Check whether the Technical Team's spending shows a variance from its operating budget."
     kind: query
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: "Contract open question 1: what counts as a variance, who is told and when, is not set."
 
   - id: "tech:operation/budget-tracking/propose-plan-adjustment"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in the contract; it cites the draft code tech.undecided.budget-variance-not-defined."
     purpose: "Put an adjustment of the team's plans, prepared after a variance, to the team's members for agreement by consensus."
     kind: command
     when_to_use: >-

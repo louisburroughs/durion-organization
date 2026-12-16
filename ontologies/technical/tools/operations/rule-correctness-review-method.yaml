@@ -1,4 +1,6 @@
-# Tool design for the capability "Rule correctness review method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/rule-correctness-review-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # touches personal data.
 
 id: "tech:tools/operations/rule-correctness-review-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/rule-correctness-review-method"
 contract: "tech:catalog/contract/rule-correctness-review-method"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/rule-correctness-review-method/propose-method"
+    proposed: true
+    proposed_note: "Two inputs are proposed rows, the draft code tech.undecided.correctness-case-sharing-not-defined is cited, and contract open questions 5 and 6 are open."
     purpose: "Draft a new or revised version of the method for checking that a rule is right, with what it changes and why."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open questions 5 and 6: shared cases, and the agent side. Questions 1 and 2 (selection criteria and where an outcome is recorded) are closed by the third open register, 10 December 2026 (P-61)."
 
   - id: "tech:operation/rule-correctness-review-method/publish-method"
+    proposed: true
+    proposed_note: "Two draft codes sit on proposed error rows, and telling teams of a change is open (contract open question 4)."
     purpose: "Set a drafted version as the method for checking that a rule is right and make it available to Product Teams."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "Contract open question 4: telling teams that the method changed has no capability."
 
   - id: "tech:operation/rule-correctness-review-method/decline-method"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.rule-correctness-review-method-draft-not-found sits on a proposed error row."
     purpose: "Decline a drafted version, so that the last set version stays the method."
     kind: command
     when_to_use: >-
@@ -187,6 +196,8 @@ operations:
 
 events:
   - id: "tech:event/rule-correctness-review-method/method-set"
+    proposed: true
+    proposed_note: "In the contract between domains the row that carries the fact is proposed in its kind of fact (the method's content is a proposed outline)."
     direction: emits
     fact: "A version of the method for checking that a rule is right"
     personal_data: false

@@ -1,4 +1,6 @@
-# Tool design for the capability "Decision input to standards" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/decision-input-to-standards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # input waits on. No operation proposes a standard, binds a team or changes a recorded decision.
 
 id: "tech:tools/operations/decision-input-to-standards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/decision-input-to-standards"
 contract: "tech:catalog/contract/decision-input-to-standards"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/decision-input-to-standards/issue-decision-input"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 3 and the input on what makes a decision recurring or significant are Proposed, and one code is draft."
     purpose: "Pass recorded architecture decisions flagged as recurring or significant to Technical standards as input for drafting."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 4: the flagging criterion, how a Product Team shares its records, and what follows a review that finds input wrong. Whose records are read is decided (Architecture & Standards 2)."
 
   - id: "tech:operation/decision-input-to-standards/list-decision-input"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and tech.not-found.decision-input-not-found is draft."
     purpose: "List the input to standards passed on, with what was passed on since the last review."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/decision-input-to-standards/read-decision-input"
+    proposed: true
+    proposed_note: "tech.not-found.decision-input-not-found is draft."
     purpose: "Read one input to standards and the recorded decisions it rests on."
     kind: query
     when_to_use: >-

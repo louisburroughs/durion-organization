@@ -1,4 +1,6 @@
-# Tool design for the capability "Support issue pattern capture". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-issue-pattern-capture, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Catalog stewardship & change control while no context-map row carries it.
 
 id: "pt:tools/operations/support-issue-pattern-capture"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-issue-pattern-capture"
 contract: "pt:catalog/contract/support-issue-pattern-capture"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/support-issue-pattern-capture/record-pattern"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are proposed and both codes are draft (contract open questions 2 to 5)."
     purpose: "Record a question or complaint that recurs across customer support requests as a support issue pattern, marking a question support could not answer from the approved catalog."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "The form of patterns, whether they may name a person, what counts as recurring and the reviewing role are open (contract open questions 2 to 5)."
 
   - id: "pt:operation/support-issue-pattern-capture/list-patterns"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-issue-pattern-not-found is draft and whether a pattern may name a person is open (contract open question 2)."
     purpose: "List the recorded support issue patterns, by question, complaint or period."
     kind: query
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Whether a pattern may name a person is open (contract open question 2)."
 
   - id: "pt:operation/support-issue-pattern-capture/list-unanswered-questions"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed and two codes are draft."
     purpose: "List the recurring questions support could not answer from the approved catalog, for competency testing before a release."
     kind: query
     when_to_use: >-
@@ -145,6 +154,8 @@ operations:
   # Settled name report-suspected-catalog-error; written with the verb issue because the tool check
   # accepts no verb report (Proposal, to be confirmed).
   - id: "pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-issue-pattern-not-found is draft, no reviewing role is recorded and the verb in its id is still to be confirmed."
     purpose: "Send a suspected catalog error seen in recurring support questions or complaints, de-identified, to Catalog stewardship & change control, so that the approved entry it concerns is selected for a rule correctness review."
     kind: command
     when_to_use: >-

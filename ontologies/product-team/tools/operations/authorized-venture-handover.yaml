@@ -1,4 +1,6 @@
-# Tool design for the capability "Authorized venture handover". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/authorized-venture-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a team, moves a member, commits funding or assigns intellectual property.
 
 id: "pt:tools/operations/authorized-venture-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/authorized-venture-handover"
 contract: "pt:catalog/contract/authorized-venture-handover"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/authorized-venture-handover/propose-venture-handover-material"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 4); guarantee 5 is proposed in part; two draft codes, one of them pt.undecided.proposing-member-joining-venture."
     purpose: "Put together what passes with an authorized venture: the proposal, the drafted ontology and what the proposing team learned."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     open_note: "Contract open questions 1 and 4: members joining the venture; what the team's findings hold."
 
   - id: "pt:operation/authorized-venture-handover/hand-over-authorized-venture"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 5): the receiver is open; guarantee 5 is proposed in part; three draft codes."
     purpose: "Pass the venture material to whoever takes up the authorized venture."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: who the receiver is when it is not a new Product Team; no context-map row carries the hand-over, so the receiving subdomain is open; whether the receiver acknowledges it."
 
   - id: "pt:operation/authorized-venture-handover/read-venture-handover"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.venture-handover-not-found."
     purpose: "Read whether an authorized venture has been handed over and what passed with it."
     kind: query
     when_to_use: >-

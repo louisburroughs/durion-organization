@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/goal-and-measure-setting-methods.
 
 id: "bss:tools/operations/goal-and-measure-setting-methods"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/goal-and-measure-setting-methods"
 contract: "bss:catalog/contract/goal-and-measure-setting-methods"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/goal-and-measure-setting-methods/propose-method"
+    proposed: true
+    proposed_note: "Guarantee 4 and the output row are *Proposed*; which capability marks the method at the review is open (contract open question 2)."
     purpose: "Prepare a new or revised goal and measure-setting method for approval."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "Revision is a new release through this operation and retirement an approved mark at the scheduled review (contract guarantee 5 and open question 3, settled; Marketing & Analytics Enablement 4; bss.undecided.method-revision-or-retirement retired). Which capability marks this method at the review is open (contract open question 2)."
 
   - id: "bss:operation/goal-and-measure-setting-methods/approve-method"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 4 are *Proposed*, the decline code is draft, and publication through the library is open (contract open question 2)."
     purpose: "Approve a proposed goal and measure-setting method so that it is the method teams pick up."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "Whether the approved method is then published through the Analytics method library is open (contract open question 2). Management's use sits in Strategy (decided, open register mgmt-086)."
 
   - id: "bss:operation/goal-and-measure-setting-methods/read-method"
+    proposed: true
+    proposed_note: "Guarantee 4 is *Proposed*, the not-approved code is draft, and which Product Team subdomains the method reaches is open (contract open question 6)."
     purpose: "Pick up the approved goal and measure-setting method."
     kind: query
     when_to_use: >-

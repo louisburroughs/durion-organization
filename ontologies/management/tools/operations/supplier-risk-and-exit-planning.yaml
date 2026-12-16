@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/supplier-risk-and-exit-planning.
 # Scope: assessing the risk of losing a vendor the corporation or every product depends on, and
 # preparing how Durion would leave or replace it (journey mgmt:journey/shared-vendor-contracting, stage 2).
 id: "mgmt:tools/operations/supplier-risk-and-exit-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/supplier-risk-and-exit-planning"
 contract: "mgmt:catalog/contract/supplier-risk-and-exit-planning"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-supplier-risk-assessment"
+    proposed: true
+    proposed_note: "Guarantee 3 and the input row \"What depends on the vendor\" are Proposed; three undecided codes are draft."
     purpose: "Prepare an assessment of the risk of losing a vendor the corporation or every product depends on, for the Corporate buyer to accept."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "What the risk is measured against and which vendors count as depended on are open (entry open questions 3 and 4). The output named 'The accepted supplier risk assessment' is only prepared until approve-assessment-or-plan."
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-exit-plan"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The need for replacement vendors to be evaluated\" are Proposed; three undecided codes are draft."
     purpose: "Prepare how Durion would leave or replace a vendor, for the Corporate buyer to accept."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "What an exit plan must hold, whether it covers the return of Durion's data, and how a need for replacement vendors reaches the Technical Team are open (contract open questions 3 and 5; entry open questions 4 and 9)."
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/approve-assessment-or-plan"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.not-found.supplier-risk-position-not-found is draft; the approver, the CTO's agreement and the appetite are decided (Shared Operations 5)."
     purpose: "Accept a prepared supplier risk assessment or exit plan, so that it stands for the vendor."
     kind: command
     when_to_use: >-
@@ -187,6 +196,8 @@ operations:
     open_note: "The CTO's agreement and the appetite are settled (Shared Operations 5). The accepted assessment reaches Enterprise risk, and the appetite reaches Procurement, on the row Enterprise risk and Procurement (mgmt-071; contract open questions 2 and 3)."
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/decline-assessment-or-plan"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The declined assessment or plan\" are Proposed; three codes are draft."
     purpose: "Decline a prepared supplier risk assessment or exit plan, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -275,6 +286,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/read-supplier-risk-position"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and two codes are draft, on Proposed error rows."
     purpose: "Tell what supplier risk assessment and exit plan stand as accepted for a vendor, or what they are waiting for."
     kind: query
     when_to_use: >-

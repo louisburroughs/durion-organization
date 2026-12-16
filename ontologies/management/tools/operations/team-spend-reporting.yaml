@@ -1,4 +1,6 @@
-# Tool design for the capability "Team spend reporting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-spend-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # here approves, refuses or changes a team's budget or spending, or changes the books.
 
 id: "mgmt:tools/operations/team-spend-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-spend-reporting"
 contract: "mgmt:catalog/contract/team-spend-reporting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-spend-reporting/issue-spend-report"
+    proposed: true
+    proposed_note: "Part of precondition 3 and guarantee 9 are proposed; draft code mgmt.undecided.spend-reporting-period (contract open question 3)."
     purpose: "Issue a team's spend report: its supplier, expense and company-card spend for the period covered, set against its budget, from the team's books, to the team only (the team shares it with Financial Advisory when it requests advice; conflict 5)."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "Contract open questions 3, 5 and 6: the schedule and the period, whether the minimum personal data ever names a person, and the Management Team's own report (no context-map row) are not decided. Supplier spend is decided (Finance & Investor Relations 1). There is no copy to Financial Advisory: the team shares the report with it when it requests advice (conflict 5). The team's budget is read from the books, where it is registered once (conflict 6)."
 
   - id: "mgmt:operation/team-spend-reporting/read-spend-report"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.spend-reporting-period; the period is open (contract open question 3)."
     purpose: "Read a team's issued spend report."
     kind: query
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
 
 events:
   - id: "mgmt:event/team-spend-reporting/spend-report"
+    proposed: true
+    proposed_note: "The contract row The spend report is proposed in its when-available cell: the schedule and the period are open."
     direction: emits
     fact: "A Product Team's supplier, expense and company-card spend for the period covered, set against its budget, as information"
     personal_data: true

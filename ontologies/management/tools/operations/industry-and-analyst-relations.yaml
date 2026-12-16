@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/industry-and-analyst-relations"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/industry-and-analyst-relations"
 contract: "mgmt:catalog/contract/industry-and-analyst-relations"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/industry-and-analyst-relations/record-relationship"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed in part and the code mgmt.undecided.industry-group-participation-decision is draft."
     purpose: "Record a relationship with an industry analyst, or the corporation's participation in a trade or industry group."
     kind: command
     when_to_use: >-
@@ -49,6 +54,8 @@ operations:
     open_note: "Who decides to join or leave a trade or industry group, and what membership may commit the corporation to, is not recorded (entry open question 4)."
 
   - id: "mgmt:operation/industry-and-analyst-relations/propose-briefing"
+    proposed: true
+    proposed_note: "Guarantee 3 and the Outputs row \"The prepared briefing\" are Proposed in part (the AI help)."
     purpose: "Prepare a briefing for industry analysts or an industry group, to take through the disclosure gate."
     kind: command
     when_to_use: >-
@@ -84,6 +91,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/industry-and-analyst-relations/publish-briefing"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed in part and two codes are draft; no row carries a briefing out."
     purpose: "Give analysts or an industry group a briefing that has passed the disclosure gate, and record it."
     kind: command
     when_to_use: >-
@@ -126,6 +135,8 @@ operations:
     open_note: "No context-map row carries a briefing out to analysts (entry open question 3). A briefing a person gives needs nothing beyond the gate (Strategy & Governance 10)."
 
   - id: "mgmt:operation/industry-and-analyst-relations/withdraw-briefing"
+    proposed: true
+    proposed_note: "It uses the row \"The prepared briefing\", which the contract marks Proposed in part (prepared with AI help)."
     purpose: "Withhold a prepared briefing with reasons, and record that it was not given."
     kind: command
     when_to_use: >-
@@ -156,6 +167,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/industry-and-analyst-relations/record-market-intelligence"
+    proposed: true
+    proposed_note: "Open: the licence terms are not known; the code mgmt.undecided.market-material-licence-terms is draft."
     purpose: "Record what analysts and associations tell Durion, in Durion's terms, as market intelligence for Strategy."
     kind: command
     when_to_use: >-
@@ -189,6 +202,8 @@ operations:
     open_note: "Licence terms of analyst and association material are not known (entry open question 7)."
 
   - id: "mgmt:operation/industry-and-analyst-relations/list-relationships"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.industry-relationship-not-found is draft; what a record holds is open."
     purpose: "List the relationships, participations and briefings given."
     kind: query
     when_to_use: >-

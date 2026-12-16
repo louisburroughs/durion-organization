@@ -1,4 +1,6 @@
-# Tool design for the capability "Supplier invoice processing" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/supplier-invoice-processing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # an assumed tolerance; matching places no order and pays nobody.
 
 id: "mgmt:tools/operations/supplier-invoice-processing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/supplier-invoice-processing"
 contract: "mgmt:catalog/contract/supplier-invoice-processing"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/supplier-invoice-processing/record-supplier-invoice"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.supplier-invoice-received-twice; the output What became of the invoice is a proposed shape."
     purpose: "Record that a supplier's invoice has been received, with what it asks to be paid and for what."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "Whether an invoice may also arrive through the Corporate buyer, and a repeated invoice, are open (entry open questions 7 and 8)."
 
   - id: "mgmt:operation/supplier-invoice-processing/record-invoice-match"
+    proposed: true
+    proposed_note: "Guarantees 3, 6 and 7 are proposed; draft code mgmt.undecided.invoice-match-tolerance-not-defined (contract open questions 1 and 4)."
     purpose: "Match a received invoice to the purchase it belongs to and record the result: a matched invoice, or an invoice that reaches a person."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "What counts as a match and the tolerances are open (contract open question 1), as is the matching of a team's purchases (open question 4). Receipt is settled: the requester confirms it before payment (Shared Operations 9), so a matched invoice without that confirmation returns mgmt.not-ready.receipt-not-confirmed."
 
   - id: "mgmt:operation/supplier-invoice-processing/list-unmatched-invoices"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft code mgmt.undecided.mismatched-invoice-resolution."
     purpose: "List the invoices that could not be matched and have reached a person."
     kind: query
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "No operation resolves a mismatch: contract open question 2."
 
   - id: "mgmt:operation/supplier-invoice-processing/check-invoice-match"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.supplier-invoice-not-found; the output is a proposed shape (contract open question 6)."
     purpose: "Check what has become of a supplier's invoice: received, matched or with a person."
     kind: query
     when_to_use: >-
@@ -180,6 +191,8 @@ operations:
 
 events:
   - id: "mgmt:event/corporate-purchasing/purchase-passed-for-payment"
+    proposed: true
+    proposed_note: "The contract row The purchase for payment is proposed in part: what else it must carry is open."
     direction: consumes
     fact: "The purchase for payment"
     personal_data: false

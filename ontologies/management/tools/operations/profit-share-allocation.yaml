@@ -1,4 +1,6 @@
-# Tool design for the capability "Profit-share allocation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/profit-share-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # AI-assisted) changes nothing and has no operation.
 
 id: "mgmt:tools/operations/profit-share-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/profit-share-allocation"
 contract: "mgmt:catalog/contract/profit-share-allocation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/profit-share-allocation/read-allocation-status"
+    proposed: true
+    proposed_note: "Its only output is the contract's fourth Outputs row, which is proposed."
     purpose: "Read whether the Management Team's profit-share allocation for a period is not decided, awaiting the board, approved or not approved."
     kind: query
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/profit-share-allocation/record-allocation-decision"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 4); both output rows are proposed and three undecided codes are draft."
     purpose: "Record how the Management Team has decided by consensus to allocate its share, and put the allocation forward for the board's approval."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake (parked as open, second open register, Confirmation 19). A stake of one or some members is declared and they stand aside in Decision conflict handling (Team Management 10; contract guarantee 11); mgmt.undecided.personal-stake-in-decision is raised here only when every member has a stake."
 
   - id: "mgmt:operation/profit-share-allocation/record-board-decision"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 6); the input's source and the output row are proposed and two codes are draft."
     purpose: "Record the board's decision on the allocation: approved or not approved."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "Contract open questions 2 and 6: the route to and from the board, and what the team may do after the board declines."
 
   - id: "mgmt:operation/profit-share-allocation/hand-over-approved-allocation"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 5); the output row for other uses is proposed and mgmt.undecided.profit-share-use-other-than-payments is draft."
     purpose: "Pass the bonuses of an approved allocation to Payroll & benefits to be paid, and the part for other uses on to be applied."
     kind: command
     when_to_use: >-

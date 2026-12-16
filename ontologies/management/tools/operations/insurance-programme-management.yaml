@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/insurance-programme-management.
 id: "mgmt:tools/operations/insurance-programme-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/insurance-programme-management"
 contract: "mgmt:catalog/contract/insurance-programme-management"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/insurance-programme-management/hand-over-claim-notification"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are proposed; four draft codes; when and how the insurer is notified is open (contract open questions 4, 6 and 7)."
     purpose: "Hand over the notification of a claim made against the corporation for the insurer, by the Enterprise risk officer's decision, and record it."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "When and how an insurer must be notified, whether a broker stands in between, and what personal data may pass are open (contract open questions 4, 6 and 7)."
 
   - id: "mgmt:operation/insurance-programme-management/record-insurer-answer"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; two draft codes; the policy's consent terms are not recorded."
     purpose: "Record what the insurer answers on a notified claim and make it known to the Disputes and claims lead."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "What follows an answer that declines the claim is open (contract open question 5). Counsel and settlement on an insured claim follow the policy's consent terms, checked here (steward survey Risk & Compliance 14; contract guarantee 8), but the terms are not recorded (contract open question 1)."
 
   - id: "mgmt:operation/insurance-programme-management/record-coverage-in-force"
+    proposed: true
+    proposed_note: "Its only guarantee, 5, is proposed; draft code; who may bind cover is open (contract open question 3)."
     purpose: "Record the cover the corporation holds as it has been arranged with insurers."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "The contract covers claims in one journey; placing and renewing cover has no scenario, and who may bind cover is open (contract open questions 3 and 8)."
 
   - id: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
+    proposed: true
+    proposed_note: "How a changed or withdrawn condition is handed over is open (the proposed row of the contract between domains, its open question 3)."
     purpose: "Pass to Talent acquisition a condition of employment an insurer requires, with its source, for it to be kept and published with the other conditions of employment."
     kind: command
     when_to_use: >-
@@ -187,6 +198,8 @@ operations:
     open_note: "Confirmed as a command by The Board (second confirmation cycle, C-06 item 4, Q-031, 10 December 2026). How a changed or withdrawn condition is handed over is open, and no insurer's condition is recorded yet (cross-domain contract enterprise-risk-to-talent-acquisition-conditions-required, open questions 3 and 7)."
 
   - id: "mgmt:operation/insurance-programme-management/read-insurance-claim"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5, the only ones it cites, are proposed."
     purpose: "Read the coverage in force and where an insurance claim stands: notified or not, and what the insurer answered."
     kind: query
     when_to_use: >-
@@ -232,6 +245,8 @@ events:
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
   - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    proposed: true
+    proposed_note: "The contract rows \"The loss\" and \"The risk entry\" are proposed in part (the area of the loss, what the risk entry holds)."
     direction: consumes
     fact: "The loss and the risk entry from a fraud investigation; a loss that may be insured is also notice to Insurance programme management"
     personal_data: false

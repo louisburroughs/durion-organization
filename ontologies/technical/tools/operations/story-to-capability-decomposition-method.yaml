@@ -1,4 +1,6 @@
-# Tool design for the capability "Story-to-capability decomposition method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/story-to-capability-decomposition-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # capabilities, changes a team's catalog or makes the method binding on a team.
 
 id: "tech:tools/operations/story-to-capability-decomposition-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/story-to-capability-decomposition-method"
 contract: "tech:catalog/contract/story-to-capability-decomposition-method"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/story-to-capability-decomposition-method/propose-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 3 and the input \"Worked examples\" are proposed, a draft code is cited, and contract open questions 1 and 3 are open."
     purpose: "Draft a new or revised method and template for turning user stories into capabilities and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Worked examples' sources and existing products' stories are open (contract open questions 1 and 3)."
 
   - id: "tech:operation/story-to-capability-decomposition-method/approve-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed and the not-found code is a draft."
     purpose: "Approve a proposed revision, which then replaces the method approved before and is offered to the Product Teams."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/story-to-capability-decomposition-method/decline-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 2, the output \"A declined revision\" and both its codes are proposed in the contract."
     purpose: "Decline a proposed revision, with the reason; the method approved before stands."
     kind: command
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/story-to-capability-decomposition-method/read-approved-method"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.decomposition-method-not-found is cited and the receiving Product Team subdomain is open (entry open question 4)."
     purpose: "Give the approved method and templates for turning user stories into capabilities."
     kind: query
     when_to_use: >-

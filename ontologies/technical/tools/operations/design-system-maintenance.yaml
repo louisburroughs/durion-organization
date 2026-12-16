@@ -1,4 +1,6 @@
-# Tool design for the capability "Design system maintenance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/design-system-maintenance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # steward BEFORE it takes effect.
 
 id: "tech:tools/operations/design-system-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/design-system-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/design-system-maintenance"
 contract: "tech:catalog/contract/design-system-maintenance"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/design-system-maintenance/propose-design-system-change"
+    proposed: true
+    proposed_note: "Precondition 3 and two input rows are Proposed, one code is draft, and how the two design systems relate is open (contract open question 1)."
     purpose: "Draft, with AI, a change to a reusable design system and put it to the Design system steward."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Whether an approved corporate brand change is taken into the Technical Team's design systems is open (contract open question 1)."
 
   - id: "tech:operation/design-system-maintenance/record-design-quality-check"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part, two codes are draft, and entry in the one register is open (contract open question 4)."
     purpose: "Record the Design system steward's check of a drafted change for design quality and consistency, before the release approval in Component maintenance and release"
     kind: command
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "Decided (tech-048, 9 December 2026; renamed by open register 2, tech2-028): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval and the event design-system-released is emitted; this operation records the design quality check that comes before it (contract guarantee 7). Contract open question 4 stays open: entry in the one register."
 
   - id: "tech:operation/design-system-maintenance/decline-design-system-change"
+    proposed: true
+    proposed_note: "The output \"That nothing is released\" is Proposed in part and tech.not-found.design-system-change-draft-not-found is draft."
     purpose: "Decline a drafted design system change, so that nothing is released and the released version stays as it was."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/design-system-maintenance/read-design-system"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed in part and tech.not-found.no-design-system-released is draft."
     purpose: "Read the released design system version a team may adopt."
     kind: query
     when_to_use: >-

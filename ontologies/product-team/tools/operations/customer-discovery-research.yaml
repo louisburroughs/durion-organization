@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer discovery research". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-discovery-research, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # data and stays in Customer feedback & discovery.
 
 id: "pt:tools/operations/customer-discovery-research"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-discovery-research"
 contract: "pt:catalog/contract/customer-discovery-research"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-discovery-research/record-research-question"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part and the input row \"The customer problem to understand\" is proposed; how a research request arrives is open (contract open question 2)."
     purpose: "Record the customer problem to understand and the research question framed for it."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Contract open question 2: how a research request reaches this subdomain. Research for a new product idea sits here, including among non-customers, under the Research privacy safeguards widened to cover it (steward survey, Product Evolution 9)."
 
   - id: "pt:operation/customer-discovery-research/record-discovery-findings"
+    proposed: true
+    proposed_note: "Guarantees 2 and 9 are proposed in part, the input row \"What participants said and were observed doing\" is proposed and one undecided code is draft."
     purpose: "Record the findings on a customer problem, against its research question, from interviews, surveys or observation a person has carried out."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
 
   # Open register 5, pt5-058 (Proposal): the capability that recorded the first consent records the new-use consent.
   - id: "pt:operation/customer-discovery-research/record-new-use-consent"
+    proposed: true
+    proposed_note: "The operation is itself the proposed part of guarantee 9 (open register 5, pt5-058); P-42 still needs evidence."
     purpose: "Record a discovery participant's fresh, separate consent to a new use of research material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "Proposal (open register 5, pt5-058): kept beside the first consent, for as long as the material it covers plus 12 months (C-03; contract guarantee 8). P-42 is draft and needs evidence (pt5-083). Open: the personal-data flag. No decision settles this flag; the round 7 review left it a proposal."
 
   - id: "pt:operation/customer-discovery-research/read-discovery-findings"
+    proposed: true
+    proposed_note: "Two codes are draft and two outputs go to recipients on proposed rows with no context-map row (contract open question 2)."
     purpose: "Read the findings recorded on a customer problem or research question."
     kind: query
     when_to_use: >-

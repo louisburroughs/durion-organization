@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-testing, for
 # mgmt:journey/certification-and-external-audit, stage 3.
 # The operations describe the hand-over to an outside security tester and what comes back,
 # not the tester's work. No operation buys, signs, fixes a finding or accepts a risk.
 
 id: "bss:tools/operations/security-testing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-testing"
 contract: "bss:catalog/contract/security-testing"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-testing/propose-test-scope"
+    proposed: true
+    proposed_note: "Guarantee 1 and two input rows are Proposed and it cites two draft codes."
     purpose: "Prepare the scope of an independent security test of a product or system, for approval."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "How a request reaches Security policy & risk and what a certification standard requires are open (contract open questions 1 and 3)."
 
   - id: "bss:operation/security-testing/approve-test-scope"
+    proposed: true
+    proposed_note: "Guarantee 1 and both output rows are Proposed and it cites a draft code."
     purpose: "Approve or decline a proposed test scope."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/security-testing/hand-over-test-scope"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 1 and the input \"That an outside tester is engaged\" are Proposed, and it cites four draft codes."
     purpose: "Hand the approved test scope to the outside tester engaged for the test."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: "No external-party row for outside security testers, and who buys the test is open (contract open questions 2 and 4)."
 
   - id: "bss:operation/security-testing/record-test-findings"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3 and guarantee 3 are Proposed and it cites three draft codes; no rating scale is defined."
     purpose: "Record the tester's findings, translated into Durion's terms, with proposed ratings for approval."
     kind: command
     when_to_use: >-
@@ -191,6 +202,8 @@ operations:
     open_note: "No rating scale is defined (contract open question 5); personal data in findings is open (open question 6)."
 
   - id: "bss:operation/security-testing/approve-rated-findings"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 3 and the record of the approvals are Proposed and it cites two draft codes."
     purpose: "Approve or decline the rated findings so that they pass to the owning team and to Security operations & incident response."
     kind: command
     when_to_use: >-
@@ -232,6 +245,8 @@ operations:
     open_note: "No context-map row carries rated findings to the owning team or a readiness result to Standards or Compliance (contract open question 1)."
 
   - id: "bss:operation/security-testing/read-rated-findings"
+    proposed: true
+    proposed_note: "Guarantee 3 and its three error rows are Proposed (draft codes); no row carries findings to the roles listed."
     purpose: "Read the approved rated findings of a test of a product or system."
     kind: query
     when_to_use: >-

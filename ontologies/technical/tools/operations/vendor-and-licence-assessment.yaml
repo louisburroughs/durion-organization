@@ -1,4 +1,6 @@
-# Tool design for the capability "Vendor and licence assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/vendor-and-licence-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # licence is named anywhere in this file.
 
 id: "tech:tools/operations/vendor-and-licence-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/vendor-and-licence-assessment"
 contract: "tech:catalog/contract/vendor-and-licence-assessment"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/vendor-and-licence-assessment/propose-vendor-assessment"
+    proposed: true
+    proposed_note: "Guarantees 2 and 4 are Proposed, three cited codes are draft, and what technical fit is assessed against is open (contract open question 2)."
     purpose: "Draft an assessment of the technical fit of a vendor or an open-source component, and its licence, for a stated need."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "What technical fit is assessed against is open (contract open question 2)."
 
   - id: "tech:operation/vendor-and-licence-assessment/approve-vendor-assessment"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed, the output on a legal doubt is a Proposed row with no destination and three cited codes are draft."
     purpose: "Approve a drafted assessment, so that it stands as the vendor and licence assessment for that need."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "Where a legal doubt is referred, and on which link, is open (contract open question 1); the output has no destination."
 
   - id: "tech:operation/vendor-and-licence-assessment/decline-vendor-assessment"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3, the only ones it cites, are Proposed, its output is a Proposed row and two cited codes are draft."
     purpose: "Decline a drafted assessment, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/vendor-and-licence-assessment/read-vendor-assessment"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, three cited codes are draft, and how long an assessment stands is open (contract open question 4)."
     purpose: "Read the approved assessment of technical fit for a vendor or an open-source component."
     kind: query
     when_to_use: >-

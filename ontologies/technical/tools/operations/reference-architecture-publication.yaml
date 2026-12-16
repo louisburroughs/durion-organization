@@ -1,4 +1,6 @@
-# Tool design for the capability "Reference architecture publication". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/reference-architecture-publication, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Reference architect BEFORE it takes effect.
 
 id: "tech:tools/operations/reference-architecture-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/reference-architecture-publication"
 contract: "tech:catalog/contract/reference-architecture-publication"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/reference-architecture-publication/propose-reference-architecture"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the input on the proven work is Proposed in part, and contract open questions 4 and 6 are open."
     purpose: "Draft and assemble, with AI, a reference architecture from proven work, with its observability pattern, and put it to the Reference architect."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "What must exist before publication is decided (Architecture & Standards 11: an approved observability pattern and a confirmed demonstration). Open: what an architecture contains and whether it must draw on catalogued patterns (contract open questions 4 and 6)."
 
   - id: "tech:operation/reference-architecture-publication/approve-reference-architecture"
+    proposed: true
+    proposed_note: "Three cited codes are draft and what counts as proven is open (contract open questions 1 and 5); the approver is decided."
     purpose: "Vouch that a drafted reference architecture is proven, so that it is published with its observability pattern for every Product Team."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open questions 1 and 5: what counts as proven; whether the architecture is a recommendation the register holds."
 
   - id: "tech:operation/reference-architecture-publication/decline-reference-architecture"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, its output is a Proposed row and the code tech.declined.reference-architecture-not-accepted is draft."
     purpose: "Decline a drafted reference architecture, so that nothing is published."
     kind: command
     when_to_use: >-
@@ -221,6 +230,8 @@ operations:
     open_note: "Added by open register 2, tech2-020 (Architecture & Standards 12; tech-049; tech-050). The parked role question (tech-095) is answered for the pattern by R-50 (third open register, 10 December 2026): the Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing; this operation's approver is unchanged."
 
   - id: "tech:operation/reference-architecture-publication/list-reference-architectures"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.no-reference-architecture-published."
     purpose: "List the published reference architectures, each with its observability pattern."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Backup and restore operation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/backup-and-restore-operation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # disposes of a backup under a legal hold or holds break-glass access.
 
 id: "pt:tools/operations/backup-and-restore-operation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/backup-and-restore-operation"
 contract: "pt:catalog/contract/backup-and-restore-operation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/backup-and-restore-operation/record-backup"
+    proposed: true
+    proposed_note: "The approved backup and recovery requirements are not written (open question 1), and the code pt.provider-unavailable.cloud-or-technology-provider-unavailable is draft."
     purpose: "Take a scheduled backup of the product's production data and configuration and record it."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Contract open question 1: the approved requirements are not written."
 
   - id: "pt:operation/backup-and-restore-operation/propose-restore"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, the code pt.undecided.restore-approver-in-incident is draft, and who approves when SRE leads recovery is open (open question 4)."
     purpose: "Draft a restore of the product's production data or configuration from a backup."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Contract open question 4: who approves when SRE leads recovery in an incident."
 
   - id: "pt:operation/backup-and-restore-operation/approve-restore"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the input row \"The approval\" are proposed, and the codes pt.not-ready.restore-not-approved and pt.provider-unavailable.cloud-or-technology-provider-unavailable are draft."
     purpose: "Approve a drafted restore so that it takes effect."
     kind: command
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/backup-and-restore-operation/decline-restore"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.declined.restore-not-accepted is draft."
     purpose: "Decline a drafted restore so that it does not take effect."
     kind: command
     when_to_use: >-
@@ -183,6 +194,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/backup-and-restore-operation/dispose-backup"
+    proposed: true
+    proposed_note: "No retention period for backups is set (open question 3), the code pt.undecided.backup-retention-period is draft, and the output row \"A backup disposed of\" is proposed in part."
     purpose: "Dispose of a backup whose retention has passed and which no legal hold covers."
     kind: command
     when_to_use: >-
@@ -218,6 +231,8 @@ operations:
     open_note: "Contract open question 3: no retention period for backups. How a customer's deletion reaches backups is settled by P-53's method (guarantee 8; fourth open register, pt4-059 option A)."
 
   - id: "pt:operation/backup-and-restore-operation/dispose-product-held-records"
+    proposed: true
+    proposed_note: "The evidence-of-disposal part of the output row is proposed, the code pt.undecided.product-records-retention-period is draft, and the published period and the approver are open (open question 7)."
     purpose: "Dispose of product records held in production whose published period has passed, after a fresh check that no legal hold covers them."
     kind: command
     when_to_use: >-
@@ -277,6 +292,8 @@ operations:
     open_note: "Contract open question 7: whether the evidence of disposal goes to Records management & retention, and how the schedule and holds reach DevOps; no period is published. The method is P-53's (guarantee 8). The approver role is a Proposal."
 
   - id: "pt:operation/backup-and-restore-operation/read-backups"
+    proposed: true
+    proposed_note: "The code pt.not-found.backup-not-found is accepted but sits on an error row the contract marks proposed."
     purpose: "Read which backups exist, whether each ran, which a hold covers, and the restores drafted or made."
     kind: query
     when_to_use: >-

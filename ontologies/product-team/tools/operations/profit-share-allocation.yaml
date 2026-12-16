@@ -1,4 +1,6 @@
-# Tool design for the capability "Profit share allocation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/profit-share-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # decides it, pays a bonus or commits a fund; an AI agent only models options.
 
 id: "pt:tools/operations/profit-share-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/profit-share-allocation"
 contract: "pt:catalog/contract/profit-share-allocation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/profit-share-allocation/propose-split"
+    proposed: true
+    proposed_note: "Open; cites draft codes pt.undecided.profit-share-split-without-distributable-profit and pt.undecided.profit-share-use-or-remainder-undefined."
     purpose: "Draft a proposed split of the period's profit participation between marketing, bonuses and R&D, with the options modelled."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "Contract open questions 2 and 3: a nil share or a loss, other uses and what is left unallocated."
 
   - id: "pt:operation/profit-share-allocation/record-agreed-split"
+    proposed: true
+    proposed_note: "Open; cites draft codes pt.undecided.profit-share-split-revision and pt.not-found.profit-share-split-not-found (contract open question 5)."
     purpose: "Record the split of the profit share that the team has agreed by consensus."
     kind: command
     when_to_use: >-
@@ -115,6 +122,8 @@ operations:
     open_note: "Contract open question 5: changing an agreed split after marketing or R&D funds are committed. Settled (third open register, pt3-049): an allocation already in a pay run is never edited; a revision is a new record, agreed by consensus, naming the one it corrects (contract guarantee 9). If the team cannot agree, Business Support facilitates, then the Consensus facilitator sends the matter to the Management Team, whose decision binds the team once the team and facilitation have both failed (K-03) (E-0 to E-3). Settled (steward survey, Finance 1, 2 and 4): the split is a consensus decision each period, a shared stake does not stop it, the team decision record holds it, and a correction before payment that changes it needs the team's consensus. Nothing goes toward Bonus payout while consensus fails (Human Resources 13; Team Management 2); a member with a particular stake stands aside (Management other 18), code `pt.not-permitted.member-with-stake-stands-aside`. No context-map row yet carries it to the team decision record (contract open question 4). For a wound-down product's last period, no split is recorded until the participation is final after the third open register's P-37 window (contract precondition 3; fourth open register, pt4-049)."
 
   - id: "pt:operation/profit-share-allocation/read-split"
+    proposed: true
+    proposed_note: "Cites draft code pt.not-found.profit-share-split-not-found."
     purpose: "Read the team's split of its profit share for a period, and whether it is agreed."
     kind: query
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
 
 events:
   - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    proposed: true
+    proposed_note: "The contract between domains marks when and how often the participation is issued, and the statement that carries it, as Proposed."
     direction: consumes
     fact: "The team's profit participation for the period, calculated under the profit participation rules in force"
     personal_data: false
