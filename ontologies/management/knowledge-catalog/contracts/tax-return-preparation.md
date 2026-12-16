@@ -22,11 +22,12 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Tax return preparation: capability contract
 
-Promises the corporation that a tax return prepared by the outside tax firm is filed with the tax authority only after the Financial controller has reviewed and approved it, only with figures from the closed books, and that any tax it shows as due is paid through Capital planning's payment run rather than from here. The outside tax firm prepares; this contract describes the hand-over to it, what comes back and Durion's part. The grouping of inputs and outputs is *Proposed*; whether an outside tax firm is used at all is not decided (entry, open question 2).
+Promises the corporation that a tax return prepared by the outside tax firm is filed with the tax authority only after the Financial controller has reviewed and approved it, only with figures from the closed books, and that any tax it shows as due is paid through Capital planning's payment run rather than from here. The outside tax firm prepares; this contract describes the hand-over to it, what comes back and Durion's part. The grouping of inputs and outputs is *Proposed*; one outside tax firm prepares the returns (Finance & Investor Relations 11), and how it is engaged is open (entry, open question 2).
 
 ## Inputs
 
@@ -34,40 +35,40 @@ Promises the corporation that a tax return prepared by the outside tax firm is f
 | --- | --- | --- | --- | --- |
 | That a tax return has fallen due | Which return, for which authority and period, and by when. Open: nothing records which returns are due (entry, open question 1) | Compliance ("Tax rules", in the published form of the obligations register); Financial controller | no | always |
 | Financial records | The figures of the closed period the return covers ("Filings come from the books") | Accounting & financial reporting (same domain) | no. Open (entry, open question 8) | always |
-| The result of the sales tax check | Whether the provider's sales tax figures agree with the books ([Sales tax oversight](../capabilities/sales-tax-oversight.md); filing cycle, stage 2) | Tax & statutory filings (same subdomain) | no | Open: whether sales tax appears in any return (entry, open question 9) |
-| The prepared return | What the outside tax firm hands back | Outside tax firm (third-party expert service). Open: whether one is used and how it is engaged (entry, open question 2) | Open (entry, open question 8) | always |
-| The approval or the decline of the return | The Financial controller's decision | Financial controller | no | always, before a return is filed |
-| Who may sign the return | A signatory on Governance's list | Governance (signing authority register) | yes (the signatory's identity) | when a return must be signed. Open: who signs (entry, open question 3) |
-| That the return is cleared for release | That it has passed the disclosure gate | Governance and Compliance | no | Open: whether the gate reaches a tax return (disclosure gate policy, open questions) |
+| *Proposed.* The result of the sales tax check | Whether the provider's sales tax figures agree with the books ([Sales tax oversight](../capabilities/sales-tax-oversight.md); filing cycle, stage 2) | Tax & statutory filings (same subdomain) | no | Open: whether sales tax appears in any return (entry, open question 9) |
+| *Proposed.* The prepared return | What the outside tax firm hands back | Outside tax firm (third-party expert service). Open: how it is engaged (entry, open question 2) | Open (entry, open question 8) | always |
+| *Proposed.* The approval or the decline of the return | The Financial controller's decision | Financial controller | no | always, before a return is filed |
+| Who may sign the return | A signatory on Governance's list | Governance (signing authority register) | yes (the signatory's identity) | when a return must be signed. *Proposed:* Open: who signs (entry, open question 3) |
+| *Proposed.* That the return is cleared for release | That it has passed the disclosure gate | Governance and Compliance | no | Open: whether the gate reaches a tax return (disclosure gate policy, open questions) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The instruction to prepare a return | Which return is due and the financial records for it | Outside tax firm (external party; no context-map row, entry open question 2) | Open |
-| The prepared return, for approval | The return as handed back | Financial controller | Open |
-| The tax return filed | The approved return | Tax authorities (external party, through an anti-corruption layer; context map: "Filings, assessments") | Open |
-| The record of the return filed | Which return was filed, for which period, when and with whom (*Proposed* shape) | Tax & statutory filings (kept) | no |
-| The tax due or the refund claimed | The amount a filed return shows as payable or refundable, for payment or recording (filing cycle, stage 5) | Capital planning (payment run) and Accounting & financial reporting (same domain). Open: what is passed on and when (entry, open question 7) | no |
+| *Proposed.* The instruction to prepare a return | Which return is due and the financial records for it | Outside tax firm (external party; no context-map row, entry open question 2) | Open |
+| *Proposed.* The prepared return, for approval | The return as handed back | Financial controller | Open |
+| The tax return filed | The approved return | Tax authorities (external party, through an anti-corruption layer; context map: "Filings, assessments") | *Proposed:* Open |
+| *Proposed.* The record of the return filed | Which return was filed, for which period, when and with whom (*Proposed* shape) | Tax & statutory filings (kept) | no |
+| The tax due or the refund claimed | The amount a filed return shows as payable or refundable, for payment or recording (filing cycle, stage 5) | Capital planning (payment run) and Accounting & financial reporting (same domain). *Proposed:* Open: what is passed on and when (entry, open question 7) | no |
 
 ## Preconditions
 
 1. A tax return has fallen due (trigger of `mgmt:journey/tax-and-statutory-filing-cycle`; scenario "A tax return is filed once the Financial controller has approved it"). Open: what is due is not recorded.
 2. The period the return covers is closed, and its financial records come from the books ([Period close](../capabilities/period-close.md); journey description "from the closed books"; context map, "Filings come from the books"; scenarios "No return is prepared from books that are not closed" and "The figures in a return come from the books").
-3. For instructing the outside tax firm: how it is engaged is recorded. That one outside tax firm prepares the returns, from the records Durion supplies, is settled (Finance & Investor Relations 11); how it is engaged is not recorded (entry, open question 2).
-4. For filing: the outside tax firm has handed back a prepared return and the Financial controller has approved it (scenarios "A tax return is filed once the Financial controller has approved it", "A prepared return is not filed until it is approved").
+3. *Proposed.* For instructing the outside tax firm: how it is engaged is recorded. That one outside tax firm prepares the returns, from the records Durion supplies, is settled (Finance & Investor Relations 11); how it is engaged is not recorded (entry, open question 2).
+4. *Proposed.* For filing: the outside tax firm has handed back a prepared return and the Financial controller has approved it (scenarios "A tax return is filed once the Financial controller has approved it", "A prepared return is not filed until it is approved").
 5. For filing a return that must be signed: a signatory for the corporation is on Governance's list ([Signing authority is kept in Governance](../policies/signing-authority-kept-in-governance.md)). Open: who signs (entry, open question 3).
-6. For filing: where the disclosure policy reaches the return, it has passed the disclosure gate ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2). Open: whether it reaches a tax return.
+6. *Proposed.* For filing: where the disclosure policy reaches the return, it has passed the disclosure gate ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2). Open: whether it reaches a tax return.
 
 ## Guarantees
 
-1. An approved tax return is filed with the tax authority, and a record that it was filed is kept in Tax & statutory filings ("A tax return is filed once the Financial controller has approved it").
-2. A return is never filed until the Financial controller has reviewed and approved it; a prepared return files nothing by itself ("A prepared return is not filed until it is approved"; candidate mode).
+1. *Proposed.* An approved tax return is filed with the tax authority, and a record that it was filed is kept in Tax & statutory filings ("A tax return is filed once the Financial controller has approved it").
+2. *Proposed.* A return is never filed until the Financial controller has reviewed and approved it; a prepared return files nothing by itself ("A prepared return is not filed until it is approved"; candidate mode).
 3. The figures in a return are those Accounting & financial reporting supplied from the books, and nothing in the books is changed here ("The figures in a return come from the books"; books policy).
 4. No return is prepared as the corporation's return from books that are not closed ("No return is prepared from books that are not closed").
 5. No tax is paid from here: tax due is paid through Capital planning's payment run ("Tax due on a filed return is paid through the payment run, not from here"; journey, stage 5).
 6. Nothing is answered to a tax authority's assessment, enquiry or audit from here, and no legal hold is requested except through Compliance (entry, Exceptions; domain map, Decisions from review; no scenario, covered by [Tax assessment handling](tax-assessment-handling.md)).
-7. No return is filed, or left unfiled, on an assumption about what the law requires: which returns are due rests on Compliance's published rules and the outside tax firm's expertise (entry, Rules it depends on; no scenario).
+7. No return is filed, or left unfiled, on an assumption about what the law requires: which returns are due rests on Compliance's published rules *Proposed:* and the outside tax firm's expertise (entry, Rules it depends on; no scenario).
 
 ## Error behaviour
 
@@ -75,20 +76,20 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Which tax returns are due, to which authorities or by when must be settled | `mgmt.undecided.tax-return-requirements` (*new*) | Nothing is filed or left unfiled on an assumption (guarantee 7) | Stops and raises the open question with Compliance (entry, open question 1) |
-| The outside tax firm is to be instructed and how it is engaged is not recorded (that one is used is settled: Finance & Investor Relations 11) | `mgmt.undecided.outside-tax-firm-engagement` (*new*) | Nothing is handed over on an unrecorded link | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Which tax returns are due, to which authorities or by when must be settled | `mgmt.undecided.tax-return-requirements` (*new*) | Nothing is filed or left unfiled on an assumption (guarantee 7) | Stops and raises the open question with Compliance (entry, open question 1) |
+| *Proposed.* The outside tax firm is to be instructed and how it is engaged is not recorded (that one is used is settled: Finance & Investor Relations 11) | `mgmt.undecided.outside-tax-firm-engagement` (*new*) | Nothing is handed over on an unrecorded link | Stops and raises the open question (entry, open question 2) |
 | The books of the period are not closed | `mgmt.not-ready.period-not-closed` | No return is prepared for the period (guarantee 4) | Waits for the period close |
 | The financial records for the return have not been supplied | `mgmt.not-ready.financial-records-for-filing-not-supplied` (*new*) | Nothing is made up to fill the gap (guarantee 3) | Asks Accounting & financial reporting for the records |
-| The outside tax firm has not handed back the prepared return | `mgmt.provider-unavailable.tax-return-not-prepared` (*new*) | Nothing is filed. Open: what follows when a date is at risk | Asks the firm again |
-| A return is asked for, approved or declined and none exists | `mgmt.not-found.tax-return-not-found` (*new*) | Nothing is returned as a return | Starts with the instruction |
-| The Financial controller declines the prepared return | `mgmt.declined.tax-return-not-approved` (*new*) | The prepared return does not stand | Instructs the outside tax firm again |
-| A return is to be filed and it is not approved | `mgmt.not-ready.tax-return-not-approved` (*new*) | Nothing is filed (guarantee 2) | Takes the prepared return to approval |
-| A return must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is filed unsigned where a signature is needed | Stops and raises the open question with Governance |
-| A return is to be filed and has not passed the disclosure gate, where the gate reaches it | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is filed | Takes it through the gate |
-| A return draws on the year's results and it is not settled whether it waits for the audit report and the board stage | `mgmt.undecided.filing-before-audit-and-board-stage` (*new*) | Nothing is filed on the strength of an assumption | Stops and raises the open question (entry, open question 4) |
-| A return is late, or the tax authority rejects it or asks for more | `mgmt.undecided.tax-or-statutory-filing-late-or-rejected` (*new*) | Open | Stops and raises the open question; an assessment, enquiry or audit goes to Compliance (guarantee 6) |
-| A filed return is found to be wrong | `mgmt.undecided.correction-of-filed-return` (*new*) | Open; nothing is filed again on an assumption | Stops and raises the open question (entry, open question 6) |
-| Tax due or a refund is to be passed on and what is passed on, or when, is not recorded | `mgmt.undecided.tax-payment-or-refund-handover` (*new*) | No payment is made from here (guarantee 5) | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* The outside tax firm has not handed back the prepared return | `mgmt.provider-unavailable.tax-return-not-prepared` (*new*) | Nothing is filed. Open: what follows when a date is at risk | Asks the firm again |
+| *Proposed.* A return is asked for, approved or declined and none exists | `mgmt.not-found.tax-return-not-found` (*new*) | Nothing is returned as a return | Starts with the instruction |
+| *Proposed.* The Financial controller declines the prepared return | `mgmt.declined.tax-return-not-approved` (*new*) | The prepared return does not stand | Instructs the outside tax firm again |
+| *Proposed.* A return is to be filed and it is not approved | `mgmt.not-ready.tax-return-not-approved` (*new*) | Nothing is filed (guarantee 2) | Takes the prepared return to approval |
+| *Proposed.* A return must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is filed unsigned where a signature is needed | Stops and raises the open question with Governance |
+| *Proposed.* A return is to be filed and has not passed the disclosure gate, where the gate reaches it | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is filed | Takes it through the gate |
+| *Proposed.* A return draws on the year's results and it is not settled whether it waits for the audit report and the board stage | `mgmt.undecided.filing-before-audit-and-board-stage` (*new*) | Nothing is filed on the strength of an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A return is late, or the tax authority rejects it or asks for more | `mgmt.undecided.tax-or-statutory-filing-late-or-rejected` (*new*) | Open | Stops and raises the open question; an assessment, enquiry or audit goes to Compliance (guarantee 6) |
+| *Proposed.* A filed return is found to be wrong | `mgmt.undecided.correction-of-filed-return` (*new*) | Open; nothing is filed again on an assumption | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Tax due or a refund is to be passed on and what is passed on, or when, is not recorded | `mgmt.undecided.tax-payment-or-refund-handover` (*new*) | No payment is made from here (guarantee 5) | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -126,6 +127,6 @@ Outside this journey, in `mgmt:journey/tax-and-statutory-filing-cycle`: Sales ta
 2. Settled: one outside tax firm prepares the returns and advises on planning; Durion supplies the records and a Finance role approves (Finance & Investor Relations 11). The graph's `provider: third-party` stands; the filing cycle's stage 4 gap is closed. Still open: how the firm is engaged and the context-map row to it.
 3. Who signs, and whether anyone beyond the Financial controller approves (entry, open question 3).
 4. Whether a return waits for the audit report and the board stage (entry, open question 4).
-5. What follows a late, rejected, questioned or wrong return (entry, open questions 5 and 6).
+5. What follows a late, rejected or wrong return (entry, open questions 5 and 6). A routine question on a filed return stays in Tax & statutory filings (Risk & Compliance 10).
 6. What is passed on for payment or a refund, and when (entry, open question 7).
 7. The personal-data cells marked Open follow from entry open question 8.

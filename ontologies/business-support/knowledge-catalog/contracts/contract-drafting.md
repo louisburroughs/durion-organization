@@ -60,25 +60,23 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 9. For a vendor every product depends on, the draft goes to Procurement, which holds and files the one contract; until Procurement publishes its rule for what counts as shared, the draft goes to the requesting team, which files the contract (Legal other 19; scenario "The contract with a vendor every product depends on is drafted for Procurement").
 10. The draft carries the security and privacy terms the team adopted from the checks' recommended terms; drafting does not choose which recommended terms to adopt (Data Management & Security 12; scenario "A draft carries the security and privacy terms the team adopted").
 11. At stage 4 of `bss:journey/vendor-dependency-preparation`, exit and data-return terms are drafted here beside Renewal and exit advice (Vendor management advice), not with Data loss recovery support (Procurement Advisory 8; no scenario of its own).
-12. Financing documents are not drafted here: financing counsel, instructed by the named Finance & Investor Relations subdomain, drafts them, and Legal advises on request without instructing (open register bss-119; no scenario of its own).
+12. Financing documents are not drafted here: financing counsel, instructed by the named Finance & Investor Relations subdomain, drafts them, and advice is given in Legal on request, without instructing (open register bss-119; no scenario of its own).
 13. A research agreement drafted here settles, in writing, eight points: (1) the parties and the research scope; (2) background IP: each side keeps what it brings; (3) results: who owns what each side creates, and any licence to the other side, with Durion's share recorded by Intellectual property support and any assignment approved by the Management Team; (4) data sharing: no customer or personal data is shared unless the privacy check is on record (as P-78); (5) publication, and how long Durion has to review results first; (6) confidentiality; (7) term, ending, and return or deletion of shared data; (8) governing law. Which US state's law governs is not chosen here: it stays an open question for each agreement (E-02 parks state law) (The Board, P-14, bss4-068, fourth open register, 11 December 2026; draft; scenario "A research agreement settles the eight points"). A research agreement involves no purchase and goes to the Management Team for signature (C-02; Signature routing guarantee 15).
 14. Once per team per period, Service usage & demand reporting receives one fact: the count of deal requests the team made, counted from the drafting instructions recorded here. It never carries deal terms, customer names, values or the request's wording, and the deal request itself still comes straight to Contract support (fourth open register, bss4-058 A; fifth open register, bss5-043, 11 December 2026; draft; no scenario of its own).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The deal facts are not given clearly enough to instruct the outside service | `bss.not-ready.contract-deal-facts-not-given` (*new*) | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | Gives the deal facts, then asks again |
-| A draft is asked for and the Contract counsel has approved none | `bss.not-ready.contract-draft-not-approved` (*new*) | Nothing has been handed to the team (guarantee 2) | Waits; asks the Contract counsel |
-| The Contract counsel does not accept the draft | `bss.declined.contract-draft-not-accepted` (*new*) | The draft does not stand and is not handed over. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
-| A draft is to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` (*new*) | Nobody is bound (guarantee 3) | Takes the final contract to the check against the delegated signature limits |
-| The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 9) |
+| *Proposed.* The deal facts are not given clearly enough to instruct the outside service | `bss.not-ready.contract-deal-facts-not-given` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | Gives the deal facts, then asks again |
+| A draft is asked for and the Contract counsel has approved none | `bss.not-ready.contract-draft-not-approved` | Nothing has been handed to the team (guarantee 2) | Waits; asks the Contract counsel |
+| *Proposed.* The Contract counsel does not accept the draft | `bss.declined.contract-draft-not-accepted` | The draft does not stand and is not handed over. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
+| A draft is to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 3) | Takes the final contract to Signature routing (checked against the delegated signature limit for a purchase only; K-17, C-01, C-02) |
+| *Proposed.* The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 9) |
 | The request is for financing documents | `bss.declined.financing-documents-not-handled-in-contract-support` (renamed on 10 December 2026 from `bss.declined.financing-documents-not-drafted-in-contract-support` so that the name covers drafting and negotiation support, second open register confirmation 14; that code replaced `bss.undecided.transaction-contract-support-scope`, retired by bss-119) | Nothing is drafted here (guarantee 12) | Takes the need to the named instructing subdomain of Finance & Investor Relations, which instructs financing counsel; Legal advises it on request |
-| The draft is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
-| The party's screening result is not on record | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-ready* class) | Nothing is drafted (precondition 7) | Asks Compliance for the screening, then asks again |
-| The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* The draft is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (entry, open questions 2 and 3) |
+| *Proposed.* The party's screening result is not on record | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-ready* class) | Nothing is drafted (precondition 7) | Asks Compliance for the screening, then asks again |
+| *Proposed.* The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -94,13 +92,11 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 3. Order only, and questioned (the IP clauses of a draft are an input to the assignment) |
-| `bss:capability/contract-drafting` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature". Not reported as `requires` from this side: that capability's contract is being written in the same run |
+| `bss:capability/contract-drafting` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature". Order only: stage 3 before stage 4; whether a contract goes to that capability is decided in Signature routing (K-17, C-01, C-02) |
 | `bss:capability/contract-drafting` | requires | `mgmt:capability/sanctions-and-export-screening` | Steward survey Risk & Compliance 12: contract drafting requires the party's screening result. Applies in every journey that drafts, not only the one above |
 | `bss:capability/contract-negotiation-support` | precedes | `bss:capability/contract-drafting` | Steward survey Legal 5: drafting and negotiation alternate (first draft before negotiation, final draft after it); the graph records the order to the final draft |
 
-No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. Legal 5 settles the order with negotiation: drafting and negotiation alternate, so neither simply precedes the other; the graph change this needs is in the survey knock-on notes for `bss-legal`.
-
-Edges the graph does not yet hold, after pass 2 of the survey knock-on: at stage 4 of `bss:journey/vendor-dependency-preparation` it sits beside `bss:capability/renewal-and-exit-advice` rather than `bss:capability/data-loss-recovery-support` (Procurement Advisory 8).
+No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. Legal 5 settles the order with negotiation: drafting and negotiation alternate, so neither simply precedes the other; the graph holds the order to the final draft (row 4 above).
 
 ## Links
 

@@ -30,7 +30,7 @@ Promises Accounting & financial reporting that when the Management Team authoriz
 
 ## Context-map link realized
 
-- Management context map (`ontologies/management/domain-models/context-map.md`): Product portfolio management | Accounting & financial reporting | "Retirement decision with its end date; discretionary credits once the team is gone". The row is widened to carry also "The venture envelope set at authorization (amount, time box, milestones)" (mgmt5-001 (a), fifth open register, 11 December 2026). The cartographer widens the row's text; until then the `carries` above quotes the row as it will read.
+- Management context map (`ontologies/management/domain-models/context-map.md`): Product portfolio management | Accounting & financial reporting | "Retirement decision with its end date; discretionary credits once the team is gone". The row is widened to carry also "The venture envelope set at authorization (amount, time box, milestones)" (mgmt5-001 (a), fifth open register, 11 December 2026).
 
 Both subdomains are in the Management Team, in different domains (Strategy & Governance; Finance & Investor Relations), so only this agreed message crosses.
 
@@ -63,15 +63,15 @@ Kind of interface: an agreed message (event) between domains.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Venture envelope | none | The amount, time box and milestones of one venture (C-08); in no glossary (open question 1) |
-| Portfolio funding envelope | none | The capital available for ventures and its conditions, set in Capital planning (C-08) |
+| Venture envelope | Management (under "Funding envelope") | The amount, time box and milestones of one venture (C-08); defined under "Funding envelope" (C-08) |
+| Portfolio funding envelope | Management (under "Funding envelope") | The capital available for ventures and its conditions, set in Capital planning (C-08) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The venture envelope would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` | Nothing is sent; Capital planning widens the portfolio envelope or returns the case with the room left (mgmt5-002) |
-| An envelope is asked for a proposal that was declined | `mgmt.declined.venture-not-authorized` | Nothing is recorded in the books for it |
+| *Proposed.* An envelope is asked for a proposal that was declined | `mgmt.declined.venture-not-authorized` | Nothing is recorded in the books for it |
 
 ## Links
 
@@ -79,6 +79,5 @@ Kind of interface: an agreed message (event) between domains.
 
 ## Open questions
 
-1. "Venture envelope" and "portfolio funding envelope" are in no glossary.
-2. The receiving `consumes` entry on `record-funding-envelope` is `mgmt-finance-investor-relations`'s to add, citing this contract.
-3. The row's other two messages (retirement decision, discretionary credits) have no contract here.
+1. *Settled:* `record-funding-envelope` consumes the event under this contract (funding envelope accounting tool design).
+2. The row's other two messages (retirement decision, discretionary credits) have no contract here.

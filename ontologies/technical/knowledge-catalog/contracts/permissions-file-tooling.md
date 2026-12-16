@@ -20,6 +20,7 @@ sources:
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
+  - tech:catalog/policy/engineering-principles-security
 ---
 
 # Permissions file tooling: capability contract
@@ -30,7 +31,7 @@ Promises MCP tool generation a release of the permissions file tooling that says
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The MCP generators' expected format of the permissions file | What the generators need from `permissions.yaml` | MCP tool generation (graph: MCP generator maintainer contributes) | no | for a release. Open: not recorded (entry, open question 2) |
+| *Proposed.* The MCP generators' expected format of the permissions file | What the generators need from `permissions.yaml` | MCP tool generation (graph: MCP generator maintainer contributes) | no | for a release. Open: not recorded (entry, open question 2) |
 | A tools-development sandbox | An isolated, non-production sandbox to develop and test the tooling | Tools-development sandboxes (`tech:catalog/policy/tools-development-sandboxes-are-non-production`) | no | for a release |
 | The OpenAPI document | The product's `OpenAPI.yaml`: the operations it exposes | The Product Team (generated with OpenAPI specification generation or otherwise); it stays with the team | no | when a team uses it |
 | The permissions file | The product's `permissions.yaml`: the permissions each operation requires | The Product Team's Contracts & MCP tool catalog (Permissions catalog maintenance; Contract and tool curator); it stays with the team | no | when a team uses it; absent for a product that has none yet |
@@ -39,14 +40,14 @@ Promises MCP tool generation a release of the permissions file tooling that says
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A release of the permissions file tooling | The tooling, with what it checks and the file format it expects | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: only on the row "pipeline tooling, CI checks", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline (guarantee 6) | no |
+| A release of the permissions file tooling | The tooling, with what it checks and the file format it expects | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: only on the row "pipeline tooling, CI checks and release practice", to DevOps (`pt:subdomain/devops`), which takes it into the team's pipeline (guarantee 6) | no |
 | Permissions file findings | Each operation with no permission entry, and each entry for no operation | The Product Team using it (Contract and tool curator, Product engineer); they stay with the team | no |
-| Proposed entries | For each operation with no entry, a proposed entry for the team to complete and approve | The Product Team's Contract and tool curator, for Permissions catalog maintenance | no. Open: what an entry holds (entry, open question 3) |
+| Proposed entries | For each operation with no entry, a proposed entry for the team to complete and approve | The Product Team's Contract and tool curator, for Permissions catalog maintenance | no. *Proposed:* Open: what an entry holds (entry, open question 3) |
 
 ## Preconditions
 
 1. For a release: the tooling has been developed and tested in a tools-development sandbox (scenario "The permissions file tooling is released only after it is tested in a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
-2. For a team's use: the team's DevOps has taken a release, received on the row "pipeline tooling, CI checks", into the team's own pipeline (open register 2, Q-126, extending tech2-032).
+2. For a team's use: the team's DevOps has taken a release, received on the row "pipeline tooling, CI checks and release practice", into the team's own pipeline (open register 2, Q-126, extending tech2-032).
 3. For a team's use: the product's OpenAPI document is given (scenario "A Product Team finds where its permissions file and its OpenAPI document are out of step"; graph description "alongside the OpenAPI document").
 4. For a proposed entry: the OpenAPI document holds an operation with no entry in the permissions file (scenario "Entries proposed for new operations wait for the team's own approval").
 
@@ -56,7 +57,7 @@ Promises MCP tool generation a release of the permissions file tooling that says
 2. When a team checks its files, it has the permissions file findings; nothing in the permissions file or the OpenAPI document is changed; the Technical Team runs no pipeline and nothing in production (scenario "A Product Team finds where its permissions file and its OpenAPI document are out of step"; Technical domain map, scope decisions).
 3. A proposed entry goes to the Contract and tool curator, and no permission is recorded until the team approves it in its own Permissions catalog maintenance (scenario "Entries proposed for new operations wait for the team's own approval"; Product Team graph, candidate mode of `pt:capability/permissions-catalog-maintenance`).
 4. The Technical Team decides no permission and approves or blocks nothing; the team stays accountable for its permissions file (scenario "The tooling decides no permission"; Technical context map, design principle 2).
-5. The same release gives the same findings on unchanged files (scenario "The same files give the same findings"). Rests on the graph's candidate mode.
+5. *Proposed.* The same release gives the same findings on unchanged files (scenario "The same files give the same findings"). Rests on the graph's candidate mode.
 6. A release of the tooling reaches Product Teams only on the row "pipeline tooling, CI checks" (label widened to "pipeline tooling, CI checks and release practice"; CI/CD practices & pipeline tooling to DevOps, `pt:subdomain/devops`); DevOps takes it into the team's pipeline, the findings stay with the team, and no row is drawn from API documentation & contract tooling to a Product Team (open register 2, Q-126, extending tech2-032; confirmed by The Board on 10 December 2026; scenario "A release reaches a Product Team only through its DevOps on the pipeline tooling row", added by the third open register, tech3-012).
 
 Not promised, because nothing recorded supports it: that an out-of-step file is rejected in the team's pipeline (entry, open question 4); that the permission mapping is checked against Business Support's security policy (entry, open question 5); that access capabilities or a lexicon are assembled (entry, open question 7).
@@ -69,16 +70,17 @@ Codes marked (generation run) are proposed in this run's notes for OpenAPI speci
 | --- | --- | --- | --- |
 | The tooling is asked for, or relied on, before a release has been made available | `tech.not-ready.permissions-file-tooling-not-released` | Nothing changes | Waits for, or asks the API contract steward for, a release |
 | A release is to be made and no tools-development sandbox is ready to test it | `tech.not-ready.api-tooling-sandbox-not-available` (generation run) | Nothing is released or tested elsewhere | Asks the Sandbox steward for a sandbox |
-| A team checks its permissions file and no OpenAPI document is given | `tech.not-found.openapi-document-not-found` | No findings | Generates or states the OpenAPI document |
-| A release is to say what format the MCP generators expect and that format is not agreed | `tech.undecided.permissions-file-format-not-agreed` | No format is stated on an assumption | Stops and raises the open question (entry, open question 2) |
-| An entry is to be proposed with a permission filled in | `tech.undecided.proposed-permission-entry-content` | The entry is proposed without a permission; nothing is recorded | Stops and raises the open question (entry, open question 3) |
-| An out-of-step permissions file is to be rejected | `tech.undecided.out-of-step-permissions-file-rejection` | The findings stand as findings; nothing is rejected on an unratified rule | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A team checks its permissions file and no OpenAPI document is given | `tech.not-found.openapi-document-not-found` | No findings | Generates or states the OpenAPI document |
+| *Proposed.* A release is to say what format the MCP generators expect and that format is not agreed | `tech.undecided.permissions-file-format-not-agreed` | No format is stated on an assumption | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* An entry is to be proposed with a permission filled in | `tech.undecided.proposed-permission-entry-content` | The entry is proposed without a permission; nothing is recorded | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* An out-of-step permissions file is to be rejected | `tech.undecided.out-of-step-permissions-file-rejection` | The findings stand as findings; nothing is rejected on an unratified rule | Stops and raises the open question (entry, open question 4) |
 | The Technical Team is asked to decide which permission an operation requires, record or approve a team's permissions, run a team's pipeline, or require a team to adopt the tooling | `tech.declined.outside-api-contract-tooling` (generation run) | Nothing of it is done (guarantees 3 and 4) | The team decides and approves its permissions in its own Permissions catalog maintenance |
 
 ## Rules enforced
 
 - `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 1, guarantee 2 and `tech.not-ready.api-tooling-sandbox-not-available`.
 - Guide 5, "Keep the MCP catalog in sync" (*Established*): the findings (guarantee 2) are what a team needs to keep its permission mapping in step. No catalog entry restates it.
+- [tech:catalog/policy/engineering-principles-security](../policies/engineering-principles-security.md) (EP-SEC-06): bears on the rejection of an out-of-step file, which is not promised; the check that owns it stays open (entry, open question 4).
 
 ## Related capabilities
 

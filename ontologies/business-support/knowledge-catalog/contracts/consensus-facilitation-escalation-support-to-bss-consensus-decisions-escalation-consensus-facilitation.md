@@ -11,7 +11,7 @@ context_map_link:
   carries: "the team's own failed consensus on any matter, for consensus facilitation"
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, bss:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064), ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-01, K-02)]
 ---
 
 # Consensus facilitation & escalation support to the Business Support Team's own Consensus decisions & escalation: cross-domain contract
@@ -31,7 +31,7 @@ Consensus facilitation & escalation support (Coaching & Advice) owns the facilit
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Facilitation by a member outside the debate | A Coaching & Advice member not party to the matter steps outside the debate and helps the team reach consensus, taking no side (domain map, Decisions from review, 7 December 2026; steward survey, Coaching & Advice 6) | no | When the team asks |
-| That the help has ended | Event `bss:event/consensus-facilitation/help-ended`, emitted by `bss:operation/consensus-facilitation/record-help-ended`: the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When the help with the request has ended |
+| That the help has ended | Event `bss:event/consensus-facilitation/help-ended` (*Proposed:* emitted by `bss:operation/consensus-facilitation/record-help-ended`): the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When the help with the request has ended |
 
 ## Required
 
@@ -53,7 +53,7 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (fourth open register, bss4-064) |
+| Help has ended | Business Support | `bss:term/help-has-ended`; says nothing about the outcome (fourth open register, bss4-064; fifth open register, bss5-019) |
 | Facilitation by a member outside the debate (inside the Business Support Team) | none yet | Help to reach consensus only; Business Support still carries no messages between sides (The Board, K-01, 10 December 2026; the 7 December 2026 wording "mediates" is replaced) |
 | Consensus facilitation | Business Support | `bss:term/consensus-facilitation`; the entry is to be widened from hiring to every matter a team cannot settle by consensus (Coaching & Advice 1; bss4-064) |
 | Facilitated discussion | Business Support | `bss:term/facilitated-discussion` (bss4-064) |
@@ -65,17 +65,17 @@ A **service the team requests**, never an approval gate. "Help has ended" is nev
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| "Help has ended" or facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without it |
+| *Proposed.* "Help has ended" or facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without it |
 | The facilitating member is asked to decide the matter | `bss.declined.facilitator-does-not-decide` | Goes on seeking consensus |
 | Anyone asks what was said or whether consensus was reached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
 
 ## Links
 
-- Capability contracts on each side: [`consensus-facilitation.md`](consensus-facilitation.md); Team Management side: written by `bss-team-management`.
+- Capability contracts on each side: [`consensus-facilitation.md`](consensus-facilitation.md); Team Management side: [`consensus-decision-making.md`](consensus-decision-making.md).
 - Specification: [`../specifications/consensus-facilitation.feature`](../specifications/consensus-facilitation.feature)
 - Rules: [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md)
 
 ## Open questions
 
-1. The consuming operation on the Team Management side is `bss-team-management`'s to name and add (bss3-042).
-2. Which Business Support role sends an unresolved matter to the Management Team: E-3 names "the Consensus facilitator", while in this team that label is Coaching & Advice's role and the team's own consensus role is the consensus steward (R-12).
+1. Settled: the Team Management side consumes it on `bss:operation/consensus-decision-making/record-consensus-outcome`.
+2. Closed (The Board, K-02, 10 December 2026; R-07, bss5-074): in the Business Support Team the consensus steward (`bss:role/bss-consensus-steward`) sends an unresolved matter to the Management Team and records its decision; the Coaching & Advice facilitator never sends it.

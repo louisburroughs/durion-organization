@@ -32,11 +32,11 @@ Promises the Business Support Team that it has one current work plan, that a dra
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's work items and expected demand | What work the team has to do and what demand it expects for its services | Open: `bss:journey/team-work-planning-cycle`, stage 1, names Service request intake, Team usage reporting and Team capacity planning; no context-map row brings them to Project management (open question 1) | no | always |
+| The team's work items and expected demand | What work the team has to do and what demand it expects for its services | *Proposed:* Open: `bss:journey/team-work-planning-cycle`, stage 1, names Service request intake, Team usage reporting and Team capacity planning; no context-map row brings them to Project management (open question 1) | no | always |
 | The allocation of responsibilities | Which member carries which responsibility | Responsibilities & TMLUs (`bss:capability/responsibility-allocation`, its second output) | yes; held in Responsibilities & TMLUs | always |
 | That a member's TMLU is recorded or revised | A fact about the record, never its content | Responsibilities & TMLUs (`bss:capability/tmlu-record-keeping`, fact about a record; `bss:catalog/contract/tmlu-negotiation`, second output) | yes | when a member is included or a TMLU changes |
 | The result of matching work to commitments | Which planned work is matched to a member who confirmed it, and which is unmatched | Project management (`bss:capability/work-to-commitment-matching`) | yes | after the plan is agreed: work is planned first, then matched (steward survey, Team Management 8); used when the plan is next revised |
-| That a member is leaving or absent | That the member will not be doing work for a time or any longer; never the reason | Responsibilities & TMLUs (`bss:capability/member-departure-handover`, third output). For a leave, Open | yes | when a departure or absence changes the plan |
+| That a member is leaving or absent | That the member will not be doing work for a time or any longer; never the reason | Responsibilities & TMLUs (`bss:capability/member-departure-handover`, third output). *Proposed:* For a leave, Open | yes | when a departure or absence changes the plan |
 | The team's agreement | That the team has agreed the draft or revised plan by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support work coordinator confirms that the record matches what the team agreed | no | always, before a plan takes effect |
 | That spending diverges from the operating budget | That actual spending diverges from the agreed operating budget; never a member's own spending | Team budget & profit-share allocation (`bss:capability/budget-to-actuals-tracking`) | no | when the plan is adjusted for a divergence (steward survey, Team Management 10) |
 
@@ -73,10 +73,10 @@ All codes below are new with this contract, except where marked (exists).
 | --- | --- | --- | --- |
 | A plan is to be drafted and the team's work items and expected demand are not set out | `bss.not-ready.own-work-items-not-set-out` | No plan is drafted | Have them gathered, then start again. Which capability sets them out is Open (open question 1) |
 | A plan is to take effect and the team has not agreed the draft or revision by consensus | `bss.not-ready.own-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the team's consensus decision |
-| A plan is asked for and the team has no current work plan | `bss.not-found.own-work-plan-not-found` | Nothing changes | Have a plan drafted and agreed by the team |
+| *Proposed.* A plan is asked for and the team has no current work plan | `bss.not-found.own-work-plan-not-found` | Nothing changes | Have a plan drafted and agreed by the team |
 | The plan is asked to allocate a responsibility or to change a TMLU commitment | `bss.declined.own-work-plan-changes-no-commitment` | No responsibility is allocated and no commitment changed (guarantee 4) | Take it to Responsibility allocation, or to TMLU review and TMLU negotiation |
-| The team's available capacity is needed for the draft and is not set out | `bss.not-ready.team-capacity-not-set-out` (exists) | No draft relies on an assumed capacity | Have it set out in Project management (Team capacity planning) |
-| A leave or an absence is to be planned around, and no source says how its notice reaches work planning | `bss.undecided.departure-or-absence-notice-to-team` (exists) | Open; no reason for an absence is taken in | Stop and raise the open question |
+| *Proposed.* The team's available capacity is needed for the draft and is not set out | `bss.not-ready.team-capacity-not-set-out` (exists) | No draft relies on an assumed capacity | Have it set out in Project management (Team capacity planning) |
+| *Proposed.* A leave or an absence is to be planned around, and no source says how its notice reaches work planning | `bss.undecided.departure-or-absence-notice-to-team` (exists) | Open; no reason for an absence is taken in | Stop and raise the open question |
 
 ## Rules enforced
 
@@ -110,4 +110,4 @@ The edge `bss:capability/responsibility-allocation` precedes `bss:capability/tea
 5. What the plan may hold about a member, and whether an AI agent drafting it may read members' commitments.
 6. Whether the hand-overs inside Team Management need an agreed message.
 7. Guarantee 5 has no scenario.
-8. Guarantee 7 needs a typed edge from Budget-to-actuals tracking to this capability in `bss:journey/operating-budget-cycle`, stage 5; listed for the graph.
+8. Settled: the graph holds `bss:capability/budget-to-actuals-tracking` triggers this capability (guarantee 7).

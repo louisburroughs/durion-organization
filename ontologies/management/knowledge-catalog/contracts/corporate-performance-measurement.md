@@ -23,18 +23,18 @@ sources:
 
 # Corporate performance measurement: capability contract
 
-Promises those who rely on the corporate performance measures (the people who set the strategy, and Governance for board reporting) that each measure is defined against a corporate goal, has a baseline, is computed the same way each time from its sources, and changes only by a person's decision.
+Promises those who rely on the corporate performance measures (the people who set the strategy, and Governance for board reporting) that each measure is defined against a corporate goal, has a baseline, is computed the same way each time from its sources, and changes only by the Management Team's consensus decision.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The corporate themes and goals | The goals the measures show progress toward | Strategy (`mgmt:capability/strategic-theme-setting`) | no | always |
-| A proposed measure, or a change to one | A draft definition with a proposed baseline; never a measure | Strategy (Chief executive officer; Portfolio steward for product and portfolio measures; candidates) | no | when measures are defined or changed |
+| A proposed measure, or a change to one | A draft definition with a proposed baseline; never a measure | Strategy (`mgmt:role/chief-executive-officer`; `mgmt:role/portfolio-steward` for product and portfolio measures) | no | when measures are defined or changed |
 | The decision on a measure | That the Management Team has decided the definition and the baseline by consensus (Strategy & Governance 1) | Consensus decisions & escalation (Management Team) | no | before a measure is monitored |
-| Financial actuals | Figures from the books | Accounting & financial reporting. No context-map row carries them (open question 1) | no | when a measure's definition uses them |
+| Financial actuals | Figures from the books | *Proposed:* Accounting & financial reporting. No context-map row carries them (open question 1) | no | when a measure's definition uses them |
 | The state of the products and Product Teams | Product and portfolio facts a measure uses | Product portfolio management (same domain) | no | when a measure's definition uses them |
-| Analytics methods and common metric definitions | The methods and definitions used in setting measures | Business analytics methods & training (Business Support Team) | no | Open: which Management subdomain uses them (entry, open question 3) |
+| *Proposed.* Analytics methods and common metric definitions | The methods and definitions used in setting measures | Business analytics methods & training (Business Support Team) | no | Open: which Management subdomain uses them (entry, open question 3) |
 
 ## Outputs
 
@@ -48,32 +48,32 @@ Both are in the Strategy & Governance domain (shared kernel). Other uses in the 
 
 1. For a measure to be defined: the corporate themes and goals have been set ("Measures are defined and baselined for the corporate goals"; made true by `mgmt:capability/strategic-theme-setting`).
 2. For a measure to be monitored: the Management Team has decided its definition and its baseline by consensus ("A measure is chosen or changed by a person, not by its computation"; Strategy & Governance 1).
-3. For a value to be computed: the financial actuals and the other sources the definition names are at hand ("A defined measure is monitored by its definition").
+3. *Proposed.* For a value to be computed: the financial actuals and the other sources the definition names are at hand ("A defined measure is monitored by its definition").
 
 ## Guarantees
 
 1. Each corporate performance measure shows progress toward a corporate goal and has a baseline ("Measures are defined and baselined for the corporate goals").
-2. A measure's value is computed as its definition says, and its progress is shown against its baseline ("A defined measure is monitored by its definition"; rests on the candidate mode).
+2. *Proposed.* A measure's value is computed as its definition says, and its progress is shown against its baseline ("A defined measure is monitored by its definition"; rests on the candidate mode).
 3. The measures are supplied to Governance for board reporting ("The measures are supplied for board reporting"; `mgmt:catalog/contract/board-reporting`, precondition 2).
-4. A draft definition or a draft change is never monitored as a measure; the measures already defined stay as they are until a person decides ("A measure is chosen or changed by a person, not by its computation").
-5. No value is shown for a measure whose source is missing: nothing is estimated in its place. No scenario; what is shown instead is open (entry, open question 5).
+4. A draft definition or a draft change is never monitored as a measure; the measures already defined stay as they are until the Management Team decides by consensus ("A measure is chosen or changed by a person, not by its computation").
+5. *Proposed.* No value is shown for a measure whose source is missing: nothing is estimated in its place. No scenario; what is shown instead is open (entry, open question 5).
 6. In the strategy cycle the measures are decided before anything is submitted to the board, and the board oversees them without approving them ("Measures are decided before board submission"; Strategy & Governance 1 and 2).
 
 ## Error behaviour
 
-All codes below are new with this contract, except `mgmt.not-found.themes-and-goals-not-set`, which exists and is passed on.
+Codes are defined in the Management Team's [`errors.md`](errors.md); `mgmt.not-found.themes-and-goals-not-set` is passed on.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Measures are to be defined and no corporate themes and goals are set | `mgmt.not-found.themes-and-goals-not-set` | No measure is defined | Wait for the themes and goals to be set |
-| A measure is asked for that has not been defined | `mgmt.not-found.corporate-measure-not-defined` | Nothing is returned in its place | Propose the measure |
-| A draft definition or change is to be monitored and no person has decided it | `mgmt.not-ready.corporate-measure-not-decided` | The measures already defined stay as they are (guarantee 4) | Take the draft to the decision |
+| *Proposed.* A measure is asked for that has not been defined | `mgmt.not-found.corporate-measure-not-defined` | Nothing is returned in its place | Propose the measure |
+| A draft definition or change is to be monitored and the Management Team has not decided it by consensus | `mgmt.not-ready.corporate-measure-not-decided` | The measures already defined stay as they are (guarantee 4) | Take the draft to the decision |
 | A measure is to be monitored and it has no baseline | `mgmt.not-ready.corporate-measure-not-baselined` | No progress is shown for it | Set the baseline |
-| A value is to be computed and a source the definition names is missing or late | `mgmt.not-ready.corporate-measure-source-missing` | No value is shown for the measure for that period (guarantee 5) | Obtain the source, then compute again |
-| Which measures, targets or monitoring frequency apply has to be known | `mgmt.undecided.corporate-measures-not-chosen` | Open | Stop and raise the open question (entry, open question 2) |
-| A corporate measure and a common metric definition differ | `mgmt.undecided.corporate-measure-and-common-metric-definition` | Open | Stop and raise the open question (entry, open question 3) |
-| A value would rest on a period that is not closed | `mgmt.undecided.open-period-figures-in-corporate-measures` | Open | Stop and raise the open question (entry, open question 5) |
-| A corporate goal is changed or withdrawn while a measure rests on it | `mgmt.undecided.goal-changed-while-measured` | The measure stays as defined. Open: what follows | Stop and raise the open question |
+| *Proposed.* A value is to be computed and a source the definition names is missing or late | `mgmt.not-ready.corporate-measure-source-missing` | No value is shown for the measure for that period (guarantee 5) | Obtain the source, then compute again |
+| *Proposed.* Which measures, targets or monitoring frequency apply has to be known | `mgmt.undecided.corporate-measures-not-chosen` | Open | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* A corporate measure and a common metric definition differ | `mgmt.undecided.corporate-measure-and-common-metric-definition` | Open | Stop and raise the open question (entry, open question 3) |
+| *Proposed.* A value would rest on a period that is not closed | `mgmt.undecided.open-period-figures-in-corporate-measures` | Open | Stop and raise the open question (entry, open question 5) |
+| *Proposed.* A corporate goal is changed or withdrawn while a measure rests on it | `mgmt.undecided.goal-changed-while-measured` | The measure stays as defined. Open: what follows | Stop and raise the open question |
 
 ## Rules enforced
 
@@ -81,7 +81,7 @@ No catalog policy or invariant exists for this capability.
 
 - `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: the financial actuals are taken from the books, never kept here (input and precondition 3).
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: the capability sends no measure outside the company; a measure leaves only inside material that has passed the gate.
-- Guarantees 2 and 4 rest on the graph's mode and mode reason, which are candidates.
+- Guarantee 2 rests on the mode (proposed); guarantee 4 on a decided scenario.
 
 ## Related capabilities
 
@@ -98,7 +98,7 @@ Not reported: an edge to Business Support's Goal and measure-setting methods (sa
 - Capability entry: [`../capabilities/corporate-performance-measurement.md`](../capabilities/corporate-performance-measurement.md)
 - Specification: [`../specifications/corporate-performance-measurement.feature`](../specifications/corporate-performance-measurement.feature)
 - Rules: none of its own; [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md), [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md)
-- Decisions: none recorded for this capability. Management domain map, open question 3 (analytics methods) is open.
+- Decisions: Management decisions-steward-survey.md, Strategy & Governance 1 and 2. Management domain map, open question 3 (analytics methods) is open.
 - Cross-domain contracts it relies on: none. The hand-over to Board reporting stays inside the Strategy & Governance domain; the Business Support row "Analytics methods and training" is owned on Business Support's side and has no contract yet.
 
 ## Open questions

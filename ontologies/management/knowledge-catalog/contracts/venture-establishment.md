@@ -33,7 +33,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The authorization of the venture | A decision of the Management Team on a proposal | Product portfolio management (New venture authorization) | no | always |
-| The proposal the venture is built from | The proposal for a new product or ontology. Open: whether the proposers are named in it | New product & ontology proposals (Product Team) | no | always |
+| The proposal the venture is built from | The proposal for a new product or ontology. *Proposed:* Open: whether the proposers are named in it | New product & ontology proposals (Product Team) | *Proposed:* no | always |
 | The funding envelope | The funding set for the venture's product and team | Capital planning | no | always |
 | The technical skills the first members need | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
 | Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle; forming a new team is point 3 of the Technical Team's transfer policy, tech3-049). The Chief technology officer asks for and reads the view, with the Portfolio steward contributing (The Board, R-54, 10 December 2026). The row Advancement & transfer pathways to Product portfolio management is drawn; its cross-domain contract and event are `tech-talent-development`'s to write (tech3-014) | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a first member is sought by transfer |
@@ -43,7 +43,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The established venture | That the venture stands as a product of the portfolio, with its mandate and funding envelope. Open: what a mandate holds | Product roadmap & improvement (Product Team; the Product Team context map's "portfolio decisions, funding, capacity"); Product portfolio management | no |
+| The established venture | That the venture stands as a product of the portfolio, with its mandate and funding envelope. *Proposed:* Open: what a mandate holds | *Proposed:* Product roadmap & improvement (Product Team; the Product Team context map's "portfolio decisions, funding, capacity"); Product portfolio management | no |
 | Team capacity needs | Roles, skills and timing; no named person | Talent acquisition | no |
 | The first member chosen | The identity of the person chosen and the published role, once the joining is recorded; to the team on the context-map row "Each formed member who has joined the team" (The Board, 13 December 2026) | Talent acquisition, when the person is not yet an employee; Membership & hiring (Product Team) | yes; held in Talent acquisition and in the team |
 | That the first members are formed | The notice that the formation has ended and selection and hiring are the team's own: the team can reach consensus and the formed members' TMLUs are agreed (Strategy & Governance 12 and 4) | Membership & hiring (Product Team), on the context-map row "Notice that the formation or rebuild has ended" (The Board, 13 December 2026) | no |
@@ -53,7 +53,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 
 1. The venture is authorized (`mgmt:capability/new-venture-authorization`; specification, "A proposal that has not been authorized is not established").
 2. A funding envelope is set for the venture (`mgmt:capability/capital-allocation`; [funding envelopes contract](capital-planning-to-product-portfolio-management-funding-envelopes.md); specification, first scenario).
-3. The first members of the venture's Product Team are not yet formed (specification, "The first members are formed, and the team then selects and hires for itself"). Open: how many members are "first members".
+3. The first members of the venture's Product Team are not yet formed (specification, "The first members are formed, and the team then selects and hires for itself"). *Proposed:* Open: how many members are "first members".
 
 ## Guarantees
 
@@ -63,7 +63,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 4. Team capacity needs passed to Talent acquisition state roles, skills and timing and name no person ("Team capacity needs name roles, skills and timing, never a person").
 5. The venture is followed until its team runs itself; then the establishment ends and no member is formed for the team here ("The venture is followed until its team runs itself"). Open: what shows it.
 6. Nothing is stood up, and nobody is formed as a first member, for a proposal that has not been authorized ("A proposal that has not been authorized is not established").
-7. A first member is chosen by the holder of a role; an AI agent may prepare the mandate and work with a person, and chooses nobody (entry, How it is done; rests on the capability's candidate mode, not on a scenario).
+7. *Proposed.* A first member is chosen by the holder of a role; an AI agent may prepare the mandate and work with a person, and chooses nobody (entry, How it is done; rests on the capability's candidate mode, not on a scenario).
 8. Product portfolio management selects the first members in the forming team's place, by a named hand-over to Talent acquisition, until the team can reach consensus; the proposing team's members join by transfer (Strategy & Governance 12).
 9. A venture's funding envelope requires its authorization, and an authorization lapses without an envelope (Strategy & Governance 12).
 
@@ -74,12 +74,12 @@ Strategy & Governance 12 settled how members of the proposing team join, how a c
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Establishment is asked for a proposal that has not been authorized | `mgmt.not-ready.venture-not-authorized` | Nothing is stood up and nobody is formed (guarantee 6) | Waits for the authorization decision |
-| No funding envelope is set for the venture | `mgmt.not-found.funding-envelope-not-set` (Capital planning's code) | The venture is not recorded as established. Open: whether first members may be formed before the envelope | Checks with Capital planning |
-| A mandate is to be drawn up and nothing records what a mandate holds | `mgmt.undecided.venture-mandate-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
+| No funding envelope is set for the venture | `mgmt.not-found.funding-envelope-not-set` (Capital planning's code) | The venture is not recorded as established. *Proposed:* Open: whether first members may be formed before the envelope | Checks with Capital planning |
+| *Proposed.* A mandate is to be drawn up and nothing records what a mandate holds | `mgmt.undecided.venture-mandate-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | A capacity need names a person | `mgmt.not-permitted.named-person-in-capacity-needs` | Nothing is passed to Talent acquisition (guarantee 4) | Restates the need as roles, skills and timing |
 | A member is to be formed for a team whose first members are formed, or which runs itself | `mgmt.not-permitted.team-selects-for-itself` | No member is chosen; the choice is the team's (guarantees 2 and 5) | The team selects and hires the member itself |
-| No suitable person is available as a first member | `mgmt.not-found.no-person-available-for-team` | No first member is chosen. Open: what follows | Open |
-| A person chosen declines | `mgmt.withdrawn.chosen-person-declined` | The person does not join the team. Open: what follows | Open |
+| *Proposed.* No suitable person is available as a first member | `mgmt.not-found.no-person-available-for-team` | No first member is chosen. Open: what follows | Open |
+| *Proposed.* A person chosen declines | `mgmt.withdrawn.chosen-person-declined` | The person does not join the team. Open: what follows | Open |
 | Intake cannot take a first member on | intake's own code, passed on | See the [new-hire intake contract](new-hire-intake.md) | See that contract |
 
 ## Rules enforced

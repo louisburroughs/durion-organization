@@ -30,9 +30,9 @@ Promises the Support specialist and the team that the volume of support requests
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Customer support requests | How many support requests were raised, and when | Customer support (`pt:catalog/contract/support-request-handling`, guarantee 1) | no, as counts; the requests themselves may name a customer contact and stay in Customer support | always |
-| Support performance results | The team's measures of how requests were handled for a period | Customer support (`pt:catalog/contract/support-performance-measurement`, guarantee 1); same subdomain | no | when the effort needed is worked out from them; Open (open question 2) |
-| The forecast periods | Which periods a forecast covers | Open: none is recorded (open question 1) | no | Open |
-| Usage and customer analysis | Analysis of usage and customers for the forecast | Business analytics (graph relation). Open: no context-map row (open question 4) | no | Open |
+| Support performance results | The team's measures of how requests were handled for a period | Customer support (`pt:catalog/contract/support-performance-measurement`, guarantee 1); same subdomain | no | *Proposed:* when the effort needed is worked out from them; Open (open question 2) |
+| *Proposed.* The forecast periods | Which periods a forecast covers | Open: none is recorded (open question 1) | no | Open |
+| *Proposed.* Usage and customer analysis | Analysis of usage and customers for the forecast | Business analytics (graph relation). Open: no context-map row (open question 4) | no | Open |
 
 ## Outputs
 
@@ -40,7 +40,7 @@ Promises the Support specialist and the team that the volume of support requests
 | --- | --- | --- | --- |
 | Support demand forecast | Forecast volume of support requests for a period | Support specialist; held in Customer support | no |
 | Forecast comparison | Actual volume set against the forecast for a period that has passed | Support specialist; held in Customer support | no |
-| Support effort needed | The support effort the forecast points to | Support specialist, for the design of the support service (stage 3) and the matching of support effort to commitments (stage 4). To Project management: Open, no context-map row (open question 3) | no |
+| Support effort needed | The support effort the forecast points to | Support specialist, for the design of the support service (stage 3) and the matching of support effort to commitments (stage 4). *Proposed:* To Project management: Open, no context-map row (open question 3) | no |
 
 ## Preconditions
 
@@ -49,8 +49,8 @@ Promises the Support specialist and the team that the volume of support requests
 
 ## Guarantees
 
-1. A support demand forecast is recorded without a person approving it, and the support effort needed is available to the Support specialist ("Support demand is forecast and the effort needed is made known"; graph description and mode reason).
-2. The effort estimate is reviewed for the team after it is recorded (same scenario; graph mode reason "the team reviews the resulting effort estimate"). Which role reviews is Open (open question 5).
+1. A support demand forecast is recorded *Proposed:* without a person approving it, and the support effort needed is available to the Support specialist ("Support demand is forecast and the effort needed is made known"; graph description and mode reason).
+2. *Proposed.* The effort estimate is reviewed for the team after it is recorded (same scenario; graph mode reason "the team reviews the resulting effort estimate"). Which role reviews is Open (open question 5).
 3. For a period that has passed, actual volume is compared with the forecast and the comparison recorded; no comparison is recorded for a period with no support requests held ("Actual volume is compared with the forecast"; "No comparison is made for a period with no support requests held").
 4. The support effort needed is never given as a member's commitment or as the team's decision on support ("The effort needed is evidence, not a commitment or a decision"; `pt:catalog/contract/commitment-and-capacity-matching`, guarantee 1; `pt:catalog/invariant/consensus-not-voting`).
 5. The forecasting stays with the team in Customer support; Business Support's published analytics methods may be used without approval ("The team forecasts its own support demand"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
@@ -63,15 +63,15 @@ It promises nothing about the forecast periods, how volume becomes effort, how t
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Demand is to be forecast, or a period compared, and no customer support requests are held for it | `pt.not-ready.support-request-volume-not-available` | Nothing is forecast or compared for it (preconditions 1 and 2) | Checks the period, or waits until requests are held |
-| A forecast, a comparison or the effort needed is looked for and none is recorded for the period | `pt.not-found.support-demand-forecast-not-found` | Nothing is returned | Checks which period is meant, or has demand planned |
+| *Proposed:* Demand is to be forecast, or a period compared, and no customer support requests are held for it | `pt.not-ready.support-request-volume-not-available` | Nothing is forecast or compared for it (preconditions 1 and 2) | Checks the period, or waits until requests are held |
+| *Proposed.* A forecast, a comparison or the effort needed is looked for and none is recorded for the period | `pt.not-found.support-demand-forecast-not-found` | Nothing is returned | Checks which period is meant, or has demand planned |
 | The effort needed is asked for as a member's commitment | `pt.declined.support-effort-is-not-a-commitment` | Nothing is matched to a member (guarantee 4) | Takes it to Commitment and capacity matching |
 | The effort needed or the forecast is asked for as the team's decision on support | `pt.declined.support-measures-are-not-a-decision` | Nothing is decided (guarantee 4) | Takes the change to the team's consensus decision |
-| A forecast is asked for a period and no rule says which periods a forecast covers | `pt.undecided.support-forecast-periods-undefined` | Nothing is forecast on an assumed period | Stops and raises the open question (open question 1) |
-| The effort needed is to be worked out and no basis turns volume into effort | `pt.undecided.support-effort-basis-undefined` | No effort is stated on an assumed basis | Stops and raises the open question (open question 2) |
-| The support effort needed is to pass from Customer support to Project management | `pt.undecided.support-effort-to-project-management-handover-not-agreed` | Nothing crosses on an unrecorded link; the effort stays available to the Support specialist | Stops and raises the open question (open question 3) |
-| Usage or customer analysis is to come from Business analytics to Customer support | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing is taken in on an unrecorded link | Stops and raises the open question (open question 4) |
-| The effort estimate is to be reviewed, and which role reviews it or what follows a review that does not accept it is not recorded | `pt.undecided.support-effort-review-not-defined` | The estimate stands as recorded and is not withdrawn on an assumed rule | Stops and raises the open question (open question 5) |
+| *Proposed.* A forecast is asked for a period and no rule says which periods a forecast covers | `pt.undecided.support-forecast-periods-undefined` | Nothing is forecast on an assumed period | Stops and raises the open question (open question 1) |
+| *Proposed.* The effort needed is to be worked out and no basis turns volume into effort | `pt.undecided.support-effort-basis-undefined` | No effort is stated on an assumed basis | Stops and raises the open question (open question 2) |
+| *Proposed.* The support effort needed is to pass from Customer support to Project management | `pt.undecided.support-effort-to-project-management-handover-not-agreed` | Nothing crosses on an unrecorded link; the effort stays available to the Support specialist | Stops and raises the open question (open question 3) |
+| *Proposed.* Usage or customer analysis is to come from Business analytics to Customer support | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing is taken in on an unrecorded link | Stops and raises the open question (open question 4) |
+| *Proposed.* The effort estimate is to be reviewed, and which role reviews it or what follows a review that does not accept it is not recorded | `pt.undecided.support-effort-review-not-defined` | The estimate stands as recorded and is not withdrawn on an assumed rule | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
 

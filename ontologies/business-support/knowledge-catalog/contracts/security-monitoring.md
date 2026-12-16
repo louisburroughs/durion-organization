@@ -11,6 +11,7 @@ sources:
   - bss:catalog/capability/security-monitoring
   - bss:catalog/specification/security-monitoring
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - bss:catalog/policy/security-policies-published-once-for-every-team
   - bss:catalog/contract/security-incident-response
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
@@ -21,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 20)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI Agent Engineering 6)
 ---
 
 # Security monitoring: capability contract
@@ -33,25 +35,25 @@ Promises the Security incident responder, and through Security incident response
 | --- | --- | --- | --- | --- |
 | Security events | The agreed security events from Durion's products, corporate systems and AI agent activity | Each holder's own observability: Product Teams for their products and agents, Workplace technology & support for corporate systems and corporate agents; the Technical Team's trail tooling records the agent trail (decided, Data Management & Security 1). Agent activity comes from a Product Team's SRE, and the Technical Team's Agent action observability can export observed agent activity (Product Development 5; Delivery Practices & Tooling 7); Business Support decides which agent activity reaches monitoring, and only agreed events do (Product Ontology 20; AI Agent Engineering 6). The rows that carry them are drawn: "Agreed security events and agent activity, forwarded from the team's SRE through its observability" (Product Teams) and "Agreed security events from corporate systems, from Workplace technology & support" (Management Team). Which events are agreed is open (open question 1) | Open: yes where events tie activity to a person's account (open question 4) | always |
 | The published security policies | The policies monitored against | Security policy & risk (graph relation; context-map row "security policies", same domain). None is written | no | always |
-| The monitoring limits | The detection rules and the limits AI triage applies | Security incident responder (mode reason) | no | always |
+| *Proposed.* The monitoring limits | The detection rules and the limits AI triage applies | Security incident responder (mode reason) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The security alert | That an event needs action, with what is known of it | Security incident responder; out of working hours, through Out-of-hours security response (same subdomain) | Open: yes where it names an account or a person |
-| The triage outcomes | Each event triaged, and whether it raised an alert | Held in Security operations & incident response, for the Security incident responder's review | Open (as the events) |
+| *Proposed.* The triage outcomes | Each event triaged, and whether it raised an alert | Held in Security operations & incident response, for the Security incident responder's review | Open (as the events) |
 
 ## Preconditions
 
-1. The monitoring limits are set by the Security incident responder (mode reason; scenario "A security event that needs action raises an alert for the Security incident responder", Given).
+1. *Proposed.* The monitoring limits are set by the Security incident responder (mode reason; scenario "A security event that needs action raises an alert for the Security incident responder", Given).
 2. To raise an alert: an event needs action under those limits (same scenario, When).
-3. To review triage outcomes: they are recorded (scenario "An event that needs no action raises no alert and stays open to review").
+3. *Proposed.* To review triage outcomes: they are recorded (scenario "An event that needs no action raises no alert and stays open to review").
 
 ## Guarantees
 
 1. A security event that needs action raises an alert for the Security incident responder; whether it is a security incident is decided in Security incident response ("A security event that needs action raises an alert for the Security incident responder").
-2. An event that needs no action raises no alert, and its triage outcome is kept for the Security incident responder's review afterwards ("An event that needs no action raises no alert and stays open to review"; mode reason).
+2. *Proposed.* An event that needs no action raises no alert, and its triage outcome is kept for the Security incident responder's review afterwards ("An event that needs no action raises no alert and stays open to review"; mode reason).
 3. An alert outside working hours is received through Out-of-hours security response ("An alert outside working hours is received through Out-of-hours security response"; graph description of `bss:capability/out-of-hours-security-response`).
 4. Systems and accounts are watched against the policies set in Security policy & risk; monitoring sets and changes no policy ("Monitoring enforces the security policies and sets none"; graph relation).
 5. Products, corporate systems and AI agent activity are watched only through the agreed security events their holders forward; each holder keeps running its own system ("Products, corporate systems and AI agent activity are watched from the events their holders send"; Data Management & Security 1).
@@ -61,9 +63,9 @@ Promises the Security incident responder, and through Security incident response
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| It must be decided whether an event needs action, and no classification or severity rating exists | `bss.undecided.security-incident-classification` (existing) | The event is kept among the triage outcomes; it is not dropped as "no action" by an assumed rule | Raises the open question; the Security incident responder reviews the event |
-| Facts about a person are to be collected or kept by monitoring and no privacy requirement says what is allowed | `bss.undecided.personal-data-in-security-monitoring` (new) | Nothing more is collected or kept than the event needs as far as known | Stops and raises the open question (entry, open question 4) |
-| An alert or triage outcome asked for does not exist | `bss.not-found.no-security-alert-recorded` (new) | Nothing is changed | Checks which alert is meant |
+| *Proposed.* It must be decided whether an event needs action, and no classification or severity rating exists | `bss.undecided.security-incident-classification` | The event is kept among the triage outcomes; it is not dropped as "no action" by an assumed rule | Raises the open question; the Security incident responder reviews the event |
+| *Proposed.* Facts about a person are to be collected or kept by monitoring and no privacy requirement says what is allowed | `bss.undecided.personal-data-in-security-monitoring` | Nothing more is collected or kept than the event needs as far as known | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* An alert or triage outcome asked for does not exist | `bss.not-found.no-security-alert-recorded` | Nothing is changed | Checks which alert is meant |
 
 ## Rules enforced
 

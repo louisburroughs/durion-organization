@@ -29,7 +29,7 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The proposed AI agent requirements | The requirements for agent behaviour, autonomy and checks, new or revised, as the Technical Team proposes them. Open: what they hold (entry, open question 7) | Technical standards (Technical Team; Standards proposer), on the row "AI agent and backup-and-recovery requirements proposed for approval" | no | always |
-| The agent methods the requirements build on | The methods for domain agents the proposal rests on | Domain-agent methods (Technical Team; graph `relates_to`). Open: no context-map row carries them to Standards | no | Open |
+| *Proposed.* The agent methods the requirements build on | The methods for domain agents the proposal rests on | Domain-agent methods (Technical Team; graph `relates_to`). Open: no context-map row carries them to Standards | no | Open |
 | The published security policies and obligations | What the proposal is checked against before the decision | Security policy & risk (Business Support) and Compliance (Shared Operations 2); no context-map row yet carries the security policies to Standards | no | always |
 | The approved AI agent requirements in force | The requirements and version already published | Standards (Standards publication and versioning) | no | for a revision |
 
@@ -38,7 +38,7 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The prepared review | The review of a proposal, prepared with AI help, with the check against security policies and obligations and the Product Teams' comments the proposal records | Technical standards approval (`mgmt:capability/technical-standards-approval`, same subdomain), for the Management Team's decision (Shared Operations 1) | no |
-| Whether something falls within the approved requirements | The approved requirements that apply, for a check | Whoever checks against them (entry, Used by). Open: whether this sits here (entry, open question 8) | no |
+| *Proposed.* Whether something falls within the approved requirements | The approved requirements that apply, for a check | Whoever checks against them (entry, Used by). Open: whether this sits here (entry, open question 8) | no |
 
 ## Preconditions
 
@@ -68,15 +68,15 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | Proposed requirements are treated as binding, or sent for publication, before approval | `mgmt.not-ready.standard-not-approved` (existing) | Nothing binds a team (guarantee 3) | Take the proposal through Standards for approval |
 | Standards is asked to oversee, restrict or halt a product's AI agent | `mgmt.not-permitted.agent-oversight-outside-the-team` (new) | Nothing is done to the agent (guarantee 4) | Take it to the Product Team that owns the agent |
 | A revision names requirements that are not approved and published | `mgmt.not-found.standard-not-published` (existing) | Nothing is decided | Check which requirements are meant |
-| A check is asked against approved AI agent requirements and none is approved | `mgmt.not-found.no-approved-ai-agent-requirements` (new) | Nothing is reported as within or outside requirements | Raise the gap; none is approved yet |
-| The decision is to go back to the Technical Team and no context-map row carries it | `mgmt.undecided.requirements-decision-route-to-technical-team` (new) | Open | Stop and raise the open question (entry, open question 5) |
-| It is needed whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (existing) | Nothing is decided on an assumed rule | Stop and raise the open question |
+| *Proposed.* A check is asked against approved AI agent requirements and none is approved | `mgmt.not-found.no-approved-ai-agent-requirements` (new) | Nothing is reported as within or outside requirements | Raise the gap; none is approved yet |
+| *Proposed.* An approval is to be told back to the Technical Team and no context-map row carries it | `mgmt.undecided.requirements-decision-route-to-technical-team` (new) | Open | Stop and raise the open question (entry, open question 5) |
+| *Proposed.* It is needed whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (existing) | Nothing is decided on an assumed rule | Stop and raise the open question |
 
 ## Rules enforced
 
 - `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`: points 1 and 2 show in guarantees 1 and 4 and in `mgmt.not-permitted.agent-oversight-outside-the-team`.
 - `bss:catalog/policy/security-policies-published-once-for-every-team` and `mgmt:catalog/policy/obligations-published-once-for-every-domain`: guarantee 6.
-- "Only approved standards bind teams" (Management domain map, Standards row; no catalog entry yet): guarantee 3 and precondition 2.
+- "Only approved standards bind teams" (Management domain map, Standards row; no catalog entry yet): guarantee 3 and `mgmt.not-ready.standard-not-approved`.
 
 ## Related capabilities
 
@@ -84,7 +84,7 @@ Promises the Technical Team, Technical standards approval and every Product Team
 | --- | --- | --- | --- |
 | AI agent standards approval | requires | AI agent standards proposal (`tech:capability/ai-agent-standards-proposal`) | Precondition 1: there is nothing to decide without the proposal |
 | Security policy incorporation (`tech:capability/security-policy-incorporation`) | precedes | AI agent standards approval | `mgmt:journey/technical-standard-approval` stage 1 before stage 2; `tech:journey/ai-agent-requirements-proposal` stage 2 before stage 3 |
-| AI agent standards approval | precedes | Technical standards approval (`mgmt:capability/technical-standards-approval`) | The review passes to the decision there (guarantee 1; Shared Operations 1). Proposed; replaces the edge from Standards publication and versioning, which now requires Technical standards approval only |
+| AI agent standards approval | precedes | Technical standards approval (`mgmt:capability/technical-standards-approval`) | The review passes to the decision there (guarantee 1; Shared Operations 1) |
 
 ## Links
 
@@ -100,6 +100,6 @@ Promises the Technical Team, Technical standards approval and every Product Team
 2. Decided (Shared Operations 2): no consultation of Standards' own.
 3. Decided (Shared Operations 2): the check is required, and made in this review.
 4. Decided (Shared Operations 1): Management Team consensus with the CTO's agreement.
-5. No context-map row carries the decision back to the Technical Team (entry, open question 5).
+5. A returned proposal goes back on the two-way row Technical Team to Standards ("a proposal returned, with the reason"); whether an approval is told back on the same row is not recorded (entry, open question 5).
 6. Decided (third open register, tech3-046, 10 December 2026): a returned proposal may be redrafted and put forward again as a new version through the same route, answering each of Standards' recorded reasons, with no limit on resubmissions.
 7. Whether checking something against the approved requirements sits here (entry, open question 8).

@@ -63,14 +63,14 @@ Kind of interface: an **agreed message** between two domains of the same team ("
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Standards check definition | none | As in the CI/CD contract; not yet in the Technical glossary |
-| Approved standard | Product Team (candidate term) | The Product Team glossary notes the Management glossary may be the better home |
+| *Proposed.* Standards check definition | tech | Draft glossary term |
+| *Proposed.* Approved standard | Product Team (candidate term) | The Product Team glossary notes the Management glossary may be the better home |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A definition is asked for that the Standards proposer has not confirmed | `tech.not-ready.standards-check-definition-not-confirmed` | Waits for it |
+| *Proposed.* A definition is asked for that the Standards proposer has not confirmed | `tech.not-ready.standards-check-definition-not-confirmed` | Waits for it |
 | A definition is asked for and none exists for the requirement meant | `tech.not-found.standards-check-definition-not-found` | Checks which requirement is meant |
 | A definition is asked to require more than the approved requirement | `tech.declined.standards-check-definition-adds-no-requirement` | Uses only what is defined; a change goes through Standards |
 

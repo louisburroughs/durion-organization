@@ -28,8 +28,8 @@ Promises Marketing that insights on which positioning, materials and campaigns w
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Prepared campaign and marketing data | Data about positioning, materials and campaigns, made ready for analysis | Business analytics (`pt:capability/analytics-data-preparation`) | Open: yes where it tracks a prospect or customer who is a person (entry, open question 2) | always |
-| The agreed measures | The measures the team agreed with its marketing goals | Marketing (`pt:journey/commercial-goal-setting`, outcome; same domain). Open: what they are (entry, open question 1) | no | always |
+| Prepared campaign and marketing data | Data about positioning, materials and campaigns, made ready for analysis | Business analytics (`pt:capability/analytics-data-preparation`) | *Proposed:* Open: yes where it tracks a prospect or customer who is a person (entry, open question 2) | always |
+| The agreed measures | The measures the team agreed with its marketing goals | Marketing (`pt:journey/commercial-goal-setting`, outcome; same domain). *Proposed:* Open: what they are (entry, open question 1) | no | always |
 | The analytics method | How the analysis is done, with the method's version | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
 | A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
 
@@ -37,7 +37,7 @@ Promises Marketing that insights on which positioning, materials and campaigns w
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Marketing effectiveness insights | Which positioning, materials and campaigns worked, measured against the agreed measures | Business analytics (held there); Marketing (context map: "insights"); Product marketer. Open: Roadmap steward and Product Evolution (no row) | Open: about campaigns and audiences, not a named person, until decided |
+| Marketing effectiveness insights | Which positioning, materials and campaigns worked, measured against the agreed measures | Business analytics (held there); Marketing (context map: "insights"); Product marketer. *Proposed:* Open: Roadmap steward and Product Evolution (no row) | *Proposed:* Open: about campaigns and audiences, not a named person, until decided |
 
 ## Preconditions
 
@@ -62,16 +62,16 @@ Promises Marketing that insights on which positioning, materials and campaigns w
 | Insights are asked for and the data has not been prepared | `pt.not-ready.analytics-data-not-prepared` | No insights are produced (guarantee 2) | Has the data prepared (Analytics data preparation) |
 | Effectiveness is to be measured and no measures are agreed for the team's marketing goals | `pt.not-ready.marketing-measures-not-agreed` | Nothing is recorded as measured against agreed measures (guarantee 3) | Takes the marketing goals and their measures to the team (Setting sales and marketing goals); baselines may be recorded meanwhile (guarantee 6) |
 | Insights are to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as an insight (guarantee 6) | States the method and version used |
-| Marketing effectiveness insights are looked for and none are recorded | `pt.not-found.marketing-effectiveness-insights-not-found` | Nothing is returned | States the campaign or material, or waits for the analysis |
+| *Proposed.* Marketing effectiveness insights are looked for and none are recorded | `pt.not-found.marketing-effectiveness-insights-not-found` | Nothing is returned | States the campaign or material, or waits for the analysis |
 | Insights are asked for as a decision on the marketing approach | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 5) | Takes the insights to the team |
-| It must be known whether campaign data about a person may be used, or whether an insight may name one | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded as an insight | Stops and raises the open question (entry, open question 2) |
-| Insights are to pass to a subdomain outside Go-to-Market and no context-map row carries them | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It must be known whether campaign data about a person may be used, or whether an insight may name one | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded as an insight | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Insights are to pass to a subdomain outside Go-to-Market and no context-map row carries them | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: the team measures its own marketing; a supplied method sets no measure (precondition 2 names the team's own measures).
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the undecided error.
-- Guarantees 3 and 4 rest on the graph's mode reason (candidate); guarantee 5 on the domain map's "What the team decides".
+- Guarantees 3 and 4 rest on decided scenarios of the accepted specification; guarantee 5 on the domain map's "What the team decides".
 
 ## Related capabilities
 
@@ -89,7 +89,7 @@ No edge is reported to Usage analysis or Customer analysis (both at stage 5): no
 - Capability entry: [`../capabilities/marketing-effectiveness-analysis.md`](../capabilities/marketing-effectiveness-analysis.md)
 - Specification: [`../specifications/marketing-effectiveness-analysis.feature`](../specifications/marketing-effectiveness-analysis.feature)
 - Rules: [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md); [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: none recorded in a "Decisions from review" table
+- Decisions: Product Team steward survey, Go-to-Market 8
 - Cross-domain contracts it relies on: none. The row to Marketing stays inside the Go-to-Market domain.
 
 ## Open questions
@@ -98,4 +98,3 @@ No edge is reported to Usage analysis or Customer analysis (both at stage 5): no
 2. Personal data in campaign data and insights; no law is stated (entry, open question 2). Needs agreement from `bss-data-management-security`.
 3. Insights to roles outside Go-to-Market (entry, open question 3). Needs agreement from `pt-product-evolution`.
 4. Campaign data from outside agencies and channels (entry, open question 4).
-5. Guarantees 3 and 4 rest on a candidate mode reason.

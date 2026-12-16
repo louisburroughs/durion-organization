@@ -32,7 +32,7 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 | --- | --- | --- | --- | --- |
 | An agreed move between teams | That an employee has advanced or moved, by name; only role-changing outcomes cross from the Technical Team by name (steward survey Human Resources 9): members are named only for advancement and transfer (Talent Development 5) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward; for other moves, the teams' Membership & hiring (no context-map row yet); held in Talent retention once received | yes | always |
 | The published role the employee holds after the move | Published role | The same source as the move | no | always (steward survey Human Resources 10) |
-| The team the employee has moved to | Which team selected the member | The same source as the move | no | when the move changes team |
+| *Proposed.* The team the employee has moved to | Which team selected the member | The same source as the move | no | when the move changes team |
 | That the member agrees to the move | A fact about the member's consent | Open: the source is not named | yes | always (steward survey Human Resources 10) |
 | That a move is withdrawn before it takes effect | A fact about the move | The same source as the move | yes | when a move is withdrawn |
 | Other Technical Team outcomes, and a persistent mentor shortfall | Counts only, never names: outcomes that change no employment, and a mentor shortfall that persists, reported and not escalated (Talent Development 5) | Advancement & transfer pathways (Technical Team), in Advancement and transfer reporting | no | when reported. Open: where it is used (entry, open question 6) |
@@ -42,11 +42,11 @@ Promises Pay and reward decisions that every agreed move between teams (a Techni
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The outcome, passed on | The advancement or transfer outcome as it was reported | Pay and reward decisions (Talent retention) | yes, when it is about an employee |
-| The outcome, for placement and workforce planning | Open: what is used, and whether about one employee or in aggregate (entry, open question 6) | People and pay framework steward (Talent acquisition) | Open |
+| *Proposed.* The outcome, for placement and workforce planning | Open: what is used, and whether about one employee or in aggregate (entry, open question 6) | People and pay framework steward (Talent acquisition) | Open |
 
 ## Preconditions
 
-1. The Technical Team has reported an advancement or transfer outcome (`tech:capability/advancement-and-transfer-reporting`; context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; "An advancement outcome is taken into pay and reward decisions").
+1. For a Technical Team advancement or transfer: the Technical Team has reported the outcome (`tech:capability/advancement-and-transfer-reporting`; context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; "An advancement outcome is taken into pay and reward decisions").
 2. For a transfer outcome: a receiving team has selected the member (`tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`; "A transfer outcome is taken into pay and reward decisions"). Intake does not test this; it is true of any transfer outcome that is reported.
 3. The member has agreed to the move ("A move the member has not agreed to is not taken in"; steward survey Human Resources 10).
 
@@ -88,7 +88,7 @@ Also shown by the sources, and reported in the run notes: Member transfer handov
 - Capability entry: [`../capabilities/advancement-outcome-intake.md`](../capabilities/advancement-outcome-intake.md)
 - Specification: [`../specifications/advancement-outcome-intake.feature`](../specifications/advancement-outcome-intake.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`transfer-needs-selection-by-the-receiving-team`](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md) (Technical Team)
-- Decisions: none recorded for this capability. Management domain map, Talent retention row; Management domain map, open question 8 (whether the conditions apply to a transfer or member exchange).
+- Decisions: steward survey Human Resources 9 and 10 (Management); Talent Development 5 (Technical); second open register, Confirmation 16; open register mgmt-093 (a transfer or member exchange uses none of the three check capabilities and goes through Advancement outcome intake). Management domain map, Talent retention row.
 - Cross-domain contracts it relies on: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes`](../../../technical/knowledge-catalog/contracts/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md) (Technical Team, draft), on the context-map row "Technical Team, Talent retention, Advancement and transfer outcomes"; the Technical Team (Advancement & transfer pathways) owns what is exposed.
 
 ## Open questions
@@ -96,7 +96,7 @@ Also shown by the sources, and reported in the run notes: Member transfer handov
 1. Settled (guarantee 5; steward survey Human Resources 10). No context-map row carries a move from a team's Membership & hiring to Talent retention; the error code `mgmt.undecided.move-between-teams-not-a-technical-team-outcome` is no longer used here.
 2. How a Technical Team skills level maps to a published role (entry, open question 2). Whether a move changes role and pay is settled (guarantee 6; steward survey Human Resources 10), so `mgmt.undecided.outcome-effect-on-role-and-pay` is no longer used here; a move that does not state the role after it raises `mgmt.not-ready.role-after-move-not-stated` (second open register, Confirmation 16, 10 December 2026).
 3. Settled (steward survey Human Resources 9): role-changing outcomes cross by name. `mgmt.undecided.individual-or-aggregate-outcome` is no longer used here.
-7. No error code covers a move the member has not agreed to (precondition 3) or a move withdrawn before it takes effect (guarantee 7); both are reported in the knock-on notes.
-4. Whether the outcome is also passed to Employment & separation, for the agreement and the record of the change of team (entry, open question 4). No output is written for it.
-5. The second output rests only on the contributing role's edge in the graph (entry, open question 6).
-6. Outside evidence is missing (entry, open question 8); see the run notes.
+4. No error code covers a move the member has not agreed to (precondition 3) or a move withdrawn before it takes effect (guarantee 7); both are reported in the knock-on notes.
+5. Whether the outcome is also passed to Employment & separation, for the agreement and the record of the change of team (entry, open question 4). No output is written for it.
+6. The second output rests only on the contributing role's edge in the graph (entry, open question 6).
+7. Outside evidence is missing (entry, open question 8); see the run notes.

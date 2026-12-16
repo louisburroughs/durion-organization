@@ -39,7 +39,7 @@ Contract support (Business Support Team, Legal) owns the meaning of the off-boar
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Feedback from teams that carried the process out | How the process works in use | Open: yes where it names a customer or a person | When a revision rests on it. Open: the row is one-way and does not carry it (open question 1) |
+| *Proposed.* Feedback from teams that carried the process out | How the process works in use | Open: yes where it names a customer or a person | When a revision rests on it. Open: the row is one-way and does not carry it (open question 1) |
 
 ## Permitted interactions
 
@@ -54,7 +54,7 @@ Both kinds, by part (decided 7 December 2026, Legal 13): the data rules, legal h
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Off-boarding process | Product Team | Business Support's glossary does not hold it; proposed for it in this run with the same meaning |
+| Off-boarding process | Product Team | Business Support's glossary holds it with the same meaning |
 | Customer off-boarding | Product Team | |
 | Data rules (for customer off-boarding) | Business Support | The Product Team glossary holds "Data rules (for off-boarding)" |
 
@@ -62,10 +62,10 @@ Both kinds, by part (decided 7 December 2026, Legal 13): the data rules, legal h
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; prepares no case on an assumed process |
+| *Proposed.* The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; prepares no case on an assumed process |
 | The team asks for its off-boarding to be carried out, approved or refused | `bss.declined.off-boarding-carried-out-by-the-product-team` | Carries it out and decides itself |
 | The team departs from a binding part of the process (a data rule, a legal hold or a contract obligation) | `bss.not-permitted.departure-from-binding-off-boarding-part` (replaces `bss.undecided.departure-from-off-boarding-process`) | Follows the binding part; departs only from the rest, recording its reason |
-| Feedback is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
+| *Proposed.* Feedback is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
 
 ## Links
 
@@ -77,6 +77,6 @@ Both kinds, by part (decided 7 December 2026, Legal 13): the data rules, legal h
 ## Open questions
 
 1. The row is one-way. The graph names "feedback on how the process works in use" from Customer success & accounts, and `bss:journey/customer-off-boarding-process-development`, stage 6, collects it; no row carries it back.
-2. *Closed by Legal 13:* the data rules, legal holds and contract obligations inside it bind; the rest is a service. The Product Team's contract ("and no other") now states an old position; listed for `pt-customer-experience`. Where the team records its reason is open.
+2. *Closed by Legal 13:* the data rules, legal holds and contract obligations inside it bind; the rest is a service. The Product Team's contract follows it (`pt:catalog/contract/customer-off-boarding`, guarantee 1). Where the team records its reason is open.
 3. The row ends in Customer success & accounts. The decision names DevOps and Pricing & subscriptions for steps of the process; no row carries the process to either. Needs agreement from `pt-product-development` and `pt-go-to-market`.
 4. Where the process is published: the journey uses service catalog publication, and no row links Contract support to Service catalog & service levels.

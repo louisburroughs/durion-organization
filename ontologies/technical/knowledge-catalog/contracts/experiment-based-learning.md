@@ -43,14 +43,14 @@ Promises a member in development, and the check of progress that works from the 
 | The Mentor's choice | That a person holding the Mentor role has chosen the experiment as fitting the member's plan | Mentor (role) | yes | to record a learning experiment |
 | The researcher's agreement to host | That the Technology researcher who owns the experiment agrees to host the member (Talent Development 8) | Technology researcher (role) | yes | to record a learning experiment |
 | The member's agreement to join | That the member agrees to join the experiment. Joining is a revision of the development plan, so the member and the Mentor agree it in Development planning (tech-061) | The member (no role in a graph); the Mentor (role) | yes | to record a learning experiment |
-| Evidence of growth | What the Mentor observed of the member's growth in the work on the experiment. Open: what it holds (entry, open question 5) | Mentor (role) | yes | to record evidence |
+| Evidence of growth | What the Mentor observed of the member's growth in the work on the experiment. *Proposed:* Open: what it holds (entry, open question 5) | Mentor (role) | yes | to record evidence |
 | Whose learning is asked about | Which member, or which experiment, the learning is read for | Whoever reads; held in Mentoring & skill growth | yes | when learning is read |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Suggested experiments, awaiting the Mentor's choice | Experiments that may fit the member's plan, prepared with AI help | Mentor (role) | yes |
+| *Proposed.* Suggested experiments, awaiting the Mentor's choice | Experiments that may fit the member's plan, prepared with AI help | Mentor (role) | yes |
 | The learning experiment | That the member works on a named experiment alongside the Mentor, for the member's plan | Mentoring & skill growth (held there); Technology research & experiments, by the cross-domain contract on "learning through experiments" | yes |
 | Evidence of growth | The Mentor's evidence of the member's growth from the work | Mentoring & skill growth: Learning effectiveness review (the Capability assessor role); also available to Capability assessment as a Mentor's observations and, by the context-map row "readiness", to Readiness review | yes |
 
@@ -59,15 +59,15 @@ Promises a member in development, and the check of progress that works from the 
 1. The member has an agreed development plan, passed to Mentoring & skill growth (`tech:catalog/contract/development-planning`, guarantee 3; specification, "No experiment is chosen without an agreed plan and a matched Mentor").
 2. The member has a standing pairing with a Mentor (`tech:catalog/contract/mentor-matching`, guarantee 3; same scenario; journey trigger).
 3. To record a learning experiment: the experiment is set up in Technology research & experiments, with a stated purpose and a ready tools-development sandbox (`tech:catalog/contract/practical-experimentation`, preconditions 2 and 3; first scenario).
-4. To record a learning experiment: a person holding the Mentor role has chosen the experiment as fitting the plan ("An experiment an AI agent suggests is not a choice"). Rests on the candidate mode reason.
+4. *Proposed.* To record a learning experiment: a person holding the Mentor role has chosen the experiment as fitting the plan ("An experiment an AI agent suggests is not a choice"). Rests on the candidate mode reason.
 5. To record evidence of growth: the member has a recorded learning experiment (first scenario).
 6. To record a learning experiment: the Technology researcher who owns the experiment has agreed to host the member ("A member joins an experiment only when its researcher agrees to host"; Talent Development 8).
 7. To record a learning experiment: the member and the Mentor have agreed the joining as a revision of the development plan in Development planning (`tech:capability/development-planning`; "A member joins an experiment only with the member's own agreement"; tech-061).
 
 ## Guarantees
 
-1. A member is shown as learning on an experiment only once a Mentor has chosen it as fitting the member's agreed development plan; experiments an AI agent suggests are not a choice ("A member learns on an experiment chosen to fit the development plan, alongside the Mentor"; "An experiment an AI agent suggests is not a choice"). Rests on the candidate mode.
-2. The member works on the experiment alongside the Mentor; AI may help with the work but gives no mentoring in the Mentor's place (first scenario; graph mode reason).
+1. *Proposed.* A member is shown as learning on an experiment only once a Mentor has chosen it as fitting the member's agreed development plan; experiments an AI agent suggests are not a choice ("A member learns on an experiment chosen to fit the development plan, alongside the Mentor"; "An experiment an AI agent suggests is not a choice"). Rests on the candidate mode.
+2. The member works on the experiment alongside the Mentor; *Proposed:* AI may help with the work but gives no mentoring in the Mentor's place (first scenario; graph mode reason).
 3. No experiment is chosen for a member who has no agreed development plan or no matched Mentor ("No experiment is chosen without an agreed plan and a matched Mentor").
 4. The member's work on an experiment runs only in a tools-development sandbox, never in production or in a Product Team's sandbox ("The member's work on an experiment stays out of production"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
 5. The Mentor's evidence of the member's growth from the work is recorded and available to the check of progress against the plan (first scenario; graph edge from `tech:role/mentor` to `tech:capability/learning-effectiveness-review`).
@@ -82,18 +82,18 @@ Promises a member in development, and the check of progress that works from the 
 | --- | --- | --- | --- |
 | An experiment is to be chosen for a member whose development plan is not agreed | `tech.not-ready.development-plan-not-agreed` (existing) | No experiment is chosen (guarantee 3) | Has the plan drafted and agreed (`tech:capability/development-planning`) |
 | An experiment is to be chosen for a member with no standing pairing | `tech.not-ready.member-has-no-mentor` | No experiment is chosen (guarantee 3) | Has a Mentor matched (`tech:capability/mentor-matching`) |
-| A suggested experiment is to be recorded, or read, as the member's learning and no Mentor has chosen it | `tech.not-ready.learning-experiment-not-chosen-by-mentor` | The member is not shown as learning on it (guarantee 1) | Puts the suggestion to the Mentor |
+| *Proposed.* A suggested experiment is to be recorded, or read, as the member's learning and no Mentor has chosen it | `tech.not-ready.learning-experiment-not-chosen-by-mentor` | The member is not shown as learning on it (guarantee 1) | Puts the suggestion to the Mentor |
 | The experiment named is not recorded in Technology research & experiments | `tech.not-found.experiment-not-found` (existing) | Nothing is recorded | Checks which experiment is meant |
 | The experiment has no ready tools-development sandbox | `tech.not-ready.experiment-sandbox-not-ready` (existing) | Nothing of the member's work runs (guarantee 4) | Leaves it to Practical experimentation and Sandbox provisioning; tries again |
-| No experiment that fits the member's plan is available | `tech.not-found.no-experiment-fits-plan` | Nothing is recorded; the plan stands. Open: where the gap goes (entry, open question 3) | Raises the gap with the Capability assessor; a skill experiments do not cover is the case for External training and certification |
+| *Proposed.* No experiment that fits the member's plan is available | `tech.not-found.no-experiment-fits-plan` | Nothing is recorded; the plan stands. Open: where the gap goes (entry, open question 3) | Raises the gap with the Capability assessor; a skill experiments do not cover is the case for External training and certification |
 | Evidence of growth is to be recorded for a member with no recorded learning experiment | `tech.not-ready.no-learning-experiment-recorded` | Nothing is recorded | Records the learning experiment first |
 | The capability is asked to run the work in production, record findings or a recommendation, judge readiness or progress, or change the member's TMLU, role, pay or employment | `tech.declined.outside-experiment-based-learning` | Nothing of it is done (guarantees 4, 6 and 7) | Practical experimentation for findings; Learning effectiveness review for progress; Readiness review for readiness; the Management Team for employment |
 | The Technology researcher who owns the experiment has not agreed to host the member | `tech.not-ready.researcher-has-not-agreed-to-host` | The member is not shown as learning on it (guarantee 8) | Asks the Technology researcher |
-| The member has not agreed to join the experiment, or the joining is not agreed as a revision of the plan | `tech.not-ready.member-has-not-agreed-to-join-experiment` (*new*) | The member is not shown as learning on it (guarantee 9) | Has the member and the Mentor agree the revision in Development planning |
-| The experiment ends or is set aside before the growth sought is shown | `tech.undecided.experiment-ends-during-learning` | The evidence already recorded stands; the plan stands | Stops and raises the open question (entry, open question 4) |
+| The member has not agreed to join the experiment, or the joining is not agreed as a revision of the plan | `tech.not-ready.member-has-not-agreed-to-join-experiment` (existing) | The member is not shown as learning on it (guarantee 9) | Has the member and the Mentor agree the revision in Development planning |
+| *Proposed.* The experiment ends or is set aside before the growth sought is shown | `tech.undecided.experiment-ends-during-learning` | The evidence already recorded stands; the plan stands | Stops and raises the open question (entry, open question 4) |
 | The member needs access to the experiment's sandbox and Identity & access management has not granted it | `tech.not-ready.lab-access-not-granted` (existing, reused) | No access is granted here; the member's work does not start in the sandbox (guarantee 4) | Has the access requested through Sandbox provisioning, which Identity & access management grants (Talent Development other 14); waits for the grant |
 | The member is one a Product Team hired directly and that team has not asked for a Technical Team mentor | `tech.declined.mentoring-not-requested-by-product-team` | No experiment is chosen; with no matched Mentor, guarantee 3 holds (Talent Development 10) | Leaves it to the Product Team to ask for a mentor |
-| The member or the Mentor leaves, or the placement ends, during the learning | `tech.withdrawn.person-left-during-development` (existing) | Open; guarantee 6 still holds | Open (`tech:journey/departure-during-development`) |
+| *Proposed.* The member or the Mentor leaves, or the placement ends, during the learning | `tech.withdrawn.person-left-during-development` (existing) | Open; guarantee 6 still holds | Open (`tech:journey/departure-during-development`) |
 
 ## Rules enforced
 

@@ -23,16 +23,16 @@ sources:
 
 # Post-incident review: capability contract
 
-Promises the Product Team that a handled incident is reviewed without blame, that causes and fixes count as agreed only when the people taking part agree on them, and that the committed fixes reach Product engineering; and promises the Management Team that the team's review of a declared emergency covers its own product side and leaves the binding decisions alone. Written for `mgmt:journey/cross-team-emergency`, stage 7 ("Review and feedback into the continuity plan and risk register"); the capability's Product Team journeys were read for inputs and triggers. The capability sits in **SRE** (`pt:subdomain/sre`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team that a handled incident is reviewed without blame, that causes and fixes count as agreed only when the people taking part agree on them, and that the committed fixes reach Product engineering; and promises the Management Team that the team's review of a declared emergency covers its own product side and leaves the binding decisions alone. Written for `mgmt:journey/cross-team-emergency`, stage 7 ("Review and feedback into the continuity plan and risk register"); the capability's Product Team journeys were read for inputs and triggers. The capability sits in **SRE** (`pt:subdomain/sre`). The roles named are accepted (approval round 4a); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The handled incident | What happened, what was done and that service is restored | Incident response, SRE (`pt:catalog/contract/incident-response`, guarantee 1) | Open (as that contract, open question 4) | always |
+| The handled incident | What happened, what was done and that service is restored | Incident response, SRE (`pt:catalog/contract/incident-response`, guarantee 1) | *Proposed:* Open (as that contract, open question 4) | always |
 | The shared incident record | What is known, decided and done in a security incident | Security operations & incident response, Business Support Team (cross-domain contract, Exposed) | Open (as that contract) | when security was involved |
-| The binding decisions and the closure of a declared emergency | What was decided and that the emergency is closed and returned to the team | Enterprise risk, Management Team, through Consensus decisions & escalation (Management cross-domain contract, Exposed) | Open | when the incident was part of a declared emergency. Open: how closure is made known |
-| The drafted timeline and findings | What an AI agent has assembled and drafted | SRE (graph mode reason) | Open | always |
+| The binding decisions and the closure of a declared emergency | What was decided and that the emergency is closed and returned to the team | Enterprise risk, Management Team, through Consensus decisions & escalation (Management cross-domain contract, Exposed) | *Proposed:* Open | when the incident was part of a declared emergency. *Proposed:* Open: how closure is made known |
+| *Proposed.* The drafted timeline and findings | What an AI agent has assembled and drafted | SRE (graph mode reason) | Open | always |
 | The agreement of the people taking part | That they agree on the causes and on which fixes to commit to | Incident coordinator, Site reliability engineer, Product engineer; the Security incident responder in a joint review | no | always, before causes or fixes count as agreed |
 
 ## Outputs
@@ -42,18 +42,18 @@ Promises the Product Team that a handled incident is reviewed without blame, tha
 | The agreed findings | The causes agreed, stated without naming a member as to blame | SRE | no |
 | The committed fixes | Fixes to build in the product | Product engineering (row "SRE \| Product engineering \| fixes, sandbox environments") | no |
 | Lessons for the runbooks | What the runbooks should change | On-call and operating procedures, SRE (same subdomain; `pt:journey/on-call-arrangement`, stage 4) | no |
-| Lessons from a declared emergency | What the team learned, for the continuity plan and the risk register | Enterprise risk. Open: no context-map row from SRE (open question 1) | no |
-| Lessons for the Technical Team's practices | What the incident shows about reliability methods and tooling | Incident practice guidance (`tech:capability/incident-practice-guidance`), Reliability & observability practices, Technical Team, directly as an input; not through Product Team innovation intake (Delivery Practices & Tooling 3). The context-map row is still to be confirmed (open question 2) | no |
+| *Proposed.* Lessons from a declared emergency | What the team learned, for the continuity plan and the risk register | Enterprise risk. Open: no context-map row from SRE (open question 1) | no |
+| Lessons for the Technical Team's practices | What the incident shows about reliability methods and tooling | Incident practice guidance (`tech:capability/incident-practice-guidance`), Reliability & observability practices, Technical Team, directly as an input; not through Product Team innovation intake (Delivery Practices & Tooling 3). Context-map row "SRE \| reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back \| Two-way" | no |
 
 ## Preconditions
 
 1. Before a review: the incident has been handled in Incident response (scenario "A handled incident is reviewed and the committed fixes pass to Product engineering"; made true by `pt:capability/incident-response`, guarantee 1).
-2. Before causes are recorded as agreed or a fix is committed: the people taking part have agreed on them (scenario "Findings drafted by AI are not the review's findings until people agree on them"; graph mode reason).
+2. *Proposed.* Before causes are recorded as agreed or a fix is committed: the people taking part have agreed on them (scenario "Findings drafted by AI are not the review's findings until people agree on them"; graph mode reason).
 
 ## Guarantees
 
 1. A handled incident's causes are agreed by the people taking part, and the fixes they commit to pass to Product engineering to be built (scenario "A handled incident is reviewed and the committed fixes pass to Product engineering").
-2. Findings drafted by an AI agent are never recorded as agreed, and no fix is committed, until the people taking part agree (scenario "Findings drafted by AI are not the review's findings until people agree on them").
+2. *Proposed.* Findings drafted by an AI agent are never recorded as agreed, and no fix is committed, until the people taking part agree (scenario "Findings drafted by AI are not the review's findings until people agree on them").
 3. The findings state causes in the product and in how it is run, and name no member as to blame (scenario "The review is blameless").
 4. Where security was involved, the Security incident responder takes part in the review of the product side (scenario "A security incident in the product is reviewed jointly with security operations").
 5. After a declared emergency, the review covers the team's own product side and neither reviews nor changes the binding decisions made in Enterprise risk (scenario "After a declared emergency the team reviews its own product side"; Management policy, points 1 and 2).
@@ -68,14 +68,14 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A review is to start and the incident has not been handled (precondition 1) | `pt.not-ready.incident-not-handled` | No review is opened | Finish handling the incident in Incident response |
-| A review or the incident it concerns is looked for and none is recorded | `pt.not-found.post-incident-review-not-found` | Nothing is changed | Check which review or incident is meant |
-| Causes are to be recorded as agreed, or a fix committed, before the people taking part agree (precondition 2) | `pt.not-ready.review-findings-not-agreed` | Nothing is recorded as agreed or committed (guarantee 2) | Bring the draft to the people taking part |
+| *Proposed.* A review or the incident it concerns is looked for and none is recorded | `pt.not-found.post-incident-review-not-found` | Nothing is changed | Check which review or incident is meant |
+| *Proposed.* Causes are to be recorded as agreed, or a fix committed, before the people taking part agree (precondition 2) | `pt.not-ready.review-findings-not-agreed` | Nothing is recorded as agreed or committed (guarantee 2) | Bring the draft to the people taking part |
 | A finding would name a member as to blame | `pt.not-permitted.member-named-as-to-blame` | The finding is not recorded in that form (guarantee 3) | Restate it as a cause in the product or in how it is run |
 | The review is asked to review or change a binding decision of a declared emergency | `pt.not-permitted.reserved-emergency-authority-not-held-in-team` (new, this run, from Incident response) | Nothing is changed (guarantee 5) | Take the point to Enterprise risk through Consensus decisions & escalation |
-| Lessons from a declared emergency are to go from SRE to Enterprise risk and no context-map row carries them | `pt.undecided.emergency-lessons-handover-not-agreed` | The lessons stay in the review record | Stop and raise the open question (open question 1) |
-| It must be said whether committing to fixes is a decision of the team by consensus | `pt.undecided.fix-commitment-decision` | Fixes agreed by the people taking part are recorded as theirs; nothing is recorded as a team decision | Stop and raise the open question (open question 3) |
-| It must be said which incidents are reviewed | `pt.undecided.incidents-to-review` | Open | Stop and raise the open question (open question 4) |
-| Facts about a person are to be recorded with the review | `pt.undecided.personal-data-in-incident-record` (new, this run, from Incident response) | Open | Stop and raise the open question (open question 5) |
+| *Proposed.* Lessons from a declared emergency are to go from SRE to Enterprise risk and no context-map row carries them | `pt.undecided.emergency-lessons-handover-not-agreed` | The lessons stay in the review record | Stop and raise the open question (open question 1) |
+| *Proposed.* It must be said whether committing to fixes is a decision of the team by consensus | `pt.undecided.fix-commitment-decision` | Fixes agreed by the people taking part are recorded as theirs; nothing is recorded as a team decision | Stop and raise the open question (open question 3) |
+| *Proposed.* It must be said which incidents are reviewed | `pt.undecided.incidents-to-review` | Open | Stop and raise the open question (open question 4) |
+| *Proposed.* Facts about a person are to be recorded with the review | `pt.undecided.personal-data-in-incident-record` (new, this run, from Incident response) | Open | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
 
@@ -111,7 +111,7 @@ Not reported: edges with `mgmt:capability/continuity-plan-exercising` and `mgmt:
 Question 1 is for the steward; the rest are parked.
 
 1. **Lessons from a declared emergency to Enterprise risk:** no capability names a corporate review and no context-map row carries the team's lessons from SRE. Would change stage 7 of `mgmt:journey/cross-team-emergency`.
-2. **Lessons to the Technical Team.** Settled (Delivery Practices & Tooling 3): they go directly to Incident practice guidance as an input. Which context-map row carries them is still to be confirmed.
+2. **Lessons to the Technical Team.** Settled (Delivery Practices & Tooling 3): they go directly to Incident practice guidance as an input. They travel on the row "SRE \| reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back \| Two-way".
 3. **Who commits to fixes:** the people taking part, or the team by consensus.
 4. **Which incidents are reviewed.**
 5. **What the review record holds about people.**

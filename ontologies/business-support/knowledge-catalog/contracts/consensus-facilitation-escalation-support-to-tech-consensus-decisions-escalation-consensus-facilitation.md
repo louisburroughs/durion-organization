@@ -34,7 +34,7 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The facilitated discussion | The facilitation itself, by a person | no | When the team asks |
-| That the help has ended | Event `bss:event/consensus-facilitation/help-ended`, emitted by `bss:operation/consensus-facilitation/record-help-ended`: the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When Business Support's help with the request has ended |
+| That the help has ended | Event `bss:event/consensus-facilitation/help-ended` (*Proposed:* emitted by `bss:operation/consensus-facilitation/record-help-ended`): the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When Business Support's help with the request has ended |
 
 ## Required
 
@@ -59,24 +59,24 @@ This is a **service the team requests**, never an approval gate. "Help has ended
 | Consensus facilitation | Business Support | `bss:term/consensus-facilitation`; the entry is to be widened from hiring to every matter a team cannot settle by consensus (Coaching & Advice 1; fourth open register, bss4-064) |
 | Facilitated discussion | Business Support | `bss:term/facilitated-discussion` (bss4-064) |
 | Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary (bss4-064) |
+| Help has ended | Business Support | `bss:term/help-has-ended`; says nothing about the outcome (bss4-064; bss5-019) |
 | Steps already taken | Business Support; Technical | Both glossaries hold it |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| "Help has ended" or a facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without facilitation |
+| *Proposed.* "Help has ended" or a facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without facilitation |
 | The facilitator is asked to decide the matter | `bss.declined.facilitator-does-not-decide` | Goes on seeking consensus |
 | Anyone asks what was said or whether consensus was reached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
 
 ## Links
 
-- Capability contracts on each side: [`consensus-facilitation.md`](consensus-facilitation.md); Technical Team side: written by `tech-team-management`.
+- Capability contracts on each side: [`consensus-facilitation.md`](consensus-facilitation.md); Technical Team side: the escalation-to-management tool design, [`escalation-to-management.yaml`](../../../technical/tools/operations/escalation-to-management.yaml).
 - Specification: [`../specifications/consensus-facilitation.feature`](../specifications/consensus-facilitation.feature)
 - Rules: [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md)
 
 ## Open questions
 
-1. The consuming operation on the Technical Team side is `tech-team-management`'s to name and add (bss3-042).
+1. *Closed (tech4-045):* `tech:operation/escalation-to-management/record-facilitation-request-closed` consumes `help-ended`.
 2. The consensus facilitation contract was written for a Product Team; where the Technical Team's use differs is not covered (consensus facilitation entry, open question 7).

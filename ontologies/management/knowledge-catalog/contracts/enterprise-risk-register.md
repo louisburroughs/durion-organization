@@ -33,9 +33,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (10, 16, 23)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-14)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-026, Q-083)
-  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076; mgmt3-028; mgmt3-051; R-26, R-30, R-34)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076; mgmt3-028; mgmt3-051; R-26, R-30, R-34; P-15)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, mgmt4-041, mgmt4-048, bss4-060)
-  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22, bss4-076; P-40, pt4-082)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-22, bss4-076; P-40, pt4-082; P-02, mgmt4-062)
 ---
 
 # Enterprise risk register: capability contract
@@ -46,37 +46,37 @@ Promises every domain and team that a risk it reports in its own terms is record
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team (context-map rows into Enterprise risk; graph edges). Open: which links are agreed (entry, open question 5) | no; people risk in aggregate only | always |
-| The report after customer data loss without a security breach | A first report as soon as the loss is known, and a final report at the end with the actions the Product Team has taken (steward survey Risk & Compliance 4) | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
+| A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team, on its context-map row into Enterprise risk (Risk & Compliance 5; Q-026, Q-047, Q-083) | no; people risk in aggregate only | always |
+| The report after customer data loss without a security breach | A first report as soon as the loss is known, and a final report at the end with the actions the Product Team has taken (steward survey Risk & Compliance 4) | SRE (Product Team) (context map; decision) | *Proposed:* Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
 | A team's approved risk report for the cycle | The team's own risk for the cycle, or "no risk" when there is none, with its residual key-person dependency and its continuity input (responsibilities only), approved under the team's own rules and pushed on approval | Each team's Team Management, and the Technical Team's technical risk reporting (steward survey Risk & Compliance 5). For the Product Team the report is assembled by Team risk reporting (`pt:capability/team-risk-reporting`, Project management), with the team's own vendor risk and its periodic financial risk as inputs (leftovers L3), and delivery risk and AI-agent risk as periodic inputs (delivery risk from `pt:capability/release-planning-and-rollback`, which carries it since `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` was retired and the edge `pt:capability/release-deployment` `relates_to` Enterprise risk removed, confirmations of 10 December 2026, point 10; AI-agent risk from `pt:capability/production-ai-agent-oversight` in SRE through Project management; an event such as an AI-agent incident, customer data loss or an emergency keeps its own route; open register, pt-029). The Technical Team agrees its report by consensus before sending it, one approved report per cycle, saying so where there is no risk (open register, tech-068). The Management Team's own report is assembled by Team risk reporting (`mgmt:capability/team-risk-reporting`, Project management), agreed by consensus (The Board, second confirmation cycle, C-14; Q-083). Each team's report comes from its Project management on its own context-map row (Management context map: Product Teams, Business Support Team and Technical Team tables, and Project management to Enterprise risk). It holds at least: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes since the last report, and treatments (third open register, P-32, mgmt3-076). Who sends it: the Work coordinator in a Product Team (R-26, R-34), the Management work coordinator for the Management Team (R-30) | no; people risk only in this report and in aggregate | once per quarter, within 15 working days of quarter end (P-32) |
 | From a fraud investigation where nobody in Accounting & financial reporting is implicated: the loss and the risk entry | Only what Enterprise risk must act on, never the findings in full (main branch of `mgmt:journey/suspected-financial-fraud`) | Accounting & financial reporting, on the row Accounting & financial reporting to Enterprise risk (second confirmation cycle, Q-026). The same facts from an outside investigation come from Compliance (row Compliance to Enterprise risk; CONFIRMATIONS point 20) | no | when such an investigation establishes a loss |
 | The risk of an accepted exception or an open shortfall | That an exception to an approved standard, or a shortfall against one, carries a risk (steward survey Shared Operations 3) | Standards (`mgmt:capability/standards-exception-and-non-conformance-handling`), on the row Standards to Enterprise risk | no | when Standards accepts an exception or records a shortfall; and when an exception lapses, is renewed or becomes a change to the standard at its review (second open register, mgmt2-054) |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning (cross-domain contract) | no | when reported |
 | Product and delivery risk | The risk that comes with a determination that a team is failing | Product portfolio management (cross-domain contract) | no | when reported |
 | Revenue concentration exposure | The exposure from dependence on large clients and key accounts | Enterprise risk (`mgmt:capability/revenue-concentration-monitoring`) | Open, as that contract | when measured |
-| Control status | The state of controls that bear on a risk | Compliance (context map, "Obligations; control status") | no | Open |
-| The enterprise risk taxonomy | The one set of terms risks are translated into | Enterprise risk. Open: not defined | no | always |
+| Control status | The state of controls that bear on a risk | Compliance (context map, "Obligations; control status") | no | *Proposed:* Open |
+| The enterprise risk taxonomy | The one set of terms risks are translated into | Enterprise risk. Six enterprise categories are set: delivery and product; financial; technology and AI; security and privacy; legal and compliance; people and continuity (fourth open register, P-02). *Proposed:* Open: anything beyond them, and where it is published | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The risk entry | The risk in the enterprise risk taxonomy, with the report as given and who reported it (a domain or team, never a person) | Enterprise risk (assessment and treatment; risk appetite reporting) | no |
-| Entries awaiting review | What was recorded and not yet reviewed | Enterprise risk officer | no |
+| *Proposed.* Entries awaiting review | What was recorded and not yet reviewed | Enterprise risk officer | no |
 | A reminder of a team report due | That the team's report for the quarter is due today and not received (P-32) | The team's Project management, on the team-report row (two-way: "risk insight back" stays on these rows, mgmt3-051; the insight itself is the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by Risk insight sharing, fourth open register mgmt4-041) | no |
 | The mark "not reported" | That a team's report for the quarter had not arrived 10 working days after the due date; the register shows the team as not reported for that quarter, which is not "no risk" (P-32) | Enterprise risk (held in the register); seen in risk appetite reporting | no |
-| The register summary | Risks about a product and its team, summarised from the register, for the portfolio review and a team failure determination | Product portfolio management, on its own row (steward survey Strategy & Governance 11: Enterprise risk's register summary reaches the portfolio review on a new row). The row is to be drawn in the context map | no |
+| The register summary | Risks about a product and its team, summarised from the register, for the portfolio review and a team failure determination | Product portfolio management, on its own row (steward survey Strategy & Governance 11: Enterprise risk's register summary reaches the portfolio review on a new row). *Proposed:* what the summary holds and how often (entry, open question 2) | no |
 
 ## Preconditions
 
 1. A domain or team has reported a risk, and the report says which domain, team or product it comes from (scenario "A risk reported in a domain's own terms is recorded in the enterprise risk taxonomy").
-2. The enterprise risk taxonomy exists (same scenario; entry, open question 1). Not defined today, so recording stops on `mgmt.undecided.risk-taxonomy-not-defined`.
+2. The enterprise risk taxonomy exists (same scenario): its six categories are set (fourth open register, P-02). Where something beyond them is needed, recording stops on `mgmt.undecided.risk-taxonomy-not-defined` (entry, open question 1).
 
 ## Guarantees
 
 1. A reported risk is recorded in the register in the enterprise risk taxonomy, and the report is kept as the domain or team gave it ("A risk reported in a domain's own terms is recorded in the enterprise risk taxonomy").
 2. The translation is done in Risk & Compliance: the reporting domain or team never has to adopt the risk taxonomy (same scenario; context map, section 2).
-3. What was recorded is reviewed afterwards by the Enterprise risk officer, and the register shows which entries have been reviewed ("What was recorded is reviewed afterwards by the Enterprise risk officer").
+3. *Proposed.* What was recorded is reviewed afterwards by the Enterprise risk officer, and the register shows which entries have been reviewed ("What was recorded is reviewed afterwards by the Enterprise risk officer").
 4. Nothing about one person is recorded: people risk is in aggregate only ("People risk is recorded in aggregate only").
 5. A Product Team's report of its own AI agents' risk is recorded as its other product risk is, and stays the team's to report ("A Product Team's report of its own AI agents' risk is recorded as its other product risk is").
 6. A Product Team's report after customer data is lost or corrupted without a security breach is recorded with the actions taken ("A Product Team's report after customer data loss without a security breach is recorded").
@@ -96,12 +96,12 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The enterprise risk taxonomy is needed and not defined | `mgmt.undecided.risk-taxonomy-not-defined` | The report is kept as given; nothing is recorded in an assumed taxonomy | Stops and raises the open question (entry, open question 1) |
-| A report does not say which domain, team or product it comes from | `mgmt.not-ready.risk-report-source-not-stated` | Nothing is recorded. *Proposed shape:* no scenario covers it | States the source and reports again |
+| *Proposed.* Something the taxonomy holds beyond its six categories is needed and not defined | `mgmt.undecided.risk-taxonomy-not-defined` | The report is kept as given; nothing is recorded in an assumed taxonomy | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A report does not say which domain, team or product it comes from | `mgmt.not-ready.risk-report-source-not-stated` | Nothing is recorded. *Proposed shape:* no scenario covers it | States the source and reports again |
 | A report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (new in this agent's run for `mgmt:journey/cash-and-payment-run-cycle`) | Nothing about the person is recorded (guarantee 4) | Reports the aggregate |
-| A risk is asked for and the register does not hold it | `mgmt.not-found.risk-not-in-register` (new in this agent's run for `mgmt:journey/delegated-limit-setting`) | The absence is not a finding that there is no risk | Asks the domain or team whether it has reported |
-| It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.risk-register-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 4) |
-| Financial exposure is needed and its content is not defined | `mgmt.undecided.financial-exposure-content-not-defined` (existing) | See the financial exposure contract | Stops and raises the open question |
+| *Proposed.* A risk is asked for and the register does not hold it | `mgmt.not-found.risk-not-in-register` (new in this agent's run for `mgmt:journey/delegated-limit-setting`) | The absence is not a finding that there is no risk | Asks the domain or team whether it has reported |
+| *Proposed.* It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.risk-register-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Financial exposure is needed and its content is not defined | `mgmt.undecided.financial-exposure-content-not-defined` (existing) | See the financial exposure contract | Stops and raises the open question |
 | A second periodic report for a quarter already reported by the same team | `mgmt.declined.team-risk-report-already-received` (existing; "Raised by" to be widened, fourth open register, mgmt4-040) | The first report stands; nothing is overwritten (guarantee 14) | Sends a correction as a note on the first report; puts a new risk in the next quarterly report under "changes since the last report", or, if it cannot wait, refers it as a possible emergency (bss4-060) |
 
 ## Rules enforced
@@ -136,7 +136,7 @@ An edge from team failure determination (stage 5) to this capability, for the ri
 
 ## Open questions
 
-1. The enterprise risk taxonomy (entry, open question 1); until then precondition 2 cannot hold.
+1. The enterprise risk taxonomy beyond its six categories (set by the fourth open register, P-02), and where it is published (entry, open question 1).
 2. *Settled (steward survey Strategy & Governance 11; confirmations of 10 December 2026, point 16):* Enterprise risk's register summary reaches the portfolio review on a new row to Product portfolio management, so `mgmt.undecided.risk-signals-to-portfolio-not-agreed` is no longer raised here. Still open: whether investment case management and team failure determination now `require` this capability (no decision names the edge), and what the summary holds and how often.
 3. *Decided for a team's report (third open register, P-32):* quarterly, within 15 working days of quarter end, with the content in Inputs (guarantee 13). Still open: what a report outside the cycle must contain (a domain's own report, an event report) (entry, open question 3).
 4. The review afterwards (entry, open question 4).

@@ -41,7 +41,7 @@ Candidate screening support (Business Support Team, People Enablement) owns the 
 | --- | --- | --- | --- |
 | Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Management Team's own event `mgmt:event/member-selection/screening-requested`, from `mgmt:operation/member-selection/request-screening` (fourth open register, mgmt4-043) |
 | Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2) |
-| End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Management Team's end event is not named (open question 2) |
+| *Proposed.* End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Management Team's end event is not named (open question 2) |
 
 ## Permitted interactions
 
@@ -67,7 +67,7 @@ This is a **service the team requests**. Business Support approves nothing about
 | The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
 | The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
 | The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection |
-| No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
+| *Proposed.* No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
 
 ## Links
 
@@ -77,5 +77,5 @@ This is a **service the team requests**. Business Support approves nothing about
 
 ## Open questions
 
-1. The request event id is the one the fourth open register agreed for mgmt4-043; the `consumes` entry here warns "consumed, not emitted" until `mgmt-team-management` writes `member-selection.yaml`.
+1. The request event id is the one the fourth open register agreed for mgmt4-043; *Settled:* `mgmt:operation/member-selection/request-screening` emits it (mgmt4-043, mgmt5-085).
 2. Which Management Team event tells Candidate screening support that its hiring has ended is not named.

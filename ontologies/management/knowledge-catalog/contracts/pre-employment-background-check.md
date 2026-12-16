@@ -18,20 +18,22 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-091)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-43, mgmt3-083)
 ---
 
 # Pre-employment background check: capability contract
 
-Promises new-hire intake one answer about a selected person, whether the published condition that calls for a background check is met, and nothing more. The capability is a proposal (`basis: proposal`), not agreed. It does not approve or decline the hire.
+Promises new-hire intake one answer about a selected person, whether the published condition that calls for a background check is met, and nothing more. The capability was accepted in approval round 3. It does not approve or decline the hire.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The selected hire | The selected person's identity, as needed for the check. Open: which facts (entry, open question 1) | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
+| *Proposed.* The selected hire | The selected person's identity, as needed for the check. Open: which facts (entry, open question 1) | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
 | The published condition that calls for the check | What the check tests and may cover | Conditions of employment publication (Talent acquisition) | no | always |
-| The person's part in the check | Open: what the law requires of and for the person (entry, open questions 1 and 11; US federal and state first, then Canada) | The selected person | yes | Open |
-| The provider's findings | What an outside screening provider reports | A screening provider, an external party on the Management context map through an anti-corruption layer from Employment & separation (open register mgmt-091; row to be drawn), bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature | yes | always |
+| *Proposed.* The person's part in the check | Open: what the law requires of and for the person (entry, open questions 1 and 11; US federal and state first, then Canada) | The selected person | yes | Open |
+| The provider's findings | What an outside screening provider reports | A screening provider, an external party on the Management context map through an anti-corruption layer from Employment & separation (open register mgmt-091; Management context map, external parties, "Screening provider (background check)"), bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature | yes | always |
 
 ## Outputs
 
@@ -44,6 +46,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 1. A team has handed over the person it has selected (`mgmt:capability/new-hire-intake`, receipt; Management journey, stage 1).
 2. A background check is a published condition of employment (`mgmt:capability/conditions-of-employment-publication`; specification, every scenario). It is an example in the decision, not yet a published condition (entry, open question 2).
 3. The check sits only in Human Resources, after selection; preliminary screening by Business Support never includes it (decision "Where does a background check on a hire sit?").
+4. The selected person has accepted the conditional offer of employment (open register mgmt-094; entry, "Starts when").
 
 ## Guarantees
 
@@ -59,8 +62,8 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | --- | --- | --- | --- |
 | No published condition calls for a background check | `mgmt.not-ready.no-published-condition` | No check is started and the hire is not tested on it (conditions specification, "Only a published condition can be tested at intake") | Intake proceeds on the conditions that are published |
 | The check finds the condition not met | `mgmt.declined.published-condition-not-met` (raised by intake on this outcome) | Intake has been told "not met"; no employment agreement is prepared | See the intake contract |
-| The screening provider cannot deliver, or the check is late | `mgmt.provider-unavailable.background-check-not-delivered` | No outcome is reported, so no approval and no agreement rest on it. Open: what happens to the hire | Open (entry, Exceptions) |
-| The person does not agree to the check, or disputes its result | `mgmt.undecided.background-check-consent-or-dispute` | Open | Stops and raises the open question (entry, open questions 1 and 11) |
+| *Proposed.* The screening provider cannot deliver, or the check is late | `mgmt.provider-unavailable.background-check-not-delivered` | No outcome is reported, so no approval and no agreement rest on it. Open: what happens to the hire | Open (entry, Exceptions) |
+| *Proposed.* The person does not agree to the check, or disputes its result | `mgmt.undecided.background-check-consent-or-dispute` | Open | Stops and raises the open question (entry, open questions 1 and 11) |
 
 ## Rules enforced
 
@@ -88,6 +91,6 @@ Intake `triggers` this capability; that edge is in the intake contract.
 ## Open questions
 
 1. Settled (open register mgmt-090, mgmt-091, mgmt-092, mgmt-094): the screening provider is an external party bought by Procurement; the check sits in Employment & separation; the employee record holds only the outcome, and the check reports stay in a restricted store inside Human Resources held by Employment & separation under the retention schedule of Records management & retention; the check runs after the conditional offer is accepted. *Settled (third open register, P-43, mgmt3-083, The Board, 10 December 2026):* background-check and other hiring records are kept one year from the record or action (the longest US federal period); a legal hold suspends disposal; only Employment & separation reads the restricted store. US federal only; state and Canadian periods are not checked. Still open: a provider holding results outside Human Resources.
-2. Whether the check comes before or after the offer (entry, open question 6). *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection; the order was left open. *Proposed:* the check starts after the offer is accepted ([offer-of-employment](offer-of-employment.md), which lists the `precedes` edge). If that order is adopted, this contract gains the precondition "the selected person has accepted the offer" and the error `mgmt.not-ready.offer-not-accepted`; neither is stated above while the order is open.
+2. *Decided* (open register mgmt-094): conditional offer first; the check starts after the offer is accepted (precondition 4). Still open: whether to add the error `mgmt.not-ready.offer-not-accepted` (not defined in the record).
 3. What the team is told when a hire is declined on this condition, given that the outcome is personal data (entry, open question 9).
 4. What the law allows and requires is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-background-checks`); the US states where people work are not listed. Evidence, not legal advice.

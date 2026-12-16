@@ -31,14 +31,14 @@ Promises Human Resources that the HR/payroll system holds the published base pay
 | --- | --- | --- | --- | --- |
 | The published roles and their base pay rates | Published role; published pay rate (Management glossary). Open: the form of a rate (entry, open question 3) | Talent acquisition (Role and pay frameworks) | no | always |
 | That the platform work a load needs is done | A fact about the platform: accounts, integrations or vendor contact | Workplace technology & support | no | when a load needs platform work. Open: how the need reaches it (entry, open question 5) |
-| The approval or the decline of a prepared change | A role holder's decision on the change | Payroll and benefits administrator (candidate role). Open: who may approve (entry, open question 4) | no | always, before a change takes effect |
+| The approval or *Proposed:* the decline of a prepared change | A role holder's decision on the change | Payroll and benefits administrator. Open: whether the approver may be the role holder the change was prepared for (entry, open question 4) | no | always, before a change takes effect |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The rates the HR/payroll system holds | For each published role, the base pay rate loaded | Payroll & benefits (held there, with the system's configuration and data) | no |
-| Whether the loaded rates are the published ones | Same / differ, per published role | Payroll and benefits administrator | no |
+| *Proposed.* Whether the loaded rates are the published ones | Same / differ, per published role | Payroll and benefits administrator | no |
 
 No input or output states the pay of a named person: the rate belongs to the role. The HR/payroll system's other data is personal data held in Payroll & benefits and is outside this contract.
 
@@ -52,7 +52,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 ## Guarantees
 
 1. After an approved load the HR/payroll system holds, for each published role, its published base pay rate ("The published base pay rates are loaded into the HR/payroll system").
-2. A prepared change does not take effect until a role holder has approved it; until then the system holds what it held before ("A prepared change does not take effect until a role holder approves it"; rests on the capability's candidate mode).
+2. *Proposed.* A prepared change does not take effect until a role holder has approved it; until then the system holds what it held before ("A prepared change does not take effect until a role holder approves it"; rests on the capability's candidate mode).
 3. A rate that differs from the published pay rate is never loaded, and no rate is determined or altered here ("Only a published rate is loaded"; policy points 1 and 6).
 4. Roles and rates that are not published are never loaded ("Roles and rates that are not published are not loaded").
 5. Platform matters (accounts, integrations, vendor contact) are not changed here ("Platform work is not done as configuration").
@@ -66,13 +66,13 @@ No input or output states the pay of a named person: the rate belongs to the rol
 | --- | --- | --- | --- |
 | A load is asked for and the roles and rates are not published | `mgmt.not-ready.published-rates-not-available` | Nothing is loaded | Waits for the frameworks to be published (Role and pay frameworks) |
 | A prepared change holds a rate that differs from the published one | `mgmt.declined.rate-differs-from-published` | The change is not loaded; the system holds what it held before | Prepares the change again from the published rates. A change to a rate itself is a change to the role and pay frameworks |
-| A change was to take effect and no role holder has approved it | `mgmt.not-ready.configuration-change-not-approved` | The system holds what it held before | Takes the change to approval |
-| The role holder declines a prepared change | `mgmt.declined.configuration-change-not-accepted` | The change does not stand; the system holds what it held before | Changes the prepared change and proposes it again |
+| *Proposed.* A change was to take effect and no role holder has approved it | `mgmt.not-ready.configuration-change-not-approved` | The system holds what it held before | Takes the change to approval |
+| *Proposed.* The role holder declines a prepared change | `mgmt.declined.configuration-change-not-accepted` | The change does not stand; the system holds what it held before | Changes the prepared change and proposes it again |
 | What is asked for is platform work | `mgmt.not-permitted.platform-work-not-configuration` | Nothing is changed here | Takes it to Workplace technology & support |
-| A load needs platform work that is not done | `mgmt.not-ready.platform-work-not-done` | Nothing is loaded. Open: how the need reaches Workplace technology & support | Waits for the platform work |
-| The form of the rate to load is not defined (figure or range; yearly or hourly) | `mgmt.undecided.published-rate-form` | Nothing is assumed about the form | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A load needs platform work that is not done | `mgmt.not-ready.platform-work-not-done` | Nothing is loaded. Open: how the need reaches Workplace technology & support | Waits for the platform work |
+| *Proposed.* The form of the rate to load is not defined (figure or range; yearly or hourly) | `mgmt.undecided.published-rate-form` | Nothing is assumed about the form | Stops and raises the open question (entry, open question 3) |
 | A loaded rate is to take effect and the configuration change that carries it has not been tested | `mgmt.not-ready.configuration-change-not-tested` | The loaded rate does not take effect (guarantee 7, precondition 4) | Tests the change and records the result, then takes it to approval |
-| More than one rate per role is asked for a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` (existing) | The published rate stays the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
+| *Proposed.* More than one rate per role is asked for a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` (existing) | The published rate stays the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
 
 ## Rules enforced
 

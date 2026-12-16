@@ -34,7 +34,7 @@ Consensus decisions & escalation (Business Support Team, Team Management) owns w
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The escalated matter | That the Business Support Team has a matter, not a hiring decision, that it must decide collectively and cannot resolve by consensus; what the matter is (for example a first TMLU not agreed, a team budget or profit-share allocation, an unresolved service complaint between teams) and which steps have been taken, never the content of coaching. What else it may hold is Open (open question 2). Event `bss:event/escalation-to-management-team/matter-escalated` (name proposed by `bss-team-management`) | depends on the matter: a TMLU matter concerns a member; the content of a TMLU never crosses (`bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`) | Once direct discussion and facilitation have been tried and a member has called for escalation, and the consensus steward sends it (Strategy & Governance 7; P-17; E-3) |
+| The escalated matter | That the Business Support Team has a matter, not a hiring decision, that it must decide collectively and cannot resolve by consensus; what the matter is (for example a first TMLU not agreed, a team budget or profit-share allocation, an unresolved service complaint between teams) and which steps have been taken, never the content of coaching. *Proposed:* What else it may hold is Open (open question 2). *Proposed:* Event `bss:event/escalation-to-management-team/matter-escalated` (name proposed by `bss-team-management`) | depends on the matter: a TMLU matter concerns a member; the content of a TMLU never crosses (`bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`) | Once direct discussion and facilitation have been tried and a member has called for escalation, and the consensus steward sends it (Strategy & Governance 7; P-17; E-3) |
 | That facilitation has been tried | That direct discussion and Business Support's facilitation were tried and have ended, and consensus is still not reached | no | With the escalated matter |
 
 ## Required
@@ -43,7 +43,7 @@ Consensus decisions & escalation (Business Support Team, Team Management) owns w
 | --- | --- | --- | --- |
 | The Management Team's decision | The Management Team's decision on the matter, made by its own consensus; it binds the team on a decision that belongs to the team, once the team and facilitation have both failed (E-2, K-03). For a first TMLU, it cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (K-05). For the profit-share allocation, the Management Team decides only when the team and facilitation could not agree (K-06). Event `mgmt:event/escalated-deadlock-resolution/management-decision-returned`, emitted by `hand-over-outcome`; it says whether the decision binds or, on a hiring decision, is input only (fifth open register, pt5-042, tech5-037) | depends on the matter | When the Management Team has decided |
 | The board's answer | Where the Management Team could not agree and referred the matter to the board of directors on its own side (K-07), the board's answer, on the same row; recorded by the team as "The board's answer, given on the Management Team's referral" (fourth open register, bss4-059). Event `mgmt:event/escalated-deadlock-resolution/board-answer-returned` (fifth open register, pt5-042; "board" means Durion's board of directors) | depends on the matter | When the board of directors has answered |
-| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register). Event `mgmt:event/escalated-deadlock-resolution/escalation-stalled`, from `mgmt:operation/escalated-deadlock-resolution/send-stall-notice` (fifth open register, mgmt5-006, pt5-042) | no | While the matter is with the Management Team |
+| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register). Event `mgmt:event/escalated-deadlock-resolution/escalation-stalled`, from `mgmt:operation/escalated-deadlock-resolution/issue-stall-notice` (fifth open register, mgmt5-006, pt5-042) | no | While the matter is with the Management Team |
 
 ## Permitted interactions
 
@@ -60,7 +60,7 @@ Business Support's facilitator (a Coaching & Advice member outside the debate) c
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Escalation (to the Management Team) | Business Support Team | Proposed term; not yet in the Business Support glossary |
+| *Proposed.* Escalation (to the Management Team) | Business Support Team | Proposed term; not yet in the Business Support glossary |
 | Consensus facilitation | Business Support Team | The service of `bss:capability/consensus-facilitation` |
 | Steps already taken | Business Support Team | Draft term in the Business Support glossary |
 | Team Member Letter of Understanding (TMLU) | Business Support Team | Draft term in the Business Support glossary |
@@ -73,7 +73,7 @@ Business Support's facilitator (a Coaching & Advice member outside the debate) c
 | A matter is to be escalated and direct discussion and facilitation have not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | Nothing; nothing is escalated |
 | No member has called for escalation after facilitation failed | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
 | The decision, or the board's answer, is to be recorded as the team's own consensus | `bss.declined.own-escalation-outcome-not-the-teams-decision` | It is recorded as the Management Team's decision or as the board's answer |
-| The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 3) |
+| *Proposed.* The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 3) |
 
 ## Links
 

@@ -33,8 +33,8 @@ Promises Business Support's Intellectual property support that an assignment or 
 | --- | --- | --- | --- | --- |
 | The prepared IP assignment or registration | An assignment of intellectual property into or out of Durion, or a registration, prepared for approval with Legal's advice on what to register (context maps: "IP assignments for approval"; Strategy & Governance 13) | Intellectual property support (Business Support); IP recorder (candidate role) | yes, where the other party is a person: the identity of the party the IP moves from or to; held in the one IP record kept in Intellectual property support | always |
 | For a sale's assignment: the decision to sell and the draft IP clauses | That the sale is decided, and the IP clauses as drafted (Strategy & Governance 13) | Product sale and spin-off (Product portfolio management); outside counsel's drafts through Governance | no | for an assignment in a sale |
-| The technical assets the assignment covers | Which technical assets are covered | Chief technology officer (candidate contributing role) | no | Open: when it is needed (entry, open question 7) |
-| The result of the check | What a check of the prepared assignment found | Product portfolio management (this capability) | no | always, before the decision. Open: what is checked |
+| *Proposed.* The technical assets the assignment covers | Which technical assets are covered | Chief technology officer (candidate contributing role) | no | Open: when it is needed (entry, open question 7) |
+| *Proposed.* The result of the check | What a check of the prepared assignment found | Product portfolio management (this capability) | no | always, before the decision. Open: what is checked |
 | The decision of the approver | That the holder of the approving role approves or declines the assignment | Portfolio steward (candidate role) | no | always |
 | That an approved assignment has been executed | The fact of execution by a signatory on Governance's list (Strategy & Governance 13) | Governance (Signing authority register; the signatory) | no | before the executed assignment is recorded, and before a filing |
 
@@ -49,7 +49,7 @@ Promises Business Support's Intellectual property support that an assignment or 
 ## Preconditions
 
 1. Intellectual property support has prepared the assignment and handed it over for approval (context maps, "IP assignments for approval"; specification, "A prepared assignment is approved"). In the journey the preparing capability is outside the journey's stages (`bss:capability/ip-assignment-preparation`).
-2. Before an assignment stands as approved: the holder of the approving role has approved it (specification, "A prepared assignment is approved"; rests on the candidate mode).
+2. Before an assignment stands as approved: the holder of the approving role has approved it (specification, "A prepared assignment is approved").
 3. Before an executed assignment is recorded: the assignment was approved (guarantee 2; specification, "An assignment that is not approved does not stand").
 4. For an assignment in a sale: the decision to sell has been taken and the draft IP clauses are ready ("A sale's assignments wait for the decision to sell and the draft IP clauses"; Strategy & Governance 13).
 
@@ -60,7 +60,7 @@ Promises Business Support's Intellectual property support that an assignment or 
 3. A declined assignment does not stand, the decline is recorded, and preparing it again stays with Intellectual property support: nothing here redrafts it ("A declined assignment goes back to be prepared again").
 4. No intellectual property is assigned by a team's own agreement: an assignment stands only with the Management Team's approval ("A team does not assign intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
 5. A licence of Durion's intellectual property to others is never approved here ("Licensing is not approved here"; policy, point 5).
-6. It promises nothing about the validity of an assignment in law, or about which listed signatory signs it (entry, open questions 1 and 8; no scenario).
+6. *Proposed.* It promises nothing about the validity of an assignment in law, or about which listed signatory signs it (entry, open questions 1 and 8; no scenario).
 7. Approval ends at "approved"; the assignment is signed afterwards by a signatory on Governance's list, outside this capability ("Approval ends at approved and a listed signatory signs").
 8. A registration is approved here, on Legal's advice, and shown in the one IP record ("A registration is approved on Legal's advice"). A prepared registration application the approver declines does not go forward, the decline is recorded with its reason, and preparing it again stays with Intellectual property support; approval ends at "approved", and nothing is filed by it ("A declined registration goes back to be prepared again"; Q-107).
 9. A filing waits for an executed assignment ("A filing waits for an executed assignment"), and a venture's hand-over waits for the assignment of IP from outside Durion ("A venture's hand-over waits for the assignment of IP from outside Durion").
@@ -72,18 +72,18 @@ Promises Business Support's Intellectual property support that an assignment or 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Approval is asked for and no prepared assignment has been handed over | `mgmt.not-ready.ip-assignment-not-prepared` | Nothing is checked or approved | Have Intellectual property support prepare the assignment |
+| *Proposed.* Approval is asked for and no prepared assignment has been handed over | `mgmt.not-ready.ip-assignment-not-prepared` | Nothing is checked or approved | Have Intellectual property support prepare the assignment |
 | An assignment is relied on as approved, or is to be recorded as executed, and it has not been approved | `mgmt.not-ready.ip-assignment-not-approved` | It does not stand as approved (guarantee 2); nothing is recorded as executed | Take the assignment to approval |
 | The approver declines the assignment | `mgmt.declined.ip-assignment-not-approved` | The assignment does not stand (guarantee 3) | Intellectual property support prepares it again, or the need is dropped |
-| A decision is asked for an assignment the portfolio's record does not hold | `mgmt.not-found.ip-assignment-not-found` | Nothing is returned as a decision | Check with Intellectual property support whether it was handed over |
+| *Proposed.* A decision is asked for an assignment the portfolio's record does not hold | `mgmt.not-found.ip-assignment-not-found` | Nothing is returned as a decision | Check with Intellectual property support whether it was handed over |
 | A team, or anyone without the Management Team's approval, assigns or purports to assign IP | `mgmt.not-permitted.ip-assignment-outside-management-team` | No IP is assigned by it (guarantee 4) | Have the assignment prepared and put to approval |
 | A licence of Durion's IP to others is put forward | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is approved (guarantee 5) | None here: out of scope for now (Management domain map, Decisions from review) |
-| The assignment is to be signed and Governance's list names no signatory for it | `mgmt.undecided.ip-assignment-signatory` | Open | Stops and raises the open question with Governance (entry, open question 1) |
+| *Proposed.* The assignment is to be signed and Governance's list names no signatory for it | `mgmt.undecided.ip-assignment-signatory` | Open | Stops and raises the open question with Governance (entry, open question 1) |
 | A filing, or a venture's hand-over, is to go ahead and the assignment it waits for has not been executed | `mgmt.not-ready.ip-assignment-not-executed` | Nothing is filed and the hand-over does not take place (guarantee 9) | Has the approved assignment signed by a listed signatory |
 | An assignment in a sale is handed over for approval before the decision to sell or without the draft IP clauses | `mgmt.not-ready.sale-decision-or-ip-clauses-missing` | It is not approved (precondition 4) | Waits for the decision to sell and the draft IP clauses |
-| What the approver must check, or what the law requires of the assignment, is needed | `mgmt.undecided.ip-assignment-approval-criteria` | Open | Stops and raises the open question (entry, open questions 7 and 8) |
-| The approver has a personal stake in the assignment | `mgmt.undecided.ip-approver-personal-stake` | Open | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
-| A registration decision is asked for and no prepared registration application has been handed over | `mgmt.not-ready.ip-registration-not-prepared` (*new*, second confirmation cycle notes) | Nothing is approved | Have Intellectual property support prepare the application |
+| *Proposed.* What the approver must check, or what the law requires of the assignment, is needed | `mgmt.undecided.ip-assignment-approval-criteria` | Open | Stops and raises the open question (entry, open questions 7 and 8) |
+| *Proposed.* The approver has a personal stake in the assignment | `mgmt.undecided.ip-approver-personal-stake` | Open | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
+| *Proposed.* A registration decision is asked for and no prepared registration application has been handed over | `mgmt.not-ready.ip-registration-not-prepared` (*new*, second confirmation cycle notes) | Nothing is approved | Have Intellectual property support prepare the application |
 | The approver declines a prepared registration application | `mgmt.declined.ip-registration-not-approved` (*new*, second confirmation cycle notes) | It does not go forward; the decline is recorded (guarantee 8) | Intellectual property support prepares it again, or the need is dropped |
 
 ## Rules enforced

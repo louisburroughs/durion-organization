@@ -16,7 +16,7 @@ sources: [ontologies/business-support/domain-models/context-map.md, ontologies/p
 
 # Contract support to Sales & customer contracts, signed contract within the limit: cross-domain contract
 
-Promises a Product Team whose customer contract the check found within the delegated signature limit that it receives the contract signed under the delegated authority, or the contract back unsigned with the reason, and never a contract sent to Governance as above the limit on a signer's refusal. It states no law. The grouping is *Proposed*; the facts come from the cited decisions.
+Promises a Product Team whose customer contract the check found within the delegated authority (its own approval on record and on the standard terms; K-17, C-01 A) that it receives the contract signed under the delegated authority, or the contract back unsigned with the reason, and never a contract sent to Governance as above the limit on a signer's refusal. It states no law. The grouping is *Proposed*; the facts come from the cited decisions.
 
 ## Context-map link realized
 
@@ -33,7 +33,7 @@ Contract support (Business Support Team, Legal) owns the meaning of the signed r
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The signed contract | The final contract, signed for the corporation under the delegated authority by a holder of the Contract support signing role on Governance's list | Open: yes where the counterparty or a named signatory is a person | Once the signing is recorded |
+| The signed contract | The final contract, signed for the corporation under the delegated authority by the Delegated contract signatory, a Contract support role on Governance's list (R-02) | Open: yes where the counterparty or a named signatory is a person | Once the signing is recorded |
 | The fact of the signing and its authority | That the contract was signed within the limit, and under which entry of Governance's signing authority register, for the team's register to keep with the contract (bss2-027) | yes: who signed | With the signed contract |
 | The contract returned with the reason | The final contract, unsigned, with the reason: a listed signer declined it on the merits, or no listed holder can sign (bss2-026) | Open, as the final contract | When a decline is recorded |
 
@@ -41,7 +41,7 @@ Contract support (Business Support Team, Legal) owns the meaning of the signed r
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The final contract, with the check's result on record | The customer contract found within the limit, with each required result on record | Open, as above | To start; no routing result, no signing |
+| The final contract, with the check's result on record | The customer contract the check found on the published standard terms, with the team's own approval on record (K-17; fourth open register C-01, P-41) | Open, as above | To start; no routing result, no signing |
 
 ## Permitted interactions
 
@@ -64,14 +64,13 @@ This is a **service the team requests**. It is never a routine approval gate (co
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Signing is asked for and no routing result is recorded | `bss.not-found.no-signature-routing-result` | Has the check run, then asks again |
+| *Proposed.* Signing is asked for and no routing result is recorded | `bss.not-found.no-signature-routing-result` | Has the check run, then asks again |
 | A required result is not on record | `bss.not-ready.required-signature-result-not-on-record` | Has the result put on record, then asks again |
-| A listed signer declines on the merits, or no listed holder can sign | `bss.declined.within-limit-signature-declined` (*new*; bss2-026) | Revises the contract and asks again, or decides by its own consensus what to do next |
-| The limit has no value | `bss.undecided.delegated-limit-values` | Stops and raises the open question |
+| A listed signer declines on the merits, or no listed holder can sign | `bss.declined.within-limit-signature-declined` (bss2-026) | Revises the contract and asks again, or decides by its own consensus what to do next |
 
 ## Links
 
-- Capability contracts on each side: [`delegated-contract-signing.md`](delegated-contract-signing.md); Product Team side: `pt:catalog/contract/customer-contract-register` (not checked in this run for a matching input row).
+- Capability contracts on each side: [`delegated-contract-signing.md`](delegated-contract-signing.md); Product Team side: `pt:catalog/contract/customer-contract-register` (its Inputs name the signed contract).
 - Specification: [`../specifications/delegated-contract-signing.feature`](../specifications/delegated-contract-signing.feature)
 - Rules: [`../policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)
 - Decisions: conflict 10 (Sales receives the signed result); open register 2, bss2-026 and bss2-027 (Business Support `decisions-steward-survey.md`, "The second open register").

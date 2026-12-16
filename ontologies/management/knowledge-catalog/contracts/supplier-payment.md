@@ -35,22 +35,22 @@ Promises the rest of Finance & Investor Relations, and Procurement, that a suppl
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The purchase for payment | That an order has been placed for the corporation (Management glossary, "Purchase for payment"; procurement-to-payables contract, Exposed) | Procurement (Shared Operations) | no by kind; yes where the supplier is an individual (held in Payables) | always |
-| The matched invoice | That the supplier's invoice has been matched to the purchase and is due. Open: how matching is done and what it tolerates (`mgmt:capability/supplier-invoice-processing`, no contract yet) | Payables (same subdomain); the invoice itself comes from Suppliers (external party, through an anti-corruption layer) | as above | always |
+| The matched invoice | That the supplier's invoice has been matched to the purchase and is due. Open: what matching tolerates (`mgmt:catalog/contract/supplier-invoice-processing`, open question 1) | Payables (same subdomain); the invoice itself comes from Suppliers (external party, through an anti-corruption layer) | as above | always |
 | The approved payment run | A payment run to execute (payment run planning contract, guarantee 1) | Capital planning (same domain) | as the payments due | always, before a supplier is paid |
 | The released payment run | That Treasury controls administration has released the run under the bank mandate (Finance & Investor Relations 4) | Capital planning (treasury controls administration; same domain) | as the payments due | always, before a supplier is paid |
 | That the purchase has cleared its checks | That the security, privacy and sanctions checks the purchase waited on are cleared (Finance & Investor Relations 18) | Procurement (Shared Operations), with the purchase for payment | no | always, before a supplier is paid |
-| The requester's confirmation of receipt | That the subdomain that asked for the purchase has received what was bought (Shared Operations 9) | The requesting subdomain (for example Workplace technology & support). No context-map row yet | no | always, before a supplier is paid |
+| The requester's confirmation of receipt | That the subdomain that asked for the purchase has received what was bought (Shared Operations 9) | The requesting subdomain (for example Workplace technology & support). *Proposed:* No context-map row yet | no | always, before a supplier is paid |
 | The bank's confirmation | That the bank has carried out the payment (context map, Banks & lenders and Payables: "Payments") | Banks & lenders (external party, through an anti-corruption layer) | as above | before a supplier is treated as paid |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The payment due | A matched invoice of the corporation as a payment due for a run (Management glossary, "Payments due"). Open: as a total or payment by payment | Capital planning (same domain) | yes where the supplier is an individual |
+| The payment due | A matched invoice of the corporation as a payment due for a run (Management glossary, "Payments due"). *Proposed:* Open: as a total or payment by payment | Capital planning (same domain) | yes where the supplier is an individual |
 | The payment | The payment made to the supplier (context map: "Invoices, payments") | Suppliers (external party); Banks & lenders (external party), which carry it out | as above |
 | The payment, for recording | That the supplier was paid, and for which purchase (context map, Payables to Accounting & financial reporting: "Payments") | Accounting & financial reporting (same domain) | as above |
-| What became of the invoice | Whether it is waiting for a run, paid or stopped on an open question. *Proposed:* shape only (entry, open question 7) | Payables. Open: nothing carries it back to Procurement | no |
-| Payment records, for the spend overview | The payments Payables records, for Procurement's spend overview (Shared Operations 8). Fifth open register, mgmt5-027 (a), by consent: the use of a shared vendor reaches Procurement's `record-shared-vendor-listing` on the row Payables to Procurement only if a payment record carries the vendor and the kind of service; if not, use is reported on the request row. No source says the record carries the kind of service; it is not confirmed here | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
+| *Proposed.* What became of the invoice | Whether it is waiting for a run, paid or stopped on an open question. *Proposed:* shape only (entry, open question 7) | Payables. Open: nothing carries it back to Procurement | no |
+| Payment records, for the spend overview | The payments Payables records, for Procurement's spend overview (Shared Operations 8). Fifth open register, mgmt5-027 (a), by consent: the use of a shared vendor reaches Procurement's `record-shared-vendor-listing` on the row Payables to Procurement only if a payment record carries the vendor and the kind of service; if not, use is reported on the request row. *Proposed:* No source says the record carries the kind of service; it is not confirmed here | Procurement (Shared Operations; sourcing strategy and spend overview). No context-map row yet | yes where the supplier is an individual |
 
 ## Preconditions
 
@@ -83,13 +83,13 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A payment due is to be supplied, or a supplier paid, and the invoice has not been matched | `mgmt.not-ready.supplier-invoice-not-matched` (*new*) | No payment due is supplied and nothing is paid | Has the invoice matched in supplier invoice processing, then starts again |
 | The purchase is a team's own, made within its limits | `mgmt.declined.purchase-not-the-corporations` (*new*) | Nothing is paid under this contract | Uses team purchase payment (`mgmt:catalog/contract/team-purchase-payment`) |
 | The supplier is to be paid and no approved payment run includes the invoice | `mgmt.not-ready.payment-run-not-approved` | The supplier is not paid (guarantee 3) | Waits for an approved run; the payment due stays supplied |
-| The supplier is to be paid and the run has not been released | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
-| The supplier is to be paid and the purchase has not cleared its checks | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 7) | Takes it back to Procurement |
-| The supplier is to be paid and the requester has not confirmed receipt | Code to be added (see the Shared Operations knock-on notes, SO9) | The supplier is not paid (guarantee 8) | Asks the requesting subdomain to confirm receipt |
-| The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` | The supplier is not treated as paid and nothing is passed on as a payment made | Asks the bank again; Open |
-| A payment is returned, or was made in error or twice | `mgmt.undecided.supplier-payment-returned-or-in-error` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 6) |
-| It must be settled which accounts a payment for a corporate purchase is recorded in | `mgmt.undecided.corporate-purchase-accounts-not-defined` (*new*) | The payment is passed on for recording; it is charged to no team by assumption | Stops and raises the open question (entry, open question 5) |
-| An invoice or a payment is asked about and none is held for the purchase | `mgmt.not-found.supplier-payment-not-found` (*new*) | Nothing is returned | Checks the purchase and the supplier |
+| The supplier is to be paid and the run has not been released | `mgmt.not-ready.payment-run-not-released` | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
+| The supplier is to be paid and the purchase has not cleared its checks | `mgmt.not-ready.purchase-checks-not-cleared` | The supplier is not paid (guarantee 7) | Takes it back to Procurement |
+| The supplier is to be paid and the requester has not confirmed receipt | `mgmt.not-ready.receipt-not-confirmed` | The supplier is not paid (guarantee 8) | Asks the requesting subdomain to confirm receipt |
+| *Proposed.* The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` | The supplier is not treated as paid and nothing is passed on as a payment made | Asks the bank again; Open |
+| *Proposed.* A payment is returned, or was made in error or twice | `mgmt.undecided.supplier-payment-returned-or-in-error` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* It must be settled which accounts a payment for a corporate purchase is recorded in | `mgmt.undecided.corporate-purchase-accounts-not-defined` (*new*) | The payment is passed on for recording; it is charged to no team by assumption | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* An invoice or a payment is asked about and none is held for the purchase | `mgmt.not-found.supplier-payment-not-found` (*new*) | Nothing is returned | Checks the purchase and the supplier |
 
 ## Rules enforced
 
@@ -112,7 +112,7 @@ Edges to other capabilities of the journey *Managing cash and releasing payment 
 | Supplier payment | requires | Treasury controls administration (`mgmt:capability/treasury-controls-administration`) | A payment is made only in a run released under the bank mandate (steward survey Finance & Investor Relations 4) |
 | Supplier payment | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | The payment is passed on for recording (context map: "Every payment is recorded"); stage 5 |
 
-The pair with payment run planning runs both ways: planning needs the payments due (above), and paying needs the approved run (precondition 3). One `requires` is reported, in the journey's order; the other is in the open questions. Proposed from Finance & Investor Relations 4 and not yet in the graph: Supplier payment `requires` Treasury controls administration (`mgmt:capability/treasury-controls-administration`; precondition 4).
+The pair with payment run planning runs both ways: planning needs the payments due (above), and paying needs the approved run (precondition 3). One `requires` is reported, in the journey's order; the other is in the open questions.
 
 ## Links
 

@@ -11,7 +11,7 @@ context_map_link:
   carries: "escalation: steps already taken"
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, mgmt:subdomain/governance]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-042), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-043)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-042), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-043), ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (R-12)]
 ---
 
 # Consensus facilitation & escalation support to Governance, escalation: steps already taken: cross-domain contract
@@ -21,7 +21,7 @@ Promises the Management Team that, when a team has escalated an issue, it learns
 ## Context-map link realized
 
 - Business Support context map, section 4, Management Team: "Consensus facilitation & escalation support | escalation: steps already taken | Out to the team" (`ontologies/business-support/domain-models/context-map.md`). The Business Support map names no Management subdomain.
-- Management context map: "Business Support Team | Governance | On escalation, the steps already taken (never the content of coaching) | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+- Management context map: "Business Support Team | Governance | A request for the steps already taken in facilitation; on escalation, the steps already taken, with consensus facilitation required and direct discussion not verified by Business Support (never the content of coaching) | Two-way" (`ontologies/management/domain-models/context-map.md`).
 
 The two maps word the link differently and agree in meaning. The front matter copies the Business Support row; both are quoted here and neither is chosen (open question 1).
 
@@ -59,7 +59,7 @@ This is an **agreed message** given at the Management Team's question on an esca
 | Steps already taken | Business Support | The Technical Team's glossary has the same term and lists consensus facilitation among the steps for any issue; the Business Support glossary lists it for a hiring decision. Open question 2 |
 | Confidentiality wall | Business Support | |
 | Process history | Business Support | The domain map's wording for the same list (`bss:term/process-history`) |
-| Escalated issue | none yet | Reported for the glossary; the Technical Team's glossary has "Escalation (to the Management Team)" and "Unresolved issue" |
+| Escalated issue | Business Support | The Technical Team's glossary has "Escalation (to the Management Team)" and "Unresolved issue" |
 
 ## Error behaviour
 
@@ -68,7 +68,7 @@ This is an **agreed message** given at the Management Team's question on an esca
 | The steps are asked for and no issue has been escalated | `bss.not-ready.issue-not-escalated` | Asks again when a team has escalated an issue |
 | The Management Team asks what was said in a step | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Uses the steps already taken |
 | The Management Team asks for a judgement on the issue | `bss.declined.process-history-gives-no-judgement` | Resolves the issue itself |
-| A step the team took itself is asked about and Business Support holds no fact | `bss.undecided.process-history-source-and-matching` | Asks the team that escalated; raises the open question |
+| *Proposed.* A step the team took itself is asked about and Business Support holds no fact | `bss.undecided.process-history-source-and-matching` | Asks the team that escalated; raises the open question |
 
 ## Links
 
@@ -81,7 +81,7 @@ This is an **agreed message** given at the Management Team's question on an esca
 
 1. The two context maps word the row differently, and the Business Support map names no Management subdomain; Governance is taken from the Management map and the graph.
 2. Closed (steward survey, Coaching & Advice 1; OUTCOME.md, conflict 4): consensus facilitation is the step for every issue and the only one required. The two glossaries still differ and are for the knowledge steward.
-3. The row is one-way ("Out to the team"; "Into the Management Team"), while the domain map has the Management Team "talk with" Business Support. The question that starts the exchange has no row of its own.
+3. The row is one-way ("Out to the team"; "Into the Management Team"), while the domain map has the Management Team "talk with" Business Support. The Management map's row is two-way and carries the request; the Business Support map's row is still one-way (for the cartographer).
 4. Closed (fourth open register, bss4-042): the process history for the Management Team's own deadlock (to the CEO or the CTO) goes to that team's Consensus facilitator, on the coaching row, and is covered by `consensus-facilitation-escalation-support-to-mgmt-consensus-decisions-escalation-deadlock-coaching.md`, not by this contract. The row's widened label ("Coaching through the Management Team's own deadlocks; that help has ended and the steps already taken, back") is the cartographer's to draw in both maps.
-5. Which Management role asks, and whether the team that escalated is told what was shared.
+5. Settled in part (The Board, R-12; approval round 4b): the Management Team's Consensus facilitator (`mgmt:role/management-consensus-facilitator`) checks that facilitation took place, and so asks; the accepted stage 4 of `mgmt:journey/escalated-deadlock-resolution` names that role. Still open: whether the team that escalated is told what was shared.
 6. Where Business Support learns of a team's own steps (direct discussion, renegotiation).

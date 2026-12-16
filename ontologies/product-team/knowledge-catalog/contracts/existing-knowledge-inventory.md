@@ -30,13 +30,13 @@ Promises the team that every artifact its product already holds is listed with i
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The decision to build | That the team has decided by consensus to build the ontology of the product it runs | Consensus decisions & escalation (journey trigger, stage 1) | no | always |
-| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | some may; such an artifact is listed by kind only (Product Ontology 4) | always |
-| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17), on the row "Labelled draft proposals from a running product's code and stories, at the team's request". Each draft states that personal data was masked (guarantee 10; fifth open register, pt5-060) | no | when the team asks for them |
-| The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
+| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | *Proposed:* Product engineering. Open: no context-map row carries them here (open question 1) | some may; such an artifact is listed by kind only (Product Ontology 4) | always |
+| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17), on the row "Labelled draft proposals from a running product's code and stories, at the team's request". *Proposed:* Each draft states that personal data was masked (guarantee 10; fifth open register, pt5-060) | no | when the team asks for them |
+| The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | *Proposed:* New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
 | The target of each artifact | The concept kind and folder an artifact becomes, or "asset", or "leave where it is and link" | Domain modeler (graph contributing role) | no | always |
 | Generated artifacts | Which artifacts are generated, from what source, by which generator | Product engineer (graph contributing role) | no | when an artifact is generated |
 | Authority and currency | For each artifact, whether it is evidence, a proposal or accepted meaning (and who says so), and whether it is current, stale or historical, as confirmed | Catalog steward (graph contributing role; mode reason) | no | always, before the inventory is complete |
-| The approval or decline | That the Practitioner researcher approves the inventory, or declines it | Practitioner researcher | no | always |
+| The approval or decline | That the Practitioner researcher approves the inventory, or *Proposed:* declines it | Practitioner researcher | no | always |
 
 ## Outputs
 
@@ -46,7 +46,7 @@ Promises the team that every artifact its product already holds is listed with i
 | Currency judgements | The artifacts confirmed stale or historical, to be marked as superseded or historical | Catalog stewardship & change control (graph relation; journey stage 6) | no |
 | Personal-data material, by kind | The artifacts that hold personal data, listed by kind only | Research privacy safeguards (same subdomain; Product Ontology 4) | no (kind only) |
 | Gaps for the steward | Conflicts between stories and code | Catalog steward, Catalog stewardship & change control (Product Ontology 17) | no |
-| The approved inventory, for IP recording | That the inventory is complete, so the bundle can be recorded as Durion IP by notice | Intellectual property support, Business Support (`bss:capability/ip-recording`; Product Ontology 15). Open: no row | no |
+| The approved inventory, for IP recording | That the inventory is complete, so the bundle can be recorded as Durion IP by notice | Intellectual property support, Business Support (`bss:capability/ip-recording`; Product Ontology 15), on the row "The approved inventory, for recording the bundle as Durion IP by notice" (context map, Business Support Team, from Catalog stewardship & change control) | no |
 
 ## Preconditions
 
@@ -61,11 +61,11 @@ Promises the team that every artifact its product already holds is listed with i
 3. A generated artifact is recorded with its source and generator, and the source is named as what the ontology curates (scenario "A generated artifact is recorded with its source and generator"; guide 8, step 3).
 4. An artifact confirmed stale or historical is passed to Catalog stewardship & change control to be marked, and is never brought in as current (scenario "What is not current is passed on to be marked, not brought in as current").
 5. The inventory approves no meaning and makes no rule: nothing in an artifact becomes approved knowledge through it (scenario "Listing an artifact as accepted meaning does not approve it into the catalog"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
-6. Nothing in the inventory stands before the Practitioner researcher approves it (graph mode; candidate).
+6. *Proposed.* Nothing in the inventory stands before the Practitioner researcher approves it (graph mode; candidate).
 7. An artifact holding personal data is listed by kind only, its content is not copied into the inventory, and it is passed to Research privacy safeguards (scenario "An artifact holding personal data is listed by kind and passed to the safeguards"; Product Ontology 4).
 8. A Technical Team draft is taken in only as a labelled proposal the team has reviewed; screen and endpoint stories are recorded as evidence, and each conflict between a story and the code is listed as a gap for the Catalog steward (scenarios "Drafts from the Technical Team are labelled proposals the team reviews" and "Screen and endpoint stories become evidence and conflicts with code are gaps"; Product Ontology 17).
 9. Once approved, the inventory is handed on so the bundle can be recorded as Durion IP by notice, updated whenever its origin changes (scenario "The bundle's IP notice follows the inventory"; Product Ontology 15). The recording itself is Business Support's.
-10. A Technical Team draft is taken in only if it states that personal data was masked before the material went to the sandbox or was reverse engineered, in the words "Drawn from artifacts recorded as masked (masking record `<id>`); no value copied; items that still looked like personal data are listed as found, not copied." A draft without the statement is not accepted (scenario "A Technical Team draft that does not state masking is not taken in"; The Board's answer C-05, fourth open register; fifth open register, pt5-060, Proposal).
+10. *Proposed.* A Technical Team draft is taken in only if it states that personal data was masked before the material went to the sandbox or was reverse engineered, in the words "Drawn from artifacts recorded as masked (masking record `<id>`); no value copied; items that still looked like personal data are listed as found, not copied." A draft without the statement is not accepted (scenario "A Technical Team draft that does not state masking is not taken in"; The Board's answer C-05, fourth open register; fifth open register, pt5-060, Proposal).
 
 ## Error behaviour
 
@@ -73,15 +73,15 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An inventory is asked for and none exists for the product | `pt.not-found.inventory-not-found` | Nothing is changed | Start the inventory, or check which product is meant |
-| An existing artifact cannot be read where it is held | `pt.provider-unavailable.existing-artifact-not-readable` | The artifact is listed as not yet read; nothing is assumed about it | Try again, or ask the Product engineer where it is held |
+| *Proposed.* An inventory is asked for and none exists for the product | `pt.not-found.inventory-not-found` | Nothing is changed | Start the inventory, or check which product is meant |
+| *Proposed.* An existing artifact cannot be read where it is held | `pt.provider-unavailable.existing-artifact-not-readable` | The artifact is listed as not yet read; nothing is assumed about it | Try again, or ask the Product engineer where it is held |
 | The inventory is to be completed or handed on and an artifact's authority or currency is not confirmed | `pt.not-ready.artifact-judgement-not-confirmed` | The artifact stays unconfirmed (guarantee 2) | Take it to the Catalog steward |
 | The inventory is to be used or handed on and has not been approved | `pt.not-ready.inventory-not-approved` | Nothing is handed on (guarantee 6) | Take it to the Practitioner researcher |
-| The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
+| *Proposed.* The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
 | The inventory is asked to approve an artifact's meaning into the catalog | `pt.not-permitted.inventory-approves-no-meaning` | Nothing is approved (guarantee 5) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
 | A Technical Team draft is to be taken in before the team has reviewed it | `pt.not-ready.technical-draft-not-reviewed` | It stays a proposal (guarantee 8) | Review it in the team |
-| A Technical Team draft does not state that personal data was masked, with its masking record id | `pt.not-ready.draft-proposal-masking-not-stated` (*new*, Proposal; fifth open register, pt5-060) | The draft is not taken in (guarantee 10) | Ask the Technical Team for the masking statement |
-| The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
+| *Proposed.* A Technical Team draft does not state that personal data was masked, with its masking record id | `pt.not-ready.draft-proposal-masking-not-stated` (*new*, Proposal; fifth open register, pt5-060) | The draft is not taken in (guarantee 10) | Ask the Technical Team for the masking statement |
+| *Proposed.* The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -90,15 +90,15 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only. All seven are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5; guide 8, step 2 before step 3. Order only |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/rag-source-curation` | Both at stage 5 with no order given |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 5 with no order given; the drafts come only at the team's request (Product Ontology 17) |
-| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | The IP notice follows the inventory (Product Ontology 15): IP recording is used at stage 6 of `pt:journey/existing-product-ontology-build`, after the inventory at stage 5 (open register pt-080). Proposed; graph change listed in the open register apply notes |
-| `pt:capability/existing-knowledge-inventory` | triggers | `pt:capability/research-privacy-safeguards` | Personal-data material is passed to the safeguards (Product Ontology 4). Proposed; graph not yet changed |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | The IP notice follows the inventory (Product Ontology 15): IP recording is used at stage 6 of `pt:journey/existing-product-ontology-build`, after the inventory at stage 5 (open register pt-080) |
+| `pt:capability/existing-knowledge-inventory` | triggers | `pt:capability/research-privacy-safeguards` | Personal-data material is passed to the safeguards (Product Ontology 4) |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/catalog-version-history` | Both at stage 6; the graph sends currency judgements to Catalog stewardship, but no source says the history waits on them |
 | `pt:capability/existing-knowledge-inventory` | precedes | `pt:capability/strategic-domain-modeling` | Stage 6 before stage 7; guide 8, step 3: "List every existing artifact before writing anything" |
 

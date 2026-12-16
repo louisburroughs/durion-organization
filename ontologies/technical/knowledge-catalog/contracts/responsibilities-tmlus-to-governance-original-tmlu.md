@@ -19,6 +19,7 @@ sources:
   - tech:catalog/contract/tmlu-record-keeping
   - mgmt:catalog/contract/tmlu-procedure-stewardship
   - mgmt:catalog/contract/termination-decision
+  - mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
@@ -78,25 +79,26 @@ This is an **agreed message** from the team to the Management Team, sent only wh
 
 | Direction | Event | Operation | Note |
 | --- | --- | --- | --- |
-| In (the trigger) | `mgmt:event/termination-decision/case-start-notified` | consumed by `tech:operation/tmlu-record-keeping/hand-over-tmlu-original` | On the case-start notice row; its Technical contract is not yet in the Management catalog (open question 1) |
-| Out | `tech:event/tmlu-record-keeping/tmlu-original-handed-over` (*Proposed*) | `tech:operation/tmlu-record-keeping/hand-over-tmlu-original` | Received by `mgmt:operation/tmlu-procedure-stewardship/record-original-custody`, whose `consumes` entry is for `mgmt-strategy-governance` to add |
+| In (the trigger) | `mgmt:event/termination-decision/case-start-notified` | consumed by `tech:operation/tmlu-record-keeping/hand-over-tmlu-original` | On the case-start notice row; contract `mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice` |
+| *Proposed.* Out | `tech:event/tmlu-record-keeping/tmlu-original-handed-over` (*Proposed*) | `tech:operation/tmlu-record-keeping/hand-over-tmlu-original` | Received by `mgmt:operation/tmlu-procedure-stewardship/record-original-custody` (tech5-019) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The original is asked for and no termination case has started | `tech.not-permitted.tmlu-content-stays-in-the-team` | Nothing; nothing passes |
-| The team keeps no TMLU record for the member | `tech.not-found.tmlu-record-not-found` | Governance records that no original is held (`mgmt.not-found.original-tmlu-not-held`) |
+| *Proposed.* The team keeps no TMLU record for the member | `tech.not-found.tmlu-record-not-found` | *Proposed:* Governance records that no original is held (`mgmt.not-found.original-tmlu-not-held`) |
 
 ## Links
 
 - Capability contracts on each side: [`tmlu-record-keeping.md`](tmlu-record-keeping.md); Management Team side: `mgmt:catalog/contract/tmlu-procedure-stewardship`.
+- Cross-domain contract for the trigger: [`employment-separation-to-tech-responsibilities-tmlus-case-start-notice`](../../../management/knowledge-catalog/contracts/employment-separation-to-tech-responsibilities-tmlus-case-start-notice.md) (the case-start notice in).
 - Specifications: [`../specifications/tmlu-record-keeping.feature`](../specifications/tmlu-record-keeping.feature)
 - Rules: [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md), point 3.
 - Decisions: Technical steward survey, Team Management 10; open register 2, confirmation 2; second confirmation cycle, C-01, C-05, Q-033, Q-036, Q-038; third open register, R-41 and P-44; fourth open register, tech4-022 and tech4-043.
 
 ## Open questions
 
-1. The case-start notice to the Technical Team: the Technical tool design names `mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice`, which is not in the Management catalog (the Product Team's is `employment-separation-to-pt-responsibilities-tmlus-case-start-notice`). Writing it is for `mgmt-human-resources`.
+1. *Closed:* the case-start notice comes under `mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice`.
 2. How long the team keeps its TMLU record, and so the copy: no period is set for the Technical Team (P-20 answered for Business Support only).
 3. What happens to the original after the case (Governance's open question).

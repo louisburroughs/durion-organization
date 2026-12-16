@@ -63,7 +63,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the rec
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The team risk report | The team's approved report for the quarter, in its own terms, saying which Product Team it comes from: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), the team's own vendor risk result (decided 9 December 2026, open point 2), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Sent by `pt:operation/team-risk-reporting/hand-over-team-risk-report`; the event id is the Product Team's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32, P-40) |
+| The team risk report | The team's approved report for the quarter, in its own terms, saying which Product Team it comes from: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), the team's own vendor risk result (decided 9 December 2026, open point 2), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Sent by `pt:operation/team-risk-reporting/hand-over-team-risk-report`; *Proposed:* the event id is the Product Team's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32, P-40) |
 
 ## Permitted interactions
 
@@ -87,7 +87,7 @@ Kind of interface: a service with a published constraint (the report's cycle and
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (existing) | Sends the aggregate |
-| The report does not say which team it comes from | `mgmt.not-ready.risk-report-source-not-stated` (existing) | States the source and sends again |
+| *Proposed.* The report does not say which team it comes from | `mgmt.not-ready.risk-report-source-not-stated` (existing) | States the source and sends again |
 | A second periodic report arrives for a quarter already reported | `mgmt.declined.team-risk-report-already-received` (existing) | Sends a correction as a note on the first report; puts a new risk in the next quarterly report under "changes since the last report", or, if it cannot wait, sends an emergency referral (pt5-044) |
 
 ## Links

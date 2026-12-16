@@ -35,7 +35,7 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 | --- | --- | --- | --- | --- |
 | What calls for new or revised plans | A new product, a market or cost change, findings or a launch | Pricing steward | no | always |
 | Findings behind the tiers | Usage and customer analysis | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
-| The service levels promised to each customer | The promised levels in confirmed register entries | Sales & customer contracts (Customer contract register; context map row) | Open: no where the customer is an organization | when customers hold promised levels |
+| The service levels promised to each customer | The promised levels in confirmed register entries | Sales & customer contracts (Customer contract register; context map row) | *Proposed:* Open: no where the customer is an organization | when customers hold promised levels |
 | SRE's confirmation | The plan service level confirmation (open register 2 pt2-032, a **Proposal** of `pt-product-development` taken by consent): the drafted plan it refers to and, for each service level the plan offers, the level, whether SRE confirms it can be met, its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured), approved or declined by the Site reliability engineer, and the date | SRE (Product Development; steward survey, Go-to-Market 6), given by `pt:capability/plan-service-level-confirmation` (open register pt-052). No SRE to Pricing & subscriptions row is drawn | no | before the team agrees the plan |
 | The team's agreement | That the team has agreed the plans by consensus | Consensus decisions & escalation (team decision record) | no | for plans to stand |
 
@@ -50,15 +50,15 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 
 1. New or revised plans are called for (entry, "Starts when"; scenario "A plan states what it includes and the service levels it offers").
 2. Where customers hold promised service levels, their register entries are confirmed (`pt:capability/customer-contract-register`; scenario "Promised service levels are read from the contract register").
-3. For the team to agree a plan: SRE has confirmed that the service levels it offers can be kept ("SRE confirms a plan's service levels before the team agrees it"; steward survey, Go-to-Market 6).
+3. For the team to agree a plan: it has been confirmed in SRE that the service levels it offers can be kept ("A plan's service levels are confirmed in SRE before the team agrees it"; steward survey, Go-to-Market 6).
 
 ## Guarantees
 
 1. Each plan definition states what the plan includes and the service levels and guarantees it offers ("A plan states what it includes and the service levels it offers").
-2. A plan is the product's plan only once SRE has confirmed its service levels and the team has agreed it by consensus; a draft is not ("A drafted plan is not the product's plan until the team has agreed it"; "SRE confirms a plan's service levels before the team agrees it"; "The team agrees its plans"; steward survey, Go-to-Market 6).
+2. A plan is the product's plan only once it has been confirmed in SRE that its service levels can be kept and the team has agreed it by consensus; a draft is not ("A drafted plan is not the product's plan until the team has agreed it"; "A plan's service levels are confirmed in SRE before the team agrees it"; "The team agrees its plans"; steward survey, Go-to-Market 6).
 3. Promised service levels are read from the contract register; plan design keeps no record of its own of what was promised ("Promised service levels are read from the contract register").
-4. A plan definition is drafted with a person: an AI agent models tiers and drafts, and never defines a plan alone (rests on the candidate mode; no scenario).
-5. Plan design sets no price, promises nothing to a particular customer and changes nothing in the billing service (entry, "Ends when"; no scenario).
+4. *Proposed.* A plan definition is drafted with a person: an AI agent models tiers and drafts, and never defines a plan alone (rests on the candidate mode; no scenario).
+5. *Proposed.* Plan design sets no price, promises nothing to a particular customer and changes nothing in the billing service (entry, "Ends when"; no scenario).
 6. A changed or withdrawn plan leaves its existing customers on their terms until renewal ("A changed plan leaves existing customers on their terms until renewal"; steward survey, Go-to-Market 14).
 
 ## Error behaviour
@@ -68,10 +68,10 @@ Promises the team, and Sales & customer contracts which sells the plans, that ea
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The product's plans are asked for, or are to be passed on, and the team has not agreed them | `pt.not-ready.prices-and-plans-not-agreed` | A draft is not given as the product's plans (guarantee 2) | Takes the draft to the team's consensus decision |
-| A plan definition is looked for and none is recorded | `pt.not-found.plan-definition-not-found` | Nothing is returned | Has one drafted |
+| *Proposed.* A plan definition is looked for and none is recorded | `pt.not-found.plan-definition-not-found` | Nothing is returned | Has one drafted |
 | Promised service levels are needed and the register holds no entry | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about what was promised | Checks with the Account executive |
 | Only a proposed register entry exists | `pt.not-ready.register-entry-not-confirmed` | Nothing is read from a proposed entry | Waits for the Account executive's confirmation |
-| It must be known what a plan definition, a service level or a guarantee must hold | `pt.undecided.plan-definition-content` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* It must be known what a plan definition, a service level or a guarantee must hold | `pt.undecided.plan-definition-content` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | A plan is put to the team, or is to be published, and SRE has not confirmed that its service levels can be kept | `pt.not-ready.plan-service-levels-not-confirmed` | The plan is not the product's plan (guarantee 2) | Asks SRE for its confirmation |
 
 ## Rules enforced
@@ -101,7 +101,7 @@ The edge from Price setting (`requires`) is in that capability's contract. SRE's
 - Capability entry: [`../capabilities/plan-and-subscription-design.md`](../capabilities/plan-and-subscription-design.md)
 - Specification: [`../specifications/plan-and-subscription-design.feature`](../specifications/plan-and-subscription-design.feature)
 - Rules: [`../policies/prices-and-plans-within-the-team-pricing-limit.md`](../policies/prices-and-plans-within-the-team-pricing-limit.md), [`../policies/team-keeps-its-customer-contract-register.md`](../policies/team-keeps-its-customer-contract-register.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: Product Team domain map, Decisions from review, "Which Product Team subdomain keeps the record of service levels promised to customers?"
+- Decisions: Product Team domain map, Decisions from review, "Which Product Team subdomain keeps the record of service levels promised to customers?"; Product Team `decisions-steward-survey.md` (Go-to-Market 6 and 14); open register pt-052; open register 2 pt2-032 and pt2-035
 - Cross-domain contracts it relies on: none. The row from Sales & customer contracts stays inside the Go-to-Market domain.
 
 ## Open questions

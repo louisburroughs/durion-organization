@@ -45,6 +45,7 @@ Promises the team's members that each responsibility considered is held by a mem
 | Who does what | Which member holds which responsibility | Project management (context map, "who does what") | yes; the team's own record |
 | A gap or an overlap | A responsibility no present member takes, or one held twice | Consensus decisions & escalation (context map, "commitments & gaps") | no for a gap; yes for an overlap |
 | A responsibility held by one member only | A single-holder responsibility | Product succession & continuity, key dependency tracking (capability entry) | yes; the team's own record |
+| The stewardship allocation | For each of the product's domains, the role that holds its stewardship, as a role id; never who holds the role | Catalog stewardship & change control (context map, "Stewardship of each domain allocated as a responsibility, by role"; [cross-domain contract](responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation.md)) | no |
 | A request for emergency access | The registered critical account and that its holder is unavailable; event `pt:event/responsibility-allocation/emergency-access-requested` (id confirmed by `mgmt-shared-operations`, pt4-039) | Workplace technology & support, Management Team, on the two-way row from Responsibilities & TMLUs (mgmt3-041; pt4-040), read by `mgmt:operation/break-glass-access-custody/request-emergency-access-use` | yes |
 
 ## Preconditions
@@ -57,12 +58,12 @@ Promises the team's members that each responsibility considered is held by a mem
 
 1. Each responsibility considered is held by a member who agreed to take it, and who does what is available for planning the team's work (scenario "Every responsibility is held by a member who agreed to take it").
 2. A responsibility that no present member takes is brought to the team for a collective decision (scenario "A gap in membership is brought to the team's decision").
-3. It never decides that the team needs a new member: that is decided by consensus, not by the allocation (same scenario).
+3. It never decides that the team needs a new member: the gap goes to the team's collective decision, and a membership need stated from it is approved by the Membership coordinator, not by a consensus decision of its own (same scenario; The Board, round 5b, 15 December 2026).
 4. A responsibility held by one member only is surfaced for key dependency tracking (scenario "A responsibility held by one member only is surfaced").
 5. An overlap is surfaced to the team (scenario "An overlap is surfaced to the team").
 6. It never changes a member's TMLU (capability entry, Exceptions; no scenario, see Open questions).
 7. A request for emergency access to a registered critical account is made by the TMLU steward (`pt:role/tmlu-steward`), never by an AI agent, and is never authorised by the person who asks: the team's consensus authorises it, recorded by the Consensus facilitator, who then approves the use in Workplace technology & support (two-person rule; The Board, R-06 and R-32; pt4-039). The request recovers nothing itself; a Workplace technology & support role carries out the use (K-13). No scenario.
-8. The record that emergency access was used is kept with the team's own records, as received. Recording it authorises nothing, recovers nothing, carries no credentials and never the reason the holder was unavailable, and reallocates no responsibility: that is a separate allocation by the team's consensus. The full record of the use stays in Workplace technology & support (fifth open register, mgmt5-008). *Proposed.* No scenario.
+8. *Proposed.* The record that emergency access was used is kept with the team's own records, as received. Recording it authorises nothing, recovers nothing, carries no credentials and never the reason the holder was unavailable, and reallocates no responsibility: that is a separate allocation by the team's consensus. The full record of the use stays in Workplace technology & support (fifth open register, mgmt5-008). No scenario.
 
 ## Error behaviour
 
@@ -86,13 +87,15 @@ A gap that no present member takes is not an error: it is an output (guarantee 2
 
 `pt:capability/consensus-decision-making` requires this capability at stage 1; that edge is reported in its own contract.
 
+The table covers `pt:journey/member-hiring` only. The graph also holds `pt:capability/responsibility-allocation` precedes `bss:capability/budget-planning-advice` and precedes `pt:capability/operating-budget-planning`; the reason for each is open.
+
 ## Links
 
 - Capability entry: [`../capabilities/responsibility-allocation.md`](../capabilities/responsibility-allocation.md)
 - Specification: [`../specifications/responsibility-allocation.feature`](../specifications/responsibility-allocation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: Product Team domain map, "What the team decides, and what is reserved" ("Allocate responsibilities"); Decisions from review, rows on resignation and long absence (other journeys).
-- Cross-domain contracts it relies on: none in this journey; all its links are inside the Product Team. For the emergency access request, the cross-domain contract for the two-way row with Workplace technology & support (mgmt3-041) is not yet written (fourth open register, mgmt4-018, `mgmt-shared-operations`); until it is, the request's event has no `events` entry in the tool design.
+- Cross-domain contracts it relies on: none in this journey; all its links are inside the Product Team. For the emergency access request: [`workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access`](../../../management/knowledge-catalog/contracts/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access.md) (mgmt3-041). For the stewardship allocation: [`responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation`](responsibilities-tmlus-to-catalog-stewardship-change-control-stewardship-allocation.md).
 
 ## Open questions
 

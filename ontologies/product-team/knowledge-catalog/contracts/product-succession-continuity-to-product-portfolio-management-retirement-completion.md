@@ -14,7 +14,10 @@ graph_nodes: [pt:subdomain/product-succession-continuity, mgmt:subdomain/product
 sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
-  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-030)
+  - ontologies/management/domain-models/reviews/open-register-5/ (pt5-028)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-139)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-038; R-43, pt3-083)
@@ -30,11 +33,11 @@ Promises Product portfolio management that, once a retirement it decided has bee
 ## Context-map link realized
 
 - Product Team context map, Management Team: "Product succession & continuity | The report that a retirement's steps are done, to Product portfolio management; its confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as done) back (Q-139) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
-- Management context map: the mirror row is the cartographer's to confirm (`ontologies/management/domain-models/context-map.md`).
+- Management context map, Product Teams: "Product Teams | Product portfolio management | The report from the team's Product succession & continuity that a retirement's steps are done; Product portfolio management's confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as done) back (Q-139) | Two-way" (`ontologies/management/domain-models/context-map.md`).
 
 ## Owner
 
-Product succession & continuity (Product Team, Product Evolution) owns the meaning of the report. Product portfolio management (Management Team, Strategy & Governance) owns the meaning of the confirmation, which it gives at the close of the product in the portfolio (Legal 12; Q-139). The retirement and its completion stay reserved to the Management Team (`mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Product succession & continuity (Product Team, Product Evolution) owns the meaning of the report. The meaning of the confirmation sits in Product portfolio management (Management Team, Strategy & Governance); the Portfolio steward gives it at the close of the product in the portfolio (Legal 12; Q-139). The retirement and its completion stay reserved to the Management Team (`mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
@@ -46,7 +49,7 @@ Product succession & continuity (Product Team, Product Evolution) owns the meani
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The confirmation that the retirement is complete | Product portfolio management's confirmation, given by the Portfolio steward (R-43) in `mgmt:operation/product-succession-and-retirement/record-succession-decision`, which consumes the report. Sent as `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed` (the id Management named, fourth open register pt4-030, still marked Proposed in its design) and consumed by `record-retirement-complete` (fifth open register pt5-028) | no | Before `pt:operation/product-retirement-execution/record-retirement-complete` records the retirement as complete |
+| The confirmation that the retirement is complete | Product portfolio management's confirmation, given by the Portfolio steward (R-43) in `mgmt:operation/product-succession-and-retirement/record-succession-decision`, which consumes the report. Sent as `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed` (the id Management named, fourth open register pt4-030; confirmed under pt5-028) and consumed by `record-retirement-complete` (fifth open register pt5-028) | no | Before `pt:operation/product-retirement-execution/record-retirement-complete` records the retirement as complete |
 
 ## Permitted interactions
 
@@ -55,20 +58,20 @@ The report is an **agreed message** and the confirmation is the answer on the sa
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Product succession & continuity (Product Team) | Send the report once the last step is recorded; record the retirement as complete once the confirmation is back | Record the retirement as complete before the confirmation; close the product in the portfolio |
-| Product portfolio management (Management Team) | Confirm that the retirement is complete, or say which step it does not accept as done | Carry out a step of the retirement in the team's product |
+| Product portfolio management (Management Team) | Confirm that the retirement is complete; *Proposed:* or say which step it does not accept as done | Carry out a step of the retirement in the team's product |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Retirement plan | none | *Proposed* term in `pt:catalog/contract/product-retirement-execution`; not yet in a glossary |
+| *Proposed.* Retirement plan | Product Team | *Proposed* term in `pt:catalog/contract/product-retirement-execution`; in the glossary as a proposed name |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The report is to be sent and a step of the plan is not recorded as done | `pt.not-ready.retirement-steps-not-complete` | Nothing: nothing is sent |
-| A retirement is looked for and none exists for the product | `pt.not-found.product-retirement-not-found` | Nothing |
+| *Proposed.* A retirement is looked for and none exists for the product | `pt.not-found.product-retirement-not-found` | Nothing |
 
 ## Links
 
@@ -78,5 +81,4 @@ The report is an **agreed message** and the confirmation is the answer on the sa
 
 ## Open questions
 
-1. *Settled (fourth open register pt4-030; fifth open register pt5-028, 11 December 2026):* `mgmt-strategy-governance` named the event id of the confirmation back, `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed`, and `record-retirement-complete` consumes it. The id is still marked Proposed in Management's design; dropping that mark is Management's.
-2. What Product portfolio management does when it does not accept a step as done is not recorded.
+1. *Settled (fourth open register pt4-030; fifth open register pt5-028, 11 December 2026):* `mgmt-strategy-governance` named the event id of the confirmation back, `mgmt:event/product-succession-and-retirement/retirement-completion-confirmed`, and `record-retirement-complete` consumes it.2. What Product portfolio management does when it does not accept a step as done is not recorded.

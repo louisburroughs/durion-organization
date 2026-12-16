@@ -29,16 +29,16 @@ Promises the members of the Technical Team that what the team's decision record 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's decision | What the Technical Team decided by consensus, and on which matter; in this journey, that the agenda draft is agreed as the research agenda | Consensus decisions & escalation (`tech:capability/consensus-decision-making`; the slot's contract, output of a decision) | depends on the decision; none for a research agenda. Held in Consensus decisions & escalation | always, to record a decision |
-| The review afterwards | That the Consensus facilitator has reviewed entries recorded since the last review. Open: what follows a wrong entry (open question 2) | Consensus facilitator (`tech:role/consensus-facilitator`, candidate) | no | after each entry (graph, mode reason) |
+| *Proposed.* The review afterwards | That the Consensus facilitator has reviewed entries recorded since the last review. Open: what follows a wrong entry (open question 2) | Consensus facilitator (`tech:role/consensus-facilitator`, candidate) | no | after each entry (graph, mode reason) |
 | The retention schedule | How long the decision record is kept and when it may be disposed of. No period is set | Records management & retention (Business Support Team). No context-map row (open question 5) | no | for disposal |
-| A legal hold, or its lifting | That a hold covers the decision record, or no longer does | Records management & retention (Business Support Team). No context-map row (open question 5) | Open: a hold may name whose records it covers | when a hold is issued or lifted |
+| A legal hold, or its lifting | That a hold covers the decision record, or no longer does | Records management & retention (Business Support Team). *Proposed:* No context-map row (open question 5) | *Proposed:* Open: a hold may name whose records it covers | when a hold is issued or lifted |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision entry | A decision of the team, on which matter, as recorded. Open: whether it carries a status (open question 4) | The members of the Technical Team (Consensus decisions & escalation). Open: to Technology research & experiments, which holds the agreed research agenda; no context-map row (open question 6) | depends on the decision |
-| That the decision record is held, kept or disposed of | That a legal hold is applied or lifted on the decision record, or that a record has been disposed of | Consensus decisions & escalation. Confirmation to Records management & retention is Open (open question 5) | Open |
+| The decision entry | A decision of the team, on which matter, as recorded. *Proposed:* Open: whether it carries a status (open question 4) | The members of the Technical Team (Consensus decisions & escalation). *Proposed:* Open: to Technology research & experiments, which holds the agreed research agenda; no context-map row (open question 6) | depends on the decision |
+| *Proposed.* That the decision record is held, kept or disposed of | That a legal hold is applied or lifted on the decision record, or that a record has been disposed of | Consensus decisions & escalation. Confirmation to Records management & retention is Open (open question 5) | Open |
 
 ## Preconditions
 
@@ -53,7 +53,7 @@ Promises the members of the Technical Team that what the team's decision record 
 4. The decision record is not disposed of while a legal hold covers it ("A legal hold suspends disposal of the decision record"; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 5. The decision record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept (same decision; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, points 1 and 2). No scenario.
 6. The team carries out the retention schedule and any legal hold on its decision record; it sets neither (same policy, point 2). No scenario.
-7. Each entry an AI agent records is reviewed afterwards by the Consensus facilitator (graph, mode reason; candidate). No scenario: whether an entry stands before review is open (open question 1).
+7. *Proposed.* Each entry an AI agent records is reviewed afterwards by the Consensus facilitator (graph, mode reason; candidate). No scenario: whether an entry stands before review is open (open question 1).
 
 It promises nothing about the content of a decision, or that the agreed research agenda reaches Team work planning.
 
@@ -64,13 +64,13 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A decision is to be recorded and the team has not reached consensus on the matter | `tech.not-ready.no-consensus-decision-to-record` | Nothing is recorded as a decision (guarantee 2) | Take the matter to the team's consensus decision (Consensus decision-making) |
-| An escalation's outcome, a binding emergency decision or other outcome the team did not reach by consensus is to be recorded, and no rule says whether or how it is kept in the record (except a hiring decision's outcome, guarantee 3) | `tech.undecided.non-team-outcome-in-decision-record` | Nothing is recorded as a decision of the team | Stop and raise the open question (open question 3) |
-| A decision is looked for and the record holds no entry for it | `tech.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
-| A recorded decision is to be changed, replaced or corrected, including after the review finds it wrong | `tech.undecided.decision-revisiting` | The recorded entry stays as it is | Stop and raise the open question (open questions 2 and 4) |
-| The record is to be read by someone, inside or outside the team, and no rule says who may read it | `tech.undecided.decision-record-access` | Nothing is given | Stop and raise the open question (open question 7) |
+| *Proposed.* An escalation's outcome, a binding emergency decision or other outcome the team did not reach by consensus is to be recorded, and no rule says whether or how it is kept in the record (except a hiring decision's outcome, guarantee 3) | `tech.undecided.non-team-outcome-in-decision-record` | Nothing is recorded as a decision of the team | Stop and raise the open question (open question 3) |
+| *Proposed.* A decision is looked for and the record holds no entry for it | `tech.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
+| *Proposed.* A recorded decision is to be changed, replaced or corrected, including after the review finds it wrong | `tech.undecided.decision-revisiting` | The recorded entry stays as it is | Stop and raise the open question (open questions 2 and 4) |
+| *Proposed.* The record is to be read by someone, inside or outside the team, and no rule says who may read it | `tech.undecided.decision-record-access` | Nothing is given | Stop and raise the open question (open question 7) |
 | Disposal is asked for and a legal hold covers the record | `tech.declined.decision-record-under-legal-hold` | The record is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention period has not passed | `tech.not-ready.decision-record-retention-period-not-passed` | The record is kept (guarantee 5) | Wait |
-| Disposal is asked for and the retention schedule sets no period for the decision record | `tech.undecided.decision-record-retention-period` | The record is kept (guarantee 5) | Stop and raise the open question with Records management & retention |
+| *Proposed.* Disposal is asked for and the retention schedule sets no period for the decision record | `tech.undecided.decision-record-retention-period` | The record is kept (guarantee 5) | Stop and raise the open question with Records management & retention |
 
 ## Rules enforced
 
@@ -82,7 +82,7 @@ Guarantee 7 rests on the graph's candidate mode reason only.
 
 ## Related capabilities
 
-Edges to other capabilities of `tech:journey/research-agenda-cycle` only. Report only; proposed.
+Edges to other capabilities of `tech:journey/research-agenda-cycle` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -109,4 +109,4 @@ No edge to `tech:capability/research-agenda-setting`: it needs the team's consen
 6. No context-map row carries the recorded decision to Technology research & experiments.
 7. Who may read the record, inside the team and outside it; and whether a declared interest or a standing-aside is recorded (`tech:journey/conflict-of-interest-declaration`, stage 2).
 8. Whether the outcome of Consensus decision-making and the entry here are one act or two.
-9. Guarantees 5 to 7 have no scenario.
+9. Guarantees 5 and 7, and the retention part of guarantee 6, have no scenario.

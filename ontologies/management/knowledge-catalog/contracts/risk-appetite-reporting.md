@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-22, mgmt3-066)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-02, mgmt4-062)
   - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-06, mgmt5-046)
 ---
@@ -35,9 +36,9 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The risk appetite | What Governance has set: drafted by `mgmt:capability/risk-appetite-setting` and approved by the board (open register, mgmt-066), with each revision. It arrives over the Management context-map row Governance to Enterprise risk (second open register, mgmt2-037). Its form: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066). The six categories (fourth open register, P-02, mgmt4-062; draft): delivery and product; financial (cash, capital, revenue concentration and fraud); technology and AI; security and privacy; legal and compliance; people and continuity (key-person risk in aggregate, well-being, the continuity plan). Each category's sentence, level and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046; listed in `mgmt:catalog/capability/risk-appetite-reporting`); the thresholds are not set and are for The Board to set after four quarterly team risk reports (entry, open question 1) | Governance (`mgmt:capability/risk-appetite-setting`) | no | always |
+| The risk appetite | What Governance has set: drafted by `mgmt:capability/risk-appetite-setting` and approved by the board (open register, mgmt-066), with each revision. It arrives over the Management context-map row Governance to Enterprise risk (second open register, mgmt2-037). Its form: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22, mgmt3-066). The six categories (fourth open register, P-02, mgmt4-062; draft): delivery and product; financial (cash, capital, revenue concentration and fraud); technology and AI; security and privacy; legal and compliance; people and continuity (key-person risk in aggregate, well-being, the continuity plan). Each category's sentence, level and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046; listed in `mgmt:catalog/capability/risk-appetite-reporting`); *Proposed:* the thresholds are not set and are for The Board to set after four quarterly team risk reports (entry, open question 1) | Governance (`mgmt:capability/risk-appetite-setting`) | no | always |
 | The enterprise risk picture | The risks in the enterprise risk register, as assessed and ranked | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no; people risk in aggregate only | always |
-| Control status | The state of the controls behind the position | Compliance (context map, "Obligations; control status") | no | Open: whether always |
+| Control status | The state of the controls behind the position | Compliance (context map, "Obligations; control status") | no | *Proposed:* Open: whether always |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning, through the register (cross-domain contract `capital-planning-to-enterprise-risk-financial-exposure`) | no | when reported |
 | A shortfall above appetite | That Cash flow and treasury management has found a shortfall above the risk appetite, which triggers the immediate report | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`; steward survey Finance & Investor Relations 4) | no | when a shortfall is above appetite |
 | The approval or the decline | The Enterprise risk officer's decision on the drafted report | Enterprise risk officer | no | before the report reaches Governance |
@@ -58,9 +59,9 @@ Promises Governance that what it receives as the risk appetite reporting is the 
 ## Guarantees
 
 1. Governance has the aggregate risk position measured against the risk appetite ("Governance receives the risk position measured against the risk appetite").
-2. Nothing reaches Governance as the risk appetite reporting until the Enterprise risk officer has approved it; a draft is never given in its place ("A report that is not approved does not reach Governance").
+2. *Proposed.* Nothing reaches Governance as the risk appetite reporting until the Enterprise risk officer has approved it; a draft is never given in its place ("A report that is not approved does not reach Governance").
 3. The position takes into account each kind of risk reported to Enterprise risk (delivery, financial, technical, security and people risk), including the financial exposure a cash forecast shows ("The reported position draws on every kind of risk reported").
-4. Nothing in the report is a fact about one person ("People risk appears in aggregate only").
+4. Nothing in the report is a fact about one person ("People risk appears in aggregate only"). A group of fewer than 5 is not reported; it is merged or withheld (third open register, P-15).
 5. The reporting never sets or changes the risk appetite; setting and checking it remain in Governance ("Reporting does not set the risk appetite").
 6. A shortfall above the risk appetite that Cash flow and treasury management reports triggers an immediate report to Governance, outside the reporting period, approved by the Enterprise risk officer like any other; a shortfall within appetite waits for the period's report ("A shortfall above appetite is reported at once"; steward survey Finance & Investor Relations 4).
 7. Whenever the reported position goes above the appetite, Enterprise risk reports to Governance at once, outside the regular cycle, approved by the Enterprise risk officer like any other report, and Governance tells the board at once through board reporting; treatment, or a change to the appetite on the board's approval, then follows. Nobody accepts a risk above the appetite for the corporation (Management domain map, Decisions from review, "What follows when the reported risk position goes above the appetite?" and "Who accepts a residual risk that stays above the risk appetite after treatment?", 7 December 2026; confirmations of 10 December 2026, point 16).
@@ -71,12 +72,12 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No risk appetite has been set, or it has not reached Enterprise risk | `mgmt.undecided.risk-appetite-not-set` | No position is measured against an assumed appetite | Stops and raises the open question (entry, open question 1) |
-| The report is asked for and none has been approved | `mgmt.not-ready.risk-position-report-not-approved` | No draft is given as the report (guarantee 2) | Waits; asks the Enterprise risk officer |
-| The Enterprise risk officer does not accept the drafted report | `mgmt.declined.risk-position-report-not-accepted` | The draft does not stand and nothing reaches Governance | The report is drafted again |
-| An approval or a decline is given for a report that was never drafted | `mgmt.not-found.risk-position-report-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a report was drafted |
+| *Proposed.* No risk appetite has been set, or it has not reached Enterprise risk | `mgmt.undecided.risk-appetite-not-set` | No position is measured against an assumed appetite | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The report is asked for and none has been approved | `mgmt.not-ready.risk-position-report-not-approved` | No draft is given as the report (guarantee 2) | Waits; asks the Enterprise risk officer |
+| *Proposed.* The Enterprise risk officer does not accept the drafted report | `mgmt.declined.risk-position-report-not-accepted` | The draft does not stand and nothing reaches Governance | The report is drafted again |
+| *Proposed.* An approval or a decline is given for a report that was never drafted | `mgmt.not-found.risk-position-report-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a report was drafted |
 | A fact about one person is asked for, or would enter the report | `mgmt.not-permitted.individual-data-in-risk-reporting` | Nothing about a person is reported (guarantee 4) | Asks for, or supplies, the aggregate |
-| A domain's or team's report for the period is missing, and it must be known whether the position may be reported without it | `mgmt.undecided.risk-position-with-reports-missing` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A domain's or team's report for the period is missing, and it must be known whether the position may be reported without it | `mgmt.undecided.risk-position-with-reports-missing` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 

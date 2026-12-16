@@ -40,7 +40,7 @@ Promises a Business Support Team member that no planned work is recorded as matc
 | --- | --- | --- | --- |
 | The matched work | Which planned work is matched to which member, who accepted it | Project management (Team work planning; Progress tracking; Business Support work coordinator) | yes; held in Project management |
 | Evidence of delivered work | Which matched work a member delivered, as evidence for the member's TMLU review | Business Support TMLU record keeper, in Responsibilities & TMLUs (steward survey, Team Management 8) | yes |
-| The unmatched work | Which planned work no member's commitments cover, or no member has accepted; never a commitment's content | Business Support work coordinator; Business Support TMLU record keeper (for TMLU review); Membership & hiring (graph, the work coordinator's "View of where the team's work exceeds members' commitments", to Staffing needs identification) | no |
+| The unmatched work | Which planned work no member's commitments cover, or no member has accepted; never a commitment's content | Business Support work coordinator; *Proposed:* Business Support TMLU record keeper (for TMLU review); Membership & hiring (graph, the work coordinator's "View of where the team's work exceeds members' commitments", to Staffing needs identification) | no |
 
 ## Preconditions
 
@@ -65,10 +65,10 @@ All codes below are new with this contract, except where marked. `bss.not-ready.
 | --- | --- | --- | --- |
 | Work is to be matched and it is not set out in the work plan the team agreed (a draft is not enough) | `bss.not-ready.own-planned-work-not-set-out` | Nothing is matched | Have the work planned and the plan agreed (Team work planning), then start again |
 | Work is to be matched to a member whose commitments are not recorded in the team's own TMLU records | `bss.not-ready.own-member-commitments-not-recorded` | Nothing is matched to that member | Have the member's TMLU negotiated and recorded (TMLU negotiation, TMLU record keeping) |
-| A match is to be recorded and the member has not accepted the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. What happens when the member does not accept is Open (open question 3) |
+| A match is to be recorded and the member has not accepted the work assigned | `bss.not-ready.own-matching-member-not-confirmed` | No match is recorded; the work is shown as unmatched (guarantee 2) | Ask the member. *Proposed:* What happens when the member does not accept is Open (open question 3) |
 | Matching is asked to change a commitment, or to state a staffing need | `bss.declined.own-matching-changes-no-commitment` | No commitment is changed and no need stated (guarantee 4) | Take it to TMLU review and TMLU negotiation, or to Staffing needs identification |
 | Matching, or an AI agent proposing a match, asks for the content of a member's TMLU | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Nothing of the TMLU's content is read; only commitment facts are (guarantee 6) | Use the commitment facts (capacity, availability, names of responsibilities held or covered; P-09) |
-| It matters to the caller what follows for unmatched work | `bss.undecided.own-unmatched-work-next-step` | Open; the work stays shown as unmatched | Stop and raise the open question (open question 4) |
+| *Proposed.* It matters to the caller what follows for unmatched work | `bss.undecided.own-unmatched-work-next-step` | Open; the work stays shown as unmatched | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 

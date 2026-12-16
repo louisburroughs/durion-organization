@@ -44,23 +44,23 @@ Promises a Product Team that wants a recommended or packaged item that it can se
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The demonstration | That the item was shown working to a team, in a tools-development sandbox | The Product Team (context-map row "packaged reusable assets"); recorded in Packaging & dissemination | no |
-| The adoption help given | That a team was helped while adopting the item, and with what | The Product Team; recorded in Packaging & dissemination | no |
-| An answer to a routine question | Open: which questions are routine (entry, open question 3) | The Product Team | no |
+| The demonstration | That the item was shown working to a team, in a tools-development sandbox | The Product Team (context-map row "packaged reusable assets"); *Proposed:* recorded in Packaging & dissemination | no |
+| *Proposed.* The adoption help given | That a team was helped while adopting the item, and with what | The Product Team; recorded in Packaging & dissemination | no |
+| *Proposed.* An answer to a routine question | Open: which questions are routine (entry, open question 3) | The Product Team | no |
 
 ## Preconditions
 
 1. The item is recommended and the register shows it, or it is a packaged innovation (`tech:journey/agent-framework-recommendation`, stage 5 before stage 6; `tech:journey/innovation-packaging-and-release`, stages 5 and 6; specification, first scenario).
 2. A team has asked to see the item or for help (first scenario; `tech:journey/innovation-adoption-by-a-team`, trigger). Open: the team is not a Product Team (entry, open question 4).
 3. For help during implementation: the team has decided by its own consensus to adopt the item (third scenario; `tech:journey/innovation-adoption-by-a-team`, stages 2 and 3).
-4. For help to be read: it is recorded (guarantees 1 and 3).
+4. *Proposed.* For help to be read: it is recorded (guarantees 1 and 3).
 5. For a demonstration: the item is a tool or a method, not an architecture, and Packaging & dissemination has confirmed that the demonstration honestly shows its value ("A demonstration is shown only once it is confirmed to show the value honestly"; "An architecture is shown in Architecture demonstration, not here"; steward survey decision, Experimentation & Innovation 6).
 
 ## Guarantees
 
-1. A team that asks sees the item working in a tools-development sandbox, and the demonstration is recorded with the item and the team ("A team that wants a recommended framework is shown it working").
+1. *Proposed.* A team that asks sees the item working in a tools-development sandbox, and the demonstration is recorded with the item and the team ("A team that wants a recommended framework is shown it working").
 2. Help asks the team for no approval and gives it none, and the team remains free not to adopt ("Help is not an approval gate"; context-map design rules; Technical domain map, "Demonstrate, don't police").
-3. Help during implementation is recorded with the item and the team; the team implements the item in its own product and nothing of the Technical Team runs in production ("Help during implementation follows the team's own decision and leaves the work to the team"; sandbox policy, point 1).
+3. *Proposed:* Help during implementation is recorded with the item and the team; the team implements the item in its own product and nothing of the Technical Team runs in production ("Help during implementation follows the team's own decision and leaves the work to the team"; sandbox policy, point 1).
 4. Adoption support records nothing in the recommendation and adoption register ("Help is not the record of an adoption"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
 5. No demonstration is shown to a team before Packaging & dissemination has confirmed that it honestly shows the value of the item, and no architecture is demonstrated here (steward survey decision, Experimentation & Innovation 6). The Innovation generalizer confirms, against the validation evidence, and never the role that gives the demonstration alone (The Board, R-51, 10 December 2026).
 6. A recommended agent framework or automation tool is demonstrated, and teams are helped with it, here; Agent framework evaluation records the findings and decides the recommendation and does not demonstrate ("A recommended agent framework is demonstrated here, not where it was evaluated"; steward survey decision, AI & Agent Engineering 9).
@@ -74,14 +74,14 @@ Not promised, because nothing recorded supports it: that teams are told help is 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Help or a demonstration is asked for an item the register does not show as recommended, and that is not a packaged innovation | `tech.not-found.recommendation-not-in-register` (existing) | No help is recorded | Asks about a recommended item, or waits for the recommendation |
-| Help during implementation is asked before the team has decided to adopt | `tech.not-ready.team-has-not-chosen-to-adopt` | No implementation help is recorded; a demonstration is still available (guarantee 1) | The team decides by its own consensus, then asks again |
-| Help or a demonstration is asked for and none is recorded | `tech.not-found.adoption-help-not-found` | Nothing changes | Checks which item and team are meant |
+| *Proposed.* Help or a demonstration is asked for an item the register does not show as recommended, and that is not a packaged innovation | `tech.not-found.recommendation-not-in-register` (existing) | No help is recorded | Asks about a recommended item, or waits for the recommendation |
+| *Proposed.* Help during implementation is asked before the team has decided to adopt | `tech.not-ready.team-has-not-chosen-to-adopt` | No implementation help is recorded; a demonstration is still available (guarantee 1) | The team decides by its own consensus, then asks again |
+| *Proposed.* Help or a demonstration is asked for and none is recorded | `tech.not-found.adoption-help-not-found` | Nothing changes | Checks which item and team are meant |
 | A demonstration is to be shown and Packaging & dissemination has not confirmed that it honestly shows the value | `tech.not-ready.demonstration-not-confirmed-honest` | Nothing is shown to the team (guarantee 5) | Has the demonstration confirmed, or changes it |
 | A demonstration of an architecture is asked for | `tech.declined.architecture-demonstrated-elsewhere` | Nothing is demonstrated here (guarantee 5) | Architecture demonstration, in Reference architectures & patterns |
 | Adoption support is asked to approve, require or stop a team's adoption, to do work in a team's product, to run something in production, or to record an adoption in the register | `tech.declined.outside-adoption-support` | Nothing is approved, required, stopped, done, run or recorded (guarantees 2 to 4) | The team decides and implements; Innovation adoption reporting passes adoptions to the register; a requirement on every team goes to the standards path |
-| A question is to be answered with no person present and no rule says which questions are routine | `tech.undecided.routine-adoption-questions-not-defined` | No unattended answer is given | A person answers; the open question is raised (entry, open question 3) |
-| Help is asked by a team that is not a Product Team, for which no context-map row carries it | `tech.undecided.adoption-support-for-a-team-without-a-row` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A question is to be answered with no person present and no rule says which questions are routine | `tech.undecided.routine-adoption-questions-not-defined` | No unattended answer is given | A person answers; the open question is raised (entry, open question 3) |
+| *Proposed.* Help is asked by a team that is not a Product Team, for which no context-map row carries it | `tech.undecided.adoption-support-for-a-team-without-a-row` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -113,5 +113,5 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 2. How teams learn that help is offered (entry, open question 2).
 3. Which questions AI may answer unattended (entry, open question 3): the third output is open.
 4. Help for teams other than Product Teams (entry, open question 4): precondition 2 is open for them.
-5. Guarantees 1 and 3 rest on candidate journeys and the draft context maps, not on a recorded decision; guarantee 5 and precondition 5 rest on the steward survey decision (Experimentation & Innovation 6).
+5. The recording in guarantees 1 and 3 rests on @proposed scenarios (approval round 5c); guarantee 5 and precondition 5 rest on the steward survey decision (Experimentation & Innovation 6).
 6. Settled (The Board, R-51, tech3-074, 10 December 2026): the Innovation generalizer confirms that a demonstration is honest, against the validation evidence, and the Innovation disseminator contributes (entry, open question 8). The two error codes the decision needs are defined (open register 2, tech2-035).

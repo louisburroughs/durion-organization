@@ -32,15 +32,15 @@ Promises the team (any of the four) that a vacancy is opened for it only on its 
 | The need for a new member | Which skills and role the team lacks | The team's Membership & hiring subdomain (the filler of `mgmt:capability/common-need-identification`) | no | always |
 | The result of the budget check | Whether the planned hire fits the team's existing operating budget (fits, or does not fit). The result of the team's own check; not an approval and not a budget confirmation | The team's budget subdomain (the filler of `mgmt:capability/common-operating-budget-planning`) | no | always (precondition 5) |
 | The published role and its base pay | A role in the published role and pay frameworks | Talent acquisition, Management Team (Role and pay frameworks) | no | always |
-| The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team (Hiring procedures) | no | always; Open while none is published |
-| The approval of the role description | That the drafted role description is approved. Open: whether one role's or the team's | Bound per team | no | always, before the vacancy is asked to be opened (rests on the one filler; entry, Differences, 3) |
+| The hiring procedures | The corporate procedures a team hires within; *Proposed:* content Open | Talent acquisition, Management Team (Hiring procedures) | no | always; *Proposed:* Open while none is published |
+| The approval of the role description | That the team has approved the drafted role description by consensus (B4, round 5c) | The team's Consensus decisions & escalation subdomain | no | always, before the vacancy is asked to be opened |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved role description | The role the team needs to fill, described for a published role. Open: what it holds beyond the published role | The team's Membership & hiring subdomain | no |
-| The vacancy | A vacancy opened within corporate hiring procedures, for a published role | The team's Membership & hiring subdomain (member selection; the hand-over for employment). Open: whether and how Talent acquisition is asked or told | no |
+| The approved role description | The role the team needs to fill, described for a published role. *Proposed:* Open: what it holds beyond the published role | The team's Membership & hiring subdomain | no |
+| The vacancy | A vacancy opened within corporate hiring procedures, for a published role | The team's Membership & hiring subdomain (member selection; the hand-over for employment). *Proposed:* Open: whether and how Talent acquisition is asked or told | no |
 | The role's requirements, for screening | What candidates for the role are filtered against | Candidate screening support, People Enablement (Business Support Team), when the team asks for screening | no |
 
 ## Preconditions
@@ -54,10 +54,11 @@ Promises the team (any of the four) that a vacancy is opened for it only on its 
 ## Guarantees
 
 1. With the team's consensus, a result of "fits" from its own budget check, an approved role description and a published role, the vacancy is opened within corporate hiring procedures for that published role and carries its published base pay ("The team's vacancy is opened for a published role within the hiring procedures").
-2. Without the team's consensus to open a vacancy, no role description is put forward and no vacancy is opened ("No vacancy is defined without the team's consensus"). The outcome of consensus facilitation and escalation is not the team's consensus, so no vacancy is opened on it alone ("No vacancy is opened on the outcome of an escalation alone"; decision of 5 December 2026, Management domain map, Decisions from review).
+2. Without the team's consensus to open a vacancy, no role description is put forward and no vacancy is opened ("No vacancy is defined without the team's consensus"). For a Product Team, the Technical Team or the Business Support Team, the outcome of consensus facilitation and escalation is not the team's consensus, so no vacancy is opened on it alone; for the Management Team's own vacancy, the answer of the CEO or the CTO, or of the board of directors, binds the team (The Board, L-29a) ("No vacancy is opened on the outcome of an escalation alone"; decision of 5 December 2026, Management domain map, Decisions from review).
 3. A drafted role description that is not approved is never the basis on which a vacancy is asked to be opened ("A role description is not put forward until it is approved").
 4. No vacancy is opened for a role that is not in the published role and pay frameworks, and this capability sets no role and no base pay of its own ("No vacancy is opened for a role that is not published").
 5. No vacancy is opened while the result of the team's own budget check is "does not fit": the vacancy cannot be opened until the hire fits the existing budget ("No vacancy is opened for a hire that does not fit the team's budget"; decision of 5 December 2026). It promises nothing about what the team does next.
+6. For a C-level successor, the role description and the stated need go to the board of directors with the team's proposal, and the team opens no vacancy on its own consensus (B4, round 5c; W-30).
 
 ## Error behaviour
 
@@ -65,18 +66,18 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The Busines
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not agreed by consensus to open a vacancy | `mgmt.not-ready.vacancy-opening-not-agreed` | No role description is put forward; no vacancy is opened (guarantee 2) | Take the matter to the team's consensus decision. Where a consensus to open that the team cannot reach then goes is in the Consensus decision-making (common) contract, guarantee 8 (decision of 5 December 2026). The outcome of that route only returns the matter to the team, as direction: no vacancy is opened on the outcome of an escalation alone, only on the team's own consensus (same guarantee; decision of 5 December 2026) |
+| The team has not agreed by consensus to open a vacancy | `mgmt.not-ready.vacancy-opening-not-agreed` | No role description is put forward; no vacancy is opened (guarantee 2) | Take the matter to the team's consensus decision. Where a consensus to open that the team cannot reach then goes is in the Consensus decision-making (common) contract, guarantee 8 (decision of 5 December 2026). For a Product Team, the Technical Team or the Business Support Team, the outcome of that route only returns the matter to the team, as direction: no vacancy is opened on the outcome of an escalation alone, only on the team's own consensus (same guarantee; decision of 5 December 2026); for the Management Team's own vacancy, the answer of the CEO or the CTO, or of the board of directors, binds the team (The Board, L-29a) |
 | The vacancy is to be defined or opened and the result of the team's own budget check is "does not fit" | `mgmt.declined.hire-does-not-fit-budget` | No vacancy is opened (guarantee 5) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Operating budget planning (common), open questions 9 to 11) |
-| The vacancy is to be opened and no result of the budget check is known | Open: no code is defined (the same gap as in the Consensus decision-making (common) contract, open question 7) | No vacancy is opened (precondition 5) | Check the planned hire against the team budget (Operating budget planning (common)) |
+| The vacancy is to be opened and no result of the budget check is known | *Proposed:* Open: no code is defined (the same gap as in the Consensus decision-making (common) contract, open question 7) | No vacancy is opened (precondition 5) | Check the planned hire against the team budget (Operating budget planning (common)) |
 | No need has been identified to describe the role from | `mgmt.not-ready.membership-need-not-identified` | No role description is drafted | Identify the need, then ask again |
-| The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | No vacancy is opened for that role (guarantee 4) | See the role and pay frameworks contract. Open: whether a team may request a new role |
-| No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stop and raise the open question |
+| The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | No vacancy is opened for that role (guarantee 4) | See the role and pay frameworks contract. *Proposed:* Open: whether a team may request a new role |
+| *Proposed.* No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stop and raise the open question |
 | The vacancy is asked to be opened and the role description is not approved | `mgmt.not-ready.role-description-not-approved` | The vacancy is not asked to be opened (guarantee 3) | Take the draft to approval |
-| The role description is declined at approval | `mgmt.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
-| The vacancy does not fit corporate personnel and budget procedures | `mgmt.undecided.vacancy-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question |
-| It is not decided whether opening the vacancy needs a Management Team step, or of whom the opening is asked | `mgmt.undecided.vacancy-opening-step` | Open | Stop and raise the open question (Open questions, 1) |
-| A vacancy is looked for and none has been opened for the team | `mgmt.not-ready.vacancy-not-opened` | Nothing is returned as an opened vacancy | Define the vacancy and ask for it to be opened |
-| The team withdraws or changes a vacancy, or a framework changes while it is open | `mgmt.undecided.vacancy-withdrawn-or-changed` | Open | Stop and raise the open question |
+| *Proposed.* The role description is declined at approval | `mgmt.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
+| *Proposed.* The vacancy does not fit corporate personnel and budget procedures | `mgmt.undecided.vacancy-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question |
+| *Proposed.* It is not decided whether opening the vacancy needs a Management Team step, or of whom the opening is asked | `mgmt.undecided.vacancy-opening-step` | Open | Stop and raise the open question (Open questions, 1) |
+| *Proposed.* A vacancy is looked for and none has been opened for the team | `mgmt.not-ready.vacancy-not-opened` | Nothing is returned as an opened vacancy | Define the vacancy and ask for it to be opened |
+| *Proposed.* The team withdraws or changes a vacancy, or a framework changes while it is open | `mgmt.undecided.vacancy-withdrawn-or-changed` | Open | Stop and raise the open question |
 
 ## Rules enforced
 
@@ -85,7 +86,7 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The Busines
 - `pt:catalog/invariant/consensus-not-voting` (as each team's domain map and the operating model extend it to that team): precondition 1 and guarantee 2.
 - `bss:catalog/policy/screening-is-advisory`: the role's requirements go to Candidate screening support only at the team's request; screening decides nothing.
 
-No policy or invariant in a catalog states the approval (guarantee 3); it rests on the one filler's graph candidates. None states the budget condition either (precondition 5, guarantee 5); it rests on the decision of 5 December 2026 (Management domain map, Decisions from review).
+No policy or invariant in a catalog states the approval (guarantee 3); it rests on The Board's decision B4 (round 5c, 15 December 2026): the team's consensus approves the role description. None states the budget condition either (precondition 5, guarantee 5); it rests on the decision of 5 December 2026 (Management domain map, Decisions from review).
 
 ## Related capabilities
 
@@ -113,11 +114,11 @@ Only edges between capabilities of `mgmt:journey/common-member-hiring`, and only
 
 ## Open questions
 
-1. **Whether opening a vacancy needs any Management Team step** beyond following the corporate procedures, and of whom the opening is asked. Guarantee 1 says only that the vacancy is opened within the procedures. Would change stage 3 of the shape.
+1. Settled for a Product Team (PT steward survey, Management 1 and 3): the role description is agreed inside the team's consensus to open the vacancy, and nothing crosses to Talent acquisition. Still open for the other teams: **whether opening a vacancy needs any Management Team step** beyond following the corporate procedures, and of whom the opening is asked. Guarantee 1 says only that the vacancy is opened within the procedures. Would change stage 3 of the shape.
 2. Settled; no longer open: no budget confirmation is a condition of opening the vacancy (decision of 5 December 2026, Management domain map, Decisions from review; entry, Differences, 2). The row in which this capability `requires` `mgmt:capability/common-operating-budget-planning` and the error row for an unconfirmed budget were removed with the old precondition 5. By the later decision of the same day the `requires` row is back on another basis, the result of the team's own check (precondition 5 as it now reads, guarantee 5); the error row for an unconfirmed budget is not. The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: every team fills the slot (decision of 5 December 2026; entry, Differences, 1). The new fillers (`pt:capability/vacancy-definition`, `tech:capability/vacancy-definition`, `mgmt:capability/vacancy-definition`) have no catalog files of their own, and each is owned by its team's membership role as a candidate, until the team's domain agent reviews it. The number is kept so that references to the questions below still hold.
 4. Corporate personnel and budget procedures are not defined, so a vacancy that does not fit them has no outcome.
-5. What a role description holds beyond the published role, and whether its approval is one role's or the team's by consensus.
+5. What a role description holds beyond the published role. (Its approval is the team's, by consensus: B4, round 5c.)
 6. No context-map row carries a vacancy, or the role's requirements for screening, for a non-Product team's own hire.
 7. Withdrawing or changing a vacancy, and a framework that changes while a vacancy is open.
 8. Where a vacancy is made known, and what a vacancy notice may lawfully say: no source is in the RAG (US federal law and the states involved, which are not listed; Canada by province).

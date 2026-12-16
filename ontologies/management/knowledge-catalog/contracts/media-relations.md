@@ -33,13 +33,13 @@ Promises journalists, and the corporation, that what the press is told in Durion
 | That the answer has passed the disclosure gate | The outcome of the check against the disclosure policy and against obligations | Governance (`mgmt:capability/disclosure-policy`); Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). Open: how the halves combine | no | before an answer is given |
 | The approved outside message for the press | What Durion says to the press about a declared emergency | Brand & corporate communications (`mgmt:capability/emergency-communications-coordination`; same subdomain, shared model) | no | in a declared emergency |
 | The approval of the answer | None beyond the gate: a briefing or media answer a person gives needs nothing more (Strategy & Governance 10) | Not applicable | no | not needed |
-| The spokesperson for the enquiry | Which role speaks: the Chief executive officer for the corporation, the Chief technology officer for technology topics (graph; candidates). Open: who assigns, and other topics (entry, open question 2) | Brand & corporate communications | yes, once a named person gives the answer | before an answer is given |
+| *Proposed.* The spokesperson for the enquiry | Which role speaks: the Chief executive officer for the corporation, the Chief technology officer for technology topics (graph; candidates). Open: who assigns, and other topics (entry, open question 2) | Brand & corporate communications | yes, once a named person gives the answer | before an answer is given |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted answer and spokesperson briefing | A draft prepared with AI help; never an answer given | The spokesperson; the disclosure gate | no |
+| *Proposed.* The drafted answer and spokesperson briefing | A draft prepared with AI help; never an answer given | The spokesperson; the disclosure gate | no |
 | The answer given | What was said to the journalist in the corporation's name, by which role | External party: journalists (no row; entry, open question 4) | yes: the journalist; the spokesperson named |
 | The declining of the enquiry | That the corporation does not comment, recorded | The journalist; Brand & corporate communications | yes: the journalist |
 | The referred product-brand enquiry | An enquiry about a product brand, passed to the Product Team | Marketing (Product Team). Open: no context-map row (entry, open question 5) | yes: the journalist |
@@ -58,8 +58,8 @@ Promises journalists, and the corporation, that what the press is told in Durion
 2. No answer that has not passed the disclosure gate reaches a journalist ("An answer that has not passed the disclosure gate does not reach the journalist").
 3. In a declared emergency, the press is told only the approved outside message, and what was said is recorded for the review ("In a declared emergency the press is told only the approved outside message").
 4. An enquiry about a product brand is not answered in the corporation's name; publicity for a product brand stays with the Product Team ("An enquiry about a product brand is referred to the Product Team"; graph relation to the Product Team's Marketing).
-5. AI drafts answers and briefings; an answer is given, and the relationship with journalists held, by a person ("An enquiry about Durion is answered by a person..."; graph mode reason, candidate).
-6. Media relations decides nothing about the matter it speaks on, and approves no emergency message (Emergency communications coordination approves them). No scenario.
+5. *Proposed:* AI drafts answers and briefings; an answer is given, and the relationship with journalists held, by a person ("An enquiry about Durion is answered by a person..."; graph mode reason, candidate).
+6. Media relations decides nothing about the matter it speaks on, and approves no emergency message (Emergency communications coordination approves them) (entry).
 7. A media answer a person gives needs no approval beyond the disclosure gate, and in an emergency the approved outside message governs (Strategy & Governance 10).
 
 ## Error behaviour
@@ -72,11 +72,11 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-r
 | In a declared emergency, an answer is to be given that is not the outside message approved for the press | `mgmt.not-ready.communication-not-approved` | Nothing about the emergency is said to the press (guarantee 3) | Takes the message to Emergency communications coordination |
 | An answer under a product brand is asked of media relations | `mgmt.not-permitted.product-brand-communication` | Nothing is said in the corporation's name (guarantee 4) | Refers the enquiry to the Product Team |
 | It is decided that the corporation will not comment | `mgmt.declined.media-enquiry-declined` | The enquiry is declined and recorded (guarantee 1) | Nothing further; a new enquiry starts again |
-| No rule names the spokesperson for this enquiry | `mgmt.undecided.spokesperson-assignment` | No one is put forward as spokesperson on an assumption | Stops and raises the open question (entry, open question 2) |
-| An enquiry reached a team member directly and is to be passed on, and no route is agreed | `mgmt.undecided.media-enquiry-routing-from-member` | The enquiry is recorded once it arrives; nothing is said meanwhile | Stops and raises the open question (entry, open question 3) |
-| A product-brand enquiry is to be referred, and no agreed message carries it to the Product Team | `mgmt.undecided.media-enquiry-referral-link-not-agreed` | The enquiry stays recorded; nothing is said in the corporation's name | Stops and raises the open question (entry, open question 5) |
-| An answer already given is to be corrected or withdrawn | `mgmt.undecided.communication-correction-or-withdrawal` | The answer stays as given and recorded | Stops and raises the open question (entry, open question 7) |
-| An enquiry is asked about and none is recorded | `mgmt.not-found.media-enquiry-not-found` | Nothing is returned | Checks whether the enquiry reached Brand & corporate communications |
+| *Proposed.* No rule names the spokesperson for this enquiry | `mgmt.undecided.spokesperson-assignment` | No one is put forward as spokesperson on an assumption | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* An enquiry reached a team member directly and is to be passed on, and no route is agreed | `mgmt.undecided.media-enquiry-routing-from-member` | The enquiry is recorded once it arrives; nothing is said meanwhile | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A product-brand enquiry is to be referred, and no agreed message carries it to the Product Team | `mgmt.undecided.media-enquiry-referral-link-not-agreed` | The enquiry stays recorded; nothing is said in the corporation's name | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* An answer already given is to be corrected or withdrawn | `mgmt.undecided.communication-correction-or-withdrawal` | The answer stays as given and recorded | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* An enquiry is asked about and none is recorded | `mgmt.not-found.media-enquiry-not-found` | Nothing is returned | Checks whether the enquiry reached Brand & corporate communications |
 
 ## Rules enforced
 
@@ -111,5 +111,5 @@ No edge to Corporate communications or Regulator relationship management, which 
 2. Who is the spokesperson for which enquiry (entry, open question 2).
 3. No row names the press, or carries a referral to a Product Team (entry, open questions 4 and 5).
 4. Whether media relations also carries released corporate communications to the press (entry, open question 6).
-5. Guarantee 6 has no scenario; guarantee 5 rests on a candidate mode.
+5. Guarantee 5 rests in part on a candidate mode.
 6. Needs agreement from `pt-go-to-market` (referral of product-brand enquiries to the team's Marketing) and `mgmt-risk-compliance` (the Compliance half of the gate).

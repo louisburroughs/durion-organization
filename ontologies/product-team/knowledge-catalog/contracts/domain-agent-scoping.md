@@ -11,6 +11,7 @@ sources:
   - pt:catalog/capability/domain-agent-scoping
   - pt:catalog/specification/domain-agent-scoping
   - pt:catalog/policy/domain-agents-propose-stewards-decide
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - pt:catalog/contract/strategic-domain-modeling
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/context-map.md
@@ -29,7 +30,7 @@ Promises the team that each domain of its agreed domain map has one domain agent
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The agreed domain map | The product's domains and subdomains, as the team agreed them | Strategic domain modeling (`pt:catalog/contract/strategic-domain-modeling`, "agreed model") | no | always |
-| The domain agent methods | How domain agents research, find ambiguities and propose rules (Technical Team glossary, "Domain agent method") | Domain agent methods (Technical Team). Open: the row lands in Knowledge acquisition & practitioner research (open question 2) | no | when the team adopts them |
+| The domain agent methods | How domain agents research, find ambiguities and propose rules (Technical Team glossary, "Domain agent method") | *Proposed:* Domain agent methods (Technical Team). Open: the row lands in Knowledge acquisition & practitioner research (open question 1) | no | when the team adopts them |
 | The existing agents, for an existing product | The product's current agent configuration, as listed in the inventory | Existing knowledge inventory | no | in `pt:journey/existing-product-ontology-build` only |
 | The steward decision points | Which choices go to which steward, and how drafts are approved | Catalog steward (graph contributing role) | no | always |
 | The approval or decline | That the Domain modeler approves an agent's contract and escalation limits, or declines it | Domain modeler | no | always |
@@ -57,12 +58,12 @@ Promises the team that each domain of its agreed domain map has one domain agent
 
 ## Error behaviour
 
-All codes are *new* except `pt.not-ready.domain-model-not-agreed`, which is in the team's `errors.md`.
+Every code is defined in the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Agents are to be scoped and the domain map is not agreed | `pt.not-ready.domain-model-not-agreed` | No scope is drafted (precondition 1) | Put the drafted domain map to the team; wait for its consensus |
-| An agent's contract is looked for and none exists | `pt.not-found.domain-agent-contract-not-found` | Nothing is changed | Check which domain is meant, or have its agent scoped |
+| *Proposed.* An agent's contract is looked for and none exists | `pt.not-found.domain-agent-contract-not-found` | Nothing is changed | Check which domain is meant, or have its agent scoped |
 | An agent is to be set to work and its contract has not been approved | `pt.not-ready.domain-agent-contract-not-approved` | The agent is not set to work under it (guarantee 3) | Take the contract to the Domain modeler |
 | The Domain modeler declines an agent's contract | `pt.declined.domain-agent-contract-not-accepted` | It does not stand | Change the contract and propose it again |
 | A contract would let the agent approve its own drafts or the product's meaning | `pt.not-permitted.domain-agent-decides-no-meaning` | The contract is not approved (guarantee 4) | Send the decision point to the steward instead |
@@ -70,10 +71,11 @@ All codes are *new* except `pt.not-ready.domain-model-not-agreed`, which is in t
 ## Rules enforced
 
 - `pt:catalog/policy/domain-agents-propose-stewards-decide`: guarantee 4 and the error `pt.not-permitted.domain-agent-decides-no-meaning`.
+- `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`: it governs this capability in the graph and the specification; which term it enforces is open (guarantee 6 says the production standards are not applied to drafting agents).
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only, as in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -85,15 +87,14 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 
 - Capability entry: [`../capabilities/domain-agent-scoping.md`](../capabilities/domain-agent-scoping.md)
 - Specification: [`../specifications/domain-agent-scoping.feature`](../specifications/domain-agent-scoping.feature)
-- Rules: [`../policies/domain-agents-propose-stewards-decide.md`](../policies/domain-agents-propose-stewards-decide.md); [`../policies/team-owns-and-oversees-its-own-ai-agent.md`](../policies/team-owns-and-oversees-its-own-ai-agent.md) (applies to the product's agent in production; whether it applies here is open)
-- Decisions: steward survey, Product Ontology 9 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
+- Rules: [`../policies/domain-agents-propose-stewards-decide.md`](../policies/domain-agents-propose-stewards-decide.md); [`../policies/team-owns-and-oversees-its-own-ai-agent.md`](../policies/team-owns-and-oversees-its-own-ai-agent.md)
+- Decisions: steward survey, Product Ontology 9 (`ontologies/product-team/domain-models/decisions-steward-survey.md`): the approved AI agent standards cover the production agent; drafting agents follow guide 7 (guarantee 6).
 - Cross-domain contracts it relies on: none. Drafts go to Catalog stewardship & change control inside the Product Ontology domain; no row carries domain agent methods or agent tooling to Domain modeling & context mapping.
 
 ## Open questions
 
-1. *Decided* (Product Ontology 9): they cover the production agent; drafting agents follow guide 7 (guarantee 6).
-2. The "domain agent methods" row lands in another subdomain, and no row carries agent tooling (entry, open question 2).
-3. Whether an agent may conduct practitioner interviews (entry, open question 3).
-4. Who the steward is per domain (entry, open question 4).
-5. What becomes of an existing product's agent configuration (entry, open question 5).
-6. What an agent may do unattended and read (entry, open question 6).
+1. The "domain agent methods" row lands in another subdomain, and no row carries agent tooling (entry, open question 2).
+2. Whether an agent may conduct practitioner interviews (entry, open question 3).
+3. Who the steward is per domain (entry, open question 4).
+4. What becomes of an existing product's agent configuration (entry, open question 5).
+5. What an agent may do unattended and read (entry, open question 6).

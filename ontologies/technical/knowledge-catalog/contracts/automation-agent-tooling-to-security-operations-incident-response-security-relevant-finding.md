@@ -16,12 +16,12 @@ sources: [ontologies/technical/domain-models/context-map.md, ontologies/business
 
 # Automation & agent tooling to Security operations & incident response, security-relevant finding: cross-domain contract
 
-Promises Business Support's Vulnerability tracking that a confirmed fault in agent tooling the Technical Team recommended, if it is security-relevant, is referred to it once, with no personal data; and leaves telling the owning team about the security effect, and everything that follows, to Business Support. Proposed with tech3-039 (third open register, 10 December 2026); draft.
+Promises Business Support's Vulnerability tracking that a confirmed fault in agent tooling the Technical Team recommended, if it is security-relevant, is referred to it once, with no personal data; and leaves telling the owning team about the security effect, and everything that follows, to Business Support. Proposed with tech3-039 (third open register, 10 December 2026).
 
 ## Context-map link realized
 
-- Technical Team context map, section 5, Business Support Team: "Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
-- Business Support context map: the mirror row from Automation & agent tooling into Security operations & incident response (Q-082, W-08; `ontologies/business-support/domain-models/context-map.md`). Its exact wording is the cartographer's to check.
+- Technical Team context map, section 4, Business Support Team: "Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Business Support context map: "Security operations & incident response | A security-relevant finding about recommended agent tooling, once, from Automation & agent tooling, for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Into Business Support" (`ontologies/business-support/domain-models/context-map.md`).
 
 ## Owner
 
@@ -35,7 +35,7 @@ Source capability and operation: `tech:capability/agent-tooling-fault-notificati
 | --- | --- | --- | --- |
 | The security-relevant finding (event `tech:event/agent-tooling-fault-notification/security-relevant-finding-referred`) | Which recommended agent tooling and version is affected, and what its security effect is | no | Once, when the Agent tooling engineer approves the fault notice for a confirmed fault that meets a test below |
 
-A fault counts as security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE). When in doubt, it is sent (P-14, third open register, bss3-061; draft).
+A fault counts as security-relevant if it exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability (CVE). When in doubt, it is sent (P-14, third open register, bss3-061).
 
 ## Required
 
@@ -48,13 +48,13 @@ Kind of interface: an agreed message between two teams' domains, sent once. It i
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Automation & agent tooling | Send a security-relevant finding once, with no personal data | Track the vulnerability, respond to a security incident, or tell the owning team about the security effect itself; hold back the warning to adopters for the referral |
-| Security operations & incident response (Business Support) | Record the finding as an advisory, track it and tell the owning team | Open: nothing recorded that it may not do. Changing the Technical Team's recommendation stays with the Technical Team |
+| Security operations & incident response (Business Support) | Record the finding as an advisory, track it and tell the owning team | *Proposed:* Open: nothing recorded that it may not do. Changing the Technical Team's recommendation stays with the Technical Team |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Security-relevant finding | Technical Team | Proposed term; tests from P-14 |
+| *Proposed.* Security-relevant finding | Technical Team | Proposed term; tests from P-14 |
 | Vulnerability tracking | Business Support | Business Support's capability that records the advisory |
 
 ## Error behaviour
@@ -71,5 +71,5 @@ Kind of interface: an agreed message between two teams' domains, sent once. It i
 
 ## Open questions
 
-1. Needs agreement from `bss-data-management-security`: the Business Support side, and the `consumes` entry in `record-advisory` naming this contract and event.
+1. Agreed by Data Management & Security (Q-082); `record-advisory` consumes the event (tech3-039).
 2. Decided (fourth open register, tech4-052): `tech:capability/generator-fault-notification` sends its security-relevant findings on a contract of its own, [`mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md`](mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault.md), on MCP tool generation's own row.

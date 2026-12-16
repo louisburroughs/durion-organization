@@ -34,9 +34,9 @@ Promises a Product Team's members that planned work is matched to a member's com
 | --- | --- | --- | --- | --- |
 | The planned work | The work the team has planned, to be set against commitments | Project management (Work coordinator; the candidate capability Work planning) | no | always |
 | Who does what | Which member holds which responsibility | Responsibilities & TMLUs (context map, "who does what"; [`responsibility-allocation`](responsibility-allocation.md), output "Who does what") | yes; the team's own record, in Responsibilities & TMLUs | always |
-| The members' recorded commitments | What each member has committed to | Responsibilities & TMLUs (TMLU steward; graph, "source of who does what") | yes; held in the team's own TMLU records | always. What an AI agent may read of it is Open (open question 5) |
+| The members' recorded commitments | What each member has committed to | Responsibilities & TMLUs (TMLU steward; graph, "source of who does what") | yes; held in the team's own TMLU records | always. *Proposed:* What an AI agent may read of it is Open (open question 5) |
 | The member's acceptance of a match | Acceptance given or not given | The member concerned (no role in the graph stands for a member) | yes; the team's own record, in Project management | to approve a match |
-| A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
+| *Proposed.* A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
 
 ## Outputs
 
@@ -44,8 +44,8 @@ Promises a Product Team's members that planned work is matched to a member's com
 | --- | --- | --- | --- |
 | A proposed match | That a piece of planned work fits a member's commitment, not yet accepted | The member concerned and the Work coordinator | yes |
 | The matches | Which planned work is matched to which member's commitment | Project management (Work coordinator), for planning and tracking the team's work | yes; the team's own record |
-| The unmatched work | Which planned work no member's commitment covers | Project management (Work coordinator). Where it goes next is Open (open question 3) | no (*Proposed:* it names the work, not a member) |
-| What the forecast takes from the matching | The people the planned work needs; what exactly passes is Open (open question 1) | Revenue and cost forecasting, Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`), never Operating budget planning directly (steward survey, Finance 6). No context-map row links Project management with Team budget & P&L | Open |
+| The unmatched work | Which planned work no member's commitment covers | Project management (Work coordinator). *Proposed:* Where it goes next is Open (open question 3) | no (*Proposed:* it names the work, not a member) |
+| What the forecast takes from the matching | *Proposed:* The people the planned work needs; what exactly passes is Open (open question 1) | Revenue and cost forecasting, Team budget & P&L (`pt:capability/revenue-and-cost-forecasting`), never Operating budget planning directly (steward survey, Finance 6). No context-map row links Project management with Team budget & P&L | *Proposed:* Open |
 
 ## Preconditions
 
@@ -74,12 +74,11 @@ Codes with the prefix `pt` belong in the Product Team's [`errors.md`](errors.md)
 | The member has no commitments recorded in the team's TMLU records | `pt.not-ready.commitments-not-recorded` | Nothing is matched to the member | Have the member's TMLU negotiated and recorded (TMLU negotiation) |
 | A match is to be approved and none has been proposed | `pt.not-ready.commitment-match-not-proposed` | Nothing is matched | Propose the match first |
 | A match is to stand or be approved and the member whose commitment it is has not accepted it | `pt.not-ready.commitment-match-not-accepted-by-member` | That work is not matched to the member; the others stand (guarantee 3) | Put the proposed match to the member |
-| A match is to stand and the Work coordinator has not approved it | `pt.not-ready.commitment-match-not-approved` | No longer raised (conflict 9): the match stands on the member's agreement and the coordinator's approval is optional recording | None; the code is not used by this contract |
-| Matches are looked for and none is recorded for the planned work | `pt.not-found.commitment-match-not-found` | Nothing is returned | Have the matches proposed |
+| *Proposed.* Matches are looked for and none is recorded for the planned work | `pt.not-found.commitment-match-not-found` | Nothing is returned | Have the matches proposed |
 | The matching is used to change a member's TMLU or the allocation of responsibilities | `pt.declined.tmlu-not-changed-by-matching` | The TMLU and the allocation are unchanged (guarantee 5) | TMLU negotiation or TMLU review for commitments; Responsibility allocation for responsibilities |
-| Planned work is unmatched and something is to follow from that; no rule says what | `pt.undecided.unmatched-work-not-defined` | The work stays shown as unmatched | Stop and raise the open question (open question 3) |
-| A member's capacity is needed to match or to refuse a match; no source says what capacity is | `pt.undecided.member-capacity-not-defined` | Nothing is matched on capacity; matches on recorded commitments stand | Stop and raise the open question (open question 2) |
-| The matching is asked for people costs, or for what passes to the forecast | `pt.undecided.budget-input-from-matching` | No cost is stated; nothing passes to Operating budget planning directly, and nothing passes to Revenue and cost forecasting until what passes is recorded (guarantee 7) | Stop and raise the open question (open question 1) |
+| *Proposed.* Planned work is unmatched and something is to follow from that; no rule says what | `pt.undecided.unmatched-work-not-defined` | The work stays shown as unmatched | Stop and raise the open question (open question 3) |
+| *Proposed.* A member's capacity is needed to match or to refuse a match; no source says what capacity is | `pt.undecided.member-capacity-not-defined` | Nothing is matched on capacity; matches on recorded commitments stand | Stop and raise the open question (open question 2) |
+| *Proposed.* The matching is asked for people costs, or for what passes to the forecast | `pt.undecided.budget-input-from-matching` | No cost is stated; nothing passes to Operating budget planning directly, and nothing passes to Revenue and cost forecasting until what passes is recorded (guarantee 7) | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -87,7 +86,7 @@ Codes with the prefix `pt` belong in the Product Team's [`errors.md`](errors.md)
 - `pt:catalog/invariant/consensus-not-voting`: the matching decides no collective matter; shows as guarantee 4 (unmatched work is shown, not settled).
 - "The team manages its own projects; there is no project manager role above it" (domain map, Project management); no catalog rule entry. Shows as the capability as a whole.
 
-Guarantees 1 and 3 rest on the graph's mode and mode reason, which are candidates.
+Guarantees 1 and 3 rest on conflict 9 (`OUTCOME.md`) and the specification's scenarios 1 and 2.
 
 ## Related capabilities
 

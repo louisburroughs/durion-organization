@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/non-hire-record-disposal
 graph_nodes: [bss:capability/non-hire-record-disposal]
-sources: [bss:catalog/capability/non-hire-record-disposal, bss:catalog/specification/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)]
+sources: [bss:catalog/capability/non-hire-record-disposal, bss:catalog/specification/non-hire-record-disposal, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)]
 ---
 
 # Non-hire record disposal: capability contract
@@ -28,12 +28,12 @@ Promises that the records Candidate screening support holds of candidates who we
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Disposal | That the records no longer exist in Candidate screening support | Candidate screening support | no (the fact of disposal, not the records) |
-| Evidence of disposal | That disposal took place; its form is Open (entry, open question 2) | Open: no source names who receives it | Open |
+| *Proposed.* Evidence of disposal | That disposal took place; its form is Open (entry, open question 2) | Open: no source names who receives it | Open |
 
 ## Preconditions
 
 1. A team's hiring has ended (scenario "Records of candidates who were not hired are disposed of when retention ends"); in `pt:journey/member-hiring`, after the selected hire is handed over at stage 6. The hand-over itself is not the end: a hiring ends when the selected person has been taken on (Human Resources' `mgmt:event/new-hire-intake/employee-handed-back`, after eligibility is verified), when nobody is selected and the vacancy is given up, or when the vacancy is withdrawn (Q-113). Every case arrives on the same event, `hiring-ended`, with its reason (third open register, bss3-027).
-2. Candidate screening support holds records of candidates who were not hired (same scenario), which is so only where `bss:capability/preliminary-candidate-screening` ran for the role.
+2. Candidate screening support holds records of candidates who were not hired (same scenario), which is so where Candidate screening support kept the applicant record for the role: screening ran, or the role is a Business Support Team role (Team Management 1).
 3. The retention schedule sets a period for those records (Records management & retention): 2 years from the end of the hiring (P-18).
 
 ## Guarantees
@@ -67,7 +67,9 @@ No rule entry of People Enablement's own. The rules sit in Data Management & Sec
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/non-hire-record-disposal` | requires | `bss:capability/preliminary-candidate-screening` | Candidate screening support holds non-hire records only because screening ran |
+| *Proposed.* `bss:capability/non-hire-record-disposal` | requires | `bss:capability/preliminary-candidate-screening` | Open: Candidate screening support holds non-hire records where screening ran, but also for every Business Support Team role without screening (Team Management 1); whether the graph keeps this `requires` is for the graph |
+| `bss:capability/non-hire-record-disposal` | requires | `bss:capability/applicant-record-keeping` | The non-hire records exist only because the applicant record was kept (`applicant-record-keeping` contract, guarantee 5; Inputs, "Non-hire records") |
+| `mgmt:capability/common-hiring-within-corporate-procedures` | precedes | `bss:capability/non-hire-record-disposal` | Disposal starts when the team's hiring has ended (graph note; `pt:catalog/contract/member-selection-and-hiring`) |
 | `pt:capability/member-selection-and-hiring` | precedes | `bss:capability/non-hire-record-disposal` | Stage 5 before stage 7; who was not hired is known once the team has selected |
 | `mgmt:capability/new-hire-intake` | precedes | `bss:capability/non-hire-record-disposal` | The entry starts it "after the selected hire is handed over for employment" (stage 6) |
 
@@ -81,8 +83,8 @@ No rule entry of People Enablement's own. The rules sit in Data Management & Sec
 
 ## Open questions
 
-1. No context-map row carries the retention schedule or a legal hold from Records management & retention to Candidate screening support, or the retention rules for hiring records to a Product Team's Membership & hiring (the only Product Team row is for customer off-boarding). Contracts for these are for `bss-data-management-security`.
-2. No capability and no context-map row hands the selected person's applicant record from Candidate screening support to Human Resources; the entry says only that it "is outside this capability". This runs into the Management domain map, open question 8, second point.
+1. The retention schedule, disposal method and legal holds now reach Candidate screening support on a context-map row from Records management & retention. No row carries the retention rules for hiring records to a Product Team's Membership & hiring, for the records it keeps itself (the only Product Team row is for customer off-boarding). Contracts for these are for `bss-data-management-security`.
+2. *Settled:* the selected person's applicant record goes to Talent acquisition on the team's hand-over notice (`applicant-record-keeping` contract, guarantee 8; Management 3), on context-map rows in the Business Support map.
 3. *Set 10 December 2026 (third open register, P-18):* 2 years from the end of the hiring, unless a legal hold applies. US federal: the 2 years meets the 1-year minimum, and no federal maximum was found (`bss:rag/research-note-selection-and-applicant-records`, findings 15 to 17; `bss:rag/research-note-hiring-and-eligibility-record-keeping`, findings 1 and 2). Still open: whether a state law requires a longer or shorter period (bss3-089; the states are not listed, E-03 parked), and whether California or Canada set an upper limit (findings carried, not read again), and listing the period in Records management & retention's schedule (`bss-data-management-security`).
 4. What counts as a non-hire record, and whether a recruiting partner must dispose of its copies (entry, open question 3).
 5. One term is still to be chosen between "non-hire record" and "unsuccessful candidates' records" (Business Support glossary).

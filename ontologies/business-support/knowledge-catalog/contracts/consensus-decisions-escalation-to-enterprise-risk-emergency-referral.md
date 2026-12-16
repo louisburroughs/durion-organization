@@ -33,7 +33,7 @@ Consensus decisions & escalation (Business Support Team, Team Management) owns w
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The emergency referral | That the Business Support Team has an issue that crosses teams or cannot wait for consensus, and what is known of it; a risk found between quarterly risk reports that cannot wait for the next report included (fourth open register, bss4-060). Event `bss:event/escalation-to-management-team/emergency-referred` (a Proposal, named by `bss-team-management`) | depends on the matter | When the team refers the issue (`bss:operation/escalation-to-management-team/hand-over-emergency-referral`) |
+| The emergency referral | That the Business Support Team has an issue that crosses teams or cannot wait for consensus, and what is known of it; a risk found between quarterly risk reports that cannot wait for the next report included (fourth open register, bss4-060). *Proposed:* Event `bss:event/escalation-to-management-team/emergency-referred` (a Proposal, named by `bss-team-management`) | depends on the matter | When the team refers the issue (`bss:operation/escalation-to-management-team/hand-over-emergency-referral`) |
 
 ## Required
 
@@ -46,20 +46,20 @@ This is an **agreed message** from the team to the Management Team, on the team'
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Consensus decisions & escalation (Business Support Team); the Business Support consensus steward (`bss:role/bss-consensus-steward`) sends it | Refer an issue that crosses teams or cannot wait for consensus | Declare or lead an emergency that crosses teams (escalation contract, guarantee 7); refer a security incident here |
-| Enterprise risk (Management Team) | Declare or decline an emergency, coordinate it and make the binding decisions | Treat the referral as the team's own consensus decision |
+| Enterprise risk (Management Team) | Declare or decline an emergency (the Continuity and emergency coordinator), coordinate it and record the binding decisions, which the CEO or the CTO takes by the emergency's domain | Treat the referral as the team's own consensus decision |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Emergency referral | Management Team | As used on the Product and Technical Teams' rows; not yet in the Business Support glossary |
+| *Proposed.* Emergency referral | Management Team | As used on the Product and Technical Teams' rows; not yet in the Business Support glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team is asked to declare or lead an emergency that crosses teams | `bss.declined.own-cross-team-emergency-not-led-by-team` | Nothing is declared by the team; the issue is referred |
-| What makes an issue one that cannot wait for consensus is not defined | `bss.undecided.own-emergency-referral-route` | Open (escalation contract, open question 2) |
+| *Proposed.* What makes an issue one that cannot wait for consensus is not defined | `bss.undecided.own-emergency-referral-route` | Open (escalation contract, open question 2) |
 
 ## Links
 

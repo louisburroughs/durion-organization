@@ -32,13 +32,13 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "bon
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The team's bonus structure | The structure the team agreed by consensus, within corporate rules | Open: depends on whether a structure names members (capability contract, question 5) | When the team has reached consensus on it (`pt:catalog/contract/bonus-structure-design`, guarantee 3) |
+| The team's bonus structure | The structure the team agreed by consensus, within corporate rules | *Proposed:* Open: depends on whether a structure names members (capability contract, question 5) | When the team has reached consensus on it (`pt:catalog/contract/bonus-structure-design`, guarantee 3), on the event `pt:event/bonus-structure-design/bonus-structure-agreed` |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The allocation of responsibilities | Which member holds which responsibility | yes; held in the team's own records, in Responsibilities & TMLUs | Open: the map shows nothing flowing this way; the journey names the TMLU steward at stage 2 and uses Responsibility allocation there (question 2) |
+| *Proposed.* The allocation of responsibilities | Which member holds which responsibility | yes; held in the team's own records, in Responsibilities & TMLUs | Open: the map shows nothing flowing this way; the journey names the TMLU steward at stage 2 and uses Responsibility allocation there (question 2) |
 
 ## Permitted interactions
 
@@ -47,13 +47,13 @@ An **agreed message** between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Profit participation allocation | Make the agreed bonus structure available | Read or change a member's TMLU; the team's TMLU records stay in Responsibilities & TMLUs (`pt:catalog/policy/team-keeps-its-own-tmlu-records`) |
-| Responsibilities & TMLUs | Use the bonus structure alongside members' responsibilities. What it does with it is Open (question 1) | Change the structure; that takes the team's consensus |
+| Responsibilities & TMLUs | *Proposed:* Use the bonus structure alongside members' responsibilities. What it does with it is Open (question 1) | Change the structure; that takes the team's consensus |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Bonus structure | Product Team | Proposed term; not yet in a glossary |
+| Bonus structure | Product Team | In the glossary (candidate term) |
 | Responsibility | Product Team | In the glossary |
 | TMLU (Team Member Letter of Understanding) | Product Team | In the glossary |
 
@@ -65,13 +65,13 @@ An **agreed message** between two domains of one team.
 
 ## Links
 
-- Capability contracts on each side: [`bonus-structure-design.md`](bonus-structure-design.md); [`responsibility-allocation.md`](responsibility-allocation.md).
+- Capability contracts on each side: [`bonus-structure-design.md`](bonus-structure-design.md); [`tmlu-negotiation.md`](tmlu-negotiation.md).
 - Specifications: [`../specifications/bonus-structure-design.feature`](../specifications/bonus-structure-design.feature)
 - Rules: [`../policies/bonus-structure-within-corporate-rules.md`](../policies/bonus-structure-within-corporate-rules.md); [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md)
-- Decisions: none.
+- Decisions: steward survey, Finance 1 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 
 ## Open questions
 
-1. What Responsibilities & TMLUs does with the bonus structure is not recorded: whether it is written into TMLUs, considered in TMLU negotiation and review, or only kept alongside the allocation of responsibilities.
+1. Settled in part: the negotiation may draw on the structure and never changes it (TMLU negotiation contract, guarantee 5); whether it is written into TMLUs is still open.
 2. Whether the allocation of responsibilities, or anything from a TMLU, flows back into the design of the structure. The context map shows one direction only.
-3. Which capability in Responsibilities & TMLUs receives the structure is not named; `pt:capability/responsibility-allocation` is used at the same journey stage, and its contract does not mention a bonus structure.
+3. Settled: `pt:capability/tmlu-negotiation` receives it (event `pt:event/bonus-structure-design/bonus-structure-agreed`; open register 2, confirmation 23).

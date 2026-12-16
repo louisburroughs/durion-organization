@@ -38,7 +38,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 | Whether the subject is a Management Team member, and whether a C-level executive | A fact about the person complained about | Same source as the complaint | yes | always |
 | The code of conduct in force | The code conduct is measured against | Governance, on `mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct` | no | for a conduct complaint |
 | Pay and time records | The records a wage complaint is investigated against | Payroll and benefits administrator (Payroll & benefits) | yes | for a wage complaint |
-| The employment rules the investigation works under | Open: no context-map row carries them from Compliance (entry, open question 3) | Compliance | no | Open |
+| *Proposed.* The employment rules the investigation works under | Open: no context-map row carries them from Compliance (entry, open question 3) | Compliance | no | Open |
 
 ## Outputs
 
@@ -47,7 +47,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 | The investigation findings | What the investigation found, including whether the complaint is upheld (glossary, "Investigation findings") | Employment & separation; held there. Used by corrective outcome decisions and, for a conduct-based case, the termination decision | yes |
 | The findings for the C-level executives | The findings about a Management Team member below C-level, for their decision on the outcome. Open: no context-map row carries them (entry, open question 2) | Chief executive officer, Chief technology officer | yes |
 | The complainant needing protection and support | Who raised the complaint, handed over for protection (graph edge "Hand-off of complainants needing protection from intake and investigation") | Well-being and safety coordinator (Organizational well-being) | yes |
-| The cover notice | Only that a Management Team member's responsibilities need cover for a time; no complaint content (Team Management 11) | Responsibilities & TMLUs and Project management (Team Management). No context-map row yet | yes (it names the member, never the complaint) |
+| The cover notice | Only that a Management Team member's responsibilities need cover for a time; no complaint content (Team Management 11) | Responsibilities & TMLUs and Project management (Team Management), on the context-map rows "Notice that responsibilities need cover for a time" | yes (it names the member, never the complaint) |
 
 ## Preconditions
 
@@ -59,7 +59,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 ## Guarantees
 
 1. The investigation findings, including whether the complaint is upheld, are recorded in Employment & separation ("A complaint about a Management Team member below C-level is investigated in Employment & separation").
-2. A person makes and confirms the findings; an AI agent may organise evidence and draft the record only in a session that person drives, and never makes a finding ("A person makes the findings ..."; graph mode, AI-assisted).
+2. A person makes and confirms the findings; *Proposed:* an AI agent may organise evidence and draft the record only in a session that person drives, and never makes a finding ("A person makes the findings ..."; graph mode, AI-assisted).
 3. Nobody investigates a complaint about themselves ("Nobody investigates a complaint about themselves"; Decisions from review).
 4. A complaint about a C-level executive is not investigated here; it is left to the external investigator the board manages ("A complaint about a C-level executive is not investigated in Employment & separation").
 5. Conduct is measured against the code of conduct in force that Governance sets, and no other text is used as if it were the code ("Conduct is measured against the code of conduct Governance sets"; policy point 3).
@@ -75,14 +75,14 @@ Promises the person who raised a complaint, the person it is about and whoever d
 | No complaint has been passed on for investigation | `mgmt.not-ready.complaint-not-received` | No investigation is opened | Has the complaint taken in first (complaint intake, or Governance for a Management Team member) |
 | The complaint is about a C-level executive | `mgmt.not-permitted.c-level-complaint-investigated-in-house` | No investigation is opened in Employment & separation (guarantee 4) | Leaves the complaint with the board, which manages an external investigator |
 | The person who would investigate is the subject of the complaint, or is named in it | `mgmt.not-permitted.investigator-is-subject-of-complaint` | That person does not investigate it (guarantees 3 and 9) | A holder of the role who is not named investigates; if every holder is named, the outside employee relations investigator does, reporting only to the deciding role (guarantee 9; R-02). `mgmt.undecided.substitute-investigator` is no longer used here |
-| A wage complaint questions the work of a person taking part in the investigation | `mgmt.undecided.investigation-of-own-work` | That person's records are used; that person does not make findings on this contract | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A wage complaint questions the work of a person taking part in the investigation | `mgmt.undecided.investigation-of-own-work` | That person's records are used; that person does not make findings on this contract | Stops and raises the open question (entry, open question 4) |
 | The code of conduct is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | No conduct is measured against a draft or another text (guarantee 5) | Stops; what the investigation does meanwhile is open |
-| The code changes during the investigation | `mgmt.undecided.code-of-conduct-changed-during-investigation` | No text is assumed to apply | Stops and raises the open question (entry, open question 8) |
-| Findings about a Management Team member below C-level are to be passed to the C-level executives | `mgmt.undecided.findings-handover-to-executives-not-agreed` | The findings stay recorded in Employment & separation; nothing is passed over an assumed route | Stops and raises the open question (entry, open question 2) |
-| An AI agent would make or confirm a finding | `mgmt.not-permitted.finding-made-by-ai-agent` | No finding is recorded (guarantee 2) | A person makes and confirms the finding |
+| *Proposed.* The code changes during the investigation | `mgmt.undecided.code-of-conduct-changed-during-investigation` | No text is assumed to apply | Stops and raises the open question (entry, open question 8) |
+| *Proposed.* Findings about a Management Team member below C-level are to be passed to the C-level executives | `mgmt.undecided.findings-handover-to-executives-not-agreed` | The findings stay recorded in Employment & separation; nothing is passed over an assumed route | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* An AI agent would make or confirm a finding | `mgmt.not-permitted.finding-made-by-ai-agent` | No finding is recorded (guarantee 2) | A person makes and confirms the finding |
 | The findings are asked for from outside Human Resources, other than for the decision on the outcome | `mgmt.not-permitted.investigation-findings-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 7) | Asks for complaint trends in aggregate |
-| Findings are asked for and none are recorded for the complaint | `mgmt.not-found.investigation-findings-not-recorded` | Nothing is returned | Checks which complaint is meant, or completes the investigation |
-| What the people concerned are told is asked | `mgmt.undecided.investigation-notice-to-people-concerned` | Nothing is passed to the people concerned or to a team on this contract | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Findings are asked for and none are recorded for the complaint | `mgmt.not-found.investigation-findings-not-recorded` | Nothing is returned | Checks which complaint is meant, or completes the investigation |
+| *Proposed.* What the people concerned are told is asked | `mgmt.undecided.investigation-notice-to-people-concerned` | Nothing is passed to the people concerned or to a team on this contract | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -106,12 +106,12 @@ Promises the person who raised a complaint, the person it is about and whoever d
 - Capability entry: [`../capabilities/complaint-investigation.md`](../capabilities/complaint-investigation.md)
 - Specification: [`../specifications/complaint-investigation.feature`](../specifications/complaint-investigation.feature)
 - Rules: [`../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md`](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md); [`../policies/people-risk-reported-in-aggregate-only.md`](../policies/people-risk-reported-in-aggregate-only.md)
-- Decisions: Management domain map, Decisions from review: "Who owns employee relations ...?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?", "Who decides the outcome of a complaint about a Management Team member?", "Who sets the code of conduct ...?"
-- Cross-domain contracts it relies on: [`governance-to-employment-separation-code-of-conduct`](governance-to-employment-separation-code-of-conduct.md). The row "Complaints about Management Team members, for investigation" (Governance to Employment & separation) has no cross-domain contract yet; Governance owns what it exposes.
+- Decisions: steward survey Team Management 11; second open register mgmt2-033; fourth open register R-02 and mgmt4-049; fifth open register mgmt5-017. Management domain map, Decisions from review: "Who owns employee relations ...?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?", "Who decides the outcome of a complaint about a Management Team member?", "Who sets the code of conduct ...?"
+- Cross-domain contracts it relies on: [`governance-to-employment-separation-code-of-conduct`](governance-to-employment-separation-code-of-conduct.md), and [`governance-to-employment-separation-complaints-about-management-team-members`](governance-to-employment-separation-complaints-about-management-team-members.md) for the row "Complaints about Management Team members, for investigation"; Governance owns what it exposes.
 
 ## Open questions
 
-1. *Settled (fourth open register, R-02; fifth open register, mgmt5-017):* who steps in when the investigator is the subject, where the engagement starts (stage 2) and that the findings go to the deciding role only (guarantee 9). Still open: the context-map rows (Employment & separation to Procurement; the outside investigator as an external party) are drawn by the cartographer, and no operation or event id carries the engagement request.
+1. *Settled (fourth open register, R-02; fifth open register, mgmt5-017):* who steps in when the investigator is the subject, where the engagement starts (stage 2) and that the findings go to the deciding role only (guarantee 9). Still open: the outside investigator as an external party has no context-map row (the row Employment & separation to Procurement is drawn), and no operation or event id carries the engagement request.
 2. The findings for the C-level executives cross from Human Resources with no context-map row (entry, open question 2). Reported, not invented.
 3. The employment rules from Compliance have no context-map row (entry, open question 3).
 4. The termination decision's `requires` edge rests on its contract's input "Investigation findings"; whether the termination decision for a Management Team member uses the findings from this capability or from the executives' decision is not recorded (`mgmt:catalog/capability/corrective-outcome-decisions`, open question 7).

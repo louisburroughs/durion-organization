@@ -47,7 +47,7 @@ Responsibilities & TMLUs (Product Team, Management domain) owns the meaning of t
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The row runs one way; nothing is required back | no | Open |
+| *Proposed.* Open | The row runs one way; nothing is required back | no | Open |
 
 ## Permitted interactions
 
@@ -74,13 +74,13 @@ A **customer and supplier** link between two domains of the same team: an agreed
 
 ## Links
 
-- Capability contracts on each side: [`responsibility-allocation.md`](responsibility-allocation.md) (allocating side; it does not yet name this output, open question 1); [`ontology-bundle-setup.md`](ontology-bundle-setup.md) (receiving side, input "The stewardship allocation").
+- Capability contracts on each side: [`responsibility-allocation.md`](responsibility-allocation.md) (allocating side, output "The stewardship allocation"); [`ontology-bundle-setup.md`](ontology-bundle-setup.md) (receiving side, input "The stewardship allocation").
 - Specification: [`../specifications/ontology-bundle-setup.feature`](../specifications/ontology-bundle-setup.feature) (scenario "Each steward is recorded as a role").
 - Rules: [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md)
 - Decisions: third open register, pt3-045 open questions 2 and 4, conflict A4; fourth open register, pt4-035 and R-15.
 
 ## Open questions
 
-1. `pt:catalog/contract/responsibility-allocation` does not list the stewardship allocation among its outputs; adding it is `pt-management`'s.
+1. Settled (approval round 6): `pt:catalog/contract/responsibility-allocation` lists the stewardship allocation among its outputs.
 2. No event id is named, and no tool design emits or consumes one for this link.
 3. Guide 8, step 2 (*Proposed*) still names a steward as a person (`human:<id>`); its rewording to a role id waits for Standards' approval with the CTO's agreement (fourth open register, tech4-065), and guide 8 is not edited until then.

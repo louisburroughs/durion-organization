@@ -19,7 +19,7 @@ sources:
 
 # Benefits administration: capability contract
 
-Promises a new employee whose employment record is open that the person is enrolled, with the benefits provider, in the plans the person chose among those on offer, and that the payroll deductions match. It covers the enrolment of a new employee only (`mgmt:journey/new-hire-employment`, stage 7). It states no law: none is in the RAG.
+Promises a new employee whose employment record is open that the person is enrolled, with the benefits provider, in the plans the person chose among those on offer, and that the payroll deductions match. It covers the enrolment of a new employee (`mgmt:journey/new-hire-employment`, stage 7) and what a failed renewal does to enrolments (steward survey Human Resources 18). It states no law: none is in the RAG.
 
 ## Inputs
 
@@ -28,7 +28,7 @@ Promises a new employee whose employment record is open that the person is enrol
 | That the employment record is open, and where the person works | A fact about the employee, and the work location | Employee record keeping (Employment & separation); held there | yes | always |
 | The benefit plans on offer | Which plans, as designed and contracted | Benefits programme design (Organizational well-being) | no | always |
 | The employee's choice among the plans on offer | Which plans the employee chose. Open: what else a plan needs (for example facts about the employee's family) depends on the plans, which are not recorded | The new employee; held in Payroll & benefits | yes | always |
-| The provider's confirmation of the enrolment | That the employee is enrolled | Benefits & wellness providers (external party) | yes | always |
+| *Proposed.* The provider's confirmation of the enrolment | That the employee is enrolled | Benefits & wellness providers (external party) | yes | always |
 
 ## Outputs
 
@@ -36,7 +36,7 @@ Promises a new employee whose employment record is open that the person is enrol
 | --- | --- | --- | --- |
 | The enrolment | The employee's identity and the plans chosen. Open: which facts a provider needs (entry, open question 4) | Benefits & wellness providers (external party) | yes |
 | The deductions that follow from the enrolment | What is to be deducted from the employee's pay for the plans | Payroll processing (Payroll & benefits) | yes |
-| That the employee is enrolled | A fact about the employee; the enrolment data stays in Payroll & benefits | The new employee. Open: who else is told before the hand-over to the team (entry, open question 5) | yes |
+| *Proposed.* That the employee is enrolled | A fact about the employee; the enrolment data stays in Payroll & benefits | The new employee. Open: who else is told before the hand-over to the team (entry, open question 5) | yes |
 
 ## Preconditions
 
@@ -56,14 +56,14 @@ Promises a new employee whose employment record is open that the person is enrol
 | --- | --- | --- | --- |
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` | The person is not enrolled | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` | The person is not enrolled; no location is assumed | Waits for the work location to be recorded |
-| No benefit plan is on offer | `mgmt.not-ready.no-benefit-plan-on-offer` | Nobody is enrolled in a plan that is not on offer (guarantee 2) | Waits for Organizational well-being's programme; Open: what a new employee is told meanwhile |
-| Eligibility, the time to choose, or what applies when the employee makes no choice is needed and not recorded | `mgmt.undecided.benefits-eligibility-and-enrolment-period` | No plan is chosen for the employee (guarantee 1) | Stops and raises the open question (entry, open question 2) |
-| The benefits provider does not confirm the enrolment | `mgmt.provider-unavailable.benefits-enrolment-not-confirmed` | The employee is not reported as enrolled, and no deduction is passed to payroll (guarantee 3) | Asks the provider again. Open: who takes it up with the provider when that fails (entry, open question 6) |
-| The person withdraws before employment starts, after the enrolment | `mgmt.withdrawn.selected-person-withdrew` | Open | Open |
+| *Proposed.* No benefit plan is on offer | `mgmt.not-ready.no-benefit-plan-on-offer` | Nobody is enrolled in a plan that is not on offer (guarantee 2) | Waits for Organizational well-being's programme; Open: what a new employee is told meanwhile |
+| *Proposed.* Eligibility, the time to choose, or what applies when the employee makes no choice is needed and not recorded | `mgmt.undecided.benefits-eligibility-and-enrolment-period` | No plan is chosen for the employee (guarantee 1) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The benefits provider does not confirm the enrolment | `mgmt.provider-unavailable.benefits-enrolment-not-confirmed` | The employee is not reported as enrolled, and no deduction is passed to payroll (guarantee 3) | Asks the provider again. Open: who takes it up with the provider when that fails (entry, open question 6) |
+| *Proposed.* The person withdraws before employment starts, after the enrolment | `mgmt.withdrawn.selected-person-withdrew` | Open | Open |
 
 ## Rules enforced
 
-No catalog policy or invariant covers benefits yet. Recorded statements that show in this contract:
+Recorded statements and the catalog policy that show in this contract:
 
 - The programmes are designed in Organizational well-being and administered in Payroll & benefits (Management domain map): precondition 2 and guarantee 2.
 - External parties connect through an anti-corruption layer (Management context map): the provider rows in Inputs and Outputs.
@@ -81,8 +81,8 @@ The `parallel_with` edges to Payroll processing and Payroll tax withholding are 
 
 - Capability entry: [`../capabilities/benefits-administration.md`](../capabilities/benefits-administration.md)
 - Specification: [`../specifications/benefits-administration.feature`](../specifications/benefits-administration.feature)
-- Rules: none in a catalog
-- Decisions: none specific to benefits. Management domain map, Human Resources (subdomain table) and Responsibilities confirmed in review ("Payroll and benefits administration": Payroll & benefits)
+- Rules: [`../policies/benefits-notices-to-a-new-employee.md`](../policies/benefits-notices-to-a-new-employee.md)
+- Decisions: steward survey Human Resources 6 and 18. Management domain map, Human Resources (subdomain table) and Responsibilities confirmed in review ("Payroll and benefits administration": Payroll & benefits)
 - Cross-domain contracts it relies on: none. The benefits provider is an external party (context-map row "Benefit plans, enrolment"); no contract for an external-party row exists, and none is written here.
 
 ## Open questions

@@ -84,4 +84,4 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 ## Open questions
 
 1. The reporting period, and whether a report is issued when a team used nothing (as in the Product Team's contract).
-2. No consuming operation on the Management side is written; it is `mgmt-team-management`'s to add.
+2. *Settled:* Budget spend tracking (`mgmt:capability/budget-spend-tracking`) consumes it.

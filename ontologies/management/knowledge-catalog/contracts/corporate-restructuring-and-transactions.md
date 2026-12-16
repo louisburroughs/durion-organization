@@ -31,13 +31,13 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The ground for the move | A need to restructure; or an approach or opportunity for a merger, acquisition or exit | Strategy; external party (Open: no context-map row names a counterparty to a transaction) | no | always (one of them) |
+| The ground for the move | A need to restructure; or an approach or opportunity for a merger, acquisition or exit | Strategy; *Proposed:* external party (Open: no context-map row names a counterparty to a transaction) | no | always (one of them) |
 | Decision rights and approvals | What authority Governance grants (context-map row): the Management Team plans and proposes by consensus, and a company-level transaction is in the board's reserved set (Strategy & Governance 1 and 9; open register mgmt-088) | Governance | no | always |
-| The capital position and funding for a transaction | A view of capital. Open: no context-map row carries it | Capital planning | no | Open |
+| *Proposed.* The capital position and funding for a transaction | A view of capital. Open: no context-map row carries it | Capital planning | no | Open |
 | The decision on the restructuring or transaction | The board's resolution, on the Management Team's consensus proposal, and any required vote, certified (Strategy & Governance 1, 9) | Governance (Board reporting; Shareholder vote administration) | no | always, before anything is recorded as decided |
-| Counterparty diligence | The findings of diligence on the counterparty | Due diligence support (`mgmt:capability/due-diligence-support`; Strategy & Governance 9) | Open | for a merger, acquisition or exit |
+| Counterparty diligence | The findings of diligence on the counterparty | Due diligence support (`mgmt:capability/due-diligence-support`; Strategy & Governance 9) | *Proposed:* Open | for a merger, acquisition or exit |
 | Outside counsel's advice and drafts | Whether a vote is needed; the drafted transaction contracts (Strategy & Governance 9) | Governance, from outside counsel (an external party through an anti-corruption layer). This covers company-level transactions and product sales only; a financing is not instructed by Governance but by the one named Finance & Investor Relations subdomain, and Business Support's Contract support does not draft financing documents (open register mgmt-057, bss-119). The board's resolution and certified vote for a financing stay in Governance | no | for a transaction |
-| The signed transaction documents | That the corporation is bound. Open: who may sign (entry, open question 2) | Governance | no | before completion of a transaction |
+| The signed transaction documents | That the corporation is bound. *Proposed:* Open: who may sign (entry, open question 2) | Governance | no | before completion of a transaction |
 
 ## Outputs
 
@@ -46,26 +46,26 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 | The plan of the restructuring or transaction | Analysis and documents; a draft, never a decision | The Management Team's consensus; Governance, for submission to the board (Strategy & Governance 1) | no |
 | Prepared notices | Notices to employees, investors and others, prepared during negotiation and released only after signing (Strategy & Governance 9) | Corporate communications; Internal corporate announcements; Existing investor relations | no |
 | The decision on the restructuring or transaction | Which restructuring or transaction, as decided | Strategy (its record); Governance (corporate records) | no |
-| The signal of the change that causes departures | Which restructuring or transaction; no named person | Employment & separation. Open: no context-map row | no |
-| That the restructuring or transaction is completed, or abandoned with the reasons | A fact about the move | Strategy; Governance (corporate records); Product portfolio management (product-level consequences). Open: whether investors are told through Existing investor relations, and by what message | no |
+| The signal of the change that causes departures | Which restructuring or transaction; no named person | Employment & separation. *Proposed:* Open: no context-map row | no |
+| That the restructuring or transaction is completed, or abandoned with the reasons | A fact about the move | Strategy; Governance (corporate records); Product portfolio management (product-level consequences). *Proposed:* Open: whether investors are told through Existing investor relations, and by what message | no |
 
 ## Preconditions
 
-1. A ground for the move exists: a need to restructure, or an approach or opportunity for a merger, acquisition or exit (entry, Starts when; rests on a candidate journey).
+1. A ground for the move exists: a need to restructure, or an approach or opportunity for a merger, acquisition or exit (entry, Starts when).
 2. The move concerns the company as a whole, not one product ("A company-level move is handled in Strategy").
 3. For the decision to be recorded: the board has resolved on the move and any required vote has been certified ("A company-level transaction goes to the board"; Strategy & Governance 1 and 9).
 4. For the signal to be given or completion recorded: the decision is recorded.
-5. For the completion of a transaction to be recorded: the documents are signed by someone who may bind the company (Management domain map, Governance row). Open: who.
+5. For the completion of a transaction to be recorded: the documents are signed by someone who may bind the company (Management domain map, Governance row). *Proposed:* Open: who.
 6. For notices to be sent: the transaction is signed ("Nothing is announced before signature"; Strategy & Governance 9).
 
 ## Guarantees
 
 1. A company-level restructuring, merger, acquisition or exit is planned and led in Strategy ("A company-level move is handled in Strategy").
 2. A move that concerns one product only is not planned here; it goes to Product portfolio management ("A move of one product only is not handled as a company-level transaction").
-3. A plan, an analysis or a draft document is never shown as the decision (rests on the capability's candidate mode; no scenario).
+3. *Proposed.* A plan, an analysis or a draft document is never shown as the decision (rests on the capability's candidate mode; no scenario).
 4. The restructuring or transaction itself ends nobody's employment; collective measures are planned in Employment & separation ("A restructuring ends nobody's employment by itself").
 5. The signal to Employment & separation says which restructuring or transaction and names no person ("The signal of the restructuring names no person").
-6. The move ends recorded as completed, or as abandoned with the reasons ("An abandoned transaction is recorded with its reasons"; rests on the outcome of a candidate journey). A failed vote or signature ends it as abandoned, with the reasons in the corporate records, and prepared items are withdrawn ("A failed vote ends the transaction as abandoned"; Strategy & Governance 9).
+6. The move ends recorded as completed, or as abandoned with the reasons ("An abandoned transaction is recorded with its reasons"). A failed vote or signature ends it as abandoned, with the reasons in the corporate records, and prepared items are withdrawn ("A failed vote ends the transaction as abandoned"; Strategy & Governance 9).
 7. Diligence on the counterparty is led from Strategy using Due diligence support ("Counterparty diligence is led from Strategy").
 8. Nothing is announced before signature: notices are prepared during negotiation and sent after signing ("Nothing is announced before signature").
 
@@ -75,16 +75,16 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A restructuring or transaction is asked about and Strategy's record holds none | `mgmt.not-found.corporate-transaction-not-found` | Nothing is returned | Checks whether a move was raised |
+| *Proposed.* A restructuring or transaction is asked about and Strategy's record holds none | `mgmt.not-found.corporate-transaction-not-found` | Nothing is returned | Checks whether a move was raised |
 | The move concerns one product only | `mgmt.not-permitted.product-level-move-in-strategy` | Nothing is planned here (guarantee 2) | Takes it to Product portfolio management ([Product sale and spin-off](product-sale-and-spin-off.md)) |
-| The signal or the completion is asked for and no decision is recorded | `mgmt.not-ready.corporate-transaction-not-decided` | Nothing is shown as decided (guarantee 3) | Takes the plan to the decision |
+| The signal or the completion is asked for and no decision is recorded | `mgmt.not-ready.corporate-transaction-not-decided` | Nothing is shown as decided (precondition 4) | Takes the plan to the decision |
 | A termination is asked of the restructuring itself | `mgmt.not-permitted.termination-outside-termination-decision` | Nobody's employment is ended (guarantee 4) | Takes each case to the termination decision in Employment & separation |
-| The counterparty withdraws, or the move is given up | `mgmt.withdrawn.corporate-transaction-abandoned` | It is recorded as abandoned with the reasons (guarantee 6) | Nothing further here; whether a signal already given is withdrawn is Open |
+| The counterparty withdraws, or the move is given up | `mgmt.withdrawn.corporate-transaction-abandoned` | It is recorded as abandoned with the reasons (guarantee 6) | Nothing further here; *Proposed:* whether a signal already given is withdrawn is Open |
 | The decision is to be recorded and the board has not resolved on the move | `mgmt.not-ready.board-decision-not-given` | Nothing is recorded as decided (precondition 3) | Puts the move to the board through Board reporting |
 | The decision is to be recorded and a required vote has not been certified | `mgmt.not-ready.vote-outcome-not-certified` | Nothing is recorded as decided (precondition 3) | Waits for the certified outcome |
 | A notice is to be sent before the transaction is signed | `mgmt.not-ready.transaction-not-signed-before-announcement` | Nothing is sent (guarantee 8) | Holds the prepared notice until signature |
-| Nobody is named who may sign for the corporation | `mgmt.undecided.transaction-signatory-not-named` | Nothing is recorded as signed | Stops and raises the open question with Governance (entry, open question 2) |
-| The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 5) | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Nobody is named who may sign for the corporation | `mgmt.undecided.transaction-signatory-not-named` | Nothing is recorded as signed | Stops and raises the open question with Governance (entry, open question 2) |
+| *Proposed.* The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 5) | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -127,5 +127,5 @@ No edge to Product sale and spin-off or Product succession and retirement inside
 1. Settled on 7 December 2026 (Strategy & Governance 1 and 9): the board decides every company-level transaction. Which moves also need a shareholder vote is for outside counsel's advice; Delaware (US) law and the corporate documents are not in the RAG.
 2. Four hand-overs cross a domain boundary with no context-map row (Links). Reported, not invented.
 3. A counterparty to a transaction (a buyer, a target, a merger partner) is an external party no context map names.
-4. Guarantee 3 rests on the candidate mode only; guarantee 6 on the outcome of a candidate journey.
+4. Guarantee 3 rests on the candidate mode only.
 5. Whether a signal already given to Employment & separation is withdrawn when the move is abandoned. Prepared items are withdrawn (Strategy & Governance 9); whether the signal counts as one is not recorded.

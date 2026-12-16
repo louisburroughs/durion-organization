@@ -30,7 +30,7 @@ sources:
 
 # Semantic model registration: capability contract
 
-Promises the team that built a model, and every team that may reuse it, that a model offered for the shared semantic model registry is recorded with the team that built it as its governing team and with its scope of meaning, by rule and without a person's approval, and that registration moves no governance, changes no ontology, makes no data catalog entry and enters nothing in the recommendation and adoption register. Written for `bss:journey/business-data-asset-onboarding`, stage 4. It sits in **Shared semantic model registry** (Technical Team, Knowledge Engineering). The grouping of inputs and outputs is *Proposed*.
+Promises the team that built a model, and every team that may reuse it, that a model offered for the shared semantic model registry is recorded with the team that built it as its governing team and with its scope of meaning, *Proposed:* by rule and without a person's approval, and that registration moves no governance, changes no ontology, makes no data catalog entry and enters nothing in the recommendation and adoption register. Written for `bss:journey/business-data-asset-onboarding`, stage 4. It sits in **Shared semantic model registry** (Technical Team, Knowledge Engineering). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -38,8 +38,8 @@ Promises the team that built a model, and every team that may reuse it, that a m
 | --- | --- | --- | --- | --- |
 | A model offered for registration | A model the offering team built, with the team named as its governing team and its scope of meaning | Domain modeling & context mapping, Product Team (`pt:capability/shared-model-registration`, output "A model offered for registration"; row "shared model registry; originating team governs") | no | always |
 | The Domain modeler's approval of the offer | That the offering team approved the offer | Domain modeler (`pt:role/domain-modeler`), as recorded by Shared model registration (`pt:catalog/contract/shared-model-registration`, guarantee 5) | no | always |
-| The model's version | Which version of the model is offered | Domain modeling & context mapping. Open: the versioning convention is not approved (open question 4); the line between a minor version and a patch is P-33 | no | open |
-| The registration criteria | What makes a model registrable | Open: not defined (gap, `tech:journey/shared-model-registration`, stage 3; open question 2) | no | open |
+| *Proposed.* The model's version | Which version of the model is offered | Domain modeling & context mapping. Open: the versioning convention is not approved (open question 4); the line between a minor version and a patch is P-33 | no | open |
+| *Proposed.* The registration criteria | What makes a model registrable | Open: not defined (gap, `tech:journey/shared-model-registration`, stage 3; open question 2) | no | open |
 | The modeling method | The method shared models are built and registered with | Ontology engineering methods (context-map row "modeling method", same domain) | no | always |
 | A new prefix entry | The prefix a Product Team has chosen for its ontology and checked itself against the registry, with the team that records it | Catalog stewardship & change control, Product Team (`pt:capability/ontology-bundle-setup`, output "The new prefix entry"; row "The product's proposed prefix, checked against the registry by the team, and the new prefix entry the team records there; the registry approves nothing"; cross-domain contract `tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry`) | no | for a prefix entry |
 
@@ -55,13 +55,13 @@ Promises the team that built a model, and every team that may reuse it, that a m
 
 1. The model was offered by the team that built it, naming itself as the governing team (scenario "A model offered by the team that built it is registered with that team as its governing team"; `tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them`, point 1; `pt:catalog/contract/shared-model-registration`, precondition 1 and guarantee 3).
 2. The offering team's Domain modeler approved the offer (same scenario, Given; `pt:catalog/contract/shared-model-registration`, guarantee 5).
-3. The model is registrable. Open: no registration criteria exist (open question 2).
+3. *Proposed.* The model is registrable. Open: no registration criteria exist (open question 2).
 4. In this journey: the business data asset was declared at stage 1 with a model offered through Shared model registration (`bss:journey/business-data-asset-onboarding`, stage 1). Whether anything is registered for an asset with no model offered is open (open question 1).
 
 ## Guarantees
 
 1. A registry entry records the model with the team that built it as its governing team, and its scope of meaning, and is available to other teams through the row "shared model registry; originating team governs" (scenario "A model offered by the team that built it is registered with that team as its governing team"; cross-domain contract, Exposed, "The registry entries").
-2. The entry is recorded by rule, without waiting for a person's approval (graph mode, deterministic, candidate). Where a person checks an unclear entry, the rule is not recorded (open question 3).
+2. *Proposed.* The entry is recorded by rule, without waiting for a person's approval (graph mode, deterministic, candidate). Where a person checks an unclear entry, the rule is not recorded (open question 3).
 3. Registration moves no governance to the Technical Team and changes nothing in the governing team's ontology; changing, correcting or withdrawing the model stays the governing team's (scenario "Registration moves no governance and changes nothing in the team's ontology").
 4. No registry entry names a team as governor of a model it did not build (scenario "A model is not registered with a team that did not build it as its governor").
 5. Nothing is entered in the recommendation and adoption register (scenario "A shared model is a separate record from the recommendation and adoption register").
@@ -78,13 +78,13 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | A model is put forward by a team that did not build it | `tech.not-permitted.model-offered-by-non-building-team` (new) | No entry names that team as governor (guarantee 4) | The team that built the model may offer it |
 | A model is offered without its governing team named, or without the Domain modeler's approval recorded | `tech.not-ready.model-offer-incomplete` (new) | Nothing is registered (preconditions 1 and 2) | The offering team completes the offer in Shared model registration |
-| Whether a model is registrable must be said and no criteria exist | `tech.undecided.model-registration-criteria-not-defined` (new) | Nothing is assumed registrable or not | Stop and raise the open question (open question 2) |
-| A version must be recorded and no convention exists | `tech.undecided.registered-model-versioning-not-defined` (new) | No version is recorded on an assumption | Stop and raise the open question (open question 4) |
-| An entry's status (faulty, superseded, withdrawn) is to be recorded | `tech.undecided.registered-model-status-not-defined` (existing) | No status is recorded on an assumption | Stop and raise the open question (open question 4) |
-| A business data asset reaches stage 4 with no model offered, or a team that is not a Product Team puts a model forward | `tech.undecided.registration-without-a-model-offer` (new) | Nothing is registered on an assumption | Stop and raise the open question (open questions 1 and 5) |
-| An entry's description is unclear and no rule says when a person checks it | `tech.undecided.unclear-registry-entry-check-not-defined` (new) | The entry is not handed to a person on an assumed rule | Stop and raise the open question (open question 3) |
+| *Proposed.* Whether a model is registrable must be said and no criteria exist | `tech.undecided.model-registration-criteria-not-defined` (new) | Nothing is assumed registrable or not | Stop and raise the open question (open question 2) |
+| *Proposed.* A version must be recorded and no convention exists | `tech.undecided.registered-model-versioning-not-defined` (new) | No version is recorded on an assumption | Stop and raise the open question (open question 4) |
+| *Proposed.* An entry's status (faulty, superseded, withdrawn) is to be recorded | `tech.undecided.registered-model-status-not-defined` (existing) | No status is recorded on an assumption | Stop and raise the open question (open question 4) |
+| *Proposed.* A business data asset reaches stage 4 with no model offered, or a team that is not a Product Team puts a model forward | `tech.undecided.registration-without-a-model-offer` (new) | Nothing is registered on an assumption | Stop and raise the open question (open questions 1 and 5) |
+| *Proposed.* An entry's description is unclear and no rule says when a person checks it | `tech.undecided.unclear-registry-entry-check-not-defined` (new) | The entry is not handed to a person on an assumed rule | Stop and raise the open question (open question 3) |
 | Registration is asked to change, correct or withdraw a model, change a team's ontology, enter the model in the recommendation and adoption register, or make a data catalog entry; or to approve, decline or check a prefix | `tech.declined.outside-semantic-model-registration` (new; widened by tech5-059) | Nothing of that is done (guarantees 3, 5, 6, 9) | Asks the governing team, Reusable frameworks & components or Data catalog maintenance (Business Support), as the case may be |
-| A registry entry asked for does not exist | `tech.not-found.registered-model-not-found` (existing) | Nothing is changed | Checks which model is meant |
+| *Proposed.* A registry entry asked for does not exist | `tech.not-found.registered-model-not-found` (existing) | Nothing is changed | Checks which model is meant |
 
 ## Rules enforced
 

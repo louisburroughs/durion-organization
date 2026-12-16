@@ -46,7 +46,7 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 | A complaint about a member below C-level, for investigation | The complaint as received, with the C-level executives named as deciders of its outcome | Employment & separation (context map, section 1; cross-domain contract) | yes |
 | A complaint about a C-level executive | The complaint as received, for the board, which manages an external investigator | The board (external party, through an anti-corruption layer; context map, section 3) | yes |
 | That a matter is not received here, and where it belongs | Not received; Human Resources for a report about Governance, complaint intake in Employment & separation for a complaint about someone who is not a Management Team member | The person who brought it | no |
-| Where a received complaint stands in Governance | Received; passed to Employment & separation; taken to the board | Corporate secretary | yes |
+| *Proposed.* Where a received complaint stands in Governance | Received; passed to Employment & separation; taken to the board | Corporate secretary | yes |
 
 ## Preconditions
 
@@ -63,13 +63,13 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 4. A report about Governance itself is not received in Governance, and the person who brought it is told that Human Resources takes it (scenario "A report about Governance itself is not received in Governance"; policy, item 2).
 5. A complaint about someone who is not a Management Team member is not received here, and the person who brought it is told that complaint intake in Employment & separation receives it (scenario "A complaint about someone who is not a Management Team member is not received here").
 6. A complaint is never passed for investigation to the member it is about (scenario "A complaint is never routed to its subject"; policy, item 6).
-7. Intake investigates nothing, decides no outcome and records no outcome; those sit in Employment & separation, with the C-level executives or the board (entry). No scenario.
+7. Intake investigates nothing, decides no outcome and records no outcome; those sit in Employment & separation, with the C-level executives or the board (entry).
 8. Governance receives every complaint about a Management Team member through the Corporate secretary role, except a complaint about someone working in Governance, which Human Resources takes (Strategy & Governance 14, Human Resources 5). The same holds for a referral from the Management Team's own conduct journey: a complaint, or a conduct concern the members have not settled, comes to Governance's intake; one about someone working in Governance, a disputed personal stake of someone working in Governance, or one about the whole Management Team goes to complaint intake in Employment & separation; a C-level subject, or a mixed complaint, goes to the board; investigation is in Employment & separation (open register 2, mgmt2-013; Team Management 9 as amended).
 9. A complaint that concerns several members, or members at several levels, goes wholly to the board (Strategy & Governance 14).
 10. Protection of the complainant starts at intake, on a new Governance to Organizational well-being row; the board does the same for a C-level case (Strategy & Governance 14).
 11. Findings reach the executives on a new row and the decision returns to Governance for applying; a named coordinator or investigator who is party to the matter is replaced (Strategy & Governance 14).
 12. Of a complaint, the corporate records keep only that "a decision was made"; nothing else about the person is kept there (Strategy & Governance 8; `mgmt.undecided.personal-matter-in-corporate-records` retired under Confirmation 16 of the second open register, 10 December 2026).
-13. Where every holder of the Employment and separation officer and Employee relations investigator roles is named in a complaint, the complaint concerns Management Team members and is still received here by the Corporate secretary. It is investigated by an outside employee-relations investigator, a firm engaged through Procurement, who reports only to the deciding role; the outcome is decided by the CEO and the CTO jointly (R-21), and by the board where either is named (The Board, R-02, 11 December 2026). Intake neither engages nor instructs the firm. No scenario yet.
+13. Where every holder of the Employment and separation officer and Employee relations investigator roles is named in a complaint, the complaint concerns Management Team members and is still received here by the Corporate secretary. It is investigated by an outside employee-relations investigator, a firm engaged through Procurement, who reports only to the deciding role; the outcome is decided by the CEO and the CTO jointly (R-21), and by the board where either is named (The Board, R-02, 11 December 2026). Intake neither engages nor instructs the firm.
 
 ## Error behaviour
 
@@ -80,11 +80,11 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | The complaint is not about a Management Team member | `mgmt.not-permitted.complaint-not-about-management-member` | It is not received here (guarantee 5) | Brings it to complaint intake in Employment & separation |
 | The matter is a report about Governance itself | `mgmt.not-permitted.report-about-governance-received-in-governance` | It is not received in Governance (guarantee 4) | Brings it to Human Resources |
 | A complaint about a C-level executive is to be passed to Employment & separation, or its outcome given to the CEO or the CTO | `mgmt.not-permitted.c-level-complaint-outside-board` | Nothing is passed or given (guarantee 3) | Takes the complaint to the board |
-| A complaint is to be passed on and its receipt is not recorded | `mgmt.not-ready.management-member-complaint-not-received` | Nothing is passed on | Records the receipt first |
-| A complaint is asked for and none is recorded | `mgmt.not-found.management-member-complaint-not-found` | Nothing is shown | Checks which complaint is meant |
-| What a complaint holds, or in what form, must be known | `mgmt.undecided.management-member-complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
-| The person who raised the complaint withdraws it | `mgmt.undecided.management-member-complaint-withdrawn` | Nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 5) |
-| The complaint about a member below C-level also concerns a C-level executive, who would be a decider | `mgmt.undecided.listed-decider-party-to-matter` (existing) | The outcome is not given to that executive on the list's account | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A complaint is to be passed on and its receipt is not recorded | `mgmt.not-ready.management-member-complaint-not-received` | Nothing is passed on | Records the receipt first |
+| *Proposed.* A complaint is asked for and none is recorded | `mgmt.not-found.management-member-complaint-not-found` | Nothing is shown | Checks which complaint is meant |
+| *Proposed.* What a complaint holds, or in what form, must be known | `mgmt.undecided.management-member-complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The person who raised the complaint withdraws it | `mgmt.undecided.management-member-complaint-withdrawn` | Nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The complaint about a member below C-level also concerns a C-level executive, who would be a decider | `mgmt.undecided.listed-decider-party-to-matter` (existing) | The outcome is not given to that executive on the list's account | Stops and raises the open question (entry, open question 6) |
 ## Rules enforced
 
 - `mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance`: preconditions 1 and 2; guarantees 1 and 3 to 6; the three `not-permitted` errors.
@@ -118,5 +118,4 @@ Edges inside `mgmt:journey/management-member-complaint` and `mgmt:journey/manage
 4. A withdrawn complaint (entry, open question 5). A complaint about members at several levels is settled (it goes wholly to the board), as is a party who is replaced.
 5. How a complaint reaches the board and what it hands the board's external investigator (entry, open question 8).
 6. Where a received complaint is kept while it is in Governance, and for how long (entry, open question 7).
-7. Guarantees 7 and 13 have no scenario.
-8. Guarantee 13 names a new candidate role, the outside employee-relations investigator (`mgmt:role/outside-employee-relations-investigator`, R-02), which is not in the graph yet; Procurement's engagement of the firm has no context-map row from this capability.
+7. Procurement's engagement of the outside employee-relations investigator (`mgmt:role/outside-employee-relations-investigator`, R-02) has no context-map row from this capability.

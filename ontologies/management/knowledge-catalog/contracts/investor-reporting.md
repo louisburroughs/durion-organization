@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/contract/governance-to-existing-investor-relations-disclosure-policy
 ---
 
 # Investor reporting: capability contract
@@ -30,9 +31,9 @@ Promises investors and shareholders a report on the use of capital, portfolio pr
 | Financial statements | The company's statements (context map: "Financial statements") | Accounting & financial reporting (same domain) | no | for a periodic report |
 | Portfolio progress | Progress of the product portfolio (context map: "Portfolio progress") | Product portfolio management (Strategy & Governance) | no | for a periodic report |
 | The disclosure policy | What may be said to investors (context map: "Disclosure policy") | Governance | no | always |
-| That the report has passed the disclosure gate | That its content is approved under the disclosure policy | Governance and Compliance. Open: by which link (entry, open question 6) | no | always, before delivery |
-| The recorded outcome of a vote | The outcome as recorded in the corporate records | Shareholder vote administration (same subdomain) certifies it; Governance records it. Open: no row carries the record back (entry, open question 2) | no. Open: whether an outcome shows how a named investor voted | when a vote's outcome is reported |
-| A company-level transaction to report on | Open (entry, open questions 1 and 2) | Strategy | no | Open |
+| That the report has passed the disclosure gate | That its content is approved under the disclosure policy | Governance and Compliance. *Proposed:* Open: by which link (entry, open question 6) | no | always, before delivery |
+| The recorded outcome of a vote | The outcome as recorded in the corporate records | Shareholder vote administration (same subdomain) certifies it; Governance records it. *Proposed:* Open: no row carries the record back (entry, open question 2) | no. Open: whether an outcome shows how a named investor voted | when a vote's outcome is reported |
+| *Proposed.* A company-level transaction to report on | Open (entry, open questions 1 and 2) | Strategy | no | Open |
 | Who the report goes to | The investors and shareholders | Existing investor relations (the investor record; context map: "One investor record from first contact to reporting") | yes: identity and holdings of investors and shareholders; held in Existing investor relations | always |
 | The approval of the report | That the accountable role holder has approved the drafted report | Investor relations officer | no | always, before delivery |
 
@@ -54,9 +55,9 @@ Promises investors and shareholders a report on the use of capital, portfolio pr
 ## Guarantees
 
 1. Investors and shareholders are reported the use of capital, the portfolio progress and the financial statements ("Investors and shareholders are reported the use of capital, portfolio progress and the financial statements").
-2. Nothing is delivered until the accountable role holder has approved the report; a drafted report reports nothing by itself ("A report is not delivered until a role holder has approved it"; rests on the capability's candidate mode).
+2. *Proposed.* Nothing is delivered until the accountable role holder has approved the report; a drafted report reports nothing by itself ("A report is not delivered until a role holder has approved it"; rests on the capability's candidate mode).
 3. Only information approved under the disclosure policy is reported, and neither an internal plan nor the portfolio model is handed over as it stands ("Only information approved under the disclosure policy is reported").
-4. The outcome of a vote is reported as it was recorded, never otherwise ("The outcome of a shareholder vote is reported to investors as recorded"; rests on a candidate journey).
+4. The outcome of a vote is reported as it was recorded, never otherwise ("The outcome of a shareholder vote is reported to investors as recorded"; `mgmt:journey/shareholder-vote`, stage 5).
 5. Reporting changes neither the books nor the capital plan, and takes no decision on the portfolio or on a transaction ("Reporting changes nothing it reports on"; context map, section 2: "Investor relations reads the capital plan").
 
 ## Error behaviour
@@ -66,14 +67,14 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A report is to be approved or delivered and it has not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | Nothing is delivered (guarantee 3) | Take it through the disclosure gate |
-| A report is to be delivered and the accountable role holder has not approved it | `mgmt.not-ready.investor-report-not-approved` (*new*) | Nothing is delivered (guarantee 2) | Take the drafted report to approval |
-| The accountable role holder declines the drafted report | `mgmt.declined.investor-report-not-approved` (*new*) | The draft does not stand and nothing is delivered | Change the report and propose it again |
+| *Proposed.* A report is to be delivered and the accountable role holder has not approved it | `mgmt.not-ready.investor-report-not-approved` (*new*) | Nothing is delivered (guarantee 2) | Take the drafted report to approval |
+| *Proposed.* The accountable role holder declines the drafted report | `mgmt.declined.investor-report-not-approved` (*new*) | The draft does not stand and nothing is delivered | Change the report and propose it again |
 | The use of capital, the portfolio progress or the financial statements have not been supplied | `mgmt.not-ready.investor-report-inputs-missing` (*new*) | No report is drafted with a part made up | Obtain the missing input, then start again |
 | The outcome of a vote is to be reported and it is not recorded | `mgmt.not-ready.vote-outcome-not-recorded` (*new*) | Nothing is reported as the outcome (guarantee 4) | Wait for the outcome to be certified and recorded |
-| The figures are for a period that is not closed | `mgmt.undecided.open-period-figures-in-investor-report` (*new*) | Open: no rule says whether they may be reported | Stops and raises the open question (entry, open question 4) |
-| What the report must contain, or when it is due, is needed and not recorded | `mgmt.undecided.investor-report-content-and-dates` (*new*) | Open | Stops and raises the open question (entry, open question 3) |
-| A company-level transaction is to be reported to investors | `mgmt.undecided.transaction-reporting-to-investors` (*new*) | Nothing about the transaction is reported on an assumption | Stops and raises the open question (entry, open question 1) |
-| A report is asked for and none has been approved for that date or matter | `mgmt.not-found.investor-report-not-found` (*new*) | Nothing is returned as a report | Checks the date or the matter |
+| *Proposed.* The figures are for a period that is not closed | `mgmt.undecided.open-period-figures-in-investor-report` (*new*) | Open: no rule says whether they may be reported | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* What the report must contain, or when it is due, is needed and not recorded | `mgmt.undecided.investor-report-content-and-dates` (*new*) | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A company-level transaction is to be reported to investors | `mgmt.undecided.transaction-reporting-to-investors` (*new*) | Nothing about the transaction is reported on an assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A report is asked for and none has been approved for that date or matter | `mgmt.not-found.investor-report-not-found` (*new*) | Nothing is returned as a report | Checks the date or the matter |
 
 ## Rules enforced
 
@@ -96,7 +97,7 @@ No edge is reported to the capabilities of stage 6 (workforce consequences): no 
 - Specification: [`../specifications/investor-reporting.feature`](../specifications/investor-reporting.feature)
 - Rules: [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
 - Decisions: Management domain map, Decisions from review, "Is investor relations its own domain?"
-- Cross-domain contracts it relies on: none written. "Portfolio progress" (Product portfolio management) and "Disclosure policy" (Governance) are for the Strategy & Governance domain to write, as the owner of what is exposed. Existing investors & shareholders are an external party, not a domain.
+- Cross-domain contracts it relies on: [`governance-to-existing-investor-relations-disclosure-policy`](governance-to-existing-investor-relations-disclosure-policy.md) (Governance's). "Portfolio progress" (Product portfolio management) is for the Strategy & Governance domain to write, as the owner of what is exposed. Existing investors & shareholders are an external party, not a domain.
 
 ## Open questions
 

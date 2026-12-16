@@ -57,8 +57,8 @@ Kind of interface: a **partnership** inside the Technical Team (section 2), carr
 | --- | --- | --- |
 | Practitioner research methods | Technical | Existing entry |
 | Practitioner research safeguards | Technical | Existing entry |
-| AI-assisted interview method | none | Capability label; glossary term, if any, proposed in that capability's run |
-| Practitioner observation method | none | Proposed in the observation method run's notes for the Technical glossary |
+| *Proposed.* AI-assisted interview method | none | Capability label; glossary term, if any, proposed in that capability's run |
+| *Proposed.* Practitioner observation method | none | Proposed in the observation method run's notes for the Technical glossary |
 | Research records | Technical | Existing entry (held by the Product Team that runs the research) |
 
 ## Error behaviour
@@ -66,16 +66,16 @@ Kind of interface: a **partnership** inside the Technical Team (section 2), carr
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A drafted interview method or guide is to be relied on and the methodologist has not set it | `tech.not-ready.interview-method-not-set` | Builds nothing on the draft; waits for the set method |
-| The interview method is asked for and none has been set | `tech.not-found.interview-method-not-found` | Waits for, or asks for, the method |
+| *Proposed.* The interview method is asked for and none has been set | `tech.not-found.interview-method-not-found` | Waits for, or asks for, the method |
 | The observation method is asked for and no version has been approved | `tech.not-ready.observation-method-not-approved` | Waits for, or asks the Practitioner research methodologist for, an approved version; builds nothing on a draft |
 | A method is to be offered and the safeguards it carries have not been set | `tech.not-ready.research-safeguards-not-set` | Waits for the safeguards |
-| The safeguards are asked for and none has been set | `tech.not-found.research-safeguards-not-found` | Waits for, or asks for, the safeguards |
+| *Proposed.* The safeguards are asked for and none has been set | `tech.not-found.research-safeguards-not-found` | Waits for, or asks for, the safeguards |
 | Practitioner research methods is asked through this link to run or approve research, interview or observe practitioners, or hold research records | `tech.declined.outside-ai-assisted-interview-method` (interviews); `tech.declined.outside-practitioner-observation-method` (observation) | The Product Team runs its research and holds its records |
-| Domain agent methods is to be told that a method changed | `tech.undecided.interview-method-change-notice-not-defined` (interview); `tech.undecided.research-method-change-notice-not-defined` (observation) | Reads the set or approved version again; raises the open question |
+| *Proposed.* Domain agent methods is to be told that a method changed | `tech.undecided.interview-method-change-notice-not-defined` (interview); `tech.undecided.research-method-change-notice-not-defined` (observation) | Reads the set or approved version again; raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`ai-assisted-interview-method.md`](ai-assisted-interview-method.md); [`practitioner-observation-method.md`](practitioner-observation-method.md); [`practitioner-research-safeguards.md`](practitioner-research-safeguards.md). Domain agent methods side: Agent-conducted practitioner interviews.
+- Capability contracts on each side: [`ai-assisted-interview-method.md`](ai-assisted-interview-method.md); [`practitioner-observation-method.md`](practitioner-observation-method.md); [`practitioner-research-safeguards.md`](practitioner-research-safeguards.md). Domain agent methods side: [`agent-conducted-practitioner-interviews.md`](agent-conducted-practitioner-interviews.md).
 - Specifications: [`../specifications/ai-assisted-interview-method.feature`](../specifications/ai-assisted-interview-method.feature); [`../specifications/practitioner-observation-method.feature`](../specifications/practitioner-observation-method.feature); [`../specifications/practitioner-research-safeguards.feature`](../specifications/practitioner-research-safeguards.feature)
 - Rules: [`practitioner-research-safeguards-consent-minimal-data-access-retention`](../policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md)
 - Decisions: Technical domain map, Knowledge Engineering (Practitioner research methods) and AI & Agent Engineering (Domain agent methods); guide 4, last paragraph ("The Technical Team owns the research methods and the interview-agent tooling").

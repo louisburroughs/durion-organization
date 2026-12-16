@@ -61,11 +61,12 @@ Promises Product Teams, and Domain agent methods, an approved method for observi
 1. Only an approved version, with the safeguards it carries, is available to Product Teams and to Domain agent methods; a team's Practitioner researcher can choose it when choosing a research method (scenario "An approved observation method is there for a team choosing how to answer its research question").
 2. A version drafted with AI help is never offered as the method; the version approved before stands (scenario "A version drafted with AI help is not the method until the methodologist approves it").
 3. The method has observed work compared with what practitioners say, differences recorded for investigation, current software not taken to define the future process, and observation taken past screens and clicks to the goal, decisions, inputs, outcomes, exceptions and constraints (scenario "The method has observed work compared with what practitioners say"; guide 4, *Established*).
-4. Under the method, findings are recorded as evidence with provenance and are no rule until stewards and practitioners have validated the interpretation and the catalog has approved it; the method asks that no practitioner's personal details go into the knowledge catalog or the knowledge graph (scenario "Observations become evidence, not rules ..."; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; guide 4, *Established*; `tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention`, point 5, *Proposed*).
+4. Under the method, findings are recorded as evidence with provenance and are no rule until stewards and practitioners have validated the interpretation and the catalog has approved it; the method asks that no practitioner's personal details go into the knowledge catalog or the knowledge graph (scenario "Observations become evidence, not rules ..."; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; guide 4, *Established*; `tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention`, point 5); evidence is attributed to a pseudonymous research record, and practitioners' names stay in the team's restricted research store (policy, point 10).
 5. The Technical Team observes no team's practitioners, approves or stops nothing of a team's research and holds no research records; using the method is the team's choice (scenario "The method runs no team's research and holds no research records"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3; guide 4, last paragraph).
 6. The method holds no personal data (entry, Personal data).
+7. A new observation method is offered only after it has been piloted against success criteria written before the pilot starts (entry, Exceptions; Knowledge Engineering 8).
 
-Not promised, because nothing recorded supports it: how consent to be observed is obtained or recorded (entry, open question 1); what attributed evidence names (open question 2); that a version is piloted before it is offered (open question 3); that teams are told of a new version (open question 4); that the method meets any law (open question 5); any time to approve a revision.
+Not promised, because nothing recorded supports it: in what form consent to be observed is recorded (policy, open question 1); the team doing the research records it (policy, point 9); that teams are told of a new version (open question 4); that the method meets any law (open question 5); any time to approve a revision.
 
 ## Error behaviour
 
@@ -75,17 +76,16 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | --- | --- | --- | --- |
 | The method is asked for and no version has been approved | `tech.not-ready.observation-method-not-approved` | Nothing is offered as the method; no draft is given in its place (guarantees 1 and 2) | Waits for, or asks the Practitioner research methodologist for, an approved version |
 | A version is to be offered and the safeguards it carries have not been set | `tech.not-ready.research-safeguards-not-set` (existing) | Nothing is offered (precondition 3) | Has the safeguards set in Practitioner research safeguards |
-| A revision to approve, decline or read is not found | `tech.not-found.observation-method-revision-not-found` | Nothing changes | Names the revision, or has one drafted |
+| *Proposed.* A revision to approve, decline or read is not found | `tech.not-found.observation-method-revision-not-found` | Nothing changes | Names the revision, or has one drafted |
 | The Practitioner research methodologist declines a revision | `tech.declined.observation-method-revision-not-accepted` | The revision does not stand; the version approved before stays the method | Redrafts or drops the revision |
 | The method is asked to observe a team's practitioners, approve or stop a team's research, hold or dispose of research records, choose the research method for a team, or make a finding a rule | `tech.declined.outside-practitioner-observation-method` | Nothing of it is done (guarantees 4 and 5) | The Product Team runs and chooses its research and holds its records; meaning goes through the team's catalog |
-| The method is to say how consent to be observed is obtained or recorded | `tech.undecided.consent-recording-not-defined` (existing) | The method asks for consent and says no more | Stops and raises the open question (entry, open question 1) |
-| The method is to say what attributed observation evidence names | `tech.undecided.observation-evidence-attribution-not-defined` | Nothing is said on an assumption; personal details still stay out of the catalog and the graph (guarantee 4) | Stops and raises the open question (entry, open question 2) |
-| The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen | Stops and raises the open question (entry, open question 5) |
-| Product Teams are to be told of a new version of a research method | `tech.undecided.research-method-change-notice-not-defined` | The approved version can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The method is to say how consent to be observed is obtained or recorded | `tech.undecided.consent-recording-not-defined` (existing) | The method asks for consent and says no more | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Product Teams are to be told of a new version of a research method | `tech.undecided.research-method-change-notice-not-defined` | The approved version can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
-- `tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention` (points 1 to 5, *Proposed*): precondition 3 and guarantee 4; point 1 shown only as `tech.undecided.consent-recording-not-defined`.
+- `tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention` (points 1 to 5): precondition 3 and guarantee 4; point 1 shown only as `tech.undecided.consent-recording-not-defined`.
 - `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies` (points 1 to 3): guarantee 5 and `tech.declined.outside-practitioner-observation-method`.
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 4.
 - Guide 4, "Probe past the screen" and "From evidence to approved knowledge" (*Established*; no catalog entry): guarantees 3 and 4.
@@ -113,8 +113,8 @@ Edges to other capabilities of `pt:journey/practitioner-research-round` only. Re
 ## Open questions
 
 1. How consent to be observed is obtained and recorded (entry, open question 1).
-2. What attributed observation evidence names (entry, open question 2). Needs agreement from `pt-product-ontology`.
-3. Whether a version must be piloted before it is offered (entry, open question 3).
+2. Settled (policy point 10; Product Ontology 4).
+3. Settled 7 December 2026 (Knowledge Engineering 8): a new observation method is piloted before it is offered, against success criteria written before the pilot starts (guarantee 7).
 4. How teams learn of a new version (entry, open question 4).
 5. Which jurisdictions' law applies (entry, open question 5); no source in the RAG.
-6. Precondition 3 is a *Proposed* reading of a candidate journey; guarantee 4 rests in part on *Proposed* safeguards; none is ratified.
+6. The safeguards are an accepted catalog policy; guideline rule 13 is still *Proposed* in Standards.

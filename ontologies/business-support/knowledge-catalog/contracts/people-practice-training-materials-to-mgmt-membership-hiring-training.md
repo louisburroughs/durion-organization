@@ -74,4 +74,4 @@ This is a **service the team requests**, with materials published for any team. 
 
 ## Open questions
 
-1. The request event id is the one agreed for mgmt4-043; the `consumes` entry warns "consumed, not emitted" until `mgmt-team-management` writes `member-selection.yaml`.
+1. The request event id is the one agreed for mgmt4-043; *Settled:* `mgmt:operation/member-selection/request-training` emits it (mgmt4-043, mgmt5-085).

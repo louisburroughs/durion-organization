@@ -26,6 +26,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
+  - tech:catalog/policy/engineering-principles-delivery
+  - tech:catalog/policy/engineering-principles-security
 ---
 
 # Incident practice guidance: capability contract
@@ -36,9 +38,9 @@ Promises every Product Team that an incident handling or post-incident review pr
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A drafted incident practice | An incident handling or post-incident review practice, drafted or summarised with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
-| Detection and diagnostic tooling view | What tooling the practice relies on to detect and diagnose | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role) | no | Open: whether it is needed before a practice is accepted (open question 7) |
-| The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
+| A drafted incident practice | An incident handling or post-incident review practice, *Proposed:* drafted or summarised with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
+| *Proposed.* Detection and diagnostic tooling view | What tooling the practice relies on to detect and diagnose | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role) | no | Open: whether it is needed before a practice is accepted (open question 7) |
+| *Proposed.* The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
 | A lesson from a team's post-incident review | What an incident showed about shared practice or tooling | SRE, Product Teams, directly as an input to this capability; not through Product Team innovation intake (decision, Delivery Practices & Tooling 3; `pt:catalog/contract/post-incident-review`, Outputs). The message travels on the existing row "reliability and observability practices & tooling", made two-way (open register, tech-074) | Open | when a team shares a lesson; sharing stays the team's choice |
 | The security-event format | The format in which a security event is reported, a published constraint from Business Support (its content is owned by Security policy & risk and Security operations & incident response) (open register, tech-076) | Security operations & incident response (Business Support), on the row from Reliability & observability practices | no | always, when a practice names where a security cause passes on |
 | That the offered practices are asked for | A Product Team looks for the practices on offer | SRE, Product Teams | no | when a team asks |
@@ -47,22 +49,22 @@ Promises every Product Team that an incident handling or post-incident review pr
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted practice, awaiting acceptance | The draft | Reliability practice engineer | no |
+| *Proposed.* The drafted practice, awaiting acceptance | The draft | Reliability practice engineer | no |
 | An offered incident practice | A practice for handling incidents or reviewing them without blame, which a Product Team may use in its own product | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE, open register tech-074); read in On-call and operating procedures (`pt:catalog/contract/on-call-and-operating-procedures`, Inputs, "Incident and reliability practices") and available to Incident response | no |
 | A lesson that concerns a reliability practice or runbooks | The lesson, passed on within the subdomain | Reliability practice guidance (`tech:capability/reliability-practice-guidance`), which holds the runbook practice (decisions, Delivery Practices & Tooling 2 and 3) | Open |
 | A pointer to the runbook practice | Where the runbook practice is offered | Product Teams, with the offered incident practices (decision, Delivery Practices & Tooling 2) | no |
-| That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
+| *Proposed.* That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
 
 ## Preconditions
 
 1. A drafted incident practice exists (specification, first and second scenarios, Given).
-2. For a practice to be offered: the Reliability practice engineer has accepted it (scenario "An incident practice is offered only once the Reliability practice engineer has accepted it"; rests on the capability's candidate mode).
-3. For offered practices to be listed: at least one practice has been offered (guarantee 3).
+2. *Proposed.* For a practice to be offered: the Reliability practice engineer has accepted it (scenario "An incident practice is offered only once the Reliability practice engineer has accepted it"; rests on the capability's candidate mode).
+3. *Proposed.* For offered practices to be listed: at least one practice has been offered (guarantee 3).
 
 ## Guarantees
 
-1. A practice is offered only once the Reliability practice engineer has accepted it (scenario "An incident practice is offered only once the Reliability practice engineer has accepted it").
-2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
+1. *Proposed.* A practice is offered only once the Reliability practice engineer has accepted it (scenario "An incident practice is offered only once the Reliability practice engineer has accepted it").
+2. *Proposed.* A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
 3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE, open register tech-074).
 4. Provided, not run: the Technical Team handles, commands and reviews no incident in a product and decides nothing in one (scenario "A Product Team handles its own incident with the practices it chooses"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
 5. An offered practice binds no team: a team uses it by its own choice, and only a standard approved in Standards binds (scenario "An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
@@ -80,21 +82,23 @@ All `tech.` codes are new and are proposed in this run's notes; the `pt.` codes 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A practice is to be offered, or is asked for as offered, and the Reliability practice engineer has not accepted it (precondition 2) | `tech.not-ready.incident-practice-not-accepted` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
-| The Reliability practice engineer declines a drafted practice | `tech.declined.incident-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
-| A drafted practice is asked about, accepted or declined and none exists (precondition 1) | `tech.not-found.incident-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
-| Offered practices are asked for and none has been offered (precondition 3) | `tech.not-found.no-incident-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own incident handling is unaffected |
+| *Proposed.* A practice is to be offered, or is asked for as offered, and the Reliability practice engineer has not accepted it (precondition 2) | `tech.not-ready.incident-practice-not-accepted` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
+| *Proposed.* The Reliability practice engineer declines a drafted practice | `tech.declined.incident-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
+| *Proposed.* A drafted practice is asked about, accepted or declined and none exists (precondition 1) | `tech.not-found.incident-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
+| *Proposed.* Offered practices are asked for and none has been offered (precondition 3) | `tech.not-found.no-incident-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own incident handling is unaffected |
 | The capability is asked to handle, command or review an incident in a product, or to decide anything in one | `tech.declined.incidents-are-handled-by-the-product-team` | None of it is done here (guarantee 4) | The Product Team's Incident coordinator and SRE do it (Incident response; Post-incident review) |
 | The capability is asked to require a team to use a practice, or to treat one as binding | `tech.declined.incident-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
-| It is needed what this capability does during one team's live incident beyond offering its practices | `tech.undecided.incident-practice-help-during-an-incident` | The offered practices stay available; nothing is done in the product (guarantee 4) | Stops and raises the open question (open question 1) |
-| A practice would say how an incident is classified (security, data loss, AI agent, cross-team) | `pt.undecided.incident-classification` (existing) | No classification is offered on an assumption | Stops and raises the open question (open question 2) |
-| A practice would cover security incidents or customer data lost without a breach, and it is not recorded on what agreement with Business Support | `tech.undecided.incident-practice-security-and-data-loss-scope` | Nothing is offered for those incidents on an assumption; guarantee 6 holds | Stops and raises the open question (open question 5) |
+| *Proposed.* It is needed what this capability does during one team's live incident beyond offering its practices | `tech.undecided.incident-practice-help-during-an-incident` | The offered practices stay available; nothing is done in the product (guarantee 4) | Stops and raises the open question (open question 1) |
+| *Proposed.* A practice would say how an incident is classified (security, data loss, AI agent, cross-team) | `pt.undecided.incident-classification` (existing) | No classification is offered on an assumption | Stops and raises the open question (open question 2) |
+| *Proposed.* A practice would cover security incidents or customer data lost without a breach, and it is not recorded on what agreement with Business Support | `tech.undecided.incident-practice-security-and-data-loss-scope` | Nothing is offered for those incidents on an assumption; guarantee 6 holds | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
 
 - [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 4 and `tech.declined.incidents-are-handled-by-the-product-team`.
 - [bss:catalog/policy/security-incidents-coordinated-below-declared-emergency](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md) (point 1): guarantee 6.
 - "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; no catalog rule entry): guarantee 5 and `tech.declined.incident-practice-is-not-a-requirement`.
+- [tech:catalog/policy/engineering-principles-delivery](../policies/engineering-principles-delivery.md) (EP-OPS-10): which term it enforces is open.
+- [tech:catalog/policy/engineering-principles-security](../policies/engineering-principles-security.md) (EP-SEC-14): which term it enforces is open.
 - The capability's candidate mode (graph: "AI helps draft and summarise"): precondition 2, guarantees 1 and 2. A candidate, not a rule.
 
 ## Related capabilities

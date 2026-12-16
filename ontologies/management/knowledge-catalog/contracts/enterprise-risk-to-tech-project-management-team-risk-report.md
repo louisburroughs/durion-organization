@@ -62,7 +62,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the rec
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The team risk report | The team's approved report for the quarter, in its own terms, saying it comes from the Technical Team: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Emitted on approval by `tech:operation/team-risk-reporting/approve-team-risk-report` (event id: see Proposals) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32; P-40) |
+| The team risk report | The team's approved report for the quarter, in its own terms, saying it comes from the Technical Team: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Emitted on approval by `tech:operation/team-risk-reporting/approve-team-risk-report` (*Proposed:* event id: see Proposals) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32; P-40) |
 
 ## Permitted interactions
 

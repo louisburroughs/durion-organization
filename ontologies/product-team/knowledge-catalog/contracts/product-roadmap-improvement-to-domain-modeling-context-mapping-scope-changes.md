@@ -20,6 +20,9 @@ sources:
   - pt:catalog/specification/scope-change-initiation
   - pt:catalog/contract/scope-change-initiation
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Product roadmap & improvement to Domain modeling & context mapping, scope changes: cross-domain contract
@@ -35,13 +38,13 @@ The graph gives the same link as Scope change initiation's relation to Domain mo
 
 ## Owner
 
-Product roadmap & improvement (Product Team, Product Evolution) owns the meaning of "scope change", and so governs this contract. Domain modeling & context mapping is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+The meaning of "scope change" sits in Product roadmap & improvement (Product Team, Product Evolution), which is the providing side of this contract. Domain modeling & context mapping is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The confirmed scope change | A change found to alter what the product covers, with the comparison behind it, confirmed by the Roadmap steward | no (*Proposed*: stated by kind; whether a stated need behind it can identify a customer or a person is not recorded) | Once the Roadmap steward has confirmed it (`pt:catalog/contract/scope-change-initiation`, guarantees 1 and 2) |
+| The confirmed scope change | A change found to alter what the product covers, with the comparison behind it, confirmed by the Roadmap steward | *Proposed:* no (*Proposed*: stated by kind; whether a stated need behind it can identify a customer or a person is not recorded) | Once the Roadmap steward has confirmed it (`pt:catalog/contract/scope-change-initiation`, guarantees 1 and 2) |
 
 What a scope change must hold is Open (question 1).
 
@@ -49,7 +52,7 @@ What a scope change must hold is Open (question 1).
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The row shows nothing flowing back. Scope change initiation compares the candidate with the domain model and the graph names the Domain modeler as a contributor; no row carries the model to Product roadmap & improvement (question 2) | no | Open |
+| *Proposed.* Open | The row shows nothing flowing back. Scope change initiation compares the candidate with the domain model and the graph names the Domain modeler as a contributor; no row carries the model to Product roadmap & improvement (question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -64,7 +67,7 @@ An **agreed message** between two domains of one team (Customer–supplier).
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Scope change | Product Team | Named in the glossary entry "Improvement" ("a scope change, not an improvement") and in the context-map row; no entry of its own yet (proposed in the run's notes) |
+| Scope change | Product Team | In the glossary (candidate term); where the line falls is not defined |
 | Existing product scope | Product Team | In the glossary; how the scope is stated is not recorded |
 | Improvement (to the product) | Product Team | In the glossary |
 
@@ -73,15 +76,15 @@ An **agreed message** between two domains of one team (Customer–supplier).
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A flagged scope change is offered before the Roadmap steward has confirmed it | `pt.not-ready.scope-change-not-confirmed` | Does not model from it |
-| A scope change is looked for and none has been handed on | `pt.not-found.scope-change-not-found` | Waits, or asks the Roadmap steward |
-| It cannot be said whether the change is inside or outside the existing scope | `pt.undecided.new-product-scope-boundary` | Stops and raises the open question |
+| *Proposed.* A scope change is looked for and none has been handed on | `pt.not-found.scope-change-not-found` | Waits, or asks the Roadmap steward |
+| *Proposed.* It cannot be said whether the change is inside or outside the existing scope | `pt.undecided.new-product-scope-boundary` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`scope-change-initiation.md`](scope-change-initiation.md); Scope change modeling (`pt:catalog/contract/scope-change-modeling`, written in a parallel run of the same journey).
+- Capability contracts on each side: [`scope-change-initiation.md`](scope-change-initiation.md); [`scope-change-modeling.md`](scope-change-modeling.md).
 - Specifications: [`../specifications/scope-change-initiation.feature`](../specifications/scope-change-initiation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: none
+- Decisions: decisions from the steward survey, Product Evolution 1 and 16; Product Ontology 13 (through the capability contract)
 
 ## Open questions
 

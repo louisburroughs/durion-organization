@@ -33,7 +33,7 @@ Promises the team, Product roadmap & improvement and Catalog stewardship & chang
 | ~~The proposed ontology~~ | Removed 9 December 2026 (Product Evolution 2; open register pt-078): a proposed ontology is drafted in Strategic domain modeling and is not an input of this capability | | | |
 | The model of the product's domain | The product's business scope and its division into subdomains, draft or agreed | Domain modeling & context mapping (Strategic domain modeling, `pt:catalog/contract/strategic-domain-modeling`, outputs) | no | always, for a scope change of an existing product |
 | Impact on catalog entries | Which catalog entries the reworked model touches | Catalog steward (`pt:role/catalog-steward`), Catalog stewardship & change control (graph, contributing role) | no | when catalog entries exist |
-| The team's agreement | That the team has agreed the reworked model by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always, for the reworked model to be the agreed model |
+| The team's agreement | That the team has agreed the reworked model by consensus | Consensus decisions & escalation (Consensus decision-making). *Proposed:* Open: no context-map row runs this way | no | always, for the reworked model to be the agreed model |
 
 ## Outputs
 
@@ -66,14 +66,14 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | --- | --- | --- | --- |
 | A rework is asked for and no scope change has been confirmed in Scope change initiation | `pt.not-ready.scope-change-not-confirmed` (*new*) | Nothing is drafted (guarantee 2) | Has the scope change confirmed in Scope change initiation |
 | A rework for a scope change is asked for and no model of the product's domain exists | `pt.not-found.domain-model-not-found` | Nothing is drafted (precondition 2) | Has the domain modelled first (Strategic domain modeling) |
-| A reworked model is asked for and none, draft or agreed, exists for that scope change | `pt.not-found.reworked-model-not-found` (*new*) | Nothing is returned as a reworked model | Checks which change is meant, or has the rework drafted |
+| *Proposed.* A reworked model is asked for and none, draft or agreed, exists for that scope change | `pt.not-found.reworked-model-not-found` (*new*) | Nothing is returned as a reworked model | Checks which change is meant, or has the rework drafted |
 | The agreed reworked model is asked for, or to be passed on, and the team has not agreed it | `pt.not-ready.domain-model-not-agreed` | Nothing passes as the agreed model (guarantee 3) | Puts the drafted rework to the team |
 | The team has not reached consensus on the reworked model | `pt.declined.consensus-not-reached` | The rework stays a draft (guarantees 3 and 4) | Keeps working on it, asks Business Support for coaching, or escalates an unresolved issue (invariant, point 3) |
 | A vote or tie-breaker is offered as the team's agreement | `pt.declined.vote-or-tie-breaker` | No reworked model is agreed by it (guarantee 4) | Returns to seeking consensus |
 | The capability is asked to record the reworked model in the catalog or treat it as approved meaning | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog is changed (guarantee 5) | Takes the agreed model to Catalog stewardship & change control |
 | The capability is asked to decide whether the change stays within the product mandate | `pt.not-permitted.model-rework-decides-no-mandate` (*new*) | Nothing is decided about the mandate (guarantee 5) | Takes the question to the check against the product mandate (Roadmap prioritization, stage 3) |
-| It must be said whether the change is a replacement of the product mandate, and the line is not defined | `pt.undecided.new-product-scope-boundary` | The rework stays as it is | Stops and raises the open question (entry, open question 1) |
-| The caller asks what becomes of a reworked model after the Management Team declines a reserved change | `pt.undecided.declined-scope-change-model` (*new*) | The rework stays as it is; nothing is settled here | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* It must be said whether the change is a replacement of the product mandate, and the line is not defined | `pt.undecided.new-product-scope-boundary` | The rework stays as it is | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The caller asks what becomes of a reworked model after the Management Team declines a reserved change | `pt.undecided.declined-scope-change-model` (*new*) | The rework stays as it is; nothing is settled here | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -103,7 +103,7 @@ Not reported: Change impact tracing (`pt:capability/change-impact-tracing`), als
 - Capability entry: [`../capabilities/scope-change-modeling.md`](../capabilities/scope-change-modeling.md)
 - Specification: [`../specifications/scope-change-modeling.feature`](../specifications/scope-change-modeling.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none.
+- Decisions (domain map "Decisions from review" row, ADR or DDR): steward survey, Product Evolution 2 (`ontologies/product-team/domain-models/decisions-steward-survey.md`); open register pt-078.
 - Cross-domain contracts it relies on: [`product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes`](product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes.md) (owned by Product roadmap & improvement), which carries the confirmed scope change. The `proposed ontology` contract no longer reaches this capability (Product Evolution 2; open register pt-078).
 
 ## Open questions

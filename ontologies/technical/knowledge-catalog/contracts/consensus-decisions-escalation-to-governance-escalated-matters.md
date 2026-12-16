@@ -10,7 +10,7 @@ context_map_link:
   to: mgmt:subdomain/governance
   carries: Any matter the team still cannot agree after Business Support's facilitation, sent to Governance for the Management Team's decision; the decision back
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
-graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
+graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance, tech:capability/escalation-to-management, mgmt:capability/escalated-deadlock-resolution]
 sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
@@ -74,16 +74,16 @@ Business Support tells the Management Team the process history only, never the c
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Escalation (to the Management Team) | Technical Team | The glossary still says "(Governance) for resolution"; the decision is the Management Team's (tech4-041) |
+| Escalation (to the Management Team) | Technical Team | Draft; the decision is the Management Team's (tech4-041) |
 | Steps already taken | Technical Team | Business Support's wording is "process history" |
-| Persistent deadlock | none | P-34: persistent once facilitation has been tried and has ended and the team states it still has no consensus. Not in a Technical glossary |
+| Persistent deadlock | Product Team | Product Team glossary (draft). P-34: persistent once facilitation has been tried and has ended and the team states it still has no consensus |
 
 ## Events
 
 | Direction | Event | Operation | Note |
 | --- | --- | --- | --- |
-| Out | `tech:event/escalation-to-management/matter-escalated` (*Proposed*) | `tech:operation/escalation-to-management/hand-over-escalation` | Any matter other than a hiring decision, which keeps `tech:event/escalation-to-management/hiring-decision-escalated` |
-| Out | `tech:event/escalation-to-management/escalation-withdrawn` (candidate wording) | `tech:operation/escalation-to-management/withdraw-escalation` | tech5-038; Escalated deadlock resolution stops on it, as on the Product Team's (pt4-038) |
+| Out | *Proposed:* `tech:event/escalation-to-management/matter-escalated` (*Proposed*) | `tech:operation/escalation-to-management/hand-over-escalation` | Any matter other than a hiring decision, which keeps `tech:event/escalation-to-management/hiring-decision-escalated` |
+| Out | *Proposed:* `tech:event/escalation-to-management/escalation-withdrawn` (candidate wording) | `tech:operation/escalation-to-management/withdraw-escalation` | tech5-038; Escalated deadlock resolution stops on it, as on the Product Team's (pt4-038) |
 | Back | `mgmt:event/escalated-deadlock-resolution/management-decision-returned` | `mgmt:operation/escalated-deadlock-resolution/hand-over-outcome`, received by `tech:operation/escalation-to-management/record-escalation-outcome` | One event for all three teams; says whether the matter was a hiring decision (input) or not (binding) (tech5-037; id agreed under pt5-042) |
 | Back | `mgmt:event/escalated-deadlock-resolution/escalation-stalled` | received by `tech:operation/escalation-to-management/record-escalation-outcome` | The stalled notice (P-09); id named under mgmt5-006 and pt5-042 |
 | Back | `mgmt:event/escalated-deadlock-resolution/board-answer-returned` | received by `tech:operation/escalation-to-management/record-escalation-outcome` | The board of directors' answer on the Management Team's referral; id named under mgmt5-006 and pt5-042 |
@@ -110,5 +110,5 @@ Business Support tells the Management Team the process history only, never the c
 
 1. *Closed (tech5-037, fifth open register, 11 December 2026):* the return events are `management-decision-returned`, `escalation-stalled` and `board-answer-returned`, emitted by Escalated deadlock resolution (Events).
 2. *Closed (tech5-036):* an escalated matter holds P-35's six items as written (Exposed).
-3. *Closed (tech5-038):* the team withdraws an escalation it settles itself (`withdraw-escalation`, event `escalation-withdrawn`). Management's consuming entry for the Technical event is for `mgmt-strategy-governance`.
+3. *Closed (tech5-038):* the team withdraws an escalation it settles itself (`withdraw-escalation`, event `escalation-withdrawn`). Escalated deadlock resolution consumes it in `record-resolution`, which stops resolution.
 4. *Closed (tech5-035):* one contract per team, with the same content items worded alike.

@@ -21,7 +21,8 @@ sources:
   - mgmt:catalog/policy/profit-sharing-follows-team-membership
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-040, conflict A10)
-  - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-03, K-06)
+  - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-03, K-06, K-15)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-58)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-044, mgmt4-009, C52)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-08)
 ---
@@ -53,7 +54,7 @@ Team budget & profit-share allocation (Technical Team, Team Management) owns wha
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Nothing before it is sent | Payroll asks the team for nothing before the allocation is passed on; its own checks (recorded decision, payroll status, total) are on its side (Bonus payout) | no | never |
-| Whether the allocation was paid | Open: the bonus payout contract leaves the receiver open (`profit-share-allocation`, open question 10) | Open | Open |
+| *Proposed.* Whether the allocation was paid | Open: the bonus payout contract leaves the receiver open (`profit-share-allocation`, open question 10) | Open | Open |
 
 ## Permitted interactions
 
@@ -61,8 +62,8 @@ This is an **agreed message** from the team to the Management Team, by the one r
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Team budget & profit-share allocation (Technical Team); `tech:operation/profit-share-allocation/hand-over-agreed-allocation`, called by the Team budget steward | Pass on the allocation with its stated basis; withdraw or change an allocation it has passed on (open: `mgmt.withdrawn.bonus-allocation-withdrawn`) | Pass on a proposal the team has not agreed and no binding Management Team decision has set; pass on anything while neither exists (guarantee 7 of `profit-share-allocation`); pay anyone or change base pay |
-| Payroll & benefits (Management Team); Bonus payout | Check the recorded decision, payroll status and total, and pay in the normal run with withholding; for a person who left mid-period, pay the part P-08 counts (calendar days as both employed and a member) | Change the team's allocation or its basis; treat a proposal as the allocation |
+| Team budget & profit-share allocation (Technical Team); `tech:operation/profit-share-allocation/hand-over-agreed-allocation`, called by the Team budget steward | Pass on the allocation with its stated basis; *Proposed:* withdraw or change an allocation it has passed on (`mgmt.withdrawn.bonus-allocation-withdrawn`; bonus-payout guarantees 8 and 9: a correction before payment replaces the allocation, after a pay run it is a new record) | Pass on a proposal the team has not agreed and no binding Management Team decision has set; pass on anything while neither exists (guarantee 7 of `profit-share-allocation`); pay anyone or change base pay |
+| Payroll & benefits (Management Team); Bonus payout | Check the recorded decision, payroll status and total (a member of the team during the allocation period, on the payroll record; a leaver is paid pro rata (P-58, K-15)), and pay in the normal run with withholding | Change the team's allocation or its basis; treat a proposal as the allocation |
 
 ## Shared meaning
 
@@ -75,21 +76,21 @@ This is an **agreed message** from the team to the Management Team, by the one r
 
 | Direction | Event | Operation | Note |
 | --- | --- | --- | --- |
-| Out | `tech:event/profit-share-allocation/bonus-allocations-agreed` | `tech:operation/profit-share-allocation/hand-over-agreed-allocation` | The id named in `bonus-payout.md` open question 7. Bonus payout's `consumes` entry is for `mgmt-human-resources` to add |
+| Out | `tech:event/profit-share-allocation/bonus-allocations-agreed` | `tech:operation/profit-share-allocation/hand-over-agreed-allocation` | The id named in `bonus-payout.md` open question 7. Bonus payout's `record-bonus-allocations` consumes it (fifth open register, mgmt5-072) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The allocation is to be passed on and the team has not agreed it and no binding Management Team decision exists | `tech.not-ready.profit-share-allocation-not-agreed` | Nothing; nothing is passed on |
-| The team withdraws or changes an allocation it has passed on | `mgmt.withdrawn.bonus-allocation-withdrawn` | As the bonus payout contract says |
+| *Proposed.* The team withdraws or changes an allocation it has passed on | `mgmt.withdrawn.bonus-allocation-withdrawn` | As the bonus payout contract says |
 
 ## Links
 
 - Capability contracts on each side: [`profit-share-allocation.md`](profit-share-allocation.md); Management Team side: [`bonus-payout`](../../../management/knowledge-catalog/contracts/bonus-payout.md).
 - Specifications: [`../specifications/profit-share-allocation.feature`](../specifications/profit-share-allocation.feature)
 - Rules: [`profit-sharing-follows-team-membership`](../../../management/knowledge-catalog/policies/profit-sharing-follows-team-membership.md)
-- Decisions: Management steward survey, Human Resources 13 (one route); third open register, tech3-040 and conflict A10 (the row); The Board, K-03 and K-06 (the Management Team's binding decision on an allocation); fourth open register, tech4-044 and mgmt4-009 (the basis and this contract), P-08 (a leaver's part).
+- Decisions: Management steward survey, Human Resources 13 (one route); third open register, tech3-040 and conflict A10 (the row); The Board, K-03 and K-06 (the Management Team's binding decision on an allocation); fourth open register, tech4-044 and mgmt4-009 (the basis and this contract); P-58 and K-15 (a leaver is paid pro rata).
 
 ## Open questions
 

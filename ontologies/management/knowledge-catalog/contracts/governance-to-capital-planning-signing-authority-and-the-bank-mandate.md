@@ -24,12 +24,13 @@ sources:
   - mgmt:catalog/contract/signing-authority-register
   - mgmt:catalog/contract/credit-facility-management
   - mgmt:catalog/contract/cash-flow-and-treasury-management
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, Strategy & Governance 8)
 ---
 
 # Signing authority and the bank mandate: cross-domain contract
 
-Governance makes known to Capital planning the signing authority and the bank mandate it records, so that Capital planning operates the bank controls under that authority and under no other. It promises nothing about how the bank controls are run.
+The signing authority and the bank mandate recorded in Governance are made known to Capital planning, so that the bank controls are operated in Capital planning under that authority and under no other. It promises nothing about how the bank controls are run.
 
 ## Context-map link realized
 
@@ -43,7 +44,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the signing authority and the bank mandate. Capital planning (Finance & Investor Relations domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/signing-authority-register` (graph edge to Capital planning, "operation of the bank controls under that authority"). Receiving capabilities: `mgmt:capability/treasury-controls-administration` (graph edge to Governance, "the list of who may sign for the company and the bank mandate the controls operate under"; no catalog entry yet) and `mgmt:capability/credit-facility-management` (its contract's precondition 1). The event `signing-authority-changed` is consumed by `mgmt:operation/treasury-controls-administration/propose-control-change`, not by `capital-allocation` (Q-050, second confirmation cycle).
+Source capability: `mgmt:capability/signing-authority-register` (graph edge to Capital planning, "operation of the bank controls under that authority"). Receiving capabilities: `mgmt:capability/treasury-controls-administration` (graph edge to Governance, "the list of who may sign for the company and the bank mandate the controls operate under") and `mgmt:capability/credit-facility-management` (its contract's precondition 1). The event `signing-authority-changed` is consumed by `mgmt:operation/treasury-controls-administration/propose-control-change`, not by `capital-allocation` (Q-050, second confirmation cycle).
 
 ## Exposed
 
@@ -60,7 +61,7 @@ A proposed change is never exposed as the authority (signing authority register 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Capital planning on this link | Open (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Capital planning on this link | Open (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -77,22 +78,22 @@ Kind of interface: an agreed message between two domains of one team, and a chec
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Signing authority | none | Used in the context-map row; in no glossary. Proposed term in the run notes |
-| Bank mandate | none | Used in the domain map and the context-map row; defined in no source (open question 1) |
-| Bank controls | none | Domain map wording for what Capital planning operates; in no glossary |
+| Signing authority | Management | For which kinds of matter and up to what amount is not recorded |
+| Bank mandate | Management | What it holds is defined in no source (open question 1) |
+| Bank controls | Management | Domain map wording for what Capital planning operates; not defined further |
 | Credit facility | Management | Counts as in place only when signed under the authority Governance records |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The authority is asked for and nothing records who may sign for that kind of matter | `mgmt.undecided.signing-authority-not-defined` | Stops and raises the open question with Governance; no bank control is operated on an assumed authority |
+| *Proposed.* The authority is asked for and nothing records who may sign for that kind of matter | `mgmt.undecided.signing-authority-not-defined` | Stops and raises the open question with Governance; no bank control is operated on an assumed authority |
 | A bank control is asked of Governance | `mgmt.not-permitted.bank-control-outside-capital-planning` | Takes it to Capital planning |
-| A change of authority has not been approved when Capital planning is to act on it | `mgmt.not-ready.signing-authority-change-not-approved` | Waits for the change to be in the list; acts on the authority as recorded meanwhile. Open: whether that holds for a removal |
+| A change of authority has not been approved when Capital planning is to act on it | `mgmt.not-ready.signing-authority-change-not-approved` | Waits for the change to be in the list; acts on the authority as recorded meanwhile. A removal when a person with authority leaves takes effect at once, on the signal, without waiting for an approval (Strategy & Governance 8) |
 
 ## Links
 
-- Capability contracts on each side: Governance: [`signing-authority-register`](signing-authority-register.md). Capital planning: [`credit-facility-management`](credit-facility-management.md), [`cash-flow-and-treasury-management`](cash-flow-and-treasury-management.md); `mgmt:capability/treasury-controls-administration` has no contract yet (Finance & Investor Relations).
+- Capability contracts on each side: Governance: [`signing-authority-register`](signing-authority-register.md). Capital planning: [`credit-facility-management`](credit-facility-management.md), [`cash-flow-and-treasury-management`](cash-flow-and-treasury-management.md), [`treasury-controls-administration`](treasury-controls-administration.md).
 - Specifications: [`../specifications/signing-authority-register.feature`](../specifications/signing-authority-register.feature)
 - Rules: [`../policies/signing-authority-kept-in-governance.md`](../policies/signing-authority-kept-in-governance.md)
 - Decisions: Management domain map, Decisions from review, "Who keeps the corporation's own records and the list of who may bind it (directors and officers, minutes and resolutions, registered agent and official mail, signatories and the bank mandate)?"
@@ -103,5 +104,5 @@ Kind of interface: an agreed message between two domains of one team, and a chec
 2. Whether Governance needs anything back from Capital planning (for example that the bank has put a change into effect, so that "revoked authority can no longer be used" can be known in Governance). Nothing records it.
 3. Who tells the bank of a change. The banks connect to Capital planning as an external party; the row does not say that Governance deals with a bank.
 4. Whether the anti-corruption layer in Finance applies to this link: section 2 describes the pattern through the investment case only.
-5. Whether a removal of authority takes effect for the bank controls before it is approved (signing authority register entry, open question 4).
-6. Payables and Payroll & benefits release payments under the bank controls (graph edges of treasury controls administration); whether they receive the authority from Capital planning or check it with Governance is not recorded.
+5. *Settled* (Strategy & Governance 8): a removal when a person with authority leaves takes effect at once, on the signal. The signal still has no context-map row (signing authority register entry, open question 5).
+6. Runs, a payroll's approved funding included, are released in Treasury controls administration and Payables pays from them (Finance & Investor Relations 4; Human Resources 14; R-13, K-10). Whether Payables reads the authority from Capital planning or checks it with Governance is not recorded.

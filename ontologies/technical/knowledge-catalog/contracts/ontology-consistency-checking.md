@@ -35,10 +35,10 @@ Promises every Product Team tooling it runs itself to check its own ontology for
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The ontology to check | The product ontology's layers named for the check: knowledge graph, knowledge catalog, contracts and the RAG manifest | Catalog stewardship & change control, Product Team; the Catalog steward (`pt:role/catalog-steward`) runs the check | no. Open: whether RAG documents with attributed practitioner evidence are read (entry, open question 6) | always |
+| The ontology to check | The product ontology's layers named for the check: knowledge graph, knowledge catalog, contracts and the RAG manifest | Catalog stewardship & change control, Product Team; the Catalog steward (`pt:role/catalog-steward`) runs the check | no. *Proposed:* Open: whether RAG documents with attributed practitioner evidence are read (entry, open question 6) | always |
 | A release of the consistency checks | The checks a team runs, with what each tests | Ontology quality & validation tooling (this capability; cross-domain contract) | no | always |
-| The quality criteria | What the ontology engineering method requires a consistent ontology to satisfy | Ontology engineering methods, same domain (row "quality criteria"); Ontology methodologist (`tech:role/ontology-methodologist`), contributing role. Open: none is written (entry, open question 1) | no | for a release; Open |
-| The product graph's node and edge types | The types a product graph may use | Open: not agreed (entry, open question 5) | no | for schema faults in a product graph; Open |
+| *Proposed.* The quality criteria | What the ontology engineering method requires a consistent ontology to satisfy | Ontology engineering methods, same domain (row "quality criteria"); Ontology methodologist (`tech:role/ontology-methodologist`), contributing role. Open: none is written (entry, open question 1) | no | for a release; Open |
+| *Proposed.* The product graph's node and edge types | The types a product graph may use | Open: not agreed (entry, open question 5) | no | for schema faults in a product graph; Open |
 
 ## Outputs
 
@@ -53,15 +53,15 @@ No output goes to the Technical Team unless the team chooses to share its report
 
 1. For a team to run the checks: a release of the consistency checks has been made available to Product Teams (scenario "The consistency checks are tooling the Product Team runs itself", Given).
 2. For a check: the ontology to check is named and its layers can be read (scenario "A broken reference is found by rule and reported where it is", When).
-3. For a release to be made available: the checks test the quality criteria from Ontology engineering methods (Technical context map, section 1, "Quality checks test what the method requires"). Open: no criteria are written; until they are, a check of something no criterion covers stops on `tech.undecided.consistency-criteria-not-defined` (entry, open question 1).
-4. For a schema fault in a product graph to be found: the node and edge types of product graphs are agreed. Open (entry, open question 5).
-5. For a release to be made available: the checks have been validated on more than one ontology (`tech:journey/ontology-quality-tool-release`, stage 3, "Validation on more than one ontology", candidate; as for coverage tooling, `tech:catalog/contract/ontology-coverage-measurement`, precondition 4).
+3. *Proposed.* For a release to be made available: the checks test the quality criteria from Ontology engineering methods (Technical context map, section 1, "Quality checks test what the method requires"). Open: no criteria are written; until they are, a check of something no criterion covers stops on `tech.undecided.consistency-criteria-not-defined` (entry, open question 1).
+4. *Proposed.* For a schema fault in a product graph to be found: the node and edge types of product graphs are agreed. Open (entry, open question 5).
+5. For a release to be made available: the checks have been validated on more than one ontology (`tech:journey/ontology-quality-tool-release`, stage 3, "Validation on more than one ontology"; as for coverage tooling, `tech:catalog/contract/ontology-coverage-measurement`, precondition 4).
 6. For the check after a product's technology transfer: the transfer has been released (Knowledge Engineering 12).
 
 ## Guarantees
 
 1. Each broken reference and schema fault the checks find by rule is in the consistency report as a finding, with where it is ("A broken reference is found by rule and reported where it is"; graph mode reason).
-2. A contradiction an AI agent flags is shown as a flag for the Catalog steward to judge, never as a finding or a decision of meaning; neither entry is changed or shown as wrong because of it ("A contradiction an AI agent flags is not a decision of meaning"; guidelines, rule 5). Rests on the graph's candidate secondary mode.
+2. A contradiction an AI agent flags is shown as a flag for the Catalog steward to judge, never as a finding or a decision of meaning; neither entry is changed or shown as wrong because of it ("A contradiction an AI agent flags is not a decision of meaning"; guidelines, rule 5).
 3. Checking changes nothing in the ontology it checks ("A broken reference ...", second Then; guidelines, rule 3; guide 3).
 4. The report approves, stops and requires nothing of the team; what is corrected, and when, is decided in the team's own catalog change control ("A consistency report approves, stops and requires nothing of the team"; context-map design rules; Technical context map, section 2, open host service).
 5. The checks are tooling the Product Team runs on its own ontology, by its own choice; the Technical Team runs nothing in production and holds no copy of a team's ontology ("The consistency checks are tooling the Product Team runs itself"; guide 6; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
@@ -77,17 +77,17 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A team asks to run the checks, or to read what they test, and no release has been made available | `tech.not-ready.consistency-checks-not-published` | Nothing is checked | Waits for, or asks the Ontology quality toolsmith for, a release |
-| A release is to be made available and the checks have not been validated on more than one ontology | `tech.not-ready.consistency-checks-not-validated` | Nothing is made available (guarantee 5) | Asks Cross-context validation to validate them |
-| The ontology to check is not named, or what is named is not found | `tech.not-found.ontology-to-check-not-found` | Nothing is checked | Names the ontology and its layers |
-| A layer of the ontology cannot be read | `tech.provider-unavailable.ontology-layer-not-readable` | No report is given as complete; nothing is shown as consistent on a guess | Restores access to the layer and checks again |
+| *Proposed.* A team asks to run the checks, or to read what they test, and no release has been made available | `tech.not-ready.consistency-checks-not-published` | Nothing is checked | Waits for, or asks the Ontology quality toolsmith for, a release |
+| *Proposed.* A release is to be made available and the checks have not been validated on more than one ontology | `tech.not-ready.consistency-checks-not-validated` | Nothing is made available (guarantee 5) | Asks Cross-context validation to validate them |
+| *Proposed.* The ontology to check is not named, or what is named is not found | `tech.not-found.ontology-to-check-not-found` | Nothing is checked | Names the ontology and its layers |
+| *Proposed.* A layer of the ontology cannot be read | `tech.provider-unavailable.ontology-layer-not-readable` | No report is given as complete; nothing is shown as consistent on a guess | Restores access to the layer and checks again |
 | The check is asked to correct an entry, decide what a flag means, approve or stop a team's change, require a correction, or show a rule as right | `tech.declined.outside-ontology-consistency-checking` | Nothing is corrected, decided, approved, stopped, required or shown as right (guarantees 2 to 4 and 6) | Corrects in the team's catalog change control; the Catalog steward judges a flag; the rule correctness review method for whether a rule is right |
-| A check is asked to test something no quality criterion covers, or a release to be made with no criteria set | `tech.undecided.consistency-criteria-not-defined` | Nothing is reported as a finding on an assumed criterion | Stops and raises the open question (entry, open question 1) |
-| A schema fault is to be found in a product graph and the node and edge types for product graphs are not agreed | `tech.undecided.product-graph-schema-not-agreed` | No schema fault is reported on assumed types; broken references are still reported | Stops and raises the open question (entry, open question 5) |
-| An AI agent is to flag contradictions with no person present and no limits are set, or the case lies outside them | `tech.undecided.contradiction-flagging-limits-not-set` | No flag is raised unattended outside set limits; findings by rule still stand | Stops and raises the open question (entry, open question 4); a person may run the flagging |
+| *Proposed.* A check is asked to test something no quality criterion covers, or a release to be made with no criteria set | `tech.undecided.consistency-criteria-not-defined` | Nothing is reported as a finding on an assumed criterion | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A schema fault is to be found in a product graph and the node and edge types for product graphs are not agreed | `tech.undecided.product-graph-schema-not-agreed` | No schema fault is reported on assumed types; broken references are still reported | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* An AI agent is to flag contradictions with no person present and no limits are set, or the case lies outside them | `tech.undecided.contradiction-flagging-limits-not-set` | No flag is raised unattended outside set limits; findings by rule still stand | Stops and raises the open question (entry, open question 4); a person may run the flagging |
 | A team's report or results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-consistency-checking` | Nothing crosses; the report stays with the team (guarantee 7) | The team shares it on "ontology validation tooling" if it chooses |
 | The check after a technology transfer is to run before the transfer has been released | `tech.declined.outside-ontology-consistency-checking` | Nothing is checked as the transfer's result (precondition 6) | Waits for the transfer to be released |
-| Check results are to be passed to Technology portability & migration methods (Portability pattern capture, Technology transfer support) | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* Check results are to be passed to Technology portability & migration methods (Portability pattern capture, Technology transfer support) | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 3) |
 | The report of a trial or pattern on a sample application, which has no product catalog, is to be read or given as showing that the ontology was preserved by a transfer | `tech.not-ready.ontology-check-missing` (existing; open register 2, tech2-010) | The report shows consistency only; the result is marked "ontology check missing" and nothing is shown as preserved | Has the check run against a product's catalog and graph where one exists (Experimentation & Innovation 9) |
 
 ## Rules enforced
@@ -126,4 +126,3 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 4. Limits of unattended flagging (entry, open question 4).
 5. Product graph node and edge types (entry, open question 5): precondition 4.
 6. What the checks read, and whether any of it is personal data (entry, open question 6).
-7. Guarantee 2 rests on the graph's candidate secondary mode; guarantees 4 to 6 on the draft domain and context maps, the guidelines and a draft catalog rule; none is ratified.

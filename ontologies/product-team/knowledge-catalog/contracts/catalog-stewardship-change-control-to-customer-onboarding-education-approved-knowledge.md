@@ -34,13 +34,13 @@ Catalog stewardship & change control (Product Team, Product Ontology) owns the m
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The published language | The approved catalog, as the product's language | no | When an entry is approved and its version recorded (`pt:catalog/contract/approved-knowledge-publishing`, preconditions 1 and 2, guarantee 1) |
-| That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
+| *Proposed.* That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The map shows nothing flowing this way | no | Open |
+| *Proposed.* Open | The map shows nothing flowing this way | no | Open |
 
 ## Permitted interactions
 
@@ -55,14 +55,14 @@ A **published language**, as the context map names the pattern.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Approved catalog | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
-| Published language | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+| Approved catalog | Product Team | Product Team glossary |
+| Published language | Product Team | Product Team glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; writes nothing as the product's behaviour on unapproved material |
+| *Proposed.* A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; writes nothing as the product's behaviour on unapproved material |
 | An entry has not been approved | `pt.not-ready.entry-not-approved-for-publishing` | Waits; the entry is evidence or a proposal |
 
 ## Links
@@ -74,6 +74,6 @@ A **published language**, as the context map names the pattern.
 
 ## Open questions
 
-1. What becomes of guides, help content and training already written from an entry that is later corrected or retired. Catalog error correction (`pt:capability/catalog-error-correction`) names "correction of help content written from the wrong entry"; that capability has no catalog entry yet.
+1. What becomes of guides, help content and training already written from an entry that is later corrected or retired. Catalog error correction (`pt:capability/catalog-error-correction`) names "correction of help content written from the wrong entry"; its entry is [`catalog-error-correction`](../capabilities/catalog-error-correction.md). On the Customer onboarding & education side, Help content currency finds content a change reaches and brings it in step (Product Ontology 14). What is still open for corrected or retired entries is not recorded.
 2. How Customer onboarding & education reports a meaning it finds wrong or missing; no row runs back to Catalog stewardship & change control.
 3. Guides and help content reach customers. Whether that needs an explicit publication decision under guidelines rule 15 is not recorded.

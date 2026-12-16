@@ -11,6 +11,7 @@ sources:
   - mgmt:catalog/capability/conditions-of-employment-publication
   - mgmt:catalog/specification/conditions-of-employment-publication
   - mgmt:catalog/policy/hire-approval-on-published-conditions
+  - mgmt:catalog/policy/hiring-within-corporate-procedures
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
@@ -20,7 +21,7 @@ sources:
 
 # Conditions of employment publication: capability contract
 
-Promises the teams and new-hire intake one published set of conditions of employment, each with its source, and that nothing outside it can be used to decline a hire. The capability is a proposal (`basis: proposal`), not agreed. It publishes; it does not decide a hire.
+Promises the teams and new-hire intake one published set of conditions of employment, each with its source, and that nothing outside it can be used to decline a hire. It publishes; it does not decide a hire.
 
 ## Inputs
 
@@ -41,14 +42,14 @@ Promises the teams and new-hire intake one published set of conditions of employ
 
 1. A source calls for a condition or changes one: an insurer, the risk position or a law (entry, "Starts when"; decision "How do insurers' requirements reach the published conditions of employment?").
 2. An insurer's requirement has come through Enterprise risk, never directly (same decision); it is passed on by Insurance programme management (Risk & Compliance 3).
-3. Open: which role approves a condition (entry, open question 9).
+3. *Proposed.* Open: which role approves a condition (entry, open question 9).
 
 ## Guarantees
 
 1. The published conditions reach a team with the hiring procedures ("The published conditions reach the teams with the hiring procedures").
 2. A requirement that is not published is not tested at intake and no hire is declined on it ("Only a published condition can be tested at intake").
 3. Publishing a condition never moves the choice of person from the team ("Publishing a condition does not move the choice of person").
-4. A condition names no person and holds no result of a check: it is a rule, and personal data never appears in it.
+4. *Proposed.* A condition names no person and holds no result of a check: it is a rule, and personal data never appears in it.
 5. Compliance's obligations register is the single source for any condition required by law: this capability publishes such a condition citing its register entry (`mgmt:capability/obligations-register-publication`) without restating the legal text; a condition Durion sets itself is published here alone (open register mgmt-089).
 6. No hire is approved until the conditions of employment are published; conditions the law requires, such as eligibility verification, apply in any case (third open register, mgmt3-064 option A; Human Resources 6 and mgmt-094 rest on it).
 
@@ -56,9 +57,9 @@ Promises the teams and new-hire intake one published set of conditions of employ
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The list of conditions is not defined yet | `mgmt.undecided.conditions-not-defined` | No hire is declined on a requirement that is not published (guarantee 2), and no hire is approved while no condition is published (guarantee 6; mgmt3-064 option A) | Stops and raises the open question (entry, open question 1) |
-| A condition changes while a hire is between selection and approval | `mgmt.undecided.condition-changed-mid-hire` | Open | Stops and raises the open question |
-| A condition applies only in some places or to some roles | `mgmt.undecided.condition-scope` | Open. The US states involved are not listed; Canada to follow | Stops and raises the open question |
+| *Proposed.* The list of conditions is not defined yet | `mgmt.undecided.conditions-not-defined` | No hire is declined on a requirement that is not published (guarantee 2), and no hire is approved while no condition is published (guarantee 6; mgmt3-064 option A) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A condition changes while a hire is between selection and approval | `mgmt.undecided.condition-changed-mid-hire` | Open | Stops and raises the open question |
+| *Proposed.* A condition applies only in some places or to some roles | `mgmt.undecided.condition-scope` | Open. The US states involved are not listed; Canada to follow | Stops and raises the open question |
 
 ## Rules enforced
 
@@ -81,8 +82,8 @@ Promises the teams and new-hire intake one published set of conditions of employ
 - Capability entry: [`../capabilities/conditions-of-employment-publication.md`](../capabilities/conditions-of-employment-publication.md)
 - Specification: [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md)
-- Decisions: Management domain map, Decisions from review (4 December 2026), "Does new-hire intake approve the hire a team has selected?" and "How do insurers' requirements reach the published conditions of employment?"
-- Cross-domain contracts it relies on: `mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required` (expected id; written by the Risk & Compliance agent); [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md). No contract is written for the Compliance to Talent acquisition row ("Employment rules").
+- Decisions: Management domain map, Decisions from review (4 December 2026), "Does new-hire intake approve the hire a team has selected?" and "How do insurers' requirements reach the published conditions of employment?"; steward survey Risk & Compliance 3; open register mgmt-089 and mgmt-093; second confirmation cycle Q-031 (C-06); third open register mgmt3-027 and mgmt3-064.
+- Cross-domain contracts it relies on: [`enterprise-risk-to-talent-acquisition-conditions-required`](enterprise-risk-to-talent-acquisition-conditions-required.md); [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md). No contract is written for the Compliance to Talent acquisition row ("Employment rules").
 
 ## Open questions
 

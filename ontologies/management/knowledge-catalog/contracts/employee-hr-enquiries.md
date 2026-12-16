@@ -34,7 +34,7 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 | The employee's pay, benefits, time and leave records | Records about the employee | Payroll & benefits; held there | yes | when the answer rests on them |
 | The employee's employment agreement | A fact about the employee's agreement | Employment & separation; held there | yes | when the question is about the agreement |
 | The published rules | Published roles and base pay rates; published obligations; the benefit and well-being programmes that run | Talent acquisition; Compliance; Organizational well-being | no | when the answer rests on them |
-| The limits the AI agent answers within | Open: none is recorded (entry, open question 2) | Open | no | Open |
+| *Proposed.* The limits the AI agent answers within | Open: none is recorded (entry, open question 2) | Open | no | Open |
 
 ## Outputs
 
@@ -43,8 +43,8 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 | The answer | An answer to the employee's question, resting on records and published rules | The employee | yes |
 | The enquiry, passed to a person | A question that is sensitive, disputed or not answered by records and published rules. Open: which role (entry, open question 4) | Payroll and benefits administrator; Employment and separation officer for a question on the employment agreement; Well-being and safety coordinator for a question on benefits and well-being programmes | yes |
 | The complaint, passed on | A complaint about conduct or pay that arrived as an enquiry | Complaint intake (Employment & separation); Employee relations investigator | yes |
-| The notice, passed on | A notice of a long absence, or of a move, that arrived as an enquiry. Open: what it must hold (entry, open question 5) | Leave administration (Payroll & benefits); Employee record keeping (Employment & separation) | yes |
-| The record of the enquiry | That a question was asked and how it ended. Open: whether and how long it is kept (entry, open question 8) | Payroll & benefits; held there | yes |
+| The notice, passed on | A notice of a long absence, *Proposed:* or of a move, that arrived as an enquiry. Open: what it must hold (entry, open question 5) | Leave administration (Payroll & benefits); *Proposed:* Employee record keeping (Employment & separation) | yes |
+| *Proposed.* The record of the enquiry | That a question was asked and how it ended. Open: whether and how long it is kept (entry, open question 8) | Payroll & benefits; held there | yes |
 
 ## Preconditions
 
@@ -54,7 +54,7 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 ## Guarantees
 
 1. An answer rests only on the employee's records and the published rules; nothing is stated that neither holds ("An employee's question is answered from records and published rules"; "A question that records and published rules do not answer goes to a person").
-2. A question that is sensitive or disputed, or that records and published rules do not answer, is passed to a person in Human Resources; the AI agent does not settle it ("A sensitive or disputed question goes to a person"; graph, mode reason).
+2. A question that is sensitive or disputed, *Proposed:* or that records and published rules do not answer, is passed to a person in Human Resources; the AI agent does not settle it ("A sensitive or disputed question goes to a person"; graph, mode reason).
 3. An enquiry that is a complaint about conduct or pay is passed to complaint intake in Employment & separation and is not investigated or decided here ("An enquiry that is really a complaint is passed on"; Decisions from review, employee relations).
 4. Answering changes no pay, leave, benefit or employment agreement. A notice that arrives as an enquiry is passed to the capability that records it; the enquiry administers no leave and plans no cover ("An employee's question is answered from records and published rules"; "Notice of a long absence that arrives as an enquiry is passed to leave administration").
 5. The question and the answer are not passed to a team or to another domain on this contract (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario).
@@ -65,15 +65,15 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No employment record is open for the person asking | `mgmt.not-found.employee-record-not-opened` (existing) | No answer about a person's records is given | Open: who else may ask (entry, open question 3) |
-| The answer depends on where the person works and the record does not state it | `mgmt.not-ready.work-location-not-recorded` (existing) | No place is assumed; the question is passed to a person (guarantee 2) | Has the work location recorded |
-| Neither the employee's records nor the published rules hold the answer | `mgmt.not-found.no-record-or-published-rule-for-enquiry` | No answer is made up (guarantee 1); the question is passed to a person | The person answers, or has the rule or record supplied |
+| *Proposed.* The answer depends on where the person works and the record does not state it | `mgmt.not-ready.work-location-not-recorded` (existing) | No place is assumed; the question is passed to a person (guarantee 2) | Has the work location recorded |
+| *Proposed.* Neither the employee's records nor the published rules hold the answer | `mgmt.not-found.no-record-or-published-rule-for-enquiry` | No answer is made up (guarantee 1); the question is passed to a person | The person answers, or has the rule or record supplied |
 | The enquiry is a complaint about conduct or pay | `mgmt.not-permitted.complaint-handled-as-enquiry` | The complaint is not answered, investigated or decided here; it is passed to complaint intake (guarantee 3) | Follows the complaint in Employment & separation |
-| Whether a question counts as sensitive or disputed is asked | `mgmt.undecided.sensitive-or-disputed-enquiry-not-defined` | The question is passed to a person | Stops and raises the open question (entry, open question 1) |
-| The limits the AI agent answers within are needed and none is recorded | `mgmt.undecided.enquiry-answer-limits-not-set` | Nothing is answered without a person beyond what records and published rules state | Stops and raises the open question (entry, open question 2) |
-| The question is about another person, or comes from someone who is not the employee concerned | `mgmt.undecided.enquiry-not-from-the-employee-concerned` | Nothing about a person is given | Stops and raises the open question (entry, open question 3) |
-| The enquiry is a privacy request | `mgmt.undecided.privacy-request-in-enquiry` | The request is not decided here | Stops and raises the open question (entry, open question 6) |
-| No enquiry is recorded for what is asked | `mgmt.not-found.enquiry-not-recorded` | Nothing is returned | Checks the enquiry asked for |
-| A notice of a long absence arrives and what the notice must hold is asked | `mgmt.undecided.long-absence-not-defined` (existing) | The notice is passed on as given; no length is assumed | See the leave administration contract |
+| *Proposed.* Whether a question counts as sensitive or disputed is asked | `mgmt.undecided.sensitive-or-disputed-enquiry-not-defined` | The question is passed to a person | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The limits the AI agent answers within are needed and none is recorded | `mgmt.undecided.enquiry-answer-limits-not-set` | Nothing is answered without a person beyond what records and published rules state | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The question is about another person, or comes from someone who is not the employee concerned | `mgmt.undecided.enquiry-not-from-the-employee-concerned` | Nothing about a person is given | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The enquiry is a privacy request | `mgmt.undecided.privacy-request-in-enquiry` | The request is not decided here | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* No enquiry is recorded for what is asked | `mgmt.not-found.enquiry-not-recorded` | Nothing is returned | Checks the enquiry asked for |
+| *Proposed.* A notice of a long absence arrives and what the notice must hold is asked | `mgmt.undecided.long-absence-not-defined` (existing) | The notice is passed on as given; no length is assumed | See the leave administration contract |
 
 ## Rules enforced
 
@@ -96,7 +96,7 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 - Capability entry: [`../capabilities/employee-hr-enquiries.md`](../capabilities/employee-hr-enquiries.md)
 - Specification: [`../specifications/employee-hr-enquiries.feature`](../specifications/employee-hr-enquiries.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: Management domain map, Decisions from review: "Who owns employee relations ...?", "Where does a team member's long absence sit?"
+- Decisions: steward survey Human Resources 16. Management domain map, Decisions from review: "Who owns employee relations ...?", "Where does a team member's long absence sit?"
 - Cross-domain contracts it relies on: none exists and none is needed inside the journey; every hand-over stays in Human Resources. No context-map row carries a privacy request to Business Support's Privacy & data protection.
 
 ## Open questions
@@ -106,4 +106,3 @@ Promises an employee who asks about their pay, benefits, leave or employment an 
 3. Who may ask, and about whom (entry, open question 3). Precondition 1 is written for the employee concerned only.
 4. Which role a question goes to (entry, open question 4): the Outputs table names roles by subject, from the graph's contributing edges.
 5. Whether the notice of a long absence must come through an enquiry; leave administration's contract leaves the source of that notice open as well.
-6. Complaint intake has no contract yet; the `triggers` edge is reported from this side only.

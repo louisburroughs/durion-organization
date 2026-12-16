@@ -52,8 +52,8 @@ Vendor management advice (Business Support Team, Procurement Advisory) owns the 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Supplier-risk guidance | Advice on the supplier risk of a vendor the team contracts with itself, approved by the Vendor relationship advisor before the team receives it (`vendor-dependency-advice` contract, guarantees 2 and 9) | no. Whether a vendor can be one person is not recorded (Open question 4) | When the team has asked and stated which vendor it asks about (`vendor-dependency-advice` contract, preconditions 1 and 2) |
-| Supplier-risk checklist | A checklist the team may use to make its own supplier-risk result (`vendor-dependency-advice` contract, guarantee 9) | no | Open: whether it is published for self-service or given with each request is not recorded (Open question 3) |
+| Supplier-risk guidance | Advice on the supplier risk of a vendor the team contracts with itself, *Proposed:* approved by the Vendor relationship advisor before the team receives it (`vendor-dependency-advice` contract, guarantees 2 and 9) | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 4) | When the team has asked and stated which vendor it asks about (`vendor-dependency-advice` contract, preconditions 1 and 2) |
+| Supplier-risk checklist | A checklist the team may use to make its own supplier-risk result (`vendor-dependency-advice` contract, guarantee 9) | no | *Proposed:* Open: whether it is published for self-service or given with each request is not recorded (Open question 3) |
 | The security part of the guidance | An explanation of the published vendor security requirements that apply to the vendor, which evidence they ask for, and, once Security policy & risk has signed off a check result, an explanation of it (`vendor-security-requirements-guidance` contract, guarantees 1, 3 and 4). The check itself, the vendor's evidence and the signed-off result travel on the two-way row Purchasing & outside services to Security policy & risk, not on this row (second confirmation cycle, Q-100 option (a); C-27 A) | no (subject to that contract's open question on a vendor's evidence) | An explanation when asked; a result is explained only once signed off in Security policy & risk |
 
 ## Required
@@ -62,7 +62,7 @@ Vendor management advice (Business Support Team, Procurement Advisory) owns the 
 | --- | --- | --- | --- |
 | A request for the guidance | That the team wants it | no | Only when the team wants the guidance; nothing requires a team to ask |
 | The vendor and the contract | Which team vendor it is, as the team states it | no (subject to Open question 4) | Always, for the guidance |
-| That the vendor is the team's own | That the vendor is not one every product depends on, whose supplier risk sits in Procurement (Management Team) | no | Always. How it is known is open (`vendor-dependency-advice` contract, open question 5) |
+| That the vendor is the team's own | That the vendor is not one every product depends on, whose supplier risk sits in Procurement (Management Team) | no | Always. *Proposed:* How it is known is open (`vendor-dependency-advice` contract, open question 5) |
 
 ## Permitted interactions
 
@@ -79,9 +79,9 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 | --- | --- | --- |
 | Advice (as opposed to approval) | bss | Governs both sides |
 | Delegated limits | mgmt | The values are not yet defined |
-| Supplier-risk guidance | none | Not in a glossary; named by the decision (bss-022). Proposed for the steward's glossary pass |
+| *Proposed.* Supplier-risk guidance | none | Not in a glossary; named by the decision (bss-022). Proposed for the steward's glossary pass |
 | Shared vendor | mgmt | A vendor every product depends on; its supplier risk sits in Procurement and is not on this row |
-| Vendor dependency | bss | The team vendor the guidance is about |
+| *Proposed.* Vendor dependency | bss | The team vendor the guidance is about |
 
 ## Error behaviour
 
@@ -91,10 +91,10 @@ All codes are existing (Business Support `errors.md`).
 | --- | --- | --- |
 | The team asks without stating which vendor it asks about | `bss.not-ready.vendor-dependency-not-stated` | States it, then asks again |
 | The vendor is one every product depends on | `bss.not-permitted.shared-vendor-dependency-stays-with-procurement` | Its supplier risk is in Procurement (Management Team); the team asks there |
-| The guidance is looked for before the Vendor relationship advisor has approved it | `bss.not-ready.vendor-dependency-advice-not-approved` | Waits |
+| *Proposed.* The guidance is looked for before the Vendor relationship advisor has approved it | `bss.not-ready.vendor-dependency-advice-not-approved` | Waits |
 | The team asks Business Support to make, approve or refuse its supplier-risk result or its choice | `bss.declined.dependency-preparation-stays-with-team` | The team makes and keeps its own result, within its limits |
 | A security check result is to be explained before Security policy & risk has signed it off | `bss.not-ready.vendor-check-result-not-approved` | Waits for the sign-off in Security policy & risk |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Raises the open question |
+| *Proposed.* The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Raises the open question |
 
 ## Links
 
@@ -108,4 +108,4 @@ All codes are existing (Business Support `errors.md`).
 1. The row carries supplier-risk guidance and the checklist only. Whether the other advice of Vendor management advice (vendor selection guidance, vendor performance review guidance, renewal and exit advice) moves to this row or stays on "sourcing and vendor advice" is not decided; each of those entries keeps the question. Needs agreement from `pt-finance`.
 2. Both maps show the row as one-way, out to the team; the team's request travels the other way, as on "sourcing and vendor advice".
 3. Where the supplier-risk checklist is published, and what it holds, is not recorded (the Procurement guidance curator keeps a checklist for self-service use, graph).
-4. Whether a vendor can be an individual; if so, what crosses may be personal data.
+4. Partly settled: a vendor may be one person, a sole trader, recorded by trading name only (C-02, bss5-061). Still open, for Privacy & data protection: whether a trading-name-only record makes what crosses personal data.

@@ -17,8 +17,8 @@ graph_nodes:
   - mgmt:subdomain/shared-services-management
   - tech:capability/mandatory-change-tooling
 sources:
-  - "ontologies/technical/domain-models/context-map.md (Management Team: CI/CD practices & pipeline tooling, \"The tooling for a mandatory change every team must make by a fixed date\", Out to the team)"
-  - "ontologies/management/domain-models/context-map.md (Other Durion teams: Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team)"
+  - "ontologies/technical/domain-models/context-map.md (Management Team: CI/CD practices & pipeline tooling, \"The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back (fourth open register, tech4-060 part 2)\", Two-way)"
+  - "ontologies/management/domain-models/context-map.md (Other Durion teams: Technical Team | Shared services management | The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back (fourth open register, tech4-060 part 2) | Two-way)"
   - ontologies/technical/domain-models/domain-map.md (Decisions from review, "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?")
   - tech:catalog/capability/mandatory-change-tooling
   - tech:catalog/specification/mandatory-change-tooling
@@ -38,10 +38,10 @@ CI/CD practices & pipeline tooling makes the approved tooling for each declared 
 
 ## Context-map link realized
 
-- Technical context map, Other Durion teams, Management Team: "CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
-- Management context map, Other Durion teams: "Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+- Technical context map, Other Durion teams, Management Team: "CI/CD practices & pipeline tooling | The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back (fourth open register, tech4-060 part 2) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Management context map, Other Durion teams: "Technical Team | Shared services management | The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back (fourth open register, tech4-060 part 2) | Two-way" (`ontologies/management/domain-models/context-map.md`).
 
-The sending subdomain is **CI/CD practices & pipeline tooling**, confirmed as written (fourth open register, tech4-060 part 1). The row is widened to **two-way** (tech4-060 part 2, accepted by `mgmt-shared-operations` with the Management mirror): "The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back". Until the cartographer redraws it, both maps may still show the row one-way, into the Management Team. The Management map names Shared services management, which this contract uses.
+The sending subdomain is **CI/CD practices & pipeline tooling**, confirmed as written (fourth open register, tech4-060 part 1). The row is widened to **two-way** (tech4-060 part 2, accepted by `mgmt-shared-operations` with the Management mirror): "The declared mandatory change that starts the tooling, from Shared services management; the tooling for a mandatory change every team must make by a fixed date, back". The Management map names Shared services management, which this contract uses.
 
 ## Owner
 
@@ -54,7 +54,7 @@ Source capability: `tech:capability/mandatory-change-tooling`. Receiving capabil
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The tooling for the mandatory change | Approved pipeline tooling with which a team may make the declared change in its own product and show that it is done; its use is optional (decision, Delivery Practices & Tooling 6) | no | Once a Pipeline tooling engineer other than its builder has approved it (capability contract, guarantees 2, 3 and 7; decision, Delivery Practices & Tooling 4) |
-| What counts as evidence | That the tooling's check result is accepted evidence that a team has made the change, and that a team which does not use the tooling declares the change with its own proof; either reaches Shared services management from the team (decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`) | no | With the tooling |
+| What counts as evidence | That the tooling's check result is accepted evidence that a team has made the change, and that a team which does not use the tooling declares the change with its own proof; either reaches Shared services management from the team (decision, Delivery Practices & Tooling 6) | no | With the tooling |
 
 Drafted tooling that has not been approved is never exposed (capability contract, guarantee 2).
 
@@ -77,10 +77,10 @@ This is a **service** from the Technical Team to the Management Team, not an app
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Mandatory cross-team change | Technical (draft) | The Technical glossary says the meaning is the Management Team's to define. "Every team" (the row) against "every Product Team" (Management decision) is open (open question 4) |
-| Fixed date (of a mandatory change) | Technical (draft) | |
-| Mandatory change tooling | none | Proposed in this run's notes |
-| Completion evidence (of a mandatory change) | none | The tooling's check result, or the team's own declared proof (decision, Delivery Practices & Tooling 6); the term is not yet in a glossary |
+| Mandatory cross-team change | Management (draft); Technical (draft) | The Technical glossary says the meaning is the Management Team's to define. *Proposed:* "Every team" (the row) against "every Product Team" (Management decision) is open (open question 4) |
+| Fixed date (of a mandatory change) | Management (draft); Technical (draft) | |
+| *Proposed.* Mandatory change tooling | Technical (draft) | Proposed in this run's notes |
+| *Proposed.* Completion evidence (of a mandatory change) | Technical (draft) | The tooling's check result, or the team's own declared proof (decision, Delivery Practices & Tooling 6) |
 
 ## Error behaviour
 
@@ -88,9 +88,9 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | --- | --- | --- |
 | Tooling is asked for a change that has not been declared mandatory | `tech.not-ready.mandatory-change-not-declared` | Declares the change first, or does not treat it as mandatory |
 | Tooling is asked before it has been approved | `tech.not-ready.mandatory-change-tooling-not-approved` | Waits for the approved tooling |
-| Tooling is asked for a change for which none is recorded | `tech.not-found.mandatory-change-tooling-not-found` | Checks which change is meant |
+| *Proposed.* Tooling is asked for a change for which none is recorded | `tech.not-found.mandatory-change-tooling-not-found` | Checks which change is meant |
 | The tooling cannot be ready by the fixed date | `tech.not-ready.mandatory-change-tooling-late` | Has been told from CI/CD practices & pipeline tooling on the separate two-way late-notice row, which brings what gives way back (open register, tech-078; third open register, mgmt3-040 option B and A1); decides what gives way by Management Team consensus (C-16) |
-| The Technical Team is asked to make the change in a product or to cover a team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Arranges cover in the Management Team; the Product Team makes the change |
+| *Proposed.* The Technical Team is asked to make the change in a product or to cover a team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Arranges cover in the Management Team; the Product Team makes the change |
 
 ## Links
 
@@ -101,7 +101,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 
 ## Open questions
 
-1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes from the team to Shared services management, not over this link. Needs agreement from `mgmt-shared-operations`. The existing row "Mandatory cross-team changes and their dates out; progress back" (Product Team Project management to Shared services management) is the nearest carrier; whether its "progress" includes the evidence is for its owners to word.
+1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes from the team to Shared services management, not over this link. The Management row now reads "Mandatory cross-team changes and their dates out; progress, with evidence of the change, back" (Product Teams to Shared services management; `ontologies/management/domain-models/context-map.md`).
 2. *Closed* (fourth open register, tech4-060, 11 December 2026): the declared change and its fixed date reach CI/CD practices & pipeline tooling on this row, widened to two-way; `tech.undecided.mandatory-change-tooling-route` is retired, with no replacement. The method for the change comes on a Technical-internal row from Technology portability & migration methods (tech4-060 part 3, the same row as tech4-073 link 3).
 3. *Closed* (Delivery Practices & Tooling 4): the Product Teams receive the tooling directly on the row "pipeline tooling, CI checks" into DevOps. Confirmed by the fifth open register (mgmt5-026, 11 December 2026): Shared services management does not pass the tooling on; it keeps the declared change, the late-tooling notice and readiness tracking (`record-readiness-notice`), and this row carries the tooling there for tracking only.
 4. Whether the tooling serves every team or every Product Team only.

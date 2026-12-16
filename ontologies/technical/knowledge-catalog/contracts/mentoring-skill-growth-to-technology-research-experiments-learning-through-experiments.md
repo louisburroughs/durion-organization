@@ -45,8 +45,8 @@ Mentoring & skill growth (Technical Team, Talent Development) owns the meaning o
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The learning experiment | That a member works on a named experiment alongside a Mentor, for the member's development plan | yes: it names a member; held in Mentoring & skill growth. Whether the experiment's side may record the member's name is open | Once the Mentor has chosen the experiment (`tech:catalog/contract/experiment-based-learning`, guarantee 1) |
-| The member's work on the experiment | What the member does in the experiment, alongside the Mentor | Open: whether the member is named in it | While the learning experiment lasts. When it ends is open |
+| *Proposed:* The learning experiment | That a member works on a named experiment alongside a Mentor, for the member's development plan | yes: it names a member; held in Mentoring & skill growth. *Proposed:* Whether the experiment's side may record the member's name is open | Once the Mentor has chosen the experiment, the Technology researcher has agreed to host the member, and the member and the Mentor have agreed the joining as a revision of the plan (`tech:catalog/contract/experiment-based-learning`, guarantees 1, 8 and 9) |
+| *Proposed.* The member's work on the experiment | What the member does in the experiment, alongside the Mentor | Open: whether the member is named in it | While the learning experiment lasts. When it ends is open |
 
 ## Required
 
@@ -62,13 +62,13 @@ An **agreed message between partner domains** inside the Technical Team (context
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Mentoring & skill growth (the Mentor role) | Choose an experiment that fits a member's plan; work on it alongside the member; give evidence of the member's growth from the work | Change what the experiment is to prove; confirm or record its findings; recommend anything; run any of it outside a tools-development sandbox |
-| Technology research & experiments (the Technology researcher role) | Offer experiments members can join; take what the member's work shows into the findings it confirms | Assess the member, judge the member's progress or readiness, or record anything about the member's development |
+| Technology research & experiments (the Technology researcher role) | Offer experiments members can join; take what the member's work shows into the findings it confirms | *Proposed:* Assess the member, judge the member's progress or readiness, or record anything about the member's development |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Learning experiment | none yet | *Proposed* term; reported for the Technical glossary |
+| Learning experiment | Technical Team | In the glossary (draft); its note "whether the Technology researcher or the member must agree to it is open" predates Talent Development 8 and tech-061 |
 | Development plan | Technical Team | |
 | Evidence of growth (through mentoring) | Technical Team | Here from mentoring on experiments |
 | Experiment findings | Technical Team | Recorded only in Practical experimentation |
@@ -78,20 +78,20 @@ An **agreed message between partner domains** inside the Technical Team (context
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A member is to join an experiment and no Mentor has chosen it for the member's plan | `tech.not-ready.learning-experiment-not-chosen-by-mentor` | Nothing; the member does not join |
-| The experiment named is not recorded | `tech.not-found.experiment-not-found` | Checks which experiment is meant |
-| The experiment has no ready sandbox | `tech.not-ready.experiment-sandbox-not-ready` | Has a sandbox provisioned for the experiment |
+| *Proposed.* A member is to join an experiment and no Mentor has chosen it for the member's plan | `tech.not-ready.learning-experiment-not-chosen-by-mentor` | Nothing; the member does not join |
+| *Proposed.* The experiment named is not recorded | `tech.not-found.experiment-not-found` | Checks which experiment is meant |
+| *Proposed.* The experiment has no ready sandbox | `tech.not-ready.experiment-sandbox-not-ready` | Has a sandbox provisioned for the experiment |
 | The Technology researcher who owns the experiment has not agreed to host the member (Talent Development 8) | `tech.not-ready.researcher-has-not-agreed-to-host` | The member is not shown as learning on it; Mentoring & skill growth asks the Technology researcher |
 | The member has not agreed to join the experiment, or the joining is not agreed by the member and the Mentor as a revision of the plan (open register tech-061) | `tech.not-ready.member-has-not-agreed-to-join-experiment` | The member is not shown as learning on it; the member and the Mentor agree the revision in Development planning |
-| The experiment ends or is set aside while a member is learning on it | `tech.undecided.experiment-ends-during-learning` | Raises the open question |
-| Mentoring & skill growth is asked to record findings or a recommendation, or Technology research & experiments to judge a member | `tech.declined.outside-experiment-based-learning` | Each side keeps to its own part |
+| *Proposed.* The experiment ends or is set aside while a member is learning on it | `tech.undecided.experiment-ends-during-learning` | Raises the open question |
+| Mentoring & skill growth is asked to record findings or a recommendation, *Proposed:* or Technology research & experiments to judge a member | `tech.declined.outside-experiment-based-learning` | Each side keeps to its own part |
 
 ## Links
 
 - Capability contracts on each side: [`experiment-based-learning.md`](experiment-based-learning.md); [`practical-experimentation.md`](practical-experimentation.md).
 - Specifications: [`../specifications/experiment-based-learning.feature`](../specifications/experiment-based-learning.feature)
 - Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md), [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
-- Decisions: none names this link beyond the context map.
+- Decisions: Technical steward survey, Talent Development 8 (the Technology researcher agrees to host); open register, tech-061 (the member's own agreement).
 
 ## Open questions
 

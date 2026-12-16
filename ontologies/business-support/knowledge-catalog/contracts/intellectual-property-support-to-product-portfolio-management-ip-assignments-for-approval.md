@@ -41,7 +41,7 @@ Intellectual property support (Business Support Team, Legal) owns the meaning of
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The need for an assignment | Which intellectual property is to move, between whom and why | yes, where the other party is a person | Open: no row carries the need in (open question 1) |
+| *Proposed.* The need for an assignment | Which intellectual property is to move, between whom and why | yes, where the other party is a person | Open: no row carries the need in (open question 1) |
 | The decision on an assignment or a registration | Approved, or declined | no | Before a declined assignment is prepared again, and before an approved application is filed |
 
 ## Permitted interactions
@@ -50,7 +50,7 @@ This is a **hand-over for a reserved decision of the Management Team** (Manageme
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Intellectual property support | Prepare an assignment or a registration application and hand it over for approval; prepare a declined one again; file an approved application with the offices | Approve, sign or carry out an assignment; approve a registration for the corporation; file before approval; prepare a licence of Durion's IP as an assignment |
+| Intellectual property support | Prepare an assignment or a registration application and hand it over for approval; prepare a declined one again; *Proposed:* file an approved application with the offices, once any assignment it needs has been executed | Approve, sign or carry out an assignment; approve a registration for the corporation; file before approval; prepare a licence of Durion's IP as an assignment |
 | Product portfolio management | Check, approve or decline a prepared assignment or application, and send the decision back | Redraft it (the Management contract's guarantee 3: "nothing here redrafts it") |
 
 ## Shared meaning
@@ -61,8 +61,7 @@ This is a **hand-over for a reserved decision of the Management Team** (Manageme
 | Prepared IP assignment | Management | Carried by this link |
 | Executed IP assignment | Management | Not carried by this link |
 | Third-party expert service (legal) | Business Support | Drafts the assignment and prepares the application |
-
-The term "prepared IP registration application" is not in a glossary yet (open question 5).
+| Prepared IP registration application | Business Support | Carried by this link |
 
 ## Error behaviour
 
@@ -74,7 +73,7 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 | The Management Team declines the assignment | `mgmt.declined.ip-assignment-not-approved` | Intellectual property support prepares it again, or the need is dropped |
 | The Management Team declines a prepared registration application | `mgmt.declined.ip-registration-not-approved` | Intellectual property support prepares it again, or the need is dropped |
 | An application is to be filed and the Management Team has not approved it | `bss.not-ready.ip-registration-not-approved-by-management` | Intellectual property support waits for the decision |
-| The need for an assignment is to come in and no agreed message carries it | `bss.undecided.ip-assignment-need-message` | Stops and raises the open question |
+| *Proposed.* The need for an assignment is to come in and no agreed message carries it | `bss.undecided.ip-assignment-need-message` | Stops and raises the open question |
 
 `bss.undecided.ip-assignment-decision-return-message` is retired with no replacement (second confirmation cycle, Q-107): the decision comes back on this link.
 
@@ -82,8 +81,8 @@ The term "prepared IP registration application" is not in a glossary yet (open q
 
 | Event | Emitted by | Consumed by |
 | --- | --- | --- |
-| `bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval` | `bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment` | `mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check` |
-| `bss:event/ip-registration-preparation/prepared-ip-registration-for-approval` | `bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration` (Q-107) |
+| *Proposed.* `bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval` | `bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment` | `mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check` |
+| *Proposed.* `bss:event/ip-registration-preparation/prepared-ip-registration-for-approval` | `bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration` (Q-107) |
 | `mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-assignment`; `.../decline-ip-assignment` | `bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment` (a declined assignment is prepared again) (third open register, bss3-037) |
 | `mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided` | `mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration`; `.../decline-ip-registration` | `bss:operation/ip-registration-preparation/hand-over-ip-registration-filing` (an approved application is filed) (third open register, bss3-037) |
 
@@ -102,4 +101,4 @@ One IP record and no second approval: Intellectual property support acts on the 
 2. *Closed (Q-107):* the decision comes back on this link. The decision events are named (`ip-assignment-decided`, `ip-registration-decided`; third open register, bss3-037). Still open: the fact that an approved assignment was executed (recorded in the one IP record, conflict 11) is Governance's to name, if it is to cross.
 3. *Closed (Q-107):* registrations cross on the same link; this contract is widened to them, keeping its id.
 4. *Closed (fourth open register, bss4-051, 11 December 2026, agreed with `mgmt-strategy-governance`):* `mgmt.declined.ip-registration-not-approved` is in the error table above, after the assignment row.
-5. Privacy requirements for an assignment whose other party is a person, or an application that names an inventor, are not written (Privacy & data protection). "Prepared IP registration application" needs a glossary entry.
+5. Privacy requirements for an assignment whose other party is a person, or an application that names an inventor, are not written (Privacy & data protection).

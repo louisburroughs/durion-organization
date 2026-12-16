@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-01)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-05)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 2)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-015)
 ---
 
 # Termination decision: capability contract
@@ -40,7 +43,7 @@ Promises every employee and every team that employment is ended by the corporati
 | --- | --- | --- | --- |
 | The termination decision | For one employee: employment is to be terminated, or it is not; recorded as a decision of the Management Team | Termination execution (Employment & separation); held in Employment & separation | yes |
 | Notice that a termination case has started | Only that a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance; never the grounds. Its own message, separate from the departure notice, so a case that ends without termination produces no departure notice (guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026) | The member's own team, on its own context-map row from Employment & separation (in the Product Team map it comes into Responsibilities & TMLUs; the same row for the Business Support and Technical Teams) | yes |
-| What the person's team is told of the decision itself | Open (entry, open question 6). A departure that follows is notified by termination execution when the member is told (Product Team Management 15) | Open | Open |
+| *Proposed.* What the person's team is told of the decision itself | Open (entry, open question 6). A departure that follows is notified by termination execution when the member is told (Product Team Management 15) | Open | Open |
 
 ## Preconditions
 
@@ -68,8 +71,8 @@ Promises every employee and every team that employment is ended by the corporati
 | A decision is asked for and no termination case has been prepared | `mgmt.not-ready.termination-case-not-prepared` | No decision is recorded | Has the case prepared in Employment & separation |
 | In a collective separation, the notices and consultation that apply are not done | `mgmt.not-ready.notices-and-consultation-not-done` (existing) | No decision is recorded for a person passed on by the measure | Completes the notices and consultation |
 | The case rests on the member's TMLU and the original has not been obtained from Governance | `mgmt.not-ready.original-tmlu-not-obtained` | No decision is recorded on a copy (guarantee 5) | Once the member has been told the case has started (precondition 4), asks Governance for the original TMLU. Governance receives it from the member's own team (whichever team), which is told by Employment & separation's notice that the case has started (guarantee 8), and the person covering the governance role stores it (second open register, Confirmation 2, 10 December 2026) |
-| The grounds for a termination, or the steps that must come first, are asked | `mgmt.undecided.termination-grounds-and-process` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
-| A recorded decision is asked for and none exists for the person | `mgmt.not-found.termination-decision-not-made` | Nothing is returned as a decision | Checks whether a case has been put for decision |
+| *Proposed.* The grounds for a termination, or the steps that must come first, are asked | `mgmt.undecided.termination-grounds-and-process` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A recorded decision is asked for and none exists for the person | `mgmt.not-found.termination-decision-not-made` | Nothing is returned as a decision | Checks whether a case has been put for decision |
 
 ## Rules enforced
 
@@ -95,7 +98,7 @@ The edge from termination execution to this capability is in that contract.
 - Capability entry: [`../capabilities/termination-decision.md`](../capabilities/termination-decision.md)
 - Specification: [`../specifications/termination-decision.feature`](../specifications/termination-decision.feature)
 - Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
-- Decisions: Management domain map, Decisions from review: "Who owns employment termination?", "Who owns the TMLU procedures?", "Where is a team member's resignation handled?"
+- Decisions: Management domain map, Decisions from review: "Who owns employment termination?", "Who owns the TMLU procedures?", "Where is a team member's resignation handled?"; "Who decides a termination?" (steward survey Human Resources 1); Q-036 and Board answer C-01; D-05; third open register mgmt3-015; second open register Confirmation 2
 - Cross-domain contracts it relies on: [`governance-to-employment-separation-original-tmlus`](governance-to-employment-separation-original-tmlus.md) (draft; Governance owns what is exposed) for the row Governance to Employment & separation ("Original TMLUs for termination cases"). The case-start notice (guarantee 8) goes out under one contract per receiving team, with one event, `mgmt:event/termination-decision/case-start-notified` (third open register, mgmt3-015): [`employment-separation-to-responsibilities-tmlus-case-start-notice`](employment-separation-to-responsibilities-tmlus-case-start-notice.md) (Management Team), [`employment-separation-to-pt-responsibilities-tmlus-case-start-notice`](employment-separation-to-pt-responsibilities-tmlus-case-start-notice.md), [`employment-separation-to-bss-responsibilities-tmlus-case-start-notice`](employment-separation-to-bss-responsibilities-tmlus-case-start-notice.md), [`employment-separation-to-tech-responsibilities-tmlus-case-start-notice`](employment-separation-to-tech-responsibilities-tmlus-case-start-notice.md).
 
 ## Open questions
@@ -103,6 +106,5 @@ The edge from termination execution to this capability is in that contract.
 1. No law is stated. The grounds and process for ending a person's employment in the US (federal and each state where a person works) and in Canada (federal and provincial) have no source in the RAG.
 2. Who decides: closed by steward survey Human Resources 1 (guarantee 7). Who advises when the CEO and the CTO cannot agree is not recorded.
 3. Whether a decision in a collective separation is made person by person (entry, open question 2): guarantee 3 says only that the measure implies none.
-4. Precondition 2 rests on the collective-measures contract, whose order rests on a candidate journey.
-5. How the original TMLU fits "personal data stays inside this domain", since Governance is in another domain (entry, Rules it depends on).
-6. What the team is told. Settled for the start of a case (guarantee 8; Q-036, Board answer C-01, 10 December 2026). The operation that sends the notice is notify-team-of-case-start (The Board, D-05, 10 December 2026); its event and the four cross-domain contracts are written (third open register, mgmt3-015; see Links). Not settled: what the team is told of the decision itself beyond the departure notice termination execution gives.
+4. How the original TMLU fits "personal data stays inside this domain", since Governance is in another domain (entry, Rules it depends on).
+5. What the team is told. Settled for the start of a case (guarantee 8; Q-036, Board answer C-01, 10 December 2026). The operation that sends the notice is notify-team-of-case-start (The Board, D-05, 10 December 2026); its event and the four cross-domain contracts are written (third open register, mgmt3-015; see Links). Not settled: what the team is told of the decision itself beyond the departure notice termination execution gives.

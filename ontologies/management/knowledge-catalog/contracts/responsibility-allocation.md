@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/responsibility-deputy-cover
   - mgmt:catalog/contract/team-work-planning
   - mgmt:catalog/contract/common-consensus-decision-making
+  - mgmt:catalog/contract/own-deadlock-handling
   - mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/knowledge-graph/graph.yaml
@@ -35,10 +36,10 @@ Promises the Management Team that a responsibility is allocated to a member only
 | --- | --- | --- | --- | --- |
 | The responsibilities to allocate | Which responsibilities are to be allocated or reallocated: a departing or absent member's, as handed over; an uncovered subdomain or an overcommitted member, as a confirmed coverage finding; a new member's first ones | Responsibilities & TMLUs (`mgmt:capability/member-departure-handover`, output "Who holds each responsibility afterwards"; `mgmt:capability/responsibility-coverage-review`, outputs "A confirmed coverage finding"), same subdomain; Membership & hiring (new member onboarding), same domain | yes, where it names the member who held them; held in Responsibilities & TMLUs | always |
 | The current allocation of responsibilities | Which member holds which responsibility now | Responsibilities & TMLUs | yes; held in Responsibilities & TMLUs | always |
-| A proposed allocation | A balanced allocation proposed with AI help | Management Team responsibilities steward | yes | when one is proposed |
+| *Proposed.* A proposed allocation | A balanced allocation proposed with AI help | Management Team responsibilities steward | yes | when one is proposed |
 | The member's acceptance | That the member who is to take a responsibility on has accepted it | The member; the graph has no role for a member as such | yes | always, before the member is recorded as holding it (graph mode reason, candidate) |
 | The team's consensus | That the team has reached consensus on the allocation. The consensus outcome is the team's decision record (steward survey decision, Team Management 1) | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain; Management Team consensus facilitator | yes (each member's position stays with the team) | always, before an allocation stands (graph mode reason; journey stage 4) |
-| That a member's responsibilities need cover for a time | Only that cover is needed and for how long, with no complaint content | Employment & separation (Human Resources), where a complaint about the member is investigated (steward survey decision, Team Management 11). Open: no context-map row carries it | yes | when a complaint about a member is being investigated |
+| That a member's responsibilities need cover for a time | Only that cover is needed and for how long, with no complaint content | Employment & separation (Human Resources), where a complaint about the member is investigated (steward survey decision, Team Management 11), over the context-map row Employment & separation -> Responsibilities & TMLUs (Team Management 11); no cross-domain contract yet | yes | when a complaint about a member is being investigated |
 
 ## Outputs
 
@@ -56,7 +57,7 @@ Promises the Management Team that a responsibility is allocated to a member only
 ## Guarantees
 
 1. A recorded allocation shows each responsibility held by a member who accepted it, with the team's consensus, and is the allocation of responsibilities that Project management and the team's other capabilities read ("A departing member's responsibility is reallocated with acceptance and consensus").
-2. A proposed allocation, whether drafted with AI help or by a member, binds no member and changes nothing until guarantee 1 holds ("A proposed allocation is not an allocation"; graph mode).
+2. *Proposed.* A proposed allocation, whether drafted with AI help or by a member, binds no member and changes nothing until guarantee 1 holds ("A proposed allocation is not an allocation"; graph mode).
 3. No allocation is settled by a vote or a tie-breaker; without consensus the matter stays with the team's consensus decision, and a deadlock follows the Management Team's own route in Consensus decisions & escalation ("The team does not settle an allocation by vote"; `pt:catalog/invariant/consensus-not-voting`; Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?").
 4. The allocation administers no leave, states no membership need, opens no vacancy and plans no work ("The allocation stays inside the team's own work"; Decisions from review, "Where does a team member's long absence sit?" and 5 December 2026; domain map, Project management).
 5. The allocation holds no reason for a member's departure or absence (entry, Personal data; no scenario).
@@ -72,13 +73,13 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An allocation is to be made and no responsibilities to allocate are set out | `mgmt.not-ready.responsibilities-to-allocate-not-set-out` (new) | Nothing is proposed or recorded | Has the handover made, the coverage finding confirmed or the new member onboarded, then starts again |
-| The current allocation is to be read or changed and none exists | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | Nothing is returned or changed | Has the team's responsibilities allocated in the first place |
+| *Proposed.* The current allocation is to be read or changed and none exists | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | Nothing is returned or changed | Has the team's responsibilities allocated in the first place |
 | A member is to be recorded as holding a responsibility the member has not accepted | `mgmt.not-ready.responsibility-not-accepted-by-member` (new) | The member is not recorded as holding it (guarantee 2) | Asks the member, or proposes another member |
-| An allocation is to stand and the team has not reached consensus | `mgmt.declined.consensus-not-reached` (existing) | No allocation stands (guarantees 2 and 3) | Keeps working on it; Business Support coaches the team through a deadlock and, if that does not resolve it, the CEO or the CTO decides |
+| An allocation is to stand and the team has not reached consensus | `mgmt.declined.consensus-not-reached` (existing) | No allocation stands (guarantees 2 and 3) | Keeps working on it; Business Support coaches the team through a deadlock and, if that does not resolve it, the CEO or the CTO answers by the matter's subject (Own-deadlock handling) |
 | A vote or tie-breaker is proposed to settle an allocation | `mgmt.declined.vote-or-tie-breaker` (existing) | No allocation is recorded (guarantee 3) | Returns to seeking consensus |
 | The allocation is asked to administer a leave, state a membership need, open a vacancy or plan work | `mgmt.not-permitted.leave-need-or-plan-outside-allocation` (new) | Nothing of the leave, the membership need, a vacancy or the plan changes (guarantee 4) | Takes it to Payroll & benefits, Membership & hiring or Project management |
-| An allocation touches the CEO's or the CTO's named authority | `mgmt.undecided.allocation-touching-named-authority` (new) | No allocation is recorded for that responsibility | Stops and raises the open question (entry, open question 3) |
-| Responsibilities are to be handed back to a member returning from a long absence | `mgmt.undecided.handing-back-after-long-absence` (new) | The allocation in force during the absence stands | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* An allocation touches the CEO's or the CTO's named authority | `mgmt.undecided.allocation-touching-named-authority` (new) | No allocation is recorded for that responsibility | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* Responsibilities are to be handed back to a member returning from a long absence | `mgmt.undecided.handing-back-after-long-absence` (new) | The allocation in force during the absence stands | Stops and raises the open question (entry, open question 5) |
 
 The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13). Whether an allocation must be reflected in a member's TMLU stays open (entry, open question 7).
 
@@ -87,7 +88,7 @@ The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no re
 - `pt:catalog/invariant/consensus-not-voting` (worded for a Product Team; extended to the Management Team by its domain map): precondition 3, guarantee 3, the errors `mgmt.declined.consensus-not-reached` and `mgmt.declined.vote-or-tie-breaker`.
 - `mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list`: precondition 3; the error `mgmt.undecided.allocation-touching-named-authority` stands because the list has one entry only.
 - Management domain map, Decisions from review (no catalog policy states them yet): "Where does a team member's long absence sit?" and the hiring decisions of 5 December 2026 (guarantee 4); "How are the Management Team's own deadlocks resolved?" (guarantee 3).
-- Precondition 2 and guarantees 1 and 2 rest on the graph's mode reason, a candidate.
+- Guarantee 2 rests on the graph's mode and a `@proposed` scenario; precondition 2 and guarantee 1 rest on the accepted specification.
 
 ## Related capabilities
 
@@ -111,7 +112,7 @@ Commitment matching (`mgmt:capability/commitment-matching`, stage 5) `requires` 
 - Decisions: Management domain map, Decisions from review: "Where does a team member's long absence sit?"; "How are the Management Team's own deadlocks resolved?"; the hiring decisions of 5 December 2026.
 - Capability contracts it follows or feeds: [`member-departure-handover.md`](member-departure-handover.md), [`responsibility-coverage-review.md`](responsibility-coverage-review.md), [`responsibility-deputy-cover.md`](responsibility-deputy-cover.md), [`commitment-matching.md`](commitment-matching.md), [`common-consensus-decision-making.md`](common-consensus-decision-making.md)
 - The same capability in other teams: [Responsibility allocation](../../../business-support/knowledge-catalog/contracts/responsibility-allocation.md) (Business Support Team).
-- Cross-domain contracts it relies on: none. Everything it takes in and hands on stays inside the Team Management domain, where subdomains may share a model; no context-map row touches Responsibilities & TMLUs.
+- Cross-domain contracts it relies on: none. The row Employment & separation -> Responsibilities & TMLUs (Team Management 11) carries the cover notice; no cross-domain contract is written for it. Everything else it takes in and hands on stays inside the Team Management domain, where subdomains may share a model.
 
 ## Open questions
 
@@ -120,6 +121,6 @@ Commitment matching (`mgmt:capability/commitment-matching`, stage 5) `requires` 
 3. An allocation that touches the CEO's or the CTO's named authority (entry, open question 3).
 4. *Settled (steward survey decisions, Team Management 5 and 6):* guarantee 7.
 5. Handing responsibilities back after a long absence (entry, open question 5).
-6. *Settled (steward survey decision, Team Management 11):* guarantee 8. No context-map row carries the notice from Employment & separation, so no cross-domain contract was written.
+6. *Settled (steward survey decision, Team Management 11):* guarantee 8. The context-map row Employment & separation -> Responsibilities & TMLUs carries the notice; no cross-domain contract is written for it yet.
 7. *Settled (steward survey decision, Team Management 1):* the consensus outcome is the decision record; there is no second record in Team decision recording.
 8. Guarantee 5 has no scenario.

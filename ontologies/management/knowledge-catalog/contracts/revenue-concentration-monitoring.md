@@ -24,15 +24,15 @@ Promises the rest of Enterprise risk that the exposure from dependence on large 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Revenue data | Revenue by customer account for a period. Open: its source and the link that carries it (entry, open question 2) | Open | Open; flagged yes until decided: a customer may be a person (entry, open question 3) | always |
-| The thresholds and rules | What counts as a large client or key account, how dependence is measured and at what level it is an exposure. Open: none recorded | Enterprise risk officer | no | always |
+| Revenue data | Revenue by customer account for a period. *Proposed:* Open: its source and the link that carries it (entry, open question 2) | *Proposed:* Open | *Proposed:* Open; flagged yes until decided: a customer may be a person (entry, open question 3) | always |
+| The thresholds and rules | What counts as a large client or key account, how dependence is measured and at what level it is an exposure. *Proposed:* Open: none recorded | Enterprise risk officer | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Revenue concentration exposure | The exposure created by dependence on large clients and key accounts, in Enterprise risk's terms | Enterprise risk (`mgmt:capability/enterprise-risk-register`) | Open; flagged yes until it is decided whether the measure names a customer |
-| The thresholds and rules in force | What the measure was made against | Enterprise risk | no |
+| Revenue concentration exposure | The exposure created by dependence on large clients and key accounts, in Enterprise risk's terms | Enterprise risk (`mgmt:capability/enterprise-risk-register`) | *Proposed:* Open; flagged yes until it is decided whether the measure names a customer |
+| *Proposed.* The thresholds and rules in force | What the measure was made against | Enterprise risk | no |
 
 ## Preconditions
 
@@ -42,9 +42,9 @@ Promises the rest of Enterprise risk that the exposure from dependence on large 
 ## Guarantees
 
 1. The exposure from dependence on large clients and key accounts is measured, and it is fed into the enterprise risk register ("Dependence on large clients and key accounts is measured and fed into the enterprise risk picture").
-2. The measure is made by rule: the same revenue data and the same thresholds give the same exposure ("The same revenue data and thresholds give the same exposure").
+2. *Proposed.* The measure is made by rule: the same revenue data and the same thresholds give the same exposure ("The same revenue data and thresholds give the same exposure").
 3. Measuring changes no customer contract, price or account relationship, and no record in the books or the billing service; the customer relationship stays with the Product Team that holds it ("Measuring concentration changes nothing for the customer or the team").
-4. The measure decides nothing about the exposure: assessing and treating it sit in risk assessment and treatment (entry, Exceptions).
+4. *Proposed.* The measure decides nothing about the exposure: assessing and treating it sit in risk assessment and treatment (entry, Exceptions).
 
 ## Error behaviour
 
@@ -52,11 +52,11 @@ All codes are new in this run and are reported for `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No thresholds or rules are set, or what counts as a large client or key account is not defined | `mgmt.undecided.concentration-thresholds-not-set` | No exposure is stated against an assumed threshold | Stops and raises the open question (entry, open question 1) |
-| The source of revenue by customer, or the link that carries it, is needed and not agreed | `mgmt.undecided.revenue-data-source-for-concentration` | Nothing is measured from an assumed source | Stops and raises the open question (entry, open question 2) |
-| The revenue data for the period asked about is not available | `mgmt.not-ready.revenue-data-for-concentration-not-available` | No measure is made for that period. *Proposed shape:* no scenario covers it | Asks again when the data is available |
+| *Proposed.* No thresholds or rules are set, or what counts as a large client or key account is not defined | `mgmt.undecided.concentration-thresholds-not-set` | No exposure is stated against an assumed threshold | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The source of revenue by customer, or the link that carries it, is needed and not agreed | `mgmt.undecided.revenue-data-source-for-concentration` | Nothing is measured from an assumed source | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The revenue data for the period asked about is not available | `mgmt.not-ready.revenue-data-for-concentration-not-available` | No measure is made for that period. *Proposed shape:* no scenario covers it | Asks again when the data is available |
 | A measure is asked for and none has been made for the period | `mgmt.not-found.concentration-measure-not-found` | The absence is not a finding that there is no concentration | Has the measure made |
-| It must be known whether a measure may name a customer, or who may read it | `mgmt.undecided.customer-named-in-concentration-measure` | Nothing that names a customer is passed on an assumption | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It must be known whether a measure may name a customer, or who may read it | `mgmt.undecided.customer-named-in-concentration-measure` | Nothing that names a customer is passed on an assumption | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 

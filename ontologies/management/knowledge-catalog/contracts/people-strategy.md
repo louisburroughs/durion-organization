@@ -25,17 +25,17 @@ Promises the Management Team a drafted people strategy for the company as a whol
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The corporate themes and goals | The themes and goals the people strategy follows | Strategy (Strategy & Governance). Open: no context-map row carries them to Talent acquisition | no | always |
-| The portfolio's team capacity needs | Plans for products and Product Teams, as team capacity needs; never funding envelopes (steward survey Human Resources 15) | Product portfolio management (journey stage 1). Open: whether the strategy, or only the workforce plan, uses them | no | Open |
-| The teams' own staffing intentions | What each team intends for its own membership; never a named person | Each team's Membership & hiring (journey stage 2). Open: how they are gathered without becoming an approval gate (journey gap) | no | Open |
+| The corporate themes and goals | The themes and goals the people strategy follows | Strategy (Strategy & Governance). *Proposed:* Open: no context-map row carries them to Talent acquisition | no | always |
+| *Proposed.* The portfolio's team capacity needs | Plans for products and Product Teams, as team capacity needs; never funding envelopes (steward survey Human Resources 15) | Product portfolio management (journey stage 1). Open: whether the strategy, or only the workforce plan, uses them | no | Open |
+| *Proposed.* The teams' own staffing intentions | What each team intends for its own membership; never a named person | Each team's Membership & hiring (journey stage 2). Open: how they are gathered without becoming an approval gate (journey gap) | no | Open |
 | That the Management Team has agreed the drafted strategy | A decision of the Management Team, reached by consensus | Consensus decisions & escalation (Team Management) | no | before the strategy stands as agreed |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted people strategy | A draft, for the company as a whole. Open: what it holds (entry, open question 1) | Consensus decisions & escalation (Team Management), for the team's decision | no |
-| The agreed people strategy | The strategy as the Management Team agreed it | Talent retention (pay and reward decisions); Organizational well-being (benefits and well-being programmes). Open: whether anyone outside Human Resources receives it | no |
+| The drafted people strategy | A draft, for the company as a whole. *Proposed:* Open: what it holds (entry, open question 1) | Consensus decisions & escalation (Team Management), for the team's decision | no |
+| The agreed people strategy | The strategy as the Management Team agreed it | Talent retention (pay and reward decisions); Organizational well-being (benefits and well-being programmes). *Proposed:* Open: whether anyone outside Human Resources receives it | no |
 
 ## Preconditions
 
@@ -57,16 +57,16 @@ Promises the Management Team a drafted people strategy for the company as a whol
 | --- | --- | --- | --- |
 | No corporate themes and goals are set to follow | `mgmt.not-ready.corporate-themes-not-set` | No people strategy is drafted as following them (guarantee 1) | Waits for Strategy to set the themes and goals |
 | The agreed strategy is asked for, or is to be carried forward, and the Management Team has not agreed a strategy | `mgmt.not-ready.people-strategy-not-agreed` | Nothing is carried into pay, benefits or well-being programmes (guarantee 3) | Takes the drafted strategy to the Management Team's consensus decision |
-| The people strategy is asked for and none has been drafted or agreed | `mgmt.not-found.people-strategy-not-set` | Nothing is returned as a people strategy | Has the strategy drafted |
-| The Management Team does not reach consensus on the drafted strategy | `mgmt.declined.consensus-not-reached` (raised by consensus decision-making, passed on) | The strategy does not stand as agreed (guarantee 2) | Follows the route for the Management Team's own deadlocks; Open: whether the people strategy is weighty enough for the CEO or the CTO to decide (entry, Exceptions) |
-| What the strategy must hold is asked for | `mgmt.undecided.people-strategy-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The people strategy is asked for and none has been drafted or agreed | `mgmt.not-found.people-strategy-not-set` | Nothing is returned as a people strategy | Has the strategy drafted |
+| *Proposed.* The Management Team does not reach consensus on the drafted strategy | `mgmt.declined.consensus-not-reached` (raised by consensus decision-making, passed on) | The strategy does not stand as agreed (guarantee 2) | Follows the route for the Management Team's own deadlocks; Open: whether the people strategy is weighty enough for the CEO or the CTO to decide (entry, Exceptions) |
+| *Proposed.* What the strategy must hold is asked for | `mgmt.undecided.people-strategy-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
 No catalog policy or invariant covers the people strategy. Recorded statements that show in this contract:
 
 - People strategy for the company as a whole sits in Talent acquisition (Management domain map): guarantee 1.
-- The Management Team makes its own collective decisions by consensus (Management domain map, Team Management): precondition 2 and guarantee 2. Rests on the candidate journey (entry, open question 2).
+- The Management Team makes its own collective decisions by consensus (Management domain map, Team Management): precondition 2 and guarantee 2. Settled by steward survey Human Resources 15.
 - "Personal data stays inside this domain" (Management domain map, Human Resources): guarantee 4, since the strategy leaves Human Resources for the Management Team's decision.
 - "Hiring decisions stay with the teams" (Management domain map, Human Resources); `pt:catalog/policy/team-selects-its-own-members`: guarantee 5.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: what is carried into pay and reward decisions (guarantee 3) never moves pay outside the published rates; that is upheld in the [pay and reward decisions contract](pay-and-reward-decisions.md).

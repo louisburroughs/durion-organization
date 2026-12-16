@@ -17,6 +17,7 @@ graph_nodes:
   - pt:subdomain/product-succession-continuity
   - mgmt:capability/product-sale-and-spin-off
   - mgmt:capability/ip-ownership-and-assignment-approval
+  - pt:capability/product-handover
 sources:
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-066, label A)
   - ontologies/management/domain-models/reviews/open-register-4/ROUND-2-OUTCOME.md (pt4-066)
@@ -44,7 +45,7 @@ Source capabilities: `mgmt:capability/product-sale-and-spin-off` (the signed ter
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The terms that bind the hand-over | What transfers (the product and what goes with it), to whom (the buyer or the spin-off), and by when, as the signed transaction contracts state them | Open: the terms may name people who move with the product (see Permitted interactions) | Once the transaction contracts are signed by someone who may bind the company (`above-limit-contract-signature`, guarantee 7; `product-sale-and-spin-off`, precondition 5) |
+| The terms that bind the hand-over | What transfers (the product and what goes with it), to whom (the buyer or the spin-off), and by when, as the signed transaction contracts state them | *Proposed:* Open: the terms may name people who move with the product (see Permitted interactions) | Once the transaction contracts are signed by someone who may bind the company (`above-limit-contract-signature`, guarantee 7; `product-sale-and-spin-off`, precondition 5) |
 | The approved IP assignment | That the assignment of the product's intellectual property is approved, and what it assigns | no | Once the Management Team has approved it (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`) |
 
 ## Required
@@ -88,4 +89,4 @@ Any member who moves with the product joins the receiving team only by that team
 
 1. No event id is named for the terms or the assignment; none is invented here.
 2. Whether the signed terms may name people who move with the product, and so carry personal data.
-3. Needs agreement from `pt-product-evolution`: this contract states the Product Team's side only as pt4-066 states it.
+3. Settled (fourth open register, pt4-066): `pt-product-evolution` consented to the row as labelled A.

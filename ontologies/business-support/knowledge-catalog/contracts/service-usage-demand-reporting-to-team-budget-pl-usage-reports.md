@@ -24,6 +24,7 @@ sources:
   - bss:catalog/specification/team-usage-reporting
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045; P-15; R-09)
 ---
 
 # Usage reports to a Product Team: cross-domain contract
@@ -62,14 +63,14 @@ Kind of interface: a **service** (open host service): information the team may r
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Team budget & P&L (Product Team) | Read its own usage report beside its budget and P&L, and any other team's usage report (Team Management other 17); decide for itself what, if anything, to do with it | Be required to approve, accept or act on the report |
-| Service usage & demand reporting (Business Support) | Issue the report from recorded service usage | Charge the team from it, or provide it as a basis for charging; show coaching or TMLU content in it |
+| Service usage & demand reporting (Business Support) | Issue the report from recorded service usage | Charge the team from it, or provide it as a basis for charging; show coaching or TMLU content in it; show a confidential service's use per team for a team with fewer than 5 members (P-15) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Service usage | bss | |
-| Usage report | bss | Proposed with the capability entry; not yet in the glossary |
+| Usage report | bss | |
 | Operating budget | pt | What the report is read beside. The Product Team journeys speak of "Business Support usage costs" (Open question 1) |
 
 ## Error behaviour
@@ -85,7 +86,7 @@ Settled and no longer raised: a team may read another team's usage report (Team 
 
 ## Links
 
-- Capability contracts on each side: [`team-usage-reporting.md`](team-usage-reporting.md) (Business Support). Product Team side: Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) has no catalog entry or contract yet.
+- Capability contracts on each side: [`team-usage-reporting.md`](team-usage-reporting.md) (Business Support). Product Team side: [`budget-tracking-and-variance.md`](../../../product-team/knowledge-catalog/contracts/budget-tracking-and-variance.md), whose `record-budget-comparison` consumes the report.
 - Specifications: [`../specifications/team-usage-reporting.feature`](../specifications/team-usage-reporting.feature)
 - Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md)
 - Decisions: Business Support domain map, scope decision "Funding" ("An agreed percentage of total company profits. No charges to teams.")

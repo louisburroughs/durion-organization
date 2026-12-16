@@ -20,6 +20,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - tech:catalog/policy/engineering-principles-security
+  - tech:catalog/policy/engineering-principles-delivery
+  - tech:catalog/policy/engineering-principles-ai
 ---
 
 # MCP catalog generation: capability contract
@@ -35,7 +38,7 @@ Promises Product engineering, and the product's AI agent through it, that the MC
 | The MCP generators | The generator version the team has adopted as a pipeline step | MCP tool generation (Technical Team; row "MCP generators"), offered by CI/CD practices (Product Ontology 19) | no | always |
 | That an operation has changed | A change to an operation's behaviour, contract, schema, permissions or suitability | Delivery pipeline (DevOps), as a pipeline run that regenerates the catalog, on the two-way row DevOps and Contracts & MCP tool catalog (third open register, pt3-043.8, 10 December 2026; drawn by the cartographer in that apply) | no | for regeneration |
 | The capability contracts | The contracts an operation's documentation must be in step with | Contracts & MCP tool catalog (Contract definition) | no | to report staleness (Product Ontology 8) |
-| A warning of a faulty generator version | That a generator version the team uses is faulty, with the risk and a workaround | MCP tool generation (Technical Team). Open: whether the row "MCP generators" carries it | no | when one is issued (Product Ontology 19) |
+| A warning of a faulty generator version | That a generator version the team uses is faulty, with the risk and a workaround | *Proposed:* MCP tool generation (Technical Team). Open: whether the row "MCP generators" carries it | no | when one is issued (Product Ontology 19) |
 
 ## Outputs
 
@@ -57,7 +60,7 @@ Promises Product engineering, and the product's AI agent through it, that the MC
 2. When an operation's behaviour, contract, schema or permissions change, the catalog is regenerated automatically in the delivery pipeline (scenario "The catalog is regenerated when an operation changes"; guide 5, "Keep the MCP catalog in sync", *Established*).
 3. An operation that lacks complete documentation or a permission entry is left out, the generation result names it, the catalog is marked incomplete, and the other operations are generated as usual (scenario "An operation with a missing input is left out and named"; guidelines rule 8, *Established*; Product Ontology 8).
 4. The catalog is never offered as access control: authorization is enforced when a tool runs (scenario "The tool catalog does not replace authorization"; guidelines rule 9, *Established*).
-5. Generation adds no tool, permission or description the inputs do not hold, and decides no exposure (graph mode reason: "the judgement sits in those inputs, not in generation"). No scenario.
+5. Generation decides no exposure (Product Ontology 7), and *Proposed:* adds no tool, permission or description the inputs do not hold (graph mode reason: "the judgement sits in those inputs, not in generation"). No scenario.
 6. The catalog holds every documented operation, not only the exposed ones; exposure selects a subset of it for the product's AI agent (scenario "The catalog holds every documented operation, whatever is exposed to the agent"; Product Ontology 7).
 7. An input out of step with its capability contract or with the OpenAPI document is reported as stale in the generation result and goes to the team's release decision; generation is not stopped on it unless an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A stale input is reported to the team, not rejected by the tooling"; Product Ontology 8 and 10).
 8. The lexicon is generated with the catalog (scenario "The MCP tool catalog is generated from the API documentation and the permissions"; Product Ontology 7).
@@ -71,8 +74,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; c
 | --- | --- | --- | --- |
 | An operation's documentation lacks a required part | `pt.not-ready.api-documentation-incomplete` (existing) | The operation is left out and named; the catalog is marked incomplete (guarantee 3) | Complete the documentation through API documentation and generate again |
 | An operation has no entry in `permissions.yaml` | `pt.not-ready.permission-entry-missing` | The operation is left out and named; the catalog is marked incomplete (guarantee 3) | Have the entry added through Permissions catalog maintenance and generate again |
-| The MCP generators cannot be run | `pt.provider-unavailable.mcp-generators-unavailable` | No catalog is generated; the earlier catalog is not given as current | Restore the generators and generate again |
-| The MCP tool catalog is looked for and none has been generated | `pt.not-found.mcp-tool-catalog-not-found` | Nothing is changed | Generate it |
+| *Proposed.* The MCP generators cannot be run | `pt.provider-unavailable.mcp-generators-unavailable` | No catalog is generated; the earlier catalog is not given as current | Restore the generators and generate again |
+| *Proposed.* The MCP tool catalog is looked for and none has been generated | `pt.not-found.mcp-tool-catalog-not-found` | Nothing is changed | Generate it |
 | An input is out of step with its capability contract or the OpenAPI document | `pt.not-ready.generation-input-stale` | Reported as a finding; generation is not stopped unless a blocking check applies (guarantee 7) | Bring the input into step, or weigh the finding at the release decision |
 
 ## Rules enforced
@@ -80,17 +83,18 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; c
 - Guidelines rules 8 and 9 and guide 5 (*Established*): guarantees 1 to 4. No catalog entry restates them.
 - Guidelines rule 14 (*Proposed*): reports only, under guarantee 7; rejection in the pipeline needs an approved standard or the team's own adopted check (Product Ontology 10).
 - Guarantee 5 rests on the graph's candidate mode.
+- Engineering principles EP-SEC-06, EP-SEC-13, EP-OPS-06 and EP-AI-08 (approved standards, 15 December 2026; `tech:catalog/policy/engineering-principles-security`, `tech:catalog/policy/engineering-principles-delivery`, `tech:catalog/policy/engineering-principles-ai`).
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build`. All four are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/mcp-catalog-generation` | requires | `pt:capability/api-documentation` | Precondition 1: the documentation comes only from API documentation, which names MCP catalog generation among its receivers |
 | `pt:capability/mcp-catalog-generation` | requires | `pt:capability/permissions-catalog-maintenance` | Precondition 2: `permissions.yaml` is kept there |
 | `pt:capability/mcp-catalog-generation` | requires | `tech:capability/mcp-tool-catalog-generation` | Precondition 3: the generators come from it (row "MCP generators") |
-| `pt:capability/mcp-catalog-generation` | requires | `pt:capability/feature-implementation` | Precondition 1: generated after implementation (Product Ontology 7). Proposed; graph not yet changed |
+| `pt:capability/mcp-catalog-generation` | requires | `pt:capability/feature-implementation` | Precondition 1: generated after implementation (Product Ontology 7) |
 
 ## Links
 
@@ -98,7 +102,7 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 - Specification: [`../specifications/mcp-catalog-generation.feature`](../specifications/mcp-catalog-generation.feature)
 - Rules: guidelines rules 8, 9 and 14 (`guidelines/product-ontology/README.md`); guide 5 (`guidelines/product-ontology/05-contracts-and-tools.md`)
 - Decisions: steward survey, Product Ontology 7, 8, 10 and 19 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md), which carries the MCP catalog to Product engineering (its open question 1 can now point here). The Technical Team's row "MCP generators" has no cross-domain contract yet.
+- Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md), which carries the MCP catalog to Product engineering (its open question 1 can now point here). The Technical Team's row "MCP generators" is carried by `tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators`; it does not yet carry a faulty-version warning.
 
 ## Open questions
 
@@ -106,4 +110,4 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 2. *Decided* (Product Ontology 7): generation is from `OpenAPI.yaml` and `permissions.yaml`, after implementation; the capability contracts are what staleness is measured against.
 3. *Decided* (Product Ontology 7): the catalog holds every documented operation; exposure selects a subset.
 4. *Decided* (third open register, pt3-043.8, 10 December 2026): a two-way row DevOps and Contracts & MCP tool catalog carries the pipeline run that regenerates the MCP tool catalog, and the generation result back (operations left out, catalog marked incomplete); basis Product Ontology 7 and 8. `pt.undecided.pipeline-regeneration-handover-not-agreed` retires once the row is drawn. Its cross-domain contract is [`devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration.md`](devops-to-contracts-mcp-tool-catalog-mcp-catalog-regeneration.md) (draft, fourth open register, pt4-035); no event id is named for it.
-5. No cross-domain contract for the row "MCP generators" (entry, open question 5), so a warning of a faulty generator version reaches the team on no recorded contract.
+5. Whether a warning of a faulty generator version travels the row "MCP generators": its cross-domain contract leaves it open (its Owner section).

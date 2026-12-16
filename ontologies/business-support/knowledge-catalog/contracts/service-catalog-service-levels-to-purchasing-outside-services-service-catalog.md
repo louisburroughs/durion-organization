@@ -11,7 +11,7 @@ context_map_link:
   carries: service catalog, service levels
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/service-catalog-service-levels, pt:subdomain/purchasing-outside-services]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/service-catalog-publication, bss:catalog/specification/service-catalog-publication, bss:catalog/contract/service-catalog-publication, bss:catalog/policy/usage-is-not-a-basis-for-charging]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/service-catalog-publication, bss:catalog/specification/service-catalog-publication, bss:catalog/contract/service-catalog-publication, bss:catalog/policy/usage-is-not-a-basis-for-charging, bss:catalog/capability/delegated-limits-publication, bss:catalog/capability/service-level-definition]
 ---
 
 # Service catalog & service levels to Purchasing & outside services, service catalog and service levels: cross-domain contract
@@ -34,15 +34,15 @@ Service catalog & service levels (Business Support Team, Service Management) own
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The published service catalog | The one list of Business Support services, each listing saying what the service is and how to request it | no | Published; as the Service catalog owner last approved it |
-| The service levels | What a team can expect of each service | no | Open: Service level definition has no catalog entry yet |
-| The published limits | The limits within which a team may buy a service from outside instead (set by the Management Team, published here) | no | Open: the limits have no values yet; Delegated limits publication has no catalog entry yet |
+| The service levels | What a team can expect of each service | no | Open: no service level has a value yet (`service-level-definition` contract) |
+| The published limits | The limits within which a team may buy a service from outside instead (set by the Management Team, published here) | no | Open: the limits have no values yet (`delegated-limits-publication` contract, guarantee 7) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Nothing, to read the catalog | | no | |
-| A request for a listed service | That the team wants a service | Open: whether a request names the person who asked is not defined | Only when the team wants the service; taken in by Service request intake, which has no catalog entry yet |
+| A request for a listed service | That the team wants a service | Open: whether a request names the person who asked is not defined | Only when the team wants the service; taken in by Service request intake (`service-request-intake` contract) |
 
 ## Permitted interactions
 
@@ -57,10 +57,10 @@ This is a **published service**: the team reads the catalog and requests what it
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Service catalog | Business Support | Proposed entry; not yet in the glossary |
-| Catalog listing | Business Support | Proposed name and entry; not yet in the glossary |
-| Request route | Business Support | The graph's wording ("request routes"); not yet in the glossary |
-| Service level | Business Support | The domain map's wording; not yet in the glossary |
+| Service catalog | Business Support | Proposed entry |
+| *Proposed.* Catalog listing | Business Support | Proposed name and entry |
+| Request route | Business Support | The graph's wording ("request routes") |
+| Service level | Business Support | The domain map's wording |
 | Delegated limits | Management | "set by the Management Team and published by Business Support in the service catalog. Their values are not yet defined." |
 
 ## Error behaviour
@@ -68,12 +68,12 @@ This is a **published service**: the team reads the catalog and requests what it
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team looks for a service the catalog does not list | `bss.not-found.service-not-listed` | Asks Business Support anyway (`bss:journey/unlisted-request-handling`), or buys from outside within the limits |
-| The team reads a limit for outside buying and the limits have no values | `bss.undecided.delegated-limit-values` | Raises the open question |
-| The team expects to be told that the catalog changed | `bss.undecided.catalog-change-announcement` | Reads the published catalog; raises the open question |
+| *Proposed.* The team reads a limit for outside buying and the limits have no values | `bss.undecided.delegated-limit-values` | Raises the open question |
+| *Proposed.* The team expects to be told that the catalog changed | `bss.undecided.catalog-change-announcement` | Reads the published catalog; raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`service-catalog-publication.md`](service-catalog-publication.md). Product Team side: none yet for Purchasing & outside services (`pt:capability/product-purchasing` has no catalog entry).
+- Capability contracts on each side: [`service-catalog-publication.md`](service-catalog-publication.md), [`delegated-limits-publication.md`](delegated-limits-publication.md), [`service-level-definition.md`](service-level-definition.md). Product Team side: [`product-purchasing.md`](../../../product-team/knowledge-catalog/contracts/product-purchasing.md), which reads the published outside-buying limit (Finance 11).
 - Specifications: [`../specifications/service-catalog-publication.feature`](../specifications/service-catalog-publication.feature)
 - Rules: [`../policies/usage-is-not-a-basis-for-charging.md`](../policies/usage-is-not-a-basis-for-charging.md)
 - Decisions: Business Support domain map, Scope decisions, "Funding" and "Buying services from outside"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?"
@@ -82,6 +82,6 @@ This is a **published service**: the team reads the catalog and requests what it
 
 1. What crosses from the team to Business Support on this two-way link is not stated in either map. The graph suggests a request for a service (Service request intake) and feedback on the services requested (Service satisfaction measurement, which sits in Service usage & demand reporting, a different subdomain from the one on this row).
 2. The journey this contract was written for hands on to "Every team's Membership & hiring"; the row lands in Purchasing & outside services. Whether a team's Membership & hiring reads the catalog through this link is not recorded.
-3. Service levels and the published limits are exposed on the same link; their part of the contract waits for Service level definition and Delegated limits publication.
+3. Service levels and the published limits are exposed on the same link. Service level definition and Delegated limits publication now have entries and contracts; whether their terms are added here or left to their own contracts is open.
 4. The Technical Team's row ("Packaging & dissemination | service catalog | Two-way") has no cross-domain contract; it also carries the Technical Team's offerings into the catalog and belongs to `bss:journey/technical-offering-listing`.
-5. The four Business Support terms under Shared meaning are not in the glossary yet.
+5. *(Closed.)* The four Business Support terms under Shared meaning are in the Business Support glossary.

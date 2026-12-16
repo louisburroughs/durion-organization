@@ -30,28 +30,28 @@ Promises Product roadmap & improvement that every stated need it receives was dr
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The body of feedback | Customer problems raised, each held once with its sources | Customer feedback & discovery (Feedback collection and consolidation, same subdomain) | Open: whether it may name a person (that contract, open question 3) | always, unless discovery findings are the ground |
-| Discovery findings | What customer discovery research found on a customer problem | Customer feedback & discovery (Customer discovery research, same subdomain; *Researching customer problems*, stage 4) | Open: *Proposed* in that entry, findings name no person | when research has been done |
+| The body of feedback | Customer problems raised, each held once with its sources | Customer feedback & discovery (Feedback collection and consolidation, same subdomain) | *Proposed:* Open: whether it may name a person (that contract, open question 3) | always, unless discovery findings are the ground |
+| Discovery findings | What customer discovery research found on a customer problem | Customer feedback & discovery (Customer discovery research, same subdomain; *Researching customer problems*, stage 4) | *Proposed:* Open: *Proposed* in that entry, findings name no person | when research has been done |
 | The confirmation of a drafted need | Confirmed or declined | Customer insight steward | no | before a need is stated |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted need | A customer need drafted from the feedback or findings, with what it rests on; not yet a stated need | Customer insight steward | Open (open question 2) |
-| The stated need | A confirmed customer need for the roadmap to act on | Product roadmap & improvement; Roadmap steward (row "feedback & needs"; [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)) | Open, as above |
-| The stated need, for the customer experience | The same fact | Customer success & accounts (Customer experience design; *Designing the customer experience*, stage 1; same domain) | Open, as above |
+| The drafted need | A customer need drafted from the feedback or findings, with what it rests on; not yet a stated need | Customer insight steward | *Proposed:* Open (open question 2) |
+| The stated need | A confirmed customer need for the roadmap to act on | Product roadmap & improvement; Roadmap steward (row "feedback & needs"; [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)) | *Proposed:* Open, as above |
+| The stated need, for the customer experience | The same fact | Customer success & accounts (Customer experience design; *Designing the customer experience*, stage 1; same domain) | *Proposed:* Open, as above |
 
 ## Preconditions
 
 1. To draft a need: the body of feedback or discovery findings hold something on the customer problem (scenarios "Needs drafted from consolidated feedback reach the roadmap once confirmed" and "Discovery findings are stated as needs here"; made true by `pt:capability/feedback-collection-and-consolidation` or `pt:capability/customer-discovery-research`).
-2. Before a drafted need is a stated need or reaches Product roadmap & improvement: the Customer insight steward has confirmed it (scenario "A drafted need does not reach the roadmap until a person has confirmed it"; graph mode reason).
+2. *Proposed.* Before a drafted need is a stated need or reaches Product roadmap & improvement: the Customer insight steward has confirmed it (scenario "A drafted need does not reach the roadmap until a person has confirmed it"; graph mode reason).
 
 ## Guarantees
 
 1. Every stated need was drafted from the body of feedback or from discovery findings and confirmed by the Customer insight steward ("Needs drafted from consolidated feedback reach the roadmap once confirmed"; "Discovery findings are stated as needs here").
-2. A drafted need that has not been confirmed is never given as a stated need and does not reach Product roadmap & improvement ("A drafted need does not reach the roadmap until a person has confirmed it"; rests on the candidate mode).
-3. A declined draft is not a stated need, and the feedback it was drafted from stays in the body of feedback ("A drafted need the Customer insight steward declines is not stated").
+2. *Proposed.* A drafted need that has not been confirmed is never given as a stated need and does not reach Product roadmap & improvement ("A drafted need does not reach the roadmap until a person has confirmed it"; rests on the candidate mode).
+3. A declined draft is not a stated need, and *Proposed:* the feedback it was drafted from stays in the body of feedback ("A drafted need the Customer insight steward declines is not stated").
 4. A confirmed stated need is available to Product roadmap & improvement for the Roadmap steward to take in (first scenario; context-map row "feedback & needs").
 5. A stated need never orders the roadmap or stands as the team's decision; the roadmap is the team's consensus ("A stated need informs the roadmap and decides nothing"; `pt:catalog/invariant/consensus-not-voting`; role description).
 
@@ -64,13 +64,13 @@ It promises nothing about what a stated need must contain, whether it may name a
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A need is to be drafted and nothing is held on the problem in the body of feedback or the findings | `pt.not-found.consolidated-feedback-not-found` | No need is drafted | Has the feedback consolidated or the research done |
-| A drafted need is to reach the roadmap and the Customer insight steward has not confirmed it | `pt.not-ready.drafted-need-not-confirmed` | It is not a stated need and does not cross (guarantee 2) | Has the Customer insight steward confirm or decline it |
-| The Customer insight steward declines a drafted need | `pt.declined.drafted-need-not-accepted` | It is not a stated need; the feedback stays (guarantee 3) | Drafts again from the feedback, or leaves it |
-| A stated need is looked for and none is held | `pt.not-found.stated-need-not-found` | Nothing is returned as a need | Checks the body of feedback, or has a need drafted |
+| *Proposed.* A drafted need is to reach the roadmap and the Customer insight steward has not confirmed it | `pt.not-ready.drafted-need-not-confirmed` | It is not a stated need and does not cross (guarantee 2) | Has the Customer insight steward confirm or decline it |
+| The Customer insight steward declines a drafted need | `pt.declined.drafted-need-not-accepted` | It is not a stated need; *Proposed:* the feedback stays (guarantee 3) | Drafts again from the feedback, or leaves it |
+| *Proposed.* A stated need is looked for and none is held | `pt.not-found.stated-need-not-found` | Nothing is returned as a need | Checks the body of feedback, or has a need drafted |
 | A stated need is asked to order the roadmap or stand as a decision | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 5) | Takes it to Roadmap prioritization and the team's consensus |
-| It must be said what a stated need contains, or the stewards disagree on whether it is stated rightly | `pt.undecided.stated-need-content` | Nothing is stated on an assumed rule | Stops and raises the open question (open questions 1 and 3) |
-| It must be known whether a stated need may name a customer or a person | `pt.undecided.customer-feedback-personal-data` | No need naming a person is stated | Stops and raises the open question (open question 2) |
-| It cannot be said whether a need lies within the product's existing scope | `pt.undecided.new-product-scope-boundary` | Open: where the line falls is not defined | Stops and raises the open question (open question 4) |
+| *Proposed.* It must be said what a stated need contains, or the stewards disagree on whether it is stated rightly | `pt.undecided.stated-need-content` | Nothing is stated on an assumed rule | Stops and raises the open question (open questions 1 and 3) |
+| *Proposed.* It must be known whether a stated need may name a customer or a person | `pt.undecided.customer-feedback-personal-data` | No need naming a person is stated | Stops and raises the open question (open question 2) |
+| *Proposed.* It cannot be said whether a need lies within the product's existing scope | `pt.undecided.new-product-scope-boundary` | Open: where the line falls is not defined | Stops and raises the open question (open question 4) |
 
 ## Rules enforced
 

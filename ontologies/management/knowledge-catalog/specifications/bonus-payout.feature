@@ -74,14 +74,15 @@ Feature: Bonus payout
     Given a team has passed a bonus allocation to Payroll & benefits
     When the allocation is checked before money moves
     Then payroll checks that the team's decision is recorded
-    And payroll checks that each person named is on payroll, or is a leaver paid pro rata under the corporate bonus rules, and a member of the team
+    And payroll checks that each person named is a member of the team during the allocation period, on the payroll record
+    And a leaver is paid pro rata (P-58, K-15)
     And payroll checks that the total is within the team's bonus portion
     And nothing else in the team's decision is weighed
     And no role approves the team's choice
 
   Scenario: Only a failing item is returned, with reasons
     Given a team has passed bonus allocations to Payroll & benefits
-    And one allocation names a person who is not a member of the team
+    And one allocation names a person who is not a member of the team during the allocation period, on the payroll record
     When the allocations are checked before money moves
     Then that allocation is not paid
     And it is returned to the team with the reasons it failed

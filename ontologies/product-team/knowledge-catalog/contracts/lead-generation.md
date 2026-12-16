@@ -25,14 +25,14 @@ Promises Sales & customer contracts that a prospect's interest shown through mar
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The prospect's interest | That a prospect has shown interest, and in what | External party: prospects (context map, section 3: "interest, leads") | yes where the prospect is a person or a contact person is named; held in Marketing | always |
-| Where the interest came from | The campaign or channel | Marketing | no | Open (entry, open question 3) |
+| *Proposed.* Where the interest came from | The campaign or channel | Marketing | no | Open (entry, open question 3) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The lead | A prospect whose interest has been captured (Product Team glossary, "Lead") | Sales & customer contracts (context map: "leads") | yes, as above |
-| The leads handed over, for review | Which leads were captured and handed over | Product marketer | yes, as above |
+| *Proposed.* The leads handed over, for review | Which leads were captured and handed over | Product marketer | yes, as above |
 
 ## Preconditions
 
@@ -42,7 +42,7 @@ Promises Sales & customer contracts that a prospect's interest shown through mar
 
 1. Captured interest is recorded as a lead and the lead is handed to Sales & customer contracts ("A prospect's interest becomes a lead handed to sales").
 2. A lead is not a qualified sales opportunity: this capability qualifies nothing, agrees no terms and binds nobody ("A lead is not a qualified sales opportunity"; `pt:catalog/contract/opportunity-management`).
-3. The Product marketer reviews lead quality after the hand-over; the hand-over does not wait for the review ("Lead quality is reviewed afterwards"; rests on the candidate mode).
+3. *Proposed.* The Product marketer reviews lead quality after the hand-over; the hand-over does not wait for the review ("Lead quality is reviewed afterwards"; rests on the candidate mode).
 
 ## Error behaviour
 
@@ -51,11 +51,11 @@ Promises Sales & customer contracts that a prospect's interest shown through mar
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A lead is to be recorded and no prospect has shown interest | `pt.not-ready.no-prospect-interest-to-capture` | No lead is recorded | Waits for interest |
-| A lead is looked for and none is recorded | `pt.not-found.lead-not-found` | Nothing is returned | Checks whether the interest was captured |
+| *Proposed.* A lead is looked for and none is recorded | `pt.not-found.lead-not-found` | Nothing is returned | Checks whether the interest was captured |
 | A lead is to be treated as a qualified opportunity, or this capability is asked to qualify or to agree anything with the prospect | `pt.not-permitted.lead-generation-qualifies-nothing` | Nothing is qualified or agreed (guarantee 2) | Takes the lead to Opportunity management |
-| A lead is to be scored, or held back on a score, and no scoring rule is recorded | `pt.undecided.lead-scoring-rules` | No score is given; the lead is handed over | Stops and raises the open question (entry, open questions 1 and 5) |
-| It must be known what may be kept about a prospect or how it may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| Interest arrives by a referral or a self-service sign-up, not through marketing | `pt.undecided.lead-from-outside-marketing` | Nothing is assumed about where it is captured | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A lead is to be scored, or held back on a score, and no scoring rule is recorded | `pt.undecided.lead-scoring-rules` | No score is given; the lead is handed over | Stops and raises the open question (entry, open questions 1 and 5) |
+| *Proposed.* It must be known what may be kept about a prospect or how it may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Interest arrives by a referral or a self-service sign-up, not through marketing | `pt.undecided.lead-from-outside-marketing` | Nothing is assumed about where it is captured | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 

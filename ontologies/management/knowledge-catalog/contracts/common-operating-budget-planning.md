@@ -29,7 +29,7 @@ Promises the team (any of the four) that the cost of a planned hire is set again
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The membership need | A stated need for a new member (stage 1); not a consensus decision | The team's Membership & hiring subdomain (the filler of `mgmt:capability/common-need-identification`) | no | always (scenario "The cost of a planned hire is set against the team's operating budget") |
-| The cost of the planned hire | A cost for a planned position, not for a person. Open: how it is made up | The team's membership role (bound per team) | no | always (same scenario) |
+| The cost of the planned hire | A cost for a planned position, not for a person. *Proposed:* Open: how it is made up | The team's membership role (bound per team) | no | always (same scenario) |
 | The team's operating budget | The budget the cost is set against | The team's budget subdomain; the team's budget role (bound per team) | no | always (same scenario) |
 | Budget advice | Advice, or alternatives when the hire does not fit; defined by Business Support's contract for `bss:capability/budget-planning-advice` | Pricing, budgeting & expense advisory (Business Support Team) | no | when the team asks for it |
 | The team's consensus decision on a budget change | A decision of the team | The team's Consensus decisions & escalation subdomain | no | when the team changes its budget. Not a way to open a vacancy for a hire that does not fit: changing the budget first so that the hire fits was not chosen (decision of 5 December 2026; guarantee 7) |
@@ -48,13 +48,13 @@ The result is the only output of the check. There is no budget confirmation: no 
 
 1. A membership need has been stated (scenario "The cost of a planned hire is set against the team's operating budget"; made true by the team's filler of `mgmt:capability/common-need-identification`). No consensus decision on the need is required: the only consensus before selection is the consensus to open the vacancy, at stage 3, after this check. Settled by the decision of 5 December 2026 (Management domain map, Decisions from review); the two fillers' contracts, written earlier, required a consensus decision here and were brought into line on 5 December 2026 (entry, Differences, 1).
 2. The cost of the planned hire has been supplied (same scenario).
-3. The team has an operating budget to set the cost against (same scenario; made true by this capability in the team's own budget journey). Open: whether it must be the agreed budget for the current period.
+3. The team has an operating budget to set the cost against (same scenario; made true by this capability in the team's own budget journey). It is the agreed budget in force at the time of the check (second open register, pt2-024).
 
 ## Guarantees
 
 1. The team knows whether the planned hire fits its operating budget, and has that result before the vacancy is opened ("The cost of a planned hire is set against the team's operating budget").
 2. The result concerns a planned position; it names no candidate and no person's pay ("The cost set against the budget is that of a planned position, never of a person").
-3. A result of "does not fit" is an outcome of the check, not a failure of it: the check has ended and its result stands. The team may ask Business Support for advice, is given alternatives, and decides which, if any, to take ("A planned hire does not fit the budget and Business Support helps find a path"). What the result means for the vacancy is guarantee 7. The advice part is open for the Business Support Team's own budget (entry, Differences, 4).
+3. A result of "does not fit" is an outcome of the check, not a failure of it: the check has ended and its result stands. The team may ask Business Support for advice, is given alternatives, and decides which, if any, to take ("A planned hire does not fit the budget and Business Support helps find a path"). What the result means for the vacancy is guarantee 7. *Proposed:* The advice part is open for the Business Support Team's own budget (entry, Differences, 4).
 4. The result never comes from Business Support as an approval or a refusal of the hire (same scenario; [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
 5. A budget, or a change to it, is agreed only by the team's consensus and recorded by the team; a draft or a proposed change alters nothing, and nothing is settled by a majority vote or a tie-breaker ("The team agrees its operating budget by consensus"; "The team cannot reach consensus on the budget or on a change to it").
 6. It promises nothing about fit with the corporate personnel and budget procedures: they are not defined (entry, Exceptions; no scenario).
@@ -69,16 +69,16 @@ New codes are proposed in the run's notes for `contracts/errors.md`. The teams' 
 | No membership need has been stated | `mgmt.not-ready.membership-need-not-agreed` (the code is kept; its meaning is now "not stated", see `errors.md`) | No result is given; the budget is unchanged | Return to stage 1 and state the need |
 | The cost of the planned hire has not been supplied | `mgmt.not-ready.hire-cost-not-supplied` | No result is given; the budget is unchanged | Supply the cost (the team's membership role) and ask again |
 | The team has no operating budget to set the cost against | `mgmt.not-ready.operating-budget-missing` | No result is given | Set the budget first (the team's own budget journey) |
-| The caller asks whether the hire fits the corporate personnel and budget procedures | `mgmt.undecided.corporate-budget-procedures-not-defined` | Only the result against the team's own budget is given (guarantee 6) | Raise the open question |
+| *Proposed.* The caller asks whether the hire fits the corporate personnel and budget procedures | `mgmt.undecided.corporate-budget-procedures-not-defined` | Only the result against the team's own budget is given (guarantee 6) | Raise the open question |
 | The result of the check is "does not fit" and the vacancy is to be agreed, defined or opened | `mgmt.declined.hire-does-not-fit-budget` (replaces the earlier `undecided` code for a hire that does not fit: the case is decided) | The result "does not fit" stands; the vacancy is not opened and no consensus to open it stands (guarantee 7) | Do not open the vacancy. It can be opened only when the team's own check gives "fits" against the existing budget; what the team does to get there is not recorded (Open questions, 9 to 11) |
-| The hire changes the budget and the team does not reach consensus on the change | Open: the code belongs to the contract of `mgmt:capability/common-consensus-decision-making` | The budget stays as it was (guarantee 5) | Ask Business Support to coach and advise; an unresolved issue goes to the Management Team |
+| *Proposed.* The hire changes the budget and the team does not reach consensus on the change | Open: the code belongs to the contract of `mgmt:capability/common-consensus-decision-making` | The budget stays as it was (guarantee 5) | Ask Business Support to coach and advise; an unresolved issue goes to the Management Team; for the Management Team's own budget, to the CEO or the CTO, whose answer on finance is direction, then to the board of directors (Team Management 2; D-02; E-1) |
 
 Failures of the advice itself are defined by Business Support's contract for Budget planning advice, not here.
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting` (as each team's domain map and the operating model extend it to that team): guarantee 5.
-- Guarantee 7 rests on the decision of 5 December 2026 (Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). No policy or invariant in a catalog states it yet.
+- Guarantee 7 rests on the decision of 5 December 2026 (Management domain map, Decisions from review, "When a team's own check says a planned hire does not fit its operating budget, what can the team do?"). Point 6 of `mgmt:catalog/policy/hiring-within-corporate-procedures` states it (Confirmation 3, 10 December 2026).
 - `mgmt:catalog/policy/hiring-within-corporate-procedures`: the reason the check exists in this journey; its content is undefined, so it shows only as guarantee 6 and the `undecided` code.
 - `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule, honoured from the team's side): guarantee 4.
 
@@ -114,7 +114,7 @@ Removed by the decision of 5 December 2026 (no budget confirmation): the row in 
 3. Settled; no longer open: a hire that does not fit stops the vacancy, whether or not an alternative is taken (guarantee 7; decision of 5 December 2026). The number is kept so that references to the questions below still hold. Still open here: whether the advice part of guarantee 3 holds for the Business Support Team's own budget.
 4. Whether the check needs its own consensus decision when the hire changes the agreed budget. Since guarantee 7 the hire must fit the existing budget; whether anything of this question remains is for the steward, as is the last error row (a hire that "changes the budget").
 5. How a planned hire is costed, and where the figures come from. Parked.
-6. Whether the budget must be the agreed one for the current period; the budget period is not recorded. Parked.
+6. *Settled in part (pt2-024):* the budget checked against is the agreed budget in force at the time of the check. The budget period is not recorded. Parked.
 7. No context-map row carries the cost of a planned hire from a team's Membership & hiring to its budget subdomain (Product Team contract, open question 4). Parked.
 8. Guarantee 6 has no scenario.
 9. What the team does after a result of "does not fit": whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget. Not recorded (entry, open question 9). *Narrowed (second open register, pt2-024, Board answer 5):* a revised draft budget never opens the vacancy for the hire that gave "does not fit"; a later check gives "fits" only in a new hiring journey restarted from the need, against the agreed budget in force at the time of that check.

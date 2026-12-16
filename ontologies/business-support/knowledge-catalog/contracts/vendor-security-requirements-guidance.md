@@ -39,12 +39,12 @@ Promises a team that asks an explanation of the published security requirements 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for an explanation | That a team asks which requirements a vendor must meet, which evidence to gather, or what a signed-off result means | The team that asks. Open: no context-map row carries it from a Product Team to Vendor management advice (Open question 3). The request for the check itself goes to Security policy & risk (Q-100) | no | always |
+| Request for an explanation | That a team asks which requirements a vendor must meet, which evidence to gather, or what a signed-off result means | *Proposed:* The team that asks. Open: no context-map row carries it from a Product Team to Vendor management advice (Open question 3). The request for the check itself goes to Security policy & risk (Q-100) | no | always |
 | The data classification | The classification of the data the vendor will handle, which sets which vendor security requirements apply (Data Management & Security 12) | Data governance & stewardship (`bss:capability/data-classification`) | no | always |
 | The vendor and what it will handle | Which vendor is considered, and for what purchase; in this journey, a recruiting partner that will handle candidate data | The team that asks; in this journey the fitting partners come from Recruiting partner sourcing (`bss:capability/recruiting-partner-search`) | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 7) | always |
 | The published vendor security requirements | The security requirements vendors must meet, as published | Security policy & risk, over the row "vendor security requirements" (cross-domain contract exists) | no | always |
 | The signed-off result of the vendor check | Which published requirements the vendor's evidence meets and what is missing, as signed off in Security policy & risk | Security policy & risk (`bss:capability/vendor-security-requirements`); read here, never made here (Q-100). Signed off by the Security risk architect (R-11). Carried read-only by the event `bss:event/vendor-security-requirements/vendor-assessment-result-approved` on the existing "vendor security requirements" contract, with no second contract (third open register bss3-024) | no (subject to Open question 7) | only to explain a result |
-| Vendor security checklist | The checklist kept for self-service use (graph, Procurement guidance curator's contribution) | Vendor management advice. Not written | no | Open |
+| *Proposed.* Vendor security checklist | The checklist kept for self-service use (graph, Procurement guidance curator's contribution) | Vendor management advice. Not written | no | Open |
 
 The vendor's evidence is no longer an input here: the team gives it to Security policy & risk with its request for the check, on the two-way row Purchasing & outside services to Security policy & risk (Q-100; drawn by the cartographer).
 
@@ -84,12 +84,12 @@ Codes are defined in [`errors.md`](errors.md). The `undecided` ones stop and rai
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A requirement is to be explained and it is still a draft | `bss.not-ready.vendor-security-requirements-not-approved` (existing) | The draft is explained as nothing and applied to no vendor (guarantee 2) | Uses what is published; waits for the approval |
-| No published requirement covers the vendor or the matter (precondition 2) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No requirement is stated that has not been published as one (guarantees 1 and 2) | Raises the need with the Security risk architect |
+| *Proposed.* No published requirement covers the vendor or the matter (precondition 2) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No requirement is stated that has not been published as one (guarantees 1 and 2) | Raises the need with the Security risk architect |
 | A result is to be explained and Security policy & risk has not signed it off | `bss.not-ready.vendor-check-result-not-approved` (existing) | Nothing is explained as a result (guarantee 4) | Waits for the sign-off in Security policy & risk |
 | The capability is asked whether the team may buy from the vendor, or to choose or refuse it | `bss.declined.vendor-check-is-not-a-purchase-decision` (existing) | No vendor is chosen or refused and no purchase approved or refused (guarantee 5) | The team decides, with the result in hand |
-| A request or a result is to pass to or from a subdomain or team no context-map row links for it | `bss.undecided.vendor-security-requirements-handover-message` (existing) | Open | Stops and raises the open question (Open question 3) |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
-| A result is looked for and none has been signed off for the vendor | `bss.not-found.no-vendor-check-result` (existing) | Nothing is returned as a result | Asks for the check in Security policy & risk |
+| *Proposed.* A request or a result is to pass to or from a subdomain or team no context-map row links for it | `bss.undecided.vendor-security-requirements-handover-message` (existing) | Open | Stops and raises the open question (Open question 3) |
+| *Proposed.* The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
+| *Proposed.* A result is looked for and none has been signed off for the vendor | `bss.not-found.no-vendor-check-result` (existing) | Nothing is returned as a result | Asks for the check in Security policy & risk |
 
 No longer errors here (second confirmation cycle, 10 December 2026; Q-100 option (a)): the check operations left this capability, so a missing piece of evidence (`bss.not-ready.vendor-evidence-not-provided`), evidence of uncertain kind (`bss.undecided.vendor-evidence-acceptable`) and a declined proposed result (`bss.declined.vendor-check-result-not-accepted`) are not raised here. The first two stay in use by `bss:catalog/contract/vendor-security-requirements`, where the check is held; a declined assessment there is `bss.declined.vendor-assessment-result-not-accepted`. `bss.declined.vendor-check-result-not-accepted` is cited by no other contract or tool design and retires (Q-100).
 
@@ -107,22 +107,23 @@ No longer errors (second open register, point 16, confirmed 10 December 2026; bo
 
 ## Related capabilities
 
-Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 rests on `bss:capability/vendor-security-requirements`, and precondition 3 on the result it signs off; under C-27 A that capability is added to stage 3 of this journey (graph change for the steward), but no typed edge between it and this capability is recorded or proposed here.
+Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 rests on `bss:capability/vendor-security-requirements`, and precondition 3 on the result it signs off; under C-27 A that capability is at stage 3 of this journey, but no typed edge between it and this capability is recorded or proposed here.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3, before the explanation of the check (note reworded with Q-067). A team may name a vendor itself, so not `requires` |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3; not `requires` |
 
 Moved away from this capability (third open register bss3-021, 10 December 2026; Q-067 rule, C-27 A): the edges `precedes` `bss:capability/vendor-selection-guidance` and `parallel_with` `bss:capability/data-protection-impact-checks` (both directions) now start from `bss:capability/vendor-security-requirements`, which holds the check. This capability only explains the check, so it orders nothing; its `uses` at stage 3 stay. The optional edge `sourcing-options-advice` `precedes` `vendor-security-requirements` is not drawn (C-31 B).
 
-The edge `vendor-security-requirements-guidance` `precedes` `pt:capability/team-vendor-management` is re-pointed to come from `bss:capability/vendor-security-requirements`, still `precedes` (Q-067; J10; `pt-finance`); it no longer belongs to this contract once the steward applies it.
+The edge to `pt:capability/team-vendor-management` now starts from `bss:capability/vendor-security-requirements` (Q-067; J10).
 
 ## Links
 
 - Capability entry: [`../capabilities/vendor-security-requirements-guidance.md`](../capabilities/vendor-security-requirements-guidance.md)
 - Specification: [`../specifications/vendor-security-requirements-guidance.feature`](../specifications/vendor-security-requirements-guidance.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: none recorded on this capability. Business Support domain map, Scope decisions, "Procurement" and "Data management & security"; Decisions from review, "Who buys, and who advises?".
+- Decisions: decisions-steward-survey.md, Legal 3, Data Management & Security 12 and People Enablement 10; Management decisions-steward-survey.md, Shared Operations 6; open register bss-041; second confirmation cycle Q-100 option (a); The Board, C-27 A, C-28 A and R-11. Business Support domain map, Scope decisions, "Procurement" and "Data management & security"; Decisions from review, "Who buys, and who advises?".
 - Cross-domain contracts it relies on: [`security-policy-risk-to-vendor-management-vendor-security-requirements.md`](security-policy-risk-to-vendor-management-vendor-security-requirements.md), over the row "vendor security requirements" (exists; this capability is its customer side). Towards a Product Team: "sourcing and vendor advice", realized by [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (exists; its "Vendor advice" line is Open and its row names another subdomain), and "Vendor management advice", which carries the security part of supplier-risk guidance and the checklist out to the team (open register bss-022), realized by [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051).
 
 ## Open questions

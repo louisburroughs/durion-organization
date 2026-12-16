@@ -31,8 +31,8 @@ Promises whoever in Financial Advisory builds on allocated costs that shared and
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method"); until it is agreed, an interim method stated in the output (Financial Advisory 2) | Accounting & financial reporting (Management Team), where the method is set as an accounting policy, with Business Support advising on it and applying it (Management decision, Finance & Investor Relations 10); held for use in Product economics & profit participation. Its agreed content is Open (Open question 2) | no | always |
-| The costs to be assigned | Shared and direct costs as the team books and actuals record them (context-map row "team books & actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 4). Treated as "no" until then | always; costs in the books only (Financial Advisory 1) |
+| Cost allocation method | The one agreed method for assigning shared and direct costs to products (Business Support glossary, "Cost allocation method"); until it is agreed, an interim method stated in the output (Financial Advisory 2) | Accounting & financial reporting (Management Team), where the method is set as an accounting policy, with Business Support advising on it and applying it (Management decision, Finance & Investor Relations 10); held for use in Product economics & profit participation. Its content is decided: direct costs only (fifth open register, P-29 A); until Accounting & financial reporting puts it in force as an accounting policy, the interim method applies (Financial Advisory 2) | no | always |
+| The costs to be assigned | Shared and direct costs as the team books and actuals record them (context-map row "team books & actuals") | Accounting & financial reporting (Management Team) | *Proposed:* Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 4). Treated as "no" until then | always; costs in the books only (Financial Advisory 1) |
 | Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2) |
 | The closed period the costs belong to | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team) | no | always |
 
@@ -43,11 +43,11 @@ A planned cost, the cost of the proposed yearly inflation adjustment included, i
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Allocated costs | The costs handed over, assigned to products by the cost allocation method; while the interim method is used, the method is stated and the allocation is labelled provisional | Product economics & profit participation (held there; used by Product P&L reporting and checked for the profit participation calculation) | no (subject to Open question 4) |
-| Record of the allocation | Open (entry, open question 7) | Open | Open |
+| *Proposed.* Record of the allocation | Open (entry, open question 7) | Open | Open |
 
 ## Preconditions
 
-1. A cost allocation method, or until one is agreed an interim method stated in the output, is the same for every product (domain map, "consistent cost allocation"; Financial Advisory 2). The agreed method is set in Accounting & financial reporting (Management Team) as an accounting policy, which needs the Management Team's consensus when it is material (Finance & Investor Relations 10); Business Support advises on it in the journey `bss:journey/cost-allocation-method-upkeep`. No method is set yet (journey maps, gap).
+1. A cost allocation method, or until one is agreed an interim method stated in the output, is the same for every product (domain map, "consistent cost allocation"; Financial Advisory 2). The agreed method is set in Accounting & financial reporting (Management Team) as an accounting policy, which needs the Management Team's consensus when it is material (Finance & Investor Relations 10); Business Support advises on it in the journey `bss:journey/cost-allocation-method-upkeep`. Its content is decided as direct costs only (fifth open register, P-29 A); until it is in force in Accounting & financial reporting, the interim method applies.
 2. The costs to be assigned have been received as the books record them for a period that has been closed (specification; context maps, row "team books & actuals"; Financial Advisory 1).
 
 ## Guarantees
@@ -62,33 +62,31 @@ A planned cost, the cost of the proposed yearly inflation adjustment included, i
 
 ## Error behaviour
 
-Codes are new unless marked existing; the new ones are in this run's notes for [`errors.md`](errors.md). No scenario covers any of these; the `undecided` ones stop and raise the open question.
+Codes are defined in [`errors.md`](errors.md). Rows 2 and 3 are covered by the scenarios "A planned cost is not allocated" and "Costs of a period that is not closed are not allocated"; no scenario covers the others, and the `undecided` ones stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The costs to be assigned have not been received from the books (precondition 2) | `bss.not-ready.team-books-and-actuals-not-received` (existing) | No allocation is made | Waits for the books and actuals from Accounting & financial reporting |
+| *Proposed.* The costs to be assigned have not been received from the books (precondition 2) | `bss.not-ready.team-books-and-actuals-not-received` (existing) | No allocation is made | Waits for the books and actuals from Accounting & financial reporting |
 | An allocation is asked for a planned cost that is not in the books, the cost of the proposed yearly inflation adjustment included | `bss.declined.planned-cost-not-allocated` (survey knock-on notes; replaces `bss.undecided.cost-allocation-of-planned-cost`, Financial Advisory 1) | No planned cost is shown as allocated to a product, a budget or a P&L (guarantee 5) | Asks Pricing, budgeting & expense advisory |
 | The costs are for a period that is not closed | `bss.not-ready.period-not-closed` (survey knock-on notes; replaces `bss.undecided.cost-allocation-from-open-period`, Financial Advisory 1) | No allocation is made (guarantee 6) | Waits for the period to be closed |
-| Allocated costs are asked for and no allocation has been made | `bss.not-found.no-cost-allocation-made` | Nothing is returned as allocated costs | Asks for the allocation to be made, or waits for the method and the costs |
-| Allocated costs are asked for by a reader no source names | `bss.undecided.cost-allocation-readers` | The allocated costs are not handed over | Open: Open question 5 |
+| *Proposed.* Allocated costs are asked for and no allocation has been made | `bss.not-found.no-cost-allocation-made` | Nothing is returned as allocated costs | Asks for the allocation to be made, or waits for the method and the costs |
+| *Proposed.* Allocated costs are asked for by a reader no source names | `bss.undecided.cost-allocation-readers` | The allocated costs are not handed over | Open: Open question 5 |
 
 ## Rules enforced
 
 - `bss:catalog/policy/financial-advice-is-advisory`: guarantee 4.
 - Business Support domain map, Decisions from review, "Who handles finance transactions?" (a decision, not a rule entry): guarantee 2.
-- Business Support domain map, subdomain text "consistent cost allocation" (no rule entry; the method has no content): precondition 1, guarantee 1.
+- `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 4 (applying the method sets no pay rate).
+- Business Support domain map, subdomain text "consistent cost allocation" (no rule entry; the method's content is P-29 A, direct costs only): precondition 1, guarantee 1.
 - The capability's candidate mode (graph: "a person with AI help is needed only when the method itself is revised"): guarantee 3. A candidate, not a rule.
 
 ## Related capabilities
 
-Edges within `mgmt:journey/yearly-pay-rate-adjustment` only. By the decision of 7 December 2026 (Financial Advisory 1) this capability leaves stage 2 of that journey, so all four edges are to be removed from the graph (listed in the survey knock-on notes).
+The four edges in `mgmt:journey/yearly-pay-rate-adjustment` were removed (Financial Advisory 1).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/role-and-pay-frameworks` | precedes (to be removed) | `bss:capability/cost-allocation` | Stage 1 comes before stage 2 |
-| `bss:capability/cost-allocation` | parallel_with (to be removed) | `mgmt:capability/cash-flow-and-treasury-management` | Same stage 2 |
-| `bss:capability/cost-allocation` | precedes (to be removed) | `mgmt:capability/pay-and-reward-decisions` | Stage 2 comes before stage 3 |
-| `bss:capability/cost-allocation` | precedes (to be removed) | `mgmt:capability/consensus-decision-making` | Stage 2 comes before stage 3 |
+| `bss:capability/profit-participation-calculation` | requires | `bss:capability/cost-allocation` | The calculation checks allocated costs (entry, Roles: contributing role) |
 
 Outside this journey, the Product P&L reporting contract's precondition 3 names this capability; that edge belongs to the journeys both are used in and is not reported here.
 
@@ -98,7 +96,7 @@ Outside this journey, the Product P&L reporting contract's precondition 3 names 
 - Specification: [`../specifications/cost-allocation.feature`](../specifications/cost-allocation.feature)
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md)
 - Decisions: Business Support domain map, Decisions from review, "Who handles finance transactions?" (the Management Team; Business Support keeps product economics to explain each team's numbers)
-- Cross-domain contracts it relies on: none exists. The row "team books & actuals" (Accounting & financial reporting → Product economics & profit participation) has no cross-domain contract; the Management Team owns what is exposed. The row "reporting standards" has none either; Business analytics methods & training owns what is exposed. Allocated costs pass inside the Financial Advisory domain (a shared model). No row carries anything for the yearly pay adjustment (Open question 1), so no cross-domain contract is written.
+- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals`](../../../management/knowledge-catalog/contracts/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals.md) (the Management Team's); [`business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards`](business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards.md). Allocated costs pass inside the Financial Advisory domain (a shared model). No row carries anything for the yearly pay adjustment (Open question 1), so no cross-domain contract is written.
 
 ## Open questions
 
@@ -109,7 +107,7 @@ For the steward (the answer would change a stage or a specification outcome):
 
 Parked:
 
-3. Which costs are shared and which direct, and which employment costs beyond base pay follow a pay rate into a team's books (entry, open question 4).
+3. Which costs are shared and which direct, and which employment costs beyond base pay follow a pay rate into a team's books (entry, open question 4). Direct costs are listed by P-29 A (fifth open register); every other cost stays corporate.
 4. Whether the costs handed over show one person's pay; if so those inputs are personal data (entry, open question 5). Needs agreement from `mgmt-finance-investor-relations`, `mgmt-human-resources` and `bss-data-management-security`.
 5. Who may read allocated costs outside Financial Advisory (entry, open question 6).
-6. Retention of allocations; the reporting standards; the candidate mode and role names (entry, open questions 7 to 9).
+6. Retention of allocations; the reporting standards; the candidate mode (entry, open questions 7 to 9).

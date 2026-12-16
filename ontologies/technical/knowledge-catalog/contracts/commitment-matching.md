@@ -34,7 +34,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The planned work | The work the team has planned, to be set against commitments | Project management (Work coordinator; `tech:capability/team-work-planning`) | no | always |
-| The members' recorded commitments | What each member has committed to in the member's TMLU | Responsibilities & TMLUs (TMLU steward; graph, "source of members' commitments" and "Source of members' current TMLU commitments") | yes; held in the team's own TMLU records, in Responsibilities & TMLUs | always. What an AI agent may read of it is Open (open question 4) |
+| The members' recorded commitments | What each member has committed to in the member's TMLU | Responsibilities & TMLUs (TMLU steward; graph, "source of members' commitments" and "Source of members' current TMLU commitments") | yes; held in the team's own TMLU records, in Responsibilities & TMLUs | always. *Proposed:* What an AI agent may read of it is Open (open question 4) |
 | The member's confirmation of a match | Confirmation given or not given; it is the approval (Team Management 4), the agreement of the member whose commitment it is and of the covering member, stated as "the member concerned" with no role id (open register pt-039) | The member concerned (no role in the graph stands for a member; a role id for "a team member as such" is a parked role question) | yes; the team's own record, in Project management | for a match to stand |
 | The allocated commitments of a person with no TMLU yet | Which first responsibilities a placed person has taken | Responsibilities & TMLUs (`tech:catalog/contract/responsibility-allocation`, output "The allocated commitments, for planning") | yes | at placement, before the first TMLU: only these are matched (Team Management 5) |
 
@@ -44,7 +44,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 | --- | --- | --- | --- |
 | A proposed match | That a piece of planned work fits a member's commitment, not yet confirmed | The member concerned and the Work coordinator | yes |
 | The matches | Which planned work is matched to which member's commitment | Project management, for planning and tracking the team's work | yes; the team's own record |
-| The unmatched work | Which planned work no member's commitment covers | Project management: Team work planning (`tech:capability/team-work-planning`); then the team; then Staffing needs planning (`tech:capability/staffing-needs-planning`) (Team Management 5) | no (proposed: it names the work, not a member) |
+| The unmatched work | Which planned work no member's commitment covers | Project management: Team work planning (`tech:capability/team-work-planning`); then the team; then Staffing needs planning (`tech:capability/staffing-needs-planning`) (Team Management 5) | *Proposed:* no (it names the work, not a member) |
 | A disagreement over a match | That a member disagrees with a proposed match | The team (Consensus decisions & escalation) (Team Management 4) | yes |
 
 ## Preconditions
@@ -84,18 +84,18 @@ No policy or invariant in the Technical Team's catalog governs this capability.
 - The team matches its own work to its members' commitments (Technical domain map, Project management); no catalog rule entry. Shows as the capability as a whole.
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records` (the Technical domain map states the same for this team): shows as guarantee 6 and in the Personal data column.
 
-Guarantees 1 and 3 rest on the graph's mode and mode reason, which are candidates.
+Guarantees 1 and 3 rest on Team Management 4 and the specification's scenarios.
 
 ## Related capabilities
 
-Edges to capabilities of `tech:journey/graduate-and-developing-employee-placement` only.
+Edges to capabilities of `tech:journey/graduate-and-developing-employee-placement`, and the Team work planning edge (tech-069).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/responsibility-allocation` | precedes | `tech:capability/commitment-matching` | Both are in stage 4, "Allocation of initial responsibilities"; `tech:journey/first-tmlu-agreement` puts the allocation (stage 1) before the matching (stage 5), and `tech:journey/team-work-planning-cycle` uses both in stage 3. Order only: no output of the allocation is a settled precondition here (open question 1) |
 | `tech:capability/team-work-planning` | triggers | `tech:capability/commitment-matching` | The planned work is handed on to be matched to members' commitments (open register tech-069; replaces the "precedes or triggers" doubt) |
 
-Not reported: an edge from `tech:capability/member-selection` or `tech:capability/consensus-decision-making` (stage 3, "Admission to membership"): whether admission is what makes the person a member is the open question of stage 2, and the order of the stages is already carried by Responsibility allocation. No edge to `tech:capability/mentor-capacity-monitoring` or `tech:capability/staffing-needs-planning` (stage 2): no source relates them to the matching.
+Not reported: an edge from `tech:capability/member-selection` or `tech:capability/consensus-decision-making` (stage 3, "Admission to membership"): admission by the team's consensus is what makes the person a member (Talent Development 7), and the order of the stages is already carried by Responsibility allocation. No edge to `tech:capability/mentor-capacity-monitoring` or `tech:capability/staffing-needs-planning` (stage 2): no source relates them to the matching.
 
 ## Links
 

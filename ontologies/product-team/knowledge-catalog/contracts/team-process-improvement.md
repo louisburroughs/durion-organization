@@ -35,7 +35,7 @@ Promises the Product Team's members that a review of how the team works, or a pr
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What prompts a look at how the team works | A review point, or a problem a member raised with a process (home journey trigger) | The team's members; Work coordinator | Open: whether a review may concern a member's work (open question 2) | to propose a change |
-| A lesson the team decided to adopt from a walk | An improvement another team showed, which the team decided by consensus to adopt | Project management (`pt:capability/cross-team-improvement-sharing`), after Consensus decisions & escalation (walk journey stage 4; *Proposed* route) | no | when the change starts from a walk |
+| *Proposed.* A lesson the team decided to adopt from a walk | An improvement another team showed, which the team decided by consensus to adopt | Project management (`pt:capability/cross-team-improvement-sharing`), after Consensus decisions & escalation (walk journey stage 4; *Proposed* route) | no | when the change starts from a walk |
 | The team's decision on a proposed change | That the team agreed the change by consensus, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | to record a change as agreed |
 
 ## Outputs
@@ -72,7 +72,7 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). M
 | A vote or tie-breaker is proposed to settle the change | `pt.declined.vote-or-tie-breaker` (exists) | The change is not decided | Return to seeking consensus |
 | An agreed change is to be passed on or read and none is recorded | `pt.not-found.process-change-not-found` | Nothing is passed on | Check which change is meant, or take it to the team's agreement first |
 | The capability is asked to change another team's processes, to change a member's responsibilities itself, to have its change approved outside the team, or to run a walk | `pt.declined.outside-team-process-improvement` | Nothing of these changes (guarantees 3, 4 and 5) | The team that owns the process; Responsibilities & TMLUs; Cross-team improvement sharing and the walks Business Support organizes |
-| A review would look at, or an AI agent would read, an individual member's work | `pt.undecided.process-review-names-member` | Nothing about a member is read or recorded on an assumption | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* A review would look at, or an AI agent would read, an individual member's work | `pt.undecided.process-review-names-member` | Nothing about a member is read or recorded on an assumption | Stop and raise the open question (entry, open question 2) |
 
 ## Rules enforced
 

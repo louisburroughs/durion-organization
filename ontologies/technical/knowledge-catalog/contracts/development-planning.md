@@ -28,7 +28,7 @@ sources:
 
 # Development planning: capability contract
 
-Promises a person placed in the Technical Team, and the mentoring that works from the result, that the person's development plan is drawn from the person's assessment and the approved technical skills framework, is agreed by the person and the matched mentor (no other approval), passes to Mentoring & skill growth and, for a new member, to the negotiation of the first TMLU in Responsibilities & TMLUs, stays in the Technical Team's own record, and changes nothing about the person's employment, role or base pay. The same holds for each revision. The capability is a proposal in the graph.
+Promises a person placed in the Technical Team, and the mentoring that works from the result, that the person's development plan is drawn from the person's assessment and the approved technical skills framework, is agreed by the person and the matched mentor (no other approval), passes to Mentoring & skill growth and, for a new member, to the negotiation of the first TMLU in Responsibilities & TMLUs, stays in the Technical Team's own record, and changes nothing about the person's employment, role or base pay. The same holds for each revision.
 
 ## Inputs
 
@@ -48,7 +48,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted plan, awaiting agreement | A draft of the person's development plan, or of a revision | The matched Mentor (role); held in Onboarding & capability assessment | yes |
-| The development plan | The person's agreed development plan | Mentoring & skill growth (context-map row "development plans"; the Mentor role); Responsibilities & TMLUs, where the member and affected colleagues weigh its goals in negotiating the first TMLU (Talent Development 9; no context-map row yet). Held in the Technical Team's own record (Talent Development 5) | yes |
+| The development plan | The person's agreed development plan | Mentoring & skill growth (context-map row "development plans"; the Mentor role); Responsibilities & TMLUs, where the member and affected colleagues weigh its goals in negotiating the first TMLU (Talent Development 9; context-map row "development plan and mentor match for the first TMLU"). Held in the Technical Team's own record (Talent Development 5) | yes |
 
 ## Preconditions
 
@@ -77,8 +77,8 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 | No technical skills framework has been approved | `tech.not-found.technical-skills-framework-not-approved-yet` | No plan is drafted against a draft framework | Asks for the framework to be drafted and approved |
 | A plan is to be approved and none has been drafted | `tech.not-ready.development-plan-not-drafted` | Nothing is approved | Drafts the plan first |
 | A draft is to be read or used as the plan, or approved, and the person or the matched Mentor has not agreed it | `tech.not-ready.development-plan-not-agreed` | The draft does not stand; mentoring does not work from it (guarantee 2) | Puts the draft to the person and the Mentor |
-| The person or the matched Mentor declines the draft | `tech.declined.development-plan-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
-| The person leaves, or the placement ends, while the plan is being drafted or agreed | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, Exceptions; `tech:journey/departure-during-development`) |
+| *Proposed.* The person or the matched Mentor declines the draft | `tech.declined.development-plan-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
+| *Proposed.* The person leaves, or the placement ends, while the plan is being drafted or agreed | `tech.withdrawn.person-left-during-development` | Open; guarantee 5 still holds | Open (entry, Exceptions; `tech:journey/departure-during-development`) |
 
 ## Rules enforced
 
@@ -88,7 +88,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 
 ## Related capabilities
 
-Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`, and the edge from the TMLU review decided in Team Management 6. Proposed; the graph still has the earlier edges.
+Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`, and the edge from the TMLU review decided in Team Management 6. All five edges are in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -104,13 +104,13 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 - Specification: [`../specifications/development-planning.feature`](../specifications/development-planning.feature)
 - Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)
 - Decisions: Technical steward survey, 7 December 2026, Talent Development 5, 8 and 9 (`ontologies/technical/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none within Talent Development. The plan's passage to Responsibilities & TMLUs crosses domains and has no context-map row or cross-domain contract yet (open question 3).
+- Cross-domain contracts it relies on: none within Talent Development. The plan's passage to Responsibilities & TMLUs crosses domains and has a context-map row ("development plan and mentor match for the first TMLU") and no cross-domain contract yet (open question 3).
 
 ## Open questions
 
 1. *Closed (Talent Development 8):* the mentor is matched first, and the person and the matched mentor agree each plan and revision.
 2. *Closed (Talent Development 8):* the Capability assessor does not also approve.
-3. *Closed (Talent Development 9):* the plan is an input to the first TMLU, weighed by the member and affected colleagues in Responsibilities & TMLUs; the mentor may advise. Still open: the context-map row and cross-domain contract that carry it. Needs agreement from `tech-team-management`.
+3. *Closed (Talent Development 9):* the plan is an input to the first TMLU, weighed by the member and affected colleagues in Responsibilities & TMLUs; the mentor may advise. The context-map row "development plan and mentor match for the first TMLU" carries it. Still open: the cross-domain contract that carries it. Needs agreement from `tech-team-management`.
 4. What a plan holds, and when it is revised or closed (entry, open question 4). Revision is agreed the same way (Talent Development 8); closure has no operation.
 5. Who other than the person, the Mentor and the Capability assessor may read the plan, and for how long it is kept. Decided that it stays in the Technical Team's own record (Talent Development 5).
 6. What happens when the person and the Mentor do not agree (entry, open question 6). The draft simply does not stand.

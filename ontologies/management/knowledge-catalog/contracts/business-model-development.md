@@ -22,17 +22,17 @@ sources:
 
 # Business model development: capability contract
 
-Promises every team that the corporate business model in force is changed only by a revision that those with the right to change it have approved, and never by a draft; and promises Accounting & financial reporting that a revision changes no profit participation rule. The capability is a candidate (`basis: proposal`); the grouping of inputs and outputs is *Proposed*, and the contract states no law.
+Promises every team that the corporate business model in force is changed only by a revision that those with the right to change it have approved, and never by a draft; and promises Accounting & financial reporting that a revision changes no profit participation rule. The grouping of inputs and outputs is *Proposed*, and the contract states no law.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Evidence on how the model works | Feedback from teams, product results and investor feedback; in aggregate, never about a person | Product portfolio management (same domain; candidate role Portfolio steward); Existing investor relations (context-map row "Investor feedback"); Product Teams and Business Support's product P&L. Open: no row carries the last two to Strategy (entry, open question 6) | no | always, for a revision |
+| Evidence on how the model works | Feedback from teams, product results and investor feedback; in aggregate, never about a person | Product portfolio management (same domain; Portfolio steward, `mgmt:role/portfolio-steward`); Existing investor relations (context-map row "Investor feedback"); Product Teams and Business Support's product P&L. *Proposed:* Open: no row carries the last two to Strategy (entry, open question 6) | no | always, for a revision |
 | Who may change the business model | The decision right, as Governance defines it: the Management Team, by consensus (Strategy & Governance 1 and 2) | Governance, Reserved authority definition (context-map row "Decision rights, approvals") | no | before a revision is approved |
-| The profit participation rules in force | The rules that are part of the model, as set | Accounting & financial reporting (graph). Open: no context-map row to Strategy | no | when a revision touches how profits are shared |
-| A product's own business model outline | A product's model within the corporate one | New product & ontology proposals, Product Team (graph). Open: no row to Strategy (entry, open question 5) | no | Open |
-| A drafted revision | A draft; never the business model | Chief executive officer (candidate role) | no | always |
+| The profit participation rules in force | The rules that are part of the model, as set | *Proposed:* Accounting & financial reporting (graph). Open: no context-map row to Strategy | no | when a revision touches how profits are shared |
+| *Proposed.* A product's own business model outline | A product's model within the corporate one | New product & ontology proposals, Product Team (graph). Open: no row to Strategy (entry, open question 5) | no | Open |
+| A drafted revision | A draft; never the business model | Chief executive officer (`mgmt:role/chief-executive-officer`) | no | always |
 | The approval of the revision | That the Management Team has agreed it by consensus; the board does not approve the business model (Strategy & Governance 1) | Consensus decisions & escalation (Management Team) | no | before a revision is in force |
 | The changed profit participation rule | That a rule change the revision needs has been made where the rules are set (for the profit rules the Management Team is paid under, with the board's approval) | Accounting & financial reporting | no | when the revision needs a rule changed |
 
@@ -42,13 +42,13 @@ Promises every team that the corporate business model in force is changed only b
 | --- | --- | --- | --- |
 | The drafted revision, awaiting approval | A draft, with the evidence it rests on | Chief executive officer; the decision on the revision (journey stage 4) | no |
 | The corporate business model in force | The model as approved | Every team, through publication (journey stage 5; Internal corporate announcements and Operating procedure documentation, same domain) | no |
-| A need to change a profit participation rule | That a revision would need a rule changed; never the changed rule | Accounting & financial reporting (journey `hands_to`). Open: no context-map row | no |
+| *Proposed.* A need to change a profit participation rule | That a revision would need a rule changed; never the changed rule | Accounting & financial reporting (journey `hands_to`). Open: no context-map row | no |
 
 ## Preconditions
 
 1. For a revision to be drafted: evidence on how the model works exists ("A revision is drafted from evidence of how the model works in practice").
 2. For a revision to be in force: the Management Team has agreed it by consensus ("A drafted revision is not the business model until it is approved"; Strategy & Governance 1 and 2).
-3. For a revision that needs a profit participation rule changed to be in force: the rule change is ready to come into force at the same time ("A needed profit-rule change comes into force with the revision"; Strategy & Governance 2).
+3. For a revision that needs a profit participation rule changed to be in force: the rule change is ready to come into force at the same time (Strategy & Governance 2).
 
 ## Guarantees
 
@@ -57,7 +57,7 @@ Promises every team that the corporate business model in force is changed only b
 3. A revision changes no profit participation rule; a change to a rule is left to Accounting & financial reporting ("A revision does not change the profit participation rules").
 4. Developing the model does not define who may change it: that is taken from Governance as it stands (graph edge to Governance; Reserved authority definition contract). No scenario.
 5. A product's own business model stays the Product Team's to propose within the corporate one (graph edge to New product & ontology proposals; candidate). No scenario.
-6. A revision that needs a profit participation rule changed comes into force together with that change, never before it ("A needed profit-rule change comes into force with the revision"; Strategy & Governance 2).
+6. A revision that needs a profit participation rule changed comes into force together with that change, never before it (Strategy & Governance 2).
 
 ## Error behaviour
 
@@ -67,16 +67,16 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-r
 | --- | --- | --- | --- |
 | A drafted revision is to be put in force and it has not been approved | `mgmt.not-ready.business-model-revision-not-approved` | The model in force stands (guarantee 2) | Takes the draft to the decision |
 | A revision that needs a profit participation rule changed is to be put in force before the rule change is ready | `mgmt.not-ready.business-model-revision-awaits-profit-rule-change` | The model in force stands (guarantee 6) | Waits for the rule change in Accounting & financial reporting |
-| The corporate business model is asked for and none is recorded as such | `mgmt.not-found.business-model-not-recorded` | No draft is given in its place | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The corporate business model is asked for and none is recorded as such | `mgmt.not-found.business-model-not-recorded` | No draft is given in its place | Stops and raises the open question (entry, open question 1) |
 | A revision would change a profit participation rule | `mgmt.not-permitted.profit-participation-rule-change-in-business-model` | The rule is unchanged (guarantee 3) | Takes the change to Accounting & financial reporting, where the rules are set |
 | A revision is to be drafted and there is no evidence on how the model works | `mgmt.not-ready.business-model-evidence-missing` | Nothing is drafted as a revision | Gathers the evidence first |
-| A product's business model no longer fits the revised corporate one | `mgmt.undecided.product-business-model-fit` | Open | Stops and raises the open question |
+| *Proposed.* A product's business model no longer fits the revised corporate one | `mgmt.undecided.product-business-model-fit` | Open | Stops and raises the open question |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: guarantee 3 and the error for a rule change.
 - Management context map, section 1, Governance to Strategy (not a catalog entry): precondition 2, guarantee 4.
-- Guarantees 1 and 2 and precondition 1 rest on the graph's description and the candidate journey.
+- Guarantees 1 and 2 and precondition 1 rest on decided scenarios of the specification.
 - No external constraint is enforced: what law reserves to the board or the shareholders is not in the RAG.
 
 ## Related capabilities

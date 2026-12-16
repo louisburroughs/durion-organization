@@ -26,10 +26,10 @@ Promises the Management Team that a confirmed coverage finding says which of its
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The allocation of responsibilities | Which member is responsible for which of the team's subdomains | Responsibilities & TMLUs (Responsibility allocation); Management Team responsibilities steward | yes (ties a responsibility to a member); held in Responsibilities & TMLUs | always |
-| The Management Team's subdomains | The subdomains the team is responsible for, as the Management domain map lists them | Responsibilities & TMLUs, which reads the list from the Management domain map. Open: no source says where a change of the domain map is made known to the team | no | always |
-| Evidence of member overcommitment | What the work plan shows of a member's planned work against their commitments | Project management; Management Team work coordinator | yes; held in Project management | when overcommitment is reviewed. Open: no measure is defined (Open questions, 2) |
+| *Proposed.* The Management Team's subdomains | The subdomains the team is responsible for, as the Management domain map lists them | Responsibilities & TMLUs, which reads the list from the Management domain map. Open: no source says where a change of the domain map is made known to the team | no | always |
+| *Proposed.* Evidence of member overcommitment | What the work plan shows of a member's planned work against their commitments | Project management; Management Team work coordinator | yes; held in Project management | when overcommitment is reviewed. Open: no measure is defined (Open questions, 2) |
 | Members' commitment facts | Each member's capacity and availability, never TMLU content (third open register mgmt3-061, option B, 10 December 2026) | Responsibilities & TMLUs ([Member TMLU record keeping](member-tmlu-record-keeping.md), `check-member-tmlu-record`), same subdomain | yes | always |
-| The confirmation of a finding | That the member concerned confirms a proposed coverage finding (steward survey decision, Team Management 6) | The member concerned; the graph has no role for a member as such, so the Management Team responsibilities steward records it. Open: who confirms a finding that names no member | yes, where the finding is about a member | always, before a finding stands |
+| The confirmation of a finding | That the member concerned confirms a proposed coverage finding (steward survey decision, Team Management 6) | The member concerned; *Proposed:* the graph has no role for a member as such, so the Management Team responsibilities steward records it. Open: who confirms a finding that names no member | yes, where the finding is about a member | always, before a finding stands |
 | The outcome of reallocation | Whether Responsibility allocation closed a confirmed gap | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`), same subdomain | no | before a gap goes to Membership & hiring |
 
 ## Outputs
@@ -37,7 +37,7 @@ Promises the Management Team that a confirmed coverage finding says which of its
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A confirmed coverage finding: an uncovered subdomain | That a subdomain has no member responsible for it | Responsibilities & TMLUs (Responsibility allocation) | no |
-| A confirmed coverage finding: an overcommitted member | That a member is overcommitted. Open: by what measure | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs |
+| *Proposed.* A confirmed coverage finding: an overcommitted member | That a member is overcommitted. Open: by what measure | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs |
 | A gap that may need a new member | Which responsibility is not covered after reallocation was tried; it names no person | Membership & hiring (Membership needs assessment); Management Team membership steward. Only a gap reallocation has not closed (steward survey decision, Team Management 6) | no |
 | No finding | That the review found every subdomain covered | Responsibilities & TMLUs | no |
 | Role facts for the team risk report | Role facts at role level only, for the team risk report (role X has one holder; no cover for role Y; dependency on the CEO or the CTO); never why a holder is absent or may leave (fourth open register mgmt4-048; fifth open register mgmt5-036) | Project management (Team risk reporting), carried in its "residual key-person dependency and continuity input" | no |
@@ -60,17 +60,17 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No allocation of responsibilities exists to check | `mgmt.not-ready.allocation-of-responsibilities-missing` | No coverage finding is drafted | Have the responsibilities allocated (Responsibility allocation), then start again |
+| *Proposed.* No allocation of responsibilities exists to check | `mgmt.not-ready.allocation-of-responsibilities-missing` | No coverage finding is drafted | Have the responsibilities allocated (Responsibility allocation), then start again |
 | A finding is to be passed on and has not been confirmed | `mgmt.not-ready.coverage-finding-not-confirmed` | The finding is not passed on (guarantee 2) | Take the finding to confirmation |
-| The member concerned does not confirm a proposed finding | `mgmt.declined.coverage-finding-not-accepted` | The finding does not stand | Correct the allocation record or the draft and propose again. Open: what follows when the member still does not confirm |
-| Findings are asked for and no review has been made | `mgmt.not-found.coverage-review-not-made` | Nothing is returned as a finding | Have the coverage reviewed |
-| A finding of overcommitment is asked for and no measure of overcommitment is defined | `mgmt.undecided.overcommitment-measure` | Open | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* The member concerned does not confirm a proposed finding | `mgmt.declined.coverage-finding-not-accepted` | The finding does not stand | Correct the allocation record or the draft and propose again. Open: what follows when the member still does not confirm |
+| *Proposed.* Findings are asked for and no review has been made | `mgmt.not-found.coverage-review-not-made` | Nothing is returned as a finding | Have the coverage reviewed |
+| *Proposed.* A finding of overcommitment is asked for and no measure of overcommitment is defined | `mgmt.undecided.overcommitment-measure` | Open | Stop and raise the open question (entry, open question 2) |
 
 The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
 
 ## Rules enforced
 
-- No policy or invariant about coverage review exists. Guarantees 1 and 4 rest on the graph's description, mode reason and relations and on the journey map, which are candidates; guarantee 2 on the steward survey decision (Team Management 6).
+- No policy or invariant about coverage review exists. Guarantees 1 and 4 rest on the accepted specification; guarantee 2 on the steward survey decision (Team Management 6).
 - Management domain map, Decisions from review, 5 December 2026, and the steward survey decision (Team Management 6) (no catalog policy states them yet): guarantee 3.
 - `pt:catalog/invariant/consensus-not-voting`: nothing is enforced here; the reallocation that may follow is decided by consensus outside this capability.
 

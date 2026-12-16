@@ -26,7 +26,7 @@ The link is inside the Technical Team, between two domains (Knowledge Engineerin
 
 ## Owner
 
-Specification & contract methods (Technical Team, Knowledge Engineering) owns the meaning of the contract method and templates. API documentation & contract tooling (Technical Team, Delivery Practices & Tooling) is its customer: it owns the OpenAPI documentation standards proposed for approval, the generation of `OpenAPI.yaml` and the contract compatibility checks (Technical domain map). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Specification & contract methods (Technical Team, Knowledge Engineering) owns the meaning of the contract method and templates. API documentation & contract tooling (Technical Team, Delivery Practices & Tooling) is its customer: it owns the upkeep of the approved API documentation standard (EP-OPS-06), with its template and examples, the generation of `OpenAPI.yaml` and the contract compatibility checks (Technical domain map). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 Source capability: `tech:capability/capability-and-cross-domain-contract-method`.
 
@@ -40,7 +40,7 @@ Source capability: `tech:capability/capability-and-cross-domain-contract-method`
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| What contract tooling needs to read | What the tooling must find in a contract to document and check it | no | Open: `tech:journey/specification-method-release`, stage 4 ("Alignment with contract tooling") names the API contract steward with the coach, but the context-map row runs one way |
+| *Proposed.* What contract tooling needs to read | What the tooling must find in a contract to document and check it | no | Open: `tech:journey/specification-method-release`, stage 4 ("Alignment with contract tooling") names the API contract steward with the coach, but the context-map row runs one way |
 
 ## Permitted interactions
 
@@ -57,19 +57,19 @@ Kind of interface: an **agreed message** between two domains in a customer–sup
 | --- | --- | --- |
 | Capability contract | Product Team | |
 | Cross-domain contract | Product Team | |
-| Contract method | none | Proposed in this run's notes for the Technical glossary |
+| Contract method | Technical | Existing entry |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The tooling relies on a drafted method the coach has not approved | `tech.not-ready.specification-method-not-approved` | Works from the approved method; waits for the revision |
-| The tooling asks for the method and none has been approved | `tech.not-found.specification-method-not-found` | Works from guide 5 |
-| The tooling is to be told that the method changed | `tech.undecided.specification-method-change-notice-not-defined` | Reads the method again; raises the open question |
+| *Proposed.* The tooling asks for the method and none has been approved | `tech.not-found.specification-method-not-found` | Works from guide 5 |
+| *Proposed.* The tooling is to be told that the method changed | `tech.undecided.specification-method-change-notice-not-defined` | Reads the method again; raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`capability-and-cross-domain-contract-method.md`](capability-and-cross-domain-contract-method.md); API documentation & contract tooling: none written for this row yet (`tech:capability/openapi-specification-generation` is written by another run).
+- Capability contracts on each side: [`capability-and-cross-domain-contract-method.md`](capability-and-cross-domain-contract-method.md); API documentation & contract tooling: [`openapi-specification-generation.md`](openapi-specification-generation.md); [`contract-compatibility-checking`](contract-compatibility-checking.md) (input "The approved contract method").
 - Specifications: [`../specifications/capability-and-cross-domain-contract-method.feature`](../specifications/capability-and-cross-domain-contract-method.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: Technical domain map, Knowledge Engineering (Specification & contract methods) and Delivery Practices & Tooling (API documentation & contract tooling).

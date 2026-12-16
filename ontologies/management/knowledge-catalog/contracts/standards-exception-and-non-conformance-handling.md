@@ -32,16 +32,16 @@ Promises a team that its request for an exception to an approved standard is dec
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The request for an exception | Which approved standard, for which product, and what departure the team asks for | Product engineering (Product Team; context-map row). Open: from other teams, no row | no | for a request |
-| The report of a shortfall | That a product or shared service does not meet an approved standard, and which | A team, a review or a check the team chose to run. Certification findings go to Compliance, not here (Shared Operations 3). Open: from the Technical Team's checks or Compliance's control testing, no row | no | for a shortfall |
-| The Technical Team's advice | The technical effect of the requested exception, or of the shortfall | Technical standards (Technical Team; `tech:capability/standards-exception-advice`; context-map row for requests) | no | always |
+| The request for an exception | Which approved standard, for which product, and what departure the team asks for | Product engineering (Product Team; context-map row). *Proposed:* Open: from other teams, no row | no | for a request |
+| The report of a shortfall | That a product or shared service does not meet an approved standard, and which | A team, a review or a check the team chose to run. Certification findings go to Compliance, not here (Shared Operations 3). *Proposed:* Open: from the Technical Team's checks or Compliance's control testing, no row | no | for a shortfall |
+| The Technical Team's advice | The technical effect of the requested exception; *Proposed:* or of the shortfall (the row names advice on requests only) | Technical standards (Technical Team; `tech:capability/standards-exception-advice`; context-map row for requests) | no | always |
 | The approved standard concerned | The standard and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed assessment | A draft assessment of the request or shortfall, prepared for the decision (*Proposed* shape; the mode is AI-assisted) | Standards steward | no |
+| *Proposed.* The proposed assessment | A draft assessment of the request or shortfall, prepared for the decision (*Proposed* shape; the mode is AI-assisted) | Standards steward | no |
 | The decision on the request | Exception granted or refused; a granted exception states its conditions (or "none beyond the stated scope"), its end date and its review at lapse (mgmt2-054) | Product engineering (Product Team; "the decision back") | no |
 | The outcome of the review at lapse | That a granted exception has ended, been renewed (with new conditions, end date and review), or been turned into a change to the standard (mgmt2-054) | Product engineering (Product Team; "the decision back"); Enterprise risk, to close or reassess the risk entry (context-map row Standards to Enterprise risk, "Risk of an accepted exception or an open shortfall"; Shared Operations 3) | no |
 | The decision on a shortfall | That the team may ask for an exception and the standard applies meanwhile (Shared Operations 3) | The team | no |
@@ -62,7 +62,7 @@ Promises a team that its request for an exception to an approved standard is dec
 5. It corrects nothing in a product or service; correction is the team's own work (graph: Product engineering, "correction of shortfalls in its product"). From the entry; no scenario.
 6. A team that cannot meet an approved standard asks for an exception; the risk is entered in the enterprise risk register, the standard applies meanwhile, and nothing is imposed as a gate ("A team that cannot meet a standard asks for an exception and the standard applies meanwhile"; Shared Operations 3).
 7. Checks are offered to teams, not forced into their pipelines ("Checks are offered, not forced"; Shared Operations 3).
-8. Standards does not decide an exception to a Business Support security policy: that request is for Security policy & risk. No exception to a legal obligation is granted ("A shortfall against a security policy goes to Security policy & risk"; "A legal obligation cannot be excepted"; Shared Operations 3).
+8. An exception to a Business Support security policy is not decided in Standards: that request is for Security policy & risk. No exception to a legal obligation is granted ("A shortfall against a security policy goes to Security policy & risk"; "A legal obligation cannot be excepted"; Shared Operations 3).
 9. Certification findings go to Compliance and are not handled here as shortfalls ("Certification findings go to Compliance"; Shared Operations 3).
 10. A failed packaged ontology check or a stale catalog entry is a non-conformance here only where an approved standard requires the check; otherwise it is a finding the Product Team weighs ("A failed ontology check is a non-conformance only where a standard requires it"; Knowledge Engineering 2, Technical).
 
@@ -76,17 +76,17 @@ Promises a team that its request for an exception to an approved standard is dec
 | --- | --- | --- | --- |
 | A decision is sought and the Technical Team's advice is not in | `mgmt.not-ready.exception-advice-not-received` (new) | Nothing is decided (guarantees 2 and 4) | Waits for the advice |
 | The standard named is not an approved, published standard | `mgmt.not-found.standard-not-published` (new; also proposed for standards publication) | Nothing is decided; an unpublished standard binds no team | Checks which standard is meant |
-| Standards refuses the exception | `mgmt.declined.exception-refused` (new) | The approved standard still applies (guarantee 3) | The team meets the standard; it may ask again with a changed request. Open: whether and how |
+| The exception is refused in Standards | `mgmt.declined.exception-refused` (new) | The approved standard still applies (guarantee 3) | The team meets the standard; it may ask again with a changed request. *Proposed:* Open: whether and how |
 | The exception asked for is to a Business Support security policy | `mgmt.not-permitted.security-policy-exception-outside-standards` | Nothing is decided in Standards (guarantee 8) | Takes the request to Business Support's Security policy & risk |
 | The exception asked for is to a legal obligation | `mgmt.not-permitted.legal-obligation-not-excepted` | No exception is granted; the obligation applies (guarantee 8) | Meets the obligation; for the obligation itself, Compliance |
 | A certification finding is sent here as a shortfall | `mgmt.not-permitted.certification-finding-handled-in-compliance` | Nothing is decided here (guarantee 9) | Sends the finding to Compliance |
-| The request comes from a team no context-map row links to Standards for it | `mgmt.undecided.exception-request-route-for-team` (new) | Open | Stops and raises the open question (entry, open question 6) |
-| A shortfall report is to arrive from a pipeline check or control testing and no row carries it | `mgmt.undecided.shortfall-report-link-not-agreed` (new) | Nothing is received on an assumed link | Stops and raises the open question (entry, open question 5) |
-| The end date or the review interval of an exception would need a maximum length or interval, and policy sets none | `mgmt.undecided.exception-register-and-review` (new; narrowed by mgmt2-054 to the maximum length and the review interval, which are policy content) | The exception is not granted on an assumed maximum; conditions, an end date and a review at lapse are still recorded for every exception (guarantee 12) | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The request comes from a team no context-map row links to Standards for it | `mgmt.undecided.exception-request-route-for-team` (new) | Open | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A shortfall report is to arrive from a pipeline check or control testing and no row carries it | `mgmt.undecided.shortfall-report-link-not-agreed` (new) | Nothing is received on an assumed link | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The end date or the review interval of an exception would need a maximum length or interval, and policy sets none | `mgmt.undecided.exception-register-and-review` (new; narrowed by mgmt2-054 to the maximum length and the review interval, which are policy content) | The exception is not granted on an assumed maximum; conditions, an end date and a review at lapse are still recorded for every exception (guarantee 12) | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
-No catalog rule yet. From the Management domain map, Decisions from review ("A team asks Standards for an exception, and Standards decides after the Technical Team's advice"): preconditions 2 and 3, guarantees 1 and 2. From the Standards row ("Only approved standards bind teams"): precondition 1, guarantee 3. From the context-map design rules (no routine approval gates for Product Teams): guarantee 5 and the uncorrected-shortfall error.
+No catalog rule yet. From the Management domain map, Decisions from review ("A team asks Standards for an exception, and Standards decides after the Technical Team's advice"): preconditions 2 and 3, guarantees 1 and 2. From the Standards row ("Only approved standards bind teams"): precondition 1, guarantee 3. From the context-map design rules (no routine approval gates for Product Teams): guarantee 5.
 
 ## Related capabilities
 
@@ -94,7 +94,7 @@ Only edges to capabilities of `mgmt:journey/certification-and-external-audit`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-None in `mgmt:journey/certification-and-external-audit` now: certification findings go to Compliance (Shared Operations 3), so the earlier edges (Certification and external audits precedes this capability; this capability parallel_with Control remediation follow-up) are proposed for removal, and this capability's use at stage 5 of that journey with them.
+None in `mgmt:journey/certification-and-external-audit` now: certification findings go to Compliance (Shared Operations 3), so the earlier edges (Certification and external audits precedes this capability; this capability parallel_with Control remediation follow-up) are proposed for removal. The accepted journey (round 4b) still uses this capability at stage 6; whether to drop that use given Shared Operations 3 is open.
 
 ## Links
 

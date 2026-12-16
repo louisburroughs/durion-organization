@@ -25,22 +25,22 @@ sources:
 
 # Secure coding: capability contract
 
-Promises the Product Team, and whoever relies on its product being secure, that no security change alters the product before the Product engineer has approved it, that the product is built to Business Support's published security policies as they are and to approved standards, that a departure from an approved standard goes to Standards as a request and is never decided in the team, and that approved changes go to DevOps for deployment. Written for `pt:journey/security-incident-product-side`, stage 5 ("Recovery and hardening of the product"); the capability's other journeys were read for inputs and triggers only. It sits in **Product engineering** (`pt:subdomain/product-engineering`). Draft of a candidate capability; all roles are candidates and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team, and whoever relies on its product being secure, that no security change alters the product before the Product engineer has approved it, that the product is built to Business Support's published security policies as they are and to approved standards, that a departure from an approved standard goes to Standards as a request and is never decided in the team, and that approved changes go to DevOps for deployment. Written for `pt:journey/security-incident-product-side`, stage 5 ("Recovery and hardening of the product"); the capability's other journeys were read for inputs and triggers only. It sits in **Product engineering** (`pt:subdomain/product-engineering`). Roles are accepted (approval round 4a); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Fixes needed after a security incident | The code changes a contained security incident calls for | SRE; Incident response (`pt:catalog/contract/incident-response`, output "Fixes needed during the incident"; row "SRE \| Product engineering \| fixes, sandbox environments") | no | in this journey, always |
-| A drafted security change | What a change to the product does to meet a published policy or an approved standard, or to harden the product | Product engineering; drafted by AI or the Product engineer (graph mode reason) | no | always |
+| A drafted security change | What a change to the product does to meet a published policy or an approved standard, or to harden the product | Product engineering; *Proposed:* drafted by AI or the Product engineer (graph mode reason) | no | always |
 | The published security policies | The security policies and standards every team must meet, with their explanation | Security policy & risk, Business Support Team (`bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies`). No policy content is in the repository (open question 2) | no | always |
 | The approved standards | The standards in force that bind the product | Standards, Management Team (`mgmt:catalog/contract/standards-to-product-engineering-approved-standards`). None is written (open question 2) | no | always |
 | Results of the security checks | What the scanners in the delivery pipelines found in a change | Delivery engineer (graph contributing edge, "Security checks in the delivery pipelines"); DevOps (same domain) | no | when a change is checked |
 | Standards' decision on an exception | Granted or refused | Standards, through Architecture and framework selection (`pt:catalog/contract/architecture-and-framework-selection`) | no | when a change departs from an approved standard |
 | The approval | That the Product engineer approves or declines the drafted change | Product engineer | no | always, before a change takes effect |
-| Confirmation that a hardening closes the cause | That the hardening change closes the security incident's cause | Security operations & incident response, Business Support Team (decided 7 December 2026, Product Development 2; the message is not yet on a context-map row) | no | while a security incident is open, before a hardening change is released |
+| Confirmation that a hardening closes the cause | That the hardening change closes the security incident's cause | Security operations & incident response, Business Support Team (decided 7 December 2026, Product Development 2; row "Product engineering \| Confirmation that a hardening closes the cause, while the incident is open") | no | while a security incident is open, before a hardening change is released |
 | Fixes found in the joint review | The fixes the joint post-incident review calls for | Post-incident review, SRE (same domain) | no | after the joint review |
-| Rated security-test findings; vulnerability notices | Findings or vulnerabilities to fix | Security policy & risk; Security operations & incident response. Open: no context-map row carries either into Product engineering (open question 5) | Open: assumed no | Open |
+| *Proposed:* Rated security-test findings; vulnerability notices | Findings or vulnerabilities to fix | Security policy & risk; Security operations & incident response. *Proposed:* Open: no context-map row carries rated security-test findings into Product engineering (open question 5); vulnerability notices come on the row "Product engineering \| Single vulnerability notice" | *Proposed:* Open: assumed no | *Proposed:* Open |
 
 ## Outputs
 
@@ -48,7 +48,7 @@ Promises the Product Team, and whoever relies on its product being secure, that 
 | --- | --- | --- | --- |
 | A release | An approved security change, ready for deployment | DevOps (row "Product engineering \| DevOps \| releases") | no |
 | A departure for an exception request | That a change departs from an approved standard, which standard and why | Architecture and framework selection, Product engineering (same subdomain), which asks Standards | no |
-| A security question no policy covers | The question, and the change that raised it | Security policy & risk. Open: no row carries it back from the team (open question 6) | no |
+| A security question no policy covers | The question, and the change that raised it | Security policy & risk. *Proposed:* Open: no row carries it back from the team (open question 6) | no |
 
 ## Preconditions
 
@@ -76,25 +76,24 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A security change is to take effect and the Product engineer has not approved it (precondition 1) | `pt.not-ready.security-change-not-approved` | The product is unchanged (guarantee 1) | Take the draft to the Product engineer |
-| The Product engineer declines a drafted security change | `pt.declined.security-change-not-accepted` | The draft does not stand | Change the draft and propose it again |
-| A drafted security change is looked for and none exists | `pt.not-found.security-change-not-found` | Nothing is changed | Have it drafted |
+| *Proposed.* The Product engineer declines a drafted security change | `pt.declined.security-change-not-accepted` | The draft does not stand | Change the draft and propose it again |
+| *Proposed.* A drafted security change is looked for and none exists | `pt.not-found.security-change-not-found` | Nothing is changed | Have it drafted |
 | A change is checked against a policy that is not approved (precondition 2) | `bss.not-ready.security-policy-not-approved` (existing) | The draft policy is not treated as binding (guarantee 2) | Check against published policies only |
 | A change raises a security question no published policy covers | `bss.not-found.no-security-policy-covers-question` (existing) | No rule is assumed (guarantee 5) | Take the question to the Security risk architect |
-| A change must be checked and no security policy content is recorded | `pt.undecided.security-policy-content-not-recorded` | Nothing is recorded as meeting a policy | Stop and raise the open question with Security policy & risk (open question 2) |
-| A change must be checked against an approved standard and none is written | `pt.undecided.approved-standards-not-written` (existing) | Open | Stop and raise the open question with Standards (open question 2) |
+| *Proposed.* A change must be checked and no security policy content is recorded | `pt.undecided.security-policy-content-not-recorded` | Nothing is recorded as meeting a policy | Stop and raise the open question with Security policy & risk (open question 2) |
+| *Proposed.* A change must be checked against an approved standard and none is written | `pt.undecided.approved-standards-not-written` (existing) | Open | Stop and raise the open question with Standards (open question 2) |
 | A change departs from an approved standard and no exception has been granted (precondition 3) | `pt.declined.choice-departs-from-approved-standard` (existing) | The change does not stand (guarantee 3) | Change it to fit the standard, or ask for an exception through Architecture and framework selection |
 | An exception has been asked for and Standards has not decided | `pt.not-ready.standards-exception-not-decided` (existing) | Nothing is recorded as granted | Wait for Standards' decision |
 | The team is asked to decide an exception to an approved standard itself | `pt.not-permitted.matter-reserved-outside-team` (existing) | No exception is decided here (guarantee 3) | Ask Standards through Architecture and framework selection |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 4) | Pass the release to Release deployment in DevOps |
 | A hardening change is to be released while the security incident is open and Security operations & incident response has not confirmed it closes the cause (precondition 5) | `pt.not-ready.hardening-not-confirmed-by-security-operations` | Nothing is passed to DevOps (guarantee 4) | Ask Security operations & incident response for confirmation |
-| Rated security-test findings are to arrive in Product engineering | `bss.undecided.security-test-findings-handover-message` (existing) | Open | Stop and raise the open question (open question 5) |
-| A vulnerability notice is to arrive from Security operations & incident response | `pt.undecided.vulnerability-notice-handover-not-agreed` (existing) | Open; fixes handed from SRE are still used | Stop and raise the open question (open question 5) |
+| *Proposed.* Rated security-test findings are to arrive in Product engineering | `bss.undecided.security-test-findings-handover-message` (existing) | Open | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/security-policies-published-once-for-every-team`: precondition 2, guarantees 2, 5 and 6.
 - Guarantee 3 rests on the Product Team domain map's Decisions from review (exceptions) and the glossary entry "Approved standard", not on a catalog rule entry.
-- Precondition 1 and guarantee 1 rest on the graph's candidate mode, not on a catalog rule.
+- Precondition 1 and guarantee 1 rest on Product Development 7, not on a catalog rule.
 
 ## Related capabilities
 
@@ -122,10 +121,10 @@ The edge `pt:capability/post-incident-review` precedes this capability (Product 
 
 Question 1 is for the steward; the rest are parked.
 
-1. Settled on 7 December 2026 (Product Development 2): Security operations & incident response confirms a hardening before release while the incident is open (precondition 5). Needs agreement from `bss-data-management-security`; no context-map row yet carries the confirmation.
+1. Settled on 7 December 2026 (Product Development 2): Security operations & incident response confirms a hardening before release while the incident is open (precondition 5). Needs agreement from `bss-data-management-security`.
 2. No security policy content and no approved standard is written, so preconditions 2 and 3 cannot yet be checked.
 3. **An interim exception to a published security policy.** *Settled* (Business Support Data Management & Security 11; Product Development 15): exceptions sit in Security policy & risk (Business Support Team), which the team asks; until one is granted the policy applies as published, and nothing is decided here (guarantee 6). `bss.undecided.security-policy-exception-route` is no longer cited here (open register 2, confirmation 16; its retirement is for `bss-data-management-security`).
 4. Where hardening ends and Live product maintenance begins; and whether a security standard from Security policy & risk binds before Standards approves it.
-5. No context-map row carries rated security-test findings or vulnerability notices into Product engineering.
+5. No context-map row carries rated security-test findings into Product engineering (vulnerability notices come on the row "Single vulnerability notice").
 6. The security-policies row runs one way; no row carries a question, a request for help or a shortfall back to Security policy & risk.
 7. Outside law on securing a product that holds customer personal data (US federal and the states involved; Canada): no source in the RAG.

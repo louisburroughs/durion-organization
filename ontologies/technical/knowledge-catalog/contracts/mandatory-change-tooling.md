@@ -31,6 +31,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-040, A1, tech3-016)
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-059, tech4-060, tech4-073)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-047, mgmt5-026, tech5-068)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-031)
 ---
 
 # Mandatory change tooling: capability contract
@@ -53,7 +55,7 @@ Promises every affected Product Team, and the Management Team's Shared services 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted tooling, awaiting approval | Pipeline tooling for the declared change, not yet available to any team | Pipeline tooling engineer | no |
-| The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | The Product Teams' DevOps, directly, on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4), and Shared services management (context-map row; cross-domain contract) | no |
+| The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | The Product Teams' DevOps, directly, on the row "pipeline tooling, CI checks and release practice", widened with "the tooling for a mandatory change, as help to meet it" (decision, Delivery Practices & Tooling 4; fifth open register, mgmt5-026), and Shared services management (context-map row; cross-domain contract) | no |
 | The tooling's check result | The result of the tooling's check on the team's own product, which is accepted evidence that the change is made (decision, Delivery Practices & Tooling 6) | The Product Team that ran it, which passes it to Shared services management; needs agreement from `mgmt-shared-operations` | no |
 | A warning of a fault in delivery tooling | That released tooling for a mandatory change is faulty, what is affected and what teams can do | The adopters named in the one register, in the Product Teams' DevOps, and Shared services management (guarantee 10; open register 2, tech2-021) | no |
 
@@ -66,11 +68,11 @@ Promises every affected Product Team, and the Management Team's Shared services 
 ## Guarantees
 
 1. Tooling is made available only for a change that has been declared mandatory, and only for that change ("No tooling is supplied for a change that has not been declared mandatory"; "Tooling is supplied for a declared mandatory change", last Then).
-2. Tooling drafted with AI help is available to no team, and no team is told to use it, until a person has approved it ("Tooling drafted with AI help reaches no team until it is approved"). Rests on the capability's candidate mode.
+2. *Proposed.* Tooling drafted with AI help is available to no team, and no team is told to use it, until a person has approved it ("Tooling drafted with AI help reaches no team until it is approved"). Rests on the capability's candidate mode.
 3. Once approved, the tooling is available to every affected Product Team for the pipeline it runs itself, and to Shared services management ("Tooling is supplied for a declared mandatory change"; context-map row into Shared services management). The tooling goes directly to the Product Teams; Shared services management does not pass it on (fifth open register, mgmt5-026).
 4. No change is made here in any product, nothing is run in production and no team is tracked; each Product Team makes the change in its own product and Shared services management tracks it to the date ("Supplying the tooling makes, runs and tracks no change"; Technical domain map, Decisions from review; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, points 2 and 3).
 5. A team that cannot do the work is not covered here; the Management Team arranges cover ("A team that cannot do the work is not covered by the Technical Team"; Technical domain map, Decisions from review).
-6. A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
+6. *Proposed.* A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
 7. Using the tooling is optional: no team is told it must use it unless it has been approved as a standard, and a team that makes the change another way may declare it with its own proof, its own record sent to Shared services management (scenario "A team may make and show the change without the tooling"; decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14).
 8. A team that uses the tooling gets a check result for its own product, which is accepted evidence that the change is made; the team passes it to Shared services management (scenario "The tooling's check result is accepted evidence"; decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
 9. When the tooling cannot be ready by the fixed date, Shared services management is told from CI/CD practices & pipeline tooling, on the two-way row that brings what gives way back (third open register, mgmt3-040 option B; a late method uses Technology portability & migration methods' own two-way row); nothing unapproved is made available to save time, and the tooling still binds no team unless it is approved as a standard (scenario "Shared services management is told when the tooling will be late"; open register, tech-078; decision, Architecture & Standards 14; needs agreement from `mgmt-shared-operations`). What gives way is decided by the Management Team by consensus, not here: the fixed date may move (never when it comes from a legal obligation), the change's scope may narrow, or teams may proceed with their own method or proof (guarantee 7) (The Board's answer C-16, 10 December 2026, on `mgmt-shared-operations`' Proposal 21(a)).
@@ -85,13 +87,13 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 | --- | --- | --- | --- |
 | Tooling is asked for a change that has not been declared mandatory | `tech.not-ready.mandatory-change-not-declared` | No tooling is made available; no team is bound (guarantee 1) | Takes the change to Shared services management, which declares changes mandatory |
 | The tooling is to be made available and no person has approved it | `tech.not-ready.mandatory-change-tooling-not-approved` | The tooling is available to no team (guarantee 2) | Puts the drafted tooling to the Pipeline tooling engineer |
-| A draft to approve or decline, or the tooling for a change, is not recorded | `tech.not-found.mandatory-change-tooling-not-found` | Nothing is approved, declined or returned | Checks which change or draft is meant |
-| The Pipeline tooling engineer declines the drafted tooling | `tech.declined.mandatory-change-tooling-not-accepted` | The draft is available to no team (guarantee 6) | Drafts the tooling again, or raises why it cannot be drafted |
+| *Proposed.* A draft to approve or decline, or the tooling for a change, is not recorded | `tech.not-found.mandatory-change-tooling-not-found` | Nothing is approved, declined or returned | Checks which change or draft is meant |
+| *Proposed.* The Pipeline tooling engineer declines the drafted tooling | `tech.declined.mandatory-change-tooling-not-accepted` | The draft is available to no team (guarantee 6) | Drafts the tooling again, or raises why it cannot be drafted |
 | The change is asked to be made in a product, run in production, or a team's work covered, by the Technical Team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Nothing is made or run in any product (guarantees 4 and 5) | The Product Team makes the change in its own product; for cover, the Management Team arranges it |
 | Tracking of teams to the fixed date is asked of this capability | `tech.not-permitted.mandatory-change-tracking-by-technical-team` | No team is tracked here (guarantee 4) | Asks Shared services management |
 | A team is told it must use the tooling, or that only the tooling's check result counts as evidence | `tech.declined.mandatory-change-tooling-is-optional` | No team is bound to the tooling (guarantee 7) | The team makes and shows the change its own way, or uses the tooling by its own choice |
-| It is needed whether the tooling goes to every team or to every Product Team only | `tech.undecided.mandatory-change-tooling-recipients` | The tooling is available to the Product Teams; nothing more is assumed | Stops and raises the open question (entry, open question 6) |
-| A team is stuck and it is needed what help this capability gives it | `tech.undecided.mandatory-change-help-for-stuck-team` | Nothing is done in the team's product (guarantee 4) | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* It is needed whether the tooling goes to every team or to every Product Team only | `tech.undecided.mandatory-change-tooling-recipients` | The tooling is available to the Product Teams; nothing more is assumed | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A team is stuck and it is needed what help this capability gives it | `tech.undecided.mandatory-change-help-for-stuck-team` | Nothing is done in the team's product (guarantee 4) | Stops and raises the open question (entry, open question 7) |
 | The tooling cannot be ready in time for the fixed date | `tech.not-ready.mandatory-change-tooling-late` (new; listed in the open register notes under Error codes needed) | Shared services management has been told from CI/CD practices & pipeline tooling (mgmt3-040 option B); nothing is made available unapproved to save time (guarantees 2 and 9) | The Management Team decides by consensus what gives way: the date (never a date set by law), the scope, or teams proceeding with their own method or proof (C-16) |
 
 ## Rules enforced
@@ -110,8 +112,8 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only.
 | --- | --- | --- | --- |
 | Mandatory cross-team change coordination (`mgmt:capability/mandatory-cross-team-change-coordination`) | triggers | Mandatory change tooling | The declaration of the change is the trigger of *Supplying tooling for a mandatory cross-team change*; precondition 1. It comes on the two-way tooling row (fourth open register, tech4-060) |
 | Cross-team migration method (`tech:capability/cross-team-migration-method`) | precedes | Mandatory change tooling | The method is supplied before the tooling is built (*Supplying tooling for a mandatory cross-team change*, stages 2 and 3; graph relation "source of the method"). Not `requires`: no source says tooling cannot be built without a method |
-| Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Mandatory change tooling | Order of the journey only (stage 4, then stage 5): the integration to the new vendor's service is ready before the change is declared and tooled |
-| Mandatory change tooling | precedes | Release deployment (`pt:capability/release-deployment`) | Order of the journey only (stage 5, then stage 6, "Switch-over in each product"); each Product Team deploys the change itself |
+| Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Mandatory change tooling | Order of the journey only (stage 5, then stage 6): the integration to the new vendor's service is ready before the change is declared and tooled |
+| Mandatory change tooling | precedes | Release deployment (`pt:capability/release-deployment`) | Order of the journey only (stage 6, then stage 7, "Switch-over in each product"); each Product Team deploys the change itself |
 
 ## Links
 

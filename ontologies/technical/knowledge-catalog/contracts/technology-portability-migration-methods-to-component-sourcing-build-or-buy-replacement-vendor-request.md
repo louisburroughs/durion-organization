@@ -34,7 +34,7 @@ Source capability: `tech:capability/cross-team-migration-method` (operation `pro
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| A request for a replacement vendor or component | Which declared mandatory change it serves, what is to be replaced, and the change's fixed date | no | When the Portability method steward finds, while proposing the method, that the change needs a replacement vendor or component |
+| A request for a replacement vendor or component | Which declared mandatory change it serves, what is to be replaced and what the replacement must do, and the change's fixed date | no | When the Portability method steward finds, while proposing the method, that the change needs a replacement vendor or component |
 
 No event id is named for the request; the tool designs carry it as an input and output fact. No source names one.
 
@@ -42,7 +42,7 @@ No event id is named for the request; the tool designs carry it as an input and 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The build-or-buy result | Whether the replacement is to be sourced or built, and which vendor or component was chosen, as the Sourcing analyst recorded it | no | For the parts of the method, and of the tooling, that depend on the vendor |
+| The build-or-buy result | Whether the replacement is to be sourced or built, with the options compared, as the Sourcing analyst recorded it; for a vendor every product depends on, the vendor is selected afterwards in Shared vendor selection | no | For the parts of the method, and of the tooling, that depend on the vendor |
 
 ## Timing
 
@@ -60,7 +60,7 @@ This contract sets no timing (condition of `tech-architecture-standards`, tech5-
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Mandatory change | Management Team | Declared in Shared services management |
-| Build-or-buy result | none checked | The Sourcing analyst's recorded decision |
+| *Proposed.* Build-or-buy result | none checked | The Sourcing analyst's recorded decision |
 
 ## Error behaviour
 

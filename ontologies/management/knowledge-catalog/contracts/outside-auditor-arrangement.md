@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/specification/outside-auditor-arrangement
   - mgmt:catalog/policy/outside-audit-arranged-in-governance
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - mgmt:catalog/contract/financial-statement-preparation
   - mgmt:catalog/contract/control-testing
   - mgmt:catalog/contract/board-reporting
@@ -45,9 +46,9 @@ Promises the board, and the subdomains whose books and controls are audited, tha
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The audit engagement | What the auditor is engaged to audit and that it reports to the board | External auditors (external party, through an anti-corruption layer) | no |
-| That an outside auditor is arranged | That Governance has arranged the audit engagement | Accounting & financial reporting (financial statement preparation contract, precondition 2); Compliance (control testing contract, precondition 4). Open: no context-map row carries it to either (open question 3) | no |
+| *Proposed.* That an outside auditor is arranged | That Governance has arranged the audit engagement | Accounting & financial reporting (financial statement preparation contract, precondition 2); Compliance (control testing contract, precondition 4). Open: no context-map row carries it to either (open question 3) | no |
 | The auditor's findings, for the board | Audit findings and management letters, recorded as coming from the outside auditor | Governance (Board reporting, same subdomain; its input "The outside auditor's findings") | Open, as for the input |
-| The selected auditor, for ordering | Which firm Governance has chosen, for Procurement to order (Strategy & Governance 8) | Procurement (Corporate purchasing). Open: no context-map row carries it | no |
+| The selected auditor, for ordering | Which firm Governance has chosen, for Procurement to order (Strategy & Governance 8) | *Proposed:* Procurement (Corporate purchasing). Open: no context-map row carries it | no |
 | The auditor's findings, for follow-up | The findings, passed on by Governance (Strategy & Governance 8) | Compliance. Open: no context-map row carries them (open question 4) | Open, as for the input |
 
 ## Preconditions
@@ -59,7 +60,7 @@ Promises the board, and the subdomains whose books and controls are audited, tha
 ## Guarantees
 
 1. An auditor that stands as arranged is a party outside Durion, engaged to audit Durion's books and controls and to report to the board ("An outside auditor is arranged for an audit that is due"; `mgmt:catalog/policy/outside-audit-arranged-in-governance`, points 1, 2 and 4).
-2. No auditor stands as arranged until the accountable role holder has engaged it; material prepared with AI help engages nobody ("No auditor stands as arranged until a role holder has engaged it"). Rests on the capability's candidate mode.
+2. No auditor stands as arranged until the accountable role holder has engaged it; material prepared with AI help engages nobody ("No auditor stands as arranged until a role holder has engaged it").
 3. Where no outside auditor has been arranged, nothing is named as the outside auditor ("An audit is not supported by anyone as the auditor before an auditor is arranged").
 4. What the outside auditor reports is available to board reporting for the board, recorded as coming from the outside auditor ("What the outside auditor reports reaches Governance for the board"; policy, point 2).
 5. The arrangement audits nothing and supplies nothing to be audited: books and statements come from Accounting & financial reporting, control testing results from Compliance (graph edges of this capability; entry; no scenario).
@@ -75,16 +76,17 @@ Codes marked *new* were proposed in an earlier run's notes. `mgmt.undecided.outs
 | The arranged auditor is asked for, or the auditor's report is to be recorded, and no outside auditor has been arranged | `mgmt.not-ready.outside-auditor-not-arranged` | Nothing is named as the outside auditor (guarantee 3) | Takes it to Governance, which arranges the auditor |
 | An engagement is to be handed over and the accountable role holder has selected no auditor | `mgmt.not-ready.outside-auditor-not-selected` (*new*) | Nothing is handed to any auditor (guarantee 2) | Has the Corporate secretary select an auditor |
 | An engagement is to be handed over and the board has not appointed the auditor | `mgmt.not-ready.board-decision-not-given` | Nothing is handed to any auditor (guarantee 6) | Takes the selection to the board through Board reporting |
-| It is needed what makes an auditor independent, or what a selection is measured against | `mgmt.undecided.outside-auditor-independence-and-selection-criteria` (*new*) | Open; nothing is assumed about independence | Stops and raises the open question (entry, open question 3) |
-| It is needed what the audit covers or when it is due | `mgmt.undecided.outside-audit-scope-and-timing` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
-| The engagement may need a signature, and who signs is not recorded | `mgmt.undecided.purchase-contract-and-signature` | Open; the delegated signature limits are not defined | Stops and raises the open question (entry, open question 7) |
-| The auditor selected does not take the engagement | `mgmt.provider-unavailable.outside-auditor-does-not-take-engagement` (*new*) | No auditor stands as arranged | Open (entry, open question 9) |
-| The auditor's report is late or is not delivered | `mgmt.provider-unavailable.outside-auditor-report-not-delivered` (*new*) | Nothing is passed on as the auditor's findings | Open (entry, open question 9) |
+| *Proposed.* It is needed what makes an auditor independent, or what a selection is measured against | `mgmt.undecided.outside-auditor-independence-and-selection-criteria` (*new*) | Open; nothing is assumed about independence | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It is needed what the audit covers or when it is due | `mgmt.undecided.outside-audit-scope-and-timing` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The engagement may need a signature, and who signs is not recorded | `mgmt.undecided.purchase-contract-and-signature` | Open: which listed signatory signs; the engagement is signed through Above-limit contract signature (Strategy & Governance 5) | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* The auditor selected does not take the engagement | `mgmt.provider-unavailable.outside-auditor-does-not-take-engagement` (*new*) | No auditor stands as arranged | Open (entry, open question 9) |
+| *Proposed.* The auditor's report is late or is not delivered | `mgmt.provider-unavailable.outside-auditor-report-not-delivered` (*new*) | Nothing is passed on as the auditor's findings | Open (entry, open question 9) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/outside-audit-arranged-in-governance`: points 1, 2 and 4 in guarantee 1; point 2 in guarantee 4; point 4 in the external-party rows of Inputs and Outputs.
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: the engagement is ordered through Procurement (guarantee 6; Strategy & Governance 8 answers the policy's open question on the outside auditor).
+- `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: the engagement is signed through Above-limit contract signature (Strategy & Governance 5); which signatory is open.
 - External parties connect through an anti-corruption layer (Management context map, section 3; no catalog rule): the external-party rows.
 
 ## Related capabilities
@@ -105,7 +107,7 @@ The audit firm is chosen in Governance, not in Vendor sourcing and selection (St
 
 - Capability entry: [`../capabilities/outside-auditor-arrangement.md`](../capabilities/outside-auditor-arrangement.md)
 - Specification: [`../specifications/outside-auditor-arrangement.feature`](../specifications/outside-auditor-arrangement.feature)
-- Rules: [`../policies/outside-audit-arranged-in-governance.md`](../policies/outside-audit-arranged-in-governance.md), [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
+- Rules: [`../policies/outside-audit-arranged-in-governance.md`](../policies/outside-audit-arranged-in-governance.md), [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md), [`../policies/contracts-above-delegated-limits-signed-in-governance.md`](../policies/contracts-above-delegated-limits-signed-in-governance.md)
 - Decisions: Management domain map, Decisions from review: "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"; "Can someone outside Durion hold a role, given that external parties connect through an anti-corruption layer?"
 - Cross-domain contracts it relies on: none. The external auditors are an external party, not a domain. No context-map row links Governance with Accounting & financial reporting, Compliance or Procurement for the audit.
 

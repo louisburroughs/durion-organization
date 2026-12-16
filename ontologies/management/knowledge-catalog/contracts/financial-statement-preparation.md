@@ -30,8 +30,8 @@ Promises the rest of Finance & Investor Relations that what is given as the comp
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The closed books of the period | Per-team and consolidated accounts of a closed period | Accounting & financial reporting (same subdomain; bookkeeping and the period close) | no by kind. Open: records behind them may show persons (entry, open question 6) | always |
-| The approval or the decline of drafted statements | The accountable role holder's decision | Financial controller (candidate role). Open: whether anyone else approves (entry, open question 3) | no | always, before statements stand |
-| That an outside auditor has been arranged | That Governance has arranged the audit engagement | Governance. Open: no context-map row carries it to Accounting & financial reporting (entry, open question 5) | no | when an audit is supported |
+| The approval or the decline of drafted statements | The accountable role holder's decision | Financial controller (`mgmt:role/financial-controller`). Open: whether anyone else approves (entry, open question 3) | no | always, before statements stand |
+| That an outside auditor has been arranged | That Governance has arranged the audit engagement | Governance. *Proposed:* Open: no context-map row carries it to Accounting & financial reporting (entry, open question 5) | no | when an audit is supported |
 | The auditor's request | Which statements and records the auditor asks for | External auditors (external party, through an anti-corruption layer; context map: "Financial audits") | no | when an audit is supported |
 | The wish for statements for a due diligence request | That a due diligence request asks for the statements; an input fact, not a request that is approved here | New investor relations (same domain); Investor relations officer | no | in `mgmt:journey/capital-raise`, stage 4 |
 
@@ -56,7 +56,7 @@ The auditor's findings are not an output of this capability: they are reported t
 ## Guarantees
 
 1. The company's financial statements for a period are drawn from the closed books of that period ("The company's financial statements are produced from the closed books"; "No statement is drafted from books that are not closed").
-2. Nothing is given as the company's financial statements until the accountable role holder has approved it; a draft stands for nothing ("A drafted statement does not stand until the accountable role holder approves it"; rests on the capability's candidate mode).
+2. *Proposed.* Nothing is given as the company's financial statements until the accountable role holder has approved it; a draft stands for nothing ("A drafted statement does not stand until the accountable role holder approves it"; rests on the capability's candidate mode).
 3. Approved statements are available to Existing investor relations, and the financial records to Tax & statutory filings ("The company's financial statements are produced from the closed books").
 4. The outside auditor Governance arranged is answered from the books by the accountable role holder, and the auditor's findings go to the board ("The audit of the statements is supported and its findings go to the board").
 5. Supplying statements to New investor relations releases nothing outside the company; a release is approved in due diligence support, after the disclosure gate ("Statements supplied for due diligence leave nothing by themselves").
@@ -64,25 +64,25 @@ The auditor's findings are not an output of this capability: they are reported t
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+All codes are in `errors.md`. No scenario covers the `undecided` ones; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Statements are asked for a period whose books are not closed | `mgmt.not-ready.period-not-closed` | Nothing is drafted as the company's financial statements (guarantee 1) | Waits for the period close |
-| Statements are asked for and the draft is not approved | `mgmt.not-ready.financial-statements-not-approved` (*new*) | The draft is given to nobody as the statements (guarantee 2) | Takes the draft to approval |
-| The accountable role holder declines the draft | `mgmt.declined.financial-statements-not-approved` (*new*) | The draft does not stand | Has the statements drafted again and proposes them |
-| Statements are asked for a period and none has been prepared | `mgmt.not-found.financial-statements-not-prepared` (*new*) | Nothing is returned as statements | Asks for them to be prepared |
-| An audit is to be supported and no outside auditor has been arranged | `mgmt.not-ready.outside-auditor-not-arranged` (*new*) | Nothing is given to anyone as the auditor | Takes it to Governance, which arranges the auditor |
-| Which statements, to which standards, or for which periods must be chosen | `mgmt.undecided.financial-statement-content-and-standards` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 1 and 2) |
-| Audited statements are asked for a raise and no audit is complete, or it must be decided whether unaudited statements may be supplied | `mgmt.undecided.audited-statements-for-a-raise` (*new*) | Nothing is described as audited that is not | Stops and raises the open question (entry, open question 4) |
-| An approved statement is found to be wrong, or a finding calls for a change | `mgmt.undecided.correction-of-approved-statements` (*new*) | The approved statements are not changed silently | Stops and raises the open question (entry, open questions 5 and 7) |
+| *Proposed.* Statements are asked for and the draft is not approved | `mgmt.not-ready.financial-statements-not-approved` | The draft is given to nobody as the statements (guarantee 2) | Takes the draft to approval |
+| *Proposed.* The accountable role holder declines the draft | `mgmt.declined.financial-statements-not-approved` | The draft does not stand | Has the statements drafted again and proposes them |
+| *Proposed.* Statements are asked for a period and none has been prepared | `mgmt.not-found.financial-statements-not-prepared` | Nothing is returned as statements | Asks for them to be prepared |
+| An audit is to be supported and no outside auditor has been arranged | `mgmt.not-ready.outside-auditor-not-arranged` | Nothing is given to anyone as the auditor | Takes it to Governance, which arranges the auditor |
+| *Proposed.* Which statements, to which standards, or for which periods must be chosen | `mgmt.undecided.financial-statement-content-and-standards` | Nothing is assumed | Stops and raises the open question (entry, open questions 1 and 2) |
+| *Proposed.* Audited statements are asked for a raise and no audit is complete, or it must be decided whether unaudited statements may be supplied | `mgmt.undecided.audited-statements-for-a-raise` | Nothing is described as audited that is not | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* An approved statement is found to be wrong, or a finding calls for a change | `mgmt.undecided.correction-of-approved-statements` | The approved statements are not changed silently | Stops and raises the open question (entry, open questions 5 and 7) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: point 1; precondition 1 and guarantee 1.
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: guarantee 5.
 - Management domain map, Decisions from review, "Is there an independent audit of Durion's books and controls?" (no catalog entry): precondition 2 and guarantee 4.
-- The capability's candidate mode (graph): guarantee 2. A candidate, not a rule.
+- *Proposed.* The capability's candidate mode (graph): guarantee 2. A candidate, not a rule.
 
 ## Related capabilities
 
@@ -94,7 +94,7 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 | Financial statement preparation | parallel_with | Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | Both are in stage 4; no source makes one wait for the other |
 | Financial statement preparation | precedes | Investor reporting (`mgmt:capability/investor-reporting`) | Order only in this journey: stage 4 before stage 8. Its contract takes financial statements as an input for a periodic report, which is another journey, so no `requires` is reported here |
 
-*Proposed after Finance & Investor Relations 12* (the graph is not changed here): Statutory financial filing (`mgmt:capability/statutory-financial-filing`) `requires` Financial statement preparation, for a filing that needs final figures.
+After Finance & Investor Relations 12, in the graph: Statutory financial filing (`mgmt:capability/statutory-financial-filing`) `requires` Financial statement preparation, for a filing that needs final figures.
 
 No edge is reported to Team and consolidated bookkeeping (stage 7 in this journey, the recording of the capital received): the statements of stage 4 rest on books closed earlier, not on that stage.
 
@@ -108,9 +108,8 @@ No edge is reported to Team and consolidated bookkeeping (stage 7 in this journe
 
 ## Open questions
 
-1. Precondition 1 names a capability with no catalog entry yet (Period close); its code is the one the funding envelope contract already uses.
-2. Precondition 2 has no link that carries it: how the audit engagement reaches Accounting & financial reporting, and how findings that call for a change come back from the board, is not recorded (entry, open question 5).
-3. Which statements, standards and periods (entry, open questions 1 and 2).
-4. Whether anyone beyond the accountable role holder approves (entry, open question 3). Guarantee 2 names the candidate role only.
-5. Audited statements for a raise (entry, open question 4).
-6. The personal-data cells marked Open follow from entry open question 6.
+1. Precondition 2 has no link that carries it: how the audit engagement reaches Accounting & financial reporting, and how findings that call for a change come back from the board, is not recorded (entry, open question 5).
+2. Which statements, standards and periods (entry, open questions 1 and 2).
+3. Whether anyone beyond the accountable role holder approves (entry, open question 3). Guarantee 2 names the Financial controller only.
+4. Audited statements for a raise (entry, open question 4).
+5. The personal-data cells marked Open follow from entry open question 6.

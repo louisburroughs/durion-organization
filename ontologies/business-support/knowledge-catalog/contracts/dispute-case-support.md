@@ -19,7 +19,7 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The dispute or claim | That Disputes & claims runs it (opened it, or took a team's referral), and what it concerns | Disputes & claims (Management Team). Open: the context-map row runs out to the Management Team only (open question 1) | Open: yes where a party is a person (entry, open question 5) | always |
-| What the case needs | Which analysis, history or earlier advice Disputes & claims asks for | Disputes & claims. Open, as above | Open, as above | always |
+| *Proposed.* What the case needs | Which analysis, history or earlier advice Disputes & claims asks for | Disputes & claims. Open, as above | Open, as above | always |
 | The contract and its negotiation history | The contract the dispute concerns and how it was negotiated | Contract support (graph: "source of the contract and its negotiation history"; same domain). The signed contract itself: Sales & customer contracts (Product Team). Open: no context-map row carries it | Open, as above | when the dispute concerns a contract |
 | Earlier advice | Advice the Legal domain gave on the matter before the dispute | The Legal domain. Open: no capability keeps a record of it (open question 2) | Open, as above | when any is found |
 | The outside service's legal analysis | The legal analysis for the case, in the service's own terms | External party: the third-party expert service | Open, as above | for the first reading, beside intake, and until Disputes & claims instructs outside counsel; never after (Risk & Compliance 15) |
@@ -30,12 +30,12 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 | --- | --- | --- | --- |
 | The case question as put to the outside service | The question, with the confidential history the role holder supplies | External party: the third-party expert service | Open (entry, open question 5) |
 | The case support | The legal analysis, the contract history and the earlier advice found for the case | Disputes & claims (Management Team), by the context-map row "Legal advice and case support on disputes and litigation" ([cross-domain contract](regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md)). Open: whether any of it goes directly to Disputes & claims' outside counsel | Open, as above |
-| The record of what was supplied | What was handed over for the case, and that a person holding a Legal role handed it over | Regulatory & compliance advisory | no |
+| *Proposed.* The record of what was supplied | What was handed over for the case, and that a person holding a Legal role handed it over | Regulatory & compliance advisory | no |
 
 ## Preconditions
 
 1. Disputes & claims runs a dispute or claim: it has opened one, or has taken a team's referral (`bss:journey/dispute-case-support`, trigger; scenario "Disputes & claims has the legal analysis, contract history and earlier advice for the case", Given). Legal's first reading of the matter runs beside intake, so it may start while intake is under way (Risk & Compliance 15; scenario "Legal's first reading runs beside intake").
-2. Disputes & claims has said what the case needs (same scenario; *Proposed* shape: no source says how).
+2. *Proposed.* Disputes & claims has said what the case needs (same scenario; *Proposed* shape: no source says how).
 3. For legal analysis: the third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 4. To hand over legal analysis: the service has given it, and a person holding the Regulatory advisor role has worked with the service on it (graph, mode reason; scenario "The legal analysis for a case is the third-party expert service's").
 5. To hand over contract history: the Contract counsel has supplied the contract and its negotiation history (graph, Contract counsel; first scenario, Given).
@@ -44,36 +44,36 @@ Promises the Management Team's Disputes & claims, for a dispute or claim it runs
 
 1. Disputes & claims has the legal analysis, the contract history and the earlier advice that was found for the case ("Disputes & claims has the legal analysis, contract history and earlier advice for the case").
 2. The legal analysis supplied is the one the third-party expert service gave; where it gave none, none is supplied and none is written in its place ("The legal analysis for a case is the third-party expert service's").
-3. Supporting the case runs no dispute: the direction of the case, the instruction of outside counsel for it and its resolution stay the Management Team's, in Disputes & claims; the Legal domain decides nothing in the dispute ("Supporting a case runs no dispute").
+3. Supporting the case runs no dispute: the direction of the case, the instruction of outside counsel for it and its resolution stay the Management Team's, in Disputes & claims; nothing in the dispute is decided in the Legal domain ("Supporting a case runs no dispute").
 4. Case support places no hold and preserves no record itself: preservation is asked of Records management & retention as a legal hold ("The records a case needs are preserved by a legal hold, not by case support").
-5. Earlier advice is supplied as found; nothing is stated as complete and nothing is reconstructed (entry, open question 2; *Proposed* shape, no scenario covers it).
-6. Nothing goes to the outside service or to Disputes & claims except through a person holding the Regulatory advisor or Contract counsel role (graph, mode reason; *Proposed* shape for the unattended case; no scenario covers it).
-7. What was supplied for a case can be read afterwards by the roles that supplied it and by Disputes & claims (Outputs; *Proposed* shape, no scenario covers it).
+5. *Proposed.* Earlier advice is supplied as found; nothing is stated as complete and nothing is reconstructed (entry, open question 2; *Proposed* shape, no scenario covers it).
+6. *Proposed.* Nothing goes to the outside service or to Disputes & claims except through a person holding the Regulatory advisor or Contract counsel role (graph, mode reason; *Proposed* shape for the unattended case; no scenario covers it).
+7. *Proposed.* What was supplied for a case can be read afterwards by the roles that supplied it and by Disputes & claims (Outputs; *Proposed* shape, no scenario covers it).
 8. When a team's question about what a contract obliges becomes a dispute and passes whole to Disputes & claims, Contract support's further work on it is given here, as case support, and contract obligation advice on it ends (Legal 7; scenario "A contract-obligation question that became a dispute continues here as case support").
-9. Once Disputes & claims has instructed outside counsel, the case rests on counsel's analysis: the Legal domain supplies the contract history and earlier advice, and no case analysis of its own or from the third-party expert service (Risk & Compliance 15; scenario "Once counsel is instructed, Legal supplies history and earlier advice, not the case analysis").
+9. Once Disputes & claims has instructed outside counsel, the case rests on counsel's analysis: the contract history and earlier advice are supplied from the Legal domain, and no case analysis of its own or from the third-party expert service (Risk & Compliance 15; scenario "Once counsel is instructed, Legal supplies history and earlier advice, not the case analysis").
 10. The Legal domain's first reading of a matter runs beside Disputes & claims' intake and does not wait for it to finish (Risk & Compliance 15; scenario "Legal's first reading runs beside intake").
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet. No scenario covers the `undecided` rows; they stop and raise the open question.
+No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Case support is asked for and Disputes & claims runs no dispute or claim on the matter | `bss.not-ready.no-dispute-or-claim-run` (*new*) | Nothing is assembled as case support (precondition 1) | Takes the matter to Disputes & claims; a team that only wants advice asks for contract obligation advice or a legal constraint explanation |
-| It has not been said what the case needs | `bss.not-ready.case-need-not-stated` (*new*) | Nothing is put to the outside service | States what is needed, then asks again |
-| The contract or its negotiation history is asked for and cannot be found | `bss.not-found.contract-history-not-found` (*new*) | No history is stated; none is reconstructed | Has the contract retrieved from the team that holds it. Open: what follows when it stays missing |
-| Legal analysis is to be handed over and the service has returned none | `bss.not-ready.case-analysis-not-returned` (*new*) | No legal analysis is supplied (guarantee 2) | Waits for the service |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No analysis is supplied and none is written in its place (guarantee 2). Open: what happens next | Open (open question 5) |
-| Anything is to go to the outside service or to Disputes & claims without a person holding the role | `bss.not-permitted.case-support-without-role-holder` (*new*) | Nothing is handed over (guarantee 6) | Puts it before the Regulatory advisor or the Contract counsel |
-| This capability is asked to direct the defence, to settle, or to decide anything in the dispute | `bss.declined.dispute-run-in-disputes-claims` (*new*) | Nothing is decided here (guarantee 3) | Takes it to Disputes & claims |
+| Case support is asked for and Disputes & claims runs no dispute or claim on the matter | `bss.not-ready.no-dispute-or-claim-run` | Nothing is assembled as case support (precondition 1) | Takes the matter to Disputes & claims; a team that only wants advice asks for contract obligation advice or a legal constraint explanation |
+| *Proposed.* It has not been said what the case needs | `bss.not-ready.case-need-not-stated` | Nothing is put to the outside service | States what is needed, then asks again |
+| *Proposed.* The contract or its negotiation history is asked for and cannot be found | `bss.not-found.contract-history-not-found` | No history is stated; none is reconstructed | Has the contract retrieved from the team that holds it. Open: what follows when it stays missing |
+| Legal analysis is to be handed over and the service has returned none | `bss.not-ready.case-analysis-not-returned` | No legal analysis is supplied (guarantee 2) | Waits for the service |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No analysis is supplied and none is written in its place (guarantee 2). Open: what happens next | Open (open question 5) |
+| *Proposed.* Anything is to go to the outside service or to Disputes & claims without a person holding the role | `bss.not-permitted.case-support-without-role-holder` | Nothing is handed over (guarantee 6) | Puts it before the Regulatory advisor or the Contract counsel |
+| This capability is asked to direct the defence, to settle, or to decide anything in the dispute | `bss.declined.dispute-run-in-disputes-claims` | Nothing is decided here (guarantee 3) | Takes it to Disputes & claims |
 | This capability is asked to instruct counsel for the dispute | `bss.declined.dispute-counsel-instructed-from-disputes-claims` | No counsel is instructed here (guarantee 3) | Takes it to Disputes & claims |
-| This capability is asked to place a hold or preserve records itself | `bss.declined.case-records-preserved-by-legal-hold` (*new*) | No hold is placed here (guarantee 4) | A recognised requester asks Records management & retention for a legal hold |
-| Case support is looked for and none is recorded for the case | `bss.not-found.no-case-support-recorded` (*new*) | Nothing is changed | Checks which case is meant |
-| Earlier advice is asked for as a complete record | `bss.undecided.record-of-earlier-legal-advice` (*new*) | Nothing is stated as all the advice given | Stops and raises the open question (open question 2) |
-| Case analysis is asked of the Legal domain after Disputes & claims has instructed outside counsel | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *declined* class; replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | No case analysis is supplied; the contract history and earlier advice still are (guarantee 9) | Takes the analysis from the outside counsel Disputes & claims instructed |
-| The opening of a dispute, what the case needs, the signed contract, or anything for outside counsel is to cross where no context-map row carries it | `bss.undecided.case-support-handover-message` (*new*) | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
-| The case question or the history would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 5) |
-| It must be said whether what is supplied is protected from disclosure, or how it must be handled to stay so | `bss.undecided.case-support-protection-from-disclosure` (*new*) | Nothing is stated as protected | Stops and raises the open question (open question 4); Disputes & claims and its counsel direct the case |
+| This capability is asked to place a hold or preserve records itself | `bss.declined.case-records-preserved-by-legal-hold` | No hold is placed here (guarantee 4) | A recognised requester asks Records management & retention for a legal hold |
+| *Proposed.* Case support is looked for and none is recorded for the case | `bss.not-found.no-case-support-recorded` | Nothing is changed | Checks which case is meant |
+| *Proposed.* Earlier advice is asked for as a complete record | `bss.undecided.record-of-earlier-legal-advice` | Nothing is stated as all the advice given | Stops and raises the open question (open question 2) |
+| *Proposed.* Case analysis is asked of the Legal domain after Disputes & claims has instructed outside counsel | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *declined* class; replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | No case analysis is supplied; the contract history and earlier advice still are (guarantee 9) | Takes the analysis from the outside counsel Disputes & claims instructed |
+| *Proposed.* The opening of a dispute, what the case needs, the signed contract, or anything for outside counsel is to cross where no context-map row carries it | `bss.undecided.case-support-handover-message` | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
+| *Proposed.* The case question or the history would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* It must be said whether what is supplied is protected from disclosure, or how it must be handled to stay so | `bss.undecided.case-support-protection-from-disclosure` | Nothing is stated as protected | Stops and raises the open question (open question 4); Disputes & claims and its counsel direct the case |
 
 ## Rules enforced
 
@@ -85,12 +85,12 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet. No s
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/lawsuit-defence` only. Report only; proposed, not in a graph.
+Edges to capabilities of `mgmt:journey/lawsuit-defence` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/lawsuit-and-claim-intake` | They share stage 2, and Legal's first reading runs beside intake (Risk & Compliance 15; guarantee 10). Earlier reported as `requires`; the change is listed for the graph in the survey knock-on notes for `bss-legal` |
-| `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/defence-direction` | Both are used at stage 6, "Direction of the defence"; the support feeds the direction. Whether it is `requires` depends on that capability's contract, written in the same run |
+| `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/lawsuit-and-claim-intake` | They share stage 2, and Legal's first reading runs beside intake (Risk & Compliance 15; guarantee 10) |
+| `bss:capability/dispute-case-support` | parallel_with | `mgmt:capability/defence-direction` | Both are used at stage 6, "Direction of the defence"; the support feeds the direction |
 | `bss:capability/dispute-case-support` | parallel_with | `bss:capability/records-production` | Both are used at stage 6; no source orders them |
 | `mgmt:capability/outside-counsel-instruction` | precedes | `bss:capability/dispute-case-support` | Stage 5 before the stage 6 use. Once counsel is instructed, the support is history and earlier advice only (guarantee 9) |
 | `bss:capability/dispute-case-support` | precedes | `mgmt:capability/dispute-settlement-and-resolution` | Stage 6 before stage 7 |

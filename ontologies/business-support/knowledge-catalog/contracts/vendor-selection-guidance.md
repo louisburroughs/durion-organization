@@ -32,27 +32,27 @@ Promises a team that asks for it guidance on the criteria and steps for choosing
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for guidance | That a team asks for guidance on choosing a vendor (entry, "Starts when") | Purchasing & outside services (Product Team). The only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 2) | no | always |
+| Request for guidance | That a team asks for guidance on choosing a vendor (entry, "Starts when") | Purchasing & outside services (Product Team). The row "sourcing and vendor advice" is one-way, out to the team, and names Sourcing & purchasing advice; the subdomain's own row "Vendor management advice" carries supplier-risk guidance and the checklist only (Open question 2) | no | always |
 | What the team is buying | The need the team has decided to buy for, as the team states it (specification, Background) | Purchasing & outside services (Product Team); the Team purchasing coordinator | no | always |
-| The vendors under consideration | Which vendors the team is considering | The team; or Sourcing & purchasing advice, through the Sourcing advisor's contribution ("Hand-over of the shortlisted vendors and compared quotes"; context-map row "vendors chosen", Open question 3) | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 8) | always |
-| Compared quotes | The vendors' quotes on a like-for-like basis | Sourcing & purchasing advice (`bss:capability/quote-comparison`, no catalog entry yet) | no | when quotes were compared |
+| The vendors under consideration | Which vendors the team is considering | The team; or *Proposed:* Sourcing & purchasing advice, through the Sourcing advisor's contribution ("Hand-over of the shortlisted vendors and compared quotes"; context-map row "vendors chosen", Open question 3) | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 8) | always |
+| *Proposed.* Compared quotes | The vendors' quotes on a like-for-like basis | Sourcing & purchasing advice (`bss:capability/quote-comparison`; what passes over "vendors chosen" is open, Open question 3) | no | when quotes were compared |
 | The published vendor security requirements | The security requirements vendors must meet, as published | Security policy & risk, over the row "vendor security requirements" (cross-domain contract exists) | no | when the guidance states security criteria |
 | The data classification | The classification of the data the vendor will handle, which sets which vendor security requirements apply (Data Management & Security 12) | Data governance & stewardship (`bss:capability/data-classification`) | no | when the guidance states security criteria or places the checks |
-| The standing selection guidance | The criteria, steps and vendor selection checklist the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution) | Vendor management advice. None is in the repository (Open question 1) | no | always |
+| *Proposed.* The standing selection guidance | The criteria, steps and vendor selection checklist the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution) | Vendor management advice. None is in the repository (Open question 1) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Vendor selection guidance | The criteria and steps for the team's choice, tailored to what it is buying; guidance the team applies or sets aside | Purchasing & outside services (Product Team) | no (subject to Open question 8) |
-| Record of the guidance | Open (entry, open question 8) | Open | Open |
+| *Proposed.* Record of the guidance | Open (entry, open question 8) | Open | Open |
 
 ## Preconditions
 
 1. The team has asked for the guidance. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
 2. The team has stated what it is buying and the vendors it is considering (specification, Background; `bss:journey/vendor-selection-advice`, trigger).
 3. Where the guidance states security criteria: vendor security requirements are published (scenario "Security criteria in the guidance are the published vendor security requirements, unchanged"); made true by Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk).
-4. Standing selection guidance exists to tailor from (graph, mode reason). *Proposed shape:* no scenario covers its absence, and none is written yet (Open question 1).
+4. *Proposed.* Standing selection guidance exists to tailor from (graph, mode reason). *Proposed shape:* no scenario covers its absence, and none is written yet (Open question 1).
 
 ## Guarantees
 
@@ -71,12 +71,12 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | The team has not stated what it is buying or the vendors it is considering (precondition 2) | `bss.not-ready.vendors-under-consideration-not-stated` | Nothing is tailored; nothing is decided for the team | States both, then asks again |
 | The capability is asked to choose the vendor, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
-| The guidance is to state security criteria and no vendor security requirement is published for the matter (precondition 3) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No security criterion is written in place of a published requirement (guarantee 5) | Raises the need with the Security risk architect; the rest of the guidance is still given |
-| No standing selection guidance or checklist is published to tailor from (precondition 4) | `bss.not-found.no-vendor-selection-checklist-published` | No criterion is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 1) |
-| It must be known how the team's vendor reaches sanctions and export screening | `bss.undecided.vendor-sanctions-screening-route` | No screening is carried out, assumed or waived here; the screening is Compliance's | Open: Open question 5 |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 6 |
-| The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-selection-guidance-found-wrong-at-review` | Open; the team's choice stays its own | Open: Open question 7 |
-| Guidance is looked for and none has been given | `bss.not-found.no-vendor-selection-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
+| *Proposed.* The guidance is to state security criteria and no vendor security requirement is published for the matter (precondition 3) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No security criterion is written in place of a published requirement (guarantee 5) | Raises the need with the Security risk architect; the rest of the guidance is still given |
+| *Proposed.* No standing selection guidance or checklist is published to tailor from (precondition 4) | `bss.not-found.no-vendor-selection-checklist-published` | No criterion is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 1) |
+| *Proposed.* It must be known how the team's vendor reaches sanctions and export screening | `bss.undecided.vendor-sanctions-screening-route` | No screening is carried out, assumed or waived here; the screening is Compliance's | Open: Open question 5 |
+| *Proposed.* The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 6 |
+| *Proposed.* The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-selection-guidance-found-wrong-at-review` | Open; the team's choice stays its own | Open: Open question 7 |
+| *Proposed.* Guidance is looked for and none has been given | `bss.not-found.no-vendor-selection-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
 
 ## Rules enforced
 
@@ -101,6 +101,7 @@ In `bss:journey/recruiting-partner-engagement`:
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-selection-guidance` | Stage 2 before stage 4. The fitting partners are the vendors under consideration, but the team may state them itself, so not `requires` |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/vendor-selection-guidance` | Stage 2 before stage 4. The hand-over of the vendors under consideration is open and the team may state them itself, so not `requires` |
 | `bss:capability/vendor-security-requirements` | precedes | `bss:capability/vendor-selection-guidance` | The check before the team's choice; the result is advice, so not `requires`. Stage 3 before stage 4 (Data Management & Security 12; People Enablement 10). Moved from `vendor-security-requirements-guidance`, which only explains the check (Q-067 rule; third open register bss3-021, 10 December 2026) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4 |
 | `bss:capability/vendor-selection-guidance` | parallel_with | `pt:capability/team-vendor-management` | Same stage 4, "Choice of partner by the team" |

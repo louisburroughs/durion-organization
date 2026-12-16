@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-14)
 ---
 
 # Financing counsel instruction: capability contract
@@ -45,7 +46,7 @@ Promises Finance & Investor Relations and the corporation that outside counsel a
 | --- | --- | --- | --- |
 | The instruction to counsel | That the firm acts for the corporation in the financing, and on what | External legal counsel (external party, through the anti-corruption layer, from the one named instructing subdomain) | Open |
 | The record of the engagement | Which firm is instructed for which financing, and by which instructing subdomain | Held in the instructing subdomain | no: the firm, not a person |
-| The engagement, as a purchase | That the corporation engages the firm | Procurement (`mgmt:capability/corporate-purchasing`; Suppliers row). Edge proposed: this capability `triggers` Corporate purchasing | no |
+| The engagement, as a purchase | That the corporation engages the firm | Procurement (`mgmt:capability/corporate-purchasing`; Suppliers row). This capability `triggers` Corporate purchasing (in the graph) | no |
 | Facts and records of a financing that has become a dispute or inquiry | What Disputes & claims or Compliance needs | Disputes & claims; Compliance | Open |
 
 ## Preconditions
@@ -57,41 +58,41 @@ Promises Finance & Investor Relations and the corporation that outside counsel a
 
 1. Financing counsel is instructed only on a role holder's choice and confirmed instruction, from the one named instructing subdomain, which is recorded on the engagement ("Financing counsel is instructed from the one named instructing subdomain"; point 5).
 2. The instructing subdomain follows the matter: New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders ("The instructing subdomain follows the matter").
-3. No firm is instructed on a comparison or a draft alone; AI compares and drafts and chooses nothing ("Nothing reaches a firm on a comparison or a draft alone"; the capability's proposed mode).
+3. *Proposed.* No firm is instructed on a comparison or a draft alone; AI compares and drafts and chooses nothing ("Nothing reaches a firm on a comparison or a draft alone"; the capability's proposed mode).
 4. The engagement is bought through Corporate purchasing in Procurement, which chooses no legal strategy ("The engagement is bought through Corporate purchasing"; conflict 26).
 5. Governance, Legal and Disputes & claims instruct no financing counsel; Legal explains Durion-side constraints on request and instructs nobody ("Governance and Legal do not instruct financing counsel"; "Legal explains Durion-side constraints on request"; open register items mgmt-057, bss-119, bss-120).
 6. A financing that becomes a dispute is handed to Disputes & claims, and one that becomes a regulator inquiry is led by Compliance; the instructing subdomain supplies facts and records ("A financing that becomes a dispute is handed to Disputes & claims"; conflict 26).
-7. No legal judgement is made here; it is counsel's. No scenario.
+7. *Proposed.* No legal judgement is made here; it is counsel's. No scenario.
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes of open register item mgmt-056 and are not in `errors.md` yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+All codes are in `errors.md`. No scenario covers the `undecided` ones; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The instruction is asked for as sent and the role holder has not chosen the firm or confirmed it | `mgmt.not-ready.financing-counsel-instruction-not-confirmed` (*new*) | No firm is instructed (guarantee 3) | Takes the comparison and draft to the role holder |
-| Financing counsel is to be instructed from Governance, Legal, Disputes & claims or another subdomain | `mgmt.not-permitted.financing-counsel-instructed-outside-finance-investor-relations` (*new*) | No counsel is instructed from there (guarantee 5) | Brings the need to Finance & Investor Relations |
-| The matter has no named instructing subdomain | `mgmt.not-ready.financing-instructing-subdomain-not-named` (*new*) | No counsel is instructed (guarantee 1) | Has Finance & Investor Relations name one |
-| The engagement is to reach Procurement and no agreed message carries the need | `mgmt.undecided.purchase-need-handover-not-agreed` (existing) | Nothing is engaged outside Procurement (guarantee 4) | Stops and raises the open question |
-| The engagement may need a contract and a signature, and who signs and the limits are not defined | `mgmt.undecided.purchase-contract-and-signature` (existing) | Nothing is signed on an assumption | Stops and raises the open question |
-| Counsel cannot act, does not deliver or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (existing) | The record shows the instruction and that nothing has come back | Open |
+| *Proposed.* The instruction is asked for as sent and the role holder has not chosen the firm or confirmed it | `mgmt.not-ready.financing-counsel-instruction-not-confirmed` | No firm is instructed (guarantee 3) | Takes the comparison and draft to the role holder |
+| Financing counsel is to be instructed from Governance, Legal, Disputes & claims or another subdomain | `mgmt.not-permitted.financing-counsel-instructed-outside-finance-investor-relations` | No counsel is instructed from there (guarantee 5) | Brings the need to Finance & Investor Relations |
+| The matter has no named instructing subdomain | `mgmt.not-ready.financing-instructing-subdomain-not-named` | No counsel is instructed (guarantee 1) | Has Finance & Investor Relations name one |
+| *Proposed.* The engagement is to reach Procurement and no agreed message carries the need | `mgmt.undecided.purchase-need-handover-not-agreed` (existing) | Nothing is engaged outside Procurement (guarantee 4) | Stops and raises the open question |
+| *Proposed.* The engagement may need a contract and a signature, and who signs and the limits are not defined | `mgmt.undecided.purchase-contract-and-signature` (existing) | Nothing is signed on an assumption | Stops and raises the open question |
+| *Proposed.* Counsel cannot act, does not deliver or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (existing) | The record shows the instruction and that nothing has come back | Open |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: guarantee 4.
-- Guarantee 3 rests on the capability's proposed mode, not on a catalog rule.
+- *Proposed.* Guarantee 3 rests on the capability's proposed mode, not on a catalog rule.
 - No external constraint is enforced.
 
 ## Related capabilities
 
-Edges proposed in the notes of open register item mgmt-056; the graph is not changed here.
+The `triggers` edge is in the graph; the three `relates_to` edges are proposed (open register item mgmt-056) and not in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Financing counsel instruction | triggers | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | The engagement is bought through Corporate purchasing (open register item mgmt-056) |
-| Term sheet negotiation (`mgmt:capability/term-sheet-negotiation`) | relates_to | Financing counsel instruction | Counsel supports the financing documents at stage 5 of the capital raise |
-| Offering filings (`mgmt:capability/offering-filings`) | relates_to | Financing counsel instruction | Counsel prepares the filing |
-| Credit facility management (`mgmt:capability/credit-facility-management`) | relates_to | Financing counsel instruction | Counsel supports the facility documents |
+| *Proposed.* Term sheet negotiation (`mgmt:capability/term-sheet-negotiation`) | relates_to | Financing counsel instruction | Counsel supports the financing documents at stage 5 of the capital raise |
+| *Proposed.* Offering filings (`mgmt:capability/offering-filings`) | relates_to | Financing counsel instruction | Counsel prepares the filing |
+| *Proposed.* Credit facility management (`mgmt:capability/credit-facility-management`) | relates_to | Financing counsel instruction | Counsel supports the facility documents |
 
 ## Links
 
@@ -102,8 +103,8 @@ Edges proposed in the notes of open register item mgmt-056; the graph is not cha
 
 ## Open questions
 
-1. Which role instructs (entry, open question 1).
+1. Answered (R-14): the Investor relations officer for a raise from new investors or a shareholder matter, the Treasurer for a credit facility or other planned capital. Still open: the graph's `owned_by` names the Treasurer for every kind (entry, open question 1).
 2. Who signs the engagement and against which limit (entry, open question 2).
 3. What choosing a firm tests (entry, open question 3).
 4. Who approves counsel's bill and how it reaches Payables (entry, open question 4).
-5. The edges above are proposals until the steward adds them to the graph.
+5. The three `relates_to` edges above are proposals until the steward adds them to the graph.

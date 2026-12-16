@@ -10,7 +10,7 @@ context_map_link:
   to: mgmt:subdomain/governance
   carries: Hiring decisions escalated when consensus is still not reached after facilitation
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
-graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
+graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance, tech:capability/escalation-to-management, mgmt:capability/escalated-deadlock-resolution]
 sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-021, tech4-030, pt4-037), ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-35), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-035, tech5-036, tech5-038)]
 ---
 
@@ -33,14 +33,14 @@ Consensus decisions & escalation (Technical Team, Team Management) owns what is 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The escalated hiring decision | That the Technical Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is, set out in P-35's six items, in order (tech5-036; `escalation-to-management` guarantee 15) | Only the personal data the matter needs (P-35 item 6): a candidate only by applicant reference, a member only at that member's request | Once the team's members judge that consensus has failed and Business Support's consensus facilitation has been tried |
-| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached | no | With the escalated hiring decision |
+| The escalated hiring decision | That the Technical Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is, set out in P-35's six items, in order (tech5-036; `escalation-to-management` guarantee 15) | Only the personal data the matter needs (P-35 item 6): a candidate only by applicant reference, a member only at that member's request | Once the team's members judge that consensus has failed and Business Support's consensus facilitation has been tried and has ended (P-34) |
+| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and has ended, and consensus is still not reached | no | With the escalated hiring decision |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The outcome of the escalation | The Management Team's input to the team on the hiring decision (K-03), or the board of directors' answer on the Management Team's referral, which is input too (bss4-059). It comes back on the two-way row, under `consensus-decisions-escalation-to-governance-escalated-matters` | Open | Before the team returns to its own consensus on the matter |
+| The outcome of the escalation | The Management Team's input to the team on the hiring decision (K-03), or the board of directors' answer on the Management Team's referral, which is input too (bss4-059). It comes back on the two-way row, under `consensus-decisions-escalation-to-governance-escalated-matters` | *Proposed:* Open | Before the team returns to its own consensus on the matter |
 
 ## Permitted interactions
 
@@ -57,10 +57,10 @@ The Management Team learns which earlier steps have been taken from Business Sup
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Hiring decision | Management Team | Proposed term; not yet in a glossary. The decision's wording: "a hiring decision (to open the vacancy, or to select a candidate)" |
-| Escalation (to the Management Team) | Technical Team | Proposed term; not yet in a glossary |
-| Consensus facilitation | Business Support Team | Proposed term; not yet in a glossary. The service of `bss:capability/consensus-facilitation` |
-| Input (outcome of an escalated hiring decision) | Management Team | Proposed term; not yet in a glossary. The decision's wording: "The escalation gives input" (K-03: input, then back to the team). Earlier files said "direction" (C-32); K-03 replaces it (tech4-030) |
+| Hiring decision | Management Team | Draft. The decision's wording: "a hiring decision (to open the vacancy, or to select a candidate)" |
+| Escalation (to the Management Team) | Technical Team | Draft |
+| Consensus facilitation | Business Support Team | Draft. The service of `bss:capability/consensus-facilitation` |
+| *Proposed.* Input (outcome of an escalated hiring decision) | Management Team | Proposed term; not yet in a glossary. The decision's wording: "The escalation gives input" (K-03: input, then back to the team). Earlier files said "direction" (C-32); K-03 replaces it (tech4-030) |
 
 ## Error behaviour
 

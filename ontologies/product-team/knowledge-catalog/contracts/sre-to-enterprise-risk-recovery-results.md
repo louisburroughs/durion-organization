@@ -36,7 +36,7 @@ The journey stage is stage 8 of `pt:journey/backup-and-recovery-assurance`, "Rep
 
 ## Owner
 
-SRE (Product Team, Product Development) owns the meaning of a recovery result: whether the product's rehearsed recovery met the approved backup and recovery requirements, or, until they are approved, the team's own recorded targets (`pt:catalog/contract/recovery-exercising`, guarantee 3). It governs this contract as the side that exposes it. Enterprise risk (`mgmt:capability/corporate-continuity-planning`) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+SRE (Product Team, Product Development) owns the meaning of a recovery result: whether the product's rehearsed recovery met the approved backup and recovery requirements, or, until they are approved, the team's own recorded targets (`pt:catalog/contract/recovery-exercising`, guarantees 1 and 2; precondition 3). It governs this contract as the side that exposes it. Enterprise risk (`mgmt:capability/corporate-continuity-planning`) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
@@ -63,14 +63,14 @@ An **agreed message** out of the team. It is not an approval gate.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Recovery result | Not in a glossary | What `recovery-exercising` records: met or shortfall, against the approved requirements or the team's recorded targets |
+| Recovery result | Product Team | What `recovery-exercising` records: met or shortfall, against the approved requirements or the team's recorded targets |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A result is asked for that is not yet confirmed | `pt.not-ready.recovery-result-not-confirmed` | Waits; a draft is not a result |
-| A result is asked for and none is recorded | `pt.not-found.recovery-result-not-found` | Reads the results the team has; nothing is owed |
+| *Proposed.* A result is asked for and none is recorded | `pt.not-found.recovery-result-not-found` | Reads the results the team has; nothing is owed |
 
 ## Links
 

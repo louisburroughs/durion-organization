@@ -30,56 +30,56 @@ Promises a prospective investor that a due diligence request is answered, and pr
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The due diligence request | What information is asked for, and by which prospective investor | Prospective investors (external party, through an anti-corruption layer); held in New investor relations | yes: the identity of the prospective investor and of the people acting for it | always |
-| Financial statements and accounting records | The statements and records asked for (graph, candidate role edge) | Accounting & financial reporting (same domain); Financial controller | no. Open: accounting records may show persons (entry, open question 4) | when asked for |
-| Cash, funding and credit facility information | The information asked for (graph, candidate role edge) | Capital planning (same domain); Treasurer | no | when asked for |
-| Corporate records | Open: no context-map row carries them to New investor relations (entry, open question 5) | Governance | Open | Open |
-| That the information is cleared for release | That it is approved under the disclosure policy and has passed the disclosure gate | Governance and Compliance (context map, section 3). Open: no row carries the disclosure policy to New investor relations | no | always, before a release is approved |
-| The request for financial diligence on a counterparty | For diligence Durion performs on the counterparty to a company-level transaction or product sale, which Strategy leads: the counterparty, the transaction or product sale, the financial questions, and when (Strategy & Governance 9; second confirmation cycle, Q-088) | Strategy, on the row Strategy to New investor relations (Management row 167, two-way) | no by kind; open where the counterparty is a person | when Strategy asks for this capability's support |
-| A counterparty's due diligence request on Durion | What the counterparty to a company-level transaction or product sale asks to know about Durion. The counterparty stays behind Strategy's anti-corruption layer, so the request comes through Strategy, never straight from the counterparty (third open register, mgmt3-055) | Strategy (row 167, to be widened for this direction) | yes: the identity of the counterparty and of the people acting for it | when a counterparty asks |
+| Financial statements and accounting records | The statements and records asked for (graph, role edge) | Accounting & financial reporting (same domain); Financial controller | no. *Proposed:* Open: accounting records may show persons (entry, open question 4) | when asked for |
+| Cash, funding and credit facility information | The information asked for (graph, role edge) | Capital planning (same domain); Treasurer | no | when asked for |
+| *Proposed.* Corporate records | Open: no context-map row carries them to New investor relations (entry, open question 5) | Governance | Open | Open |
+| That the information is cleared for release | That it is approved under the disclosure policy and has passed the disclosure gate | Governance and Compliance (context map, section 3). *Proposed:* Open: no row carries the disclosure policy to New investor relations | no | always, before a release is approved |
+| The request for financial diligence on a counterparty | For diligence Durion performs on the counterparty to a company-level transaction or product sale, which Strategy leads: the counterparty, the transaction or product sale, the financial questions, and when (Strategy & Governance 9; second confirmation cycle, Q-088) | Strategy, on the row Strategy to New investor relations (context-map row Strategy – New investor relations, both ways) | no by kind; open where the counterparty is a person | when Strategy asks for this capability's support |
+| A counterparty's due diligence request on Durion | What the counterparty to a company-level transaction or product sale asks to know about Durion. The counterparty stays behind Strategy's anti-corruption layer, so the request comes through Strategy, never straight from the counterparty (third open register, mgmt3-055) | Strategy (context-map row Strategy – New investor relations, both ways) | yes: the identity of the counterparty and of the people acting for it | when a counterparty asks |
 | The approval of the release | That the accountable role holder has approved the release | Investor relations officer | no | always, before anything is released |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The answer released | The information cleared for release that answers the request | Prospective investors (external party, through an anti-corruption layer) | Open: whether an answer may hold personal data (entry, open question 4) |
-| The drafted answer, for approval | The answer as found and drafted | Investor relations officer | Open, as above |
-| What was released, in the investor record | *Proposed:* shape only; what the record holds is not stated (entry, open question 6) | New investor relations | yes (the investor's identity) |
+| The answer released | The information cleared for release that answers the request | Prospective investors (external party, through an anti-corruption layer) | *Proposed:* Open: whether an answer may hold personal data (entry, open question 4) |
+| The drafted answer, for approval | The answer as found and drafted | Investor relations officer | *Proposed:* Open, as above |
+| *Proposed.* What was released, in the investor record | *Proposed:* shape only; what the record holds is not stated (entry, open question 6) | New investor relations | yes (the investor's identity) |
 | Financial diligence findings on the counterparty | The financial side only of the diligence Strategy leads: the counterparty's financial standing and the other financial findings the request asks for, approved by the accountable role holder. It decides nothing about the transaction (Q-088; mgmt3-055) | Strategy, on the same row | no by kind; open where the counterparty is a person |
-| The answer released, for the counterparty | The information cleared for release that answers a counterparty's request on Durion; Strategy passes it to the counterparty behind its anti-corruption layer (mgmt3-055) | Strategy (row 167, to be widened) | Open, as for an investor's answer (entry, open question 4) |
+| The answer released, for the counterparty | The information cleared for release that answers a counterparty's request on Durion; Strategy passes it to the counterparty behind its anti-corruption layer (mgmt3-055) | Strategy (context-map row Strategy – New investor relations, both ways) | *Proposed:* Open, as for an investor's answer (entry, open question 4) |
 
 ## Preconditions
 
 1. A prospective investor has made a due diligence request (context map, external parties; specification, "A prospective investor's due diligence request is answered with information cleared for release", first Given), or Strategy has passed on a counterparty's due diligence request on Durion ("A counterparty's due diligence request on Durion is answered through Strategy"; third open register, mgmt3-055).
-2. The information asked for has been supplied by the subdomain that holds it (graph, candidate role edges of the Financial controller and the Treasurer).
+2. The information asked for has been supplied by the subdomain that holds it (graph, role edges of the Financial controller and the Treasurer).
 3. The information has been cleared for release under the disclosure policy (same scenario, second Given; context map, "ACL: disclosure gate").
 4. For financial diligence on a counterparty: Strategy has asked for this capability's support on row 167 ("Financial diligence findings on a counterparty go back to Strategy once approved"; Q-088).
 
 ## Guarantees
 
 1. A due diligence request is answered with information cleared for release, and with nothing else ("A prospective investor's due diligence request is answered with information cleared for release").
-2. Nothing is released until the accountable role holder has approved the release; a drafted answer releases nothing by itself ("Nothing is released until a role holder has approved the release"; rests on the capability's candidate mode).
+2. *Proposed.* Nothing is released until the accountable role holder has approved the release; a drafted answer releases nothing by itself ("Nothing is released until a role holder has approved the release"; rests on the capability's candidate mode).
 3. Information not approved under the disclosure policy does not leave the company ("Information not approved under the disclosure policy does not leave the company").
 4. Internal plans and the portfolio model are never exposed directly ("Internal plans and the portfolio model are never exposed directly").
 5. Answering a request agrees no term and takes no decision on the raise or the transaction ("Answering a request decides nothing about the raise or the transaction"; entry, Where it sits).
 6. A counterparty's due diligence request on Durion is answered under the same disclosure gate and the same approval as an investor's (guarantees 1 to 4), and the answer goes back to Strategy; this capability takes nothing from, and sends nothing to, the counterparty directly ("A counterparty's due diligence request on Durion is answered through Strategy"; "A counterparty is dealt with only through Strategy"; third open register, mgmt3-055).
-7. Financial diligence findings on a counterparty go only to Strategy, only once the accountable role holder has approved them, and decide nothing about the transaction ("Financial diligence findings on a counterparty go back to Strategy once approved"; Q-088; mgmt3-055; the approval rests on the capability's candidate mode). Sanctions and export screening of a counterparty is done in Compliance, not here (a note, not a condition: mgmt3-055).
+7. Financial diligence findings on a counterparty go only to Strategy, only once the accountable role holder has approved them, and decide nothing about the transaction ("Financial diligence findings on a counterparty go back to Strategy once approved"; Q-088; mgmt3-055). Sanctions and export screening of a counterparty is done in Compliance, not here (a note, not a condition: mgmt3-055).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+No scenario covers the `undecided` ones; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A release is to be approved or made and the information has not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | Nothing is released (guarantee 3) | Take it through the disclosure gate |
-| An answer is to be released and the accountable role holder has not approved the release | `mgmt.not-ready.due-diligence-release-not-approved` (*new*) | Nothing is released (guarantee 2) | Take the drafted answer to approval |
-| The accountable role holder declines the release | `mgmt.declined.due-diligence-release-not-approved` (*new*) | The drafted answer does not stand and nothing is released | Change the answer and propose it again |
-| The information asked for is not held, or has not been supplied | `mgmt.not-found.due-diligence-information-not-held` (*new*) | Nothing is made up to fill the answer | Ask the subdomain that holds it; Open: what the investor is told |
-| What the disclosure policy allows this recipient to see, or whether an undertaking of confidence is needed first, is not recorded | `mgmt.undecided.disclosure-clearance-for-due-diligence` (*new*) | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 2 and 3) |
-| A counterparty's request arrives straight from the counterparty, or an answer or finding is to be sent straight to it | `mgmt.not-permitted.counterparty-contact-outside-strategy` (*new*, third open register, mgmt3-055) | Nothing is taken in from, or sent to, the counterparty directly (guarantee 6) | Routes the request, the answer or the finding through Strategy |
-| Financial diligence findings on a counterparty are to go to Strategy and the accountable role holder has not approved them | `mgmt.not-ready.due-diligence-release-not-approved` (meaning to be widened) | Nothing goes to Strategy (guarantee 7) | Take the drafted findings to approval |
-| The request asks for personal data | `mgmt.undecided.personal-data-in-due-diligence` (*new*) | No personal data is released | Stops and raises the open question (entry, open question 4) |
-| The prospective investor withdraws the request | `mgmt.withdrawn.due-diligence-request-withdrawn` (*new*) | Nothing further is released. Open: what happens to what was released | Open |
+| *Proposed.* An answer is to be released and the accountable role holder has not approved the release | `mgmt.not-ready.due-diligence-release-not-approved` | Nothing is released (guarantee 2) | Take the drafted answer to approval |
+| *Proposed.* The accountable role holder declines the release | `mgmt.declined.due-diligence-release-not-approved` | The drafted answer does not stand and nothing is released | Change the answer and propose it again |
+| *Proposed.* The information asked for is not held, or has not been supplied | `mgmt.not-found.due-diligence-information-not-held` | Nothing is made up to fill the answer | Ask the subdomain that holds it; Open: what the investor is told |
+| *Proposed.* What the disclosure policy allows this recipient to see, or whether an undertaking of confidence is needed first, is not recorded | `mgmt.undecided.disclosure-clearance-for-due-diligence` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 2 and 3) |
+| A counterparty's request arrives straight from the counterparty, or an answer or finding is to be sent straight to it | `mgmt.not-permitted.counterparty-contact-outside-strategy` (third open register, mgmt3-055) | Nothing is taken in from, or sent to, the counterparty directly (guarantee 6) | Routes the request, the answer or the finding through Strategy |
+| *Proposed.* Financial diligence findings on a counterparty are to go to Strategy and the accountable role holder has not approved them | `mgmt.not-ready.due-diligence-release-not-approved` (meaning to be widened) | Nothing goes to Strategy (guarantee 7) | Take the drafted findings to approval |
+| *Proposed.* The request asks for personal data | `mgmt.undecided.personal-data-in-due-diligence` | No personal data is released | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The prospective investor withdraws the request | `mgmt.withdrawn.due-diligence-request-withdrawn` | Nothing further is released. Open: what happens to what was released | Open |
 
 ## Rules enforced
 
@@ -109,7 +109,7 @@ No edge is reported to Disclosure policy (`mgmt:capability/disclosure-policy`, s
 
 ## Open questions
 
-1. *Settled* (third open register, mgmt3-055, 10 December 2026): both directions, one capability. A counterparty's diligence on Durion is answered here, under the same gate and approval as an investor's, and diligence Durion performs on a counterparty gets its financial side here (Strategy & Governance 9; Q-088); in both the counterparty stays behind Strategy's anti-corruption layer. Guarantees 6 and 7, two operations and three scenarios are written; `mgmt.undecided.due-diligence-for-transaction-counterparty` is no longer raised (to retire). Still open: row 167 names only the request for diligence on a counterparty and the findings back; it must be widened to carry a counterparty's request on Durion and the cleared answer back (for the cartographer). No cross-domain contract or event realizes row 167; the request side is Strategy's to write, the findings side this domain's.
+1. *Settled* (third open register, mgmt3-055, 10 December 2026): both directions, one capability. A counterparty's diligence on Durion is answered here, under the same gate and approval as an investor's, and diligence Durion performs on a counterparty gets its financial side here (Strategy & Governance 9; Q-088); in both the counterparty stays behind Strategy's anti-corruption layer. Guarantees 6 and 7, two operations and three scenarios are written; `mgmt.undecided.due-diligence-for-transaction-counterparty` is no longer raised (to retire). The row Strategy – New investor relations carries both directions, and the cross-domain contract `new-investor-relations-to-strategy-due-diligence-findings-and-answers` realizes it (mgmt4-007).
 2. Precondition 3 has no link that makes it true for New investor relations: the context map carries the disclosure policy to Existing investor relations only (entry, open question 2).
 3. Whether an undertaking of confidence comes first (entry, open question 3).
 4. Whether personal data may be in an answer (entry, open question 4). The personal-data cells follow from the answer.

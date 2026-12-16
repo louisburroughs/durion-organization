@@ -28,7 +28,7 @@ sources:
 
 # Service agreements: cross-domain contract
 
-Shared services management makes the service agreement in force for each Business Support service, and every change or withdrawal of it that both sides have agreed, available to Business Support's Service catalog & service levels; Business Support brings to it the changes it has decided to its services. It promises nothing about how Business Support sets its service levels or publishes its catalog.
+The service agreement in force for each Business Support service, and every change or withdrawal both sides have agreed, is made available from Shared services management to Business Support's Service catalog & service levels; Business Support brings to it the changes it has decided to its services. The contract promises nothing about how Business Support sets its service levels or publishes its catalog.
 
 ## Context-map link realized
 
@@ -48,8 +48,8 @@ Source capability: `mgmt:capability/service-agreement-management`. Receiving cap
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The service agreement in force | The last agreement both sides agreed for a service, including a first agreement for a new service (event `mgmt:event/service-agreement-management/service-agreement-made`; second confirmation cycle, 10 December 2026, Q-111) | no | Once agreed (capability contract, guarantees 4 and 12) |
-| The changed service agreement | The agreement as both sides agreed it after a decided change | no | Once both sides have agreed the change (guarantee 1) |
-| The withdrawn service agreement | That the agreement for the service has ended by agreement | no | Once both sides have agreed the withdrawal (guarantee 2) |
+| The changed service agreement | The agreement as both sides agreed it after a decided change (event `mgmt:event/service-agreement-management/service-agreement-changed`; Q-051 (5)) | no | Once both sides have agreed the change (guarantee 1) |
+| The withdrawn service agreement | That the agreement for the service has ended by agreement (event `mgmt:event/service-agreement-management/service-agreement-changed`; Q-051 (5)) | no | Once both sides have agreed the withdrawal (guarantee 2) |
 
 A draft, or a change only one side has agreed, is never exposed as the agreement in force (guarantee 4).
 
@@ -62,21 +62,21 @@ A draft, or a change only one side has agreed, is never exposed as the agreement
 
 ## Permitted interactions
 
-This is an **agreed message between two parties to an agreement**, published by Shared services management in its own terms; Business Support translates it at its boundary (Management context map, section 2, open host service with an ACL at the team boundary). It is not a Product Team interface. Whether the Management side may hold an agreement unchanged against a change Business Support has decided is open (open question 2).
+This is an **agreed message between two parties to an agreement**, published by Shared services management in its own terms; Business Support translates it at its boundary (Management context map, section 2, open host service with an ACL at the team boundary). It is not a Product Team interface. If the Shared services agreement owner does not accept a change or withdrawal Business Support has decided, the current agreement stays in force and nothing is withdrawn; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route applies (E-1): the CEO or the CTO, whose answer is direction, then the board of directors (Business Support Service Management 6; mgmt4-036).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Shared services management | Hold the agreements; draft a changed or withdrawn agreement; record it once both sides agree; make the agreement in force available | Set or publish Business Support's service levels or catalog; decide Business Support's services for it; handle open requests |
+| Shared services management | Hold the agreements; draft a changed or withdrawn agreement; record it once both sides agree; make the agreement in force available | Set or publish Business Support's service levels or catalog; decide Business Support's services for it; *Proposed:* handle open requests |
 | Service catalog & service levels (Business Support) | Bring a decided change or ending; agree or not agree the changed agreement; read the agreement in force | Treat a draft or a one-sided change as the agreement in force |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Service agreement | Business Support (draft) | Business Support's entry calls it "Business Support's term for the Management concept"; the Management glossary has no entry yet (proposed in this run's notes) |
-| Service level | Business Support | Kept in step with the agreement; whether the agreement states levels itself is open (open question 3) |
+| Service agreement | Management (draft); Business Support (draft) | Business Support's entry calls it "Business Support's term for the Management concept" |
+| *Proposed.* Service level | Business Support | Kept in step with the agreement; whether the agreement states levels itself is open (open question 1) |
 | Service catalog | Business Support | |
-| Service standard | Management (candidate) | Whether an agreement must meet it before a change is agreed is open (open question 4) |
+| *Proposed.* Service standard | Management (candidate) | A new service's agreement waits for the check (Service Management 5); an agreement changes at once when a service standard changes (C-22); whether a change the providing team proposes is checked again is open (open question 2) |
 
 ## Error behaviour
 
@@ -85,20 +85,18 @@ This is an **agreed message between two parties to an agreement**, published by 
 | A change or withdrawal is asked for a service with no agreement recorded | `mgmt.not-found.service-agreement-not-found` | Checks which service is meant |
 | A change is brought that Business Support has not decided and recorded | `mgmt.not-ready.service-change-not-decided` | Takes it through its own consensus first |
 | A change is to be recorded with only one side's agreement | `mgmt.not-ready.service-agreement-not-agreed-by-both-sides` | Continues the agreement |
-| The withdrawal or change would move a responsibility a decision from review assigned | `mgmt.undecided.service-withdrawal-moves-responsibility` | Waits for the user's decision |
-| The agreement owner does not agree to a decided change | `mgmt.declined.service-agreement-change-not-agreed` (renamed, mgmt5-029) | Open |
+| *Proposed.* The withdrawal or change would move a responsibility a decision from review assigned | `mgmt.undecided.service-withdrawal-moves-responsibility` | Waits for the user's decision |
+| The agreement owner does not agree to a decided change | `mgmt.declined.service-agreement-change-not-agreed` (renamed, mgmt5-029) | Keeps the listing and the service level as last published: the current agreement stays in force; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route (E-1): the CEO or the CTO, then the board of directors (Service Management 6; mgmt4-036) |
 
 ## Links
 
 - Capability contracts on each side: Management: [`service-agreement-management`](service-agreement-management.md). Business Support: `bss:catalog/contract/service-level-definition`, `bss:catalog/contract/service-catalog-publication`.
 - Specifications: [`../specifications/service-agreement-management.feature`](../specifications/service-agreement-management.feature)
 - Rules: none in the catalog yet.
-- Decisions: none specific to this link.
+- Decisions: Business Support Service Management 5 and 6; Management Shared Operations 10 and 11; Q-111, C-21, C-22 (10 December 2026); mgmt4-036, mgmt4-039, P-06 (fourth open register).
 
 ## Open questions
 
-1. A withdrawal or change that moves a responsibility a decision from review assigned to Business Support (capability entry, open question 1).
-2. Whether the Management side may hold an agreement unchanged against a change Business Support decided, and what follows (entry, open question 2).
-3. What an agreement contains, and whether it states the service levels or refers to the published ones (entry, open question 6; `bss:catalog/capability/service-level-definition`, open question 3).
-4. Whether a change is checked against service standards first (entry, open question 3). Answered for an existing agreement by The Board's C-22 (10 December 2026): it changes at once when a service standard changes, on `tech-experimentation-innovation`'s condition; the check for a first agreement is `mgmt.not-ready.service-standards-check-not-finished`.
-5. Whether usage, performance and satisfaction reports reach Shared services management over this row: the Business Support graph sends them to Shared services management from Service Management subdomains with no row of their own (Business Support review notes for capacity-shortfall-response and people-practice-materials-upkeep).
+1. What an agreement contains, and whether it states the service levels or refers to the published ones (entry, open question 6; `bss:catalog/capability/service-level-definition`, open question 3).
+2. Whether a change is checked against service standards first (entry, open question 3). Answered for an existing agreement by The Board's C-22 (10 December 2026): it changes at once when a service standard changes, on `tech-experimentation-innovation`'s condition; the check for a first agreement is `mgmt.not-ready.service-standards-check-not-finished`.
+3. Whether usage, performance and satisfaction reports reach Shared services management over this row: the Business Support graph sends them to Shared services management from Service Management subdomains with no row of their own (Business Support review notes for capacity-shortfall-response and people-practice-materials-upkeep).

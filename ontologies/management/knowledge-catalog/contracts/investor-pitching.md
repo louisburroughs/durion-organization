@@ -29,8 +29,8 @@ Promises the corporation that the case for investment put to prospective investo
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The funding need | The funding need in the capital plan (context map: "Funding needs") | Capital planning (same domain); Treasurer | no | always |
-| That a raise has been decided | The decision to raise. Open: where it sits (entry, open question 1) | Open | no | always |
-| That the material is cleared for release | That it is approved under the disclosure policy and has passed the disclosure gate | Governance and Compliance (context map, section 3). Open: no row carries the disclosure policy to New investor relations | no | always, before anything is presented |
+| That a raise has been decided | The decision to raise. *Proposed:* Open: where it sits (entry, open question 1) | *Proposed:* Open | no | always |
+| That the material is cleared for release | That it is approved under the disclosure policy and has passed the disclosure gate | Governance and Compliance (context map, section 3). *Proposed:* Open: no row carries the disclosure policy to New investor relations | no | always, before anything is presented |
 | The prospective investor | Which prospective investor the case is presented to | Prospective investors (external party, through an anti-corruption layer); held in New investor relations | yes: the identity of the prospective investor and of the people acting for it | when the case is presented |
 
 ## Outputs
@@ -51,31 +51,31 @@ Promises the corporation that the case for investment put to prospective investo
 
 1. The amount the case asks for is the funding need in the capital plan ("The case for investment is sized to the funding need in the capital plan").
 2. Only material that has passed the disclosure gate is presented; internal plans and the portfolio model are never exposed directly ("The case is presented with material cleared for release"; "Material that has not passed the disclosure gate is not presented").
-3. A person presents the case and answers; preparing material presents nothing ("A person presents the case and answers the prospective investor"; rests on the capability's candidate mode).
+3. *Proposed.* A person presents the case and answers; preparing material presents nothing ("A person presents the case and answers the prospective investor"; rests on the capability's candidate mode).
 4. Presenting the case agrees no term and commits the company to nothing ("Presenting the case agrees no term").
 5. A prospective investor the case is presented to is in the investor record from first contact ("The case is presented with material cleared for release"; context map, "One investor record from first contact to reporting"). What the record holds is *Proposed* shape.
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+All codes are in `errors.md`. No scenario covers the `undecided` ones; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The case is to be prepared and the capital plan shows no sized funding need | `mgmt.not-ready.funding-need-not-sized` (*new*) | No case is prepared on an assumed amount (guarantee 1) | Takes it to Capital planning |
-| The case is to be prepared or presented and no raise has been decided | `mgmt.not-ready.raise-not-decided` (*new*) | Nothing is presented | Waits for the decision to raise |
-| It must be settled where the decision to raise sits | `mgmt.undecided.decision-to-raise-authority` (*new*) | Nothing is assumed about who decides | Stops and raises the open question (entry, open question 1) |
+| The case is to be prepared and the capital plan shows no sized funding need | `mgmt.not-ready.funding-need-not-sized` | No case is prepared on an assumed amount (guarantee 1) | Takes it to Capital planning |
+| The case is to be prepared or presented and no raise has been decided | `mgmt.not-ready.raise-not-decided` | Nothing is presented | Waits for the decision to raise |
+| *Proposed.* It must be settled where the decision to raise sits | `mgmt.undecided.decision-to-raise-authority` | Nothing is assumed about who decides | Stops and raises the open question (entry, open question 1) |
 | The case is to be presented and its material has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is presented (guarantee 2) | Takes the material through the disclosure gate |
-| The material is not cleared under the disclosure policy | `mgmt.declined.material-not-cleared-under-disclosure-policy` | The material is not presented | Changes the material and puts it to the gate again |
-| What the disclosure policy allows a prospective investor to see, or whether an undertaking of confidence comes first, is not recorded | `mgmt.undecided.disclosure-clearance-for-due-diligence` | Nothing is presented on an assumption | Stops and raises the open question (entry, open questions 2 and 6) |
-| It must be settled which prospective investors may be approached, or how | `mgmt.undecided.prospective-investor-approach-rules` (*new*) | Nobody is approached on an assumed rule | Stops and raises the open question with Compliance (entry, open question 3) |
-| A prospective investor asks for something the cleared material does not hold | `mgmt.undecided.answers-beyond-cleared-pitch-material` (*new*) | Nothing beyond the cleared material is given | Stops and raises the open question (entry, open question 4); a due diligence request is answered in due diligence support |
-| The prospective investor withdraws | `mgmt.withdrawn.prospective-investor-withdrew` (*new*) | Nothing further is presented to that investor. Open: what is kept in the investor record | Open |
+| *Proposed.* The material is not cleared under the disclosure policy | `mgmt.declined.material-not-cleared-under-disclosure-policy` | The material is not presented | Changes the material and puts it to the gate again |
+| *Proposed.* What the disclosure policy allows a prospective investor to see, or whether an undertaking of confidence comes first, is not recorded | `mgmt.undecided.disclosure-clearance-for-due-diligence` | Nothing is presented on an assumption | Stops and raises the open question (entry, open questions 2 and 6) |
+| *Proposed.* It must be settled which prospective investors may be approached, or how | `mgmt.undecided.prospective-investor-approach-rules` | Nobody is approached on an assumed rule | Stops and raises the open question with Compliance (entry, open question 3) |
+| *Proposed.* A prospective investor asks for something the cleared material does not hold | `mgmt.undecided.answers-beyond-cleared-pitch-material` | Nothing beyond the cleared material is given | Stops and raises the open question (entry, open question 4); a due diligence request is answered in due diligence support |
+| *Proposed.* The prospective investor withdraws | `mgmt.withdrawn.prospective-investor-withdrew` | Nothing further is presented to that investor. Open: what is kept in the investor record | Open |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: precondition 3 and guarantee 2.
 - Management context map, Capital planning to New investor relations, "Raises are sized to the plan" (no catalog entry): precondition 1 and guarantee 1.
-- The capability's candidate mode (graph): guarantee 3. A candidate, not a rule.
+- *Proposed.* The capability's candidate mode (graph): guarantee 3. A candidate, not a rule.
 
 ## Related capabilities
 

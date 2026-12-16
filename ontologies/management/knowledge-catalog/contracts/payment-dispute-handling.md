@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-38)
 ---
 
 # Payment dispute handling: capability contract
@@ -36,10 +37,10 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A chargeback or payment dispute | That the billing provider reports one on a customer's payment | Billing service provider (external party, through Revenue collection & billing operations' anti-corruption layer) | yes, where the customer is an individual | always |
-| The facts of the customer's account and service | The evidence for the response | Sales & customer contracts (Product Team), by its evidence-supply step drawn from the contract register (Go-to-Market 16), the operation `hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`, on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management and Product Team context maps; second open register, pt2-034). Which role supplies it is a parked role question (entry, open question 2) | yes, may name the customer or a contact | for a response |
+| The facts of the customer's account and service | The evidence for the response | Sales & customer contracts (Product Team), by its evidence-supply step drawn from the contract register (Go-to-Market 16), the operation `hand-over-chargeback-evidence` of `pt:capability/customer-contract-register`, on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management and Product Team context maps; second open register, pt2-034). The Product Team's Account executive (`pt:role/account-executive`) supplies it (R-38) | yes, may name the customer or a contact | for a response |
 | That the billing provider hands the chargeback back | The hand-back that makes it a legal claim | Billing service provider | yes, as above | for a hand-over to Disputes & claims |
 | The provider's decision on the chargeback | Won or accepted | Billing service provider | yes, as above | to record the outcome |
-| A role holder's approval of a large chargeback or of a hand-over | The approval the graph's mode reason names | Billing operations specialist | no | Open: the limits are not set; whether a hand-over needs it is open (entry, open questions 3 and 4) |
+| *Proposed.* A role holder's approval of a large chargeback or of a hand-over | The approval the graph's mode reason names | Billing operations specialist | no | Open: the limits are not set; whether a hand-over needs it is open (entry, open questions 3 and 4) |
 
 ## Outputs
 
@@ -47,8 +48,8 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 | --- | --- | --- | --- |
 | The request for evidence | That a chargeback needs the facts of the customer's account and service | Sales & customer contracts (Product Team; Go-to-Market 16), on the existing two-way row "Requests for chargeback evidence; the evidence back" (pt2-034) | yes |
 | The response to the chargeback | The evidence put forward | Billing service provider | yes |
-| The record of the payment dispute and its outcome | Which chargeback, its evidence, and won or accepted (*Proposed* shape) | Revenue collection & billing operations (kept) | yes |
-| Reversed revenue and dispute costs | What the outcome means for the books | Accounting & financial reporting (same domain). Open: what is passed (entry, open question 5) | no |
+| The record of the payment dispute and its outcome | Which chargeback, its evidence, and won or accepted (*Proposed:* shape) | Revenue collection & billing operations (kept) | yes |
+| Reversed revenue and dispute costs | What the outcome means for the books | Accounting & financial reporting (same domain). *Proposed:* Open: what is passed (entry, open question 5) | no |
 | A chargeback handed back, with its evidence | The legal claim | Disputes & claims, recorded through Lawsuit and claim intake on the hand-back alone (Go-to-Market 17; cross-domain contract, this row) | yes |
 
 ## Preconditions
@@ -57,7 +58,7 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 2. For a response: the Product Team concerned has supplied the facts of the customer's account and service (same scenario), asked for and returned on the existing two-way row between Sales & customer contracts and Revenue collection & billing operations (pt2-034).
 3. For a hand-over to Disputes & claims: the billing provider has handed the chargeback back to Durion (Decisions from review; policy, point 4; scenarios "A chargeback the billing provider has not handed back stays here" and "A chargeback handed back by the billing provider goes to Disputes & claims as a legal claim").
 4. For recording the outcome: the billing provider has decided the chargeback, won or accepted ("The outcome reaches the books, which are not changed here").
-5. For a chargeback above the set limits: a role holder has approved its handling (graph mode reason). Open: no limit is set (entry, open question 3).
+5. *Proposed.* For a chargeback above the set limits: a role holder has approved its handling (graph mode reason). Open: no limit is set (entry, open question 3).
 
 ## Guarantees
 
@@ -71,18 +72,18 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` and `provider-unavailable` ones.
+All codes are in `errors.md`. No scenario covers the `undecided` and `provider-unavailable` ones.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A chargeback is to be handed to Disputes & claims and the billing provider has not handed it back | `mgmt.declined.chargeback-not-handed-back` | It stays here (guarantee 1) | Keeps handling it as routine |
-| A chargeback is read, answered, recorded or handed over and none exists | `mgmt.not-found.payment-dispute-not-found` (*new*) | Nothing is returned or changed | Starts from the provider's report |
-| A response is to be made and the Product Team's facts have not been supplied | `mgmt.not-ready.chargeback-evidence-not-supplied` (*new*) | No response is made up without them | Asks the Product Team again; what follows a deadline is open |
-| It must be settled whether a chargeback is within the set limits, and none is set | `mgmt.undecided.payment-dispute-limits-not-set` (*new*) | Nothing is treated as within limits by assumption | Stops and raises the open question (entry, open question 3) |
-| The billing provider has not answered | `mgmt.provider-unavailable.billing-provider-not-answered` | No outcome is recorded; the matter stays raised | Asks the provider again |
-| It must be settled what customer data may go to the billing provider in a response | `mgmt.undecided.customer-data-shared-with-billing-provider` | Nothing beyond what is settled is shared | Stops and raises the open question |
-| It must be settled what customer data the hand-over to Disputes & claims may carry | `mgmt.undecided.customer-data-in-chargeback-handover` (*new*) | Nothing beyond what is settled is handed over | Stops and raises the open question |
-| The outcome is to be passed to the books and what is passed, or whether the team's revenue is reduced, is not defined | `mgmt.undecided.revenue-by-team-content-not-defined` | Nothing is netted by assumption (guarantee 4) | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A chargeback is read, answered, recorded or handed over and none exists | `mgmt.not-found.payment-dispute-not-found` | Nothing is returned or changed | Starts from the provider's report |
+| A response is to be made and the Product Team's facts have not been supplied | `mgmt.not-ready.chargeback-evidence-not-supplied` | No response is made up without them | Asks the Product Team again; what follows a deadline is open |
+| *Proposed.* It must be settled whether a chargeback is within the set limits, and none is set | `mgmt.undecided.payment-dispute-limits-not-set` | Nothing is treated as within limits by assumption | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The billing provider has not answered | `mgmt.provider-unavailable.billing-provider-not-answered` | No outcome is recorded; the matter stays raised | Asks the provider again |
+| *Proposed.* It must be settled what customer data may go to the billing provider in a response | `mgmt.undecided.customer-data-shared-with-billing-provider` | Nothing beyond what is settled is shared | Stops and raises the open question |
+| *Proposed.* It must be settled what customer data the hand-over to Disputes & claims may carry | `mgmt.undecided.customer-data-in-chargeback-handover` | Nothing beyond what is settled is handed over | Stops and raises the open question |
+| *Proposed.* The outcome is to be passed to the books and what is passed, or whether the team's revenue is reduced, is not defined | `mgmt.undecided.revenue-by-team-content-not-defined` | Nothing is netted by assumption (guarantee 4) | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 

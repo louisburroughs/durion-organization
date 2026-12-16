@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-029, mgmt3-062, pt3-031, P-31, R-31)
+  - ontologies/management/domain-models/decisions-steward-survey.md (P-03, P-05, P-39, K-18, mgmt4-037, mgmt5-005)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (D-06, second open register, points to confirm)
 ---
 
 # Above-limit purchase decision: capability contract
@@ -28,7 +30,7 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A request to buy above the outside-buying limit | What is to be bought, from which supplier, the amount and the reason | A Product Team: Purchasing & outside services, on the existing two-way row, widened "Above-limit purchases for decision and signature; the decision (a recorded exception, or declined with reasons) and the signature result back" (pt3-031, conflict A11; Management context map row 293, Product Teams to Governance; Q-024) | no | always |
-| A Management Team purchase from its own team budget above the outside-buying limit | The same facts, for a purchase the Management Team makes as a team: it is recorded in Team spending decisions and, above the P-31 limit, comes here like any team's (P-05; mgmt5-005 A, fifth open register, 11 December 2026). A corporate purchase does not come here: P-39 governs it | Team budget (Management Team; `mgmt:capability/team-spending-decisions`). No context-map row is named for it (open question 5) | no | when the Management Team's own purchase is above its limit |
+| A Management Team purchase from its own team budget above the outside-buying limit | The same facts, for a purchase the Management Team makes as a team: it is recorded in Team spending decisions and, above the P-31 limit, comes here like any team's (P-05; mgmt5-005 A, fifth open register, 11 December 2026). A corporate purchase does not come here: P-39 governs it | *Proposed:* Team budget (Management Team; `mgmt:capability/team-spending-decisions`). No context-map row is named for it (open question 5) | no | when the Management Team's own purchase is above its limit |
 | The outside-buying limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): one purchase up to 10% of the team's approved yearly budget, with an upper dollar cap the Management Team sets (K-18, not the board) by P-03's rule: the lower of that 10% and half of P-39's board line (2.5% of the company's annual operating budget), the dollar figure at the first operating budget (open register 4). P-31 does not bind purchases for the corporation, which P-39 governs (mgmt4-037) | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
@@ -55,13 +57,13 @@ Promises a team that a purchase above the outside-buying limit is decided one pu
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md) once added; all three are *new* (see `open-register-2/confirm-apply/apply-2/mgmt-strategy-governance.md`).
+Codes are defined in the Management Team's [`errors.md`](errors.md).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A purchase within the limit is sent here | `mgmt.declined.purchase-within-team-limit` (*new*) | Nothing is recorded (guarantee 3) | The team decides it |
-| The accountable person declines the request | `mgmt.declined.above-limit-purchase-not-approved` (*new*) | No exception is recorded (guarantee 2) | The team revises and may ask again |
-| An exception is to be recorded and nobody has approved it | `mgmt.not-ready.above-limit-purchase-not-approved` (*new*) | Nothing is recorded (guarantee 1) | Takes the request to the accountable person |
+| A purchase within the limit is sent here | `mgmt.declined.purchase-within-team-limit` | Nothing is recorded (guarantee 3) | The team decides it |
+| The accountable person declines the request | `mgmt.declined.above-limit-purchase-not-approved` | No exception is recorded (guarantee 2) | *Proposed:* The team revises and may ask again |
+| An exception is to be recorded and nobody has approved it | `mgmt.not-ready.above-limit-purchase-not-approved` | Nothing is recorded (guarantee 1) | Takes the request to the accountable person |
 
 ## Rules enforced
 
@@ -75,7 +77,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | --- | --- | --- | --- |
 | Above-limit purchase decision | relates_to | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | The limit it works within; changed only there |
 | Above-limit purchase decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract; a purchase that also needs a contract above the signature limit is signed there |
-| Team purchase payment (`mgmt:capability/team-purchase-payment`) | requires | Above-limit purchase decision | Condition "only above the outside-buying limit; the decision comes with the purchase from Purchasing & outside services" (mgmt3-029); listed for the graph |
+| Team purchase payment (`mgmt:capability/team-purchase-payment`) | requires | Above-limit purchase decision | Condition "only above the outside-buying limit; the decision comes with the purchase from Purchasing & outside services" (mgmt3-029) |
 | Product purchasing (`pt:capability/product-purchasing`) | precedes | Above-limit purchase decision | Only for a purchase above the outside-buying limit; in the Product Team graph (The Board, D-06) |
 
 ## Links

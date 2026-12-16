@@ -26,18 +26,18 @@ Promises a team approved methods for sizing a market and analysing competitors a
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Market and competitor research methods | The approved methods; no study, market size or finding about any competitor | Marketing, Business analytics (Product Team); Strategy (Management Team; Marketing & Analytics Enablement 12, on the row "Market and competitor research methods, for Strategy"). Whether they are published through the Marketing method library is open (entry, open question 3) | no |
-| Proposed method awaiting approval | A drafted new or revised method | Marketing methods steward | no |
+| *Proposed.* Proposed method awaiting approval | A drafted new or revised method | Marketing methods steward | no |
 
 ## Preconditions
 
 1. One of the entry's starting events has occurred (entry, "Starts when"). Picking a method up needs no request and no approval (scenario "A team studies its own market with the methods").
-2. For a method to be provided: the Marketing methods steward has approved it (scenario "A team studies its own market with the methods"; graph mode, candidate).
+2. *Proposed.* For a method to be provided: the Marketing methods steward has approved it (scenario "A team studies its own market with the methods"; graph mode, candidate).
 
 ## Guarantees
 
 1. A team that picks the methods up holds approved methods and makes its own study with them; no team needs an approval to use them (scenario "A team studies its own market with the methods").
 2. Business Support makes no market or competitor study for a team; the study stays the team's own work (scenario "Business Support supplies methods, not research").
-3. A draft that is not approved is never among the methods provided (scenario "A method that is not approved is not provided").
+3. *Proposed.* A draft that is not approved is never among the methods provided (scenario "A method that is not approved is not provided").
 4. The Management Team uses the approved methods itself for its corporate market intelligence, with no approval; Business Support makes no study for it (scenario "The Management Team gathers its own corporate market intelligence with the methods"; Marketing & Analytics Enablement 12).
 5. A method is revised only through a new approved release, and retired only by an approved retire mark at a scheduled method library review; a method marked to revise stays as last approved until the revision is approved, and a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (Marketing & Analytics Enablement 4; third open register, P-02, draft). Which capability carries the review marks for these methods follows open question 2. No scenario states this yet.
 
@@ -46,10 +46,10 @@ Promises a team approved methods for sizing a market and analysing competitors a
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A research method is looked for and none is approved for the need | `bss.not-found.no-research-method-published` | Nothing is presented as a method | Raises the method need; its own study does not wait on the method |
-| A drafted method is to be relied on and the Marketing methods steward has not approved it | `bss.not-ready.research-method-not-approved` | Only approved methods are provided | Takes the draft to approval, or uses an approved method |
-| The Marketing methods steward declines a drafted method | `bss.declined.research-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
+| *Proposed.* A drafted method is to be relied on and the Marketing methods steward has not approved it | `bss.not-ready.research-method-not-approved` | Only approved methods are provided | Takes the draft to approval, or uses an approved method |
+| *Proposed.* The Marketing methods steward declines a drafted method | `bss.declined.research-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
 | Business Support is asked to produce a team's marketing, research or analysis | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods | Makes its own study; may ask for training or for help applying a method |
-| A method would state a legal limit on researching competitors or on using market and customer data, and no source says what it must state | `bss.undecided.legal-limits-of-competitor-research` | No method states a legal rule on a guess | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A method would state a legal limit on researching competitors or on using market and customer data, and no source says what it must state | `bss.undecided.legal-limits-of-competitor-research` | No method states a legal rule on a guess | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 

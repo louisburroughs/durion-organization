@@ -31,7 +31,7 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The provisioned sandbox, for isolation and upkeep | That a sandbox exists and is to be kept separate | Tools-development sandboxes (Sandbox provisioning), inside the subdomain | no | always |
-| The isolation rules | The access and network rules that keep a sandbox separate. Open: what they hold (entry, open question 2) | Sandbox steward (`tech:role/sandbox-steward`) | no | always |
+| *Proposed.* The isolation rules | The access and network rules that keep a sandbox separate. Open: what they hold (entry, open question 2) | Sandbox steward (`tech:role/sandbox-steward`) | no | always |
 | The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; sandbox policy, point 4), confirmed by The Board (K-21). A copy of a product's own application enters only on the four conditions of P-21, and product material only with its personal data masked first (C-05; The Board, fourth open register) | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 1) | no | when data is to be placed in a sandbox, or a sandbox's data is checked |
 | A finding that a sandbox reaches production | That a sandbox reaches a production system or a Product Team's sandbox, or holds data it may not hold. Open: how it is found (entry, open question 5) | Sandbox steward | no | when there is one |
 
@@ -39,9 +39,9 @@ Promises the Technical Team roles who build and test tools in a sandbox, among t
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The isolated sandbox | That a sandbox is kept separate from production and from the Product Teams' sandboxes | The role that stated the need; Technology research & experiments (context-map row "sandboxes for experiments"). In this journey the Off-boarding automation engineer, Automation & agent tooling: open, no context-map row (entry, open question 6) | no |
-| A recorded isolation breach | That a sandbox was found reaching production or a Product Team's sandbox, or holding data it may not hold | Sandbox steward; Tools-development sandboxes (Sandbox upkeep, for restoring isolation). To Business Support's security and risk: open, no context-map row (entry, open question 4) | no |
-| Notice that tools tested in the sandbox must be tested again | That tools tested in a breached sandbox are to be retested before they are relied on | The roles that tested tools in the sandbox; in this journey, the Off-boarding automation engineer (Automation & agent tooling). Open: no context-map row (entry, open question 6) | no |
+| *Proposed:* The isolated sandbox | That a sandbox is kept separate from production and from the Product Teams' sandboxes | The role that stated the need; Technology research & experiments (context-map row "sandboxes for experiments"). In this journey the Off-boarding automation engineer, Automation & agent tooling, on the row "a ready sandbox; notice of a breach that requires retesting" (AI & Agent Engineering 11 and 12) | no |
+| A recorded isolation breach | That a sandbox was found reaching production or a Product Team's sandbox, or holding data it may not hold | Sandbox steward; Tools-development sandboxes (Sandbox upkeep, for restoring isolation). *Proposed:* To Business Support's security and risk: open, no context-map row (entry, open question 4) | no |
+| Notice that tools tested in the sandbox must be tested again | That tools tested in a breached sandbox are to be retested before they are relied on | The roles that tested tools in the sandbox; in this journey, the Off-boarding automation engineer (Automation & agent tooling). On the row "a ready sandbox; notice of a breach that requires retesting" for Automation & agent tooling; other domains that test in the sandboxes have no row (entry, open question 6) | no |
 
 ## Preconditions
 
@@ -67,12 +67,11 @@ Not promised, because nothing recorded supports it: that work stops while a brea
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Isolation is to be applied, or checked, for a sandbox that is not known | `tech.not-found.sandbox-not-found` | Nothing changes | States which sandbox, or has it provisioned first |
-| No isolation rules exist for the sandbox | `tech.not-found.isolation-rules-not-available` | The sandbox is not recorded as isolated | Asks the Sandbox steward for the rules. Open: how they come to exist (entry, open question 2) |
+| *Proposed.* Isolation is to be applied, or checked, for a sandbox that is not known | `tech.not-found.sandbox-not-found` | Nothing changes | States which sandbox, or has it provisioned first |
+| *Proposed.* No isolation rules exist for the sandbox | `tech.not-found.isolation-rules-not-available` | The sandbox is not recorded as isolated | Asks the Sandbox steward for the rules. Open: how they come to exist (entry, open question 2) |
 | A sandbox is asked to be connected to a production system or to a Product Team's product-development sandbox | `tech.declined.sandbox-connection-to-production` | The connection is not made; guarantees 1, 2 and 4 hold | Tests in the isolated sandbox; a Product Team uses its own sandboxes |
-| Customer or personal data, or any data other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts, is to be placed in the sandbox (for example to test the off-boarding tools) | `tech.declined.data-not-allowed-in-sandbox` (new, P-78) | No such data enters (guarantee 6) | Tests without it, on synthetic data or the team's own test accounts |
-| Data other than synthetic data, the team's own test accounts, public data that relates to no person or Durion's own non-personal artifacts is to go into the sandbox (customer or personal data never does; K-21, The Board, 10 December 2026; replaces the earlier open question) | `tech.declined.data-not-allowed-in-sandbox` | That data does not enter; the rest of the work goes on without it | Declines that data and says which kinds are allowed |
-| A breach is recorded and is to be reported to Business Support, and no agreed path or rule says how | `tech.undecided.isolation-breach-reporting-path` | The breach stays recorded here; nothing is reported on an assumed path | Stops and raises the open question (entry, open question 4) |
+| Customer or personal data, or any data other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts, is to be placed in the sandbox (for example to test the off-boarding tools) | `tech.declined.data-not-allowed-in-sandbox` (new, P-78; K-21) | No such data enters (guarantee 6) | Tests without it, on synthetic data or the team's own test accounts |
+| *Proposed.* A breach is recorded and is to be reported to Business Support, and no agreed path or rule says how | `tech.undecided.isolation-breach-reporting-path` | The breach stays recorded here; nothing is reported on an assumed path | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -93,7 +92,7 @@ Edges to other capabilities of `tech:journey/off-boarding-automation-release` on
 - Specification: [`../specifications/non-production-isolation.feature`](../specifications/non-production-isolation.feature)
 - Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md)
 - Decisions: Technical domain map, scope decision "Production operations" and Decisions from review, "Lab environments"
-- Cross-domain contracts it relies on: none exists, and none was written. The only context-map row for this subdomain (to Technology research & experiments, "sandboxes for experiments") is inside one domain. The isolated sandbox used by Automation & agent tooling, and a breach reported to Business Support, cross a boundary with no context-map row (reported in the run notes).
+- Cross-domain contracts it relies on: none exists, and none was written. The isolated sandbox reaches Automation & agent tooling on the row "a ready sandbox; notice of a breach that requires retesting" (AI & Agent Engineering 11 and 12); a breach reported to Business Support has no context-map row (entry, open question 4).
 
 ## Open questions
 

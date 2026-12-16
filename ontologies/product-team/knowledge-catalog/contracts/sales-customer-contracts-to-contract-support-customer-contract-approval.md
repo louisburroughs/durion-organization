@@ -56,14 +56,14 @@ An **agreed message** out of the Product Team, read by a Business Support servic
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Sales & customer contracts | Put the approval on record with the contract it approves; withdraw it before signature | Send an approval for a contract the team has not approved as P-41 requires; state or ask for a check of the contract's value |
+| Sales & customer contracts | Put the approval on record with the contract it approves; *Proposed:* withdraw it before signature | Send an approval for a contract the team has not approved as P-41 requires; state or ask for a check of the contract's value |
 | Contract support (Signature routing) | Check that the approval is on record; return the check's result | Judge how the team approved, ask for more than P-41 requires, or approve the contract itself |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| The team's own approval of a customer contract | Product Team | Proposed here; not in a glossary yet |
+| *Proposed.* The team's own approval of a customer contract | Product Team | Proposed here; not in a glossary yet |
 | Published standard terms | Business Support | As Contract support publishes them; no context-map row carries them to Sales & customer contracts (routing contract, open question 5) |
 
 ## Error behaviour

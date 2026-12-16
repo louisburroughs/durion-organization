@@ -46,18 +46,16 @@ Promises a team that is negotiating contract terms with a customer, partner or v
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not said which terms are in question | `bss.not-ready.negotiation-terms-not-stated` (*new*) | Nothing is put to the outside service. *Proposed shape:* no scenario covers it | States the terms in question, then asks again |
-| This capability is asked to accept or refuse a term, or to lead the relationship | `bss.declined.negotiation-decision-stays-with-team` (*new*) | No term is accepted or refused for the team (guarantee 3) | Decides itself, with the position it was given |
-| Agreed terms are to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` (*new*) | Nobody is bound (guarantee 5) | Takes the final contract to the check against the delegated signature limits |
-| The outside service does not deliver its position | `bss.provider-unavailable.legal-expert-service-not-delivered` | No position is given in its place (guarantee 2). Open: what happens next | Open (entry, open question 8) |
-| The negotiation is of financing documents | `bss.declined.financing-documents-not-handled-in-contract-support` (renamed on 10 December 2026 from `bss.declined.financing-documents-not-drafted-in-contract-support` so that the name covers drafting and negotiation support, second open register confirmation 14; that code replaced `bss.undecided.transaction-contract-support-scope`, retired by bss-119) | Nothing is put to the outside service | Takes the need to the named instructing subdomain of Finance & Investor Relations; Legal advises it on request |
-| The support is asked for by a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open question 2) |
-| The support is to end and no source says on what | `bss.undecided.negotiation-support-ending` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
-| The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* The team has not said which terms are in question | `bss.not-ready.negotiation-terms-not-stated` | Nothing is put to the outside service. *Proposed shape:* no scenario covers it | States the terms in question, then asks again |
+| This capability is asked to accept or refuse a term, or to lead the relationship | `bss.declined.negotiation-decision-stays-with-team` | No term is accepted or refused for the team (guarantee 3) | Decides itself, with the position it was given |
+| Agreed terms are to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 5) | Brings the agreed terms back to contract drafting; the final contract goes to Signature routing (checked against the delegated signature limit for a purchase only; K-17, C-01, C-02) |
+| *Proposed.* The outside service does not deliver its position | `bss.provider-unavailable.legal-expert-service-not-delivered` | No position is given in its place (guarantee 2). Open: what happens next | Open (entry, open question 8) |
+| The negotiation is of financing documents | `bss.declined.financing-documents-not-handled-in-contract-support` (renamed on 10 December 2026 from `bss.declined.financing-documents-not-drafted-in-contract-support` so that the name covers drafting and negotiation support, second open register confirmation 14; that code replaced `bss.undecided.transaction-contract-support-scope`, retired by bss-119) | Nothing is put to the outside service | Takes the need to the named instructing subdomain of Finance & Investor Relations; advice is given in Legal on request |
+| *Proposed.* The support is asked for by a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The support is to end and no source says on what | `bss.undecided.negotiation-support-ending` | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -75,7 +73,7 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | `bss:capability/contract-negotiation-support` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature" |
 | `bss:capability/contract-negotiation-support` | precedes | `bss:capability/contract-drafting` | Steward survey Legal 5: drafting and negotiation alternate (first draft before negotiation, final draft after it); guarantee 6 |
 
-No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. With `bss:capability/contract-drafting`, Legal 5 settles that the two alternate (guarantee 6); the graph change this needs is in the survey knock-on notes for `bss-legal`.
+No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. With `bss:capability/contract-drafting`, Legal 5 settles that the two alternate (guarantee 6); the graph holds negotiation `precedes` drafting (row 3 above).
 
 ## Links
 

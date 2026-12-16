@@ -42,7 +42,7 @@ Mirrored in the Business Support map (Management Team: Responsibilities & TMLUs,
 
 Employment & separation (Human Resources, Management Team) owns the meaning of the notice. Responsibilities & TMLUs (Team Management, Business Support Team) is its customer and acts on it by handing the original TMLU to Governance. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). The receiving operation and its `consumes` entry are Business Support's to add (`bss-team-management`, bss3-015).
+Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). Business Support receives it in TMLU record keeping (`bss:capability/tmlu-record-keeping`), whose tool design consumes the event (bss3-015).
 
 ## Exposed
 
@@ -80,7 +80,7 @@ Kind of interface: a published fact (a notice), not a request for approval.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
+| *Proposed.* The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
 
 ## Links
 

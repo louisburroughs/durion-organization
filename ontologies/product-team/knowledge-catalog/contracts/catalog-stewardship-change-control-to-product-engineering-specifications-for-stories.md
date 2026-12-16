@@ -72,12 +72,12 @@ A **partnership** between two domains of the same team, as the context map names
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A specification is looked for and none exists | `pt.not-found.capability-record-not-found` | Asks for it to be written; builds nothing on an assumed specification |
+| *Proposed.* A specification is looked for and none exists | `pt.not-found.capability-record-not-found` | Asks for it to be written; builds nothing on an assumed specification |
 | A specification is to be used as approved meaning and the catalog has not approved it | `pt.not-ready.specification-meaning-not-approved` | Waits for approval in Catalog stewardship & change control |
 
 ## Links
 
-- Capability contract on the Product Ontology side: [`capability-and-specification-writing.md`](capability-and-specification-writing.md) (input "The product's user stories"; output "Specifications for tests"). On the Product engineering side: [`feature-implementation.md`](feature-implementation.md), not checked for this link.
+- Capability contract on the Product Ontology side: [`capability-and-specification-writing.md`](capability-and-specification-writing.md) (input "The product's user stories"; output "Specifications for tests"). On the Product engineering side: none yet names this link (`feature-implementation.md` and `automated-testing.md` checked).
 - Specification: [`../specifications/capability-and-specification-writing.feature`](../specifications/capability-and-specification-writing.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
 - Decisions: Product Ontology 17 (stories are evidence); third open register, pt3-043.12; fourth open register, pt4-035.
@@ -85,4 +85,4 @@ A **partnership** between two domains of the same team, as the context map names
 ## Open questions
 
 1. No event id is named for either direction, and no tool design emits or consumes one for this link.
-2. Which Product engineering capability receives the specifications and sends the stories back is for `pt-product-development` to confirm.
+2. Which Product engineering capability receives the specifications and returns the stories: no record settles it, and no Product engineering capability contract yet names this input or output.

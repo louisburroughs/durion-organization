@@ -31,9 +31,9 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The ground for a decision | A succession case; or the outcome of the portfolio review; or a failure determination | Product succession & continuity (Product Team); Product portfolio management | no | always (one of them) |
-| Analysis and a transition plan | Analysis of the product and its options. Open: what it must hold | Product portfolio management | no | Open |
+| *Proposed.* Analysis and a transition plan | Analysis of the product and its options. Open: what it must hold | Product portfolio management | no | Open |
 | The Management Team's decision | Succession, transfer or retirement, as decided by the Management Team's consensus (Strategy & Governance 11) | The Management Team | no | always, before anything is recorded as decided |
-| That the Product Team has completed the succession, transfer or retirement | A fact about the product | Product succession & continuity (Product Team), on the row "Product succession & continuity ⇄ Product portfolio management" (Q-139; W-20, to be drawn) | no | at the close of the product in the portfolio |
+| That the Product Team has completed the succession, transfer or retirement | A fact about the product | Product succession & continuity (Product Team), on the row "Product succession & continuity ⇄ Product portfolio management" (Q-139) | no | at the close of the product in the portfolio |
 
 ## Outputs
 
@@ -41,20 +41,20 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | --- | --- | --- | --- |
 | The succession decision | Which product; succession, transfer or retirement | Product Team (context-map row "decisions on new ventures, succession and failure"; entry, open question 5) | no |
 | The signal of the change that causes departures | Which product and which decision; no named person | Employment & separation. Open: no context-map row (entry, open question 4) | no |
-| The decision, for the money side of the product | Which product, which decision and, for a retirement, its end date (Finance & Investor Relations 7) | Revenue collection & billing operations; Accounting & financial reporting. `mgmt:journey/product-financial-wind-down` starts on it; no context-map row carries it | no |
-| Product portfolio management's confirmation that the retirement is complete | That the retirement is complete, data kept under a legal hold or the retention schedule counted as complete (Legal 12, Business Support) | Product succession & continuity (Product Team), for `pt:operation/product-retirement-execution/record-retirement-complete`; on the row "Product succession & continuity ⇄ Product portfolio management" (W-20, to be drawn). Given by `record-succession-decision` at the close of the product in the portfolio, after the team reports completion (Q-139) | no |
+| The decision, for the money side of the product | Which product, which decision and, for a retirement, its end date (Finance & Investor Relations 7) | Revenue collection & billing operations; Accounting & financial reporting. `mgmt:journey/product-financial-wind-down` starts on it; on the context-map rows Product portfolio management to Revenue collection & billing operations and to Accounting & financial reporting (Finance & Investor Relations 7) | no |
+| Product portfolio management's confirmation that the retirement is complete | That the retirement is complete, data kept under a legal hold or the retention schedule counted as complete (Legal 12, Business Support) | Product succession & continuity (Product Team), for `pt:operation/product-retirement-execution/record-retirement-complete`; on the row "Product succession & continuity ⇄ Product portfolio management" (Q-139). Given by `record-succession-decision` at the close of the product in the portfolio, after the team reports completion (Q-139) | no |
 
 ## Preconditions
 
-1. A ground for a decision exists: a succession case, the outcome of the portfolio review or a failure determination (entry, Starts when; rests on a candidate journey).
-2. For the decision to be recorded: the Management Team has decided ("A retirement is decided by the Management Team and carried out by the Product Team"). Open: by which route.
+1. A ground for a decision exists: a succession case, the outcome of the portfolio review or a failure determination (entry, Starts when; trigger of the accepted journey `mgmt:journey/product-succession-or-retirement`).
+2. For the decision to be recorded: the Management Team has decided ("A retirement is decided by the Management Team and carried out by the Product Team"). By the Management Team's consensus (Strategy & Governance 11).
 3. For the decision to be returned to the Product Team or signalled to Employment & separation: the decision is recorded ("Analysis and a transition plan are not the decision").
 
 ## Guarantees
 
 1. The succession, transfer or retirement of a product is decided only by the Management Team, in Product portfolio management ("A retirement is decided by the Management Team and carried out by the Product Team").
 2. A Product Team's own agreement is never the decision ("A Product Team's own agreement is not the decision").
-3. Analysis and a transition plan are never shown as the decision ("Analysis and a transition plan are not the decision"; rests on the capability's candidate mode).
+3. Analysis and a transition plan are never shown as the decision ("Analysis and a transition plan are not the decision").
 4. The decision comes back to the product's team, which carries it out; the capability carries out nothing in the product ("A retirement is decided by the Management Team and carried out by the Product Team").
 5. The decision ends nobody's employment ("The decision ends nobody's employment").
 6. The signal to Employment & separation says which product and which decision and names no person ("The signal of the change names no person").
@@ -71,13 +71,13 @@ Strategy & Governance 11 settled how the decision is reached, so `mgmt.undecided
 | --- | --- | --- | --- |
 | A decision is asked for and no ground for one exists | `mgmt.not-ready.succession-ground-missing` | Nothing is proposed or decided | Has the succession case prepared, or waits for the portfolio review or a failure determination |
 | The decision is to be returned, signalled or carried out and the Management Team has not decided | `mgmt.not-ready.succession-decision-not-made` | Nothing is shown as decided (guarantee 3) | Takes the matter to the Management Team's decision |
-| A decision is asked for a product the portfolio's record holds none for | `mgmt.not-found.succession-decision-not-found` | Nothing is returned | Checks whether a ground for a decision was raised |
+| *Proposed.* A decision is asked for a product the portfolio's record holds none for | `mgmt.not-found.succession-decision-not-found` | Nothing is returned | Checks whether a ground for a decision was raised |
 | A Product Team treats its own agreement as the decision | `mgmt.not-permitted.succession-decision-outside-management-team` | The product is not retired, transferred or succeeded on it (guarantee 2) | Puts its succession case to Product portfolio management |
 | A termination is asked of the decision itself | `mgmt.not-permitted.termination-outside-termination-decision` | Nobody's employment is ended (guarantee 5) | Takes each case to the termination decision in Employment & separation |
 | A sale or spin-off is asked for as a succession decision | `mgmt.not-permitted.sale-not-a-succession-decision` | Nothing is decided here | Takes it to [Product sale and spin-off](product-sale-and-spin-off.md) |
-| What the decision is judged on is asked | `mgmt.undecided.succession-decision-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| Where the team's members go next, or places in other teams first, is asked | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided here | Stops and raises the open question (entry, open question 3) |
-| The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 6) | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* What the decision is judged on is asked | `mgmt.undecided.succession-decision-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Where the team's members go next, or places in other teams first, is asked | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided here | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 6) | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -106,7 +106,6 @@ Edges inside `mgmt:journey/collective-separation`.
 ## Open questions
 
 1. Settled (Strategy & Governance 11): the Management Team's consensus reaches the decision.
-2. The signal to Employment & separation and the decision passed to the money side cross a domain boundary with no context-map row. Reported, not invented.
+2. The signal to Employment & separation crosses a domain boundary with no context-map row; the decision passed to the money side has rows (Finance & Investor Relations 7).
 3. Whether succession decisions get a cross-domain contract of their own, are added to the venture-decisions contract, and which Product Team subdomain is the other end (entry, open question 5). Needs agreement from `pt-product-evolution`.
-4. Precondition 1 rests on the trigger of a candidate journey.
-5. Whether the signal may say which roles are affected. Guarantee 6 says only that no person is named.
+4. Whether the signal may say which roles are affected. Guarantee 6 says only that no person is named.

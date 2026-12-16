@@ -34,13 +34,13 @@ Catalog stewardship & change control (Product Team, Product Ontology) owns the m
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The published language | The approved catalog, as the product's language | no | When an entry is approved and its version recorded (`pt:catalog/contract/approved-knowledge-publishing`, preconditions 1 and 2, guarantee 1) |
-| That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
+| *Proposed.* That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The map shows nothing flowing this way | no | Open |
+| *Proposed.* Open | The map shows nothing flowing this way | no | Open |
 
 ## Permitted interactions
 
@@ -55,17 +55,17 @@ A **published language**, as the context map names the pattern.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Approved catalog | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
-| Published language | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+| Approved catalog | Product Team | Product Team glossary |
+| Published language | Product Team | Product Team glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; describes nothing as the product's behaviour on unapproved material |
+| *Proposed.* A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; describes nothing as the product's behaviour on unapproved material |
 | An entry has not been approved | `pt.not-ready.entry-not-approved-for-publishing` | Waits; the entry is evidence or a proposal |
-| Catalog content itself is to be published outside the team and no team consensus decision to publish it is recorded | `pt.not-ready.publication-not-decided-by-team` (*new*, Proposal; fourth open register, pt4-063) | Publishes nothing of the catalog; takes the publication to the team's consensus decision on row 130 |
-| Catalog content is to be licensed to another party | `pt.not-permitted.catalog-licensing-reserved` (*new*, Proposal; fourth open register, pt4-063) | Licenses nothing; the matter stays reserved outside the team |
+| Catalog content itself is to be published outside the team and no team consensus decision to publish it is recorded | `pt.not-ready.publication-not-decided-by-team` (fourth open register, pt4-063) | Publishes nothing of the catalog; takes the publication to the team's consensus decision on row 130 |
+| Catalog content is to be licensed to another party | `pt.not-permitted.catalog-licensing-reserved` (fourth open register, pt4-063) | Licenses nothing; the matter stays reserved outside the team |
 
 ## Links
 
@@ -76,6 +76,6 @@ A **published language**, as the context map names the pattern.
 
 ## Open questions
 
-1. Where describing the product with the published language ends and publishing catalog content begins. Marketing material leaves the company; the curated catalog is proprietary by default, "subject to rights, licensing and explicit publication decisions" (guidelines rule 15). *Decided:* who makes such a decision: the team, by consensus under its decision rights, on row 130; licensing stays reserved outside the team (third open register, pt3-045 open question 7; fourth open register, pt4-063). Still open: where describing the product ends and publishing catalog content begins; Marketing's own files keep `pt.undecided.publication-outside-the-team`, narrowed to that question (`pt-go-to-market`). The Management Team's draft policy on what leaves the company (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`) may bear on it; this contract does not apply it.
+1. Where describing the product with the published language ends and publishing catalog content begins. Marketing material leaves the company; the curated catalog is proprietary by default, "subject to rights, licensing and explicit publication decisions" (guidelines rule 15). *Decided:* who makes such a decision: the team, by consensus under its decision rights, on row 130; licensing stays reserved outside the team (third open register, pt3-045 open question 7; fourth open register, pt4-063). Still open: where describing the product ends and publishing catalog content begins; Marketing's own files keep `pt.undecided.publication-outside-the-team`, narrowed to that question (`pt-go-to-market`). The Management Team's policy on what leaves the company (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`) may bear on it; this contract does not apply it.
 2. The row carries "accurate positioning"; what is exposed is the published language the positioning is checked against. Whether Catalog stewardship & change control also checks marketing material for accuracy is not recorded.
 3. What becomes of marketing material already issued when an entry is corrected (the journey map has a stage "Correction and reissue" that uses Approved knowledge publishing with Marketing materials production; not examined).

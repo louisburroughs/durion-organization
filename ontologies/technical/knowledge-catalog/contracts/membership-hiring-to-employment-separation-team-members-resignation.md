@@ -10,8 +10,8 @@ context_map_link:
   to: mgmt:subdomain/employment-separation
   carries: A team member's resignation, passed on for the employment side
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
-graph_nodes: [tech:subdomain/membership-hiring, mgmt:subdomain/employment-separation]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/membership-change-handling, tech:catalog/specification/membership-change-handling, tech:catalog/contract/membership-change-handling, mgmt:catalog/invariant/only-management-ends-employment]
+graph_nodes: [tech:subdomain/membership-hiring, mgmt:subdomain/employment-separation, tech:capability/membership-change-handling]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/membership-change-handling, tech:catalog/specification/membership-change-handling, tech:catalog/contract/membership-change-handling, mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/contract/offboarding]
 ---
 
 # Membership & hiring to Employment & separation, a team member's resignation: cross-domain contract
@@ -33,13 +33,13 @@ Membership & hiring (Technical Team, Team Management) owns what is exposed: the 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The member's resignation | That a Technical Team member has told the team the member is resigning. What else it holds is Open (open question 1) | yes; held in Membership & hiring, and in Employment & separation once passed on | Once the Membership coordinator has received it in the team. Any time limit is Open (open question 2) |
+| The member's resignation | That a Technical Team member has told the team the member is resigning. *Proposed:* What else it holds is Open (open question 1) | yes; held in Membership & hiring, and in Employment & separation once passed on | Once the Membership coordinator has received it in the team. *Proposed:* Any time limit is Open (open question 2) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | No source says the team needs anything back from Employment & separation to pass a resignation on. What the team is told afterwards (for instance when the employment ends, which the team's membership follows) is Open (open question 3) | Open | Open |
+| *Proposed.* Nothing recorded | No source says the team needs anything back from Employment & separation to pass a resignation on. What the team is told afterwards (for instance when the employment ends, which the team's membership follows) is Open (open question 3) | Open | Open |
 
 ## Permitted interactions
 
@@ -48,14 +48,14 @@ This is an **agreed message** from the team to the Management Team. It is not an
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Membership & hiring (Technical Team) | Receive the member's resignation; pass it to Employment & separation; adjust the team's own membership | End, settle or change anything of the member's employment (`mgmt:catalog/invariant/only-management-ends-employment`; Decisions from review, "Where is a team member's resignation handled?") |
-| Employment & separation (Management Team) | Take the resignation and handle the employment side | Open: nothing recorded |
+| Employment & separation (Management Team) | Take the resignation and handle the employment side | *Proposed:* Open: nothing recorded |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Resignation (of a team member) | Technical Team | Proposed term; not yet in a glossary. The invariant's wording: "A resignation is the member's own act" |
-| Employment side | Management Team | Proposed term; not yet in a glossary. The decision's wording: "passes to Employment & separation for the employment side" |
+| Resignation (of a team member) | Technical Team | Draft. The invariant's wording: "A resignation is the member's own act" |
+| Employment side | Management Team | Draft. The decision's wording: "passes to Employment & separation for the employment side" |
 
 ## Error behaviour
 
@@ -63,11 +63,11 @@ This is an **agreed message** from the team to the Management Team. It is not an
 | --- | --- | --- |
 | A resignation is to be passed on and none has been received in the team | `tech.not-ready.resignation-not-received` | Nothing; nothing is passed |
 | The team is asked to handle the employment side | `tech.not-permitted.employment-side-outside-the-team` | Employment & separation handles it |
-| The member withdraws a resignation that has been passed on | `tech.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (open question 4) |
+| *Proposed.* The member withdraws a resignation that has been passed on | `tech.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (open question 4) |
 
 ## Links
 
-- Capability contracts on each side: [`membership-change-handling.md`](membership-change-handling.md); Management Team side: `mgmt:capability/offboarding` (`tech:journey/member-resignation`, stage 2) has no contract yet.
+- Capability contracts on each side: [`membership-change-handling.md`](membership-change-handling.md); Management Team side: [`offboarding`](../../../management/knowledge-catalog/contracts/offboarding.md) (`tech:journey/member-resignation`, stage 2).
 - Specifications: [`../specifications/membership-change-handling.feature`](../specifications/membership-change-handling.feature)
 - Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
 - Decisions: Technical Team domain map and Management domain map, Decisions from review, "Where is a team member's resignation handled?"
@@ -78,6 +78,6 @@ This is an **agreed message** from the team to the Management Team. It is not an
 2. Any time within which a resignation is passed on. None is recorded.
 3. What Employment & separation tells the team afterwards. No row carries anything back.
 4. A resignation withdrawn after it has been passed on.
-5. Which Management capability takes the resignation in: the Technical journey names Offboarding at stage 2; `mgmt:journey/voluntary-separation` uses Offboarding at its stage 2 and names no intake capability for another team's resignation. For the Management Team's side to settle.
-6. Whether the three teams' rows (Product Team, Business Support, Technical) should be one contract written once. The Product Team and Business Support rows have no contract yet.
+5. *Closed (Management side: offboarding entry, Starts when; offboarding.feature):* Offboarding takes the resignation in.
+6. Whether the three teams' rows (Product Team, Business Support, Technical) should be one contract written once. The Product Team and Business Support rows each have their own contract.
 7. Law on resignation: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

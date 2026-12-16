@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - tech:catalog/policy/engineering-principles-domain-modelling
 ---
 
 # Model decision record: capability contract
@@ -38,7 +39,7 @@ Promises the team, Catalog stewardship & change control and later members that a
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | A drafted record | The draft of the context, options, choice and reasons, not yet confirmed | Domain modeler | no |
-| The model decision record | The confirmed record of the choice and its reasons | Catalog stewardship & change control, filed with the agreed model (Catalog steward, `pt:role/catalog-steward`; context map "agreed model", inside one domain). Open: Product succession & continuity reads it at handover, but no row carries it there (open question 4) | no |
+| The model decision record | The confirmed record of the choice and its reasons | Catalog stewardship & change control, filed with the agreed model (Catalog steward, `pt:role/catalog-steward`; context map "agreed model", inside one domain). *Proposed:* Open: Product succession & continuity reads it at handover, but no row carries it there (open question 4) | no |
 
 ## Preconditions
 
@@ -50,7 +51,7 @@ Promises the team, Catalog stewardship & change control and later members that a
 1. A record stands only once the people who made the choice confirm it states their reasons, and it is then filed with the agreed model in Catalog stewardship & change control (scenario "A record of a modeling choice stands once the people who made the choice confirm it").
 2. A drafted record that has not been confirmed is never the record, whoever or whatever drafted it, and nothing is filed from it (scenario "A drafted record that has not been confirmed is not the record").
 3. A record makes or changes no modeling choice and approves no meaning into the catalog (scenario "Recording the reasons changes no choice and approves no meaning").
-4. Every record states the context, the options considered, the choice and the reasons (scenario "A record of a modeling choice stands once the people who made the choice confirm it", second Given). *Proposed* shape (guide 3).
+4. *Proposed.* Every record states the context, the options considered, the choice and the reasons (scenario "A record of a modeling choice stands once the people who made the choice confirm it", second Given). *Proposed* shape (guide 3).
 5. A business rule's decision is recorded as a Domain Decision Record; an architecture decision is not recorded here: it stays in Product engineering's ADR set, and the record and the ADR link to each other (scenarios "A business rule's decision is recorded as a Domain Decision Record" and "An architecture decision is linked, not recorded here"; Product Ontology 3).
 
 ## Error behaviour
@@ -59,24 +60,25 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A record is looked for and none exists for that choice | `pt.not-found.model-decision-record-not-found` (*new*) | Nothing is returned as a record | Check which choice is meant, or draft the record |
+| *Proposed.* A record is looked for and none exists for that choice | `pt.not-found.model-decision-record-not-found` (*new*) | Nothing is returned as a record | Check which choice is meant, or draft the record |
 | A record is asked for and no modeling choice has been made | `pt.not-ready.modeling-choice-not-made` (*new*) | Nothing is drafted (precondition 1) | Make the choice first, in Strategic domain modeling or Bounded context mapping |
 | A drafted record is to stand, or be filed, and has not been confirmed | `pt.not-ready.model-decision-record-not-confirmed` (*new*) | Nothing stands or is filed (guarantee 2) | Have the people who made the choice confirm it |
 | The people who made the choice say the draft does not state their reasons | `pt.declined.model-decision-record-wording-not-accepted` (*new*) | The draft does not stand (guarantee 2) | Correct the draft and propose it again |
 | The record is to be treated as approved meaning, or to record a model in the catalog | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog changes (guarantee 3) | Take the agreed model to Catalog stewardship & change control |
 | An architecture decision is offered to be recorded here | `pt.not-permitted.adr-recorded-outside-adr-set` | Nothing is recorded here; a link to the ADR may be added (guarantee 5) | Record it in Product engineering's ADR set and link it |
-| A record is to be revisited, superseded or confirmed by someone other than the people who made the choice | `pt.undecided.model-decision-record-superseding` (*new*) | The record stands as it is | Stop and raise the open question (open question 3) |
+| *Proposed.* A record is to be revisited, superseded or confirmed by someone other than the people who made the choice | `pt.undecided.model-decision-record-superseding` (*new*) | The record stands as it is | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 3 (a record is not approved knowledge).
 - `pt:catalog/invariant/consensus-not-voting`: shown only through the choice recorded; this capability records reasons and agrees nothing (guarantee 3).
+- EP-DOM-16 (write down what you chose not to build, and premises you withdrew): guarantees 1 and 4.
 
 Recorded statements the contract shows, without adding a rule: guidelines rule 5 (*Established*, AI-generated work stays subject to human accountability) and the graph mode reason, guarantees 1 and 2; Product Team context map, "agreed model", guarantee 1.
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only. All three are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

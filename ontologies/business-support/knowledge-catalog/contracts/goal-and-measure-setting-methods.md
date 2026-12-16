@@ -18,27 +18,27 @@ Promises Product Teams and the Management Team an approved method for choosing t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Method need | That a team wants the method, or that it no longer fits | Business analytics, Marketing, Sales & customer contracts (Product Team); Strategy (Management Team), placement open (entry, open question 1) | no | when the method is drafted or revised on a team's need; picking it up needs no request |
+| Method need | That a team wants the method, or that it no longer fits | Business analytics (Product Team; *Proposed:* also Marketing, Sales & customer contracts); Strategy (Management Team; open register mgmt-086) | no | when the method is drafted or revised on a team's need; picking it up needs no request |
 | Fit with marketing goals and measures | Whether the drafted method suits marketing goals | Marketing methods & training (candidate role `bss:role/marketing-methods-steward`, same domain) | no | when the method is drafted or revised |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The goal and measure-setting method | The approved method; no goal, measure, baseline or target of any team | Business analytics (Product Team); Strategy (Management Team), placement open. Whether it is published through the Analytics method library is open (entry, open question 2) | no |
-| Proposed method awaiting approval | A drafted new or revised method | Analytics methods steward | no |
+| The goal and measure-setting method | The approved method; no goal, measure, baseline or target of any team | Business analytics (Product Team); Strategy (Management Team). Whether it is published through the Analytics method library is open (entry, open question 2) | no |
+| *Proposed.* Proposed method awaiting approval | A drafted new or revised method | Analytics methods steward | no |
 
 ## Preconditions
 
 1. One of the entry's starting events has occurred (entry, "Starts when"). Picking the method up needs no request and no approval (scenario "A team chooses its own goals and measures with the method").
-2. For the method to be provided: the Analytics methods steward has approved it (scenario "A team chooses its own goals and measures with the method"; graph mode, candidate).
+2. *Proposed.* For the method to be provided: the Analytics methods steward has approved it (scenario "A team chooses its own goals and measures with the method"; graph mode, candidate).
 
 ## Guarantees
 
 1. A team that picks the method up holds the approved method and chooses its own goals, measures, baselines and targets with it; no team needs an approval to use it (scenario "A team chooses its own goals and measures with the method").
 2. Business Support chooses no goal, measure, baseline or target for a team and does not judge the team's performance; the choice stays with the team (scenario "Business Support sets no goal or target for a team").
 3. In the strategy cycle the Management Team chooses its own corporate performance measures, baselines and targets with the method (scenario "The Management Team sets its own corporate performance measures with the method").
-4. A draft that is not approved is never provided as the method; the method as last approved stays (scenario "A method that is not approved is not provided").
+4. *Proposed.* A draft that is not approved is never provided as the method; the method as last approved stays (scenario "A method that is not approved is not provided").
 5. The method is revised only through a new approved release, and retired only by an approved retire mark at a scheduled method library review; a method marked to revise stays as last approved until the revision is approved, and a retired method stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (Marketing & Analytics Enablement 4; third open register, P-02, draft). Which capability carries the review marks for this method follows open question 2. No scenario states this yet.
 
 ## Error behaviour
@@ -46,8 +46,8 @@ Promises Product Teams and the Management Team an approved method for choosing t
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The method is asked for and none has been approved | `bss.not-found.no-goal-and-measure-method-published` | Nothing is presented as the method; no goal or measure is set for the caller | Raises the method need; setting its own goals does not wait on the method |
-| A drafted method is to be relied on and the Analytics methods steward has not approved it | `bss.not-ready.goal-and-measure-method-not-approved` | The method as last approved stays | Takes the draft to approval, or uses the approved method |
-| The Analytics methods steward declines a drafted method | `bss.declined.goal-and-measure-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
+| *Proposed.* A drafted method is to be relied on and the Analytics methods steward has not approved it | `bss.not-ready.goal-and-measure-method-not-approved` | The method as last approved stays | Takes the draft to approval, or uses the approved method |
+| *Proposed.* The Analytics methods steward declines a drafted method | `bss.declined.goal-and-measure-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
 | Business Support is asked to choose a goal, a measure, a baseline or a target for a team, or to judge its performance | `bss.declined.goals-and-targets-stay-with-team` | The team still holds the method | Chooses its own; may ask for training or for help applying the method |
 
 ## Rules enforced

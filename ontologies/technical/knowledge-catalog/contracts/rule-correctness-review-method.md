@@ -33,9 +33,9 @@ Promises Product Teams a method, set by a person, for checking that an approved 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A method gap or a case for revision | What the current method does not cover, and where that was found | Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`); from practice assessment (`tech:journey/wrong-rule-lesson-feedback`, stage 2) or a team's stated need | no | for a revision |
-| A case a team has chosen to share | A rule found wrong that the method did not help catch, as far as the team chooses to show it | Catalog stewardship & change control (Product Team), only by the team's choice. Open: no route is defined (open question 5) | Open: the team's evidence may hold personal data; whether any of it may come with the case is not defined | Open |
+| A case a team has chosen to share | A rule found wrong that the method did not help catch, as far as the team chooses to show it | Catalog stewardship & change control (Product Team), only by the team's choice. *Proposed:* Open: no route is defined (open question 5) | *Proposed:* Open: the team's evidence may hold personal data; whether any of it may come with the case is not defined | *Proposed:* Open |
 | The correction method | How a rule found wrong is corrected, which the review method hands on to | Ontology engineering methods, same domain (`tech:capability/ontology-rule-correction-method`; Ontology methodologist, `tech:role/ontology-methodologist`) | no | for a revision |
-| How domain agents propose rules | The agent side the method must stay consistent with | Agent methods engineer (`tech:role/agent-methods-engineer`). Open: needs agreement from `tech-ai-agent-engineering` (open question 6) | no | for a revision |
+| *Proposed.* How domain agents propose rules | The agent side the method must stay consistent with | Agent methods engineer (`tech:role/agent-methods-engineer`). Open: needs agreement from `tech-ai-agent-engineering` (open question 6) | no | for a revision |
 | A drafted version | The proposed method or change, with what it changes and why | An AI agent, in a session the Ontology quality toolsmith is driving | no | for a revision |
 | The Ontology quality toolsmith's setting | Whether the drafted version becomes the method | Ontology quality toolsmith | no | for a revision |
 
@@ -73,12 +73,12 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The method is asked for and no version has been set | `tech.not-ready.rule-correctness-review-method-not-set` | Nothing is offered as the method (guarantee 1) | Waits for, or asks the Ontology quality toolsmith for, a set version |
-| A drafted version to set, decline or read is not found | `tech.not-found.rule-correctness-review-method-draft-not-found` | Nothing changes | Names the draft |
+| *Proposed.* A drafted version to set, decline or read is not found | `tech.not-found.rule-correctness-review-method-draft-not-found` | Nothing changes | Names the draft |
 | The Ontology quality toolsmith does not set a drafted version | `tech.declined.rule-correctness-review-method-draft-not-set` | The draft does not stand; the last set version stays the method | Redrafts or drops the draft |
 | The method is asked to judge, confirm or correct a rule, record an outcome or change anything in a team's ontology, or to require a team to follow it | `tech.declined.outside-rule-correctness-review-method` | Nothing in the team's ontology is judged, changed or required (guarantees 4 and 5) | The team acts in its own catalog stewardship; a rule found wrong goes to the correction method |
 | A version is to let a rule pass on consistency alone | `pt.not-permitted.consistency-is-not-correctness` (existing) | No such step is set (guarantee 2) | Has the evidence and cases weighed |
-| A revision is to draw on a team's case the team has not shared, or no route for a shared case is defined | `tech.undecided.correctness-case-sharing-not-defined` | Nothing of the case is used (guarantee 6) | Stops and raises the open question; the team keeps its case |
-| A team is to be told that the method changed | `tech.undecided.rule-correctness-method-change-notice-not-defined` | Nobody is told on an assumed route | Reads the method again; raises the open question (open question 4) |
+| *Proposed.* A revision is to draw on a team's case the team has not shared, or no route for a shared case is defined | `tech.undecided.correctness-case-sharing-not-defined` | Nothing of the case is used (guarantee 6) | Stops and raises the open question; the team keeps its case |
+| *Proposed.* A team is to be told that the method changed | `tech.undecided.rule-correctness-method-change-notice-not-defined` | Nobody is told on an assumed route | Reads the method again; raises the open question (open question 4) |
 
 ## Rules enforced
 
@@ -107,8 +107,8 @@ Edges to other capabilities of `pt:journey/rule-correctness-review` only. Report
 
 1. *Closed (P-61, third open register, 10 December 2026):* the selection criteria are written in guarantee 7 (a signal, high risk, or 12 months). `pt.undecided.rule-review-selection-not-defined` is no longer raised here.
 2. *Closed (third open register, 10 December 2026; Product Team contract `rule-correctness-review`, guarantee 10):* the outcome is a review entry in the rule's Domain Decision Record, in the Model decision record. The method records none. `pt.undecided.rule-review-outcome-record-not-defined` is no longer raised here.
-3. Settled 7 December 2026 (Shared Operations other 20): both, this method at confirmation and then the correction method (guarantee 8). The graph's stage 2 of `pt:journey/catalog-error-correction` is still to follow; needs agreement from `pt-product-ontology`.
+3. Settled 7 December 2026 (Shared Operations other 20): both, this method at confirmation and then the correction method (guarantee 8). The journey follows it: the review is at stage 2 and the correction method at stage 5 (`FINAL-SET.md` pt-007).
 4. How a team learns of a new version: no capability covers notice.
 5. How a case a team chooses to share reaches the Technical Team, and whether any of the team's evidence may come with it (precondition 3).
 6. How the method stays consistent with how domain agents propose rules: needs agreement from `tech-ai-agent-engineering`.
-7. Guarantees 2 and 3 rest on a *Proposed* outline; the method's content is not agreed.
+7. The method's content beyond guarantees 2 and 3 is a *Proposed* outline (entry, open question 7).

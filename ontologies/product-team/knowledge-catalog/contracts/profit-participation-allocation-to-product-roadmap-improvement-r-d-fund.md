@@ -49,7 +49,7 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "R&D
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The named R&D work | What the fund is to be committed to | no | Open: the map shows nothing flowing this way; the journey "Committing profit-share funds to marketing and R&D" names the Roadmap steward at the commitment stage (capability contract, open question 5) |
+| *Proposed.* The named R&D work | What the fund is to be committed to | no | Open: the map shows nothing flowing this way; the journey "Committing profit-share funds to marketing and R&D" names the Roadmap steward at the commitment stage (capability contract, open question 5) |
 
 ## Permitted interactions
 
@@ -58,7 +58,7 @@ An **agreed message** between two domains of one team (domain coupling: "Funding
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Profit participation allocation | Make the committed R&D fund available, and say when none has been committed | Order the roadmap or approve a roadmap item; give a proposed commitment as the R&D fund |
-| Product roadmap & improvement | Use the R&D fund as an input to the prioritization proposal (`pt:catalog/contract/roadmap-prioritization`, input "The R&D fund") | Change the commitment or commit more of the profit share; that takes the team's own decision in Profit participation allocation |
+| Product roadmap & improvement | Use the R&D fund *Proposed:* as an input to the prioritization proposal (`pt:catalog/contract/roadmap-prioritization`, input "The R&D fund") | Change the commitment or commit more of the profit share; that takes the team's own decision in Profit participation allocation |
 
 ## Shared meaning
 
@@ -67,7 +67,7 @@ An **agreed message** between two domains of one team (domain coupling: "Funding
 | R&D fund | Product Team | In the glossary. Whether unspent funds carry over is not decided |
 | Split (of the profit share) | Product Team | In the glossary; the R&D portion is part of it |
 | Roadmap (agreed roadmap) | Product Team | In the glossary |
-| Committed R&D fund | none | *Proposed* name; reported for the Product Team glossary |
+| *Proposed.* Committed R&D fund | none | *Proposed* name; reported for the Product Team glossary |
 
 ## Error behaviour
 
@@ -75,17 +75,17 @@ An **agreed message** between two domains of one team (domain coupling: "Funding
 | --- | --- | --- |
 | No R&D fund has been committed for the period | `pt.not-found.r-d-fund-not-found` | Prioritizes without one |
 | A commitment has been proposed and the team has not agreed it | `pt.not-ready.r-d-fund-commitment-not-agreed` | Waits; a proposal is not the R&D fund |
-| Unspent R&D funds are to be carried into a later period | `pt.undecided.r-d-fund-carry-over` | Stops and raises the open question |
+| *Proposed.* Unspent R&D funds are to be carried into a later period | `pt.undecided.r-d-fund-carry-over` | Stops and raises the open question |
 
 ## Links
 
 - Capability contracts on each side: [`r-d-fund-allocation.md`](r-d-fund-allocation.md); [`roadmap-prioritization.md`](roadmap-prioritization.md).
 - Specifications: [`../specifications/r-d-fund-allocation.feature`](../specifications/r-d-fund-allocation.feature)
 - Rules: [`../policies/team-allocates-its-own-profit-participation.md`](../policies/team-allocates-its-own-profit-participation.md) (point 4)
-- Decisions: none.
+- Decisions: Product Team steward survey, Product Evolution 6 (the split's consensus commits the fund; the operating budget funds trials before a profit share).
 
 ## Open questions
 
 1. What "named R&D work" is (a roadmap item, an innovation trial or other) and whether anything flows back from Product roadmap & improvement into Profit participation allocation. The map shows one direction only.
-2. Which capability in Product roadmap & improvement receives the fund. `pt:capability/roadmap-prioritization` names it as an input; the journey "Committing profit-share funds to marketing and R&D" also uses Local innovation trials (Local innovation subdomain), which no row connects to Profit participation allocation.
+2. *Settled for Product roadmap & improvement:* Roadmap prioritization receives the fund (its input "The R&D fund"; graph). Still open: the journey "Committing profit-share funds to marketing and R&D" also uses Local innovation trials (Local innovation subdomain), which no row connects to Profit participation allocation.
 3. Whether unspent funds carry over.

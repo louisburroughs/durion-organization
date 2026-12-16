@@ -31,17 +31,17 @@ Promises the team, and the roles that forecast and measure against its targets, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Baselines (commercial) | Commercial results reported before targets are agreed | Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`; same domain) | no | Open: when available; whether they are a condition is not recorded |
-| The method for choosing goals, measures and targets, and common metric definitions | A method, help in applying it, and metric definitions | Business analytics methods & training, Business Support Team (`bss:capability/goal-and-measure-setting-methods`; graph edge "source of common metric definitions"; context-map row "analytics methods, training", which lands in Business analytics) | no | when the team uses it; whether metric definitions must be used is open (open question 2) |
-| Modelled scenarios and proposed measures | Scenarios and measures modelled by AI | Open: AI working for the Account executive (graph, mode reason) | no | when used |
+| Baselines (commercial) | Commercial results reported before targets are agreed | Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`; same domain) | no | *Proposed:* Open: when available; whether they are a condition is not recorded |
+| The method for choosing goals, measures and targets, and common metric definitions | A method, help in applying it, and metric definitions | Business analytics methods & training, Business Support Team (`bss:capability/goal-and-measure-setting-methods`; graph edge "source of common metric definitions"; context-map row "analytics methods, training", which lands in Business analytics) | no | when the team uses it; *Proposed:* whether metric definitions must be used is open (open question 2) |
+| *Proposed.* Modelled scenarios and proposed measures | Scenarios and measures modelled by AI | Open: AI working for the Account executive (graph, mode reason) | no | when used |
 | The team's consensus decision on the draft | That the team agreed the draft, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`; graph edge) | no | before the targets stand |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The draft of the sales targets | Targets and their measures, marked as a draft | The team, through Consensus decisions & escalation | no, as *Proposed* (no named customer); Open (open question 6) |
-| The team's sales targets | The targets and measures the team agreed | Pricing & subscriptions (`pt:capability/revenue-expectation-forecasting`) and Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`), same domain | as above |
+| The draft of the sales targets | Targets and their measures, marked as a draft | The team, through Consensus decisions & escalation | *Proposed:* no, as *Proposed* (no named customer); Open (open question 6) |
+| The team's sales targets | The targets and measures the team agreed | Pricing & subscriptions (`pt:capability/revenue-expectation-forecasting`) and Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`), same domain | *Proposed:* as above |
 
 ## Preconditions
 
@@ -54,7 +54,7 @@ Promises the team, and the roles that forecast and measure against its targets, 
 2. Targets and measures stand as the team's sales targets, and can be used in the revenue expectation, only once the team has reached consensus on them ("The sales targets become the team's only by consensus"; `pt:journey/commercial-goal-setting`, stages 4 and 5).
 3. Without consensus the draft stays a draft; no vote or tie-breaker makes it the team's targets ("Without consensus there are no agreed sales targets").
 4. The targets are the team's own: Business Support supplies the method and help in applying it and sets no target ("The team sets its own targets with Business Support's method"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
-5. Scenarios and measures modelled by AI enter the draft only as the Account executive chooses them, and none is a target until the team has agreed it ("Scenarios modelled by AI are not targets"; graph, mode reason, candidate).
+5. *Proposed.* Scenarios and measures modelled by AI enter the draft only as the Account executive chooses them, and none is a target until the team has agreed it ("Scenarios modelled by AI are not targets"; graph, mode reason, candidate).
 6. Agreed sales targets stay inside Go-to-Market: they reach Team budget & P&L only as Revenue expectation forecasting's single revenue expectation, over the existing row from Pricing & subscriptions, and are never sent there directly ("Agreed targets reach the budget only through the revenue expectation"; steward survey, Business Support table, Marketing & Analytics Enablement other 18, answered by `pt-go-to-market`).
 7. Agreed targets are held in the Team decision record and are reopened only by the team's consensus; where they rested on wrong information, that is corrected on record and members are told, and the targets stay as they are until the team agrees otherwise (steward survey, Management 7; no scenario).
 
@@ -62,7 +62,7 @@ It promises nothing about the period, the measures, or targets for a named custo
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+Every code is defined in its team's `contracts/errors.md`; those marked *new* were added with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -71,12 +71,12 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The team did not reach consensus on the draft | `pt.declined.consensus-not-reached` | The draft stays a draft (guarantee 3) | Keep working on it, ask Business Support for coaching and advice, or escalate as the consensus contract sets out |
 | A vote or tie-breaker is proposed to settle the targets | `pt.declined.vote-or-tie-breaker` | Nothing is agreed (guarantee 3) | Return to seeking consensus |
 | Business Support is asked to set the team's targets | `bss.declined.goals-and-targets-stay-with-team` | No target is set by Business Support (guarantee 4) | Choose its own targets with the method; may ask for help applying it |
-| Sales targets are looked for and none are recorded | `pt.not-found.sales-targets-not-found` (*new*) | Nothing is returned | Draft the targets |
-| The period the targets cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
-| It must be known what the measures are, or whether they must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
+| *Proposed.* Sales targets are looked for and none are recorded | `pt.not-found.sales-targets-not-found` (*new*) | Nothing is returned | Draft the targets |
+| *Proposed.* The period the targets cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
+| *Proposed.* It must be known what the measures are, or whether they must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
 | Agreed targets are to be changed without the team's consensus to reopen them | `pt.not-ready.no-consensus-decision-to-record` | The agreed targets stay as they are (guarantee 7) | Take the change to the team's consensus (Consensus decision-making) |
 | The agreed targets are to be sent to Team budget & P&L directly | `pt.not-permitted.sales-targets-sent-to-budget-directly` (new with the steward-survey decisions; replaces the undecided hand-over code) | Nothing is sent (guarantee 6) | Take the targets into Revenue expectation forecasting, whose revenue expectation goes to the budget |
-| A target is to be set for a named customer | `pt.undecided.sales-targets-by-named-customer` (*new*) | No target names a customer | Stop and raise the open question (open question 6) |
+| *Proposed.* A target is to be set for a named customer | `pt.undecided.sales-targets-by-named-customer` (*new*) | No target names a customer | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
 
@@ -101,7 +101,7 @@ Not reported: edges to the stage 4 referrals (conditional on a question arising)
 - Capability entry: [`../capabilities/sales-target-setting.md`](../capabilities/sales-target-setting.md)
 - Specification: [`../specifications/sales-target-setting.feature`](../specifications/sales-target-setting.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
-- Decisions: none recorded for this capability.
+- Decisions: Business Support `decisions-steward-survey.md` (Marketing & Analytics Enablement other 18); Product Team `decisions-steward-survey.md` (Management 7).
 - Cross-domain contracts it relies on: none written. No context-map row carries the draft to Consensus decisions & escalation (reported in the notes); the targets do not go to Team budget & P&L (guarantee 6). The revenue expectation's own use of the targets is in [`revenue-expectation-forecasting.md`](revenue-expectation-forecasting.md).
 
 ## Open questions
@@ -112,4 +112,4 @@ Not reported: edges to the stage 4 referrals (conditional on a question arising)
 4. Settled (Marketing & Analytics Enablement other 18): only through the revenue expectation; no new row. The graph's edge to Team budget & P&L ("use of the targets in the budget and forecast") is to be reworded.
 5. Whether the revenue expectation must use the targets.
 6. Whether targets may name a customer. Needs agreement from `bss-data-management-security`.
-7. Which role drafts the targets at stage 3 of `bss:journey/method-application-help` (parked as a role question).
+7. Settled: the Account executive drafts the targets (decided scenario "Sales targets are drafted for the team to agree").

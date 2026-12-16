@@ -30,18 +30,18 @@ Promises whoever drafts positioning or sets prices and plans that a market study
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The market question | What is to be studied (the market, its size, competing or substitute products) and for what use | Product marketer (candidate role; graph: "Market questions"). Open: who puts it at the assessment of an opportunity (open question 2) | no | always |
-| The research method | A method for sizing a market and analysing competitors and substitute products | Marketing methods & training, Business Support Team (context map: "marketing methods, training") | no | Open: whether a study must follow a published method (open question 3) |
-| Market evidence | Evidence about the market, its size and competing or substitute products | Open: no source names where it comes from or which sources may be used (open question 4) | no, as *Proposed* (markets, products and organizations by kind, no named person); Open (open question 5) | always (graph, mode reason) |
-| Corporate-level market intelligence | Market intelligence gathered for strategy | Strategy, Management Team (graph edge). Open: no context-map row carries it, and its direction is not stated (open question 6) | no | Open |
-| The approval of the study | That the accountable role, having checked the study, approves or declines it | Business analyst (candidate role; the role named by steward survey, Go-to-Market 9) | no | always, before the study informs positioning, pricing or an opportunity assessment |
+| The market question | What is to be studied (the market, its size, competing or substitute products) and for what use | Product marketer (`pt:role/product-marketer`; graph: "Market questions"). *Proposed:* Open: who puts it at the assessment of an opportunity (open question 2) | no | always |
+| The research method | A method for sizing a market and analysing competitors and substitute products | Marketing methods & training, Business Support Team (context map: "marketing methods, training") | no | *Proposed:* Open: whether a study must follow a published method (open question 3) |
+| Market evidence | Evidence about the market, its size and competing or substitute products | *Proposed:* Open: no source names where it comes from or which sources may be used (open question 4) | *Proposed:* no, as *Proposed* (markets, products and organizations by kind, no named person); Open (open question 5) | always (graph, mode reason) |
+| *Proposed.* Corporate-level market intelligence | Market intelligence gathered for strategy | Strategy, Management Team (graph edge). Open: no context-map row carries it, and its direction is not stated (open question 6) | no | Open |
+| The approval of the study | That the accountable role, having checked the study, approves or declines it | Business analyst (`pt:role/business-analyst`; steward survey, Go-to-Market 9) | no | always, before the study informs positioning, pricing or an opportunity assessment |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The market study | The market, its size and the competing or substitute products, for the question put | Marketing (`pt:capability/product-positioning`; Product marketer) and Pricing & subscriptions (Pricing steward), both inside Go-to-Market | no |
-| The market study, for the assessment of an opportunity | The same, for a new product idea; used where it exists, not a condition (Product Evolution 9) | New product & ontology proposals (Opportunity assessment). Open: no context-map row runs from Marketing to New product & ontology proposals (open question 1) | no |
+| The market study, for the assessment of an opportunity | The same, for a new product idea; used where it exists, not a condition (Product Evolution 9) | New product & ontology proposals (Opportunity assessment). *Proposed:* Open: no context-map row runs from Marketing to New product & ontology proposals (open question 1) | no |
 
 ## Preconditions
 
@@ -67,9 +67,9 @@ It promises nothing about how recent a study is or about which sources were used
 | The study is asked for to inform positioning or pricing and has not been approved | `pt.not-ready.market-study-not-approved` | It informs nothing (guarantee 2) | Take the prepared study to the accountable role's check |
 | A study is to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as a study (guarantee 5) | State the method and version used; new with the steward-survey decisions, defined in `errors.md` |
 | The prepared study is declined at the check | `pt.declined.market-study-not-accepted` | The draft does not stand | Change the study and propose it again |
-| A study is looked for and none exists for the question | `pt.not-found.market-study-not-found` | Nothing is returned as a market study | Put the market question and have a study prepared |
-| The caller asks what a study must contain, or whether it must follow a published method | `pt.undecided.market-study-content-undefined` | Open: no rule exists | Stops and raises the open question (open question 3) |
-| The caller asks whether a source of evidence about a competitor, or evidence naming a person, may be used | `pt.undecided.market-evidence-sources-undefined` | Open: no rule exists; the evidence is not used on this capability's word | Stops and raises the open question (open questions 4 and 5) |
+| *Proposed.* A study is looked for and none exists for the question | `pt.not-found.market-study-not-found` | Nothing is returned as a market study | Put the market question and have a study prepared |
+| *Proposed.* The caller asks what a study must contain, or whether it must follow a published method | `pt.undecided.market-study-content-undefined` | Open: no rule exists | Stops and raises the open question (open question 3) |
+| *Proposed.* The caller asks whether a source of evidence about a competitor, or evidence naming a person, may be used | `pt.undecided.market-evidence-sources-undefined` | Open: no rule exists; the evidence is not used on this capability's word | Stops and raises the open question (open questions 4 and 5) |
 
 ## Rules enforced
 
@@ -91,7 +91,7 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 - Capability entry: [`../capabilities/market-and-competitor-analysis.md`](../capabilities/market-and-competitor-analysis.md)
 - Specification: [`../specifications/market-and-competitor-analysis.feature`](../specifications/market-and-competitor-analysis.feature)
 - Rules: none in the catalog
-- Decisions: none recorded for this capability. Domain map, Go-to-Market ("The team produces its own marketing and analysis using Business Support's methods and training") and the authority table.
+- Decisions: Product Team steward survey, Go-to-Market 8 and 9, Product Evolution 9; fourth open register P-36 and C-08. Domain map, Go-to-Market ("The team produces its own marketing and analysis using Business Support's methods and training") and the authority table.
 - Cross-domain contracts it relies on: none written. The row "Marketing | marketing methods, training | Into the Product Team" is owned on Business Support's side (Marketing methods & training); no cross-domain contract for it exists yet. Positioning and pricing are inside the Go-to-Market domain (shared kernel: customer, lead, plan, price).
 
 ## Open questions

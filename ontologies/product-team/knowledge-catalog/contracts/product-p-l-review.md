@@ -41,10 +41,10 @@ Promises a Product Team a reading of its product P&L for a closed period, made f
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Team P&L explained | What drove the period's results and how the team's profit participation was derived (Business Support glossary, "Team P&L explained") | Product economics & profit participation (Business Support Team; `bss:capability/product-results-explanation`), as one message landing in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3; open question 1) | no. Open whether it can ever name a member (open question 6) | always (spec scenario 1) |
+| Team P&L explained | What drove the period's results and how the team's profit participation was derived (Business Support glossary, "Team P&L explained") | Product economics & profit participation (Business Support Team; `bss:capability/product-results-explanation`), as one message landing in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3; open question 1) | no. *Proposed:* Open whether it can ever name a member (open question 6) | always (spec scenario 1) |
 | The product-level P&L view | The team's product results for the period, built from the team books and actuals (Business Support glossary) | Product economics & profit participation (`bss:capability/product-p-l-reporting`). Who may read the view is decided (third open register, R-10, draft): the owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product; Business Support raises `bss.not-permitted.p-l-view-reader-not-named` for anyone else (`bss.undecided.p-l-view-readers` retired; fourth open register, pt4-055 and C31) | no (as above) | always, for the owning team |
 | That the period is closed | The period's books are closed and final (Management glossary, "Closed period") | Accounting & financial reporting (Management Team), through Business Support's reporting; no row carries it to the team directly | no | always (spec scenario 2) |
-| Interpretation of subscription revenue lines | What the Pricing steward contributes (graph, contributing role) | Pricing & subscriptions; Pricing steward (Go-to-Market). Open: no context-map row carries it into Team budget & P&L | no | Open |
+| *Proposed.* Interpretation of subscription revenue lines | What the Pricing steward contributes (graph, contributing role) | Pricing & subscriptions; Pricing steward (Go-to-Market). Open: no context-map row carries it into Team budget & P&L | no | Open |
 
 The team books themselves are not an input: no context-map row carries them from Accounting & financial reporting to a Product Team (open question 2).
 
@@ -52,7 +52,7 @@ The team books themselves are not an input: no context-map row carries them from
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The reading of the product P&L | The team's understanding of its product's results for the period and what drove them | Team budget & P&L (kept there); the Product Team, for its decisions on what to do (`pt:journey/product-p-l-review`, stage 4) | no (subject to open question 6) |
+| The reading of the product P&L | The team's understanding of its product's results for the period and what drove them | Team budget & P&L (kept there); the Product Team, for its decisions on what to do (`pt:journey/product-p-l-review`, stage 4) | *Proposed:* no (subject to open question 6) |
 | The reading, for the product results | The same fact, for the assembly of product results at stage 2 | Product roadmap & improvement (`pt:capability/product-results-reporting`), as the agreed message "The team's P&L" on the row Team budget & P&L to Product roadmap & improvement, its one landing point (Product Evolution 19) | no |
 
 ## Preconditions
@@ -62,7 +62,7 @@ The team books themselves are not an input: no context-map row carries them from
 ## Guarantees
 
 1. The team has a reading of its product's results for the closed period and what drove them, held in Team budget & P&L (scenario "The team's product P&L for a closed period is read and interpreted").
-2. The Team finance steward can review the reading after it is made. This follows the capability's candidate mode in the graph, not a rule (same scenario; open question 5).
+2. *Proposed.* The Team finance steward can review the reading after it is made. This follows the capability's candidate mode in the graph, not a rule (same scenario; open question 5).
 3. No reading is made for a period that is not closed, or whose P&L Business Support has not explained (scenario "No reading is made before the product P&L for the period is available").
 4. The reading changes no figure: the figures stay as Business Support reported them and the team books as the Management Team keeps them (scenario "Reading the P&L changes none of its figures"; Product Team domain map, "The Management Team keeps the books"; `bss:catalog/contract/product-results-explanation`, guarantee 3).
 5. The reading decides nothing for the team: what the team does about its results is agreed only by its consensus, never by a vote, a tie-breaker or the reading itself (scenario "The reading decides nothing for the team"; `pt:catalog/invariant/consensus-not-voting`; `bss:catalog/policy/financial-advice-is-advisory`, honoured from the team's side).
@@ -82,8 +82,8 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | --- | --- | --- | --- |
 | A reading is asked for a period that is not closed, or whose P&L Business Support has not explained (precondition 1) | `pt.not-ready.product-p-l-not-available` (*new*) | No reading is made for that period (guarantee 3) | Wait for the period close and Business Support's explanation |
 | A reading is looked for and none has been made for the period | `pt.not-found.p-l-reading-not-found` (*new*) | Nothing is returned as a reading | Have the P&L reviewed once it is available |
-| The team's books are to be read directly from Accounting & financial reporting | `mgmt.undecided.team-books-readers` (existing, Management Team) | Nothing is given on an unrecorded link; the reading rests on what Business Support explained | Stop and raise the open question (open question 2) |
-| The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
+| *Proposed.* The team's books are to be read directly from Accounting & financial reporting | `mgmt.undecided.team-books-readers` (existing, Management Team) | Nothing is given on an unrecorded link; the reading rests on what Business Support explained | Stop and raise the open question (open question 2) |
+| *Proposed.* The review afterwards finds a reading that was wrong | `pt.undecided.p-l-reading-found-wrong-at-review` (*new*) | Open: the figures are unchanged (guarantee 4) | Stop and raise the open question (open question 5) |
 
 No longer raised here (open register 2, confirmation 16, 10 December 2026): `pt.undecided.p-l-reading-handover-not-agreed`, settled by Product Evolution 19 (guarantee 7; retired in the Product Team `errors.md`; fourth open register, pt4-055), and `bss.undecided.cost-allocation-method-not-defined`, settled for this reading by Financial Advisory 2 (guarantee 6; the code is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by Business Support's `profit-participation-calculation`; open register 2, Q-091). Also no longer raised here (second confirmation cycle, 10 December 2026, Q-095): `bss.undecided.disputed-figure-route`, retired; a disputed figure takes the route stated under Guarantees.
 
@@ -109,14 +109,14 @@ Edges within `pt:journey/product-results-and-portfolio-exchange` only.
 - Capability entry: [`../capabilities/product-p-l-review.md`](../capabilities/product-p-l-review.md)
 - Specification: [`../specifications/product-p-l-review.feature`](../specifications/product-p-l-review.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none recorded for this capability. Business Support domain map, Decisions from review, "Who handles finance transactions?".
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Financial Advisory 2, 3 and 9; Product Evolution 19; open register 2, confirmation 16 and Q-095; R-10; P-29; P-33. Business Support domain map, Decisions from review, "Who handles finance transactions?".
 - Cross-domain contracts it relies on: [`product-economics-profit-participation-to-profit-participation-allocation-profit-participation`](../../../business-support/knowledge-catalog/contracts/product-economics-profit-participation-to-profit-participation-allocation-profit-participation.md) (Business Support's; its "Team P&L explained" row is still Open there). None is written here: this capability hands nothing over a context-map row that Team budget & P&L owns.
 
 ## Open questions
 
 Question 2 is for the steward; question 3 is settled; the rest are parked.
 
-1. *Settled* (Business Support survey decisions, Financial Advisory 3): "team P&L explained" lands in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row and Business Support's cross-domain contract still name Profit participation allocation until they are moved.
+1. *Settled* (Business Support survey decisions, Financial Advisory 3): "team P&L explained" lands in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The context-map row now ends in Team budget & P&L (bss2-021; Q-089).
 2. **For the steward. Whether the team reads its own books**, or only the P&L Business Support reports and explains. The graph says the P&L is read "from the books the Management Team keeps", and `pt:journey/product-p-l-review` stage 1 uses the Management Team's bookkeeping; no row carries the books to a Product Team. The answer would change that journey's stage 1 and this contract's inputs. Needs agreement from `mgmt-finance-investor-relations`.
 3. Settled (Product Evolution 19, as amended in review; confirmed for this contract in open register 2, confirmation 16): the team's P&L reaches Product roadmap & improvement as an agreed message from Team budget & P&L, its one landing point; the Product Team context map has the row "Team budget & P&L | Product roadmap & improvement | The team's P&L". No event or cross-domain contract carries it yet (inside one team, between two domains).
 4. **What a reading must contain, and for which period.** No report definitions, reporting standards or budget period are recorded.

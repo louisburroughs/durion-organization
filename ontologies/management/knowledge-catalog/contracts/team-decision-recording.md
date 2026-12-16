@@ -32,19 +32,19 @@ Promises the members of the Management Team, and the work that follows a decisio
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's consensus outcome | What the team decided by consensus, on which matter, and why. It is the entry; nothing is recorded again | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; held in the team's own records. Open: a decision that names a person (open question 3) | for an own outcome |
-| A binding decision received from outside the team | The decision, and who it came from | Whoever the decision comes from. Open: which sources exist for the Management Team (open question 2) | depends on the decision | for a received decision |
+| A binding decision received from outside the team | The decision, and who it came from | *Proposed:* Whoever the decision comes from. Open: which sources exist for the Management Team (open question 2) | depends on the decision | for a received decision |
 | A correction | That an entry is wrongly recorded, and what it should say | The members of the team | depends on the decision | for a correction |
 | The consensus to reopen | That the team has agreed by consensus to reopen a decision | Consensus decisions & escalation (Consensus decision-making) | no | for a reopening |
-| The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention (Business Support Team). Open: no context-map row carries it | no | for disposal |
-| A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention (Business Support Team). Open: no context-map row carries it | no | when a hold is placed or lifted |
+| *Proposed.* The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention (Business Support Team). Open: no context-map row carries it | no | for disposal |
+| A legal hold | That a hold covers the decision record, or has been lifted | *Proposed:* Records management & retention (Business Support Team). Open: no context-map row carries it | no | when a hold is placed or lifted |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The entry | The decision with a stable id, marked as the team's consensus outcome or as received | The members of the team; the subdomain whose matter was decided. Open: no context-map row carries it | depends on the decision |
-| The entry, as work to plan | The decision as a source of work for the team's plan. Open: what passes (entry, open question 6) | Project management (Team Management); Management Team work coordinator | depends on the decision |
-| That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
+| The entry | The decision with a stable id, marked as the team's consensus outcome or as received | The members of the team; *Proposed:* the subdomain whose matter was decided. Open: no context-map row carries it | depends on the decision |
+| *Proposed.* The entry, as work to plan | The decision as a source of work for the team's plan. Open: what passes (entry, open question 6) | Project management (Team Management); Management Team work coordinator | depends on the decision |
+| *Proposed.* That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions
 
@@ -68,12 +68,12 @@ Codes already in `errors.md` are reused; one is new and proposed in this contrac
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An own-decision entry is asked for and the team has not reached consensus on the matter | `mgmt.not-ready.no-consensus-decision-to-record` | Nothing is shown as a decision the team reached (guarantee 2) | Take the matter to the team's consensus decision |
-| A decision is looked for and the record holds none for the matter | `mgmt.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
+| *Proposed.* A decision is looked for and the record holds none for the matter | `mgmt.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
 | A decision is asked to be reopened and the team has not reached consensus to reopen it | `mgmt.declined.decision-reopening-without-consensus` (new) | The entry stands (guarantee 5) | Take the reopening to the team's consensus decision |
 | Disposal is asked for and a legal hold covers the record | `mgmt.declined.decision-record-under-legal-hold` | The record is kept (guarantee 6) | Wait for Records management & retention to lift the hold |
-| Disposal is asked for and the retention schedule sets no period for the decision record | `mgmt.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
-| The outcome to enter was decided by the CEO or the CTO (after a deadlock, or a decision on Governance's list) and not by the team's consensus | `mgmt.undecided.executive-outcome-recording` | It is not shown as a decision the team reached by consensus (guarantee 2). Open: whether and how it is entered | Stops and raises the open question (open question 1) |
-| The decision to enter names a person or concerns a person's employment | `mgmt.undecided.decision-record-naming-a-person` | Open: no source says what the record may hold | Stops and raises the open question (open question 3) |
+| *Proposed.* Disposal is asked for and the retention schedule sets no period for the decision record | `mgmt.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
+| *Proposed.* The outcome to enter was decided by the CEO or the CTO (after a deadlock, or a decision on Governance's list) and not by the team's consensus | `mgmt.undecided.executive-outcome-recording` | It is not shown as a decision the team reached by consensus (guarantee 2). Open: whether and how it is entered | Stops and raises the open question (open question 1) |
+| *Proposed.* The decision to enter names a person or concerns a person's employment | `mgmt.undecided.decision-record-naming-a-person` | Open: no source says what the record may hold | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
 
@@ -91,6 +91,11 @@ Codes already in `errors.md` are reused; one is new and proposed in this contrac
 | Team decision recording | precedes | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | As above |
 | Team decision recording | precedes | Benefits programme design (`mgmt:capability/benefits-programme-design`) | As above |
 | Team decision recording | precedes | Collective separation measures (`mgmt:capability/collective-separation-measures`) | As above |
+| Workforce planning (`mgmt:capability/workforce-planning`) | precedes | Team decision recording | Journey stage 4 before stage 5 (graph note) |
+| Escalated deadlock resolution (`mgmt:capability/escalated-deadlock-resolution`) | precedes | Team decision recording | Stage 6 before stage 7: the resolution is recorded after it is given (graph note) |
+| Own-deadlock handling (`mgmt:capability/own-deadlock-handling`) | precedes | Team decision recording | The outcome of the deadlock is recorded after it (stage 6 before stage 7; `mgmt:journey/mgmt-own-deadlock` stage 4 before 5). Mere order: how a CEO or CTO outcome is recorded is open (graph note) |
+| Internal corporate announcements (`mgmt:capability/internal-corporate-announcements`) | requires | Team decision recording | An announcement of a decision is drafted from the recorded decision; the agreement of the frameworks is recorded at stage 5 (graph note) |
+| Team decision recording | precedes | Team work planning (`mgmt:capability/team-work-planning`) | Stage 5 before stage 6; the recorded decision passes as work to plan. Not `requires`: whether work rests on the consensus or the confirmed record is open (graph note) |
 
 ## Links
 
@@ -109,5 +114,5 @@ Codes already in `errors.md` are reused; one is new and proposed in this contrac
 4. What a correction leaves visible on the record (for example the earlier wording); not stated.
 5. No retention period is recorded for the decision record; no context-map row carries the schedule or a hold; whether Records management & retention is told of a disposal.
 6. What passes to Project management as work to plan, and whether Human Resources is told (no context-map row).
-7. The edge type from Consensus decision-making to this capability (`triggers` or `requires`), to confirm in the graph.
+7. *Settled (conflict 8, A):* the graph holds `triggers` from Consensus decision-making, with `requires` the other way (Related capabilities).
 8. Guarantee 7 has no scenario.

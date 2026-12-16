@@ -71,8 +71,8 @@ The request is an **agreed message**, and the decision back is the answer on the
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The team has no operating budget to measure the request against | `pt.not-ready.operating-budget-missing` | Nothing: nothing is sent |
-| A running team's request is to be sent and the cost of the need is not stated | `pt.not-ready.unplanned-need-cost-not-stated` | Nothing: nothing is sent |
+| *Proposed.* The team has no operating budget to measure the request against | `pt.not-ready.operating-budget-missing` | Nothing: nothing is sent |
+| *Proposed.* A running team's request is to be sent and the cost of the need is not stated | `pt.not-ready.unplanned-need-cost-not-stated` | Nothing: nothing is sent |
 
 ## Links
 

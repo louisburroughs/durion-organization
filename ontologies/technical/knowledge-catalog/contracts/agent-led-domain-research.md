@@ -39,7 +39,7 @@ Promises every Product Team that applies it that the research method makes each 
 | --- | --- | --- | --- | --- |
 | The knowledge-engineering method | The domain-first lifecycle the research method follows, including step 4, knowledge acquisition | Ontology engineering methods (context-map row "knowledge-engineering method") | no | always |
 | A revised ontology engineering method | That a method was drafted or revised in stage 3 of this journey and the research method is to be aligned with it | Ontology engineering methods, as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (decisions-steward-survey, Knowledge Engineering 11) | no | to align a version in this journey |
-| The need for a new or revised method | That domain agents need a new or revised way to research | A Product Team, Knowledge Engineering or the Technical Team's own experiments (`tech:journey/domain-agent-method-release`, trigger). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version outside this journey |
+| *Proposed.* The need for a new or revised method | That domain agents need a new or revised way to research | A Product Team, Knowledge Engineering or the Technical Team's own experiments (`tech:journey/domain-agent-method-release`, trigger). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version outside this journey |
 | The approval or the decline | The Agent methods engineer's finding that a drafted version keeps findings cited, allowed and apart from policy, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`); Ontology methodologist contributing on fit with the lifecycle | no | always, before a version is available |
 
 ## Outputs
@@ -68,7 +68,7 @@ Promises every Product Team that applies it that the research method makes each 
 
 6. No version is approved before its trial in a tools-development sandbox has run; a version approved earlier is unchanged. The trial is the check; no separate test is defined for the research method, and no version is described as having passed one (open-register tech-041: "no test is invented for research and rule proposal"; "A version of the research method is not approved before its trial has run").
 
-Not promised, because nothing recorded supports it: that a revised ontology engineering method reaches this capability by a defined step (precondition 4); that a version is tested in a defined way beyond its sandbox trial, or tried on a defined domain (entry, open questions 2 and 4).
+Not promised, because nothing recorded supports it: what a revision obliges the method to change (entry, open question 1); that a version is tested in a defined way beyond its sandbox trial, or tried on a defined domain (entry, open question 2).
 
 ## Error behaviour
 
@@ -78,12 +78,12 @@ Not promised, because nothing recorded supports it: that a revised ontology engi
 | --- | --- | --- | --- |
 | A version is to be drafted and the knowledge-engineering method it follows is not available | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is drafted on an assumed lifecycle (precondition 1) | Has Ontology engineering methods supply the method, then tries again |
 | A version is to be aligned with a revised ontology engineering method, and no "method revised" message has arrived on the row "knowledge-engineering method" | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is aligned on an assumed revision; the approved version stands (precondition 4) | Waits for the "method revised" message from Ontology engineering methods |
-| A version is to be approved, declined or read and none exists | `tech.not-found.domain-research-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
+| *Proposed.* A version is to be approved, declined or read and none exists | `tech.not-found.domain-research-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
 | A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.domain-research-method-not-approved` | It goes nowhere (guarantee 4) | Puts the drafted version to the Agent methods engineer |
 | A version is to be approved before its trial in a tools-development sandbox has run | `tech.not-ready.method-version-not-trialled` (new, second confirmation cycle, Q-120) | It is not approved; a version approved earlier is unchanged (precondition 5; guarantee 6) | Has the version trialled in a tools-development sandbox, then puts it to the Agent methods engineer |
 | The Agent methods engineer finds a drafted version does not keep findings cited, allowed or apart from policy | `tech.declined.domain-research-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 4) | Changes the draft and proposes it again |
 | A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` | Nothing is given in its place | Waits for, or asks for, a published version |
-| A version is to be tried on a Product Team's domain, and nothing records whether that is done or on what consent | `tech.undecided.domain-research-method-trial-domain-not-defined` | No team's domain is used on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A version is to be tried on a Product Team's domain, and nothing records whether that is done or on what consent | `tech.undecided.domain-research-method-trial-domain-not-defined` | No team's domain is used on an assumption | Stops and raises the open question (entry, open question 2) |
 | The capability is asked to research a team's domain for it, put a finding into a team's RAG or catalog, decide meaning, run a domain agent for a team, or require a team to apply the method | `tech.declined.outside-agent-led-domain-research` | None of it is done here (guarantee 5) | The team's agents research and its stewards decide (Knowledge acquisition & practitioner research, Catalog stewardship & change control); Standards for anything binding |
 
 ## Rules enforced
@@ -92,7 +92,7 @@ Not promised, because nothing recorded supports it: that a revised ontology engi
 - [`pt:catalog/policy/domain-agents-propose-stewards-decide`](../../../product-team/knowledge-catalog/policies/domain-agents-propose-stewards-decide.md), statements 2 and 3: guarantees 1 and 3.
 - [`tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md), statements 1 to 3: guarantee 5.
 - Product ontology guidelines, rules 2 and 6 (Established); guide 7, "Research" and "Jurisdiction", and rule 18 (Proposed): guarantees 1 to 3. No catalog entry; the guide 7 points are stated as Proposed.
-- Guarantee 4 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+- Guarantee 4 rests on the accepted specification, fourth scenario.
 
 ## Related capabilities
 
@@ -117,7 +117,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 1. Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; entry, open question 1).
 2. Decided: the trial in a tools-development sandbox is the check, no separate test is invented, and no version is approved before its trial has run (open-register tech-041; second confirmation cycle, Q-120; precondition 5). Still open on the entry's side: anything beyond that trial (entry, open question 2).
-3. Whether the Agent methods engineer alone approves (entry, open question 3).
-4. Whether and on what consent a version is tried on a Product Team's domain (entry, open question 4).
-5. Whether the method covers practitioner evidence, and so the practitioner research safeguards (entry, open question 5).
+3. Decided: the Agent methods engineer approves a version once its trial has run (AI & Agent Engineering 10; precondition 5).
+4. Whether and on what consent a version is tried on a Product Team's domain (entry, open question 2).
+5. Whether the method covers practitioner evidence, and so the practitioner research safeguards (entry, open question 3).
 6. No context-map row carries a Product Team's need for a method into Domain agent methods; the third input is open.

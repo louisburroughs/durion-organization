@@ -18,21 +18,22 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-058)
 ---
 
 # Privileged access register: capability contract
 
 Promises whoever relies on knowing who can reach Durion's critical systems that the register shows who holds administrative access to them, that access held by a single person or a single team is flagged, that a person who has left is no longer shown as a holder, and that the register itself changes no access. Written for one journey: a person who gains privileged access and later leaves (`bss:journey/person-access-lifecycle`, stages 4 and 6).
 
-The capability is a proposal in the graph. The access policy for privileged accounts is set in Security policy & risk and is not written; emergency (break-glass) access is held in the Management Team's Workplace technology & support (Business Support domain map, Decisions from review).
+The access policy for privileged accounts is set in Security policy & risk and is not written; emergency (break-glass) access is held in the Management Team's Workplace technology & support (Business Support domain map, Decisions from review).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The administrative access held | Which person or team holds administrative access to which critical system, account or shared secret. Open: what counts as each (open question 1) | Identity & access management (the access granted in Access provisioning and removed in Access revocation; the graph: "generated from access systems") | yes | always |
-| The declaration of accounts a team holds | The production and vendor admin accounts a Product Team holds (graph relation, candidate). Open: no context-map row carries it, and nothing is recorded for the other teams (open question 2) | DevOps (Product Team), per the graph | yes | Open |
-| The access policy for privileged accounts | The rules for privileged accounts. Not written | Security policy & risk | no | Open |
+| *Proposed.* The declaration of accounts a team holds | The production and vendor admin accounts a Product Team holds (graph relation, candidate). Open: no context-map row carries it, and nothing is recorded for the other teams (open question 2) | DevOps (Product Team), per the graph | yes | Open |
+| *Proposed.* The access policy for privileged accounts | The rules for privileged accounts. Not written | Security policy & risk | no | Open |
 | That a holder has left and their access is removed | That a person shown as a holder has left Durion and no longer holds the access | Identity & access management (Access revocation) | yes | at stage 6 |
 
 ## Outputs
@@ -46,7 +47,7 @@ The capability is a proposal in the graph. The access policy for privileged acco
 ## Preconditions
 
 1. Identity & access management holds which administrative access each person or team has (Inputs; scenario "Administrative access a person holds is shown in the register", Given). Made true by `bss:capability/access-provisioning` for access it grants. Open for access it cannot see (open question 2).
-2. It is defined what counts as administrative access, a critical system and a shared secret (entry, open question 1). Not yet true.
+2. *Proposed.* It is defined what counts as administrative access, a critical system and a shared secret (entry, open question 1). Not yet true.
 3. For stage 6: the access of the person who left has been removed (scenario "A person who has left is no longer shown as a holder", Given). Made true by `bss:capability/access-revocation`.
 
 ## Guarantees
@@ -56,7 +57,7 @@ The capability is a proposal in the graph. The access policy for privileged acco
 3. A person who has left and whose access has been removed is no longer shown as a holder, and access that is now held by a single person or team is flagged ("A person who has left is no longer shown as a holder").
 4. The register grants and removes no access ("The register grants and removes no access").
 5. Emergency (break-glass) access is never arranged here; the matter is pointed to Workplace technology & support ("Emergency access for a flagged account is not arranged in the register").
-6. The register is brought up to date by rule and waits for no role's approval (graph mode and reason, candidate; no scenario of its own).
+6. *Proposed.* The register is brought up to date by rule and waits for no role's approval (graph mode and reason, candidate; no scenario of its own).
 7. A single-holder flag goes to the holding team and is not reported to Enterprise risk ("A single-holder flag goes to the holding team, not to Enterprise risk"; Data Management & Security 9).
 8. Sole-held access a leaver's team named in its handover is not removed until the team has a second holder ("Sole-held access is not removed until the team has a second holder"; Data Management & Security 9).
 9. Outside Identity & access management, only the holding team (for what it holds) and Workplace technology & support (for break-glass) read the register ("Only the holding team and Workplace technology & support read the register outside Identity & access management").
@@ -65,11 +66,11 @@ The capability is a proposal in the graph. The access policy for privileged acco
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| It is not defined what counts as administrative access, a critical system or a shared secret | `bss.undecided.privileged-access-not-defined` | Nothing is recorded on an assumed definition | Stops and raises the open question with Security policy & risk (entry, open question 1) |
-| A team's accounts that the register cannot see have not been declared | `bss.not-ready.privileged-accounts-not-declared` | The register shows only what Identity & access management holds; it is not reported as complete for that team | Open: how a declaration is made (entry, open question 2) |
+| *Proposed.* It is not defined what counts as administrative access, a critical system or a shared secret | `bss.undecided.privileged-access-not-defined` | Nothing is recorded on an assumed definition | Stops and raises the open question with Security policy & risk (entry, open question 1) |
+| *Proposed.* A team's accounts that the register cannot see have not been declared | `bss.not-ready.privileged-accounts-not-declared` | The register shows only what Identity & access management holds; it is not reported as complete for that team | Open: how a declaration is made (entry, open question 2) |
 | Sole-held access is to be removed and the team has no second holder yet | `bss.not-ready.second-holder-not-found` (*new*) | The access is not removed (guarantee 8) | The team finds a second holder |
 | Someone other than the holding team or Workplace technology & support asks to read the register | `bss.not-permitted.privileged-access-register-read` (*new*) | Nothing is returned (guarantee 9) | Asks the holding team |
-| The register holds nothing for the person, team or system named | `bss.not-found.no-privileged-access-recorded` | Nothing is returned | Checks what was named; if nothing is recorded, nothing is to be done |
+| *Proposed.* The register holds nothing for the person, team or system named | `bss.not-found.no-privileged-access-recorded` | Nothing is returned | Checks what was named; if nothing is recorded, nothing is to be done |
 | Emergency (break-glass) access is asked for | `bss.declined.emergency-access-not-held-here` (existing) | Nothing is changed (guarantee 5) | Takes it to Workplace technology & support (Management Team) |
 
 ## Rules enforced

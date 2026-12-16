@@ -36,11 +36,11 @@ Promises Business Support that no figure that feeds a team's profit participatio
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The calculated allocation, as returned | Each team's share as calculated under the rules, reviewed by a Business Support role | Business Support, Product economics & profit participation (`bss:capability/profit-participation-calculation`; cross-domain contract `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules`) | no. Open: whether an allocation ever names a member | always |
+| The calculated allocation, as returned | Each team's share as calculated under the rules, reviewed by a Business Support role | Business Support, Product economics & profit participation (`bss:capability/profit-participation-calculation`; cross-domain contract `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules`) | *Proposed:* no. Open: whether an allocation ever names a member | always |
 | The books | Each team's closed results for the period and the closed consolidated results the figures are confirmed against | Accounting & financial reporting (`mgmt:capability/team-and-consolidated-bookkeeping`; same subdomain) | no | always |
 | The rules version in force for the period | Which version of the profit participation rules applies to the period | Accounting & financial reporting (`mgmt:capability/profit-participation-rule-setting`; same subdomain) | no | always |
-| The decision to confirm or to decline | That the person has confirmed, or declined to confirm | Accounting & financial reporting; the Financial controller as candidate | no | before any confirmation takes effect |
-| The reason for a decline | Which of the three tests (guarantee 6) failed and the difference found, in words | Accounting & financial reporting; the Financial controller as candidate | no (it names no person) | for a decline |
+| The decision to confirm or to decline | That the person has confirmed, or declined to confirm | Accounting & financial reporting; *Proposed:* the Financial controller as candidate | no | before any confirmation takes effect |
+| The reason for a decline | Which of the three tests (guarantee 6) failed and the difference found, in words | Accounting & financial reporting; *Proposed:* the Financial controller as candidate | no (it names no person) | for a decline |
 
 ## Outputs
 
@@ -75,12 +75,12 @@ Promises Business Support that no figure that feeds a team's profit participatio
 ## Rules enforced
 
 - `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: the Management Team sets the rules; Business Support applies them (guarantees 1 and 5).
-- Guarantee 3 rests on the capability's mode as proposed, not on a catalog rule.
+- Guarantee 3 rests on the decided scenario "The comparison with the books confirms nothing by itself", not on a catalog rule; that the comparison may run by rule is the proposed mode.
 - No external constraint is enforced.
 
 ## Related capabilities
 
-The first two rows are decided (second open register, mgmt2-002; bss2-018, Board answer 2); the graph change is for the steward.
+The first two rows are decided (second open register, mgmt2-002; bss2-018, Board answer 2); the edges are in the graphs.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -100,5 +100,5 @@ The first two rows are decided (second open register, mgmt2-002; bss2-018, Board
 1. *Settled* (mgmt2-004): what the confirmation tests is guarantee 6.
 2. *Settled* (mgmt2-005): a decline carries a reason (guarantee 4). What bounds repeated declines stays open (entry, open question 2).
 3. Whether an allocation can name a member (entry, open question 3).
-4. *Settled* (mgmt2-002, bss2-018): the edges above are decided; the steward adds them to the graph.
+4. *Settled* (mgmt2-002, bss2-018): the edges above are decided and in the graphs.
 5. *Settled* (fourth open register, bss4-047, consent, 11 December 2026): the Management Team's own share is calculated in Business Support's Profit participation calculation and confirmed here, like any other team's allocation. Nothing is calculated, so nothing is confirmed, until the percentage (P-42; fourth register P-12: a percentage of company-wide distributable profit, none proposed until the first audited yearly accounts) and the profit definitions are set; `mgmt.not-ready.management-profit-share-not-calculated` stands until then. Whether the confirmed Management share also travels to Team budget & profit-share allocation on its own contract is `mgmt-team-management`'s and `bss-financial-advisory`'s apply note, not this contract's.

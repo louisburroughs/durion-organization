@@ -19,6 +19,11 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-42, R-23)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C-04, P-12, P-37)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-03, P-04)
+  - mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
 ---
 
 # Profit participation rule-setting: capability contract
@@ -29,10 +34,10 @@ Promises Business Support, and whoever needs to know which profits a member shar
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A need for a rule or a change to one | What is to be decided and why | Open: a team, Business Support or the Management Team may raise it; no capability receives it (entry, open question 7) | no | when a rule is set or changed |
+| *Proposed.* A need for a rule or a change to one | What is to be decided and why | Open: a team, Business Support or the Management Team may raise it; no capability receives it (entry, open question 7) | no | when a rule is set or changed |
 | The books and actuals | Closed per-team and consolidated results, as the basis for modelling a rule's effect | Accounting & financial reporting (same subdomain) | no | when the effect of a rule is modelled |
-| The board's approval | That the board, as a group, has approved a rule the Management Team is paid under | Governance (board reporting). Open: no context-map row names this approval (open question 3) | no | when the rule is one the Management Team is paid under |
-| The kind of move | That an employee moves from a team that shares in corporate profits into a Product Team, or the reverse; never who | Open: Human Resources; no context-map row carries it (open question 2) | no | in `mgmt:journey/employee-transfer-between-teams`, stage 3 |
+| The board's approval | That the board, as a group, has approved a rule the Management Team is paid under | Governance (board reporting). *Proposed:* Open: no context-map row names this approval (open question 3) | no | when the rule is one the Management Team is paid under |
+| The kind of move | That an employee moves from a team that shares in corporate profits into a Product Team, or the reverse; never who | *Proposed:* Open: Human Resources; no context-map row carries it (open question 2) | no | in `mgmt:journey/employee-transfer-between-teams`, stage 3 |
 | Calculated allocations | Each team's share as Business Support has calculated it under the rules, reviewed by a Business Support role | Product economics & profit participation (Business Support Team) | no | before the figures are issued, to be confirmed against the books (Financial Advisory 9) |
 | A dispute on the rules | A team's disagreement with a rule, after Product economics & profit participation has heard it (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no | when a dispute turns on the rules |
 
@@ -41,16 +46,16 @@ Promises Business Support, and whoever needs to know which profits a member shar
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The profit participation rules in force | The rules, with the period from which each applies. Open: what the rules contain (entry, open question 4) | Product economics & profit participation (Business Support Team) | no |
-| The rule that applies to a kind of move | Which profits a member shares in after the move, and for the year of the move the published time-split rule (Human Resources 14); or that no rule covers the case | Payroll & benefits, for the eligibility set-up, which requires the published rule (Human Resources 14); no context-map row carries it yet (open question 2) | no |
+| The rule that applies to a kind of move | Which profits a member shares in after the move, and for the year of the move the published time-split rule (Human Resources 14); or that no rule covers the case | Payroll & benefits, for the eligibility set-up, which requires the published rule (Human Resources 14). *Proposed:* no context-map row carries it yet (open question 2) | no |
 | The confirmation of calculated figures | That the calculated figures agree with the books, before issue (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no |
-| A proposed rule with its modelled effect | A proposal, not a rule | Financial controller | no |
+| *Proposed.* A proposed rule with its modelled effect | A proposal, not a rule | Financial controller | no |
 
 No fact about a person is an input or an output: the capability is asked about a kind of case, and the employee's own eligibility is set and held in Payroll & benefits.
 
 ## Preconditions
 
 1. To make rules known: at least one profit participation rule is in force (specification, "The rules in force are made known to Business Support, which applies them").
-2. To put a rule in force: a person holding the accountable role has set it (specification, "A modelled effect is not a rule"; entry, How it is done, a candidate mode).
+2. *Proposed.* To put a rule in force: a person holding the accountable role has set it (specification, "A modelled effect is not a rule"; entry, How it is done, a candidate mode).
 3. To put in force a rule the Management Team is paid under: the board has approved it (`mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`, point 3; specification, second scenario).
 4. To answer for a move: two teams have agreed the move (trigger of `mgmt:journey/employee-transfer-between-teams`).
 
@@ -62,7 +67,7 @@ No fact about a person is an input or an output: the capability is asked about a
 4. The rules in force give a member of a Product Team a share in that product's profits only, and none in corporate profits ("A member of a Product Team shares in that product's profits only").
 5. No rule in force changes base pay, which stays the published rate for the role (same scenario).
 6. For a period that begins after an employee has become a member of a Product Team, the rule made known is the product's profits only ("After a move into a Product Team the employee's profit sharing is the product's").
-7. A proposed rule or a modelled effect is never made known as a rule ("A modelled effect is not a rule").
+7. *Proposed.* A proposed rule or a modelled effect is never made known as a rule ("A modelled effect is not a rule").
 8. Where no rule covers a case, none is supplied in its place: the case is returned as undecided (entry, Ends when; Error behaviour below).
 9. In the year of a move, the rule made known splits profit share by the time spent in each team, product-to-product moves included, once Accounting & financial reporting has published it ("In the year of a move profit share is split by the time spent in each team"; Human Resources 14).
 10. Figures that feed pay are confirmed against the books before they are issued, and a dispute on the rules is taken here after Product economics & profit participation has heard it ("Calculated figures are confirmed against the books before they are issued"; Financial Advisory 9).
@@ -73,12 +78,12 @@ No fact about a person is an input or an output: the capability is asked about a
 | --- | --- | --- | --- |
 | The rule for the year of a move is asked for before Accounting & financial reporting has published the time-split rule | `mgmt.not-ready.profit-participation-rules-not-in-force` (replaces the retired `mgmt.undecided.profit-share-apportionment-in-year-of-move`: Human Resources 14 decides the split by time; open register 2, Confirmation 16) | No apportionment is supplied; guarantees 4 and 6 still hold for later periods | Waits until the time-split rule is published |
 | Calculated figures are to be issued before they are confirmed against the books | `mgmt.not-ready.calculated-allocation-not-confirmed` | The figures are not issued (guarantee 10) | Business Support holds them until Accounting & financial reporting confirms them |
-| The rules in force are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Nothing is made known as a rule | Waits for rules to be set; Open (entry, open question 4) |
+| The rules in force are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Nothing is made known as a rule | *Proposed:* Waits for rules to be set; Open (entry, open question 4) |
 | A rule the Management Team is paid under is to be put in force without the board's approval | `mgmt.not-ready.profit-rule-not-approved-by-board` | The rule is not in force (guarantee 3) | Takes the rule to the board |
-| A rule for the Product, Business Support or Technical Team shares is to be put in force and nothing says who approves it | `mgmt.undecided.profit-rule-approval-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A rule for the Product, Business Support or Technical Team shares is to be put in force and nothing says who approves it | `mgmt.undecided.profit-rule-approval-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | A proposed rule would give Product Team members a share in corporate profits, or would change base pay | `mgmt.not-permitted.profit-rule-outside-recorded-decisions` | The rule is not put in force (guarantees 4 and 5) | Changes the proposal, or takes the decision itself back for review |
-| A rule turns on what profit is distributable, or on losses, reserves or a product that is not yet profitable | `mgmt.undecided.profit-definitions-not-set` | No definition is supplied in its place | Stops and raises the open question (Product Team domain map, open question 4) |
-| The Management Team's own share of corporate profits has to be set, and how it is set (its method or size) is needed | `mgmt.undecided.management-profit-share-not-set` | Open; tabled. Who agrees it is decided: the Management Team sets the rules it is paid under and the board approves them (guarantee 3; Management domain map, Decisions from review) | Stops and raises the open question (Management domain map, open question 5) |
+| *Proposed.* A rule turns on what profit is distributable, or on losses, reserves or a product that is not yet profitable | `mgmt.undecided.profit-definitions-not-set` | No definition is supplied in its place | Stops and raises the open question (Product Team domain map, open question 4) |
+| *Proposed.* The Management Team's own share of corporate profits has to be set, and how it is set (its method or size) is needed | `mgmt.undecided.management-profit-share-not-set` | Open; tabled. Who agrees it is decided: the Management Team sets the rules it is paid under and the board approves them (guarantee 3; Management domain map, Decisions from review) | Stops and raises the open question (Management domain map, open question 5) |
 
 ## Rules enforced
 

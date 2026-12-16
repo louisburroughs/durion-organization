@@ -36,9 +36,9 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | --- | --- | --- | --- | --- |
 | That the employment record is open, and where the person works | A fact about the employee, and the work location | Employee record keeping (Employment & separation); held there | yes | always |
 | The leave rules that apply where the person works | Published obligations and their controls | Compliance (obligations register publication) | no | when an entitlement is worked out |
-| The leave benefits that are administered | Which leave Durion offers. Open: none is recorded (entry, open question 3) | Organizational well-being | no | when an entitlement is worked out |
-| A request for leave, or leave taken | A fact about the employee's leave. Open: whether anyone agrees the timing (entry, open question 5) | The employee; held in Payroll & benefits | yes | when leave is recorded |
-| That an employee will be or has been away for a long period | A fact about the employee. Open: what makes an absence long, and from whom the notice comes | Open; held in Payroll & benefits | yes | in a long absence |
+| *Proposed.* The leave benefits that are administered | Which leave Durion offers. Open: none is recorded (entry, open question 3) | Organizational well-being | no | when an entitlement is worked out |
+| A request for leave, or leave taken | A fact about the employee's leave. *Proposed:* Open: whether anyone agrees the timing (entry, open question 5) | The employee; held in Payroll & benefits | yes | when leave is recorded |
+| *Proposed.* That an employee will be or has been away for a long period | A fact about the employee. Open: what makes an absence long, and from whom the notice comes | Open; held in Payroll & benefits | yes | in a long absence |
 | That the person is leaving, and when the employment ends | The ending of the person's pay and benefits, for every leaver (steward survey Human Resources 2). Open: the date | Employment & separation (offboarding) | yes | at separation |
 
 ## Outputs
@@ -46,7 +46,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The leave record | Leave requested, taken and remaining for the employee | Payroll & benefits; held there | yes |
-| What the leave means for pay and benefits | Leave taken in a pay period, for application to pay and benefits. Open: its content (entry, open question 8) | Payroll processing and benefits administration (Payroll & benefits) | yes |
+| *Proposed.* What the leave means for pay and benefits | Leave taken in a pay period, for application to pay and benefits. Open: its content (entry, open question 8) | Payroll processing and benefits administration (Payroll & benefits) | yes |
 | The remaining leave balance at separation | The balance up to the end of employment, for the settlement of final pay. Open: whether it is paid (entry, open question 1) | Payroll processing (Payroll & benefits); Employment & separation (graph: "settlement of leave balances at separation") | yes |
 | Notice of a long absence, of the return and of a non-return to the member's team | That the member is away from a date, that the member has returned, and that the member has not returned; fact only, never the reason (steward survey Human Resources 16; open register mgmt-079: Payroll & benefits (leave administration) sends the non-return notice, and Employment & separation only records the non-return). No context-map row carries it | Responsibilities & TMLUs of the member's own team | yes |
 | The facts of an incident, for Compliance | De-identified facts (steward survey Human Resources 16) | Compliance | no |
@@ -62,7 +62,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 ## Guarantees
 
 1. Leave requested, taken and remaining is recorded for each employee, in Payroll & benefits ("Leave is recorded for each employee"; Management domain map, Decisions from review, time worked and leave).
-2. An entitlement is worked out only from the leave rules published for the place where the person works; no place is assumed and the pay benchmark is never used as one ("Leave follows the rules published for where the person works"; "No leave rules are assumed for a place that has none published").
+2. The pay benchmark is never used as the place whose leave rules apply ("Leave follows the rules published for where the person works"). *Proposed:* an entitlement is worked out only from the leave rules published for the place where the person works, and no place is assumed ("No leave rules are assumed for a place that has none published").
 3. At separation the person's leave is recorded up to the end of employment and the remaining balance is stated for the settlement of final pay. Leave administration itself pays and settles nothing ("The leave balance of a person who leaves is stated for the settlement of final pay"; graph edge "settlement of leave balances at separation").
 4. In a long absence the leave is administered in Payroll & benefits; the reallocation of the absent member's responsibilities and the planning of cover stay in the member's own team, and leave administration allocates no responsibility ("In a long absence the leave is administered here and the cover is planned in the member's team"; Decisions from review, "Where does a team member's long absence sit?").
 5. The leave record, and the reason for a leave, stay inside Human Resources (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; what a team is told is open).
@@ -77,20 +77,20 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | --- | --- | --- | --- |
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` (existing) | No leave is recorded | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` (existing) | No entitlement is stated; no place is assumed (guarantee 2) | Has the work location recorded |
-| No leave rules are published for the place where the person works | `mgmt.not-ready.leave-rules-not-published-for-work-location` | No entitlement is stated (guarantee 2) | Asks Compliance for the rules for that place |
-| Which leave Durion offers is needed and none is recorded | `mgmt.undecided.leave-benefits-not-defined` | Nothing beyond the published rules is applied | Stops and raises the open question (entry, open question 3) |
-| No leave is recorded for the employee asked about | `mgmt.not-found.leave-record-not-found` | Nothing is returned | Checks the employee, or records the leave |
+| *Proposed.* No leave rules are published for the place where the person works | `mgmt.not-ready.leave-rules-not-published-for-work-location` | No entitlement is stated (guarantee 2) | Asks Compliance for the rules for that place |
+| *Proposed.* Which leave Durion offers is needed and none is recorded | `mgmt.undecided.leave-benefits-not-defined` | Nothing beyond the published rules is applied | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* No leave is recorded for the employee asked about | `mgmt.not-found.leave-record-not-found` | Nothing is returned | Checks the employee, or records the leave |
 | A leave balance is asked for settlement and the person's departure is not established | `mgmt.not-ready.departure-not-established` (existing) | No balance is stated for settlement (guarantee 6) | Has the resignation passed on by the member's team |
-| Whether the remaining balance is paid, carried or lost at the end of employment, or by when, is asked | `mgmt.undecided.separation-obligations-by-work-location` (existing) | The balance is stated; nothing is assumed about what is owed (guarantee 3) | Stops and raises the open question (entry, open question 1) |
-| Leave is requested that the person is not entitled to | `mgmt.undecided.leave-outside-entitlement` | The request is recorded as requested; nothing is granted or refused on this contract | Stops and raises the open question (entry, open question 5) |
-| Whether anyone must agree the timing of a leave is asked | `mgmt.undecided.leave-timing-agreement` | The request is recorded as requested | Stops and raises the open question (journey gap) |
-| Whether an absence is a long absence is asked | `mgmt.undecided.long-absence-not-defined` | No length is assumed | Stops and raises the open question (entry, open question 7) |
-| What the member's team is told of ordinary leave is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team beyond guarantee 7 | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Whether the remaining balance is paid, carried or lost at the end of employment, or by when, is asked | `mgmt.undecided.separation-obligations-by-work-location` (existing) | The balance is stated; nothing is assumed about what is owed (guarantee 3) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* Leave is requested that the person is not entitled to | `mgmt.undecided.leave-outside-entitlement` | The request is recorded as requested; nothing is granted or refused on this contract | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Whether anyone must agree the timing of a leave is asked | `mgmt.undecided.leave-timing-agreement` | The request is recorded as requested | Stops and raises the open question (journey gap) |
+| *Proposed.* Whether an absence is a long absence is asked | `mgmt.undecided.long-absence-not-defined` | No length is assumed | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* What the member's team is told of ordinary leave is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team beyond guarantee 7 | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/obligations-published-once-for-every-domain`: precondition 2 and guarantee 2.
-- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 6 and the last error row.
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 6 and the row `mgmt.not-ready.departure-not-established`.
 - `mgmt:catalog/policy/employment-and-payroll-records-kept` (external constraint, draft; US federal and Canada federal only): bears on the leave record (points 5 and 7, where the employer is covered by the US Family and Medical Leave Act); no guarantee states it yet.
 - `mgmt:catalog/policy/benefits-notices-to-a-new-employee` (external constraint, draft; US federal and Canada federal only): point 1, that US federal wage law does not require pay for time not worked; it settles nothing about unused leave at separation.
 - The decisions on time worked and leave and on a long absence (Management domain map, Decisions from review; no catalog rule): guarantees 1 and 4.

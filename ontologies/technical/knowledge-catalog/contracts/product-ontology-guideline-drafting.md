@@ -37,7 +37,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The case for change | A method change, a recorded decision, practice assessment findings or a team's request that calls for a new or changed product-ontology rule (`tech:journey/product-ontology-guideline-revision`, trigger) | Ontology methodologist; Ontology practice assessment, same subdomain (`tech:catalog/contract/ontology-practice-assessment`, output "A finding for the guidelines"); a team's request: Open, no intake or context-map row (entry, open question 1) | no | always |
+| The case for change | A method change, a recorded decision, practice assessment findings or a team's request that calls for a new or changed product-ontology rule (`tech:journey/product-ontology-guideline-revision`, trigger) | Ontology methodologist; Ontology practice assessment, same subdomain (`tech:catalog/contract/ontology-practice-assessment`, output "A finding for the guidelines"); *Proposed:* a team's request: Open, no intake or context-map row (entry, open question 1) | no | always |
 | The sources of the wording | The operating model (sections 03 to 08) or the recorded decision each rule comes from (`CLAUDE.md`, Product ontology guidelines) | Ontology methodologist; RAG and domain maps' "Decisions from review" | no | always |
 | The guidelines in force | The current rules, each with its tag | `guidelines/product-ontology/` (owner Management Team, Standards) | no | always |
 | Section drafts | Draft wording for the sections on specifications, contracts and decision records, on practitioner research, and on domain agents | Specification practice coach, Practitioner research methodologist, Agent methods engineer (graph, contributing roles) | no | when the change touches those sections |
@@ -48,8 +48,8 @@ Promises the Management Team's Standards subdomain, and through it every Product
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved guideline change | The rules, each citing its source and tagged Proposed, with the case for change | Technical standards (`tech:subdomain/technical-standards`, Architecture & Standards), which submits it to Standards (`mgmt:subdomain/standards`) for approval as a standard (decided 7 December 2026, Architecture & Standards 4). Open: no context-map row from Ontology engineering methods to Technical standards, and the submitting capability is not named (entry, open question 1) | no |
-| The case for change and each rule's source | What an approved guideline change was drafted from | *Proposed:* available with the published guideline (`pt:journey/guideline-change-adoption`, stage 1). Open (entry, open question 5) | no |
+| The approved guideline change | The rules, each citing its source and tagged Proposed, with the case for change | Technical standards (`tech:subdomain/technical-standards`, Architecture & Standards), which submits it to Standards (`mgmt:subdomain/standards`) for approval as a standard (decided 7 December 2026, Architecture & Standards 4). It crosses on the Technical-map row Ontology engineering methods to Technical standards, "drafted product ontology guideline proposals, for submission", and `tech:capability/standards-proposal-drafting` submits it (`FINAL-SET.md` tech-043) | no |
+| *Proposed.* The case for change and each rule's source | What an approved guideline change was drafted from | *Proposed:* available with the published guideline (`pt:journey/guideline-change-adoption`, stage 1). Open (entry, open question 5) | no |
 
 ## Preconditions
 
@@ -78,7 +78,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A guideline change is to be put forward, handed over or read as a proposal and the Ontology methodologist has not approved it | `tech.not-ready.guideline-change-not-approved` | Nothing goes forward (guarantee 1) | Takes the draft to the Ontology methodologist |
-| A guideline change to approve, decline, hand over or read is not found | `tech.not-found.guideline-change-not-found` | Nothing changes | Names the guideline change |
+| *Proposed.* A guideline change to approve, decline, hand over or read is not found | `tech.not-found.guideline-change-not-found` | Nothing changes | Names the guideline change |
 | The Ontology methodologist declines a drafted guideline change | `tech.declined.guideline-change-draft-not-accepted` | The draft goes nowhere; the guidelines in force are unchanged (guarantee 1) | Redrafts, or drops it |
 | A rule in a draft cites neither the operating model nor a recorded decision | `tech.not-ready.guideline-rule-source-not-cited` | The rule is not put forward (guarantee 2) | Cites the source, or raises the rule as an open question |
 | A drafted rule is to be tagged Established before Standards has approved it | `mgmt.not-ready.guideline-not-approved-in-standards` (existing, Management) | It stays Proposed (guarantee 3) | Takes the guideline to Standards |
@@ -108,7 +108,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 - Specification: [`../specifications/product-ontology-guideline-drafting.feature`](../specifications/product-ontology-guideline-drafting.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: Technical domain map, Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?"
-- Cross-domain contracts it relies on: none; no context-map row carries a guideline from Ontology engineering methods to Standards or to the Product Teams.
+- Cross-domain contracts it relies on: none written. The row Ontology engineering methods to Technical standards (tech-043) crosses two domains and has no cross-domain contract yet; no row carries a guideline to Standards or to the Product Teams directly.
 
 ## Open questions
 

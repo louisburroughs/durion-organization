@@ -31,19 +31,19 @@ Promises a team that asks for it a review of its draft operating budget against 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for advice | That a team asks for budget planning advice (entry, "Starts when") | Team budget & P&L (Product Team); candidate role Team finance steward | no | always |
-| Draft operating budget | The team's draft budget, or a change to it; in the hiring journey, with the planned hire in it (specification, Background) | Team budget & P&L (Product Team) | no: a planned hire is a role, not a person. Whether a draft budget shows any member's own pay is not recorded (Open question 6) | always |
+| Request for advice | That a team asks for budget planning advice (entry, "Starts when") | Team budget & P&L (Product Team); role Team finance steward (`pt:role/team-finance-steward`) | no | always |
+| Draft operating budget | The team's draft budget, or a change to it; in the hiring journey, with the planned hire in it (specification, Background) | Team budget & P&L (Product Team) | no: a planned hire is a role, not a person. *Proposed:* Whether a draft budget shows any member's own pay is not recorded (Open question 6) | always |
 | Product results | The product's actual figures (glossary, "Product results"), as the team shares them with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has them; without them partial advice goes out (Financial Advisory 5) |
 | Revenue and cost forecast | The team's forecast, as the team shares it with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has one; not required (Financial Advisory 5) |
-| Recorded spend | The spend Payables reports against the team's budget, as the team shares it with its request (Financial Advisory 7); Financial Advisory reads no spend report directly | Team budget & P&L (Product Team), assembled by the team | no | when the team has it |
+| Recorded spend | The spend Payables reports against the team's budget, as the team shares it with its request (Financial Advisory 7); no spend report is read directly in Financial Advisory | Team budget & P&L (Product Team), assembled by the team | no | when the team has it |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Advice on fit | Whether the planned hire fits the team's operating budget (fits / does not fit), from the review against product results; without product results or a forecast, partial advice on the budget effect alone, naming the missing inputs (Financial Advisory 5) | Team budget & P&L (Product Team) | no |
-| Offer of alternatives | When it does not fit: that funding, phasing or cost alternatives are offered. The alternatives themselves come from Funding and phasing options (`bss:capability/funding-and-phasing-options`), which has no catalog entry yet | Team budget & P&L (Product Team) | no |
-| Record of the advice | Open (entry, open question 6) | Open | Open |
+| Offer of alternatives | When it does not fit: that funding, phasing or cost alternatives are offered. The alternatives themselves come from Funding and phasing options (`bss:capability/funding-and-phasing-options`; contract [`funding-and-phasing-options.md`](funding-and-phasing-options.md)) | Team budget & P&L (Product Team) | no |
+| *Proposed.* Record of the advice | Open (entry, open question 6) | Open | Open |
 
 ## Preconditions
 
@@ -74,9 +74,9 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No draft operating budget is handed over (precondition 2) | `bss.not-ready.draft-budget-missing` | No advice is given; nothing is decided for the team | Drafts the budget in Operating budget planning, then asks again |
+| *Proposed.* No draft operating budget is handed over (precondition 2) | `bss.not-ready.draft-budget-missing` | No advice is given; nothing is decided for the team | Drafts the budget in Operating budget planning, then asks again |
 | The team asks whether the hire fits the corporate personnel and budget procedures | None: not an error. The procedures say only what is decided (guarantee 11; third open register, P-19). It replaces `bss.undecided.corporate-budget-procedures-not-defined`, which retires | The advice covers the team's own agreed operating budget at full cost | Reads the advice; the team's own check decides whether the vacancy is opened |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Open | Open: entry open question 3 |
+| *Proposed.* The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Open | Open: entry open question 3 |
 
 ## Rules enforced
 
@@ -115,7 +115,7 @@ For the steward (the answer would change a stage or a specification outcome):
 Parked:
 
 4. Whether, where and for how long the advice is recorded (entry, open question 6; Records management & retention).
-5. Which teams other than Product Teams may ask (entry, open question 3), the service level (open question 7), the candidate role names (open question 9). Review before issue is decided (Financial Advisory 4; guarantee 9).
+5. Which teams other than Product Teams may ask (entry, open question 3), the service level (open question 7). Review before issue is decided (Financial Advisory 4; guarantee 9).
 6. Whether a draft operating budget shows individual members' pay. If it does, the input is personal data and this contract's column changes. Not recorded anywhere.
 7. How a planned hire is costed (entry, open question 4). *Decided 10 December 2026 (P-19):* full cost, meaning published base pay, employer taxes and benefits, for the rest of the budget period. How employer taxes and benefits are estimated for a role is not recorded (needs `mgmt-human-resources` and `mgmt-finance-investor-relations`); no source in the RAG says how far employer taxes vary by US state or Canadian province, and the states and provinces are not known (E-01, parked).
-8. Funding and phasing options has no catalog entry or contract; the hand-over to it in guarantee 4 rests on the specification alone.
+8. *Settled:* Funding and phasing options has an entry and a contract ([`funding-and-phasing-options.md`](funding-and-phasing-options.md)); the hand-over in guarantee 4 rests on them.

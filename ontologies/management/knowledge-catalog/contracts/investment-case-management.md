@@ -50,7 +50,7 @@ The context map also carries "portfolio progress" to Existing investor relations
 ## Preconditions
 
 1. The corporate themes and goals are set (`mgmt:capability/strategic-theme-setting`, guarantee 1; context map, Strategy to Product portfolio management).
-2. The product's results have come back from its Product Team (context map, Product Teams and Product portfolio management; graph, mode reason).
+2. *Proposed.* The product's results have come back from its Product Team (context map, Product Teams and Product portfolio management; graph, mode reason).
 3. Before a case is sent: the holder of the approving role has approved it (specification, "An approved investment case is sent to Capital planning"; rests on the candidate mode).
 4. Before the decision back on a funding request: the team's request has arrived and Capital planning has given its part of the answer (Confirmation 9, 10 December 2026).
 
@@ -71,13 +71,13 @@ The context map also carries "portfolio progress" to Existing investor relations
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A case is to be sent and has not been approved | `mgmt.not-ready.investment-case-not-approved` | Nothing is sent (guarantee 2) | Take the draft to approval |
-| The drafted case is declined at approval | `mgmt.declined.investment-case-not-accepted` | The draft does not stand and is not sent | Change the draft and propose it again |
-| A case is asked for and none exists for that product or Product Team | `mgmt.not-found.investment-case-not-found` | Nothing is returned as a case | Have a case prepared |
-| The product's results have not come back | `mgmt.not-ready.product-results-missing` | No case is drafted or refreshed on assumed results | Obtain the results from the Product Team. Open: what happens when a case is due meanwhile |
-| No corporate themes and goals have been set | `mgmt.not-found.themes-and-goals-not-set` | No case is drafted as following themes that do not exist | Wait, or ask that themes and goals be set (strategic theme setting contract) |
-| The venture envelope the case needs would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` (*Proposed*; replaces the undecided code for a case outside its funding envelope, fourth open register) | No investment decision is made and no venture envelope is set (The Board, C-08, 11 December 2026) | Takes it back to Capital planning first |
-| The case does not follow the corporate themes and goals | `mgmt.undecided.investment-case-not-aligned-with-themes` | Open | Stops and raises the open question |
-| The Product Team disagrees with the case about its product | `mgmt.undecided.investment-case-contested-by-team` | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The drafted case is declined at approval | `mgmt.declined.investment-case-not-accepted` | The draft does not stand and is not sent | Change the draft and propose it again |
+| *Proposed.* A case is asked for and none exists for that product or Product Team | `mgmt.not-found.investment-case-not-found` | Nothing is returned as a case | Have a case prepared |
+| *Proposed.* The product's results have not come back | `mgmt.not-ready.product-results-missing` | No case is drafted or refreshed on assumed results | Obtain the results from the Product Team. Open: what happens when a case is due meanwhile |
+| *Proposed.* No corporate themes and goals have been set | `mgmt.not-found.themes-and-goals-not-set` | No case is drafted as following themes that do not exist | Wait, or ask that themes and goals be set (strategic theme setting contract) |
+| The venture envelope the case needs would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` (replaces the undecided code for a case outside its funding envelope, fourth open register; The Board, C-08) | No investment decision is made and no venture envelope is set (The Board, C-08, 11 December 2026) | Takes it back to Capital planning first |
+| *Proposed.* The case does not follow the corporate themes and goals | `mgmt.undecided.investment-case-not-aligned-with-themes` | Open | Stops and raises the open question |
+| *Proposed.* The Product Team disagrees with the case about its product | `mgmt.undecided.investment-case-contested-by-team` | Open | Stops and raises the open question (entry, open question 3) |
 | A decision back on a funding request is to be sent and Capital planning has not given its part | `mgmt.not-ready.funding-request-capital-planning-part-missing` | No decision is sent (precondition 4) | Ask Capital planning for its part, then decide |
 
 ## Rules enforced

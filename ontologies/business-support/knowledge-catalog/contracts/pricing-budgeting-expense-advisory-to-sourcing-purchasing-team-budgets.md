@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: bss:subdomain/pricing-budgeting-expense-advisory
   to: bss:subdomain/sourcing-purchasing
-  carries: "team budgets"
+  carries: "only the budget line and amount a team shares with its request for sourcing advice; nothing automatically"
   maps:
     - ontologies/business-support/domain-models/context-map.md
 graph_nodes:
@@ -30,7 +30,7 @@ What Sourcing & purchasing advice may expect from Pricing, budgeting & expense a
 
 ## Context-map link realized
 
-Business Support context map, section 1 (`ontologies/business-support/domain-models/context-map.md`): `| Pricing, budgeting & expense advisory | Sourcing & purchasing advice | team budgets | Sourcing advice works within the team's budget |`. Both ends are in the Business Support Team, so only this map shows the link. The row is to be reworded to match bss3-034 (listed for the cartographer).
+Business Support context map, section 1 (`ontologies/business-support/domain-models/context-map.md`): `| Pricing, budgeting & expense advisory | Sourcing & purchasing advice | only the budget line and amount a team shares with its request for sourcing advice; nothing automatically | Sourcing advice works within the team's budget; nothing of a team's budget passes on its own (open register 3, bss3-034) |`. Both ends are in the Business Support Team, so only this map shows the link.
 
 At domain level the same map gives the pattern: "Financial Advisory → Procurement Advisory | Customer–supplier | Sourcing advice works within the team's budget. The team buys, and the Management Team's Payables pays."
 
@@ -44,7 +44,7 @@ The graph ties the row to a capability: `bss:capability/expense-advice` relates 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The budget line and amount the team shared | Only the budget line and amount the team shares with its request for sourcing advice; nothing else of the team's budget (bss3-034) | no. Whether a budget line can show any member's own pay is not recorded (Open question 3) | Only when the team has asked for sourcing advice and shared them with its request |
+| The budget line and amount the team shared | Only the budget line and amount the team shares with its request for sourcing advice; nothing else of the team's budget (bss3-034) | *Proposed:* no. Whether a budget line can show any member's own pay is not recorded (Open question 3) | Only when the team has asked for sourcing advice and shared them with its request |
 
 ## Required
 
@@ -58,7 +58,7 @@ Kind of interface: an **agreed message** between two Business Support domains (c
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Pricing, budgeting & expense advisory | Pass on the budget line and amount the team shared with its request | Pass on anything of the team's budget automatically or beyond what the team shared; decide what the team buys; set or change the team's budget; approve or refuse a purchase (policy `financial-advice-is-advisory`) |
+| Pricing, budgeting & expense advisory | Nothing on this link: the team carries its own budget line and amount with its request to Procurement Advisory, and nothing is passed on from Financial Advisory (Financial Advisory 7; The Board, 16 December 2026, round 6 B4) | Pass on anything of the team's budget automatically or beyond what the team shared; decide what the team buys; set or change the team's budget; approve or refuse a purchase (policy `financial-advice-is-advisory`) |
 | Sourcing & purchasing advice | Use the shared budget line and amount to shape its sourcing advice | Treat the amount as a limit it enforces on the team: the team buys, and the Management Team's Payables pays (context map, domain coupling) |
 
 ## Shared meaning
@@ -74,7 +74,7 @@ No error is raised on this link. `bss.undecided.team-budget-handover-to-sourcing
 
 ## Links
 
-- Capability contracts on each side: [`expense-advice.md`](expense-advice.md) (Financial Advisory, guarantee 10). Procurement Advisory side: [`sourcing-options-advice.md`](sourcing-options-advice.md) and [`budget-and-limit-guidance.md`](budget-and-limit-guidance.md) still cite the retired code; their change is `bss-procurement-advisory`'s.
+- Capability contracts on each side: [`expense-advice.md`](expense-advice.md) (Financial Advisory, guarantee 10). Procurement Advisory side: [`sourcing-options-advice.md`](sourcing-options-advice.md) and [`budget-and-limit-guidance.md`](budget-and-limit-guidance.md) (input "The team's budget"); both record the retired code as retired (bss3-034).
 - Specifications: [`../specifications/expense-advice.feature`](../specifications/expense-advice.feature), scenario "Only what the team shares of its budget reaches sourcing advice".
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md)
 - Decisions: Business Support domain map, Decisions from review, "Who handles finance transactions?" (the Management Team; so Payables pays); third open register, bss3-034.

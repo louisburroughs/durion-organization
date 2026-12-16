@@ -25,6 +25,7 @@ sources:
   - mgmt:catalog/specification/product-cover-arrangement
   - mgmt:catalog/contract/product-cover-arrangement
   - mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio
+  - ontologies/management/domain-models/reviews/open-register-2/ (Q-052)
 ---
 
 # Product portfolio management to Product succession & continuity, cover for a product: cross-domain contract
@@ -50,14 +51,14 @@ Source capability: `mgmt:capability/product-cover-arrangement`. On the Product T
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The cover arranged | Which people keep the product running, and from when | yes (the people who cover); where the record is held is open | When the arrangement is recorded (cover contract, guarantees 1 and 2) |
-| The return of the product to a team | That cover has ended and which team runs the product again | no | When a team takes the product back (cover contract, guarantee 5) |
+| The cover arranged | Which people keep the product running, and from when. Event `mgmt:event/product-cover-arrangement/cover-arranged` | yes (the people who cover); where the record is held is open | When the arrangement is recorded (cover contract, guarantees 1 and 2) |
+| The return of the product to a team | That cover has ended and which team runs the product again. Event `mgmt:event/product-cover-arrangement/product-returned-to-team` (open register 2, Q-052) | no | When a team takes the product back (cover contract, guarantee 5) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is required on this row | The row runs out to the team only. The report that the team cannot run its product, and the continuity plan, reach Product portfolio management on no recorded row (open question 2) | no | Open |
+| *Proposed.* Nothing is required on this row | The row runs out to the team only. The report that the team cannot run its product, and the continuity plan, reach Product portfolio management on no recorded row (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -65,8 +66,8 @@ Kind of interface: a service to the team, given as an agreed message. Arranging 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Product portfolio management | Tell the team the cover arranged and when it ends | Decide the product's succession, transfer or retirement, or rebuild the team, through this link; pass more about the people who cover than the team needs to hand the product over |
-| Product succession & continuity (Product Team) | Receive the cover arranged and hand the product to it, and receive the return of the product | Treat the cover as a decision on the product's future, or change the arrangement: it is the Management Team's |
+| Product portfolio management | Tell the team the cover arranged and when it ends | Decide the product's succession, transfer or retirement, or rebuild the team, through this link; *Proposed:* pass more about the people who cover than the team needs to hand the product over |
+| Product succession & continuity (Product Team) | Receive the cover arranged and hand the product to it; receive the return of the product, with the hand-back of what changed while it was in cover, which the cover's Continuity steward gives and the receiving team's Continuity steward acknowledges (P-38, R-13) | Treat the cover as a decision on the product's future, or change the arrangement: it is the Management Team's |
 
 Whether the team may object to a person arranged as cover is Open (open question 3).
 
@@ -74,19 +75,19 @@ Whether the team may object to a person arranged as cover is Open (open question
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Cover (for a product) | Management | Proposed there; the Management Team's to confirm |
+| *Proposed.* Cover (for a product) | Management | Proposed there; the Management Team's to confirm |
 | Product handover | Product Team | What the team does with the cover arranged |
 | Continuity plan | Product Team | |
-| Return of the product to a team | none | *Proposed* name for the end of cover (stage 6 of `mgmt:journey/product-cover-arrangement`); in no glossary |
+| *Proposed.* Return of the product to a team | Management | *Proposed* name for the end of cover (stage 6 of `mgmt:journey/product-cover-arrangement`) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The cover is asked about for a product with none recorded | `mgmt.not-found.cover-arrangement-not-found` | The team asks whether cover is being arranged |
-| No suitable person is available | `mgmt.not-found.no-person-available-for-cover` | Open |
-| A person arranged withdraws while covering | `mgmt.withdrawn.cover-person-declined` | Open: the team is told; what follows is not recorded |
-| The cover is to end and nothing defines what shows that a team can take the product back | `mgmt.undecided.product-return-readiness-not-defined` | The cover stays in place; the open question is raised |
+| *Proposed.* The cover is asked about for a product with none recorded | `mgmt.not-found.cover-arrangement-not-found` | The team asks whether cover is being arranged |
+| *Proposed.* No suitable person is available | `mgmt.not-found.no-person-available-for-cover` | Open |
+| *Proposed.* A person arranged withdraws while covering | `mgmt.withdrawn.cover-person-declined` | Open: the team is told; what follows is not recorded |
+| *Proposed.* The cover is to end and nothing defines what shows that a team can take the product back | `mgmt.undecided.product-return-readiness-not-defined` | The cover stays in place; the open question is raised |
 
 ## Links
 
@@ -100,5 +101,4 @@ Whether the team may object to a person arranged as cover is Open (open question
 1. The maps name different receiving ends (Product Teams; Product succession & continuity). Neither is chosen beyond using the subdomain the Product Team map names.
 2. No row carries the report that a team cannot run its product, or its continuity plan, into Product portfolio management.
 3. Whether the team may object to a person arranged as cover, and which facts about the people who cover the team receives.
-4. "Return of the product to a team" is in no glossary.
-5. Needs agreement from `pt-product-evolution`: this contract states the Product Team's side only as the maps state it.
+4. Needs agreement from `pt-product-evolution`: this contract states the Product Team's side only as the maps state it. `pt-product-evolution` agrees the Product Team side as stated, with the events and the hand-back added (round 6).

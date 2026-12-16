@@ -38,7 +38,7 @@ Tells the Management Team's own Responsibilities & TMLUs, after the member conce
 
 Employment & separation (Human Resources, Management Team) owns the meaning of the notice. Responsibilities & TMLUs (Team Management, Management Team) is its customer and acts on it by handing the original TMLU record to Governance (Management context map: Responsibilities & TMLUs to Governance, open register 2, mgmt2-065). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). The receiving operation is the Team Management domain's to name (`mgmt-team-management`).
+Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). Receiving operation: `mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original`.
 
 ## Exposed
 
@@ -62,7 +62,7 @@ Kind of interface: a published fact (a notice), not a request for approval. Noth
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Employment & separation | Send the notice once the member has been told | Send it before the member is told; say anything about the grounds; use it as the departure notice |
-| Responsibilities & TMLUs (Management Team) | Hand the original TMLU record to Governance; keep its copy | Ask Employment & separation for the grounds on this link; take the notice as a decision on the member's employment |
+| Responsibilities & TMLUs (Management Team) | Hand the original TMLU record to Governance; *Proposed:* keep its copy | Ask Employment & separation for the grounds on this link; take the notice as a decision on the member's employment |
 
 ## Shared meaning
 
@@ -76,7 +76,7 @@ Kind of interface: a published fact (a notice), not a request for approval. Noth
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
+| *Proposed.* The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
 
 ## Links
 
@@ -87,4 +87,4 @@ Kind of interface: a published fact (a notice), not a request for approval. Noth
 ## Open questions
 
 1. What the team is told of the decision itself, beyond the departure notice termination execution gives (termination decision contract, open question 6).
-2. The receiving operation in Team Management is not named (`mgmt-team-management`).
+2. Settled: receiving operation: `mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original`.

@@ -32,10 +32,10 @@ Promises the Business Support Team that each responsibility only one member can 
 | --- | --- | --- | --- | --- |
 | The allocation of responsibilities | Which member carries which of the team's responsibilities | Responsibilities & TMLUs (`bss:capability/responsibility-allocation`, the team's own records) | yes; held in Responsibilities & TMLUs | always |
 | The view of work that depends on a single member | Which of the team's work only one member does | Project management (Business Support work coordinator; graph, "View of work that depends on a single member") | yes | always |
-| The service levels that cover protects | Which published service levels depend on the responsibility | Service catalog & service levels, Service Management (graph relation). No context-map row (open question 1) | no | Open |
-| That a member is on long absence | That a member is, or will be, on long absence and, if known, until when; never the reason | Payroll & benefits, Management Team, where the leave is administered. No context-map row; what the team is told, by whom and when is Open (open question 1; `mgmt:catalog/contract/leave-administration`, its Open output "Notice of an absence to the member's team") | yes; the leave record stays in Payroll & benefits | when a long absence starts it |
-| The covering member's agreement | That the member who would cover agrees to cover | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a cover arrangement is recorded |
-| The approval | That the proposed cover arrangement, or the recording of a dependency without cover, is approved | Business Support TMLU record keeper (*Proposed*; open question 3) | no | always, before anything is recorded |
+| *Proposed.* The service levels that cover protects | Which published service levels depend on the responsibility | Service catalog & service levels, Service Management (graph relation). No context-map row (open question 1) | no | Open |
+| That a member is on long absence | That a member is, or will be, on long absence and, if known, until when; never the reason | Payroll & benefits, Management Team, where the leave is administered, on the context-map row "The fact of a long absence, of the return and of a non-return, from Payroll & benefits"; what the team is told beyond the fact, by whom and when is Open (open question 1; `mgmt:catalog/contract/leave-administration`, its Open output "Notice of an absence to the member's team") | yes; the leave record stays in Payroll & benefits | when a long absence starts it |
+| *Proposed.* The covering member's agreement | That the member who would cover agrees to cover | The member concerned, in person (no role in the graph stands for a member) | yes | always, before a cover arrangement is recorded |
+| *Proposed.* The approval | That the proposed cover arrangement, or the recording of a dependency without cover, is approved | Business Support TMLU record keeper (*Proposed*; open question 3) | no | always, before anything is recorded |
 
 ## Outputs
 
@@ -43,7 +43,7 @@ Promises the Business Support Team that each responsibility only one member can 
 | --- | --- | --- | --- |
 | The single-member dependencies found | Which responsibilities only one member can carry | Business Support TMLU record keeper; Business Support work coordinator | yes |
 | The cover arrangement | Which member has agreed to cover which responsibility, and whether for an absence | Responsibilities & TMLUs; Project management (Business Support work coordinator, for replanning; `bss:journey/long-absence-cover`, stage 3) | yes; held in Responsibilities & TMLUs |
-| The dependency without cover | Which responsibility has no member able to cover it; not the holder (*Proposed*) | Business Support work coordinator (Team risk reporting, `bss:journey/key-person-cover-planning`, stage 4; `bss:journey/team-risk-reporting`, stage 1); the team, for its budget check and its consensus between a staffing need and outside help (steward survey, Team Management 9) | no |
+| The dependency without cover | Which responsibility has no member able to cover it; *Proposed:* not the holder | Business Support work coordinator (Team risk reporting, `bss:journey/key-person-cover-planning`, stage 4; `bss:journey/team-risk-reporting`, stage 1); the team, for its budget check and its consensus between a staffing need and outside help (steward survey, Team Management 9) | no |
 
 ## Preconditions
 
@@ -53,10 +53,10 @@ Promises the Business Support Team that each responsibility only one member can 
 ## Guarantees
 
 1. Each responsibility found to be carried by one member only ends with a recorded cover arrangement or a record that it has no cover ("A responsibility only one member can carry gets a second member able to cover it"; "A dependency left without cover stays visible and ends no employment"; `bss:journey/key-person-cover-planning`, outcome and stage 4).
-2. No cover arrangement is recorded until the member who would cover has agreed ("No cover arrangement is recorded without the covering member's agreement"; graph mode reason, a candidate).
-3. Nothing is recorded, as a cover arrangement or as a dependency without cover, until the Business Support TMLU record keeper has approved it (first and fourth scenarios; graph mode, a candidate).
+2. *Proposed.* No cover arrangement is recorded until the member who would cover has agreed ("No cover arrangement is recorded without the covering member's agreement"; graph mode reason, a candidate).
+3. *Proposed.* Nothing is recorded, as a cover arrangement or as a dependency without cover, until the Business Support TMLU record keeper has approved it (first and fourth scenarios; graph mode, a candidate).
 4. In a long absence the team arranges cover for what only the absent member can carry; the capability administers no leave, determines no leave right and holds no reason for the absence ("In a member's long absence the team arranges cover and does not administer the leave"; domain map, Decisions from review, "Where does a team member's long absence sit?"; `mgmt:catalog/contract/leave-administration`, guarantees 4 and 5).
-5. A dependency without cover is shown to the Business Support work coordinator; recording it opens no vacancy, states no staffing need and changes no employment ("A dependency left without cover stays visible and ends no employment"; `mgmt:catalog/invariant/only-management-ends-employment`).
+5. *Proposed:* A dependency without cover is shown to the Business Support work coordinator; recording it opens no vacancy, states no staffing need and changes no employment ("A dependency left without cover stays visible and ends no employment"; `mgmt:catalog/invariant/only-management-ends-employment`).
 6. The capability holds and grants no access, emergency access included (entry, Exceptions; `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`; `bss:catalog/policy/access-follows-access-policy`). No scenario.
 7. When no present member can cover, the dependency without cover goes to the team, which makes its own budget check and then decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits; this capability makes neither decision ("When no present member can cover, the team decides after its budget check"; steward survey, Team Management 9).
 
@@ -67,13 +67,13 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team's allocation of responsibilities is not held in Responsibilities & TMLUs | `bss.not-ready.own-responsibilities-not-allocated` | No dependency is listed and nothing is recorded | Have the responsibilities allocated (Responsibility allocation), then start again |
-| A cover arrangement is to be recorded and the member who would cover has not agreed | `bss.not-ready.own-cover-member-not-agreed` | No cover arrangement is recorded; the responsibility still shows as depending on a single member (guarantee 2) | Ask the member, or propose another member |
-| The Business Support TMLU record keeper has not approved the cover arrangement, or the recording of a dependency without cover | `bss.not-ready.own-cover-not-approved` | Nothing is recorded (guarantee 3) | Put the proposal to the Business Support TMLU record keeper |
+| *Proposed.* A cover arrangement is to be recorded and the member who would cover has not agreed | `bss.not-ready.own-cover-member-not-agreed` | No cover arrangement is recorded; the responsibility still shows as depending on a single member (guarantee 2) | Ask the member, or propose another member |
+| *Proposed.* The Business Support TMLU record keeper has not approved the cover arrangement, or the recording of a dependency without cover | `bss.not-ready.own-cover-not-approved` | Nothing is recorded (guarantee 3) | Put the proposal to the Business Support TMLU record keeper |
 | The capability is asked to administer or explain the leave, or to settle anything of the employment side | `bss.not-permitted.employment-side-not-handled-in-team` (exists) | Nothing of the leave or the employment is changed or disclosed (guarantee 4) | Payroll & benefits for a leave; Employment & separation for a departure (Management Team) |
-| Cover is asked for an absence, and no source says whether it is a long absence | `bss.undecided.own-long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (open question 4) |
-| The team is to learn of a long absence and no source says how or what it is told | `bss.undecided.departure-or-absence-notice-to-team` (exists) | Open; no reason for an absence is taken in | Stop and raise the open question (open question 1) |
-| It must be known whether arranging cover in a long absence is this capability's or Member departure handover's | `bss.undecided.own-cover-and-departure-handover-split` | Open; nothing is recorded twice on the caller's assumption | Stop and raise the open question (open question 2) |
-| Cover is to end because the absent member returns | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 7) |
+| *Proposed.* Cover is asked for an absence, and no source says whether it is a long absence | `bss.undecided.own-long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (open question 4) |
+| *Proposed.* The team is to learn of a long absence and no source says how or what it is told | `bss.undecided.departure-or-absence-notice-to-team` (exists) | Open; no reason for an absence is taken in | Stop and raise the open question (open question 1) |
+| *Proposed.* It must be known whether arranging cover in a long absence is this capability's or Member departure handover's | `bss.undecided.own-cover-and-departure-handover-split` | Open; nothing is recorded twice on the caller's assumption | Stop and raise the open question (open question 2) |
+| *Proposed.* Cover is to end because the absent member returns | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 7) |
 
 ## Rules enforced
 
@@ -103,11 +103,11 @@ Not reported: `parallel_with` the other teams' capabilities of stage 3 (`pt:capa
 - Rules: [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md); [`emergency-access-not-held-in-identity-access-management`](../policies/emergency-access-not-held-in-identity-access-management.md); [`access-follows-access-policy`](../policies/access-follows-access-policy.md)
 - Decisions: Business Support domain map, Decisions from review: "Who holds the company-wide view of key-person dependency?"; "Where does a team member's long absence sit?".
 - Capability contracts beside it: [`member-departure-handover.md`](member-departure-handover.md), [`responsibility-allocation.md`](responsibility-allocation.md); the Management Team's [`leave-administration.md`](../../../management/knowledge-catalog/contracts/leave-administration.md); the Technical Team's [`responsibility-cover-planning.md`](../../../technical/knowledge-catalog/contracts/responsibility-cover-planning.md) for the same stage.
-- Cross-domain contracts it relies on: none exists, and none was written: no context-map row carries the notice of a long absence, the service levels that cover protects, or the view of single-member work (open question 1).
+- Cross-domain contracts it relies on: none exists, and none was written. The fact of a long absence comes from Payroll & benefits on its own context-map row; whether a cross-domain contract realizes that row is Open. No context-map row carries the service levels that cover protects, or the view of single-member work (open question 1).
 
 ## Open questions
 
-1. No context-map row links Responsibilities & TMLUs (Business Support Team) with Payroll & benefits (notice of a long absence), with Service catalog & service levels, or with Project management. Those rows of the tables above rest on the graph and the journeys only. What the notice holds is the Management Team's to decide; "never the reason" is this contract's own input wording.
+1. No context-map row links Responsibilities & TMLUs (Business Support Team) with Service catalog & service levels or with Project management; the fact of a long absence comes from Payroll & benefits on its own row. Those rows of the tables above rest on the graph and the journeys only. What the notice holds is the Management Team's to decide; "never the reason" is this contract's own input wording.
 2. Where this capability ends and Member departure handover starts in a long absence (entry, open question 2). The two contracts' guarantees overlap: handover guarantee 4 ("the member's responsibilities are covered by remaining members for the absence") and guarantee 4 here.
 3. What the record keeper's approval covers beyond the covering member's agreement, on what grounds it may be withheld, and whether it is wanted at all.
 4. What counts as a long absence.

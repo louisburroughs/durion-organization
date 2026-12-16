@@ -19,8 +19,8 @@ Promises that People-practice training & materials holds an up-to-date view of h
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Provider engagement | That a programme has been adopted and bought from the provider, and a review falls due | `bss:journey/external-training-programme-adoption`, stage 6 | no | always |
-| Provider's results | What the programme produced for the teams that used it; what counts as a result is Open | Open: no source defines it | no | always |
-| Measures and collection rule | The measures a summary is made within and the rule results are collected by | Open: no source defines them | no | always |
+| *Proposed.* Provider's results | What the programme produced for the teams that used it; what counts as a result is Open | Open: no source defines it | no | always |
+| *Proposed.* Measures and collection rule | The measures a summary is made within and the rule results are collected by | Open: no source defines them | no | always |
 
 ## Outputs
 
@@ -28,7 +28,7 @@ Promises that People-practice training & materials holds an up-to-date view of h
 | --- | --- | --- | --- |
 | Provider results | The results collected for a training provider | People-practice training & materials (kept there) | no |
 | Provider performance summary | A summary of the provider's results within the set measures, per provider and naming no participant | `bss:role/people-practice-trainer`; Vendor management advice, on request | no |
-| Notice that no provider results are held | That nothing has been collected for the provider | Whoever asked | no |
+| *Proposed.* Notice that no provider results are held | That nothing has been collected for the provider | Whoever asked | no |
 
 ## Preconditions
 
@@ -42,18 +42,16 @@ Promises that People-practice training & materials holds an up-to-date view of h
 2. A summary is available without waiting for a person's review; the people-practice trainer reviews the summaries periodically, not each case (scenario "Summaries are reviewed periodically, not case by case").
 3. The review adopts, renews, ends and chooses nothing; the people-practice trainer decides (scenario "The review informs renewal or exit and the trainer decides").
 4. A summary the periodic review finds wrong is corrected, and recommendations made from it are revisited (scenario "A summary found wrong at review is corrected and its recommendations revisited"; People Enablement 8).
-5. Where no provider results are held, that is said and nothing is put in their place (scenario "No results are held for a provider").
+5. *Proposed.* Where no provider results are held, that is said and nothing is put in their place (scenario "No results are held for a provider").
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Results are offered for a provider whose programme has not been adopted and bought | Needs a code: proposed `bss.not-ready.training-provider-not-engaged` | Nothing is collected or summarised | Offers results once the programme is bought |
-| A summary is asked for and none is held for the provider | Needs a code: proposed `bss.not-found.no-provider-results-held` | The caller is told none are held | Decides without results, and says so |
-| The review is asked to adopt, renew or end an arrangement, or to choose a provider | Needs a code: proposed `bss.declined.provider-review-does-not-decide` | Nothing changes for the provider; the summary stays available | The people-practice trainer decides |
-| Results are to be collected or summarised and no measure or collection rule is defined | Needs a code: proposed `bss.undecided.provider-performance-measures` | Nothing is summarised by an assumed measure | Stops and raises the open question |
-
-The four codes are listed for the error vocabulary in the notes file for this run; until they are defined the tool design refers to them by these names.
+| Results are offered for a provider whose programme has not been adopted and bought | `bss.not-ready.training-provider-not-engaged` | Nothing is collected or summarised | Offers results once the programme is bought |
+| *Proposed.* A summary is asked for and none is held for the provider | `bss.not-found.no-provider-results-held` | The caller is told none are held | Decides without results, and says so |
+| The review is asked to adopt, renew or end an arrangement, or to choose a provider | `bss.declined.provider-review-does-not-decide` | Nothing changes for the provider; the summary stays available | The people-practice trainer decides |
+| *Proposed.* Results are to be collected or summarised and no measure or collection rule is defined | `bss.undecided.provider-performance-measures` | Nothing is summarised by an assumed measure | Stops and raises the open question |
 
 ## Rules enforced
 

@@ -33,8 +33,8 @@ Promises every team one published service catalog in which each listed service, 
 | --- | --- | --- | --- | --- |
 | The change to the service | That a service is added, changed or withdrawn, or that its service agreement is agreed or withdrawn | The providing domain; for the service agreements, Shared services management (Management Team; graph, "agreement of the service agreements behind the catalog"); for a Technical Team service, the Technical Team as a party, through Packaging & dissemination (`tech:capability/technical-service-offering`, the single contact point; Shared Operations 10; bss2-056) | no | always |
 | The request route | How a team asks for the service | Service catalog & service levels (Service request coordinator, `bss:role/service-request-coordinator`: "Request routes for each listed service") | no | always |
-| Usage evidence | Which services teams find and use | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`) | no | Open: the graph names the contribution, no source says when it is needed |
-| The service level for the service | What teams can expect of the service | Service catalog & service levels (Service level definition) | no | Open |
+| *Proposed.* Usage evidence | Which services teams find and use | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`) | no | Open: the graph names the contribution, no source says when it is needed |
+| *Proposed.* The service level for the service | What teams can expect of the service | Service catalog & service levels (Service level definition) | no | Open |
 | The approval of the catalog change | That the Service catalog owner has approved a drafted catalog change | Service catalog owner (`bss:role/service-catalog-owner`) | no | before the change is published |
 
 ## Outputs
@@ -54,7 +54,7 @@ Promises every team one published service catalog in which each listed service, 
 ## Guarantees
 
 1. There is one service catalog for every team, and the change is made in it, not in a list of its own ("A listing is brought up to date once the change is approved"; graph description, "the single list"; context map, section 2).
-2. No catalog change is published until the Service catalog owner has approved it; until then every team finds the catalog as it was last published ("A catalog change that is not approved is not published"; graph, mode).
+2. *Proposed.* No catalog change is published until the Service catalog owner has approved it; until then every team finds the catalog as it was last published ("A catalog change that is not approved is not published"; graph, mode).
 3. A published listing says what the service is and how to request it, in terms a team can use without adopting Business Support's internal model ("A listing is brought up to date once the change is approved"; domain map; context map, design principle 1).
 4. The service catalog lists the service only: it never holds, publishes or versions the people-practice materials, and a new release of the materials with the service unchanged leaves the listing as it is ("The catalog lists the service and does not hold the materials"; People Enablement 5).
 5. A listing never makes a service a condition or an approval gate: a team needs nobody's approval to use what the listing says ("Finding a listed service needs no approval and carries no charge"; context map, design principle 2 and section 4).
@@ -68,10 +68,10 @@ Promises every team one published service catalog in which each listed service, 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A listing is to be published and how the service is requested is not known | `bss.not-ready.request-route-missing` | No listing is published without how to request the service (guarantee 3) | Have the request route supplied (Service request coordinator), then ask again |
-| A catalog change is read or relied on as published and the Service catalog owner has not approved it | `bss.not-ready.catalog-change-not-approved` | The catalog stays as last published (guarantee 2) | Take the catalog change to the Service catalog owner's approval |
-| The Service catalog owner declines a drafted catalog change | `bss.declined.catalog-change-not-accepted` | The draft does not stand; the catalog stays as last published. Open: what happens beyond that | Change the draft and propose it again |
+| *Proposed.* A catalog change is read or relied on as published and the Service catalog owner has not approved it | `bss.not-ready.catalog-change-not-approved` | The catalog stays as last published (guarantee 2) | Take the catalog change to the Service catalog owner's approval |
+| *Proposed.* The Service catalog owner declines a drafted catalog change | `bss.declined.catalog-change-not-accepted` | The draft does not stand; the catalog stays as last published. Open: what happens beyond that | Change the draft and propose it again |
 | A catalog change would state a charge to a team for a service | `bss.declined.no-charge-for-services` | No listing states a charge (guarantee 6) | Nothing; teams are not charged for Business Support's services |
-| Teams are to be told that the catalog changed | `bss.undecided.catalog-change-announcement` | The change is published; nothing is promised about a notice | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Teams are to be told that the catalog changed | `bss.undecided.catalog-change-announcement` | The change is published; nothing is promised about a notice | Stops and raises the open question (entry, open question 4) |
 | A team looks for a service the catalog does not list | `bss.not-found.service-not-listed` | Nothing is implied about whether Business Support can help | Ask Business Support anyway; an unlisted request has its own journey (`bss:journey/unlisted-request-handling`), outside this contract |
 
 A new release of the people-practice materials is not an error here: it does not reach this capability (guarantee 4).
@@ -84,7 +84,17 @@ A new release of the people-practice materials is not an error here: it does not
 
 ## Related capabilities
 
-The edges `requires` Hiring and interviewing training and materials (`bss:capability/hiring-and-interviewing-training`), `requires` Onboarding and feedback training and materials (`bss:capability/onboarding-and-feedback-materials`), and Screening criteria definition (`bss:capability/screening-criteria-definition`) `precedes` this capability are to be removed (People Enablement 5; listed in the People Enablement pass 1 notes). No other typed edge is reported here.
+The typed edges as the graph records them (`ontologies/business-support/knowledge-graph/graph.yaml`); each "Why" is the edge's `note`, with its `basis`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Service level performance reporting (`bss:capability/service-level-performance-reporting`) | precedes | Service catalog publication | Stage 1 comes before stage 2; no precondition of Service catalog publication rests on a report (journey-map.md, stages 1 and 2) |
+| Analytics data use guidance (`bss:capability/analytics-data-use-guidance`) | precedes | Service catalog publication | Stage 3 before stage 4; order only (journey-map.md, `bss:journey/analytics-method-lifecycle`) |
+| Marketing method library (`bss:capability/marketing-method-library`) | precedes | Service catalog publication | The reviewed offer is reflected in the service catalog at stage 4; not requires or triggers, as no context-map row carries the review outcome (journey-map.md; `bss:catalog/contract/marketing-method-library`) |
+| Service level definition (`bss:capability/service-level-definition`) | parallel_with | Service catalog publication | Both are named in stage 4 and service levels are published with the service catalog; no source orders them within the stage (journey-map.md; glossary "Service level"; `bss:catalog/contract/service-level-definition`) |
+| Service catalog publication | precedes | Service standards alignment (`mgmt:capability/service-standards-alignment`) | Stage 3 then stage 5 (journey order; whether the check needs the described service is open) (journey-map.md) |
+
+The three edges to and from the People Enablement capabilities that People Enablement 5 removed are no longer in the graph.
 
 ## Links
 

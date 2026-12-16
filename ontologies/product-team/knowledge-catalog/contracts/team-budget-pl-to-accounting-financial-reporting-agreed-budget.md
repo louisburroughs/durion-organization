@@ -40,7 +40,7 @@ Team budget & P&L (Product Team, Finance) owns the meaning of what is exposed: t
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The agreed budget | The operating budget, or an agreed change to it, as the team recorded it after its consensus (Finance 8). Event `pt:event/operating-budget-planning/agreed-budget-handed-over`, emitted by `pt:operation/operating-budget-planning/hand-over-agreed-budget` | no | Once the team has agreed it by consensus and the record is approved as matching that agreement |
+| The agreed budget | The operating budget, or an agreed change to it, as the team recorded it after its consensus (Finance 8). Event `pt:event/operating-budget-planning/agreed-budget-handed-over`, emitted by `pt:operation/operating-budget-planning/hand-over-agreed-budget` | no | Once the team has agreed it by consensus *Proposed:* and the record is approved as matching that agreement |
 
 ## Required
 
@@ -68,7 +68,7 @@ This is an **agreed message**: the team hands over what it agreed, and the books
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The team has no agreed operating budget to hand over | `pt.not-ready.operating-budget-missing` | Nothing: nothing is handed over |
+| *Proposed.* The team has no agreed operating budget to hand over | `pt.not-ready.operating-budget-missing` | Nothing: nothing is handed over |
 
 ## Links
 
@@ -79,5 +79,5 @@ This is an **agreed message**: the team hands over what it agreed, and the books
 
 ## Open questions
 
-1. The Management side's operation that consumes the event is not designed (needs `mgmt-finance-investor-relations`).
+1. *Settled:* `mgmt:operation/team-and-consolidated-bookkeeping/record-agreed-budget` consumes the event under this contract.
 2. Whether the books acknowledge that the budget was registered has no row: both maps show the link one-way.

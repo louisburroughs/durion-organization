@@ -23,7 +23,8 @@ sources:
   - mgmt:catalog/capability/payment-dispute-handling
   - mgmt:catalog/contract/payment-dispute-handling
   - mgmt:catalog/contract/lawsuit-and-claim-intake
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - mgmt:catalog/contract/escalated-chargeback-takeover
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles, accepted in approval rounds 3 and 4a)
 ---
 
 # Chargebacks the billing provider hands back: cross-domain contract
@@ -42,7 +43,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Revenue collection & billing operations subdomain, Finance & Investor Relations domain, Management Team. It owns the meaning of the chargeback and its evidence as handled to the hand-back. Disputes & claims (Risk & Compliance domain) is its customer on this link and owns the claim from then on. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/payment-dispute-handling`. Receiving capability: `mgmt:capability/escalated-chargeback-takeover` (Disputes & claims; per `mgmt:journey/escalated-chargeback` and `mgmt:journey/card-chargeback`). Open: `mgmt:catalog/contract/lawsuit-and-claim-intake` also lists a handed-back chargeback among the claims it takes in (open question 1).
+Source capability: `mgmt:capability/payment-dispute-handling`. Receiving capability: `mgmt:capability/escalated-chargeback-takeover` (Disputes & claims; per `mgmt:journey/escalated-chargeback` and `mgmt:journey/card-chargeback`).
 
 ## Exposed
 
@@ -57,7 +58,7 @@ A chargeback the billing provider has not handed back is never exposed on this l
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing from Disputes & claims | The row runs one way | no | Open: whether Disputes & claims acknowledges the hand-over, or tells Revenue collection & billing operations the outcome for the books, is not carried by any row (open question 2) |
+| Nothing from Disputes & claims | The row runs one way | no | *Proposed:* Open: whether Disputes & claims acknowledges the hand-over, or tells Revenue collection & billing operations the outcome for the books, is not carried by any row (open question 2) |
 
 ## Permitted interactions
 
@@ -67,7 +68,7 @@ Kind of interface: an agreed message between two domains of one team.
 | --- | --- | --- |
 | Revenue collection & billing operations | Hand over a chargeback the billing provider has handed back, with its evidence | Hand over a chargeback the provider has not handed back (Decisions from review) |
 | Revenue collection & billing operations | Keep handling a chargeback as routine until it is handed back | Go on handling it as routine once handed back; it is a legal claim (Decisions from review) |
-| Disputes & claims | Take the claim and its evidence and handle it | Change the record of the chargeback as handled before the hand-back; its meaning is owned in Revenue collection & billing operations. Open: how more evidence is asked for (open question 3) |
+| Disputes & claims | Take the claim and its evidence and handle it | Change the record of the chargeback as handled before the hand-back; its meaning is owned in Revenue collection & billing operations. *Proposed:* Open: how more evidence is asked for (open question 3) |
 
 ## Shared meaning
 
@@ -83,8 +84,9 @@ Kind of interface: an agreed message between two domains of one team.
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A chargeback is brought as a claim and the billing provider has not handed it back | `mgmt.declined.chargeback-not-handed-back` | Disputes & claims does not take it in; it stays in Revenue collection & billing operations |
-| A chargeback asked about on this link does not exist | `mgmt.not-found.payment-dispute-not-found` (*new*) | Disputes & claims checks what it was given |
-| It must be settled what customer data the hand-over may carry | `mgmt.undecided.customer-data-in-chargeback-handover` (*new*) | Stop and raise the open question (open question 4) |
+| A handed-back chargeback arrives without the evidence gathered | `mgmt.not-ready.chargeback-handover-without-evidence` | Sends the evidence gathered |
+| *Proposed.* A chargeback asked about on this link does not exist | `mgmt.not-found.payment-dispute-not-found` (*new*) | Disputes & claims checks what it was given |
+| *Proposed.* It must be settled what customer data the hand-over may carry | `mgmt.undecided.customer-data-in-chargeback-handover` (*new*) | Stop and raise the open question (open question 4) |
 
 ## Links
 
@@ -95,7 +97,7 @@ Kind of interface: an agreed message between two domains of one team.
 
 ## Open questions
 
-1. Which Disputes & claims capability takes the hand-over in: Escalated chargeback takeover (journeys) or Lawsuit and claim intake (its contract's inputs). Risk & Compliance's to settle.
+1. Settled: Escalated chargeback takeover takes it in and records the claim through Lawsuit and claim intake (steward survey, Product Team, Go-to-Market 17).
 2. Nothing carries anything back: an acknowledgement, a request for more evidence, or the claim's outcome for the books (`mgmt:journey/escalated-chargeback`, stage 5, records the outcome in the books through Team and consolidated bookkeeping).
 3. How Disputes & claims asks for more evidence, and whether it may ask the Product Team directly.
 4. What customer data the hand-over may carry, and which security, privacy and retention requirements bind it once it is in Disputes & claims; Business Support's policy for billing data does not record it.

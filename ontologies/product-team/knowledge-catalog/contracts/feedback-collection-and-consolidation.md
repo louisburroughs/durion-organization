@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-140)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-023, pt3-024)
   - ontologies/management/domain-models/reviews/open-register-4/README.md (pt4-024)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-26)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-054)
 ---
 
 # Feedback collection and consolidation: capability contract
@@ -31,17 +33,17 @@ Promises Customer need synthesis and the roles that pass feedback on that questi
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Questions and complaints | What customers asked and complained of in support cases | Customer support; Support specialist (context map, section 1, "questions & complaints"; same domain) | Open: yes where a customer contact or a person is named (open question 3); held in Customer support | when there are any |
-| Renewal and expansion signals | What customers say at renewal, in account reviews and about expansion | Customer success & accounts; Customer success partner (context map, section 1, "renewal & expansion signals"; same domain) | Open, as above; held in Customer success & accounts | when there are any |
-| The reasons for leaving | What a departing customer said in the exit conversation | Customer success & accounts (Customer off-boarding, guarantee 7; same domain) | Open, as above | when the customer gave them |
-| The cause of an at-risk account | Why an account was at risk, passed as a customer signal | Customer success & accounts (*Recovering an at-risk account*, stage 5; same domain) | Open, as above | when there is one |
-| Feedback straight from customers | What a customer tells the team outside support and accounts | External party: customers. Open: no context-map row (open question 2) | Open, as above | Open |
+| Questions and complaints | What customers asked and complained of in support cases | Customer support; Support specialist (context map, section 1, "questions & complaints"; same domain) | *Proposed:* Open: yes where a customer contact or a person is named (open question 3); held in Customer support | when there are any |
+| Renewal and expansion signals | What customers say at renewal, in account reviews and about expansion | Customer success & accounts; Customer success partner (context map, section 1, "renewal & expansion signals"; same domain) | *Proposed:* Open, as above; held in Customer success & accounts | when there are any |
+| The reasons for leaving | What a departing customer said in the exit conversation | Customer success & accounts (Customer off-boarding, guarantee 7; same domain) | *Proposed:* Open, as above | when the customer gave them |
+| The cause of an at-risk account | Why an account was at risk, passed as a customer signal | Customer success & accounts (*Recovering an at-risk account*, stage 5; same domain) | *Proposed:* Open, as above | when there is one |
+| *Proposed.* Feedback straight from customers | What a customer tells the team outside support and accounts | External party: customers. Open: no context-map row (open question 2) | Open, as above | Open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The body of feedback | Each customer problem raised, held once, with the sources it came from | Customer feedback & discovery (held there; Customer need synthesis, same subdomain); Customer insight steward | Open (open question 3) |
+| The body of feedback | Each customer problem raised, held once, with the sources it came from | Customer feedback & discovery (held there; Customer need synthesis, same subdomain); Customer insight steward | *Proposed:* Open (open question 3) |
 | Feedback evidence on a delivered improvement | What the body of feedback holds about one improvement under review, aggregated and anonymised (*Proposed* name; open register 3, pt3-024; open register 4, pt4-024) | Product roadmap & improvement, for Improvement outcome review only, on [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) | no, unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use |
 
 Not an output: the body of feedback for the roadmap. Consolidated feedback reaches Product roadmap & improvement only through stated needs, from Customer need synthesis, on the row "feedback & needs" ([`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md)); the body of feedback stays in Customer feedback & discovery (open register 2, Q-140, confirmed by The Board on 10 December 2026).
@@ -53,12 +55,12 @@ Not an output: the body of feedback for the roadmap. Consolidated feedback reach
 
 ## Guarantees
 
-1. Each item that reaches Customer feedback & discovery becomes part of one body of feedback, with where it came from kept ("Questions, complaints and signals from support and accounts become one body of feedback"; graph description; keeping the source is *Proposed*).
-2. A customer problem that arrives from more than one source is held once, with every source it came from ("The same feedback from several sources is held once"; graph mode reason, "deduplicating and merging").
+1. *Proposed.* Each item that reaches Customer feedback & discovery becomes part of one body of feedback, with where it came from kept ("Questions, complaints and signals from support and accounts become one body of feedback"; graph description; keeping the source is *Proposed*).
+2. *Proposed.* A customer problem that arrives from more than one source is held once, with every source it came from ("The same feedback from several sources is held once"; graph mode reason, "deduplicating and merging").
 3. The reasons a departing customer gives, once Customer off-boarding has passed them on, are part of the body of feedback and available to Customer need synthesis ("The reasons a departing customer gives join the body of feedback"; `pt:catalog/contract/customer-off-boarding`, guarantee 7).
-4. Consolidation does not wait for a person to approve each item ("Feedback is consolidated without waiting for a person"; rests on the candidate mode). Whether a role reviews afterwards is Open (open question 1).
+4. *Proposed.* Consolidation does not wait for a person to approve each item ("Feedback is consolidated without waiting for a person"; rests on the candidate mode). Whether a role reviews afterwards is Open (open question 1).
 5. The body of feedback is never given as a stated need or as a decision on the roadmap; stating needs is Customer need synthesis and the roadmap is the team's consensus ("Consolidated feedback is not a stated need and decides nothing on the roadmap"; `pt:catalog/invariant/consensus-not-voting`).
-6. Feedback evidence on an improvement goes only to Improvement outcome review, only for the one improvement under review, aggregated and anonymised; it names no person unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use, and it is evidence, not a stated need or a decision ("Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024, the Q-140 fallback; open register 4, pt4-024). "Aggregated" means that each figure the evidence reports draws on at least a minimum number of customers and on at least a minimum number of people, and a figure below either minimum is left out (open register 5, P-26, option A; both minimums are not yet set: for The Board to set, on advice from Data Management & Security; needs evidence: whether US federal or state privacy law, then Canada's, sets a threshold) (scenario "A figure below either minimum is left out of the feedback evidence").
+6. Feedback evidence on an improvement goes only to Improvement outcome review, only for the one improvement under review, aggregated and anonymised; it names no person unless the privacy check (`bss:capability/data-protection-impact-checks`) has been done for that use, and it is evidence, not a stated need or a decision ("Feedback evidence on an improvement under review is aggregated and names no person"; open register 3, pt3-024, the Q-140 fallback; open register 4, pt4-024). *Proposed:* "Aggregated" means that each figure the evidence reports draws on at least a minimum number of customers and on at least a minimum number of people, and a figure below either minimum is left out (open register 5, P-26, option A; both minimums are not yet set: for The Board to set, on advice from Data Management & Security; needs evidence: whether US federal or state privacy law, then Canada's, sets a threshold) (scenario "A figure below either minimum is left out of the feedback evidence").
 
 It promises nothing about how long feedback is kept, whether it may name a person, or what is done with a support matter it reveals (open questions 3 to 5).
 
@@ -68,11 +70,11 @@ It promises nothing about how long feedback is kept, whether it may name a perso
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The body of feedback is looked for, for a problem, a source or a period, and nothing is held | `pt.not-found.consolidated-feedback-not-found` | Nothing is returned as feedback | Checks whether the feedback reached Customer feedback & discovery from its source |
+| *Proposed.* The body of feedback is looked for, for a problem, a source or a period, and nothing is held | `pt.not-found.consolidated-feedback-not-found` | Nothing is returned as feedback | Checks whether the feedback reached Customer feedback & discovery from its source |
 | Consolidated feedback is asked for as a stated need for the roadmap | `pt.declined.feedback-is-not-a-stated-need` | It is not given as a need (guarantee 5) | Takes it to Customer need synthesis |
 | Consolidated feedback is asked for as a decision on the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 5) | Takes it to the team's consensus decision on the roadmap |
-| Feedback arrives from a source no context-map row or recorded hand-over carries (for example straight from a customer) | `pt.undecided.feedback-source-not-agreed` | Open: the item is not consolidated on an assumed link | Stops and raises the open question (open question 2) |
-| It must be known whether an item may be held with a person named in it, how long it is kept, or what follows when a customer asks that it not be used | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is added to the body of feedback on an assumed rule | Stops and raises the open question (open questions 3 and 4) |
+| *Proposed.* Feedback arrives from a source no context-map row or recorded hand-over carries (for example straight from a customer) | `pt.undecided.feedback-source-not-agreed` | Open: the item is not consolidated on an assumed link | Stops and raises the open question (open question 2) |
+| *Proposed.* It must be known whether an item may be held with a person named in it, how long it is kept, or what follows when a customer asks that it not be used | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is added to the body of feedback on an assumed rule | Stops and raises the open question (open questions 3 and 4) |
 
 ## Rules enforced
 

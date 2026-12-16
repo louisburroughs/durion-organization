@@ -46,7 +46,7 @@ Both subdomains are in the Management Team, so the row appears in the Management
 
 Talent acquisition (Human Resources, Management Team) owns the meaning of the hire approval, the decline and the withdrawal notice. Membership & hiring (Team Management, Management Team) is its customer and owns what the team does next. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving operation (mgmt4-054): `mgmt:operation/team-hiring-within-procedures/hand-over-selected-member` in `mgmt:capability/team-hiring-within-procedures`; its three `consumes` entries are Team Management's to add.
+Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving operation (mgmt4-054): `mgmt:operation/team-hiring-within-procedures/hand-over-selected-member` in `mgmt:capability/team-hiring-within-procedures`; its three `consumes` entries are written.
 
 ## Exposed
 
@@ -69,7 +69,7 @@ Kind of interface: a service (the outcome of taking on the person the team selec
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Talent acquisition | Tell the team that the hire is approved, declined on a named published condition, or that the person withdrew | Pass the findings of a check, the reason for a withdrawal or any other fact about the person; put another candidate in the person's place; tell the team what to do next |
-| Membership & hiring (Management Team) | Decide in the team, by consensus, whether to reopen selection or close the vacancy | Treat the message as part of that decision's grounds beyond the fact it carries |
+| *Proposed.* Membership & hiring (Management Team) | Decide in the team, by consensus, whether to reopen selection or close the vacancy | Treat the message as part of that decision's grounds beyond the fact it carries |
 
 ## Shared meaning
 
@@ -96,5 +96,4 @@ Kind of interface: a service (the outcome of taking on the person the team selec
 ## Open questions
 
 1. What the team is told beyond the condition when a hire is declined (background-check entry, open question 9).
-2. A `triggers` edge `mgmt:capability/new-hire-intake` → `mgmt:capability/team-hiring-within-procedures` is drawn only if the steward also adds the Business Support and Technical ones (mgmt4-054).
-3. The event entries in `new-hire-intake.yaml` name one counterpart each; the same three ids are emitted once per receiving team's contract (mgmt3-050 (a): ids never change).
+2. The event entries in `new-hire-intake.yaml` name one counterpart each; the same three ids are emitted once per receiving team's contract (mgmt3-050 (a): ids never change).

@@ -23,7 +23,7 @@ sources:
 
 # Customer experience design: capability contract
 
-Promises the team that a customer experience design and improvement plan stand as the team's only once agreed by consensus, that an agreed design is available to the subdomains that deliver it, and that an interface change is aligned with it on the record. Written for `pt:journey/design-system-upkeep`, stage 4, and covering the design itself (`pt:journey/customer-experience-design`, stages 2 and 3). Sits in **Customer success & accounts** (`pt:subdomain/customer-success-accounts`). Draft of a candidate capability; roles are candidates, and "the alignment" is a *Proposed* name.
+Promises the team that a customer experience design and improvement plan stand as the team's only once agreed by consensus, that an agreed design is available to the subdomains that deliver it, and that an interface change is aligned with it on the record. Written for `pt:journey/design-system-upkeep`, stage 4, and covering the design itself (`pt:journey/customer-experience-design`, stages 2 and 3). Sits in **Customer success & accounts** (`pt:subdomain/customer-success-accounts`). The name "the alignment" is *Proposed*.
 
 ## Inputs
 
@@ -55,8 +55,8 @@ Promises the team that a customer experience design and improvement plan stand a
 3. An agreed design and plan are available to Customer support, Customer onboarding & education and Customer success & accounts (scenario "An agreed design is carried into support, onboarding and success").
 4. An alignment of an interface change is recorded by the Customer success partner and the Product designer, with any differences found (scenario "An interface change is aligned with the agreed customer experience").
 5. It never designs or changes the product's interface or design system; that sits in Product design & UX (same scenario; policy statement 1).
-6. No AI agent records a design as agreed, or records an alignment, with no person present (graph mode and reason). No scenario.
-7. A clash between an interface change and the agreed customer experience design is settled by the team's consensus; the difference stays recorded until then ("A clash with the agreed customer experience is settled by the team's consensus"; steward survey, Product Development 13).
+6. *Proposed.* No AI agent records a design as agreed, or records an alignment, with no person present (graph mode and reason). No scenario.
+7. A clash between an interface change and the agreed customer experience design is settled by the team's consensus; *Proposed:* the difference stays recorded until then ("A clash with the agreed customer experience is settled by the team's consensus"; steward survey, Product Development 13).
 8. With no agreed customer experience design the alignment is recorded as not applicable, and nothing is held back on that account ("With no agreed customer experience design the alignment is not applicable"; Product Development 13).
 
 It promises nothing about what a team's consensus on a clash decides, or whether rollout waits meanwhile (open question 1).
@@ -65,10 +65,10 @@ It promises nothing about what a team's consensus on a clash decides, or whether
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A customer experience design is looked for, revised or recorded and none exists | `pt.not-found.customer-experience-design-not-found` | Nothing changes | Have a design drafted |
+| *Proposed.* A customer experience design is looked for, revised or recorded and none exists | `pt.not-found.customer-experience-design-not-found` | Nothing changes | Have a design drafted |
 | A design or plan is to be recorded as agreed, or carried, and the team has not agreed it by consensus | `pt.not-ready.customer-experience-design-not-agreed` | It is not the team's design and is not carried (guarantee 2) | Bring it to the team's consensus decision |
 | A vote or tie-breaker is proposed to settle the design | `pt.declined.vote-or-tie-breaker` | The design is not agreed | Return to seeking consensus |
-| The interface change to align is not found | `pt.not-found.design-not-found` | Nothing is aligned | Check which change is meant (Product design system upkeep) |
+| *Proposed.* The interface change to align is not found | `pt.not-found.design-not-found` | Nothing is aligned | Check which change is meant (Product design system upkeep) |
 
 ## Rules enforced
 
@@ -93,7 +93,7 @@ Edges within `pt:journey/design-system-upkeep` (and, for consensus, `pt:journey/
 - Capability entry: [`../capabilities/customer-experience-design.md`](../capabilities/customer-experience-design.md)
 - Specification: [`../specifications/customer-experience-design.feature`](../specifications/customer-experience-design.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../policies/team-designs-its-own-product.md`](../policies/team-designs-its-own-product.md)
-- Decisions: Product Team domain map, Decisions from review, "Who covers design and user experience?"
+- Decisions: Product Team domain map, Decisions from review, "Who covers design and user experience?"; steward survey, Product Development 13.
 - Cross-domain contracts it relies on: none written; no context-map row joins Customer success & accounts and Product design & UX
 
 ## Open questions

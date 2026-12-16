@@ -18,7 +18,7 @@ Promises a team that asks for it support in identifying the needs its members' T
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for support | That the team wants support in identifying the needs its members' TMLUs must cover | Responsibilities & TMLUs of the team that asks, through Service request intake (steward survey, Coaching & Advice 4). Settled for a Product Team (`pt:role/tmlu-steward`, candidate) and for the Business Support Team (`bss:role/bss-tmlu-record-keeper`; steward survey, Coaching & Advice 6); for the Technical Team (`tech:role/tmlu-steward`) and the Management Team it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 5, closed) | no | always |
+| Request for support | That the team wants support in identifying the needs its members' TMLUs must cover | Responsibilities & TMLUs of the team that asks, through Service request intake (steward survey, Coaching & Advice 4). Settled for a Product Team (`pt:role/tmlu-steward`) and for the Business Support Team (`bss:role/bss-tmlu-record-keeper`; steward survey, Coaching & Advice 6); for the Technical Team (`tech:role/tmlu-steward`) and the Management Team it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 5, closed) | no | always |
 | What the team says about its needs | What members put forward about outcomes, responsibilities and dependencies | The team's members; it stays in the team and in the engagement. What TMLU facilitation may note of it is open (open question 3) | yes, where it concerns a named member | always |
 | TMLU procedures | The procedures TMLU work follows; content not recorded | Governance (Management Team) | no | always |
 
@@ -30,7 +30,7 @@ Responsibilities already allocated are **not** an input: needs are identified be
 | --- | --- | --- | --- |
 | Support for the identification | The supported discussion itself | Responsibilities & TMLUs of the team that asked | no |
 | Structure, prompts and a draft list of needs | Help for the team to use or leave; the team keeps the list | Responsibilities & TMLUs of the team that asked, which holds what it keeps | yes, where it concerns a named member |
-| That the support has ended | A fact about the support, never a need or anything said | Responsibilities & TMLUs of the team that asked; held in TMLU facilitation | Open: whether it names a member |
+| *Proposed.* That the support has ended | A fact about the support, never a need or anything said | Responsibilities & TMLUs of the team that asked; held in TMLU facilitation | Open: whether it names a member |
 
 The list of needs is the team's, and so is every TMLU negotiated to cover it. Neither is held in Business Support.
 
@@ -60,10 +60,10 @@ That first responsibilities have been allocated is not a precondition: needs com
 | The facilitator, or AI, is asked to decide what the team needs | `bss.declined.tmlu-needs-stay-with-team` | No need is decided by Business Support | The team decides itself |
 | Business Support is asked to keep, hold or supply a TMLU or its content | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record is held in Business Support | Goes to the team's own TMLU records |
 | Another team, or the Management Team, asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
-| The list of needs, or a note of it, is to be held in TMLU facilitation and it cannot be told whether that would be a TMLU record | `bss.undecided.tmlu-needs-list-held-outside-team` | Nothing of the list is held in Business Support | Raises the open question (open question 3) |
+| *Proposed.* The list of needs, or a note of it, is to be held in TMLU facilitation and it cannot be told whether that would be a TMLU record | `bss.undecided.tmlu-needs-list-held-outside-team` | Nothing of the list is held in Business Support | Raises the open question (open question 3) |
 | The request comes from the Technical Team, or from the Management Team for one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 5, closed) |
-| The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
-| The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
+| *Proposed.* The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
+| *Proposed.* The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
 
 The two existing `tmlu-facilitation-…` codes were worded for a negotiation; their meaning would have to be widened to needs identification (reported in the run's notes).
 

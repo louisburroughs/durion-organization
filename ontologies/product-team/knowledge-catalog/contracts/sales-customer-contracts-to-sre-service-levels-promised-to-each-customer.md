@@ -40,13 +40,13 @@ Sales & customer contracts (Product Team, Go-to-Market) owns the meaning of "ser
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The service levels promised to each customer | The promised service levels in the confirmed entries of the contract register, by customer | Open: no where the customer is an organization; yes where a customer is a person | Once the Account executive has confirmed the entry (`pt:catalog/contract/customer-contract-register`, guarantees 1, 2 and 4) |
+| The service levels promised to each customer | The promised service levels in the confirmed entries of the contract register, by customer | *Proposed:* Open: no where the customer is an organization; yes where a customer is a person | Once the Account executive has confirmed the entry (`pt:catalog/contract/customer-contract-register`, guarantees 1, 2 and 4) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | The map shows nothing flowing back. Whether SRE reports reliability against the promised levels to Sales & customer contracts, or says whether a level can be met before it is promised, is Open (question 1) | no | Open |
+| *Proposed.* Nothing recorded | The map shows nothing flowing back. Whether SRE reports reliability against the promised levels to Sales & customer contracts, or says whether a level can be met before it is promised, is Open (question 1) | no | Open |
 
 ## Permitted interactions
 
@@ -55,14 +55,14 @@ An **agreed message** between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Sales & customer contracts | Make the promised service levels of confirmed entries available, and the changed levels when a contract is amended or ends | Give levels from a proposed entry that is not confirmed, or from a contract that is not signed |
-| SRE | Read the promised service levels and monitor the product's reliability against them | Change an entry or a promised level; keep its own record of what was promised (*Proposed* reading of "read from it") |
+| SRE | Read the promised service levels and monitor the product's reliability against them | Change an entry or a promised level; keep its own record of what was promised |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Promised service level | Product Team | Proposed in this run; not in a glossary yet. What it consists of is not defined |
-| Customer contract register | Product Team | Proposed in this run; not in a glossary yet |
+| Promised service level | Product Team | In the glossary. What it consists of is not defined |
+| Customer contract register | Product Team | In the glossary |
 | Service level | Business Support | A different thing: what a team can expect of a Business Support service. The two must not be read as one |
 
 ## Error behaviour
@@ -71,11 +71,11 @@ An **agreed message** between two domains of one team.
 | --- | --- | --- |
 | The register holds no entry for the customer | `pt.not-found.customer-contract-not-in-register` | Checks with the Account executive whether a contract was signed and entered |
 | Only a proposed entry exists that is not confirmed | `pt.not-ready.register-entry-not-confirmed` | Waits; a proposed entry is not what was promised |
-| It must be known what a promised service level holds | `pt.undecided.register-entry-content` | Stops and raises the open question (question 2) |
+| *Proposed.* It must be known what a promised service level holds | `pt.undecided.register-entry-content` | Stops and raises the open question (question 2) |
 
 ## Links
 
-- Capability contracts on each side: [`customer-contract-register.md`](customer-contract-register.md); SRE side: none written yet.
+- Capability contracts on each side: [`customer-contract-register.md`](customer-contract-register.md); SRE side: [`reliability-monitoring.md`](reliability-monitoring.md).
 - Specifications: [`../specifications/customer-contract-register.feature`](../specifications/customer-contract-register.feature)
 - Rules: [`../policies/team-keeps-its-customer-contract-register.md`](../policies/team-keeps-its-customer-contract-register.md)
 - Decisions: Product Team domain map, Decisions from review, "Which Product Team subdomain keeps the record of service levels promised to customers?"

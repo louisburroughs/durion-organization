@@ -11,7 +11,7 @@ context_map_link:
   carries: "Request for a research agreement with a named partner, to Contract support; the signed agreement, or that none was made, back (Q-084)"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technology-research-experiments, bss:subdomain/contract-support]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/technical/domain-models/decisions-steward-survey.md, tech:catalog/capability/research-partnership-coordination, tech:catalog/contract/research-partnership-coordination, tech:catalog/specification/research-partnership-coordination, ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md, ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md, ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/technical/domain-models/decisions-steward-survey.md, tech:catalog/capability/research-partnership-coordination, tech:catalog/contract/research-partnership-coordination, tech:catalog/specification/research-partnership-coordination, ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md, ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md, ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md, bss:catalog/contract/signature-routing]
 ---
 
 # Technology research & experiments to Contract support, research agreement: cross-domain contract
@@ -27,7 +27,7 @@ The two maps word the same two facts.
 
 ## Owner
 
-Technology research & experiments (Technical Team, Experimentation & Innovation) owns the meaning of the request. Contract support (Business Support Team, Legal) owns the agreement: drafting, negotiating, and routing it for signature within the delegated limit or, above it, to the Management Team (Q-084; Business Support domain map, scope decision "Contract signature"). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Technology research & experiments (Technical Team, Experimentation & Innovation) owns the meaning of the request. Contract support (Business Support Team, Legal) owns the agreement: drafting, negotiating, and routing it to the Management Team for signature, as a contract with no purchase (C-02 A; `bss:catalog/contract/signature-routing`, guarantee 15 item 3), or by the purchase rule where Durion pays (guarantee 15 item 1). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 Source capability: `tech:capability/research-partnership-coordination` (operation `request-research-agreement`). Receiving capability: `bss:capability/contract-drafting`, which names Technology research & experiments as a requester (bss3-038). Roles: Contract counsel (`bss:role/contract-counsel`) stays accountable for the agreement; the Technology researcher (`tech:role/technology-researcher`) contributes the research question, the partner and what would be shared (The Board, R-10, 11 December 2026).
 
@@ -35,9 +35,9 @@ Source capability: `tech:capability/research-partnership-coordination` (operatio
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Request for a research agreement with a named partner | The partner organisation, the shared research question, what each side would bring and share, whether any customer or personal data would be shared (by default none), and whether results would be published | no (the partner is named as an organisation; the counterpart at the partner is passed only if Contract support needs a signatory, under Business Support's privacy policy) | Once the partnership is recorded (capability contract, guarantee 1) |
+| Request for a research agreement with a named partner | The partner organisation, the shared research question and what would be shared; *Proposed:* what each side would bring, whether any customer or personal data would be shared (by default none), and whether results would be published | no (the partner is named as an organisation; *Proposed:* the counterpart at the partner is passed only if Contract support needs a signatory, under Business Support's privacy policy) | Once the partnership is recorded (capability contract, guarantee 1) |
 
-Event: `tech:event/research-partnership-coordination/research-agreement-requested` (*Proposed* id; no source names it).
+*Proposed.* Event: `tech:event/research-partnership-coordination/research-agreement-requested` (*Proposed* id; no source names it).
 
 ## Required
 
@@ -51,27 +51,27 @@ The event for the agreement back is Business Support's to name (W row bss4-034, 
 
 ## Permitted interactions
 
-Kind of interface: a **service** Business Support provides the Technical Team as a customer (Business Support "enables rather than gates"). The signature limit is the published constraint (Q-084).
+Kind of interface: a **service** Business Support provides the Technical Team as a customer (Business Support "enables rather than gates"). Signature follows the one check in Contract support (Q-084; C-02 A).
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Technology research & experiments | Ask for a research agreement for a recorded partnership; give Contract counsel the research question, the partner and what would be shared; read the result | Draft, negotiate or sign the agreement; share anything with the partner before the agreement exists and the Management Team has agreed |
-| Contract support (Business Support) | Draft and negotiate the agreement; route it for signature within the delegated limit or, above it, to the Management Team; say that none was made | Decide whether the partnership goes ahead (the Management Team's agreement, through Strategy) or what the team researches |
+| Contract support (Business Support) | Draft and negotiate the agreement; route it for signature by the one check (C-02 A: with no purchase, to the Management Team); say that none was made | Decide whether the partnership goes ahead (the Management Team's agreement, through Strategy) or what the team researches |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Research partner | Technical Team | In the glossary (draft) |
-| Research agreement | none checked | Whether the Business Support glossary holds it is not checked here; P-14 states what it covers |
+| *Proposed.* Research agreement | none checked | Whether the Business Support glossary holds it is not checked here; P-14 states what it covers |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Something is to be shared with the partner and no research agreement exists | `tech.not-ready.research-partnership-not-agreed` (existing) | Technology research & experiments shares nothing and waits for the agreement |
-| A request concerns a partnership that is not recorded | `tech.not-found.research-partnership-not-found` (existing) | Records the partnership first |
-| Coordination is asked to draft, negotiate or sign the agreement | `tech.declined.outside-research-partnership-coordination` (existing) | Contract support drafts and negotiates; signature follows the delegated limit |
+| *Proposed.* A request concerns a partnership that is not recorded | `tech.not-found.research-partnership-not-found` (existing) | Records the partnership first |
+| Coordination is asked to draft, negotiate or sign the agreement | `tech.declined.outside-research-partnership-coordination` (existing) | Contract support drafts and negotiates; signature follows the one check (C-02 A) |
 
 ## Links
 

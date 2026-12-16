@@ -24,27 +24,30 @@ sources:
   - tech:catalog/contract/observability-pattern-design
   - tech:catalog/contract/observability-pattern-adoption
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50)
 ---
 
 # Observability patterns: cross-domain contract
 
-Reference architectures & patterns makes the approved observability pattern of each reference architecture available to Reliability & observability practices, which turns it into practices and tooling teams operate themselves. Written from Observability pattern design (`tech:journey/reference-architecture-lifecycle`, stage 3).
+Reference architectures & patterns makes the approved observability pattern of each reference architecture available to Reliability & observability practices, which turns it into practices teams use, pointing to a released version of the tooling in Monitoring tooling provision where a practice needs tooling (fourth open register, tech4-061). Written from Observability pattern design (`tech:journey/reference-architecture-lifecycle`, stage 3).
 
 ## Context-map link realized
 
-- Technical context map, section 1, Subdomain connections: "Reference architectures & patterns | Reliability & observability practices | observability patterns | Architectures include how to observe them" (`ontologies/technical/domain-models/context-map.md`).
+- Technical context map, section 1, Subdomain connections: "Reference architectures & patterns | Reliability & observability practices (both ways) | observability patterns; notice that an architecture is withdrawn and its pattern revised or withdrawn; consultation on a pattern by the Observability tooling engineer role, before it is approved, back | Architectures include how to observe them (open register decision tech-077)" (`ontologies/technical/domain-models/context-map.md`).
 
-Both subdomains are in the Technical Team, so only the Technical context map shows the link. It crosses from Architecture & Standards to Delivery Practices & Tooling; the domain coupling table records "Architecture & Standards → Delivery Practices & Tooling" as customer–supplier.
+Both subdomains are in the Technical Team, so only the Technical context map shows the link. It crosses from Architecture & Standards to Delivery Practices & Tooling; the domain coupling table records "Architecture & Standards → Delivery Practices & Tooling" as customer–supplier; consultation on an observability pattern comes back as the customer's input in the same relation (fifth open register, tech5-056 point 3).
 
 ## Owner
 
-Reference architectures & patterns subdomain, Architecture & Standards domain, Technical Team. It owns the meaning of an observability pattern. Reliability & observability practices is its customer and owns the practices and tooling it makes from a pattern (Observability pattern adoption). A subdomain says where the responsibility lives; the accountable role is a separate question.
+Reference architectures & patterns subdomain, Architecture & Standards domain, Technical Team. It owns the meaning of an observability pattern. Reliability & observability practices is its customer and owns the practices it makes from a pattern (Observability pattern adoption). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | An observability pattern | How a team can observe a reference architecture once it is running, recorded with the architecture it describes | no | Once the Reference architect has approved it (capability contract, precondition 3 and guarantee 1) |
+| Notice that a reference architecture is withdrawn and its pattern revised or withdrawn | Which architecture is withdrawn, and whether its observability pattern is revised or withdrawn | no | When a retired architecture is withdrawn (Architecture & Standards 12; R-50) |
 
 A drafted or declined pattern is not exposed (capability contract, guarantee 2).
 
@@ -61,14 +64,14 @@ This is an agreed message between two Technical Team domains, supplier to custom
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Reference architectures & patterns | Make approved patterns available; say what a pattern is for | Make a drafted or declined pattern available; make a pattern binding on any team; install, operate or monitor anything in a product |
-| Reliability & observability practices | Read approved patterns and draft practices and tooling from them (Observability pattern adoption); be consulted on a pattern, through the Observability tooling engineer role, before it is approved | Treat a drafted pattern as approved; treat a pattern or a practice as binding on a team |
+| Reliability & observability practices | Read approved patterns and draft practices from them (Observability pattern adoption); be consulted on a pattern, through the Observability tooling engineer role, before it is approved | Treat a drafted pattern as approved; treat a pattern or a practice as binding on a team |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Observability pattern | tech | Proposed term; what a pattern contains is not defined |
-| Reference architecture | none | Proposed in this run's notes for the Technical glossary |
+| *Proposed.* Observability pattern | tech | Proposed term; what a pattern contains is not defined |
+| *Proposed.* Reference architecture | tech | Proposed term; what it contains is not defined |
 | Observability practice | tech | The receiving side's term for what it makes from a pattern |
 
 ## Error behaviour

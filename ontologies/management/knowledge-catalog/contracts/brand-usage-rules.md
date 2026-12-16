@@ -31,54 +31,54 @@ Promises the corporation, and every team that uses the corporate brand, that a u
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The current usage rules | The rules for using the corporate brand now current | Brand & corporate communications | no | always |
-| The use to be checked | A drafted marketing method or template, or other material, that uses the corporate brand | Marketing methods & training (Business Support), in this journey; Open: no context-map row carries it in (entry, open question 3) | no | for a check |
+| The use to be checked | A drafted marketing method or template, or other material, that uses the corporate brand | Marketing methods & training (Business Support), in this journey; *Proposed:* Open: no context-map row carries it in (entry, open question 3) | no | for a check |
 | The current corporate brand | The logos, design system and style guide the rules apply to | Brand & corporate communications (Corporate brand stewardship) | no | when a change to the rules follows a brand change |
 | The change to the rules | A drafted change to the usage rules, with its reason (for example a brand change) | Brand & corporate communications | no | for a change |
-| The approval of the change, or the decision not to make it | A decision on the drafted change: the brand role for a refresh, the Management Team by consensus for a new brand element (Strategy & Governance 10) | The brand role or the Management Team | no | before a change takes effect |
+| The approval of the change, *Proposed:* or the decision not to make it | A decision on the drafted change: the brand role for a refresh, the Management Team by consensus for a new brand element (Strategy & Governance 10) | The brand role or the Management Team | no | before a change takes effect |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The brand use finding | Whether the checked use conforms to the current usage rules, and where it does not | Brand & corporate communications; the Marketing methods steward in this journey (Open: no row carries it back; entry, open question 3) | no |
-| The drafted change to the rules | A change to the usage rules, prepared with AI help; never current until approved | The approver (Open) | no |
-| The current usage rules | The usage rules last approved | Brand & corporate communications; the teams that use the corporate brand (Open: no row carries them out; entry, open question 3) | no |
+| *Proposed.* The brand use finding | Whether the checked use conforms to the current usage rules, and where it does not | Brand & corporate communications; the Marketing methods steward in this journey (Open: no row carries it back; entry, open question 3) | no |
+| The drafted change to the rules | A change to the usage rules, *Proposed:* prepared with AI help; never current until approved | The brand role for a refresh; the Management Team, by consensus, for a new brand element (Strategy & Governance 10) | no |
+| The current usage rules | The usage rules last approved | *Proposed:* Brand & corporate communications; the teams that use the corporate brand (Open: no row carries them out; entry, open question 3) | no |
 
 ## Preconditions
 
-1. For a check: usage rules are current ("A use of the corporate brand is checked against the current usage rules"; entry, open question 5: their content is not recorded).
+1. *Proposed.* For a check: usage rules are current ("A use of the corporate brand is checked against the current usage rules"; entry, open question 5: their content is not recorded).
 2. For a check: the use is of the corporate brand, not of a product brand only ("The usage rules are not applied to a product brand"; policy, point 2).
-3. For a change to take effect: the change has been approved ("A change to the usage rules that has not been approved does not become a rule"; graph mode reason, candidate).
+3. For a change to take effect: the change has been approved ("A change to the usage rules that has not been approved does not become a rule"; decided scenario).
 
 ## Guarantees
 
-1. A check applies the usage rules current at the time of the check, and the brand use finding is recorded in Brand & corporate communications (first scenario).
-2. A finding is recorded without case-by-case review before it is recorded, and the Brand and communications steward can review it afterwards (first scenario; graph mode reason, candidate). What the finding leads to is open (entry, open question 2).
-3. No corporate brand usage rule is applied to a product brand, which stays with its Product Team (second scenario; policy, point 2).
-4. The usage rules change only once a change is approved; an approved change becomes current and later checks apply it (third and fourth scenarios; graph mode reason, candidate).
-5. AI drafts a change to the rules; it approves none (fourth scenario; graph mode reason, candidate).
-6. Business Support sets and holds none of the usage rules; aligning one of its methods does not move them (fifth scenario; Business Support policy).
-7. A brand refresh is approved by the brand role; a new brand element is approved by the Management Team's consensus (Strategy & Governance 10).
-8. Other teams' methods and design systems point to the brand rules instead of restating them (Strategy & Governance 10).
-9. A finding of non-conformity is advice unless the rule concerned has been approved as a standard (Marketing & Analytics Enablement 9, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`).
+1. *Proposed.* A check applies the usage rules current at the time of the check, and the brand use finding is recorded in Brand & corporate communications ("A use of the corporate brand is checked against the current usage rules").
+2. *Proposed.* A finding is recorded without case-by-case review before it is recorded, and the Brand and communications steward can review it afterwards ("A use of the corporate brand is checked against the current usage rules"; graph mode reason, candidate). What the finding leads to is settled in guarantee 9 (Marketing & Analytics Enablement 9).
+3. No corporate brand usage rule is applied to a product brand, which stays with its Product Team ("The usage rules are not applied to a product brand"; policy, point 2).
+4. The usage rules change only once a change is approved; an approved change becomes current and later checks apply it ("A change to the usage rules that has not been approved does not become a rule"; "An approved change to the usage rules becomes current").
+5. *Proposed.* AI drafts a change to the rules; it approves none ("An approved change to the usage rules becomes current"; graph mode reason, candidate).
+6. Business Support sets and holds none of the usage rules; aligning one of its methods does not move them ("Business Support sets none of the usage rules"; Business Support policy).
+7. A brand refresh is approved by the brand role; a new brand element is approved by the Management Team's consensus (Strategy & Governance 10; "A brand refresh is approved by the brand role and a new brand element by consensus").
+8. Other teams' methods and design systems point to the brand rules instead of restating them (Strategy & Governance 10; "Other teams' methods and design systems point to the brand rules").
+9. A finding of non-conformity is advice unless the rule concerned has been approved as a standard (Marketing & Analytics Enablement 9, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`; "A finding of non-conformity is advice unless the rule is an approved standard").
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). The others are new with this contract. Strategy & Governance 10 and Marketing & Analytics Enablement 9 settled the approver, the consequence of a finding and how methods carry the rules, so `mgmt.undecided.brand-usage-rules-change-approver`, `mgmt.undecided.brand-use-finding-consequence` and `bss.undecided.corporate-brand-in-marketing-methods` are no longer used here.
+Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). Strategy & Governance 10 and Marketing & Analytics Enablement 9 settled the approver, the consequence of a finding and how methods carry the rules, so `mgmt.undecided.brand-usage-rules-change-approver`, `mgmt.undecided.brand-use-finding-consequence` and `bss.undecided.corporate-brand-in-marketing-methods` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A check or a read is asked for and no usage rules are current | `mgmt.not-found.brand-usage-rules-not-found` | Nothing is checked; no finding is recorded (precondition 1) | Raises open question 5; waits for the rules |
+| *Proposed.* A check or a read is asked for and no usage rules are current | `mgmt.not-found.brand-usage-rules-not-found` | Nothing is checked; no finding is recorded (precondition 1) | Raises open question 5; waits for the rules |
 | A product brand's use is brought to be checked | `mgmt.not-permitted.usage-rules-applied-to-product-brand` | No corporate rule is applied (guarantee 3) | The Product Team keeps its product brand |
-| Material names both the corporation and a product and which brand governs is needed | `mgmt.undecided.corporate-and-product-brand-boundary` | Nothing is checked on an assumed boundary | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Material names both the corporation and a product and which brand governs is needed | `mgmt.undecided.corporate-and-product-brand-boundary` | Nothing is checked on an assumed boundary | Stops and raises the open question (entry, open question 6) |
 | A change to the rules is asked to take effect and has not been approved | `mgmt.not-ready.brand-usage-rules-change-not-approved` | The current usage rules stay as they were (guarantee 4) | Takes the change to approval |
-| A change to the rules is decided against | `mgmt.declined.brand-usage-rules-change-declined` | The change is not made; the reasons are recorded | Revises the change and proposes it again, or drops it |
+| *Proposed.* A change to the rules is decided against | `mgmt.declined.brand-usage-rules-change-declined` | The change is not made; the reasons are recorded | Revises the change and proposes it again, or drops it |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/outside-communications-in-the-corporations-name`: precondition 2 and guarantee 3.
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 6.
-- Preconditions 1 and 3 and guarantees 1, 2, 4 and 5 rest on the graph's description and mode reason (candidate), not on a catalog rule.
+- Precondition 3 and guarantee 4 rest on decided scenarios; precondition 1 and guarantees 1, 2 and 5 rest on the mode and a @proposed scenario (proposed).
 - No external constraint is enforced: no trademark law is in the RAG.
 
 ## Related capabilities

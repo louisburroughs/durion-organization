@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/outside-counsel-engagement
 graph_nodes: [bss:capability/outside-counsel-engagement]
-sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-105)"]
+sources: [bss:catalog/capability/outside-counsel-engagement, bss:catalog/specification/outside-counsel-engagement, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)", "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-105)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-02, P-05, P-31)"]
 ---
 
 # Outside counsel engagement: capability contract
@@ -30,7 +30,7 @@ Promises whoever needs expertise the Legal domain does not hold that an external
 | --- | --- | --- | --- |
 | The brief | The question as put to the firm, and what is asked of it | External party: external law firms | Open, as the need |
 | The translated advice | The firm's specialist advice in Durion's own terms | The one who needs it: Regulatory & compliance advisory, Contract support or Intellectual property support (one domain, a shared model). Open beyond the Legal domain (entry, open question 10) | no |
-| The record of the engagement | Which need was briefed, that a person holding the role instructed the firm, and that advice came back | Regulatory & compliance advisory. Open: whether and how long it is kept | no |
+| *Proposed.* The record of the engagement | Which need was briefed, that a person holding the role instructed the firm, and that advice came back | Regulatory & compliance advisory. Open: whether and how long it is kept | no |
 
 ## Preconditions
 
@@ -60,21 +60,21 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The need is not stated clearly enough to brief a firm | `bss.not-ready.specialist-need-not-stated` (*new*) | Nothing is put to a firm. *Proposed shape:* no scenario covers it | States the question or draft and what is asked, then asks again |
+| *Proposed.* The need is not stated clearly enough to brief a firm | `bss.not-ready.specialist-need-not-stated` (*new*) | Nothing is put to a firm. *Proposed shape:* no scenario covers it | States the question or draft and what is asked, then asks again |
 | The need is for counsel on a dispute or litigation | `bss.declined.dispute-counsel-instructed-from-disputes-claims` (*new*) | No firm is instructed here (guarantee 4) | Takes the need to the Management Team's Disputes & claims |
 | The need is for counsel on a financing | `bss.declined.financing-counsel-instructed-from-finance-investor-relations` (*new*) | No firm is instructed here (guarantee 9) | Takes the need to the named instructing subdomain of Finance & Investor Relations |
 | A brief is to go to a firm and no person holding the role has instructed it | `bss.not-permitted.law-firm-instructed-without-role-holder` (*new*) | Nothing has been put to the firm (guarantee 3) | Takes the brief to a person holding the Regulatory advisor role |
-| The firm does not deliver its advice | `bss.provider-unavailable.external-law-firm-not-delivered` (*new*) | No advice is passed on, and none is written in its place (guarantee 2). In a capacity shortfall the matter returns to the choice of remedy (guarantee 8); elsewhere, open | In a capacity shortfall, the team chooses a remedy again (stage 3); elsewhere, open (entry, open question 9) |
-| Translated advice is asked for and none is recorded for the need | `bss.not-found.no-specialist-advice-recorded` (*new*) | Nothing is returned | Checks whether a firm was briefed |
-| The fee cannot be tested against the outside-buying limit because the limit has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
-| The brief would carry a person's identity to the firm | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
+| The firm does not deliver its advice | `bss.provider-unavailable.external-law-firm-not-delivered` (*new*) | No advice is passed on, and none is written in its place (guarantee 2). In a capacity shortfall the matter returns to the choice of remedy (guarantee 8); *Proposed:* elsewhere, open | In a capacity shortfall, the team chooses a remedy again (stage 3); *Proposed:* elsewhere, open (entry, open question 9) |
+| *Proposed.* Translated advice is asked for and none is recorded for the need | `bss.not-found.no-specialist-advice-recorded` (*new*) | Nothing is returned | Checks whether a firm was briefed |
+| *Proposed.* The fee cannot be tested against the outside-buying limit because the limit has no value | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit | Stops and raises the open question |
+| *Proposed.* The brief would carry a person's identity to the firm | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
 | Outside help is asked for to stand in for the Legal domain's own roles in a capacity shortfall | `bss.declined.outside-counsel-as-capacity-stand-in` (replaces `bss.undecided.outside-counsel-as-capacity-remedy`) | No instruction or approval moves to the firm (guarantee 7) | Keeps instruction and approval with a Business Support role; finds cover in Team capacity planning |
 
 ## Rules enforced
 
 - Business Support domain map, Decisions from review, "Does the Legal domain run disputes and litigation?", and the Management domain map's decision on who instructs outside counsel in disputes: precondition 2, guarantee 4 and the declined error. A recorded decision; no catalog rule states it yet.
 - Context map, section 3 (anti-corruption layer): guarantee 2. Not a catalog rule.
-- Guarantee 3 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 3 rests on the accepted entry (Exceptions, "A person holding the role instructs the firm") and a decided scenario, not on a catalog rule.
 - `bss:catalog/policy/legal-advice-from-third-party-expert-service`: related, not enforced here. Whether an external law firm is that service is the policy's open question 1.
 
 ## Related capabilities

@@ -42,7 +42,7 @@ The two maps agree. The Management map names the team, the Product Team map name
 
 Strategy subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the themes. Each Product Team is its customer and translates the themes into its own ontology at the team boundary (Management context map, Other Durion teams). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/strategic-theme-setting`. Receiving capability in the Product Team: not identified here (open question 1).
+Source capability: `mgmt:capability/strategic-theme-setting`. Receiving capability in the Product Team: `pt:capability/roadmap-prioritization`, where the themes inform the prioritization and never approve it.
 
 ## Exposed
 
@@ -74,7 +74,7 @@ Whether a theme binds a team's roadmap is Open (open question 3).
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Strategic themes | none | Used in both context-map rows; in no glossary |
+| Strategic themes | Management | In the glossary; whether a theme binds a roadmap is not recorded |
 | Portfolio | Management | Always the product portfolio |
 
 ## Error behaviour
@@ -82,19 +82,19 @@ Whether a theme binds a team's roadmap is Open (open question 3).
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Themes are asked for and none has been set | `mgmt.not-found.themes-and-goals-not-set` | The team carries on with its own roadmap; nothing waits on this link |
-| Themes change while a team's roadmap rests on them | `mgmt.undecided.themes-changed-while-relied-on` | Raise the open question; the roadmap stays the team's |
+| *Proposed.* Themes change while a team's roadmap rests on them | `mgmt.undecided.themes-changed-while-relied-on` | Raise the open question; the roadmap stays the team's |
 
 ## Links
 
-- Capability contracts on each side: Strategy: [`strategic-theme-setting`](strategic-theme-setting.md). Product Team: none identified (open question 1).
+- Capability contracts on each side: Strategy: [`strategic-theme-setting`](strategic-theme-setting.md). Product Team: [`roadmap-prioritization`](../../../product-team/knowledge-catalog/contracts/roadmap-prioritization.md).
 - Specifications: [`../specifications/strategic-theme-setting.feature`](../specifications/strategic-theme-setting.feature)
 - Rules: none in the catalog.
-- Decisions: none recorded for this link.
+- Decisions: Strategy & Governance 1 (the themes are agreed by Management Team consensus; the board oversees) and Strategy & Governance 2 (a key account's input reaches Strategy through its Product Team).
 
 ## Open questions
 
-1. Which Product Team capability receives the themes. For the Product Team's Product Evolution agent (`pt-product-evolution`); needs agreement from it.
+1. *Settled:* Roadmap prioritization receives the themes (`pt-product-evolution`).
 2. Whether the corporate goals go out to the Product Teams with the themes: the row to Product portfolio management says "themes and goals", the rows to the teams say "themes".
 3. Whether a theme binds a Product Team's roadmap. Themes are not among the constraints a team must accept as they are (Management-approved standards, Business Support's security and privacy policies, legal and financial obligations).
 4. Whether the Business Support and Technical Teams receive the themes: no row carries them, while the candidate journey `mgmt:journey/corporate-strategy-cycle` says "published to every team".
-5. How a Product Team's view reaches strategy: no row runs from a Product Team into Strategy.
+5. Settled in part (Strategy & Governance 2): a key account's input reaches Strategy through its Product Team; no row from a Product Team into Strategy is drawn yet.

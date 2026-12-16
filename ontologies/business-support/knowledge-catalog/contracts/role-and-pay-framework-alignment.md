@@ -20,14 +20,14 @@ Promises a team that what the people-practice training and materials say about r
 | --- | --- | --- | --- | --- |
 | Published role and pay frameworks | The published roles and their base pay rates (Management glossary, "Role and pay frameworks") | Talent acquisition (Management Team) | no | always |
 | People-practice training and materials | What the materials currently say about roles and pay | People-practice training & materials | no | always |
-| Notice of a framework change | That a framework was published or changed | Open: no agreed message exists (entry, open question 1) | no | when a framework changes |
+| *Proposed.* Notice of a framework change | That a framework was published or changed | Open: no agreed message exists (entry, open question 1) | no | when a framework changes |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Aligned training and materials | Materials whose role and pay wording matches the current frameworks | Teams that use the materials; in this journey, Membership & hiring (Product Team) | no |
-| Approved corrections | Each correction, approved by the candidate role `bss:role/people-practice-trainer` | People-practice training & materials | no |
+| Approved corrections | Each correction, approved by `bss:role/people-practice-trainer` | People-practice training & materials | no |
 | Referral of a suspected framework fault | A difference that looks like a fault in the framework itself | The Management Team (the frameworks are kept in Talent acquisition) | no |
 
 ## Preconditions
@@ -48,7 +48,7 @@ Promises a team that what the people-practice training and materials say about r
 | --- | --- | --- | --- |
 | No framework has been published for the role concerned | `bss.not-ready.frameworks-not-published` | The materials state no role or pay rate for it | Takes it to Talent acquisition (Management Team); whether a team may request a role is open there |
 | The difference looks like a fault in the framework itself | `bss.declined.framework-fault-referred` | The difference is referred to the Management Team; the materials are not changed to say what the framework does not | Waits for the Management Team's framework; uses the published framework meanwhile |
-| A framework changes while a vacancy is already open | `bss.undecided.framework-change-during-open-vacancy` | The materials are aligned to the changed framework; what happens to the open vacancy is not decided | Raises an open question (entry, open question 3) |
+| *Proposed.* A framework changes while a vacancy is already open | `bss.undecided.framework-change-during-open-vacancy` | The materials are aligned to the changed framework; what happens to the open vacancy is not decided | Raises an open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -60,7 +60,17 @@ Promises a team that what the people-practice training and materials say about r
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/role-and-pay-framework-alignment` | requires | `mgmt:capability/role-and-pay-frameworks` | There is nothing to align to until the frameworks are published (specification, first scenario) |
-| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 comes before stage 5; the training entry says alignment corrects the materials where they differ |
+| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 comes before stage 6; the training entry says alignment corrects the materials where they differ |
+| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/onboarding-and-feedback-materials` | Stage 2 (assessment of the materials affected) before stage 3 (update) of `bss:journey/framework-or-law-change-realignment` (graph note) |
+| `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/role-and-pay-framework-alignment` | Both at stage 5 of `bss:journey/external-training-programme-adoption`; no source orders them (graph note) |
+| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/vendor-performance-review-guidance` | Stage 5 before stage 6 of `bss:journey/external-training-programme-adoption` (graph note) |
+| `bss:capability/people-practice-materials-feedback` | precedes | `bss:capability/role-and-pay-framework-alignment` | Feedback on the materials comes before their alignment with the frameworks (People Enablement 6) |
+| `bss:capability/role-and-pay-framework-alignment` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2 of `pt:journey/bonus-structure-and-payout` (graph note) |
+| `mgmt:capability/common-operating-budget-planning` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 2 before stage 3 (graph note; `pt:catalog/contract/operating-budget-planning`) |
+| `pt:capability/operating-budget-planning` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 2 before stage 3 (graph note; Product Team journey map) |
+| `mgmt:capability/hr-payroll-system-configuration` | parallel_with | `bss:capability/role-and-pay-framework-alignment` | Both follow publication at stage 7 of `mgmt:journey/role-and-pay-framework-publication`; neither is produced from the other (graph note) |
+| `mgmt:capability/internal-corporate-announcements` | precedes | `bss:capability/role-and-pay-framework-alignment` | Stage 6 before stage 7 of `mgmt:journey/role-and-pay-framework-publication`; mere order (graph note) |
+
 ## Links
 
 - Capability entry: [`../capabilities/role-and-pay-framework-alignment.md`](../capabilities/role-and-pay-framework-alignment.md)

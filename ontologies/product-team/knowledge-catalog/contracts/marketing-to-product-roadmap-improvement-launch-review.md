@@ -37,7 +37,7 @@ Marketing (Product Team, Go-to-Market) records the launch review on stage 6 (ste
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The launch review | What the launch did, recorded afterwards by a person in Marketing; a review AI drafted is not the launch review until a person records it | no | Once the launch has run, post-launch results have reached Marketing and the review is recorded (`pt:catalog/contract/product-launch-coordination`, precondition 4, guarantees 3 and 4) |
+| The launch review | What the launch did, recorded afterwards by a person in Marketing; *Proposed:* a review AI drafted is not the launch review until a person records it | no | Once the launch has run, post-launch results have reached Marketing and the review is recorded (`pt:catalog/contract/product-launch-coordination`, precondition 4, guarantees 3 and 4) |
 
 ## Required
 
@@ -51,21 +51,21 @@ An **agreed message** between two domains of one team. It is not an approval gat
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Marketing | Pass each recorded launch review back | Pass a drafted review that no person has recorded; change an agreed roadmap by the review |
+| Marketing | Pass each recorded launch review back | *Proposed:* Pass a drafted review that no person has recorded; change an agreed roadmap by the review |
 | Product roadmap & improvement | Use the review in its own roadmap work | Treat the review as a roadmap decision; the team still decides by consensus |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Launch review | Product Team | Proposed here; not in a glossary yet |
+| *Proposed.* Launch review | Product Team | Proposed here; not in a glossary yet |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A launch review is looked for and the launch has not run | `pt.not-ready.launch-not-run` | Waits for the launch |
-| A drafted launch review is to be relied on before a person has recorded it | `pt.not-ready.launch-review-not-recorded` | Waits; nothing is given as the launch review |
+| *Proposed.* A drafted launch review is to be relied on before a person has recorded it | `pt.not-ready.launch-review-not-recorded` | Waits; nothing is given as the launch review |
 
 ## Links
 

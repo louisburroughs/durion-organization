@@ -46,7 +46,7 @@ Promises Product launch coordination (Go-to-Market), through `pt:journey/release
 
 ## Guarantees
 
-1. Support readiness is confirmed explicitly only when the support service design is agreed, the help content is published and the limits for AI answering are set ("Support is confirmed ready when the three checks hold"), and, as the minimum list for support The Board set (open register 3, P-51, draft), support has been briefed, the known issues are listed and an escalation route is named ("Support is not confirmed until it is briefed, known issues are listed and an escalation route is named"). The team may add items.
+1. Support readiness is confirmed explicitly only when the support service design is agreed, the help content is published and the limits for AI answering are set ("Support is confirmed ready when the checks of the minimum list hold"), and, as the minimum list for support The Board set (open register 3, P-51, draft), support has been briefed, the known issues are listed and an escalation route is named ("Support is not confirmed until it is briefed, known issues are listed and an escalation route is named"). The team may add items.
 2. While any of these does not hold, readiness is not confirmed and the reason is recorded (the "Support is not confirmed while ..." scenarios).
 3. This capability does not decide whether the launch waits or goes without a readiness; that is the team's (Go-to-Market 10; "The team decides whether to wait or go without a readiness").
 

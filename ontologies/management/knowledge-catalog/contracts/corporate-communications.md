@@ -27,9 +27,9 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The matter to communicate | What is to be said in the corporation's name, and to which outside audience | The subdomain whose matter it is. In `mgmt:journey/product-sale-or-spin-off`: Product portfolio management (the sale or spin-off of a product). Open: no context-map row from another domain (entry, open question 7) | Open: depends on the matter (entry, open question 6) | always |
-| That the communication has passed the disclosure gate | The outcome of the check against the disclosure policy and against obligations | Governance (`mgmt:capability/disclosure-policy`); Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). Open: how the halves combine | no | before release |
-| The approval, or the decision to withhold | A role holder's decision. Open: who approves which kind of message | Brand & corporate communications; the Chief executive officer for statements (graph; candidates) | no | before release |
+| The matter to communicate | What is to be said in the corporation's name, and to which outside audience | The subdomain whose matter it is. In `mgmt:journey/product-sale-or-spin-off`: Product portfolio management (the sale or spin-off of a product). *Proposed:* Open: no context-map row from another domain (entry, open question 7) | *Proposed:* Open: depends on the matter (entry, open question 6) | always |
+| That the communication has passed the disclosure gate | The outcome of the check against the disclosure policy and against obligations | Governance (`mgmt:capability/disclosure-policy`); Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). One decision in Disclosure policy, with Compliance's check as an input (Strategy & Governance 10) | no | before release |
+| The approval, or the decision to withhold | A role holder's decision. *Proposed:* Open: who approves which kind of message | Brand & corporate communications; the Chief executive officer for statements (`mgmt:role/brand-communications-steward`; `mgmt:role/chief-executive-officer`) | no | before release |
 | That an emergency is declared | A fact about the emergency | Enterprise risk (context-map row "Declared emergencies") | no | for an emergency message |
 
 ## Outputs
@@ -37,7 +37,7 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted communication | A draft; never a release | The approving role holder; the disclosure gate | Open (as the matter) |
-| The released communication | What was said in the corporation's name, to which audience | The outside audience (external party; Open: which channel) | Open (as the matter) |
+| The released communication | What was said in the corporation's name, to which audience | The outside audience (external party; *Proposed:* Open: which channel) | Open (as the matter) |
 | The withholding with reasons | That the communication is not released, and why | The subdomain whose matter it is | no |
 | The approved outside message in a declared emergency | What Durion says outside about the emergency. Passed to the team by emergency communications coordination (`mgmt:event/emergency-communications-coordination/emergency-message-approved`), the one emitter; this capability no longer emits its own event (The Board, second confirmation cycle, C-24; Q-141) | Customer support (Product Team; `pt:capability/incident-intake-and-reporting`), which delivers it to its own customers (context-map row) | no |
 
@@ -50,7 +50,7 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 
 ## Guarantees
 
-1. A communication released in the corporation's name was approved by a role holder before it left the company ("An approved communication that has passed the disclosure gate is released"; "A drafted communication is not released until it is approved"; rests on the candidate mode).
+1. A communication released in the corporation's name was approved by a role holder before it left the company ("An approved communication that has passed the disclosure gate is released"; "A drafted communication is not released until it is approved").
 2. A communication that has not passed the disclosure gate does not leave the company ("A communication that has not passed the disclosure gate is not released").
 3. A communication ends released, or withheld with reasons ("A communication that is not approved is withheld with reasons"; journey outcome).
 4. A communication under a product brand is not made here; it stays with the Product Team (policy, point 2). No scenario.
@@ -61,26 +61,26 @@ Promises outside audiences, and the corporation, that what is said in Durion's n
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract. `mgmt.not-ready.transaction-not-signed-before-announcement` is added by Strategy & Governance 9 and replaces `mgmt.undecided.sale-announcement-timing`.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.transaction-not-signed-before-announcement` is added by Strategy & Governance 9 and replaces `mgmt.undecided.sale-announcement-timing`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Release is asked for and no role holder has approved the communication | `mgmt.not-ready.communication-not-approved` | Nothing leaves the company (guarantee 1) | Takes the draft to approval |
 | Release is asked for and the communication has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing leaves the company (guarantee 2) | Takes it through the gate (disclosure policy; Compliance's check) |
-| The approving role holder decides the communication is not to be released | `mgmt.declined.communication-withheld` | The communication is withheld with reasons (guarantee 3) | Changes the draft and proposes it again, or drops it. Open: what else follows |
+| The approving role holder decides the communication is not to be released | `mgmt.declined.communication-withheld` | The communication is withheld with reasons (guarantee 3) | Changes the draft and proposes it again, or drops it. *Proposed:* Open: what else follows |
 | The communication is under a product brand | `mgmt.not-permitted.product-brand-communication` | Nothing is drafted here (guarantee 4) | The Product Team communicates under its own brand |
 | An emergency message is asked for and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | No message is passed to a team as approved | Waits for Enterprise risk's declaration; a team's own customer messages stay the team's |
-| No rule says who approves this kind of message | `mgmt.undecided.communication-approver-by-kind` | Nothing is released | Stops and raises the open question (entry, open question 1) |
-| The channel or the audience for the release is needed and not decided | `mgmt.undecided.communication-channel-and-audience` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| A released communication is to be corrected or withdrawn | `mgmt.undecided.communication-correction-or-withdrawal` | The communication stays as released | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* No rule says who approves this kind of message | `mgmt.undecided.communication-approver-by-kind` | Nothing is released | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The channel or the audience for the release is needed and not decided | `mgmt.undecided.communication-channel-and-audience` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A released communication is to be corrected or withdrawn | `mgmt.undecided.communication-correction-or-withdrawal` | The communication stays as released | Stops and raises the open question (entry, open question 5) |
 | A notice about a transaction or a product sale is to be sent before signature | `mgmt.not-ready.transaction-not-signed-before-announcement` | Nothing is released before signature (guarantee 7) | Waits for signature; the notice can be prepared meanwhile |
-| A communication is asked about and none is recorded | `mgmt.not-found.communication-not-found` | Nothing is returned | Checks whether the matter was brought |
+| *Proposed.* A communication is asked about and none is recorded | `mgmt.not-found.communication-not-found` | Nothing is returned | Checks whether the matter was brought |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/outside-communications-in-the-corporations-name`: precondition 1, precondition 4, guarantees 4 and 5.
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: precondition 3 and guarantee 2.
-- Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 1 rests on decided scenarios.
 - No external constraint is enforced: no law on public statements is in the RAG.
 
 ## Related capabilities
@@ -106,6 +106,6 @@ The edge to Above-limit contract signature (this capability `requires` it) is in
 
 1. Whether approval and release are one step or two. The journey has them as stages 3 and 4, so the operations keep them apart; no source says a release needs anything beyond the approval and the gate.
 2. In which order approval and the disclosure gate come. The journey puts the gate (stage 2) before approval (stage 3); the scenarios need both before release and fix no order.
-3. Guarantees 4 and 6 have no scenario; guarantee 1 rests on a candidate mode.
+3. Guarantees 4 and 6 have no scenario.
 4. Who approves which kind of message, the channel and correction (entry, open questions 1, 4 and 5). The timing of a sale's announcement is settled (Strategy & Governance 9).
 5. Outside audiences are external parties, which connect through an anti-corruption layer; the context map names none for the public or the press under Brand & corporate communications.

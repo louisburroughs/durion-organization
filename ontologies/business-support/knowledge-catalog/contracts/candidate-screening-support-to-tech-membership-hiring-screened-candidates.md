@@ -39,9 +39,9 @@ Candidate screening support (Business Support Team, People Enablement) owns the 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/candidate-screening-requested` (fifth open register, tech5-044 A; a Proposal id until `tech-team-management` emits it). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
+| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/candidate-screening-requested` (fifth open register, tech5-044 A; emitted by `tech-team-management`'s `member-selection.yaml`). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
 | Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2) |
-| End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Technical Team's end event is not named (open question 2) |
+| *Proposed.* End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | The Technical Team's end event is not named (open question 2) |
 
 ## Permitted interactions
 
@@ -67,11 +67,11 @@ This is a **service the team requests**. Business Support approves nothing about
 | The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
 | The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
 | The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection |
-| No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
+| *Proposed.* No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
 
 ## Links
 
-- Capability contract: [`preliminary-candidate-screening.md`](preliminary-candidate-screening.md). Technical side: the Technical Team's selection capability, written by `tech-team-management` (tech4-023).
+- Capability contract: [`preliminary-candidate-screening.md`](preliminary-candidate-screening.md). Technical side: `ontologies/technical/tools/operations/member-selection.yaml`, written by `tech-team-management` (tech5-044 A).
 - The Product Team's version: [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md).
 - Rule: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md).
 

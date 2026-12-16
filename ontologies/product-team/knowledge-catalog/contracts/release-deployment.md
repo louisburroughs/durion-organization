@@ -27,14 +27,14 @@ sources:
 
 # Release deployment: capability contract
 
-Promises the Product Team, and the Management Team tracking a mandatory change, that only an approved release reaches production, that it is deployed by the team's own pipeline in its own product, and that SRE can watch production health while it does. Written for `tech:journey/shared-vendor-reselection`, stage 6 ("Switch-over in each product"); the capability's other journeys were read for inputs and triggers only. It sits in **DevOps** (`pt:subdomain/devops`). Draft of a candidate capability; all roles are candidates and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team, and the Management Team tracking a mandatory change, that only an approved release reaches production, that it is deployed by the team's own pipeline in its own product, and that SRE can watch production health while it does. Written for `tech:journey/shared-vendor-reselection`, stage 6 ("Switch-over in each product"); the capability's other journeys were read for inputs and triggers only. It sits in **DevOps** (`pt:subdomain/devops`). Roles are accepted (approval round 4a); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A release | The changes to go to production, built and verified in the pipeline | Product engineering (row "Product engineering \| DevOps \| releases"); Product engineer | no | always |
-| The release's approval | That the release is approved for deployment | Product engineer (Product Development 9); how a higher-risk release is agreed is open (open question 1) | no | always |
+| The release's approval | That the release is approved for deployment | Product engineer (Product Development 9); *Proposed:* how a higher-risk release is agreed is open (open question 1) | no | always |
 | The mandatory change and its date | That the Management Team has declared a change every Product Team must make by a fixed date, here a switch to a replacement vendor | Shared services management (Management Team), through Project management (row "Project management \| Mandatory cross-team changes and their dates from the Management Team; progress back") | no | when the release carries a mandatory change |
 | The team's recorded consensus to switch | That the team has agreed by consensus to switch to the replacement vendor, and when (conflict 14; Architecture & Standards 15) | The team (its recorded consensus), kept in Consensus decisions & escalation (`pt:subdomain/consensus-decisions-escalation`; open register, pt-002) | no | when the release carries a switch-over |
 | The pipeline tooling | The tooling the deployment runs on, including any tooling for a mandatory change | Technical Team (row "DevOps \| pipeline tooling, CI checks") | no | always |
@@ -44,14 +44,14 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The release in production | That the approved release is running in production | DevOps; the team | no |
-| The deployment record | Which release was deployed, when, and with what result | DevOps | no |
+| *Proposed.* The deployment record | Which release was deployed, when, and with what result | DevOps | no |
 | Notice of the deployment | That a deployment is under way or done, so production health is watched | SRE; Site reliability engineer (graph contributing edge; row "DevOps \| SRE \| operational signals") | no |
 
 No delivery risk leaves this capability: the periodic delivery-risk input goes from Release planning and rollback to the team's risk report, which reaches Enterprise risk (open register, pt-029; open register 2, pt2-036 and confirmation 10). The older output to Enterprise risk and its contract `devops-to-enterprise-risk-delivery-risk` are retired.
 
 ## Preconditions
 
-1. The release has been approved for deployment by the Product engineer (scenarios "An approved release is deployed to production by the pipeline", "A release that has not been approved is not deployed" and "Every change bound for production counts as done only once deployed here"; graph mode reason; Product Development 9). How a higher-risk release is agreed is open.
+1. The release has been approved for deployment by the Product engineer (scenarios "An approved release is deployed to production by the pipeline", "A release that has not been approved is not deployed" and "Every change bound for production counts as done only once deployed here"; graph mode reason; Product Development 9). *Proposed:* How a higher-risk release is agreed is open.
 2. For a switch-over to a replacement vendor: the Management Team has declared the mandatory change and its date (scenario "The team switches its own product to a replacement vendor's integration"; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 1).
 3. For a switch-over to a replacement vendor: the team has recorded its consensus to switch, in addition to the Product engineer's approval of precondition 1 (scenarios "A switch-over release without the team's recorded consensus is not deployed" and "The team's consensus to switch does not replace the Product engineer's approval"; conflict 14).
 
@@ -75,20 +75,20 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Deployment is asked for a release that has not been approved (precondition 1) | `pt.not-ready.release-not-approved-for-deployment` | Nothing is deployed (guarantee 2) | Have the release approved |
-| The release asked for does not exist | `pt.not-found.release-not-found` | Nothing is deployed | Check which release is meant |
+| *Proposed.* The release asked for does not exist | `pt.not-found.release-not-found` | Nothing is deployed | Check which release is meant |
 | A switch-over release is asked for and the team has not recorded its consensus to switch (precondition 3) | `pt.not-ready.switch-over-consensus-not-recorded` (new, proposed) | Nothing is deployed as a switch-over (guarantee 8) | Have the team reach and record its consensus |
 | A release is to carry a mandatory change and no change has been declared (precondition 2) | `pt.not-ready.mandatory-change-not-declared` | Nothing is deployed as a mandatory change | Wait for the Management Team's declaration, through Project management |
-| A cloud or technology provider the product runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | The release is not recorded as running | Try again; a failing product is handled as a product incident |
-| It must be said how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` | Nothing is deployed on an assumed approval | Stop and raise the open question (open question 1) |
+| *Proposed.* A cloud or technology provider the product runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | The release is not recorded as running | Try again; a failing product is handled as a product incident |
+| *Proposed.* It must be said how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` | Nothing is deployed on an assumed approval | Stop and raise the open question (open question 1) |
 | A change bound for production is to be handed back or reported as carried out and has not been deployed here | `pt.not-ready.change-not-deployed` | It is not handed back or reported (guarantee 6) | Deploy the approved release through Release deployment |
-| A deployment fails and it must be said what state production is left in | `pt.undecided.failed-deployment-state` | Open; roll-back is Release planning and rollback's | Take it to Release planning and rollback and raise the open question (open question 6) |
-| Progress of a mandatory change is to pass from DevOps to Project management and no context-map row carries it | `pt.undecided.mandatory-change-progress-handover` | The deployment record stands; nothing is reported on an unrecorded link | Stop and raise the open question (open question 3) |
+| *Proposed.* A deployment fails and it must be said what state production is left in | `pt.undecided.failed-deployment-state` | Open; roll-back is Release planning and rollback's | Take it to Release planning and rollback and raise the open question (open question 6) |
+| *Proposed.* Progress of a mandatory change is to pass from DevOps to Project management and no context-map row carries it | `pt.undecided.mandatory-change-progress-handover` | The deployment record stands; nothing is reported on an unrecorded link | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: precondition 2 and guarantee 4 (the work is done by each Product Team in its own product; the Technical Team does not run it).
 - `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: guarantees 4 and 5 (the Technical Team runs nothing in production; the vendor is not selected here).
-- Precondition 1 and guarantee 2 rest on the graph's mode reason, not on a catalog rule.
+- Precondition 1 and guarantee 2 rest on Product Development 9 and the accepted specification, not on a catalog rule.
 
 ## Related capabilities
 

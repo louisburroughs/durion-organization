@@ -35,7 +35,7 @@ Promises the Technical Team's members that what shows how the team could work be
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Measurements of how the team works | How the team's own processes perform; what is measured is Open (open question 3) | Project management (*Proposed:* from Progress tracking's output, `tech:journey/team-process-improvement` stage 1) | Open: whether a measure concerns a member (open question 4) | when the change starts from measurement |
+| *Proposed.* Measurements of how the team works | How the team's own processes perform; what is measured is Open (open question 3) | Project management (*Proposed:* from Progress tracking's output, `tech:journey/team-process-improvement` stage 1) | Open: whether a measure concerns a member (open question 4) | when the change starts from measurement |
 | A recurring problem or a lesson from another team's walk | What prompted a look at how the team works (home journey trigger) | The team's members; Cross-team improvement sharing for a lesson | no | when the change starts from it |
 | A finding of a shared-service performance review that concerns a Technical Team service | What the review against the agreement found (`mgmt:journey/service-performance-review`, stage 3) | Shared services management (`mgmt:capability/service-performance-review`); no context-map row (open question 2) | no | in `mgmt:journey/service-performance-review`, stage 4 |
 | The team's consensus on a proposed change | That the team agreed the change, or did not | Consensus decisions & escalation (`tech:capability/consensus-decision-making`) | no | to record a change as agreed |
@@ -46,14 +46,14 @@ Promises the Technical Team's members that what shows how the team could work be
 | --- | --- | --- | --- |
 | A proposed process change | A change to how the team works, with what prompted it; may be drafted by an AI agent; changes nothing | The members; Work coordinator; Consensus facilitator for the team's agreement | no |
 | The agreed process change | The change the team agreed by consensus | Consensus decisions & escalation (Team decision record keeping, to record it); Project management (Team work planning, to put it into practice; Cross-team improvement sharing, to share it) | no |
-| The improvements the team agreed after a review | What the team agreed in response to a review finding, for "Follow-up at the next review" (stage 6) | Open: no context-map row to Shared services management (open question 2) | no |
+| *Proposed.* The improvements the team agreed after a review | What the team agreed in response to a review finding, for "Follow-up at the next review" (stage 6) | Open: no context-map row to Shared services management (open question 2) | no |
 
 ## Preconditions
 
 1. Something prompts the change: a measurement, a recurring problem, a lesson from another team's walk, or a finding of a shared-service performance review concerning a Technical Team service (home journey trigger; `mgmt:journey/service-performance-review` stage 3 before stage 4; specification, scenario 1 "Given").
 2. To record a change as agreed: the team has agreed it by consensus; an AI draft, a measurement or one person's view is not that agreement (`tech:catalog/capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`; scenarios "A change to how the team works stands only when the team has agreed it" and "A measurement or an AI draft is not an agreed change").
 3. The change concerns the Technical Team's own working processes ("Each team improves its own processes", Technical domain map; scenario "Only the Technical Team's own processes are improved here").
-4. To measure: measures for the team's own processes are defined. Open: none is (home journey gap; open question 3).
+4. *Proposed.* To measure: measures for the team's own processes are defined. Open: none is (home journey gap; open question 3).
 
 ## Guarantees
 
@@ -73,10 +73,10 @@ Codes with the prefix `tech` are in the Technical Team's [`errors.md`](errors.md
 | --- | --- | --- | --- |
 | A change is to be proposed and nothing prompts it (no measurement, problem, lesson or review finding is given) | `tech.not-ready.nothing-to-improve-from` | Nothing is proposed | Give what prompted the look at how the team works, then start again |
 | A change is to be recorded as agreed and the team has not reached consensus on it | `tech.not-ready.no-consensus-decision-to-record` | Nothing is recorded as agreed; how the team works is unchanged (guarantee 2) | Take the proposed change to the team's consensus decision (Consensus decision-making) |
-| The team's processes are to be measured and no measures for them are defined | `tech.undecided.process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (open question 3) |
-| A review finding is to be taken in, or the improvements agreed are to go back for follow-up, and no context-map row carries them between Shared services management and Project management | `tech.undecided.service-review-handover-not-defined` | Nothing is sent or taken in on an assumed route | Stop and raise the open question (open question 2) |
-| An improvement action agreed with the Management Team in a service performance review is to bind the team without its own consensus | `tech.undecided.service-review-improvement-binding-not-defined` | Nothing is recorded as an agreed change on the review's say alone | Stop and raise the open question (open question 1) |
-| An agreed change is to be passed on or read and none is recorded | `tech.not-found.process-change-not-found` | Nothing is passed on | Check which change is meant, or take it to the team's agreement first |
+| *Proposed.* The team's processes are to be measured and no measures for them are defined | `tech.undecided.process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (open question 3) |
+| *Proposed.* A review finding is to be taken in, or the improvements agreed are to go back for follow-up, and no context-map row carries them between Shared services management and Project management | `tech.undecided.service-review-handover-not-defined` | Nothing is sent or taken in on an assumed route | Stop and raise the open question (open question 2) |
+| *Proposed.* An improvement action agreed with the Management Team in a service performance review is to bind the team without its own consensus | `tech.undecided.service-review-improvement-binding-not-defined` | Nothing is recorded as an agreed change on the review's say alone | Stop and raise the open question (open question 1) |
+| *Proposed.* An agreed change is to be passed on or read and none is recorded | `tech.not-found.process-change-not-found` | Nothing is passed on | Check which change is meant, or take it to the team's agreement first |
 | The capability is asked to change another team's processes, a service agreement, a published service level or the work plan, to record a decision itself, or to run a walk | `tech.declined.outside-team-process-improvement` | Nothing of these changes (guarantees 3, 4 and 5) | The team that owns the process; Shared services management for the agreement; where the service level is defined; Team work planning; Team decision record keeping; Cross-team improvement sharing |
 
 ## Rules enforced
@@ -86,8 +86,6 @@ No policy or invariant in the Technical Team's catalog governs this capability.
 - "Each team improves its own processes" (Technical and Management domain maps, Decisions from review); no catalog rule entry. Shows as precondition 3 and guarantee 5.
 - `mgmt:catalog/capability/common-consensus-decision-making` and `pt:catalog/invariant/consensus-not-voting`: precondition 2 and guarantee 2.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches the measurements and agreed changes the team keeps; no period is set (entry, open question 8).
-
-Guarantees 1 and 2 rest on the graph's mode, mode reason and relations, which are candidates.
 
 ## Related capabilities
 

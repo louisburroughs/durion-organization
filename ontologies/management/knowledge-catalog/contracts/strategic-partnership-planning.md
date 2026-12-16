@@ -34,8 +34,8 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Corporate themes and goals | The themes and goals the partnership is to serve | Strategy (`mgmt:capability/strategic-theme-setting`) | no | always |
-| Potential strategic partner | Which organization is a potential partner, and why | Strategy; or brought by a team or an investor. Open: no context-map row carries a partner from a team or from Existing investor relations | Open: the profile may name the partner's contact persons, owners or representatives (entry, open question 7) | always |
-| Alliances and joint plans | What the partner proposes or plans with Durion | External party: strategic partners, through an anti-corruption layer | Open, as above | when there is any |
+| Potential strategic partner | Which organization is a potential partner, and why | Strategy; or brought by a team or an investor. *Proposed:* Open: no context-map row carries a partner from a team or from Existing investor relations | *Proposed:* Open: the profile may name the partner's contact persons, owners or representatives (entry, open question 7) | always |
+| Alliances and joint plans | What the partner proposes or plans with Durion | External party: strategic partners, through an anti-corruption layer | *Proposed:* Open, as above | when there is any |
 | Technology assessment | How a technology partner or alliance fits Durion's technology | Chief technology officer | no | for a technology partner |
 | Portfolio fit | How the partnership fits the product portfolio | Portfolio steward (Product portfolio management) | no | always |
 | Decision to pursue or decline | That the partnership is to be pursued, or declined | The Management Team's consensus (Strategy & Governance 1) | no | always, before the plan is taken forward |
@@ -46,21 +46,21 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Partnership plan taken forward | The partner and the planned partnership, for screening and negotiation of terms | Open: Compliance (screening), Enterprise risk, and Business Support's Contract support (drafting and negotiation support) per the journey; no context-map row carries any of them | Open, as above |
+| Partnership plan taken forward | The partner and the planned partnership, for screening and negotiation of terms | *Proposed:* Open: Compliance (screening), Enterprise risk, and Business Support's Contract support (drafting and negotiation support) per the journey; no context-map row carries any of them | *Proposed:* Open, as above |
 | Declined opportunity | That the opportunity was declined, with the reasons | Strategy (kept in the subdomain) | no |
-| Alliances and joint plans | What is planned with the partner, as evidence for the strategy | Strategy (Strategic theme setting) | no |
+| *Proposed.* Alliances and joint plans | What is planned with the partner, as evidence for the strategy | Strategy (Strategic theme setting) | no |
 | The Management Team's answer on a research partnership | Agreed by the Management Team's consensus, or refused with the reason; recorded by the Chief technology officer (R-11) | Technology research & experiments (Technical Team), back on the same two-way row, as `mgmt:event/strategic-partnership-planning/research-partnership-decided` under `tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement` (mgmt4-052; mgmt5-073) | no |
 
 ## Preconditions
 
 1. The corporate themes and goals are set (`mgmt:capability/strategic-theme-setting`; specification, "A partner that fits the corporate goals is taken forward to screening and negotiation").
 2. A potential strategic partner has been identified (journey trigger; same scenario).
-3. Before the plan is taken forward: the decision to pursue the partnership has been taken (same scenario). Open: where the decision sits (entry, open question 1).
+3. Before the plan is taken forward: the decision to pursue the partnership has been taken (same scenario). The decision is the Management Team's consensus (Strategy & Governance 1).
 4. Before anything about Durion is given to a potential partner: it has passed the disclosure gate in Governance and Compliance (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`, point 2; specification, "What is given to a potential partner passes the disclosure gate").
 
 ## Guarantees
 
-1. A plan taken forward goes on to screening and then to negotiation of terms, and the partnership is not yet agreed ("A partner that fits the corporate goals is taken forward to screening and negotiation"). Open: the route to each (no context-map row).
+1. A plan taken forward goes on to screening and then to negotiation of terms, and the partnership is not yet agreed ("A partner that fits the corporate goals is taken forward to screening and negotiation"). *Proposed:* Open: the route to each (no context-map row).
 2. A profile, an assessment or a draft plan is never given or passed on as an agreed partnership; a partnership counts as agreed only once it is signed for the corporation ("An assessment or a draft plan is not an agreed partnership").
 3. No decision on a possible sanctions or export match is recorded here; it is left to the Trade compliance officer ("A possible screening match on the partner is decided in Compliance").
 4. Nothing about Durion leaves for a partner without passing the disclosure gate, and internal plans and the portfolio model are never given to a partner directly ("What is given to a potential partner passes the disclosure gate").
@@ -83,10 +83,10 @@ Strategy & Governance 1 settled who decides to pursue or decline a partnership (
 | A decision on a possible screening match is put forward in partnership planning | `mgmt.not-permitted.screening-decided-outside-compliance` | Nothing is recorded as a decision on the match (guarantee 3) | Take the match to the Trade compliance officer |
 | Running an agreed partnership is put to partnership planning | `mgmt.not-permitted.partner-relationship-running-out-of-scope` | Nothing is taken on (guarantee 5) | None here; out of scope until decided otherwise |
 | Licensing Durion's intellectual property to the partner is put forward | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is taken on or approved (guarantee 5) | None here; out of scope until decided otherwise |
-| A partner arrives from, or is to go to, another domain or team by a route no context map carries | `mgmt.undecided.partner-handover-not-agreed` | Open | Stop and raise the open question (entry, open question 3) |
-| The partner is blocked in screening | `mgmt.undecided.partnership-after-screening-block` | Open: what follows for the plan | Stop and raise the open question (entry, open question 4) |
-| The partner withdraws, or negotiation fails, before signature | `mgmt.withdrawn.partner-withdrew-before-agreement` | Nothing is agreed. Open: what is kept | Open; raise the open question |
-| A partnership plan is asked for and none exists | `mgmt.not-found.partnership-plan-not-found` | Nothing is returned in its place | Check the partner, or start identification |
+| *Proposed.* A partner arrives from, or is to go to, another domain or team by a route no context map carries | `mgmt.undecided.partner-handover-not-agreed` | Open | Stop and raise the open question (entry, open question 3) |
+| *Proposed.* The partner is blocked in screening | `mgmt.undecided.partnership-after-screening-block` | Open: what follows for the plan | Stop and raise the open question (entry, open question 4) |
+| *Proposed.* The partner withdraws, or negotiation fails, before signature | `mgmt.withdrawn.partner-withdrew-before-agreement` | Nothing is agreed. Open: what is kept | Open; raise the open question |
+| *Proposed.* A partnership plan is asked for and none exists | `mgmt.not-found.partnership-plan-not-found` | Nothing is returned in its place | Check the partner, or start identification |
 
 ## Rules enforced
 
@@ -113,12 +113,12 @@ Not reported: an edge to contract drafting, contract negotiation support or abov
 - Specification: [`../specifications/strategic-partnership-planning.feature`](../specifications/strategic-partnership-planning.feature)
 - Rules: [`../policies/strategic-partnerships-planned-up-to-agreement.md`](../policies/strategic-partnerships-planned-up-to-agreement.md), [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/trade-compliance-programme-and-screening-sit-in-compliance.md`](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)
 - Decisions: Management domain map, Decisions from review: "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?"; "Who owns trade compliance ...?"; "How do the executives fit a Management Team that decides by consensus?"
-- Cross-domain contracts it relies on: none exists. The hand-overs to Compliance, Enterprise risk and Business Support's Contract support have no context-map row; the external-party row for strategic partners has no cross-domain contract.
+- Cross-domain contracts it relies on: `tech:catalog/contract/technology-research-experiments-to-strategy-research-partnership-agreement` (Technical Team; Q-084, mgmt4-052). The hand-overs to Compliance, Enterprise risk and Business Support's Contract support have no context-map row; the external-party row for strategic partners has no cross-domain contract.
 
 ## Open questions
 
 1. Settled (Strategy & Governance 1): the decision to pursue or decline is the Management Team's consensus.
-2. Settled by Q-084 (mgmt4-052; the code `mgmt.undecided.research-partnership-as-strategic-partnership` is no longer raised here and is to be retired): a research partnership comes here as the Technical Team's request for the Management Team's agreement; the CTO puts it and records the answer (R-11). The cross-domain contract and its two events are the Technical Team's to write (tech4-019).
+2. Settled by Q-084 (mgmt4-052; the code `mgmt.undecided.research-partnership-as-strategic-partnership` is no longer raised here and is to be retired): a research partnership comes here as the Technical Team's request for the Management Team's agreement; the CTO puts it and records the answer (R-11). The cross-domain contract is written by the Technical Team (tech4-019).
 3. The routes from Strategy to Compliance, Enterprise risk and Contract support, and from teams and investors into Strategy, have no context-map row (entry, open question 3). Guarantee 1 is open until they do. The route from Technology research & experiments is settled by Q-084.
 4. What follows a block in screening, and a partner's withdrawal before signature.
 5. Whether the partner's profile holds personal data, and where it is kept.

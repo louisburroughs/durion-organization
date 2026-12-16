@@ -19,7 +19,7 @@ Promises the people-practice training that teams receive an outside training pro
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Training gap | What people-practice training is asked for and in-house material does not cover | People-practice training & materials: the new capability for feedback on the materials and their upkeep, which identifies gaps (`bss:capability/people-practice-materials-feedback`; People Enablement 6 and 7) | no | always |
-| Sourcing options and comparison of quotes | The sourcing routes open for the need, and the providers' quotes on a like-for-like basis | Open: Sourcing & purchasing advice holds both; no context-map row carries them to this subdomain (entry, open question 5) | no | when providers are compared; nothing requires the advice to be asked for |
+| *Proposed.* Sourcing options and comparison of quotes | The sourcing routes open for the need, and the providers' quotes on a like-for-like basis | Open: Sourcing & purchasing advice holds both; no context-map row carries them to this subdomain (entry, open question 5) | no | when providers are compared; nothing requires the advice to be asked for |
 | Provider's programmes and materials | What training providers offer, and the programme and materials obtained | Training & coaching providers (external party, through an anti-corruption layer; context map, section 3, "programmes, materials") | no | when providers are compared, and always for adaptation |
 | That the programme has been obtained | That the provider's programme and materials are available to Durion to adapt | The people-practice trainer's purchase at stage 4, from the Business Support Team's agreed budget within the Management Team's limits (People Enablement 9) | no | always for adaptation |
 | Published role and pay frameworks | The published roles and base pay rates an adapted programme must match | Talent acquisition (Management Team; context map, section 4, "role & pay frameworks") | no | always for adaptation |
@@ -30,9 +30,9 @@ Promises the people-practice training that teams receive an outside training pro
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Comparison of providers and programmes | The providers and programmes compared against the gap | People-practice training & materials (`bss:role/people-practice-trainer`) | no |
-| Judgment of fit | The provider whose programme fits the gap, as the people-practice trainer judged it, or that none does. It becomes adoption only when the provider's security and privacy checks have passed and the trainer buys at stage 4; a judgment that none fits is the decision not to adopt (People Enablement 9; Data Management & Security 12; second confirmation cycle, Q-101) | People-practice training & materials. To the capabilities that check, contract and buy: Open, no context-map row | no |
+| Judgment of fit | The provider whose programme fits the gap, as the people-practice trainer judged it, or that none does. It becomes adoption only when the provider's security and privacy checks have passed and the trainer buys at stage 4; a judgment that none fits is the decision not to adopt (People Enablement 9; Data Management & Security 12; second confirmation cycle, Q-101) | People-practice training & materials. *Proposed:* To the capabilities that check, contract and buy: Open, no context-map row | no |
 | Adapted programme and materials | The provider's programme stated in Durion's practices and frameworks | People-practice training & materials (the people-practice training capabilities, same subdomain, which release materials) | no |
-| Programmes brought in | Which outside programmes have been brought in | People-practice training & materials. To Marketing methods & training and to the Technical Team: Open (entry, open questions 9 and 10) | no |
+| *Proposed.* Programmes brought in | Which outside programmes have been brought in | People-practice training & materials. To Marketing methods & training and to the Technical Team: Open (entry, open questions 9 and 10) | no |
 
 ## Preconditions
 
@@ -62,12 +62,12 @@ Promises the people-practice training that teams receive an outside training pro
 | A programme is to be adapted and it has not been obtained from the provider | `bss.not-ready.outside-training-programme-not-obtained` | Nothing is adapted | The check, the contract and the purchase come first (other capabilities) |
 | A programme is to be adapted and no framework is published for a role it would describe | `bss.not-ready.frameworks-not-published` | The adapted programme states no role or pay rate the framework does not state | Takes it to Talent acquisition (Management Team) |
 | The capability is asked to sign with a provider, to buy the programme or to pay for it | `bss.declined.training-programme-purchase-not-made-here` | The judgment of fit stands; nothing is signed or bought here | The people-practice trainer buys through the contract, signature and budget capabilities of stage 4; Payables pays |
-| A programme brought in is asked for and none is recorded | `bss.not-found.no-outside-training-programme-recorded` | Nothing is returned | Uses in-house material, or states a gap |
-| It must be known what the provider permits Durion to change in its programme and materials | `bss.undecided.adaptation-rights-in-provider-materials` | The provider's material is not changed on a guess | Stops and raises the open question (entry, open question 7) |
-| A marketing or analytics programme is to be searched for or adapted here | `bss.undecided.outside-programme-beyond-people-practice` | Nothing changes in Marketing methods & training | Stops and raises the open question (entry, open question 9) |
-| The Technical Team asks which programmes Business Support already offers | `bss.undecided.programmes-offered-to-technical-team` | Open: no context-map row carries the answer | Raises the open question (entry, open question 10) |
-| A provider's programme needs facts about the people who take part | `bss.undecided.participant-data-for-outside-programme` | Nothing about an individual is held here or passed to a provider | Stops and raises the open question (entry, open question 12) |
-| The training provider cannot deliver the programme | `bss.undecided.outside-training-programme-not-delivered` | Open: no source covers it | Raises the open question (entry, open question 11) |
+| *Proposed.* A programme brought in is asked for and none is recorded | `bss.not-found.no-outside-training-programme-recorded` | Nothing is returned | Uses in-house material, or states a gap |
+| *Proposed.* It must be known what the provider permits Durion to change in its programme and materials | `bss.undecided.adaptation-rights-in-provider-materials` | The provider's material is not changed on a guess | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* A marketing or analytics programme is to be searched for or adapted here | `bss.undecided.outside-programme-beyond-people-practice` | Nothing changes in Marketing methods & training | Stops and raises the open question (entry, open question 9) |
+| *Proposed.* The Technical Team asks which programmes Business Support already offers | `bss.undecided.programmes-offered-to-technical-team` | Open: no context-map row carries the answer | Raises the open question (entry, open question 10) |
+| *Proposed.* A provider's programme needs facts about the people who take part | `bss.undecided.participant-data-for-outside-programme` | Nothing about an individual is held here or passed to a provider | Stops and raises the open question (entry, open question 12) |
+| *Proposed.* The training provider cannot deliver the programme | `bss.undecided.outside-training-programme-not-delivered` | Open: no source covers it | Raises the open question (entry, open question 11) |
 
 ## Rules enforced
 
@@ -88,9 +88,10 @@ Edges within `bss:journey/external-training-programme-adoption`. This capability
 | `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-security-requirements-guidance` | Search and comparison at stage 2 before the explanation of the check at stage 3 |
 | `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-security-requirements` | Stage 2 before stage 3 (`external-training-programme-adoption`; stage 1 before stage 2 of `external-programme-adoption`). A judgment that no provider fits needs no check (Q-101), so this is not `requires`. *Confirmed 10 December 2026 (C-27 A, C-31 B); for the graph* |
 | `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/role-and-pay-framework-alignment` | Both at stage 5; no source orders them |
-| `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-performance-review-guidance` | Adaptation at stage 5 before the review of the provider's results at stage 6. *Proposed for the graph (People Enablement 8):* also `precedes` `bss:capability/training-provider-review` (now in the graph) |
-
-The graph's edges `parallel_with` `bss:capability/demand-and-capacity-planning` (stage 1) and `precedes` `bss:capability/sourcing-options-advice` (the gap stated before the advice) no longer hold once gap identification leaves this capability (People Enablement 7); their replacement by edges from the new materials feedback capability is listed for the graph.
+| `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-performance-review-guidance` | Adaptation at stage 5 before the review of the provider's results at stage 6 |
+| `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/training-provider-review` | Adaptation at stage 5 before the review at stage 6 (People Enablement 8) |
+| `bss:capability/people-practice-materials-feedback` | precedes | `bss:capability/external-training-programme-sourcing` | The training gap the feedback shows comes before the search for an outside programme (People Enablement 7) |
+| *Proposed.* `bss:capability/external-training-programme-sourcing` | precedes | `tech:capability/external-training-and-certification` | Stage 2 (check of programmes Business Support already offers) before stage 3 (choice of provider and course) of the Technical Team's journey; open whether it serves the Technical Team (entry, open question 10) |
 
 Outside this journey: the capability requires `mgmt:capability/role-and-pay-frameworks` (precondition 5).
 
@@ -114,4 +115,4 @@ Outside this journey: the capability requires `mgmt:capability/role-and-pay-fram
 8. How an adapted programme is released to teams (entry, open question 8). Guarantee 1 ends at the hand-over inside the subdomain.
 9. Marketing and analytics programmes, and the Technical Team's check (entry, open questions 9 and 10).
 10. A provider that cannot deliver; personal data about the people who take part (entry, open questions 11 and 12).
-11. Guarantee 7 has no scenario in the specification.
+11. *Settled:* guarantee 7 rests on the accepted entry, Exceptions ("The capability holds nothing about an individual"; round 5b).

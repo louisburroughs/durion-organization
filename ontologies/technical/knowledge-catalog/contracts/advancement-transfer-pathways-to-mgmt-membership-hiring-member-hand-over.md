@@ -23,7 +23,7 @@ Promises the Management Team, once it has selected a Technical Team member throu
 - Technical Team context map, Management Team, row "Advancement & transfer pathways" (K-26): "A Technical member who moves into the Management Team, through Management's own hiring like any other candidate". Widened to two-way with the hand-over in the fifth open register (tech5-045, 11 December 2026) (`ontologies/technical/domain-models/context-map.md`).
 - Management Team context map, Technical Team: the mirror row "Membership & hiring", widened the same way (`ontologies/management/domain-models/context-map.md`).
 
-The widening is for `context-map-cartographer` to draw in both maps. Until it is drawn, this contract names the row as decided (FINAL-SET, tech5-045). The same hand-over to a Product Team is its own contract on its own row: [`advancement-transfer-pathways-to-membership-hiring-member-hand-over.md`](advancement-transfer-pathways-to-membership-hiring-member-hand-over.md). Both carry the same event ids (bss4-044).
+Both maps carry the widened two-way row (tech5-045). The same hand-over to a Product Team is its own contract on its own row: [`advancement-transfer-pathways-to-membership-hiring-member-hand-over.md`](advancement-transfer-pathways-to-membership-hiring-member-hand-over.md). Both carry the same event ids (bss4-044).
 
 ## Owner
 
@@ -57,9 +57,9 @@ This is a **service the Management Team uses once it has selected a member**. It
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Hand-over (of a member) | Technical Team | Proposed term; not yet in the glossary |
+| Transfer hand-over | Technical Team | In the glossary (draft) |
 | Selection (of a member) | Management Team | The Management Team's own hiring choice (K-26) |
-| Remaining development needs | Technical Team | Proposed term; what the receiving team needs to know is open (open question 2) |
+| *Proposed.* Remaining development needs | Technical Team | In the glossary (draft); what the receiving team needs to know is open (open question 2) |
 
 ## Error behaviour
 
@@ -68,8 +68,8 @@ This is a **service the Management Team uses once it has selected a member**. It
 | A hand-over is asked for a member the Management Team has not selected | `tech.not-ready.member-not-selected-by-receiving-team` | Selects the member through its own hiring first, or not at all |
 | The member declines the move | `tech.withdrawn.member-declined-move` | The selection ends; the Management Team may select someone else |
 | A part of the summary the member still objects to is asked for | `tech.not-ready.hand-over-content-not-agreed-by-member` | Takes the rest; decides by its own process whether to go ahead without that part |
-| The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
-| More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
+| *Proposed.* The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
+| *Proposed.* More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
 
 ## Links
 
@@ -80,6 +80,6 @@ This is a **service the Management Team uses once it has selected a member**. It
 
 ## Open questions
 
-1. The Management side's `consumes` entries for the two events, on `mgmt:operation/new-member-onboarding/read-onboarding-context` or another operation, and any event for its selection, are for the Management Team's agents to add. Which Management capability records the selection is not named in the sources.
+1. *Closed in part:* the hand-over event is consumed by `mgmt:operation/new-member-onboarding/read-onboarding-context` (`new-member-onboarding.yaml`). Member selection (`mgmt:capability/member-selection`) holds the team's selection. Still open, for the Management Team's agents to add: no Management operation consumes `member-declined-move`, and no event carries the selection.
 2. What the Management Team "needs to know", who in it may see it and for how long (`member-transfer-handover` contract, open question 4). No law is stated: the research notes on sharing members' information inside the company (tech5-078, tech5-079) wait for the licence check (E-02); the states involved are parked (E-03). US federal law first, then the states; Canada federal and provincial law differs.
 3. The personal-data flags have not been reviewed by Data Management & Security (tech4-035, tech5-026).

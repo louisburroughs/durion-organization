@@ -27,6 +27,10 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-026, tech3-032, tech3-046, tech3-048)
+  - tech:catalog/policy/engineering-principles-architecture
+  - tech:catalog/policy/engineering-principles-security
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-052)
 ---
 
 # Standards proposal drafting: capability contract
@@ -59,7 +63,7 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 
 ## Preconditions
 
-1. For a draft to be approved, declined or read: it exists, awaiting the Standards proposer (scenarios "A draft the Standards proposer has not approved is not a proposal" and "A declined draft is not submitted").
+1. *Proposed.* For a draft to be approved, declined or read: it exists, awaiting the Standards proposer (scenarios "A draft the Standards proposer has not approved is not a proposal" and "A declined draft is not submitted").
 2. For a submission: the Standards proposer has approved the draft (scenario "An approved draft is submitted to Standards as a proposed standard"; graph mode reason).
 3. For a revision or a retirement: the standard concerned is approved and published (scenario "A revision or retirement is proposed only for a published standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
 4. For a draft that starts from a team's request: the request came in through the one intake in Technical standards (Experimentation & Innovation 7). A packaged innovation is never a starting point on its own: it comes only as a proven pattern from the pattern catalog (same decision; entry, open question 1).
@@ -70,8 +74,8 @@ Promises the Management Team's Standards subdomain that every proposed standard,
 ## Guarantees
 
 1. A draft the Standards proposer has approved is submitted to Standards as a proposed standard, revision or retirement, and the Standards steward has it for a decision ("An approved draft is submitted to Standards as a proposed standard").
-2. Nothing is submitted to Standards before the Standards proposer approves it; a draft prepared with AI is not a proposal ("A draft the Standards proposer has not approved is not a proposal"; graph mode reason).
-3. A declined draft is not submitted, and the approved standards in force are unchanged ("A declined draft is not submitted").
+2. *Proposed.* Nothing is submitted to Standards before the Standards proposer approves it; a draft prepared with AI is not a proposal ("A draft the Standards proposer has not approved is not a proposal"; graph mode reason).
+3. *Proposed.* A declined draft is not submitted, and the approved standards in force are unchanged ("A declined draft is not submitted").
 4. A proposal binds no team and stays advice until Standards approves it; a standard it would revise or retire still applies until then ("A proposal binds no team until Standards approves it"; Technical domain map, Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?").
 5. No revision or retirement is proposed for a standard that is not approved and published ("A revision or retirement is proposed only for a published standard").
 6. This capability approves, publishes and retires nothing, and changes nothing in any team's product (entry, Where it sits and Exceptions; Technical scope decision "Architecture & platform services").
@@ -90,17 +94,17 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A draft is approved, declined or read and none exists | `tech.not-found.standard-proposal-draft-not-found` | Nothing changes | Has the draft prepared first |
-| A draft is to be submitted and the Standards proposer has not approved it | `tech.not-ready.standard-proposal-not-approved` | Nothing is submitted (guarantee 2) | Puts the draft to the Standards proposer |
-| The Standards proposer declines a draft | `tech.declined.standard-proposal-draft-not-accepted` | Nothing is submitted; the standards in force are unchanged (guarantee 3) | Redrafts, or leaves it |
+| *Proposed.* A draft is approved, declined or read and none exists | `tech.not-found.standard-proposal-draft-not-found` | Nothing changes | Has the draft prepared first |
+| *Proposed.* A draft is to be submitted and the Standards proposer has not approved it | `tech.not-ready.standard-proposal-not-approved` | Nothing is submitted (guarantee 2) | Puts the draft to the Standards proposer |
+| *Proposed.* The Standards proposer declines a draft | `tech.declined.standard-proposal-draft-not-accepted` | Nothing is submitted; the standards in force are unchanged (guarantee 3) | Redrafts, or leaves it |
 | A revision or retirement names a standard that is not approved and published | `mgmt.not-found.standard-not-published` (existing, Management) | Nothing is drafted or submitted (guarantee 5) | Checks which standard is meant |
 | A proposal is to be treated as binding, published, or applied to a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` | Nothing binds and nothing is published (guarantees 4 and 6) | Waits for Standards' decision; publication follows approval in Standards |
-| A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned; no draft is returned as a proposal | Checks which proposal is meant |
+| *Proposed.* A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned; no draft is returned as a proposal | Checks which proposal is meant |
 | A packaged innovation is to go forward as a standard proposal, or be recorded as a request, other than as a proven pattern from the pattern catalog | `tech.declined.innovation-not-a-proven-pattern` (new, **Proposal**; open register 2, tech2-034) | Nothing is drafted or recorded from it (guarantees 9 and 11) | Offers it to Pattern catalog curation once proven in use |
 | A draft is to be submitted before the teams it would bind have been heard, or without their comments recorded | `tech.not-ready.binding-teams-not-heard` (new, **Proposal**; open register 2, tech2-034) | Nothing is submitted (precondition 6; guarantee 8) | Hears the teams, records their comments, then submits |
-| It is needed what a proposal must hold, including whether a retirement names a successor | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* It is needed what a proposal must hold, including whether a retirement names a successor | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
 | A proposal Standards returned is put forward again as a new version that does not answer each of Standards' recorded reasons | `tech.declined.resubmission-without-response-to-reasons` (new; third open register, tech3-046; replaces the retired `tech.undecided.standard-proposal-resubmission-after-decline`) | Nothing is submitted; the returned proposal stays as returned (precondition 7; guarantee 12) | Redrafts to answer each reason, then puts the new version forward again |
-| A working standard is to be drafted from a regulatory requirement and it is not decided whether Standards or the Technical Team drafts it | `mgmt.undecided.working-standard-drafting-route` (existing, Management) | Nothing is drafted on an assumed route | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A working standard is to be drafted from a regulatory requirement and it is not decided whether Standards or the Technical Team drafts it | `mgmt.undecided.working-standard-drafting-route` (existing, Management) | Nothing is drafted on an assumed route | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -108,6 +112,7 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 - `tech:catalog/policy/one-register-of-recommendations-and-adoptions` (point 1): a packaged innovation recorded as a recommendation is not a standard; guarantee 9.
 - "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map; no catalog entry): guarantees 4 and 6, `tech.declined.standard-proposal-binds-no-team`.
 - "The Technical Team proposes a retirement, and any team may ask it to; Standards approves" (domain maps, Decisions from review; no catalog entry): guarantees 1 and 4.
+- Engineering principles named by the accepted specification: [architecture](../policies/engineering-principles-architecture.md) (EP-ARC-13), [security](../policies/engineering-principles-security.md) (EP-SEC-04, -10). Which term each enforces is open.
 
 ## Related capabilities
 
@@ -137,4 +142,4 @@ No edge to Innovation packaging, Licence clearance record keeping, Vendor and li
 5. Settled: what follows a return in Standards (tech3-046; guarantee 12; entry, open question 5).
 6. Who drafts a working standard from a regulatory requirement (entry, open question 6).
 7. The two context maps word the Standards row differently (entry, open question 7).
-8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain and context maps and a draft Management contract; guarantee 7 on a decision of The Board of 7 December 2026, read as naming this capability (entry, open question 10).
+8. Guarantees 2 and 3 rest on @proposed scenarios; the other guarantees rest on decided scenarios, recorded decisions or the accepted entry.

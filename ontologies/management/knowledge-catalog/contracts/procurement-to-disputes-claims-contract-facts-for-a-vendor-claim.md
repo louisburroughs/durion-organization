@@ -36,19 +36,19 @@ When an issue with a vendor of the corporation, or with a vendor every product d
 | --- | --- | --- | --- |
 | Procurement | Disputes & claims | Contract facts for a vendor claim | When a vendor issue becomes a claim, the contract facts are handed to Disputes & claims (The Board, C-19) |
 
-Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. `mgmt-risk-compliance` agreed to C-19 (third open register, mgmt3-039). In the graph, both source capabilities are to `relates_to` Disputes & claims with the role "receives the contract facts for a vendor claim (C-19)" (mgmt3-033; a graph change for the steward).
+Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. `mgmt-risk-compliance` agreed to C-19 (third open register, mgmt3-039). In the graph, both source capabilities `relates_to` Disputes & claims; whether their role texts are reworded to mgmt3-033's is a graph change for the steward.
 
 ## Owner
 
 Procurement subdomain, Shared Operations domain, Management Team: it holds the contracts and owns the meaning of what it hands over. Disputes & claims (Risk & Compliance domain) owns the claim and every decision on it. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capabilities: `mgmt:capability/corporate-vendor-management` and `mgmt:capability/shared-vendor-contract-ownership` (operation `hand-over-contract-facts` in each). Receiving capability: `mgmt:capability/lawsuit-and-claim-intake` (operation `propose-claim-record`, as its tool design names it; for `mgmt-risk-compliance` to add the `consumes` entries). `mgmt:capability/supplier-claim-pursuit` also names the input.
+Source capabilities: `mgmt:capability/corporate-vendor-management` and `mgmt:capability/shared-vendor-contract-ownership` (operation `hand-over-contract-facts` in each). Receiving capability: `mgmt:capability/lawsuit-and-claim-intake` (operation `propose-claim-record`, as its tool design names it). `mgmt:capability/supplier-claim-pursuit` also names the input.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Contract facts for a vendor claim | The contract, its terms and the record of the issue (escalation and outcome) | No for a corporate vendor; for a vendor every product depends on, flagged yes while the contract may name a signatory who is a person (shared vendor contract ownership, open question) | Once the issue has become a claim (capability contracts, guarantee 8 and guarantee 15) |
+| Contract facts for a vendor claim | The contract, its terms and the record of the issue (escalation and outcome) | No for a corporate vendor; *Proposed:* for a vendor every product depends on, flagged yes while the contract may name a signatory who is a person (shared vendor contract ownership, open question) | Once the issue has become a claim (capability contracts, guarantee 8 and guarantee 15) |
 
 Events: `mgmt:event/corporate-vendor-management/contract-facts-handed-over`, emitted by `mgmt:operation/corporate-vendor-management/hand-over-contract-facts`; `mgmt:event/shared-vendor-contract-ownership/contract-facts-handed-over`, emitted by `mgmt:operation/shared-vendor-contract-ownership/hand-over-contract-facts`.
 
@@ -74,7 +74,7 @@ Kind of interface: an agreed message between two domains of the Management Team.
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Vendor / supplier | Management (draft) | Used for the same parties (corporate vendor management, open question 10) |
-| Claim | none | When a vendor issue becomes a claim is not defined (`mgmt.undecided.vendor-issue-to-claim-handover`, narrowed, raised by `lawsuit-and-claim-intake` and `supplier-claim-pursuit`; mgmt3-044) |
+| *Proposed.* Claim | none | When a vendor issue becomes a claim is not defined (`mgmt.undecided.vendor-issue-to-claim-handover`, narrowed, raised by `lawsuit-and-claim-intake` and `supplier-claim-pursuit`; mgmt3-044) |
 
 ## Error behaviour
 
@@ -86,7 +86,7 @@ Kind of interface: an agreed message between two domains of the Management Team.
 
 ## Links
 
-- Capability contracts on each side: Procurement: [`corporate-vendor-management`](corporate-vendor-management.md), [`shared-vendor-contract-ownership`](shared-vendor-contract-ownership.md). Disputes & claims: [`lawsuit-and-claim-intake`](lawsuit-and-claim-intake.md) (for `mgmt-risk-compliance` to confirm the consumer).
+- Capability contracts on each side: Procurement: [`corporate-vendor-management`](corporate-vendor-management.md), [`shared-vendor-contract-ownership`](shared-vendor-contract-ownership.md). Disputes & claims: [`lawsuit-and-claim-intake`](lawsuit-and-claim-intake.md) (consumer confirmed by `mgmt-risk-compliance`, round 6).
 - Specifications: [`../specifications/corporate-vendor-management.feature`](../specifications/corporate-vendor-management.feature) ("Contract facts for a vendor claim go to Disputes & claims"), [`../specifications/shared-vendor-contract-ownership.feature`](../specifications/shared-vendor-contract-ownership.feature).
 - Decisions: The Board, C-19; third open register, mgmt3-018, mgmt3-033, mgmt3-039 and mgmt3-044.
 

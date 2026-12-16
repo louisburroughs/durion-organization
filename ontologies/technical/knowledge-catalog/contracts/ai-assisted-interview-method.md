@@ -36,7 +36,7 @@ Promises every Product Team that runs practitioner research, and Domain agent me
 | The practitioner research safeguards | What interviews must follow on consent, data, access and retention | Practitioner research methods, same subdomain (`tech:catalog/contract/practitioner-research-safeguards`, guarantee 1) | no | for the method to be offered |
 | The interview practice the guidelines record | Knowledge needs as the starting point; probing for goal, value, decisions, inputs, outcomes, exceptions and constraints; comparing what is said with what is done; findings as evidence | Product-ontology guidelines, guide 4 (*Established*) | no | always |
 | The agent side of the method | What the method must say for interview agents built on it | Agent methods engineer (`tech:role/agent-methods-engineer`), contributing role in the graph; Domain agent methods (row "interview & observation agents") | no | when agents take part |
-| What a method pilot showed | How a drafted method worked with domain practitioners | Domain practitioners, through an anti-corruption layer ("method pilots", Technical context map, section 3). Open: piloting sits in another capability (*Research method piloting*), not written | no (findings only) | open |
+| *Proposed.* What a method pilot showed | How a drafted method worked with domain practitioners | Domain practitioners, through an anti-corruption layer ("method pilots", Technical context map, section 3). Piloting sits in *Research method piloting* (`tech:capability/research-method-piloting`; contract [`research-method-piloting.md`](research-method-piloting.md)), which holds the pilot result in Practitioner research methods | no (findings only) | open |
 | The methodologist's setting | That a person holding the Practitioner research methodologist role has set the method | Practitioner research methodologist (`tech:role/practitioner-research-methodologist`) | no | for the method to stand |
 
 ## Outputs
@@ -44,12 +44,12 @@ Promises every Product Team that runs practitioner research, and Domain agent me
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The AI-assisted interview method | How structured, AI-assisted interviews of practitioners are run, with interview guides and the safeguards it carries | Knowledge acquisition & practitioner research, Product Team (existing cross-domain contract, row "practitioner research methods"); Domain agent methods (cross-domain contract, row "interview & observation agents") | no |
-| A drafted revision | An interview method or guide drafted or revised with AI help, not yet set | Practitioner research methodologist; held in Practitioner research methods | no |
+| *Proposed.* A drafted revision | An interview method or guide drafted or revised with AI help, not yet set | Practitioner research methodologist; held in Practitioner research methods | no |
 
 ## Preconditions
 
 1. For the method to be offered: the practitioner research safeguards have been set ("A new Product Team sets up its practitioner research with the method the methodologist has set", Given; `tech:catalog/contract/practitioner-research-safeguards`, guarantee 1).
-2. For the method, or a revision, to stand or be offered: a person holding the Practitioner research methodologist role has set it ("An interview guide drafted with AI help is not the method until the methodologist sets it"; graph mode reason).
+2. *Proposed.* For the method, or a revision, to stand or be offered: a person holding the Practitioner research methodologist role has set it ("An interview guide drafted with AI help is not the method until the methodologist sets it"; graph mode reason).
 3. For the method to be read: it has been set (guarantee 1).
 
 ## Guarantees
@@ -57,7 +57,7 @@ Promises every Product Team that runs practitioner research, and Domain agent me
 1. The method the Practitioner research methodologist has set is available to Product Teams with the practitioner research methods, and to Domain agent methods, and states the practitioner research safeguards it carries ("A new Product Team sets up its practitioner research with the method the methodologist has set").
 2. The method asks that interviews follow the knowledge needs found in the team's domain model, capabilities and specifications; that the interviewer probes for the goal, value, decisions, inputs, outcomes, exceptions and constraints behind each task; and that what practitioners say is compared with what they are observed to do ("The method directs interviews past screens to the business behind the work"; guide 4, *Established*).
 3. The method treats findings as evidence recorded in the team's RAG, which becomes approved knowledge only after human stewards and practitioners validate the interpretations through the team's catalog ("Interview findings are evidence until the catalog accepts them"; guide 4, *Established*; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
-4. A method or guide drafted or revised with AI help is not offered as the method until the methodologist has set it; the method set before still stands ("An interview guide drafted with AI help is not the method until the methodologist sets it"). Rests on the graph's candidate mode.
+4. *Proposed.* A method or guide drafted or revised with AI help is not offered as the method until the methodologist has set it; the method set before still stands ("An interview guide drafted with AI help is not the method until the methodologist sets it"). Rests on the graph's candidate mode.
 5. The method sets no safeguard, privacy requirement, retention period or jurisdiction of its own; the Technical Team approves, stops or runs nothing of a team's research, obtains no consent and holds no research records ("The method runs no team's research and holds no research records"; guide 4; Technical context map, design principles 1 and 2; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
 6. The method holds no personal data (entry, Personal data).
 
@@ -69,13 +69,13 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The method is to be offered and no practitioner research safeguards have been set | `tech.not-found.research-safeguards-not-found` (existing) | Nothing is offered as the method (precondition 1) | Waits for the safeguards from Practitioner research safeguards |
-| A drafted method or guide is to be offered or read as the method and the methodologist has not set it | `tech.not-ready.interview-method-not-set` | Nothing is offered; the method set before stands (guarantee 4) | Puts the draft to the Practitioner research methodologist |
-| The method is asked for and none has been set | `tech.not-found.interview-method-not-found` | Nothing is given as the method; no draft is given in its place | Waits for, or asks for, the method |
+| *Proposed.* The method is to be offered and no practitioner research safeguards have been set | `tech.not-found.research-safeguards-not-found` (existing) | Nothing is offered as the method (precondition 1) | Waits for the safeguards from Practitioner research safeguards |
+| *Proposed.* A drafted method or guide is to be offered or read as the method and the methodologist has not set it | `tech.not-ready.interview-method-not-set` | Nothing is offered; the method set before stands (guarantee 4) | Puts the draft to the Practitioner research methodologist |
+| *Proposed.* The method is asked for and none has been set | `tech.not-found.interview-method-not-found` | Nothing is given as the method; no draft is given in its place | Waits for, or asks for, the method |
 | The method is asked to set a safeguard, privacy requirement or retention period, to approve, stop or run a team's interviews, to obtain consent, or to hold research records | `tech.declined.outside-ai-assisted-interview-method` | Nothing of it is done (guarantee 5) | Practitioner research safeguards for safeguards; Business Support for requirements and periods; the Product Team runs its research and holds its records |
-| The method is to say how or when consent is obtained or recorded in an interview | `tech.undecided.consent-recording-not-defined` (existing) | The method carries the safeguard's request for consent and says no more | Stops and raises the open question (entry, open question 1) |
-| The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen (guarantee 5) | Stops and raises the open question (entry, open question 2) |
-| Product Teams or Domain agent methods are to be told that the method changed | `tech.undecided.interview-method-change-notice-not-defined` | The set method is available to read; no notice is sent on an assumption | Stops and raises the open question (entry, open questions 4 and 6) |
+| *Proposed.* The method is to say how or when consent is obtained or recorded in an interview | `tech.undecided.consent-recording-not-defined` (existing) | The method carries the safeguard's request for consent and says no more | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen (guarantee 5) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Product Teams or Domain agent methods are to be told that the method changed | `tech.undecided.interview-method-change-notice-not-defined` | The set method is available to read; no notice is sent on an assumption | Stops and raises the open question (entry, open questions 4 and 6) |
 
 ## Rules enforced
 
@@ -107,5 +107,5 @@ Edges to other capabilities of `tech:journey/new-product-ontology-start` only. R
 2. Which jurisdictions' law applies (entry, open question 2); no source in the RAG.
 3. What attributed evidence names (entry, open question 3).
 4. How teams and Domain agent methods learn of a changed method (entry, open questions 4 and 6).
-5. What a method pilot feeds back, and through which capability (fourth input): *Research method piloting* has no contract yet.
-6. Guarantees 2 and 3 rest on guide 4's *Established* practice in draft guidelines; guarantees 4 and 5 on the graph's candidate mode and draft maps and policies; none is ratified.
+5. What a method pilot feeds back, and through which capability (fourth input): *Research method piloting* has a contract ([`research-method-piloting.md`](research-method-piloting.md)); how its result reaches this method is still open (its open question 5).
+6. Guarantee 4 rests on the candidate mode and a @proposed scenario; guarantees 2, 3 and 5 rest on the accepted entry, specification and policies.

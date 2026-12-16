@@ -33,13 +33,13 @@ Contract support (Business Support Team, Legal) owns the meaning of the off-boar
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The process the tools automate | The current off-boarding process, and each published revision of it | no | Once a person holding the Contract counsel role has published it. None is written yet |
+| The process the tools automate | The current off-boarding process, and each published revision of it, with the approved data rules and the privacy check of its data steps inside it (Data Management & Security 15) | no | Once a person holding the Contract counsel role has published it. None is written yet |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing a source records | Open: whether Contract support needs to know what the tools automate before it revises the process (open question 1) | no | Open |
+| *Proposed.* Nothing a source records | Open: whether Contract support needs to know what the tools automate before it revises the process (open question 1) | no | Open |
 
 ## Permitted interactions
 
@@ -54,19 +54,19 @@ An **agreed message** between two teams: the published process, and each revisio
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Off-boarding process | Product Team | Business Support's glossary does not hold it; proposed for it in this run. Whether the Technical glossary holds it was not checked |
+| Off-boarding process | Product Team | Business Support's and the Technical Team's glossaries hold it with the same meaning |
 | Customer off-boarding | Product Team | |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; builds nothing on an assumed process |
-| What the tools automate, or a need to change the process, is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
+| *Proposed.* The process is asked for and none is published | `bss.not-found.no-off-boarding-process-published` | Asks Contract support; builds nothing on an assumed process |
+| *Proposed.* What the tools automate, or a need to change the process, is to come back | `bss.undecided.contract-support-handover-message` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`off-boarding-process-development.md`](off-boarding-process-development.md); Technical Team side: `tech:capability/customer-off-boarding-automation-tooling` (its contract is written in the same run by its own agent; not checked here).
+- Capability contracts on each side: [`off-boarding-process-development.md`](off-boarding-process-development.md); Technical Team side: [`customer-off-boarding-automation-tooling.md`](../../../technical/knowledge-catalog/contracts/customer-off-boarding-automation-tooling.md).
 - Specifications: [`../specifications/off-boarding-process-development.feature`](../specifications/off-boarding-process-development.feature)
 - Rules: [`../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md`](../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md) (statements 1 and 4)
 - Decisions: Business Support domain map, Decisions from review, "Who owns the end of a customer subscription (off-boarding)?" and "Which subdomains hold customer off-boarding in each team?"
@@ -74,5 +74,5 @@ An **agreed message** between two teams: the published process, and each revisio
 ## Open questions
 
 1. The row is one-way. Whether what the tools can automate, or a step they cannot, comes back to Contract support is not carried by a row.
-2. *Closed by Data Management & Security 15 (7 December 2026):* the data rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, on this row; no separate row carries them. The decision records that it needs agreement from `tech-ai-agent-engineering`.
+2. *Closed by Data Management & Security 15 (7 December 2026):* the data rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, on this row; no separate row carries them. The Technical side records it in its accepted entry (Exceptions, "The data rules come inside the process").
 3. Whether a revision of the process obliges a revision of the tools, and by when, is not recorded (`tech:journey/off-boarding-automation-revision`).

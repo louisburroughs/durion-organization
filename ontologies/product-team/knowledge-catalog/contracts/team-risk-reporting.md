@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/financial-risk-reporting
   - pt:catalog/contract/team-vendor-exit-planning
   - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/policy/team-manages-its-own-key-person-dependency
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
@@ -75,7 +76,7 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 4. The financial risks reach Enterprise risk only through this report, not on their own ("The financial risks reach Enterprise risk only through the team's report"; L3).
 5. An event-driven report (customer data loss, emergency referral, an AI-agent incident) keeps its own route and is not replaced by this report ("An event-driven report keeps its own route"; L3).
 6. The report is in the team's own terms; the team does not translate it into the enterprise risk taxonomy (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
-7. The report names no member and holds no fact about one person ("A report names no member"; same contract, guarantee 4). *Proposed shape*, resting on the register's draft contract.
+7. The report names no member and holds no fact about one person ("A report names no member"; same contract, guarantee 4; Risk & Compliance 5).
 8. Reporting decides nothing about a risk and changes no budget, plan or TMLU ("Reporting decides nothing and changes no budget, plan or TMLU"; same contract, guarantee 7).
 9. A team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams. The team states each in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm; key-person risk is reported in aggregate only; a security risk goes through Security policy & risk, not here (P-22, The Board, 11 December 2026, asked as bss4-076 and applied here as the one shared definition). No scenario.
 10. One report is sent each quarter, within 15 working days of quarter end; the team's consensus on it is recorded by the Consensus facilitator and the Work coordinator sends it (P-40, The Board, 11 December 2026; P-32; R-26, R-34). No scenario.
@@ -95,7 +96,7 @@ All codes are new with this contract and are reported for the Product Team's `er
 | A draft or report names a member or holds a fact about one person | `pt.not-permitted.member-named-in-team-risk-report` | Nothing about the person is sent (guarantee 7) | Puts the risk as a responsibility or piece of work, without the member |
 | The capability is asked to assess, rank, treat or accept a risk, or to change a budget, plan or TMLU | `pt.declined.outside-team-risk-reporting` | Nothing changes (guarantee 8) | Enterprise risk for assessment; the team's consensus for its own treatment; the owning capability for a change |
 | An event-driven report is put forward to be carried as the periodic report | `pt.declined.event-risk-not-carried-in-team-risk-report` | It keeps its own route (guarantee 5) | Sends it by its own route |
-| The register cannot take the report because the taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
+| *Proposed.* The register cannot take the report because the taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
 
 The row for `pt.undecided.team-risk-not-defined` was removed on 11 December 2026: P-22 defines a team risk (guarantee 9) and P-32 sets what the report holds. The row for `pt.undecided.team-risk-reporting-cycle-not-defined` was removed on 11 December 2026 (fifth open register, stage 2): the cycle is stated in `mgmt:catalog/capability/enterprise-risk-register` and its contract (guarantee 13), so the condition of pt5-022 is met; retiring the code is the Product Team steward's.
 
@@ -105,16 +106,18 @@ The row for `pt.undecided.team-risk-not-defined` was removed on 11 December 2026
 - `mgmt:catalog/contract/enterprise-risk-register`, guarantees 2, 4 and 7: guarantees 6, 7 and 8.
 - Management decisions steward survey, Risk & Compliance 5: guarantees 2 and 7.
 - Leftover decision L3 and open point 2 (9 December 2026): guarantees 3, 4 and 5.
+- `pt:catalog/policy/team-manages-its-own-key-person-dependency`: the Inputs row on the residual key-person dependency; guarantee 7.
 
 ## Related capabilities
 
-Edges proposed in the notes file for the knowledge steward.
+All in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team risk reporting (`pt:capability/team-risk-reporting`) | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 before stage 2 of `mgmt:journey/enterprise-risk-reporting-cycle`; the register takes the report in |
 | Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Team risk reporting | Its approved report is an input (L3); its edges to `mgmt:subdomain/enterprise-risk` and `mgmt:capability/enterprise-risk-register` are removed (pt-032) |
 | Team vendor exit planning (`pt:capability/team-vendor-exit-planning`) | precedes | Team risk reporting | The vendor risk result is an input (open point 2) |
+| Team vendor management (`pt:capability/team-vendor-management`) | precedes | Team risk reporting | The team's own vendor risk result is an input (open point 2) |
 | Key dependency tracking (`pt:capability/key-dependency-tracking`) | precedes | Team risk reporting | The residual key-person dependency is an aggregate input (pt-030) |
 | Release planning and rollback (`pt:capability/release-planning-and-rollback`) | precedes | Team risk reporting | An input to the team's risk report: the periodic delivery risk, where deployment risk is weighed (pt-029; open register 2, pt2-036). Not `triggers`: an event keeps its own route |
 | Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | precedes | Team risk reporting | An input to the team's risk report: the periodic AI-agent risk (pt-029; open register 2, pt2-036). Not `triggers`: an AI-agent incident keeps its own route |

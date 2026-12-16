@@ -61,13 +61,13 @@ An **agreed message** between two teams. It is not an approval gate: it approves
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Shipped component inventory | Product Team | The record `shipped-component-inventory` keeps, called the shipped-component record on the row |
-| Register of recommendations and adoptions | Technical Team | The one register (R-28) |
+| Recommendation and adoption register | Technical Team | The one register (R-28) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The record is read before any build has generated it | `pt.not-ready.shipped-component-inventory-not-generated` | Waits for the next build |
+| *Proposed.* The record is read before any build has generated it | `pt.not-ready.shipped-component-inventory-not-generated` | Waits for the next build |
 | A component is looked for and the product does not ship it | `pt.not-found.shipped-component-not-found` | Records no adoption |
 
 ## Links

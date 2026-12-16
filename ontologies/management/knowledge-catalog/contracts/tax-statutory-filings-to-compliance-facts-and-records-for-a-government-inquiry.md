@@ -21,7 +21,8 @@ sources:
   - mgmt:catalog/capability/tax-assessment-handling
   - mgmt:catalog/specification/tax-assessment-handling
   - mgmt:catalog/contract/tax-assessment-handling
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles, accepted in approval rounds 3 and 4a)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Facts and records for a government inquiry (tax): cross-domain contract
@@ -48,14 +49,14 @@ Source capability: `mgmt:capability/tax-assessment-handling`. Receiving capabili
 | --- | --- | --- | --- |
 | Facts and records for a government inquiry | The facts and records of the tax matter that the response needs, approved by the accountable role holder in Tax & statutory filings | yes, flagged until it is known that none is included; the records stay held in the Finance subdomains they come from | When they have been assembled and approved (tax assessment handling contract, guarantees 1 and 2) |
 
-Unapproved facts and records are never exposed (tax assessment handling contract, guarantee 2). Nothing is made up to fill a gap (guarantee 6).
+*Proposed:* Unapproved facts and records are never exposed (tax assessment handling contract, guarantee 2). Nothing is made up to fill a gap (guarantee 6).
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| That an inquiry or audit on a tax matter is open | That Compliance leads a response to a tax authority | no | Before anything is assembled. Open: no context-map row carries it back to Tax & statutory filings (open question 1) |
-| What the response needs | Which facts and records are asked for | Open | Before anything is assembled. Open, as above |
+| That an inquiry or audit on a tax matter is open | That Compliance leads a response to a tax authority | no | Before anything is assembled. *Proposed:* Open: no context-map row carries it back to Tax & statutory filings (open question 1) |
+| What the response needs | Which facts and records are asked for | *Proposed:* Open | Before anything is assembled. *Proposed:* Open, as above |
 
 ## Permitted interactions
 
@@ -64,9 +65,9 @@ Kind of interface: an agreed message between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Tax & statutory filings | Supply facts and records it has assembled and approved | Answer the tax authority itself: Compliance always leads and is the single point of contact (Decisions from review) |
-| Tax & statutory filings | Pass on a notice that reached it | Supply facts and records the accountable role holder has not approved |
-| Compliance | Use the facts and records in the response it leads | Change the facts and records supplied: their meaning is owned in Tax & statutory filings. Open: how a correction is asked for (open question 3) |
-| Compliance | Ask for what the response needs | Open: whether Compliance may read the books or the billing data directly. No row gives it (open question 2) |
+| Tax & statutory filings | Pass on a notice that reached it | *Proposed:* Supply facts and records the accountable role holder has not approved |
+| Compliance | Use the facts and records in the response it leads | Change the facts and records supplied: their meaning is owned in Tax & statutory filings. *Proposed:* Open: how a correction is asked for (open question 3) |
+| Compliance | Ask for what the response needs | *Proposed:* Open: whether Compliance may read the books or the billing data directly. No row gives it (open question 2) |
 
 ## Shared meaning
 
@@ -82,9 +83,9 @@ Kind of interface: an agreed message between two domains of one team.
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Facts and records are asked for and no assessment, enquiry or audit is with Compliance | `mgmt.not-ready.tax-assessment-not-with-compliance` | Compliance takes the matter up first |
-| Facts and records are asked for and the Financial controller has not approved them | `mgmt.not-ready.tax-facts-and-records-not-approved` | Compliance waits; nothing unapproved is used in a response |
-| A record asked for has not been supplied by the subdomain that holds it | `mgmt.not-ready.tax-records-not-supplied-by-holder` | Compliance waits or answers without it; which is open |
-| It must be settled what personal data a supply may hold | `mgmt.undecided.personal-data-in-tax-records-supply` | Stop and raise the open question |
+| *Proposed.* Facts and records are asked for and the Financial controller has not approved them | `mgmt.not-ready.tax-facts-and-records-not-approved` | Compliance waits; nothing unapproved is used in a response |
+| A record asked for has not been supplied by the subdomain that holds it | `mgmt.not-ready.tax-records-not-supplied-by-holder` | *Proposed:* Compliance waits or answers without it; which is open |
+| *Proposed.* It must be settled what personal data a supply may hold | `mgmt.undecided.personal-data-in-tax-records-supply` | Stop and raise the open question |
 
 ## Links
 
@@ -99,4 +100,4 @@ Kind of interface: an agreed message between two domains of one team.
 2. Whether Compliance may read the records where they are held, or only receives what is supplied.
 3. How Compliance asks for a correction or for more, and whether each further supply is approved again.
 4. What personal data a supply may hold, and which security, privacy and retention requirements bind it once it is with Compliance.
-5. Whether this link also carries facts and records for a routine exchange with a tax authority that is not an inquiry. The regulatory filings and inspections entry records that this row is for an inquiry, not for a routine filing.
+5. Settled for a question on a filed return: it stays in Tax & statutory filings and does not use this link; an assessment, enquiry or audit is led by Compliance (steward survey Risk & Compliance 10). Still open for other kinds of routine exchange.

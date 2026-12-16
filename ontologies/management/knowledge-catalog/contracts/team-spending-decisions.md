@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39; E-1)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-07, mgmt4-037, mgmt4-044)
@@ -37,7 +38,7 @@ Promises the Management Team's members that what the team spends its own operati
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The spending need | What the Management Team needs to buy or pay for from its own budget, and its expected cost | A member of the Management Team, through the Management Team budget steward | no | always |
-| The team's operating budget and what is left of it | The agreed budget and the spend against it | Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`; `mgmt:capability/budget-spend-tracking`) | no | always for the budget; what must be shown of the remaining room is Open |
+| The team's operating budget and what is left of it | The agreed budget and the spend against it | Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`; `mgmt:capability/budget-spend-tracking`) | no | always for the budget; *Proposed:* what must be shown of the remaining room is Open |
 | The team's consensus on the item | That the team has, or has not, reached consensus to spend | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | when the item is a collective decision, that is, every item not on the short list of guarantee 8 |
 | Whether the item is on the short list | That the item is in a line of the board-approved operating budget the team already agreed and is one of the three kinds of guarantee 8, that no member declared a personal stake, and that it commits no money for over 12 months | Management Team budget steward, from the team's operating budget (`mgmt:capability/operating-budget-planning`) and Decision conflict handling | no | always |
 | A case prepared with the help of AI | Options and their cost, binding nobody | Management Team budget steward | no | optional |
@@ -47,7 +48,7 @@ Promises the Management Team's members that what the team spends its own operati
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The spending decision | That the team has decided to spend, or not, on the item from its operating budget | Team budget & profit-share allocation (the budget and its tracking); the member who stated the need | no |
-| What the team has decided to purchase | The Management Team's own team purchase, made within its limits, for payment | Payables (`mgmt:capability/team-purchase-payment`, "payment of the team's own purchases made within its limits"; fifth open register mgmt5-005, X13). No context-map row yet (open question 4) | no |
+| What the team has decided to purchase | The Management Team's own team purchase, made within its limits, for payment | Payables (`mgmt:capability/team-purchase-payment`, "payment of the team's own purchases made within its limits"; fifth open register mgmt5-005, X13), on the context-map row Team budget & profit-share allocation -> Payables (mgmt5-005, X13); no cross-domain contract yet | no |
 | The matter, returned as not for this capability | That the request concerns money other than the team's operating budget | The requester; Capital planning is where it is taken | no |
 
 ## Preconditions
@@ -80,7 +81,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The request is to spend corporate retained funds or portfolio capital | `mgmt.not-permitted.spending-outside-team-operating-budget` | Guarantee 4 | Takes it to Capital planning. A capital item of the corporation's own goes to corporate capital spending planning, in this subdomain |
 | The request is for another team's funding (for example a Product Team's request beyond its budget) | `mgmt.not-permitted.other-team-funding-not-a-team-spending-decision` | Guarantee 5 | Takes it to Capital planning; how a team asks for a change to its funding envelope between rounds is open there (`mgmt.undecided.funding-envelope-change-between-rounds`) |
 | An item is treated as needing no collective decision and is not on the short list (guarantee 8) | `mgmt.not-permitted.item-not-on-short-list` (new; fifth open register mgmt5-037, candidate wording; defined in errors.md by the Management steward) | Nothing is decided without the team's consensus | Takes the item to the team's consensus |
-| The item does not fit what is left of the operating budget | `mgmt.undecided.spending-beyond-operating-budget` | Open | Stops and raises the open question (open question 2) |
+| *Proposed.* The item does not fit what is left of the operating budget | `mgmt.undecided.spending-beyond-operating-budget` | Open | Stops and raises the open question (open question 2) |
 
 ## Rules enforced
 
@@ -89,17 +90,17 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 - `pt:catalog/invariant/consensus-not-voting`, through `mgmt:catalog/contract/common-consensus-decision-making`: guarantees 1 and 3.
 - `mgmt:catalog/policy/spend-reported-back-to-each-team`: not enforced here; it is how the spend that follows a decision is later seen against the budget.
 
-Guarantee 6 rests on the graph's mode and mode reason, which are candidates.
+Guarantee 6 rests on the accepted specification.
 
 ## Related capabilities
 
-Edges to capabilities of `pt:journey/budget-revision` only.
+No typed edge is in the graph for this capability.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team spending decisions | (none) | | |
 
-None is reported. The journey places this capability in stage 4 beside capital allocation (`mgmt:capability/capital-allocation`) and product results reporting (`pt:capability/product-results-reporting`). By guarantee 5 this capability decides nothing in that stage, so no source shows that anything it produces is needed by, starts or is ordered with another capability of the journey.
+`pt:journey/budget-revision` no longer uses it (Team Management 17).
 
 ## Links
 
@@ -107,13 +108,13 @@ None is reported. The journey places this capability in stage 4 beside capital a
 - Specification: [`../specifications/team-spending-decisions.feature`](../specifications/team-spending-decisions.feature)
 - Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md), [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md), [`../policies/spend-reported-back-to-each-team.md`](../policies/spend-reported-back-to-each-team.md)
 - Decisions: Management domain map, Decisions from review: "Who plans the corporation's own capital spending?"; "Where does approval of the corporation's own capital spending sit?"; "Who runs workplace technology and buys for the corporation?"; "How are the Management Team's own deadlocks resolved?"
-- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links Team budget & profit-share allocation with Procurement or with Capital planning.
+- Cross-domain contracts it relies on: none exists, and none was written. The context-map row Team budget & profit-share allocation -> Payables (mgmt5-005, X13) carries what the team has decided to purchase; the row to Procurement carries corporate capital spending only. No context-map row links Team budget & profit-share allocation with Capital planning.
 
 ## Open questions
 
 1. *Settled (The Board, fourth open register P-07, mgmt4-067, 11 December 2026):* the short list of guarantee 8; `mgmt.undecided.team-spending-limits-not-set` is no longer raised. *Settled (The Board, fifth open register P-07, mgmt5-047, 11 December 2026):* the 0.5% is dropped; the dollar figure is set when the first operating budget is approved.
 2. What follows when an item does not fit what is left of the operating budget (entry, open question 3).
-3. Whether `pt:journey/budget-revision`, stage 4, should use this capability at all (entry, open question 2). Guarantee 5 follows the graph description and the domain map.
-4. *Settled (fifth open register mgmt5-005, X13):* the team's own purchase goes to Team purchase payment (Payables), not to Procurement; corporate purchasing's open question 5 closes "here, in Team spending decisions". Still open: no context-map row carries it from Team budget & profit-share allocation to Payables, so no cross-domain contract or event is written.
+3. *Settled (Team Management 17):* `pt:journey/budget-revision` stage 4 uses only capital allocation; guarantee 5 stands.
+4. *Settled (fifth open register mgmt5-005, X13):* the team's own purchase goes to Team purchase payment (Payables), not to Procurement; corporate purchasing's open question 5 closes "here, in Team spending decisions". The context-map row Team budget & profit-share allocation -> Payables (mgmt5-005, X13) carries it. Still open: no cross-domain contract or event is written.
 5. Whether the capability also decides uses of the profit share other than payments to members (entry, open question 6).
 6. How a decision is recorded: the Management Team's [team decision recording](../capabilities/team-decision-recording.md) records consensus decisions; whether every spending decision is recorded there is not stated.

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/security-policy-and-standards
 graph_nodes: [bss:capability/security-policy-and-standards]
-sources: [bss:catalog/capability/security-policy-and-standards, bss:catalog/specification/security-policy-and-standards, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, mgmt:catalog/policy/workplace-technology-within-security-and-access-policies, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)"]
+sources: [bss:catalog/capability/security-policy-and-standards, bss:catalog/specification/security-policy-and-standards, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/one-exception-route-for-security-and-privacy-policies, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, mgmt:catalog/policy/workplace-technology-within-security-and-access-policies, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)"]
 ---
 
 # Security policy and standards: capability contract
@@ -20,7 +20,7 @@ Promises every team, including the Technical Team, approved security policies an
 | --- | --- | --- | --- | --- |
 | The need for a policy or a change | What shows a policy is needed or out of date: a risk assessment, an incident lesson, a new obligation or a team request | Security policy & risk (security risk assessment); Security operations & incident response (post-incident review; same domain). Open: no context-map row carries a new obligation from Legal, or a request from a team, to Security policy & risk (open question 1) | no | always |
 | Operational input to the access-control policy | What granting and reviewing access shows about the access policy | Access administrator, Identity & access management (graph; same domain) | no | when an access policy is drafted or changed |
-| The affected teams' views | What the teams a draft affects say about it | Open: how teams are consulted is not described (open question 3) | no | open |
+| *Proposed.* The affected teams' views | What the teams a draft affects say about it | Open: how teams are consulted is not described (open question 3) | no | open |
 
 ## Outputs
 
@@ -28,14 +28,14 @@ Promises every team, including the Technical Team, approved security policies an
 | --- | --- | --- | --- |
 | The published security policy | A security policy or standard every team must meet, with its explanation | Product engineering (each Product Team) and Technical standards (Technical Team), by the "security policies" rows; Security operations & incident response, Identity & access management (access policies) and Vendor management advice (through vendor security requirements), inside Business Support. Open: Workplace technology & support, Management Team (no row; open question 2) | no |
 | Notice of a revision or retirement | That a published policy has been revised or retired, and what replaces it | The same as the published policy | no |
-| The record of the approval | That the Security risk architect signed the policy off before publication | Security policy & risk | no |
-| The record of an exception | That an owning team accepted a security risk instead of meeting a policy, in writing and time-limited, within the risk appetite and where the policy allows (Data Management & Security 11) | Held in Security policy & risk | no |
+| *Proposed.* The record of the approval | That the Security risk architect signed the policy off before publication | Security policy & risk | no |
+| The record of an exception | That an owning team accepted a security risk instead of meeting a policy, in writing and time-limited, within the risk appetite and where the policy allows (Data Management & Security 11), kept in the one exception record: reason, recorded decision, owner, and review or expiry date (`bss:catalog/policy/one-exception-route-for-security-and-privacy-policies`, point 2) | Held in Security policy & risk | no |
 
 ## Preconditions
 
 1. A need for a policy or a change has been identified (entry, Starts when). A team's request is an input fact, never something this capability approves.
 2. The draft has been signed off by the Security risk architect before it is published (scenario "A security policy is published for every team once the Security risk architect has signed it off"; Data Management & Security 10).
-3. To record an exception: the policy allows one, the risk is within the appetite, and the owning team's acceptance is in writing and time-limited (scenario "An exception is accepted by the owning team only within the risk appetite and recorded in Security policy & risk"; Data Management & Security 11).
+3. *Proposed.* To record an exception: the policy allows one, the risk is within the appetite, and the owning team's acceptance is in writing and time-limited (scenario "An exception is accepted by the owning team only within the risk appetite and recorded in Security policy & risk"; Data Management & Security 11).
 
 ## Guarantees
 
@@ -44,23 +44,21 @@ Promises every team, including the Technical Team, approved security policies an
 3. When a policy is revised or retired, teams are given the revised policy and not the earlier one, and a retired policy is no longer given as binding (scenario "A revised policy replaces the earlier one, and a retired policy no longer binds").
 4. The capability removes no data, disposes of no equipment, sets aside no legal hold and grants no access; removing company data from a device is done in Workplace technology & support within the published policy (scenario "Removing company data from a device to be disposed of follows the published policy and is done where the device is held"; `bss:catalog/policy/access-follows-access-policy`; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 5. A published policy binds every team from its publication; it does not of itself become a Management-approved technical standard, and Standards incorporates it into one only where one is needed ("A published security policy binds on publication"; "Standards incorporates a security policy into a technical standard only where one is needed"; Data Management & Security 10).
-6. An exception is recorded only for an owning team's written, time-limited acceptance within the risk appetite and where the policy allows; none is recorded above the appetite, and the policy keeps binding a team that does not follow the agreed path ("An exception is accepted by the owning team only within the risk appetite and recorded in Security policy & risk"; Data Management & Security 11).
+6. *Proposed.* An exception is recorded only for an owning team's written, time-limited acceptance within the risk appetite and where the policy allows; none is recorded above the appetite, and the policy keeps binding a team that does not follow the agreed path ("An exception is accepted by the owning team only within the risk appetite and recorded in Security policy & risk"; Data Management & Security 11).
 7. Customer or production personal data in a Product Team's sandbox or research repository, beyond masked or synthetic data (sandbox) and usability session material (research repository), is allowed only with an exception recorded in Security policy & risk (scenario "Customer or production personal data beyond masked data in a team's sandbox needs an exception in Security policy & risk"; Product Development 15).
 8. A check of a provisional exposure to a product's AI agent is made against published security and privacy policies, never a draft (scenario "A check against Business Support's security policies for a provisional exposure uses published policies only"; Product Ontology 9).
 
 ## Error behaviour
 
-Every code below is new and proposed in this run, unless marked existing.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A draft is to be published or relied on and it has not been approved | `bss.not-ready.security-policy-not-approved` | Nothing is published (guarantee 2) | Waits for the approval |
-| The approving role declines a draft | `bss.declined.security-policy-draft-not-accepted` | Nothing is published; the earlier policy, if any, stands | Revises the draft and proposes it again |
-| A draft is to be published and it must be known how affected teams are consulted | `bss.undecided.security-policy-consultation` | Open | Stops and raises the open question (entry, open question 4) |
-| A team asks which policy covers a matter (for example removing company data from a device) and no published policy covers it | `bss.not-found.no-security-policy-covers-question` (existing) | No rule is stated that has not been published | Takes the need to the Security risk architect as a need for a policy |
-| A policy is to reach a team or subdomain that no context-map row links to Security policy & risk for it (the Management Team's Workplace technology & support) | `bss.undecided.security-policy-handover-message` | Open | Stops and raises the open question (entry, open question 1) |
-| A team asks for an exception and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (existing, Management Team; replaces `bss.undecided.security-policy-exception-route`, whose question Data Management & Security 11 settles) | The policy stands as published (guarantee 1); nothing is measured against an assumed appetite | Raises the open question with Enterprise risk; where exceptions sit and who accepts is decided (entry, open question 6) |
-| An exception is to be recorded above the risk appetite, not in writing or not time-limited | `bss.declined.security-risk-acceptance-outside-appetite` (new, also Vulnerability tracking) | No exception is recorded; the policy stands (guarantee 6) | The team meets the policy, or makes a valid acceptance |
+| *Proposed.* The approving role declines a draft | `bss.declined.security-policy-draft-not-accepted` | Nothing is published; the earlier policy, if any, stands | Revises the draft and proposes it again |
+| *Proposed.* A draft is to be published and it must be known how affected teams are consulted | `bss.undecided.security-policy-consultation` | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A team asks which policy covers a matter (for example removing company data from a device) and no published policy covers it | `bss.not-found.no-security-policy-covers-question` | No rule is stated that has not been published | Takes the need to the Security risk architect as a need for a policy |
+| *Proposed.* A policy is to reach a team or subdomain that no context-map row links to Security policy & risk for it (the Management Team's Workplace technology & support) | `bss.undecided.security-policy-handover-message` | Open | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A team asks for an exception and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-policy-exception-route`, whose question Data Management & Security 11 settles) | The policy stands as published (guarantee 1); nothing is measured against an assumed appetite | Raises the open question with Enterprise risk; where exceptions sit and who accepts is decided (entry, open question 6) |
+| An exception is to be recorded above the risk appetite, not in writing or not time-limited | `bss.declined.security-risk-acceptance-outside-appetite` (also Vulnerability tracking) | No exception is recorded; the policy stands (guarantee 6) | The team meets the policy, or makes a valid acceptance |
 | A policy is asked to remove data, dispose of equipment, set aside a legal hold or grant access | `bss.declined.security-policy-sets-rules-only` | Nothing is removed, disposed of, released or granted (guarantee 4) | Takes the action to Workplace technology & support, Records management & retention or Identity & access management |
 
 ## Rules enforced
@@ -71,6 +69,7 @@ Every code below is new and proposed in this run, unless marked existing.
 - `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`: guarantee 4 (data removal is done in Workplace technology & support, within the policy).
 - Graph mode reason ("a role approves what every team must accept"; candidate) and Data Management & Security 10 (the Security risk architect signs off; a policy binds on publication): precondition 2 and guarantees 2 and 5. A recorded decision, not a catalog rule.
 - Data Management & Security 11 (exceptions in Security policy & risk; acceptance within appetite): precondition 3 and guarantee 6.
+- `bss:catalog/policy/one-exception-route-for-security-and-privacy-policies`: precondition 3 and guarantee 6.
 
 ## Related capabilities
 
@@ -85,7 +84,7 @@ Only edges to capabilities of `mgmt:journey/device-lifecycle-and-disposal`.
 
 - Capability entry: [`../capabilities/security-policy-and-standards.md`](../capabilities/security-policy-and-standards.md)
 - Specification: [`../specifications/security-policy-and-standards.feature`](../specifications/security-policy-and-standards.feature)
-- Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md), [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md), [`../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md`](../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md)
+- Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md), [`../policies/one-exception-route-for-security-and-privacy-policies.md`](../policies/one-exception-route-for-security-and-privacy-policies.md), [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md), [`../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md`](../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md)
 - Decisions: Business Support domain map, Scope decisions, "Data management & security"; Management domain map, Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?".
 - Cross-domain contracts it relies on: [`security-policy-risk-to-product-engineering-security-policies.md`](security-policy-risk-to-product-engineering-security-policies.md) and [`security-policy-risk-to-technical-standards-security-policies.md`](security-policy-risk-to-technical-standards-security-policies.md), written with this contract. None towards the Management Team: no row carries security policies there.
 

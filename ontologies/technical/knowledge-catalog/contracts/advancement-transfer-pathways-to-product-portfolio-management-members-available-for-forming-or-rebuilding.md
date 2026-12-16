@@ -53,7 +53,7 @@ This is a **service Product portfolio management uses when it forms or rebuilds 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Product portfolio management: the Chief technology officer (`mgmt:role/chief-technology-officer`) asks and reads, accountable; the Portfolio steward (`mgmt:role/portfolio-steward`) contributes (R-54, The Board, 10 December 2026) | See who is available when forming or rebuilding a team; select a member, with the member's agreement (Human Resources 10), or none | Use the view for a running team, which selects its own members in Membership & hiring (C-29, `pt-management`'s condition); use it for cover or redeployment, which is not decided |
-| Advancement & transfer pathways | Make ready members available; say that none is ready | Select, assign or place a member, or decide a transfer (`tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`); show what the member has not confirmed |
+| Advancement & transfer pathways | Make ready members available; say that none is ready | Select, assign or place a member, or decide a transfer (`tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`); *Proposed:* show what the member has not confirmed |
 
 ## Shared meaning
 
@@ -61,7 +61,7 @@ This is a **service Product portfolio management uses when it forms or rebuilds 
 | --- | --- | --- |
 | Member available for selection | Technical Team | Same meaning as on the row to a Product Team's Membership & hiring |
 | Ready member | Technical Team | A member a readiness review has found ready, on a finding that has not lapsed |
-| Forming or rebuilding a team | Management Team | Forming a new Product Team's first members, or rebuilding a team that has lost most of its people (C-29) |
+| Forming or rebuilding a team | Management Team (not yet in the glossary) | Forming a new Product Team's first members, or rebuilding a team that has lost most of its people (C-29) |
 
 ## Error behaviour
 
@@ -69,13 +69,13 @@ This is a **service Product portfolio management uses when it forms or rebuilds 
 | --- | --- | --- |
 | No available member matches the need | `tech.not-found.no-ready-member-available` | Its own choice: form or rebuild the team from new hires, or ask again later |
 | Product portfolio management asks to have a member assigned or placed, or asks for a running team | `tech.declined.transfer-decided-by-receiving-team` | Selects the member itself with the member's agreement, or leaves a running team's selection to that team |
-| The view is asked for cover or redeployment | `tech.undecided.availability-for-cover-or-redeployment-not-defined` | Stops; the open question is raised (tech3-038) |
-| A member being considered is no longer available | `tech.withdrawn.member-no-longer-available` | Chooses among the members still available |
+| *Proposed.* The view is asked for cover or redeployment | `tech.undecided.availability-for-cover-or-redeployment-not-defined` | Stops; the open question is raised (tech3-038) |
+| *Proposed.* A member being considered is no longer available | `tech.withdrawn.member-no-longer-available` | Chooses among the members still available |
 
 ## Links
 
 - Capability contracts on each side: [`transfer-candidate-availability.md`](transfer-candidate-availability.md); Management side: `mgmt:capability/venture-establishment` and `mgmt:capability/product-team-rebuilding` (each `parallel_with` Transfer candidate availability; the second is proposed, tech3-030).
-- Specification: [`../specifications/transfer-candidate-availability.feature`](../specifications/transfer-candidate-availability.feature) ("Product portfolio management is shown the members available when it forms a new team"; "The view to Product portfolio management does not replace a running team's selection").
+- Specification: [`../specifications/transfer-candidate-availability.feature`](../specifications/transfer-candidate-availability.feature) ("The members available are shown when a new team is formed in Product portfolio management"; "The view to Product portfolio management does not replace a running team's selection").
 - Rules: [`../policies/transfer-needs-selection-by-the-receiving-team.md`](../policies/transfer-needs-selection-by-the-receiving-team.md) (point 3); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
 - Decisions: C-29 (The Board, 10 December 2026); third open register tech3-014 (this contract), R-54 (roles), P-80 (lapse).
 

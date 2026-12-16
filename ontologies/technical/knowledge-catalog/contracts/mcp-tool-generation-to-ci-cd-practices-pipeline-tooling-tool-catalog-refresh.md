@@ -23,6 +23,8 @@ sources:
   - tech:catalog/contract/tool-catalog-refresh-in-pipelines
   - tech:catalog/contract/mcp-tool-catalog-generation
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/capability/mcp-catalog-refresh
+  - tech:catalog/contract/mcp-catalog-refresh
 ---
 
 # MCP tool generation to CI/CD practices & pipeline tooling, tool-catalog refresh: cross-domain contract
@@ -40,20 +42,20 @@ The link is inside one team, so only the Technical map shows it. The graph agree
 
 MCP tool generation (Technical Team, AI & Agent Engineering) owns the meaning of what crosses: which released generator version a step runs and what it reads and produces. CI/CD practices & pipeline tooling (Technical Team, Delivery Practices & Tooling) is its customer and owns how the step is offered to Product Teams as pipeline tooling. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/tool-catalog-refresh-in-pipelines`. On the CI/CD side, *MCP catalog refresh* (`tech:capability/mcp-catalog-refresh`, no entry) provides "the pipeline step that refreshes the MCP tool catalog on every delivery"; where the two divide the work is open (open question 1).
+Source capability: `tech:capability/tool-catalog-refresh-in-pipelines`. On the CI/CD side, *MCP catalog refresh* (`tech:capability/mcp-catalog-refresh`) provides "the pipeline step that refreshes the MCP tool catalog on every delivery"; where the two divide the work is open (open question 1).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| A catalog refresh step | A pipeline step that runs a named released generator version on a team's `OpenAPI.yaml` and `permissions.yaml`, regenerating the team's MCP tool catalog on every delivery | no | Once it has been packaged from a released version in a tools-development sandbox (capability contract, preconditions 1 to 3, guarantees 1 to 3); whether a test result is needed first is open (precondition 4) |
-| That no step is available yet | That nothing has been made available | no | On asking |
+| A catalog refresh step | A pipeline step that runs a named released generator version on a team's `OpenAPI.yaml` and `permissions.yaml`, regenerating the team's MCP tool catalog on every delivery | no | Once it has been packaged from a released version in a tools-development sandbox (capability contract, preconditions 1 to 3, guarantees 1 to 3); *Proposed:* whether a test result is needed first is open (precondition 4) |
+| *Proposed.* That no step is available yet | That nothing has been made available | no | On asking |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row runs one way | no | Open: whether CI/CD practices & pipeline tooling reports packaging faults or which teams use the step (open question 3) |
+| Nothing is recorded as flowing back on this row | The row runs one way | no | *Proposed:* Open: whether CI/CD practices & pipeline tooling reports packaging faults or which teams use the step (open question 3) |
 
 ## Permitted interactions
 
@@ -62,7 +64,7 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | MCP tool generation | Make a catalog refresh step available; say which released version it runs and what it reads and produces | Package an unreleased generator version; package or test outside a tools-development sandbox; run the step in a team's pipeline or in production; generate, hold or change a team's catalog; set or assume a permission; require a team to use the step (capability contract, guarantees 1 to 6) |
-| CI/CD practices & pipeline tooling | Offer the step to Product Teams as pipeline tooling | Change which generator version a step runs or what it produces; run the step in a team's pipeline or in production (Technical domain map, scope decisions). Open: whether it may package a generator version itself (open question 1) |
+| CI/CD practices & pipeline tooling | Offer the step to Product Teams as pipeline tooling | Change which generator version a step runs or what it produces; run the step in a team's pipeline or in production (Technical domain map, scope decisions). *Proposed:* Open: whether it may package a generator version itself (open question 1) |
 
 ## Shared meaning
 
@@ -71,22 +73,22 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | MCP generator | Technical Team | In the glossary (draft) |
 | Generator version | Technical Team | In the glossary (draft) |
 | MCP tool catalog | Product Team | In the glossary (candidate term) |
-| Catalog refresh step | none | Proposed in this run's notes for the Technical glossary |
+| Catalog refresh step | Technical Team | In the glossary (draft) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A step is asked for before one has been made available | `tech.not-ready.catalog-refresh-step-not-published` | Waits for, or asks for, a step |
+| *Proposed.* A step is asked for before one has been made available | `tech.not-ready.catalog-refresh-step-not-published` | Waits for, or asks for, a step |
 | A step would be packaged from a generator version whose release has not been approved | `tech.not-ready.generator-release-not-approved` | Nothing crosses; nothing changes for the other side |
-| A named step does not exist | `tech.not-found.catalog-refresh-step-not-found` | Checks which step is meant |
+| *Proposed.* A named step does not exist | `tech.not-found.catalog-refresh-step-not-found` | Checks which step is meant |
 | MCP tool generation is asked through this link to run the step for a team, change a team's catalog, set a permission or require a team to use the step | `tech.declined.outside-tool-catalog-refresh-in-pipelines` | The Product Team decides and runs its own pipeline; only an approved standard binds a team |
-| It is needed which side packages the generator as a step | `tech.undecided.catalog-refresh-packaging-line-not-drawn` | Either side stops and raises the open question |
-| It is needed which row carries the step on to a Product Team | `tech.undecided.catalog-refresh-step-route-to-teams` | Either side stops and raises the open question |
+| *Proposed.* It is needed which side packages the generator as a step | `tech.undecided.catalog-refresh-packaging-line-not-drawn` | Either side stops and raises the open question |
+| *Proposed.* It is needed whether the row "MCP generators" also carries the step | `tech.undecided.catalog-refresh-step-route-to-teams` | Either side stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: [`tool-catalog-refresh-in-pipelines.md`](tool-catalog-refresh-in-pipelines.md). CI/CD side: MCP catalog refresh (`tech:capability/mcp-catalog-refresh`), no contract yet.
+- Capability contracts on each side: [`tool-catalog-refresh-in-pipelines.md`](tool-catalog-refresh-in-pipelines.md). CI/CD side: [`mcp-catalog-refresh.md`](mcp-catalog-refresh.md).
 - Specifications: [`../specifications/tool-catalog-refresh-in-pipelines.feature`](../specifications/tool-catalog-refresh-in-pipelines.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); guidelines rule 8 and guide 5 (Established).
 - Decisions: Technical domain map, purpose; Delivery Practices & Tooling ("Product Teams run their own pipelines and operations. The Technical Team provides the practices and the tooling."); scope decisions "DevOps, CI/CD & reliability" and "Production operations".
@@ -94,5 +96,5 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 ## Open questions
 
 1. The line between packaging the generators as a step (Tool-catalog refresh in pipelines, MCP tool generation) and providing the pipeline step (MCP catalog refresh, CI/CD practices & pipeline tooling); both graph descriptions say much the same. Needs agreement from `tech-delivery-practices-tooling`.
-2. Which row then carries the step to a Product Team: "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps) or "MCP generators" (MCP tool generation to Contracts & MCP tool catalog). Needs agreement from `tech-delivery-practices-tooling` and `pt-product-ontology`.
+2. *Partly closed* (Delivery Practices & Tooling 4; open register, tech-033): CI/CD practices & pipeline tooling releases the step to DevOps on "pipeline tooling, CI checks and release practice". Whether "MCP generators" also carries it stays open; needs agreement from `pt-product-ontology`.
 3. Whether anything comes back: packaging faults, or which teams use the step.

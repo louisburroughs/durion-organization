@@ -30,13 +30,13 @@ Purchasing & outside services (Product Team, Finance) owns the meaning of what i
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The approved vendor exit plan | That the Product Team has agreed by consensus to leave a named team vendor (R-37), with the plan: which vendor services the product depends on, the second source or replacement, and the return of the product's data | no by kind; yes where the vendor, its signatory or its contact is a person. Held in Purchasing & outside services, and in DevOps once received | Once `pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan` has recorded the team's consensus (`pt:catalog/contract/team-vendor-exit-planning`, precondition 3), as the event `pt:event/team-vendor-exit-planning/vendor-exit-plan-approved` |
+| The approved vendor exit plan | That the Product Team has agreed by consensus to leave a named team vendor (R-37), with the plan: which vendor services the product depends on, the second source or replacement, and the return of the product's data | *Proposed:* no by kind; yes where the vendor, its signatory or its contact is a person. Held in Purchasing & outside services, and in DevOps once received | Once `pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan` has recorded the team's consensus (`pt:catalog/contract/team-vendor-exit-planning`, precondition 3), as the event `pt:event/team-vendor-exit-planning/vendor-exit-plan-approved` |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing back | The link is one-way. What DevOps does with the plan, and whether it reports the recovery's result to Purchasing & outside services, has no row | no | Open (question 2) |
+| *Proposed.* Nothing back | The link is one-way. What DevOps does with the plan, and whether it reports the recovery's result to Purchasing & outside services, has no row | no | Open (question 2) |
 
 ## Permitted interactions
 
@@ -45,13 +45,13 @@ This is an **agreed message**: the team's decision travels to the domain that ca
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Purchasing & outside services (Product Team, Finance) | Send the plan once the team has agreed it by consensus | Send a drafted plan the team has not agreed; send it on the Team purchasing coordinator's say alone, a vote or a tie-breaker (`pt:catalog/invariant/consensus-not-voting`); treat sending it as notice to the vendor or as the end of the contract |
-| DevOps (Product Team, Product Development) | Act on the approved plan: recover the product's data and move what runs on the vendor, as its own capabilities set out | Reopen the team's decision to leave the vendor; give notice to the vendor, end its contract or pay it |
+| DevOps (Product Team, Product Development) | Act on the approved plan: recover the product's data and *Proposed:* move what runs on the vendor, as its own capabilities set out | Reopen the team's decision to leave the vendor; *Proposed:* give notice to the vendor, end its contract or pay it |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Vendor exit plan | Product Team | The glossary still says it stands on the Team purchasing coordinator's approval; under R-37 it stands on the team's consensus (for the Product Team steward) |
+| Vendor exit plan | Product Team | Stands only once the team has agreed it by consensus (R-37); ends no contract and pays nobody |
 | Team vendor | Product Team | A vendor every product depends on is never a team vendor; its exit sits with Procurement (Management Team) |
 | Second source | Product Team | As in the plan |
 
@@ -60,18 +60,18 @@ This is an **agreed message**: the team's decision travels to the domain that ca
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The plan is asked for and the team has not approved it | `pt.not-ready.vendor-exit-plan-not-approved` | Nothing is sent; DevOps waits for the approved plan |
-| The plan is looked for and none exists for the vendor | `pt.not-found.vendor-exit-plan-not-found` | DevOps asks Purchasing & outside services whether an exit was decided |
+| *Proposed.* The plan is looked for and none exists for the vendor | `pt.not-found.vendor-exit-plan-not-found` | DevOps asks Purchasing & outside services whether an exit was decided |
 | The plan is taken as notice, a termination or a payment | `pt.not-permitted.exit-plan-ends-no-contract-and-pays-nothing` | Nothing ends and nothing is paid; the exit's other steps are taken where they sit |
 
 ## Links
 
-- Capability contracts on each side: [`team-vendor-exit-planning.md`](team-vendor-exit-planning.md) (sending); DevOps side: [`vendor-data-recovery.md`](vendor-data-recovery.md) is the likely receiver, but no source names it (open question 1).
+- Capability contracts on each side: [`team-vendor-exit-planning.md`](team-vendor-exit-planning.md) (sending); DevOps side: [`vendor-data-recovery.md`](vendor-data-recovery.md) (input "The decision to leave the vendor"), which requires this capability (C-26, item 4) and holds the return of data (pt2-051).
 - Rules: [`consensus-not-voting`](../invariants/consensus-not-voting.md).
 - Decisions: open register 3, pt3-032 (the row) and R-37 (the plan is the team's by consensus); open register 4, pt4-027 (this contract and its event).
 
 ## Open questions
 
-1. Which DevOps capability and operation consumes the event is for `pt-product-development` to name; `pt:capability/vendor-data-recovery` is the likely one.
+1. *Settled:* Vendor data recovery consumes the event (its contract, Inputs; C-26 item 4). Which operation consumes it is still open.
 2. Whether DevOps reports anything back to Purchasing & outside services (for example that the data is recovered) has no row.
 3. Who gives notice to the vendor and ends its contract is still open (`pt:catalog/contract/team-vendor-exit-planning`, open question 3).
 4. Personal-data flags where the vendor or its contact is a person have not been reviewed by Data Management & Security.

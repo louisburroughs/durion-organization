@@ -41,7 +41,7 @@ Conflict coaching & advice (Business Support Team, Coaching & Advice) owns the c
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for conflict coaching | That a person in a disagreement wants conflict coaching; any member may ask alone (steward survey, Coaching & Advice 3). It comes through Service request intake; a person asks and AI may only draft (steward survey, Coaching & Advice 4) | yes: it shows that named people are in a disagreement. What may be recorded of it is open | To start |
+| Request for conflict coaching | That a person in a disagreement wants conflict coaching; any member may ask alone (steward survey, Coaching & Advice 3). It comes through Service request intake; a person asks and AI may only draft (steward survey, Coaching & Advice 4) | yes: it shows that named people are in a disagreement. *Proposed:* What may be recorded of it is open | To start |
 | What the people say in conflict coaching | What each person says about the disagreement | yes; stays in the engagement, in Conflict coaching & advice | During the coaching |
 
 ## Permitted interactions
@@ -59,7 +59,7 @@ This is a **service the team's people request**. It is never a routine approval 
 | --- | --- | --- |
 | Conflict coaching | Business Support | The domain map's wording (`bss:term/conflict-coaching`) |
 | Neutral go-between | Business Support | The domain map's wording for what Business Support is not (`bss:term/neutral-go-between`) |
-| Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary |
+| *Proposed.* Help has ended | none yet | *Proposed* term; says nothing about the outcome; reported for the glossary |
 | Confidentiality wall | Business Support | |
 | Steps already taken | Business Support | Conflict coaching is one of the steps named |
 | Removal from the team | Product Team | |
@@ -83,9 +83,9 @@ This is a **service the team's people request**. It is never a routine approval 
 
 ## Open questions
 
-1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4). The context-map rows it needs, in both teams' maps, are not yet added.
+1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4). Closed: the existing conflict-coaching row in both maps carries the request (Product Team Management 11; Coaching & Advice 4).
 2. Closed: any member may ask alone (steward survey, Coaching & Advice 3).
-3. The Product Team map places the link at Consensus decisions & escalation, while `pt:journey/member-removal`, stage 1, names the TMLU steward (Responsibilities & TMLUs) beside the Conflict coach. Whether the request comes from one subdomain or from the people themselves is not recorded.
+3. Settled (Product Team steward survey, Management 11): every request for help in a disagreement is made through `pt:capability/facilitation-and-mediation-requests` in Consensus decisions & escalation; any member may ask alone.
 4. What Conflict coaching & advice may keep of an engagement, and when it has ended.
 5. The same link carries conflict coaching over an unfulfilled TMLU commitment, now part of the same capability (`bss:capability/disagreement-mediation`; steward survey, Coaching & Advice 8).
 6. No row carries conflict coaching to the Technical Team, the Management Team or the Business Support Team's own Team Management.

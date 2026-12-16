@@ -21,9 +21,9 @@ Promises the teams it serves that training on the legal constraints recurring in
 | Training need | That recurring questions, a change in the law or a team's request show a need for training on a legal constraint | Service usage & demand reporting (recurring questions; `bss:journey/legal-awareness-training`, stage 1); a team (its request). Open: no context-map row carries either to this subdomain (entry, open question 3) | no | always |
 | Approved change in the obligations view | A change in the law as recorded in a published version of Compliance's obligations register, the single source, with its jurisdiction (the fact name still says "view") | Compliance (Management Team), `mgmt:capability/obligations-register-publication`, which publishes each version to Regulatory & compliance advisory under [`mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations`](../../../management/knowledge-catalog/contracts/compliance-to-regulatory-compliance-advisory-legal-obligations.md) (Legal 14); `bss:capability/legal-obligation-tracking` only feeds the register | no | when the need is a change in the law |
 | Recurring contract, IP and licence topics | Which contract, IP and licence constraints keep coming up | Contract counsel (`bss:role/contract-counsel`); IP recorder (`bss:role/ip-recorder`); inside Legal, shared model | no | when training is prepared |
-| Training format and materials practice | How training and materials are designed | People-practice training & materials (graph relation). Open: no context-map row (entry, open question 3) | no | Open |
+| *Proposed.* Training format and materials practice | How training and materials are designed | People-practice training & materials (graph relation). Open: no context-map row (entry, open question 3) | no | Open |
 | The outside service's legal content | The legal content of the training, supplied or checked by the service, in its own terms | External party: the third-party expert service (`bss:catalog/policy/legal-advice-from-third-party-expert-service`) | no | always |
-| The jurisdictions involved | Which US states, and whether Canada, Durion's people and customers are in | Open: the states are not listed (entry, open question 9) | no | when known |
+| *Proposed.* The jurisdictions involved | Which US states, and whether Canada, Durion's people and customers are in | Open: the states are not listed (entry, open question 9) | no | when known |
 
 ## Outputs
 
@@ -34,7 +34,7 @@ Promises the teams it serves that training on the legal constraints recurring in
 | Approved legal awareness training | Training whose release the Regulatory advisor approved, each constraint with its jurisdiction | The teams taught. Open: no context-map row carries it (entry, open question 2) | no |
 | Notice of a change in the law | That an approved change in the obligations view affects the team, with its jurisdiction; no date and no mandatory change | Affected teams. Open: no context-map row carries it (entry, open questions 1 and 2) | no |
 | Training delivered | That the training was delivered, with a count of participants per team and session; no participant is named (Q-106, second confirmation cycle, 10 December 2026) | Regulatory & compliance advisory, which holds it | no |
-| The record of the Regulatory advisor's approval | That the release was approved before teams were taught | Regulatory & compliance advisory | no |
+| *Proposed.* The record of the Regulatory advisor's approval | That the release was approved before teams were taught | Regulatory & compliance advisory | no |
 
 ## Preconditions
 
@@ -45,7 +45,7 @@ Promises the teams it serves that training on the legal constraints recurring in
 
 ## Guarantees
 
-1. The teams have current training on the recurring legal constraint, and each constraint taught names the jurisdiction it comes from; where it depends on a US state that is not recorded, that is named as an open point and no state is chosen (scenario "Approved training on a recurring legal constraint is delivered to teams"; repository jurisdiction convention).
+1. The teams have current training on the recurring legal constraint, and *Proposed:* each constraint taught names the jurisdiction it comes from; where it depends on a US state that is not recorded, that is named as an open point and no state is chosen (scenario "Approved training on a recurring legal constraint is delivered to teams"; repository jurisdiction convention).
 2. Training whose legal content the service has not supplied or checked, or that the Regulatory advisor has not approved, is never delivered; the last approved release stays the one teams take (scenario "Training that is not approved is not delivered").
 3. Training is offered on request, never a condition, except where the law requires it and Compliance publishes that requirement: then it is required of the team members the requirement names. Nothing here otherwise holds a team's work back or approves it, and the legal constraints still reach the team as published constraints with an explanation and help to meet them (Legal 6; scenarios "Training is offered and is not a condition of a team's work" and "Training is required only where the law requires it and Compliance publishes it").
 4. A change in the law is never taught as a constraint before Compliance has recorded it in the obligations register, and training keeps no version of an obligation of its own: obligations are as Compliance publishes them (Legal 14; scenario "A change in the law is taught only once it is in the obligations register"; `mgmt:catalog/policy/obligations-published-once-for-every-domain`, point 2).
@@ -61,15 +61,15 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | --- | --- | --- | --- |
 | Training is to be delivered and the Regulatory advisor has not approved its release | `bss.not-ready.legal-awareness-training-not-approved` (*new*) | Only approved training is delivered (guarantee 2) | Takes the release to approval, or uses the last approved training |
 | A release is put forward whose legal content the outside service has not supplied or checked | `bss.not-ready.legal-training-content-not-checked` (*new*) | Nothing is delivered (guarantee 2) | Has the service supply or check the content |
-| The Regulatory advisor declines a proposed release | `bss.declined.legal-awareness-training-release-not-accepted` (*new*) | The draft does not stand; the last approved release stays | Changes the draft and proposes it again |
-| Training is looked for and none is approved for the need | `bss.not-found.no-legal-awareness-training-published` (*new*) | Nothing is presented as approved training | States the training need |
+| *Proposed.* The Regulatory advisor declines a proposed release | `bss.declined.legal-awareness-training-release-not-accepted` (*new*) | The draft does not stand; the last approved release stays | Changes the draft and proposes it again |
+| *Proposed.* Training is looked for and none is approved for the need | `bss.not-found.no-legal-awareness-training-published` (*new*) | Nothing is presented as approved training | States the training need |
 | A change in the law is to be taught and it is not yet in Compliance's obligations register | `bss.not-ready.obligation-change-not-in-register` (*new*; open register bss-076) | The change is not taught (guarantee 4) | Waits for Compliance to record it |
 | Taking the training is to be made a condition of, or an approval for, a team's work | `bss.not-permitted.legal-awareness-training-as-a-condition` (*new*) | The team's work is not held back (guarantee 3) | Offers the training; for a team's own plan, uses legal constraint explanation or compliant-path design |
 | A team is to be told here that it must make a change by a fixed date | `bss.not-permitted.mandatory-change-declared-in-shared-services-management` (*new*) | No mandatory change or date is given (guarantee 5) | Takes it to the Management Team's Shared services management |
 | Training is to be required of a team by anything other than a law Compliance has published in the obligations register | `bss.not-permitted.legal-awareness-training-as-a-condition` | The training stays offered on request (guarantee 3; Legal 6) | Asks for the training if wanted |
-| Training, a notice, recurring questions, the training format or the advertising and consent constraints are to cross a boundary no context-map row carries | `bss.undecided.legal-awareness-training-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
-| The outside service does not supply or check the content | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is delivered in its place (guarantee 2). Open: what happens next | Open (entry, open question 6) |
-| A constraint depends on a US state or Canadian province and it is not recorded whether Durion is there | `bss.undecided.jurisdictions-involved-not-listed` | No state or province is assumed (guarantee 1) | Stops and raises the open question (entry, open question 9) |
+| *Proposed.* Training, a notice, recurring questions, the training format or the advertising and consent constraints are to cross a boundary no context-map row carries | `bss.undecided.legal-awareness-training-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
+| *Proposed.* The outside service does not supply or check the content | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is delivered in its place (guarantee 2). Open: what happens next | Open (entry, open question 6) |
+| *Proposed.* A constraint depends on a US state or Canadian province and it is not recorded whether Durion is there | `bss.undecided.jurisdictions-involved-not-listed` | No state or province is assumed (guarantee 1) | Stops and raises the open question (entry, open question 9) |
 
 ## Rules enforced
 
@@ -87,7 +87,7 @@ Only edges to capabilities of `bss:journey/legal-obligation-tracking`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/legal-obligation-tracking` | precedes | `bss:capability/legal-awareness-training` | Stages 1 and 2 before stage 5; precondition 4 rests on its guarantee 2. Not `requires`: recurring questions or a team's request also start training |
-| `bss:capability/legal-awareness-training` | parallel_with | `mgmt:capability/mandatory-cross-team-change-coordination` | Both at stage 5; no source orders them, and how a legal change becomes a mandatory change is open (entry, open question 1) |
+| `bss:capability/legal-awareness-training` | parallel_with | `mgmt:capability/mandatory-cross-team-change-coordination` | Both at stage 5; no source orders them, and a mandatory change from a legal obligation is declared by Compliance and published by Shared services management (Legal 14; conflict 13, answer B) |
 | `bss:capability/legal-awareness-training` | parallel_with | `pt:capability/mandatory-change-planning` | Both at stage 5; no source orders them. The team's planning starts from Shared services management's declaration, not from this notice (guarantee 5) |
 
 No edge is reported to the stage 3 and 4 capabilities (obligations register publication, regulatory requirements translation, contract template maintenance, privacy requirements publication, security policy and standards): no source makes their output an input here.

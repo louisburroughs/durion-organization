@@ -18,6 +18,8 @@ graph_nodes:
 sources:
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-054)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-044, P-12)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-12)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-23)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
   - ontologies/business-support/domain-models/context-map.md
@@ -38,7 +40,7 @@ What the Technical Team may expect to receive from Business Support as its calcu
 ## Context-map link realized
 
 - Business Support context map, section 4, "Technical Team": `| Product economics & profit participation | profit participation | Out to the team |` (`ontologies/business-support/domain-models/context-map.md`).
-- Technical Team context map, Business Support table: the mirror row "Team budget & profit-share allocation | the team's calculated share of company profits for a period, from Profit participation calculation | Into the Technical Team" was agreed under Q-054 and is to be drawn by the cartographer (`ontologies/technical/domain-models/context-map.md`). Until it is drawn, the two maps do not word the row alike.
+- Technical Team context map, Business Support table: the mirror row `| Team budget & profit-share allocation | The team's calculated share of company profits for a period, from Profit participation calculation (Q-054) | Into the Technical Team |` (`ontologies/technical/domain-models/context-map.md`).
 
 At domain level the pattern is **Open host service**, as for the Product Teams: the team receives an agreed message and decides what to do with its share.
 
@@ -52,7 +54,7 @@ Not this link: the Product Teams' row (its own contract), the Management Team's 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The team's profit participation | The Technical Team's share of company profits for a period, as calculated under the profit participation rules in force (capability contract, guarantees 1 and 2; Business Support glossary, "Calculated allocation"; Technical glossary, "Profit share (Technical Team)") | no: per team. Open whether it can ever name a member (capability contract, open question 6) | Once calculated, approved by the accountable role and confirmed against the books by Accounting & financial reporting (capability contract, guarantees 2 and 6; Financial Advisory 9). When and how often: Open (capability contract, open question 3) |
+| The team's profit participation | The Technical Team's share of company-wide distributable profit for the financial year, measured once before any team's participation is deducted (fourth open register, P-12), as calculated under the profit participation rules in force (capability contract, guarantees 1 and 2; Business Support glossary, "Calculated allocation"; Technical glossary, "Profit share (Technical Team)") | no: per team. *Proposed:* Open whether it can ever name a member (capability contract, open question 6) | Once a year, after the year-end close and the outside audit (P-12; fifth open register, P-23 A); once calculated, approved by a holder of the Profit participation calculator role other than the one who calculated it (R-01) and confirmed against the books by Accounting & financial reporting (Financial Advisory 9). Not before a percentage is set (P-12) |
 | That no figure can be issued, and why | That no rule is in force, or that a case is returned as undecided | no | When it arises (capability contract, guarantees 3 and 4) |
 
 ## Required
@@ -76,7 +78,7 @@ Kind of interface: an **agreed message** issued to the team as part of a service
 | --- | --- | --- |
 | Calculated allocation | bss | The share as calculated; not the team's own allocation of it |
 | Profit share (Technical Team) | tech | The Technical glossary's term for the same share as received |
-| Profit participation rules | none | Used in the Management domain map and the context maps; in no glossary |
+| Profit participation rules | mgmt | `mgmt:term/profit-participation-rules` |
 
 ## Error behaviour
 
@@ -86,9 +88,9 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 | --- | --- | --- |
 | No profit participation rule is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | The team waits; nothing is issued |
 | The calculated allocation has not been confirmed by Accounting & financial reporting | `bss.not-ready.allocation-not-confirmed-by-accounting` | Nothing is issued; the team waits for the confirmation |
-| A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with the Management Team, not the team |
-| The team asks for a figure that has been calculated and not yet approved | `bss.not-ready.profit-participation-result-not-approved` | Waits for the approval |
-| The team asks for a figure and none has been calculated | `bss.not-found.no-profit-participation-calculated` | Waits for the calculation |
+| *Proposed.* A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with the Management Team, not the team |
+| *Proposed.* The team asks for a figure that has been calculated and not yet approved | `bss.not-ready.profit-participation-result-not-approved` | Waits for the approval |
+| *Proposed.* The team asks for a figure and none has been calculated | `bss.not-found.no-profit-participation-calculated` | Waits for the calculation |
 
 `bss.not-ready.product-has-no-profit` (Financial Advisory 10) is a product's case; whether and how it applies to a team without a product is the capability contract's open question 7.
 
@@ -107,6 +109,6 @@ For the steward:
 
 Parked:
 
-2. How the Technical Team's share is derived when the team has no product of its own (capability contract, open question 7). *Partly decided 11 December 2026 (fourth open register, P-12):* the Business Support and Technical shares use the same base as the Management Team's, company-wide distributable profit for the financial year, measured once before any team's participation is deducted. The percentage and the rest of the rules are the Management Team's and are not recorded.
-3. When and how often the profit participation is issued (capability entry, open question 5); whether the figure can name a member (capability entry, open question 7).
+2. *Decided 11 December 2026 (P-12):* the base is company-wide distributable profit for the financial year. Still open: the percentage.
+3. *Decided (P-12; fifth open register, P-23 A):* once a year, after the year-end close and the outside audit. Still open: whether the figure can name a member (capability entry, open question 7).
 4. The profit participation statement is to be defined as a catalog entry (Business Support context map, "Next steps", 2).

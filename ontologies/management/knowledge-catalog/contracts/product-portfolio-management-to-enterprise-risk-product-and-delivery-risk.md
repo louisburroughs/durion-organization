@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: mgmt:subdomain/product-portfolio-management
   to: mgmt:subdomain/enterprise-risk
-  carries: "Product and delivery risk"
+  carries: "Product and delivery risk; risk insight back"
   maps:
     - ontologies/management/domain-models/context-map.md
 graph_nodes:
@@ -48,13 +48,13 @@ Source capability covered: `mgmt:capability/team-failure-determination` (graph e
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The product and delivery risk of a product whose team is determined to be failing | A risk about the product and its delivery; never a fact about a named member | no | When the determination is recorded (determination contract, guarantee 5) |
-| That a determination was recorded, and which way | A fact about the team and its product | no | The same |
+| *Proposed.* That a determination was recorded, and which way | A fact about the team and its product | no | The same |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Enterprise risk on this row | The journey has risk signals coming from the enterprise risk register before the determination; no row carries them (open question 2) | no | Open |
+| Risk insight back | Enterprise risk's insight on the risk reported | no | After Enterprise risk has assessed the risk (decided 7 December 2026) |
 
 ## Permitted interactions
 
@@ -71,19 +71,19 @@ Kind of interface: an agreed message between two domains of one team.
 | --- | --- | --- |
 | Portfolio | Management | Always the product portfolio |
 | Product results | Management | What a determination rests on, with risk signals |
-| Product and delivery risk | none | Named by this row; in no glossary |
-| Failing (of a Product Team) | none | Criteria not defined |
+| Product and delivery risk | Management | |
+| Failing (of a Product Team) | none | A failing team shows signs of poor decision-making, unlike a failing product (The Board, P-31); criteria not defined |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Enterprise risk asks for a determination and none is recorded for the team | `mgmt.not-found.team-failure-determination-not-found` | Treats the absence as no finding either way |
-| The criteria for "failing" are needed to read the risk and are not defined | `mgmt.undecided.failing-criteria-not-defined` | Stop and raise the open question |
+| *Proposed.* Enterprise risk asks for a determination and none is recorded for the team | `mgmt.not-found.team-failure-determination-not-found` | Treats the absence as no finding either way |
+| *Proposed.* The criteria for "failing" are needed to read the risk and are not defined | `mgmt.undecided.failing-criteria-not-defined` | Stop and raise the open question |
 
 ## Links
 
-- Capability contracts on each side: Product portfolio management: [`team-failure-determination`](team-failure-determination.md). Enterprise risk: its risk register and assessment contracts (needs agreement from `mgmt-risk-compliance`).
+- Capability contracts on each side: Product portfolio management: [`team-failure-determination`](team-failure-determination.md). Enterprise risk: [`enterprise-risk-register`](enterprise-risk-register.md), then [`risk-assessment-and-treatment`](risk-assessment-and-treatment.md).
 - Specifications: [`../specifications/team-failure-determination.feature`](../specifications/team-failure-determination.feature)
 - Rules: [`../policies/team-failure-determination-reserved-to-the-management-team.md`](../policies/team-failure-determination-reserved-to-the-management-team.md)
 - Decisions: none specific to this row.
@@ -91,5 +91,5 @@ Kind of interface: an agreed message between two domains of one team.
 ## Open questions
 
 1. Which other Product portfolio management capabilities pass risk on this row (investment cases, succession, cover), and whether one contract should cover them all.
-2. Risk signals reach the determination from the enterprise risk register in the journey (`mgmt:journey/failing-team-response`, stage 1), but no row runs from Enterprise risk to Product portfolio management.
+2. Risk signals reach the determination from the enterprise risk register in the journey (`mgmt:journey/failing-team-response`, stage 1), and they reach it on the row Enterprise risk to Product portfolio management (the register summary, for the portfolio review; Strategy & Governance 11). The row back carries risk insight (decided 7 December 2026); whether it carries the risk signals the determination uses is open.
 3. What form the risk takes, and whether a determination that a team is not failing is passed at all.

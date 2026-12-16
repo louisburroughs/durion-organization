@@ -32,7 +32,7 @@ Promises Talent acquisition (Management Team) that the advancement criteria the 
 
 ## Context-map link realized
 
-- *Proposed* row, not yet in either map (open register 2, tech2-056, work for `context-map-cartographer`): Technical Team context map, section 4, Management Team: "Advancement & transfer pathways | agreed advancement criteria; requests about the role and pay framework | Out to the team"; Management Team context map, Other Durion teams: "Technical Team | Talent acquisition | Agreed advancement criteria; requests about the role and pay framework | Into the Management Team".
+- Technical Team context map, Management Team: "Advancement & transfer pathways | Agreed advancement criteria (no member names), also sent to Talent acquisition's role and pay frameworks, and a request for a role missing from the published framework (Talent acquisition receives it and the Management Team decides) | Out to the team"; Management Team context map, Technical Team: "Talent acquisition | [same] | Into the Management Team" (tech2-056).
 - It is the second destination of the approved report that the condition of open register tech-063 adds (also sent to Talent acquisition's role and pay frameworks). The first destination keeps its own row and contract: [`advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md`](advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes.md).
 
 ## Owner
@@ -78,7 +78,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Criteria or a request are expected and no approved report has been given | `tech.not-ready.outcome-report-not-approved` | Waits for, or asks for, the report |
+| *Proposed.* Criteria or a request are expected and no approved report has been given | `tech.not-ready.outcome-report-not-approved` | Waits for, or asks for, the report |
 | Criteria do not match the published role and pay framework | `tech.declined.advancement-criteria-do-not-match-role-and-pay-framework` | Nothing is published; the request, if made, comes in the next report and the Management Team decides (tech-059) |
 | The Technical Team is asked through this link to name a member, to decide pay, or to send records of development | `tech.declined.outside-advancement-and-transfer-reporting` | Pay is decided in the Management Team; named outcomes go to Talent retention only |
 
@@ -90,6 +90,4 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 ## Open questions
 
-1. The context-map row is not drawn yet in either map; the wording above is proposed for `context-map-cartographer` (pattern customer-supplier, the Management Team as customer, to confirm). Needs agreement from `mgmt-human-resources`.
-2. The Management side may name the consumed event differently; the two sides' ids are to be aligned (the main session).
-3. When reporting happens is open (reporting contract, open question 5).
+1. When reporting happens is open (reporting contract, open question 5).

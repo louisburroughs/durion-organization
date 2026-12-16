@@ -43,15 +43,15 @@ Shown in both maps: [`ontologies/management/domain-models/context-map.md`](../..
 
 Revenue collection & billing operations subdomain, Finance & Investor Relations domain, Management Team: it owns the billing service's configuration and data and the meaning of what it exposes. Business analytics (Product Team) receives it. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/billing-operations` (operation `hand-over-billing-and-revenue-data`). Receiving capability: `pt:capability/commercial-results-reporting` (operation `record-commercial-results-report`, input "Billing and revenue data"), as its tool design names it; for `pt-go-to-market` to confirm and add the `consumes` entry.
+Source capability: `mgmt:capability/billing-operations` (operation `hand-over-billing-and-revenue-data`). *Proposed:* Receiving capabilities: `pt:capability/analytics-data-preparation` and `pt:capability/commercial-results-reporting` (operation `record-commercial-results-report`, input "Billing and revenue data") (third open register, pt3-048); the receiving operation's `consumes` entry is not yet designed on the Product Team side.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Billing and revenue data | For the team's own product only, as collected by the billing service: invoices, payments, subscriptions, credits and refunds, chargebacks, stops and resumptions; read-only | yes, where a customer is a person, and only as Business Support's privacy policy allows | How often is not decided (open question 1) |
+| Billing and revenue data | For the team's own product only, as collected by the billing service: invoices, payments, subscriptions, credits and refunds, chargebacks, stops and resumptions; read-only | yes, where a customer is a person, and only as Business Support's privacy policy allows | *Proposed:* How often is not decided (open question 1) |
 
-Event: `mgmt:event/billing-operations/billing-and-revenue-data-made-available` (draft name, proposed in the fourth open register apply), emitted by `mgmt:operation/billing-operations/hand-over-billing-and-revenue-data`.
+*Proposed:* Event: `mgmt:event/billing-operations/billing-and-revenue-data-made-available` (draft name, proposed in the fourth open register apply), emitted by `mgmt:operation/billing-operations/hand-over-billing-and-revenue-data`.
 
 **Card data (The Board, fourth open register, P-19, 11 December 2026, draft).** Durion holds no payment card data. Card numbers, security codes and other card authentication data stay with the third-party billing provider. They never pass on this row and never enter a Durion store, report, log or AI-agent context. What may pass is a provider's reference token, the last four digits and the card type, and only where a report needs it.
 
@@ -81,7 +81,7 @@ Kind of interface: a service to a Product Team, read-only.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Data is asked for a subscription or product with no billing record | `mgmt.not-found.billing-record-not-found` | Checks the product and the period |
+| *Proposed.* Data is asked for a subscription or product with no billing record | `mgmt.not-found.billing-record-not-found` | Checks the product and the period |
 
 ## Links
 

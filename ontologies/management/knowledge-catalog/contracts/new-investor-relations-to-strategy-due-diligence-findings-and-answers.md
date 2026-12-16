@@ -43,7 +43,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 New investor relations subdomain, Finance & Investor Relations domain, Management Team: it owns the meaning of the findings and answers it exposes. Strategy (Strategy & Governance domain) owns the request, the diligence as a whole and every contact with the counterparty. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/due-diligence-support` (operations `hand-over-counterparty-financial-findings` and `issue-due-diligence-answer`). Receiving capability in Strategy: not named in any tool design; for `mgmt-strategy-governance` to name.
+Source capability: `mgmt:capability/due-diligence-support` (operations `hand-over-counterparty-financial-findings` and `issue-due-diligence-answer`). Receiving capabilities: `mgmt:capability/corporate-restructuring-and-transactions` (company-level transaction; graph edge `requires`) and `mgmt:capability/product-sale-and-spin-off` (product sale; its input "Counterparty diligence").
 
 ## Exposed
 
@@ -52,7 +52,7 @@ Source capability: `mgmt:capability/due-diligence-support` (operations `hand-ove
 | Financial diligence findings on the counterparty | The financial side only, approved by the accountable role holder before they leave | no (open where the counterparty is a person) | When the findings are approved (capability contract, precondition 4) |
 | The answer released, for the counterparty | Only information cleared for release through the disclosure gate, approved before release | yes: the request may name people acting for the counterparty | When the release is approved (capability contract, precondition 3) |
 
-Events (draft names, proposed in the fourth open register apply): `mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over`, emitted by `mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings`; `mgmt:event/due-diligence-support/counterparty-answer-released`, emitted by `mgmt:operation/due-diligence-support/issue-due-diligence-answer`.
+*Proposed.* Events (draft names, proposed in the fourth open register apply): `mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over`, emitted by `mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings`; `mgmt:event/due-diligence-support/counterparty-answer-released`, emitted by `mgmt:operation/due-diligence-support/issue-due-diligence-answer`.
 
 ## Required
 
@@ -61,7 +61,7 @@ Events (draft names, proposed in the fourth open register apply): `mgmt:event/du
 | The request for financial diligence on a counterparty | The counterparty, the transaction or product sale, the financial questions, and when (Q-088) | no (open where the counterparty is a person) | Before findings are drafted |
 | A counterparty's due diligence request on Durion | The request as Strategy passes it on | yes | Before an answer is drafted |
 
-No event carries either request yet: their ids are Strategy's to name.
+*Proposed.* No event carries either request yet: their ids are Strategy's to name.
 
 ## Permitted interactions
 
@@ -76,27 +76,27 @@ Kind of interface: an agreed message between two domains of one team.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Due diligence | none | Reported for the Management glossary |
-| Disclosure gate | none | Governance's disclosure policy and Compliance's check; see the policy linked below |
+| *Proposed.* Due diligence | none | Reported for the Management glossary |
+| Disclosure gate | Management glossary, "Disclosure gate" | Governance's disclosure policy and Compliance's check; see the policy linked below |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Findings or an answer are asked for before the accountable role holder approved them | `mgmt.not-ready.due-diligence-release-not-approved` | Waits for the approval |
+| *Proposed.* Findings or an answer are asked for before the accountable role holder approved them | `mgmt.not-ready.due-diligence-release-not-approved` | Waits for the approval |
 | An answer is to be released and has not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | Waits for the clearance |
 | A request arrives, or an answer or finding would go, other than through Strategy | `mgmt.not-permitted.counterparty-contact-outside-strategy` | Routes it through Strategy |
-| The request is withdrawn | `mgmt.withdrawn.due-diligence-request-withdrawn` | Nothing further is released |
+| *Proposed.* The request is withdrawn | `mgmt.withdrawn.due-diligence-request-withdrawn` | Nothing further is released |
 
 ## Links
 
-- Capability contracts on each side: New investor relations: [`due-diligence-support`](due-diligence-support.md). Strategy: not written (`mgmt-strategy-governance`).
+- Capability contracts on each side: New investor relations: [`due-diligence-support`](due-diligence-support.md). Strategy & Governance: [`corporate-restructuring-and-transactions`](corporate-restructuring-and-transactions.md), [`product-sale-and-spin-off`](product-sale-and-spin-off.md).
 - Specification: [`../specifications/due-diligence-support.feature`](../specifications/due-diligence-support.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md)
 - Decisions: steward survey, Strategy & Governance 9; second confirmation cycle, Q-088; third open register, mgmt3-055.
 
 ## Open questions
 
-1. Which Strategy capability sends the requests and receives the findings and answers, and its event ids, are for `mgmt-strategy-governance` to name.
+1. The request events' ids are for `mgmt-strategy-governance` to name.
 2. Where the counterparty is a person, which personal data may cross is not stated; the flags await review by Data Management & Security (mgmt4-008).
 3. What happens to information already released when a request is withdrawn is open (capability contract).

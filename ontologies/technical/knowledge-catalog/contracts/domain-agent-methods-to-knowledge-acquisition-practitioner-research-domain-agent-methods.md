@@ -11,7 +11,7 @@ context_map_link:
   carries: "domain agent methods"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/domain-agent-methods, pt:subdomain/knowledge-acquisition-practitioner-research]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, guidelines/product-ontology/README.md, guidelines/product-ontology/03-knowledge-authority.md, guidelines/product-ontology/07-domain-agents.md, tech:catalog/capability/rule-proposal-for-stewards, tech:catalog/specification/rule-proposal-for-stewards, tech:catalog/contract/rule-proposal-for-stewards, tech:catalog/contract/agent-led-domain-research, tech:catalog/contract/ambiguity-detection, tech:catalog/contract/agent-conducted-practitioner-interviews, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-055)"]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, guidelines/product-ontology/README.md, guidelines/product-ontology/03-knowledge-authority.md, guidelines/product-ontology/07-domain-agents.md, tech:catalog/capability/rule-proposal-for-stewards, tech:catalog/specification/rule-proposal-for-stewards, tech:catalog/contract/rule-proposal-for-stewards, tech:catalog/contract/agent-led-domain-research, tech:catalog/contract/ambiguity-detection, tech:catalog/contract/agent-conducted-practitioner-interviews, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-055)", pt:catalog/contract/practitioner-interviews-and-observation, pt:catalog/contract/rule-classification-and-state-modeling]
 ---
 
 # Domain agent methods to Knowledge acquisition & practitioner research, domain agent methods: cross-domain contract
@@ -48,7 +48,7 @@ Nothing. The link is "Out to the team" in the Technical map and "Into the Produc
 
 ## Permitted interactions
 
-Kind of interface: a service offered once to every team (an **open host service** under the Technical context map's design principle 2, "Product Teams adopt Technical Team assets because they work"; section 2 names no coupling row for AI & Agent Engineering → Product Teams, open question 3). It is never an approval gate (context-map design rules), and it is not a published constraint: only standards approved by the Management Team's Standards subdomain and Business Support's security and privacy policies bind a team.
+Kind of interface: a service offered once to every team (*Proposed:* an **open host service** under the Technical context map's design principle 2, "Product Teams adopt Technical Team assets because they work"; section 2 names no coupling row for AI & Agent Engineering → Product Teams, open question 3). It is never an approval gate (context-map design rules), and it is not a published constraint: only standards approved by the Management Team's Standards subdomain and Business Support's security and privacy policies bind a team.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Kind of interface: a service offered once to every team (an **open host service*
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Domain agent method | Technical Team | In the glossary (draft) |
-| Rule proposal | none | Proposed in this run's notes for the Technical glossary |
+| *Proposed.* Rule proposal | none | Proposed in this run's notes for the Technical glossary |
 | Approved catalog | Product Team | In the glossary (draft); where a proposal becomes meaning |
 
 ## Error behaviour
@@ -75,7 +75,7 @@ Kind of interface: a service offered once to every team (an **open host service*
 
 ## Links
 
-- Capability contracts on the Technical side: [`rule-proposal-for-stewards.md`](rule-proposal-for-stewards.md), [`agent-led-domain-research.md`](agent-led-domain-research.md), [`ambiguity-detection.md`](ambiguity-detection.md), [`agent-conducted-practitioner-interviews.md`](agent-conducted-practitioner-interviews.md). Product Team: none named; the consumers of the three method events are `pt:capability/rag-source-curation`, `pt:capability/evidence-handoff` and `pt:capability/rule-classification-and-state-modeling` (Q-055); Meaning approval (`pt:capability/meaning-approval`) is where proposals are decided in `pt:journey/existing-product-ontology-build`.
+- Capability contracts on the Technical side: [`rule-proposal-for-stewards.md`](rule-proposal-for-stewards.md), [`agent-led-domain-research.md`](agent-led-domain-research.md), [`ambiguity-detection.md`](ambiguity-detection.md), [`agent-conducted-practitioner-interviews.md`](agent-conducted-practitioner-interviews.md). Product Team: [`practitioner-interviews-and-observation.md`](../../../product-team/knowledge-catalog/contracts/practitioner-interviews-and-observation.md) (interview-agent tooling) and [`rule-classification-and-state-modeling.md`](../../../product-team/knowledge-catalog/contracts/rule-classification-and-state-modeling.md) (rule-proposal method); the consumers of the three method events are `pt:capability/rag-source-curation`, `pt:capability/evidence-handoff` and `pt:capability/rule-classification-and-state-modeling` (Q-055); Meaning approval (`pt:capability/meaning-approval`) is where proposals are decided in `pt:journey/existing-product-ontology-build`.
 - Specifications: [`../specifications/rule-proposal-for-stewards.feature`](../specifications/rule-proposal-for-stewards.feature), [`../specifications/agent-led-domain-research.feature`](../specifications/agent-led-domain-research.feature), [`../specifications/ambiguity-detection.feature`](../specifications/ambiguity-detection.feature)
 - Rules: [`evidence-becomes-knowledge-only-through-the-catalog`](../../../product-team/knowledge-catalog/policies/evidence-becomes-knowledge-only-through-the-catalog.md); guidelines rule 5 (Established).
 - Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police").

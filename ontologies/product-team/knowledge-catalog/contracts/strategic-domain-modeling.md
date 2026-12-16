@@ -19,6 +19,7 @@ sources:
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/02-lifecycle.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
+  - tech:catalog/policy/engineering-principles-domain-modelling
 ---
 
 # Strategic domain modeling: capability contract
@@ -30,10 +31,10 @@ Promises the team, and Catalog stewardship & change control, that the model of t
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What is to be modelled | The product whose domain is to be modelled, or the new product idea whose ontology is being outlined | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping; for a new product idea, New product & ontology proposals (context map, "proposed ontology") | no | always |
-| Ontology methods and coaching | The Technical Team's method for modelling a domain, and coaching in using it | Ontology engineering methods, Technical Team (context map, "ontology methods, coaching") | no | Open: the methods are "adopted by demonstrated value"; no source makes them a condition |
-| The product ontology guidelines | The rules every product ontology follows | Published in the organization ontology (approved in the Management Team's Standards subdomain, proposed by the Technical Team). Open: no context-map row brings them into Domain modeling & context mapping | no | always (the Domain modeler keeps the model "consistent with the product ontology guidelines"; graph, role description) |
+| *Proposed.* Ontology methods and coaching | The Technical Team's method for modelling a domain, and coaching in using it | Ontology engineering methods, Technical Team (context map, "ontology methods, coaching") | no | Open: the methods are "adopted by demonstrated value"; no source makes them a condition |
+| The product ontology guidelines | The rules every product ontology follows | Published in the organization ontology (approved in the Management Team's Standards subdomain, proposed by the Technical Team). *Proposed:* Open: no context-map row brings them into Domain modeling & context mapping | no | always (the Domain modeler keeps the model "consistent with the product ontology guidelines"; graph, role description) |
 | Practitioner evidence behind the subdomain boundaries | Findings about how practitioners divide their work; never who said what | Practitioner researcher (`pt:role/practitioner-researcher`), Knowledge acquisition & practitioner research, which holds the research records | no | when evidence exists |
-| The team's agreement | That the team has agreed the division by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way (question 5) | no | always, for the agreed model. Not needed for a draft division for a new product idea, which stays a draft (question 2, decided) |
+| The team's agreement | That the team has agreed the division by consensus | Consensus decisions & escalation (Consensus decision-making). *Proposed:* Open: no context-map row runs this way (question 5) | no | always, for the agreed model. Not needed for a draft division for a new product idea, which stays a draft (question 2, decided) |
 
 ## Outputs
 
@@ -41,7 +42,7 @@ Promises the team, and Catalog stewardship & change control, that the model of t
 | --- | --- | --- | --- |
 | A drafted division | A draft model of the domain: its business scope and its division into subdomains | The team, through the Domain modeler, Domain modeling & context mapping | no |
 | The agreed model | The division the team has agreed by consensus | Catalog stewardship & change control (context map, "agreed model"); Catalog steward (`pt:role/catalog-steward`) | no |
-| A draft division for a new product idea | The outline of the proposed ontology for a new product idea, drafted here and kept as `status: draft` in the proposing team's product ontology repository (Product Evolution 2) | Venture proposer (`pt:role/venture-proposer`), New product & ontology proposals. Open: no context-map row runs this way (question 4) | no |
+| A draft division for a new product idea | The outline of the proposed ontology for a new product idea, drafted here and kept as `status: draft` in the proposing team's product ontology repository (Product Evolution 2) | Venture proposer (`pt:role/venture-proposer`), New product & ontology proposals. *Proposed:* Open: no context-map row runs this way (question 4) | no |
 
 No input or output is personal data as the sources describe them. Practitioner evidence reaches this capability as findings; the interviews and observation it rests on, and the privacy requirements for them, stay in Knowledge acquisition & practitioner research (context map, "privacy requirements").
 
@@ -67,16 +68,17 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A division is asked for a new product idea that has not been taken up in New product & ontology proposals | `pt.not-ready.new-product-idea-not-taken-up` | Nothing is drafted for it (precondition 1) | Refers the idea to New product & ontology proposals first |
-| A model is asked for and none, draft or agreed, exists for that product or idea | `pt.not-found.domain-model-not-found` (*new*) | Nothing is returned as a model | Starts the modelling, or checks which product or idea is meant |
+| *Proposed.* A model is asked for and none, draft or agreed, exists for that product or idea | `pt.not-found.domain-model-not-found` (*new*) | Nothing is returned as a model | Starts the modelling, or checks which product or idea is meant |
 | The agreed model is asked for and the team has not agreed a division | `pt.not-ready.domain-model-not-agreed` (*new*) | Nothing is passed on as the agreed model (guarantee 2) | Puts the drafted division to the team; a draft is not the agreed model |
 | The team has not reached consensus on the division | `pt.declined.consensus-not-reached` | The division stays a draft (guarantees 2 and 3) | Keeps working on it, asks Business Support for coaching and advice, or escalates an unresolved issue to the Management Team (invariant, point 3) |
 | A vote or tie-breaker is offered as the team's agreement | `pt.declined.vote-or-tie-breaker` | No model is agreed by it (guarantee 3) | Returns to seeking consensus |
 | The capability is asked to record a model in the catalog, or to treat a model as approved meaning | `pt.not-permitted.catalog-record-outside-change-control` (*new*) | Nothing in the catalog is changed (guarantee 4) | Takes the agreed model to Catalog stewardship & change control |
-| The caller asks whether a model holds what it must hold to be agreed | `pt.undecided.domain-model-content` (*new*) | The team's agreement stands as its judgement; no test is applied | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The caller asks whether a model holds what it must hold to be agreed | `pt.undecided.domain-model-content` (*new*) | The team's agreement stands as its judgement; no test is applied | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: precondition 2, guarantees 1 to 3, and the errors `pt.declined.consensus-not-reached` and `pt.declined.vote-or-tie-breaker`.
+- Engineering principles EP-DOM-02 and EP-DOM-05 (approved standards, 15 December 2026; `tech:catalog/policy/engineering-principles-domain-modelling`).
 
 Recorded statements the contract shows, without adding a rule:
 
@@ -104,11 +106,11 @@ Not reported: New product idea referral (stage 1) makes precondition 1 true in t
 - Specification: [`../specifications/strategic-domain-modeling.feature`](../specifications/strategic-domain-modeling.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: steward survey, Product Evolution 2 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology`](new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md) (owned by New product & ontology proposals; this capability is on the receiving side). No cross-domain contract exists yet for the Technical Team's "ontology methods, coaching"; it would be owned by the Technical Team's Ontology engineering methods.
+- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology`](new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md) (owned by New product & ontology proposals; this capability is on the receiving side). The Technical Team's "ontology methods, coaching" is carried by `tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`, owned by Ontology engineering methods.
 
 ## Open questions
 
-1. *Decided* (Product Evolution 2): this capability drafts the outline of a proposed ontology; Scope change modeling stays for changes to an existing product (guarantee 7). The graph's description and relations of Scope change modeling still say otherwise (entry, open question 1).
+1. *Decided* (Product Evolution 2): this capability drafts the outline of a proposed ontology; Scope change modeling stays for changes to an existing product (guarantee 7). The graph's description and relations of Scope change modeling were brought into line (open register 2, pt2-009).
 2. *Decided* (third open register, pt3-043.1, 10 December 2026): a draft division for a new product idea needs no team consensus before it supports the outline; it stays `status: draft` and needs consensus only when it becomes the first model of an authorized product (Product Ontology 1). Whether the outline itself is approved is checked with `pt.declined.ontology-outline-not-approved` (C-08 B). `pt.undecided.proposal-model-agreement` retires with no replacement.
 3. What a model must contain before it can be agreed (entry, open question 4), and what consensus on a model requires (entry, open question 3).
 4. The draft division for a new product idea crosses from Product Ontology to Product Evolution with no context-map row (the only row runs the other way). Reported in the run's notes; no link is invented here.

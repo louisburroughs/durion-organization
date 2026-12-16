@@ -8,9 +8,9 @@ contract_kind: cross-domain
 context_map_link:
   from: pt:subdomain/consensus-decisions-escalation
   to: mgmt:subdomain/governance
-  carries: limits, contract signature, escalations
+  carries: "limits, contract signature; a matter the team still cannot agree after Business Support's facilitation, for the Management Team's decision, with the team's withdrawal of the escalation, and the decision back, with the board of directors' answer on the Management Team's referral (E-0 to E-3)"
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
-graph_nodes: [pt:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
+graph_nodes: [pt:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance, pt:capability/deadlock-escalation, mgmt:capability/escalated-deadlock-resolution]
 sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/domain-map.md, pt:catalog/capability/deadlock-escalation, pt:catalog/specification/deadlock-escalation, pt:catalog/contract/deadlock-escalation, pt:catalog/contract/consensus-decision-making, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)", "ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)", "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)", "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6, 15 and 16)", "ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)", "ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-038, bss4-059, C54)", "ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-09, P-35, R-12)", "ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-042, mgmt5-006, X23, tech5-035)"]
 ---
 
@@ -20,10 +20,10 @@ Promises Governance (Management Team) that an issue of a Product Team reaches it
 
 ## Context-map link realized
 
-- Product Team context map, Management Team: "Consensus decisions & escalation | limits, contract signature, escalations | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
-- Management Team context map, Product Teams: "Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in | Two-way" (`ontologies/management/domain-models/context-map.md`).
+- Product Team context map, Management Team: "Consensus decisions & escalation | limits, contract signature; a matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision, with the team's withdrawal of the escalation when it reaches consensus itself (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), and the decision back, with the board of directors' answer on the Management Team's referral (The Board, E-0 to E-3, 10 December 2026) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
+- Management Team context map, Product Teams: "Product Teams | Governance | Pricing, spending, outside-buying and signature limits out; contracts above delegated limits, above-limit purchases (decided in Governance by Above-limit purchase decision as a recorded exception, or declined: Board answer C-15) and budget items, requests for a price outside the team pricing limit, and a matter the team still cannot agree after Business Support's facilitation, by a Coaching & Advice member outside the debate who helps the team reach consensus, for the Management Team's decision, and the team's withdrawal of the escalation when it reaches consensus itself, in; the signature result (the signed contract or the reasons), the answer, the Management Team's decision on such a matter (binding only on a decision that belongs to the team, once the team and Business Support's facilitation have both failed to reach consensus; on a hiring decision it is input, and the matter goes back to the team, which must still reach consensus), with notice that a matter has stalled, the board of directors' answer on the Management Team's referral, and direction on a risk treatment the team and Enterprise risk did not agree, returned to the team (Q-030), back | Two-way" (`ontologies/management/domain-models/context-map.md`).
 
-The two maps word it differently: the Product Team map says "escalations", the Management map "escalated deadlocks in". Both are quoted and neither is chosen (open question 1). The row mixes three flows; this contract is written for one of them (open question 2).
+The row mixes three flows; this contract is written for one of them (open question 2).
 
 ## Owner
 
@@ -61,7 +61,7 @@ The Management Team learns which earlier steps have been taken from Business Sup
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Deadlock escalation | Product Team | Proposed term; not yet in a glossary. The Technical Team's glossary has "Escalation (to the Management Team)" |
+| *Proposed.* Deadlock escalation | Product Team | Proposed term; not yet in a glossary. The Technical Team's glossary has "Escalation (to the Management Team)" |
 | Unresolved issue | Technical Team | In the Technical Team's glossary; no Product Team entry yet |
 | Steps already taken | Business Support Team | In the Business Support and Technical glossaries |
 | Hiring decision | Management Team | "a hiring decision (to open the vacancy, or to select a candidate)" |
@@ -80,14 +80,14 @@ The Management Team learns which earlier steps have been taken from Business Sup
 
 ## Links
 
-- Capability contracts on each side: [`deadlock-escalation.md`](deadlock-escalation.md); Management Team side: `mgmt:capability/escalated-deadlock-resolution`, whose contract is being written in the same run.
+- Capability contracts on each side: [`deadlock-escalation.md`](deadlock-escalation.md); Management Team side: [`escalated-deadlock-resolution`](../../../management/knowledge-catalog/contracts/escalated-deadlock-resolution.md).
 - Specifications: [`../specifications/deadlock-escalation.feature`](../specifications/deadlock-escalation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`coaching-content-stays-behind-confidentiality-wall`](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md); [`consensus-decision-making.md`](consensus-decision-making.md), guarantee 8.
 - Decisions: Management domain map, Decisions from review, the two rows of 5 December 2026 on the route of a failed hiring consensus and on what the outcome yields; Business Support domain map, Decisions from review, "What is shared on escalation?".
 
 ## Open questions
 
-1. The two maps word the flow differently ("escalations"; "escalated deadlocks in"). Whether every escalation is an escalated deadlock, or the Product Team's word is wider, is not recorded.
+1. Settled (The Board, E-0 to E-3): both context maps now word the flow as a matter the team still cannot agree after Business Support's facilitation, for the Management Team's decision.
 2. The row mixes limits, contract signature and escalations. Whether each flow gets a row and a contract of its own is not decided; limits and contract signature are not covered here, and the limits are Governance's to expose.
 3. Settled (The Board, P-35, 11 December 2026; pt4-076): an escalated issue holds six items (Exposed). A member is named only at the member's request; a candidate only by applicant reference.
 4. Settled (The Board, E-2, 10 December 2026, superseding Strategy & Governance 6 and pt2-039 on this point): on a matter that is not a hiring decision the Management Team's decision binds the team. The row for `pt.undecided.escalation-outcome-for-other-matters` was removed earlier.
@@ -95,4 +95,4 @@ The Management Team learns which earlier steps have been taken from Business Sup
 6. Settled (pt4-038, fourth open register, 11 December 2026): when the team reaches consensus after escalating, it withdraws the escalation and Governance stops. The earlier settlement for a matter it still could not agree after the return (to the board through Governance; tech-066; second-register confirmation 6) is superseded by E-0 to E-3. Settled (K-04): a hiring decision still without consensus after the Management Team's input opens no vacancy and hands nobody over; the team may withdraw the need.
 7. Settled (The Board, R-12, 11 December 2026; pt4-085): `mgmt:role/management-consensus-facilitator` receives the escalation and records the decision and any referral to the board of directors; the CEO stays accountable for the process (R-20).
 8. Settled (fifth open register, tech5-035, option B, 11 December 2026): one escalated-matters contract per team, with the same content items worded alike. This contract stays the Product Team's.
-9. Settled (fifth open register, pt5-042, option A; X23): the Management Team's decision, the board's answer on a referral and the stall notice come back as `management-decision-returned`, `board-answer-returned` and `escalation-stalled` from `mgmt:capability/escalated-deadlock-resolution` (Required). The Management side's tool design names the stall operation `issue-stall-notice`, while the agreed name was `send-stall-notice`; which stands is `mgmt-strategy-governance`'s to confirm.
+9. Settled (fifth open register, pt5-042, option A; X23): the Management Team's decision, the board's answer on a referral and the stall notice come back as `management-decision-returned`, `board-answer-returned` and `escalation-stalled` from `mgmt:capability/escalated-deadlock-resolution` (Required). The Management side's tool design names the stall operation `issue-stall-notice`, while the agreed name was `send-stall-notice`; `mgmt-strategy-governance` proposes `issue-stall-notice`; confirmed with the tool designs.

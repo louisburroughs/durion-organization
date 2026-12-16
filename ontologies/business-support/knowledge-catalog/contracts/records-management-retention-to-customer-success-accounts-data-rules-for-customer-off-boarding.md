@@ -33,13 +33,13 @@ Records management & retention (Business Support Team, Data Management & Securit
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The approved data rules | For each identified kind of customer data: returned to the customer, kept as a company record or deleted | no: kinds of data, never the data | Once the Records manager has approved them. None is written yet |
+| The approved data rules | For each identified kind of customer data: returned to the customer, kept as a company record or deleted | no: kinds of data, never the data | *Proposed:* Once the Records manager has approved them. None is written yet |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The customer data in scope | Which kinds of customer data the product holds | no: kinds, never the data | Before rules are drafted. Open: the row is one-way and does not carry it (open question 1) |
+| *Proposed.* The customer data in scope | Which kinds of customer data the product holds | no: kinds, never the data | Before rules are drafted. Open: the row is one-way and does not carry it (open question 1) |
 
 ## Permitted interactions
 
@@ -54,23 +54,23 @@ This is a **published constraint with help to meet it**: retention rules and pri
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Data rules (for customer off-boarding) | Business Support | Proposed in this run; not in a glossary yet. The Product Team glossary holds "Data rules (for a retirement)" with the same source |
+| Data rules (for customer off-boarding) | Business Support | The Product Team glossary holds "Data rules (for off-boarding)" |
 | Legal hold | Business Support | |
 | Retention schedule; Retention period | Business Support | |
 | Holder (of a record) | Business Support | The Product Team is the holder of the customer data inside its product |
-| Company record | none | Used in the domain map and the row; defined in no glossary (open question 3) |
-| Customer off-boarding | none | Used in all four domain maps; whether a glossary defines it was not checked beyond Business Support's |
+| *Proposed.* Company record | Business Support | Defined as an open question (open question 3) |
+| Customer off-boarding | Product Team | |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Data rules are asked for and none is approved for the product | `bss.not-found.no-off-boarding-data-rules-published` | Asks Records management & retention for the rules; returns and deletes nothing on an assumed rule |
-| Drafted rules are relied on before approval | `bss.not-ready.off-boarding-data-rules-not-approved` | Waits for the approval |
+| *Proposed.* Data rules are asked for and none is approved for the product | `bss.not-found.no-off-boarding-data-rules-published` | Asks Records management & retention for the rules; returns and deletes nothing on an assumed rule |
+| *Proposed.* Drafted rules are relied on before approval | `bss.not-ready.off-boarding-data-rules-not-approved` | Waits for the approval |
 | The team asks for customer data to be returned, kept or deleted for it | `bss.declined.customer-data-handled-by-its-holder` | Carries the rules out itself |
 | The team asks for its off-boarding to be approved | `bss.declined.data-rules-approve-nothing` | Decides and carries out the off-boarding itself |
-| The customer contract and a data rule differ | `bss.undecided.data-rule-against-contract-term` | Stops and raises the open question |
-| Evidence is to be returned | `bss.undecided.off-boarding-data-evidence` | Stops and raises the open question |
+| *Proposed.* The customer contract and a data rule differ | `bss.undecided.data-rule-against-contract-term` | Stops and raises the open question |
+| *Proposed.* Evidence is to be returned | `bss.undecided.off-boarding-data-evidence` | Stops and raises the open question |
 
 ## Links
 

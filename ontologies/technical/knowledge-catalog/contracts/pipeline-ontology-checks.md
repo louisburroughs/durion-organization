@@ -35,7 +35,7 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 | --- | --- | --- | --- | --- |
 | A validated measurement | A coverage, freshness or consistency measurement validated on more than one ontology | Same subdomain: Ontology coverage measurement, Ontology freshness measurement, Ontology consistency checking; validation in Generalization & validation (`tech:journey/ontology-quality-tool-release`, stages 2 and 3) | no | for a release |
 | A tools-development sandbox ready for the packaging | An isolated, non-production sandbox | Tools-development sandboxes (`tech:journey/ontology-quality-tool-fault`, stage 2; `tech:catalog/policy/tools-development-sandboxes-are-non-production`) | no | for a release |
-| The team's own ontology | The product ontology the checks are run on | The Product Team running the checks (Product Ontology domain); it stays with the team | no. Open: whether a product ontology's RAG holds personal data (`tech:catalog/capability/ontology-coverage-measurement`, open question 8) | when a team runs the checks |
+| The team's own ontology | The product ontology the checks are run on | The Product Team running the checks (Product Ontology domain); it stays with the team | *Proposed:* no. Open: whether a product ontology's RAG holds personal data (`tech:catalog/capability/ontology-coverage-measurement`, open question 8) | when a team runs the checks |
 
 ## Outputs
 
@@ -57,7 +57,7 @@ Promises CI/CD practices & pipeline tooling a release of ontology checks built o
 2. A release is made available to CI/CD practices & pipeline tooling to package as pipeline steps; no Product Team is required to run it ("A release of the checks is made available to pipeline tooling"; Technical context map, row "ontology checks" and domain coupling).
 3. When a team runs the checks, the team has the findings; the Technical Team runs no pipeline and nothing in production ("A Product Team runs the ontology checks in its own pipeline"; Technical domain map, scope decisions).
 4. The checks change no entry of the team's ontology; the Technical Team approves or blocks nothing in the team's release; the team remains accountable for its ontology ("Ontology check findings change nothing and stay with the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
-5. The same release gives the same findings on an unchanged ontology ("The same checks give the same findings on the same ontology"). Rests on the graph's candidate mode.
+5. *Proposed.* The same release gives the same findings on an unchanged ontology ("The same checks give the same findings on the same ontology"). Rests on the graph's candidate mode.
 6. A failed check is a finding the team weighs; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check ("A failed check is a finding the team weighs"; Knowledge Engineering 2).
 7. A team's findings reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Findings reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
 8. The checks are an optional input the team fits to its own choices, with help on request; a check the team adopts into its pipeline is enforced by the team's pipeline as one of Delivery pipeline operation's checks, and the Technical Team enforces nothing ("An adopted check is enforced by the team's own pipeline"; Product Development 3 and 8).
@@ -72,7 +72,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; codes marked (cov
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A measurement is to be packaged and it has not been validated on more than one ontology | `tech.not-ready.ontology-measurement-not-validated` | It is not in the release (guarantee 1) | Asks Cross-context validation to validate it |
-| The checks are asked for, or what they test, before a release has been made available | `tech.not-ready.pipeline-ontology-checks-not-published` | Nothing changes | Waits for, or asks for, a release |
+| *Proposed.* The checks are asked for, or what they test, before a release has been made available | `tech.not-ready.pipeline-ontology-checks-not-published` | Nothing changes | Waits for, or asks for, a release |
 | Packaging is to be done and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` (coverage run) | Nothing is packaged elsewhere | Asks the Sandbox steward for a sandbox |
 | A team runs the checks and no ontology is given | `tech.not-found.ontology-to-measure-not-found` (coverage run) | No findings | States which ontology is meant |
 | The Technical Team is asked to run a team's pipeline or the checks for a team, change a team's ontology, approve or block a release, or require a team to adopt the checks | `tech.declined.outside-pipeline-ontology-checks` | Nothing of it is done (guarantees 2, 3 and 4) | The team runs its own pipeline and decides its own release and corrections |
@@ -108,5 +108,5 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 3. The line with Ontology check integration (entry, open question 3).
 4. Whether Automated testing includes the checks (entry, open question 4).
 5. Fault warnings (entry, open question 5): who warns is settled (Experimentation & Innovation 4; guarantee 9); which capability carries it is not. Findings shared back are settled (Knowledge Engineering 9; guarantee 7).
-6. Guarantee 5 rests on the graph's candidate mode; precondition 1 on a candidate journey.
+6. Guarantee 5 rests on the graph's candidate mode.
 7. Settled 7 December 2026: what a coverage check states, domain coverage and guide 6 completeness (Experimentation & Innovation 9); `tech.undecided.coverage-meaning-not-agreed` is no longer raised here (open-register-2 `CONFIRMATIONS.md` point 16).

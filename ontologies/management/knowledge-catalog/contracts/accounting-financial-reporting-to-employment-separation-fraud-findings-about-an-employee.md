@@ -44,13 +44,13 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Accounting & financial reporting subdomain, Finance & Investor Relations domain, Management Team: it owns the meaning of the findings it exposes. Employment & separation (Human Resources domain) receives them and owns every conduct outcome. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/corrective-outcome-decisions` (operation `record-corrective-outcome`, input "Findings of a fraud investigation in Accounting & financial reporting that concern an employee"), as its tool design names it; for `mgmt-human-resources` to confirm.
+Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/corrective-outcome-decisions` (operation `record-corrective-outcome`, input "Findings of a fraud investigation in Accounting & financial reporting that concern an employee"), as its tool design names it.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The findings that concern an employee | The facts the investigation established about the employee's part, and the loss; only what Employment & separation must act on (Finance & Investor Relations other 17) | yes: they concern a named employee | When the findings are established (capability contract, precondition 3) |
+| The findings that concern an employee | The facts the investigation established about the employee's part, and the loss; only what Employment & separation must act on (Finance & Investor Relations other 17) | yes: they concern a named employee | When the findings are established (capability contract, guarantee 2) |
 
 Event: `mgmt:event/financial-fraud-investigation/employee-findings-handed-over`, emitted by `mgmt:operation/financial-fraud-investigation/hand-over-findings`.
 
@@ -86,12 +86,12 @@ Kind of interface: a hand-over of established findings inside the Management Tea
 
 ## Links
 
-- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Employment & separation: [`corrective-outcome-decisions`](corrective-outcome-decisions.md) (for `mgmt-human-resources` to confirm the consumer).
+- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Employment & separation: [`corrective-outcome-decisions`](corrective-outcome-decisions.md).
 - Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
 - Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)
 - Decisions: Finance & Investor Relations 9; open register 2, mgmt2-033 and Confirmation 20; second confirmation cycle, Q-025.
 
 ## Open questions
 
-1. Whether Human Resources also investigates the same facts on the main branch is Human Resources' to say (capability contract, open question 3).
+1. *Settled* (Confirmation 20; Q-025): Employment & separation takes the findings as given and does not re-investigate them.
 2. Which security, privacy and retention rules bind the findings once received is Business Support's privacy policy and Employment & separation's retention schedule; neither is recorded here.

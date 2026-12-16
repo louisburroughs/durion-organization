@@ -31,18 +31,18 @@ Promises the team, and Marketing, which aligns to the result, that the product's
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Channel findings | How each sales and marketing channel performs | Business analytics (`pt:capability/channel-performance-analysis`; same domain; graph edge "source of channel performance findings") | Open: about channels, not a named person, until decided (Channel performance analysis contract, Outputs) | when recorded; for a new product with no history, the market evidence and baselines recorded at stage 1 (steward survey, Go-to-Market 8) |
-| Channel options | Options for channels, supplied by AI | Open: AI working for the Account executive (graph, mode reason) | no | when used |
-| Marketing's view of the channels | How marketing channels and campaigns would align with the proposed sales channels | Product marketer, Marketing (graph; same domain) | no | Open: whether it is a condition is not recorded |
+| Channel findings | How each sales and marketing channel performs | Business analytics (`pt:capability/channel-performance-analysis`; same domain; graph edge "source of channel performance findings") | *Proposed:* Open: about channels, not a named person, until decided (Channel performance analysis contract, Outputs) | when recorded; for a new product with no history, the market evidence and baselines recorded at stage 1 (steward survey, Go-to-Market 8) |
+| *Proposed.* Channel options | Options for channels, supplied by AI | Open: AI working for the Account executive (graph, mode reason) | no | when used |
+| Marketing's view of the channels | How marketing channels and campaigns would align with the proposed sales channels | Product marketer, Marketing (graph; same domain) | no | *Proposed:* Open: whether it is a condition is not recorded |
 | The team's consensus decision on the proposal | That the team agreed the proposal, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`; journey, stage 3) | no | before the channels stand |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The channel proposal | The proposed sales channels, marked as a proposal | The team, through Consensus decisions & escalation (journey, stage 3). Open: no context-map row carries it (open question 5) | no |
+| The channel proposal | The proposed sales channels, marked as a proposal | The team, through Consensus decisions & escalation (journey, stage 3). *Proposed:* Open: no context-map row carries it (open question 5) | no |
 | The team's sales channels | The sales channels the team agreed | Marketing (`pt:capability/campaign-management`, journey stage 4; same domain, which takes them as an input, Go-to-Market 14); held in Sales & customer contracts | no |
-| Notice of a channel change for existing customers | Which channel changed, and that existing customers keep their terms until renewal | Customer success & accounts (tells and moves them at renewal) and Pricing & subscriptions (makes the subscription change) (Go-to-Market 14). Open: no context-map row to Customer success & accounts | no |
+| Notice of a channel change for existing customers | Which channel changed, and that existing customers keep their terms until renewal | Customer success & accounts (tells and moves them at renewal) and Pricing & subscriptions (makes the subscription change) (Go-to-Market 14). *Proposed:* Open: no context-map row to Customer success & accounts | no |
 
 ## Preconditions
 
@@ -54,15 +54,15 @@ Promises the team, and Marketing, which aligns to the result, that the product's
 1. A recorded proposal states the proposed sales channels and is marked as a proposal the team has not agreed ("Sales channels are proposed for the team to agree"; graph description).
 2. Channels stand as the team's sales channels, and Marketing can align to them, only once the team has reached consensus on them ("The sales channels become the team's only by consensus"; journey, stages 3 and 4, and outcome).
 3. Without consensus the proposal stays a proposal; no vote or tie-breaker makes it the team's sales channels ("Without consensus there are no newly agreed sales channels").
-4. Channel findings and options supplied by AI enter the proposal only as the Account executive chooses them, and none is a sales channel of the team until the team has agreed it ("Findings and options from AI are not the choice of channels"; graph, mode reason, candidate; Channel performance analysis contract, guarantee 4).
-5. No reseller, referral partner or marketplace is put in a proposal while sales partners are out of scope ("A sales-partner channel is not selected while sales partners are out of scope"; domain map, Decisions from review; journey gap, stage 2).
+4. *Proposed.* Channel findings and options supplied by AI enter the proposal only as the Account executive chooses them, and none is a sales channel of the team until the team has agreed it ("Findings and options from AI are not the choice of channels"; graph, mode reason, candidate; Channel performance analysis contract, guarantee 4).
+5. *Proposed.* No reseller, referral partner or marketplace is put in a proposal while sales partners are out of scope ("A sales-partner channel is not selected while sales partners are out of scope"; domain map, Decisions from review; journey gap, stage 2).
 6. When an agreed channel changes or is dropped, existing customers who bought through it keep their terms until renewal; the change is notified to Customer success & accounts, which tells them and moves them at renewal, and Pricing & subscriptions makes the subscription change ("Existing customers keep their terms until renewal when a channel changes"; Go-to-Market 14).
 
 It promises nothing about what counts as a channel beyond direct and self-service, how often channels are reviewed, or whether the agreed channels are entered in the team decision record (open questions 1, 2 and 6).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+Every code is defined in the team's `contracts/errors.md`; those marked *new* were added with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -70,10 +70,10 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The channels are to be relied on as the team's, or Marketing is to align to them, and the team has not agreed them | `pt.not-ready.sales-channels-not-agreed` (*new*) | Nothing is given as the team's sales channels (guarantee 2) | Take the proposal to the team's consensus decision |
 | The team did not reach consensus on the proposal | `pt.declined.consensus-not-reached` | The proposal stays a proposal (guarantee 3) | Keep working on it, ask Business Support for coaching and advice, or escalate as the consensus contract sets out |
 | A vote or tie-breaker is proposed to settle the channels | `pt.declined.vote-or-tie-breaker` | Nothing is agreed (guarantee 3) | Return to seeking consensus |
-| Channel findings or options supplied by AI are to be taken as the team's channels | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is chosen (guarantee 4) | The Account executive chooses what goes in the proposal, and the team agrees it |
-| Sales channels are looked for and none are recorded | `pt.not-found.sales-channels-not-found` (*new*) | Nothing is returned | Propose the channels |
-| A reseller, referral partner or marketplace is put forward as a sales channel | `pt.undecided.sales-partner-channel-selection` (*new*) | No partner channel is put in a proposal (guarantee 5) | Stop and raise the open question (domain map: out of scope for now) |
-| A channel that is neither direct sales nor self-service sign-up is put forward | `pt.undecided.sales-channel-kinds-undefined` (*new*) | No such channel is put in a proposal on an assumed definition | Stop and raise the open question (open question 1) |
+| *Proposed.* Channel findings or options supplied by AI are to be taken as the team's channels | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is chosen (guarantee 4) | The Account executive chooses what goes in the proposal, and the team agrees it |
+| *Proposed.* Sales channels are looked for and none are recorded | `pt.not-found.sales-channels-not-found` (*new*) | Nothing is returned | Propose the channels |
+| *Proposed.* A reseller, referral partner or marketplace is put forward as a sales channel | `pt.undecided.sales-partner-channel-selection` (*new*) | No partner channel is put in a proposal (guarantee 5) | Stop and raise the open question (domain map: out of scope for now) |
+| *Proposed.* A channel that is neither direct sales nor self-service sign-up is put forward | `pt.undecided.sales-channel-kinds-undefined` (*new*) | No such channel is put in a proposal on an assumed definition | Stop and raise the open question (open question 1) |
 | An existing customer's terms are to be changed because a channel changed, before the customer's renewal | `pt.not-ready.change-before-renewal` (new with the steward-survey decisions) | The customer keeps the current terms until renewal (guarantee 6) | Leave the change to renewal, through Customer success & accounts |
 
 ## Rules enforced
@@ -89,7 +89,7 @@ Edges within `pt:journey/sales-channel-review` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/channel-performance-analysis` | precedes | `pt:capability/sales-channel-selection` | Stage 1 before stage 2. Not `requires`: for a new product the proposal rests on market evidence and baselines instead (Go-to-Market 8) |
-| `pt:capability/sales-channel-selection` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the sales channels bind the team, so consensus is a precondition, not only the next stage (steward survey, Management 6). Replaces the `precedes` edge read from stage order; graph change listed in the notes |
+| `pt:capability/sales-channel-selection` | requires | `pt:capability/consensus-decision-making` | Precondition 2: the sales channels bind the team, so consensus is a precondition, not only the next stage (steward survey, Management 6). Replaces the `precedes` edge read from stage order; now in the graph |
 | `pt:capability/sales-channel-selection` | precedes | `pt:capability/campaign-management` | Stage 2 before stage 4: marketing is aligned to the channels the team agreed. Not `requires`: campaign management starts on other occasions without a channel decision (Campaign management entry, Starts when) |
 
 Not reported: `pt:capability/analytics-data-preparation` (it comes before channel performance analysis, which that contract already records as `requires`).
@@ -99,7 +99,7 @@ Not reported: `pt:capability/analytics-data-preparation` (it comes before channe
 - Capability entry: [`../capabilities/sales-channel-selection.md`](../capabilities/sales-channel-selection.md)
 - Specification: [`../specifications/sales-channel-selection.feature`](../specifications/sales-channel-selection.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: Product Team domain map, Decisions from review, "Who owns sales partners (resellers, referral partners, marketplaces)?"
+- Decisions: Product Team domain map, Decisions from review, "Who owns sales partners (resellers, referral partners, marketplaces)?"; Product Team `decisions-steward-survey.md` (Go-to-Market 8 and 14; Management 6)
 - Cross-domain contracts it relies on: none written. No context-map row carries the channel proposal from Go-to-Market to Consensus decisions & escalation (reported in the notes). The findings and the alignment of marketing stay inside the Go-to-Market domain.
 
 ## Open questions

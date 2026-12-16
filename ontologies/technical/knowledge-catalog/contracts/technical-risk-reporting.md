@@ -27,10 +27,10 @@ Promises the Management Team that what reaches Enterprise risk as a technical ri
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Recorded architecture decisions | The decision records in which a risk may show, singly or as a pattern across several. Open: whose records, and how a Product Team's reach the Technical Team (entry, open question 2) | Architecture decision practice (ADRs); Open for a Product Team's records | no; Open where a record names the people who decided (entry, Personal data) | always |
-| Risk from gaps in or exceptions to standards | A technical risk that arises from a gap in, or an exception to, a standard | Standards proposer (`tech:role/standards-proposer`); Technical standards, same domain | no | when there is one. Open: whether it is reported here with no recorded decision behind it (entry, open question 7) |
-| What a technical risk is, and how it is described | The terms a risk is put in so the enterprise risk register can take it. Open: no definition, taxonomy or rating scale is recorded (entry, open question 3) | Open; the taxonomy is Enterprise risk's (Management Team) | no | Open |
-| A reporting point | That risk signals are being collected for a review of the product portfolio, or a reporting period for enterprise risk has opened. Open: when reporting happens (entry, open question 4) | Enterprise risk (Management Team); an input fact, not a request to approve | no | Open |
+| Recorded architecture decisions | The decision records in which a risk may show, singly or as a pattern across several. *Proposed:* Open: whose records, and how a Product Team's reach the Technical Team (entry, open question 2) | Architecture decision practice (ADRs); *Proposed:* Open for a Product Team's records | no; *Proposed:* Open where a record names the people who decided (entry, Personal data) | always |
+| Risk from gaps in or exceptions to standards | A technical risk that arises from a gap in, or an exception to, a standard | Standards proposer (`tech:role/standards-proposer`); Technical standards, same domain | no | when there is one. *Proposed:* Open: whether it is reported here with no recorded decision behind it (entry, open question 7) |
+| *Proposed.* What a technical risk is, and how it is described | The terms a risk is put in so the enterprise risk register can take it. Open: no definition, taxonomy or rating scale is recorded (entry, open question 3) | Open; the taxonomy is Enterprise risk's (Management Team) | no | Open |
+| *Proposed.* A reporting point | That risk signals are being collected for a review of the product portfolio, or a reporting period for enterprise risk has opened. Open: when reporting happens (entry, open question 4) | Enterprise risk (Management Team); an input fact, not a request to approve | no | Open |
 | The Reference architect's approval | That the drafted report may go to the Management Team as it stands | Reference architect (`tech:role/reference-architect`) | no | always |
 
 ## Outputs
@@ -40,7 +40,7 @@ Promises the Management Team that what reaches Enterprise risk as a technical ri
 | A drafted technical risk report, awaiting approval | The technical risks found, with the recorded decisions they were found in; it reports nothing | Reference architect | no |
 | The technical risk, reported | The approved report of technical risk found in architecture decisions | Enterprise risk (Management Team), by the context-map row "technical risk"; taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | no |
 | The reported risk, for follow-through | What was reported, for use in proposed standards and reference architectures | Standards proposer; Reference architect; same domain (`tech:journey/technical-risk-reporting`, stage 4; context-map row from Architecture decision practice (ADRs) to Technical standards, "decisions") | no |
-| That nothing was reported | That no technical risk was found, or that the risk is not one this capability reports | Whoever asked | no |
+| *Proposed.* That nothing was reported | That no technical risk was found, or that the risk is not one this capability reports | Whoever asked | no |
 
 ## Preconditions
 
@@ -50,7 +50,7 @@ Promises the Management Team that what reaches Enterprise risk as a technical ri
 
 ## Guarantees
 
-1. Nothing is reported to the Management Team until the Reference architect has approved the report; a drafted report reports nothing, and no risk signal rests on it ("A drafted report reports nothing until the Reference architect has approved it").
+1. *Proposed.* Nothing is reported to the Management Team until the Reference architect has approved the report; a drafted report reports nothing, and no risk signal rests on it ("A drafted report reports nothing until the Reference architect has approved it").
 2. An approved report of technical risk reaches the Management Team, in Enterprise risk, where it can be taken into the enterprise risk register ("A technical risk found in recorded architecture decisions is reported to the Management Team once the report is approved").
 3. A report decides no treatment: assessment and treatment of the risk are decided by the Management Team ("Reporting decides no treatment and changes no architecture decision").
 4. A report changes no architecture decision of any team (same scenario; Technical domain map, scope decision "Architecture & platform services").
@@ -61,18 +61,18 @@ Promises the Management Team that what reaches Enterprise risk as a technical ri
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A report is to reach the Management Team, or to be read as reported, and the Reference architect has not approved it | `tech.not-ready.technical-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted report to the Reference architect; the Management side waits or asks for the report |
+| *Proposed.* A report is to reach the Management Team, or to be read as reported, and the Reference architect has not approved it | `tech.not-ready.technical-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted report to the Reference architect; the Management side waits or asks for the report |
 | A report is to be approved and none has been drafted | `tech.not-ready.technical-risk-report-not-drafted` | Nothing is approved or reported | Drafts the report first |
-| The Reference architect declines the drafted report | `tech.declined.technical-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
-| A report is asked for and no recorded decision shows a technical risk | `tech.not-found.no-technical-risk-to-report` | Open: whether a report saying so is given | Nothing; asks again at the next reporting point |
-| A report is asked about and none exists | `tech.not-found.no-technical-risk-report` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
+| *Proposed.* The Reference architect declines the drafted report | `tech.declined.technical-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
+| *Proposed.* A report is asked for and no recorded decision shows a technical risk | `tech.not-found.no-technical-risk-to-report` | Open: whether a report saying so is given | Nothing; asks again at the next reporting point |
+| *Proposed.* A report is asked about and none exists | `tech.not-found.no-technical-risk-report` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
 | The capability is asked to assess, rank, treat or accept a risk, or to change or stop a team's architecture decision | `tech.declined.outside-technical-risk-reporting` | Nothing changes (guarantees 3 and 4) | Enterprise risk for assessment and treatment; the team that took the decision for the decision |
-| A security risk is put forward to be reported as technical risk | `tech.declined.security-risk-not-reported-as-technical-risk` | It is not reported under this contract (guarantee 5) | Takes it to Business Support's Data Management & Security. Open: no context-map row carries it there |
-| A risk is seen in a Product Team's own decisions, and no rule says how it is reported without taking over that team's report | `tech.undecided.risk-in-product-team-decisions` | Nothing about the product is reported on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
-| It is needed what makes something a technical risk, or how it is described or rated for the register, and nothing is defined | `tech.undecided.technical-risk-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.technical-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
-| A reliability risk, a risk from a gap in the standards with no recorded decision behind it, or a model-provider risk is put forward, and no rule says whether it is reported here | `tech.undecided.technical-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5, 7 and 10) |
-| The report is asked for as an input to Business Support's security risk assessment | `tech.undecided.technical-risk-to-security-assessment` | Nothing is given on this contract | Stops and raises the open question (entry, open question 6) |
+| A security risk is put forward to be reported as technical risk | `tech.declined.security-risk-not-reported-as-technical-risk` | It is not reported under this contract (guarantee 5) | Takes it to Business Support's Data Management & Security. *Proposed:* Open: no context-map row carries it there |
+| *Proposed.* A risk is seen in a Product Team's own decisions, and no rule says how it is reported without taking over that team's report | `tech.undecided.risk-in-product-team-decisions` | Nothing about the product is reported on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* It is needed what makes something a technical risk, or how it is described or rated for the register, and nothing is defined | `tech.undecided.technical-risk-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.technical-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A reliability risk, a risk from a gap in the standards with no recorded decision behind it, or a model-provider risk is put forward, and no rule says whether it is reported here | `tech.undecided.technical-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5, 7 and 10) |
+| *Proposed.* The report is asked for as an input to Business Support's security risk assessment | `tech.undecided.technical-risk-to-security-assessment` | Nothing is given on this contract | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -108,6 +108,6 @@ No edge to Revenue concentration monitoring, in the same stage, is reported: no 
 4. When reporting happens, and whether a report is given when there is nothing to report (entry, open question 4).
 5. Reliability, standards gaps and model-provider risk (entry, open questions 5, 7 and 10).
 6. `bss:journey/security-risk-assessment-cycle`, stage 2, uses this capability, and nothing here promises Business Support anything: no context-map row carries it (entry, open question 6).
-7. The third output and anything coming back from the Management Team rest on a candidate journey only; the row is one-way (entry, open question 9).
+7. The third output rests on the accepted journey `tech:journey/technical-risk-reporting`, stage 4; anything coming back from the Management Team is open, and the row is one-way (entry, open question 9).
 8. Whether drafting and approval are two steps by different role holders; the graph names one accountable role, and another team's journey names the Work coordinator (entry, open question 8).
 9. Whether a report may name the people who took a decision. No law is stated; no source in the RAG.

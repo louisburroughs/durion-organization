@@ -29,8 +29,8 @@ Promises the team, Catalog stewardship & change control and Capability and speci
 | --- | --- | --- | --- | --- |
 | The model of the product's domain | The product's business scope, subdomains and bounded contexts, draft or agreed | Domain modeling & context mapping (Strategic domain modeling, Bounded context mapping) | no | always |
 | Practitioner evidence of how the work is done | Findings about how practitioners work; never who said what | Practitioner researcher (`pt:role/practitioner-researcher`), Knowledge acquisition & practitioner research | no | when evidence exists |
-| Personas from design work | Kinds of people the product serves, as described in design | Product design & UX. Open: no context-map row runs this way (open question 2) | no | Open |
-| Customer needs and observed journeys | Needs and how customers move through their work, as found in discovery | Customer feedback & discovery. Open: no context-map row runs this way (open question 2) | no | Open |
+| *Proposed.* Personas from design work | Kinds of people the product serves, as described in design | Product design & UX. Open: no context-map row runs this way (open question 2) | no | Open |
+| *Proposed.* Customer needs and observed journeys | Needs and how customers move through their work, as found in discovery | Customer feedback & discovery. Open: no context-map row runs this way (open question 2) | no | Open |
 | The glossary | The product's terms, draft or approved | Domain modeling & context mapping (Glossary drafting; stage 10 before stage 11) | no | when it exists |
 
 ## Outputs
@@ -46,7 +46,7 @@ No input or output is personal data: personas are kinds of people, and practitio
 ## Preconditions
 
 1. A model of the product's domain exists, draft or agreed (`pt:capability/strategic-domain-modeling`). Specification, "Confirmed actors, roles and journeys are ready for the team's agreement", first Given.
-2. For the description to be confirmed: the Domain modeler has confirmed that it matches the real domain (graph, mode reason). Same scenario. Open: which role holder confirms (open question 1).
+2. For the description to be confirmed: *Proposed:* the Domain modeler has confirmed that it matches the real domain (graph, mode reason). Same scenario. Open: which role holder confirms (open question 1).
 
 ## Guarantees
 
@@ -58,17 +58,17 @@ No input or output is personal data: personas are kinds of people, and practitio
 
 ## Error behaviour
 
-Codes marked *new* are reported in the run's notes for the team's `errors.md`; the others exist there.
+Every code is defined in the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Actors, roles and journeys are asked to be drafted and no model of the product's domain exists | `pt.not-found.domain-model-not-found` | Nothing is drafted (precondition 1) | Has the domain modelled first |
-| A description is asked for and none, draft or confirmed, exists | `pt.not-found.actor-role-journey-description-not-found` (*new*) | Nothing is returned | Has one drafted |
-| A drafted description is to be relied on and the Domain modeler has not confirmed it | `pt.not-ready.actor-role-journey-description-not-confirmed` (*new*) | Nothing is passed on as confirmed (guarantee 2) | Takes the draft to the Domain modeler |
-| The Domain modeler declined the drafted description | `pt.declined.actor-role-journey-description-not-accepted` (*new*) | The draft does not stand (guarantee 2) | Changes it and puts it again |
-| A persona or a role is to be used to grant access | `pt.not-permitted.persona-or-role-grants-no-access` (*new*) | Nothing is granted (guarantee 3) | Defines or uses an access role in Contracts & MCP tool catalog |
-| A stage gap is to be closed by adding a role or capability that would settle an open question | `pt.not-permitted.open-question-settled-by-filling-a-stage` (*new*) | The gap stays (guarantee 4) | Raises the question with the steward |
-| A persona would carry personal details of a real person | `pt.not-permitted.personal-details-in-persona` (*new*) | The persona is not drafted with them (guarantee 5) | Describes the kind of person only |
+| *Proposed.* A description is asked for and none, draft or confirmed, exists | `pt.not-found.actor-role-journey-description-not-found` | Nothing is returned | Has one drafted |
+| A drafted description is to be relied on and the Domain modeler has not confirmed it | `pt.not-ready.actor-role-journey-description-not-confirmed` | Nothing is passed on as confirmed (guarantee 2) | Takes the draft to the Domain modeler |
+| The Domain modeler declined the drafted description | `pt.declined.actor-role-journey-description-not-accepted` | The draft does not stand (guarantee 2) | Changes it and puts it again |
+| A persona or a role is to be used to grant access | `pt.not-permitted.persona-or-role-grants-no-access` | Nothing is granted (guarantee 3) | Defines or uses an access role in Contracts & MCP tool catalog |
+| A stage gap is to be closed by adding a role or capability that would settle an open question | `pt.not-permitted.open-question-settled-by-filling-a-stage` | The gap stays (guarantee 4) | Raises the question with the steward |
+| A persona would carry personal details of a real person | `pt.not-permitted.personal-details-in-persona` | The persona is not drafted with them (guarantee 5) | Describes the kind of person only |
 | The confirmed description is to be recorded in the catalog or treated as approved meaning | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog changes (guarantee 1) | Takes it to the team's agreement and meaning approval |
 
 ## Rules enforced

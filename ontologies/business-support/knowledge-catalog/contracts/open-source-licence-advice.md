@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/open-source-licence-advice
 graph_nodes: [bss:capability/open-source-licence-advice]
-sources: [bss:catalog/capability/open-source-licence-advice, bss:catalog/specification/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)"]
+sources: [bss:catalog/capability/open-source-licence-advice, bss:catalog/specification/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-084)"]
 ---
 
 # Open-source licence advice: capability contract
@@ -30,7 +30,7 @@ Promises a team that asks about the licence terms of a third-party or open-sourc
 | --- | --- | --- | --- |
 | The licence question as put to the outside service | The component, its licence terms and the intended use, as needed for the advice | External party: the third-party expert service | no. Open as above |
 | The licence advice | What the licence terms allow and require for the use the team stated, the jurisdiction of each legal point, and any point left open | The team that asked; in `pt:journey/product-purchase-to-payment`, the Sourcing analyst or the Product engineer. Open: no context-map row carries it (open question 1) | no |
-| The record of the review | That the IP recorder reviewed the advice. Open: whether before or after it reaches the team, and what the review covers (open question 2) | Intellectual property support | no |
+| *Proposed.* The record of the review | That the IP recorder reviewed the advice. Open: whether before or after it reaches the team, and what the review covers (open question 2) | Intellectual property support | no |
 
 Keeping the advice as a record of clearance is not an output of this contract: it sits in `bss:capability/licence-clearance-recording`, in the same subdomain.
 
@@ -54,14 +54,14 @@ Two codes exist in `errors.md`; the others are new and proposed in this run.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not named the component, its licence terms or the use it intends | `bss.not-ready.licence-question-not-stated` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the component, the licence terms and the intended use, then asks again |
+| *Proposed.* The team has not named the component, its licence terms or the use it intends | `bss.not-ready.licence-question-not-stated` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the component, the licence terms and the intended use, then asks again |
 | Licence advice is looked for and none has been passed on for that question | `bss.not-found.no-licence-advice-given` | Nothing is returned in its place (guarantee 2) | Asks, or waits for the service's advice |
 | The team asks for the use of a component to be approved or refused | `bss.declined.licence-advice-is-not-approval` | The use is neither approved nor refused; the advice stands (guarantee 3) | Decides itself, or takes the build-or-buy position where it sits |
-| The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` (existing) | No licence advice is passed on, and none is given in its place (guarantee 2). Open: what happens next | Open (entry, open question 7) |
-| It must be known whether a clearance is routine (flows through) or unusual (needs a role holder's approval first), and no limit is recorded | `bss.undecided.routine-licence-clearance-limits` | Open | Stops and raises the open question (open question 2) |
-| The review of advice already passed on finds it wrong | `bss.undecided.licence-advice-found-wrong-at-review` | Open | Stops and raises the open question (open question 2) |
-| The request or the advice is to cross to or from another team's subdomain and no agreed message carries it | `bss.undecided.licence-advice-handover-message` | Open | Stops and raises the open question (open question 1) |
-| The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (existing) | Open | Stops and raises the open question with Privacy & data protection |
+| *Proposed.* The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` (existing) | No licence advice is passed on, and none is given in its place (guarantee 2). Open: what happens next | Open (entry, open question 7) |
+| *Proposed.* It must be known whether a clearance is routine (flows through) or unusual (needs a role holder's approval first), and no limit is recorded | `bss.undecided.routine-licence-clearance-limits` | Open | Stops and raises the open question (open question 2) |
+| *Proposed.* The review of advice already passed on finds it wrong | `bss.undecided.licence-advice-found-wrong-at-review` | Open | Stops and raises the open question (open question 2) |
+| *Proposed.* The request or the advice is to cross to or from another team's subdomain and no agreed message carries it | `bss.undecided.licence-advice-handover-message` | Open | Stops and raises the open question (open question 1) |
+| *Proposed.* The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (existing) | Open | Stops and raises the open question with Privacy & data protection |
 
 ## Rules enforced
 

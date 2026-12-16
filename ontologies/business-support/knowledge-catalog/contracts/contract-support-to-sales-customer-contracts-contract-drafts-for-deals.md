@@ -54,8 +54,8 @@ This is a **service the team requests**. It is never a routine approval gate (co
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Draft contract | Business Support | Proposed in this run; not in a glossary yet |
-| Deal facts | Business Support | Proposed in this run; not in a glossary yet |
+| Draft contract | Business Support | |
+| Deal facts | Business Support | |
 | Delegated limits | Management | |
 | Third-party expert service (legal) | Business Support | |
 
@@ -63,14 +63,14 @@ This is a **service the team requests**. It is never a routine approval gate (co
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The deal facts are not given | `bss.not-ready.contract-deal-facts-not-given` | Gives the deal facts, then asks again |
+| *Proposed.* The deal facts are not given | `bss.not-ready.contract-deal-facts-not-given` | Gives the deal facts, then asks again |
 | A draft is asked for and none is approved | `bss.not-ready.contract-draft-not-approved` | Waits; asks the Contract counsel |
-| A draft is to be treated as signed | `bss.not-permitted.signing-outside-signature-authority` | Takes the final contract to the check against the delegated signature limits |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
+| A draft is to be treated as signed | `bss.not-permitted.signing-outside-signature-authority` | Takes the final contract to Signature routing, which checks that the team's own approval is on record and that every term is within the published standard terms (K-17; fourth open register C-01, P-41) |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
 
 ## Links
 
-- Capability contracts on each side: [`contract-drafting.md`](contract-drafting.md); Product Team side: none written yet for a capability of Sales & customer contracts.
+- Capability contracts on each side: [`contract-drafting.md`](contract-drafting.md); Product Team side: [`opportunity-management.md`](../../../product-team/knowledge-catalog/contracts/opportunity-management.md) (the contract request and the deal facts).
 - Specifications: [`../specifications/contract-drafting.feature`](../specifications/contract-drafting.feature)
 - Rules: [`../policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../policies/contract-signature-by-delegated-authority-or-the-management-team.md); [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md)
 - Decisions: Business Support domain map, Scope decisions, "Contract signature".
@@ -80,5 +80,5 @@ This is a **service the team requests**. It is never a routine approval gate (co
 1. What each direction of "Two-way" carries is not stated in either map.
 2. Whether the same link carries negotiation support and the preparation of notices, terminations and assignments, or only drafts. The row names drafts.
 3. The Product Team's Purchasing & outside services has no row with Contract support, though its journeys use contract drafting for the team's own vendor contracts.
-4. Which subdomain holds the delegated authority within the limits (gap in `bss:journey/contract-request-to-signature`, stage 7).
+4. *Closed by Legal 1, bss-013 and R-02 (conflict 10; third open register R-02):* a customer contract on the standard terms is signed under delegated authority in Contract support by the Delegated contract signatory on Governance's list (`bss:capability/delegated-contract-signing`), and Sales & customer contracts receives the signed result.
 5. Privacy requirements for a draft that names a person are not written (Privacy & data protection).

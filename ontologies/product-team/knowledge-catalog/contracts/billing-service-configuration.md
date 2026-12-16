@@ -39,28 +39,28 @@ Promises customers and the team that what the billing service is configured with
 | --- | --- | --- | --- | --- |
 | The product's plans | The plans the team has agreed by consensus and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | The product's prices | The prices the team has agreed by consensus | Pricing & subscriptions (Price setting) | no | always |
-| The configuration as it stands | What is configured in the billing service now | Revenue collection & billing operations (Management Team) | no | when a change is handed over |
-| The approval or the decline | The Pricing steward's decision on a proposed hand-over | Pricing steward | no | for a hand-over to go |
+| *Proposed.* The configuration as it stands | What is configured in the billing service now | Revenue collection & billing operations (Management Team) | no | when a change is handed over |
+| *Proposed.* The approval or the decline | The Pricing steward's decision on a proposed hand-over | Pricing steward | no | for a hand-over to go |
 | The acceptance of the hand-over | That Revenue collection & billing operations has configured what was handed over, or has returned it with reasons; it is that the prices and plans are configured, not a re-check of the price (Go-to-Market 5) | Revenue collection & billing operations (Management Team), on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030) | no | after a hand-over |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed hand-over | The agreed plans and prices, and what would change in the billing service | Pricing steward | no |
+| *Proposed.* The proposed hand-over | The agreed plans and prices, and what would change in the billing service | Pricing steward | no |
 | The agreed prices and plans, handed over | What the team agreed, to be configured in the billing service | Revenue collection & billing operations (Management Team; steward survey, Go-to-Market 5), on the row Pricing & subscriptions to the Management Team, "Agreed prices and plans for configuration in central billing, without re-checking the price", widened to two-way (open register 2 pt2-030) | no |
 | The acceptance of the hand-over, held | Configured, or returned with reasons, for each hand-over | Sales & customer contracts (`pt:capability/sales-readiness-confirmation` reads it, same domain; open register 2 pt2-030) | no |
 
 ## Preconditions
 
 1. The team has agreed the plans and prices to be handed over by consensus (`pt:capability/consensus-decision-making`, on proposals from `pt:capability/price-setting` and `pt:capability/plan-and-subscription-design`; scenario "Agreed plans and prices are handed over for configuration"; steward survey, Go-to-Market 6).
-2. For a hand-over to go: the Pricing steward has approved the proposed hand-over (same scenario).
+2. *Proposed.* For a hand-over to go: the Pricing steward has approved the proposed hand-over (same scenario).
 
 ## Guarantees
 
 1. The plans and prices handed over are the ones the team agreed ("Agreed plans and prices are handed over for configuration").
-2. Nothing is handed over until the Pricing steward approves the proposed hand-over ("A proposed hand-over goes nowhere until it is approved").
-3. A declined proposal is not handed over and does not stand ("A declined hand-over does not stand").
+2. *Proposed.* Nothing is handed over until the Pricing steward approves the proposed hand-over ("A proposed hand-over goes nowhere until it is approved").
+3. *Proposed.* A declined proposal is not handed over and does not stand ("A declined hand-over does not stand").
 4. Nothing is handed over for a price or plan the team has not agreed; the hand-over sets no price and designs no plan ("Only what the team has agreed is handed over").
 5. The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over as a service and does not re-check the price ("Revenue collection & billing operations configures without re-checking the price"; "The team does not configure the billing service itself"; steward survey, Go-to-Market 5).
 6. The acceptance of each hand-over (configured, or returned with reasons) is received here and held for Sales readiness confirmation to read; a hand-over returned with reasons is never held as accepted (open register 2 pt2-030; "The acceptance of the hand-over is received and held").
@@ -72,9 +72,9 @@ Promises customers and the team that what the billing service is configured with
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A hand-over is asked for a price or plan the team has not agreed | `pt.not-ready.prices-and-plans-not-agreed` | Nothing is handed over (guarantee 4) | Takes the price or plan to the team's consensus decision |
-| A hand-over is to go, or is relied on, and the Pricing steward has not approved it | `pt.not-ready.billing-setup-not-approved` | Nothing is handed over (guarantee 2) | Takes the proposed hand-over to the Pricing steward |
-| The Pricing steward declined the proposed hand-over | `pt.declined.billing-setup-not-accepted` | Nothing is handed over (guarantee 3) | Corrects the proposal and proposes it again |
-| A proposed hand-over is looked for and none is recorded | `pt.not-found.billing-setup-not-found` | Nothing is returned | Has a hand-over proposed |
+| *Proposed.* A hand-over is to go, or is relied on, and the Pricing steward has not approved it | `pt.not-ready.billing-setup-not-approved` | Nothing is handed over (guarantee 2) | Takes the proposed hand-over to the Pricing steward |
+| *Proposed.* The Pricing steward declined the proposed hand-over | `pt.declined.billing-setup-not-accepted` | Nothing is handed over (guarantee 3) | Corrects the proposal and proposes it again |
+| *Proposed.* A proposed hand-over is looked for and none is recorded | `pt.not-found.billing-setup-not-found` | Nothing is returned | Has a hand-over proposed |
 | The hand-over is asked to set or change a price, or to define a plan | `pt.not-permitted.billing-setup-sets-no-prices` | No price or plan is set here (guarantee 4) | Takes it to Price setting or Plan and subscription design |
 
 ## Rules enforced

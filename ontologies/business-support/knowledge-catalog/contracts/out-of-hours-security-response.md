@@ -40,7 +40,7 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 | --- | --- | --- | --- |
 | The start of the incident response | That the response has started, with the alert or report it rests on | Security incident response (same subdomain), as the incident record | Open (as the input) |
 | The product's team reached | That the Product Team's SRE is brought in for an incident in its product | Product Team, SRE (cross-domain contract, "Coordination of a security incident affecting the product") | no |
-| A request for corporate accounts or break-glass access | That the incident needs action on corporate accounts or emergency access | Open: Workplace technology & support (graph relation; no row, open question 3) | Open |
+| *Proposed.* A request for corporate accounts or break-glass access | That the incident needs action on corporate accounts or emergency access | Open: Workplace technology & support (graph relation; no row, open question 3) | Open |
 | An unanswered alert or report escalated | That no role on call answered | The Management Team's emergency route, through the row "Emergency referrals to the Management Team" (Data Management & Security 5) | Open (as the input) |
 
 ## Preconditions
@@ -52,7 +52,7 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 ## Guarantees
 
 1. An alert or report outside working hours is received, and a reachable Security incident responder is brought in ("A security alert or report outside working hours reaches a person who can start the response"; graph description).
-2. The incident response is started by that person; AI receives and triages but does not start it alone ("AI receives and triages out of hours; a person starts the response"; graph mode reason).
+2. The incident response is started by that person; *Proposed:* AI receives and triages but does not start it alone ("AI receives and triages out of hours; a person starts the response"; graph mode reason).
 3. For an incident in a product, the Product Team's SRE is reached and the incident is handled jointly ("An incident in a product brings in the Product Team's SRE"; graph relation; cross-domain contract).
 4. Break-glass access is sought from Workplace technology & support; none is held or used here ("Break-glass access is reached, not held"; `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, point 5).
 5. No emergency is declared here; an incident that crosses teams or cannot wait for consensus is referred through Security incident escalation (`bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`). No scenario of its own; it holds as for Security incident response.
@@ -63,19 +63,19 @@ Promises the teams, and a Product Team's SRE in particular, that a security aler
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| It must be known what working hours are, who is reachable, how and how fast, or what happens when nobody answers | `bss.undecided.out-of-hours-reachability` (new) | The alert or report is kept as received; nobody is taken to have answered by assumption | Stops and raises the open question (entry, open questions 1 and 2) |
-| The response is to be started by AI alone | `bss.not-permitted.out-of-hours-response-started-only-by-a-person` (new) | No response is started (guarantee 2) | Brings in the reachable Security incident responder |
-| It must be decided whether what arrived is a security incident, and no criteria exist | `bss.undecided.security-incident-classification` (existing) | It is handled as a suspected incident | Raises the open question; the responder judges |
-| Corporate accounts or break-glass access are to be reached and no route to Workplace technology & support is agreed | `bss.undecided.out-of-hours-corporate-systems-route` (new) | Nothing is sent over an assumed link | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It must be known what working hours are, who is reachable, how and how fast, or what happens when nobody answers | `bss.undecided.out-of-hours-reachability` (new) | The alert or report is kept as received; nobody is taken to have answered by assumption | Stops and raises the open question (entry, open questions 1 and 2) |
+| *Proposed.* The response is to be started by AI alone | `bss.not-permitted.out-of-hours-response-started-only-by-a-person` (new) | No response is started (guarantee 2) | Brings in the reachable Security incident responder |
+| *Proposed.* It must be decided whether what arrived is a security incident, and no criteria exist | `bss.undecided.security-incident-classification` (existing) | It is handled as a suspected incident | Raises the open question; the responder judges |
+| *Proposed.* Corporate accounts or break-glass access are to be reached and no route to Workplace technology & support is agreed | `bss.undecided.out-of-hours-corporate-systems-route` (new) | Nothing is sent over an assumed link | Stops and raises the open question (entry, open question 3) |
 | Break-glass access is asked of Security operations & incident response | `bss.declined.break-glass-access-not-held-in-security-operations` (new) | No emergency access is granted or used here (guarantee 4) | Seeks it from Workplace technology & support (Management Team) |
 | The incident is to be declared or led here as an emergency | `bss.declined.own-cross-team-emergency-not-led-by-team` (existing) | Nothing is declared (guarantee 5) | Refers it through Security incident escalation |
-| The alert to act on does not exist | `bss.not-found.no-security-alert-recorded` (new, also Security monitoring) | Nothing is changed | Checks which alert is meant |
+| *Proposed.* The alert to act on does not exist | `bss.not-found.no-security-alert-recorded` (new, also Security monitoring) | Nothing is changed | Checks which alert is meant |
 
 ## Rules enforced
 
 - `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`: guarantee 5 and the `declined` emergency error.
 - `bss:catalog/policy/emergency-access-not-held-in-identity-access-management` and `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk` (point 5): guarantee 4 and its error.
-- The graph's mode (AI-assisted, candidate): guarantee 2 and its error.
+- *Proposed.* The graph's mode (AI-assisted, candidate): guarantee 2 and its error.
 
 ## Related capabilities
 
@@ -86,7 +86,7 @@ Edges to capabilities of `bss:journey/security-incident-response` only.
 | Out-of-hours security response | triggers | Security incident response (`bss:capability/security-incident-response`) | It exists to "start the incident response" (graph description); stage 1 to stage 2 |
 | Security monitoring (`bss:capability/security-monitoring`) | triggers | Out-of-hours security response | Outside working hours an alert is received here (graph description "receive a security alert"; reported in the Security monitoring contract) |
 
-Not reported as edges: Reliability monitoring and Incident intake and reporting (Product Team) share stage 1; whether a customer's report out of hours reaches this capability is open (Product Team's Incident intake and reporting contract, open question 7).
+Not reported as edges: Reliability monitoring and Incident intake and reporting (Product Team) share stage 1; a customer's report out of hours comes straight here (Data Management & Security 5); which Product Team capability passes it on, and its row, are open (Product Team's Incident intake and reporting contract, open question 7).
 
 ## Links
 

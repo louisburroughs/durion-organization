@@ -53,7 +53,7 @@ Promises the Technical Team that the outcome of its consensus on a placed person
 
 ## Guarantees
 
-1. An admission or a decline is recorded only after the team has decided by consensus; no outcome is recorded or passed on with no person present, and AI never consents for a member.
+1. An admission or a decline is recorded only after the team has decided by consensus; no outcome is recorded or passed on with no person present, *Proposed:* and AI never consents for a member.
 2. A decline is given to Technical team placement as an uncompleted placement, with a team-level reason and no comparison of people.
 3. A decline record holds the reason, whether the team would consider another ask, what would have to change, and the date. It holds no count of declines and no profile of the person.
 4. A decline starts no onboarding and no development plan, and the person is not marked unfit.
@@ -64,15 +64,15 @@ Promises the Technical Team that the outcome of its consensus on a placed person
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the three below are new with this contract and listed in the notes of the leftovers pass.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the first three were new with this contract (leftovers pass); the last two were added in the fourth open register.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An admission or a decline is to be recorded and no placement has been made | `tech.not-ready.placement-not-received` | Nothing is recorded | Wait for Talent acquisition's placement |
 | An admission or a decline is to be recorded and the team has not decided by consensus | `tech.not-ready.admission-consensus-not-reached` | Nothing is recorded and nobody is handed on | Reach the decision through Consensus decision-making first |
 | A decline is to be recorded without a team-level reason, or with a comparison of people | `tech.not-ready.decline-reason-not-team-level` | The decline is not recorded | State a team-level reason that compares no people |
-| A decline record is to be disposed of while a legal hold covers it | `tech.declined.decline-record-under-legal-hold` (Proposed, fourth open register; P-29) | The record is kept, unchanged (guarantee 8) | Wait until Records management & retention lifts the hold |
-| A decline record is to be disposed of before its keeping period has passed | `tech.not-ready.decline-record-retention-period-not-passed` (Proposed, fourth open register; P-74) | The record is kept (guarantee 8) | Dispose of it at the later of 2 years from the decline and 1 year after employment ends, or the hold's end |
+| A decline record is to be disposed of while a legal hold covers it | *Proposed:* `tech.declined.decline-record-under-legal-hold` (Proposed, fourth open register; P-29) | The record is kept, unchanged (guarantee 8) | Wait until Records management & retention lifts the hold |
+| A decline record is to be disposed of before its keeping period has passed | *Proposed:* `tech.not-ready.decline-record-retention-period-not-passed` (Proposed, fourth open register; P-74) | The record is kept (guarantee 8) | Dispose of it at the later of 2 years from the decline and 1 year after employment ends, or the hold's end |
 
 ## Rules enforced
 
@@ -84,7 +84,8 @@ None in the catalog. Guarantees rest on the recorded decisions of 9 December 202
 | --- | --- | --- | --- |
 | `tech:capability/placed-person-admission` | requires | `tech:capability/consensus-decision-making` | Precondition 2: the decision is reached through it |
 | `tech:capability/placed-person-admission` | precedes | `tech:capability/graduate-intake` | Guarantee 5: after an admission only |
-| `tech:capability/placed-person-admission` | triggers | `mgmt:capability/technical-team-placement` | Guarantee 2: a decline returns an uncompleted placement. Human Resources adds the reverse edge from its side |
+| `tech:capability/placed-person-admission` | triggers | `mgmt:capability/technical-team-placement` | Guarantee 2: a decline returns an uncompleted placement |
+| `mgmt:capability/technical-team-placement` | precedes | `tech:capability/placed-person-admission` | Precondition 1 |
 
 ## Links
 
@@ -95,7 +96,7 @@ None in the catalog. Guarantees rest on the recorded decisions of 9 December 202
 
 ## Open questions
 
-1. *Closed (P-74):* how long decline records are kept (guarantee 8). *Closed (tech5-042, part 1, fifth open register, 11 December 2026):* disposal is confirmed by the existing output of `dispose-decline-record` ("That a decline record has been disposed of", no personal data); no new event. *Settled (tech5-042, part 2):* the end-of-employment fact the P-74 date needs (date and person reference only, no reason) is sent by Employment & separation, only for a person the Technical Team declined, not for every leaver. Its event id and context-map row are not named.
+1. *Closed (P-74):* how long decline records are kept (guarantee 8). *Closed (tech5-042, part 1, fifth open register, 11 December 2026):* disposal is confirmed by the existing output of `dispose-decline-record` ("That a decline record has been disposed of", no personal data); no new event. *Settled (tech5-042, part 2):* the end-of-employment fact the P-74 date needs (date and person reference only, no reason) is sent by Employment & separation, only for a person the Technical Team declined, not for every leaver. Its context-map row is in the Technical context map (Management Team table, Membership & hiring); its event id is not named.
 2. *Closed (open register tech-019):* the decline's crossing to Talent acquisition has its own cross-domain contract (see Links).
 3. *Closed (P-73):* no waiting period before a further ask (guarantee 7).
 4. *Closed (tech5-041, fifth open register, 11 December 2026):* Team Management keeps the decline record in this capability (`tech:capability/placed-person-admission`); Talent Development keeps no copy. Which system holds it is the realization (build, open register tech-070), not decided.

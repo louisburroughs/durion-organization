@@ -30,7 +30,7 @@ Promises a team training in how to hire and interview, and the current materials
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Training delivered | That the team's members have been trained | Membership & hiring (Product Team) | no |
-| Current hiring and interviewing materials | The released materials, each release approved by the candidate role `bss:role/people-practice-trainer` | Membership & hiring (Product Team) | no |
+| Current hiring and interviewing materials | The released materials, each release approved by `bss:role/people-practice-trainer` | Membership & hiring (Product Team) | no |
 | Screening guides | Guides that follow the same practices as the materials | Candidate screening support | no |
 | Release version and "under revision" mark | Which release is current, and that it is under revision because an obligation it rests on changed | Membership & hiring (Product Team); Candidate screening support | no |
 | Notice of what changed | What changed in a new release | Teams (Membership & hiring) and screeners (Candidate screening support) | no |
@@ -38,7 +38,7 @@ Promises a team training in how to hire and interview, and the current materials
 ## Preconditions
 
 1. The Management Team has published its role and pay frameworks (scenario "The materials agree with the Management Team's frameworks"; `mgmt:capability/role-and-pay-frameworks`).
-2. A team asks for the training or picks up the materials (entry, "Starts when"). Training is offered, not required before a team may interview: no source makes it a condition (entry, open question 2).
+2. A team asks for the training or picks up the materials (entry, "Starts when"). *Proposed:* Training is offered, not required before a team may interview: no source makes it a condition (entry, open question 2).
 
 ## Guarantees
 
@@ -57,7 +57,7 @@ Promises a team training in how to hire and interview, and the current materials
 | --- | --- | --- | --- |
 | No framework is published for the role the materials would describe | `bss.not-ready.frameworks-not-published` | The materials state no role or pay rate the framework does not state | Takes it to Talent acquisition (Management Team) |
 | The request asks Business Support to take part in the interviews' outcome or the selection | `bss.declined.selection-stays-with-team` | The team is still trained and holds the materials | Selects by consensus itself |
-| An outside training provider cannot deliver a programme | Open | Open: no source covers it | Open |
+| *Proposed.* An outside training provider cannot deliver a programme | Open | Open: no source covers it | Open |
 
 ## Rules enforced
 
@@ -71,11 +71,13 @@ Promises a team training in how to hire and interview, and the current materials
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/hiring-and-interviewing-training` | requires | `mgmt:capability/role-and-pay-frameworks` | Materials can match the frameworks only once they are published (specification, third scenario) |
-| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 before stage 5; alignment corrects the materials where they differ |
+| `bss:capability/role-and-pay-framework-alignment` | precedes | `bss:capability/hiring-and-interviewing-training` | Stage 3 before stage 6; alignment corrects the materials where they differ |
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Same stage; the entry reads the trainer as equipping the team before it interviews. Not `requires`: training is offered, not a condition |
-| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/hiring-and-interviewing-training` | *Proposed for the graph (People Enablement 3):* a changed obligation in the published register starts a revision. Now a graph edge |
-
-The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` and `bss:capability/privacy-requirements-publication` to this capability state an order the decisions of 7 December 2026 remove: Legal's explanation is on request and revision does not wait for it (People Enablement 3), and privacy is checked at approval, with revision going ahead while nothing is published (People Enablement 4). Their removal is listed for the graph.
+| `mgmt:capability/obligations-register-publication` | triggers | `bss:capability/hiring-and-interviewing-training` | A changed obligation in the published register starts a revision (People Enablement 3) |
+| `bss:capability/hiring-and-interviewing-training` | requires | `mgmt:capability/hiring-procedures` | Training teams receive matches the published procedures (graph note; `mgmt:catalog/specification/hiring-procedures`) |
+| `bss:capability/hiring-and-interviewing-training` | parallel_with | `bss:capability/member-selection` | Same stage 6 of `bss:journey/member-hiring`; offered on request, not a condition (graph note) |
+| `bss:capability/hiring-and-interviewing-training` | precedes | `mgmt:capability/common-member-selection` | Offered when the team is about to interview; not a condition (graph note) |
+| `bss:capability/onboarding-and-feedback-materials` | parallel_with | `bss:capability/hiring-and-interviewing-training` | Both at stage 3 of `bss:journey/framework-or-law-change-realignment`; no source orders them (graph note) |
 
 ## Links
 
@@ -87,7 +89,7 @@ The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` 
 
 ## Open questions
 
-1. Stage 5 of `pt:journey/member-hiring` lists the people-practice trainer among the roles of "Interviewing and selection". This contract follows the entry's reading (the trainer equips the team beforehand); to confirm (entry, open question 1). The answer would change stage 5.
+1. Stage 6 of `pt:journey/member-hiring` lists the people-practice trainer among the roles of "Interviewing and selection". This contract follows the entry's reading (the trainer equips the team beforehand); to confirm (entry, open question 1). The answer would change stage 6.
 2. Whether training is required or offered (entry, open question 2). This contract treats it as offered.
 3. What the materials must say about lawful interviewing and selection: outside sources not in the RAG; depends on the US states involved, which are not listed; Canada after (entry, open question 3).
 4. The corporate hiring procedures the training must reflect are not defined (entry, open question 4).

@@ -50,7 +50,7 @@ Source capability: `tech:capability/pipeline-automation`.
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row runs one way | no | Open: whether CI/CD practices & pipeline tooling reports packaging faults or which teams run the steps (open question 2) |
+| *Proposed.* Nothing is recorded as flowing back on this row | The row runs one way | no | Open: whether CI/CD practices & pipeline tooling reports packaging faults or which teams run the steps (open question 2) |
 
 ## Permitted interactions
 
@@ -59,13 +59,13 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Automation & agent tooling | Make an approved release available; say what it runs | Host it in pipeline tooling or package it as pipeline steps; run it in a team's pipeline or on a product; require a team to adopt it; approve or block a team's release (capability contract, guarantees 3 to 5) |
-| CI/CD practices & pipeline tooling | Host an approved release in pipeline tooling, package it as pipeline steps and offer them to Product Teams | Change what the automation runs; run it in a team's pipeline or in production (Technical domain map, scope decisions). Open: whether it may package automation this subdomain has not approved (open question 3) |
+| CI/CD practices & pipeline tooling | Host an approved release in pipeline tooling, package it as pipeline steps and offer them to Product Teams | Change what the automation runs; run it in a team's pipeline or in production (Technical domain map, scope decisions). *Proposed:* Open: whether it may package automation this subdomain has not approved (open question 3) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Pipeline automation | none | Proposed in this run's notes for the Technical glossary |
+| *Proposed.* Pipeline automation | none | Proposed in this run's notes for the Technical glossary |
 | Agent evaluation tooling | tech | Technical glossary, draft |
 | Tools-development sandbox | tech | Technical glossary, draft |
 
@@ -74,7 +74,7 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A release is asked for before one has been approved | `tech.not-ready.pipeline-automation-not-approved` | Waits for, or asks for, an approved release |
-| A release is asked for and none exists | `tech.not-found.pipeline-automation-not-found` | Checks which release is meant |
+| *Proposed.* A release is asked for and none exists | `tech.not-found.pipeline-automation-not-found` | Checks which release is meant |
 | Automation is to be packaged and none has been received on this row | `tech.not-ready.pipeline-automation-not-received` (existing) | Asks Automation & agent tooling for it |
 | Automation & agent tooling is asked through this link to host or package the automation, run it in a team's pipeline, approve or block a release, or require a team to adopt it | `tech.declined.outside-pipeline-automation` | CI/CD practices & pipeline tooling hosts and packages; the Product Team decides |
 | A failing step is to be made to stop, or not stop, a team's pipeline or release by either side of this link | `tech.declined.outside-pipeline-automation` | Nothing is set here: a failed step is a result reported to the Product Team, and the team sets whether a failure stops its own pipeline or release (fifth open register, tech5-061, confirmed by The Board, 11 December 2026) |
@@ -88,7 +88,7 @@ Kind of interface: **customer–supplier** inside the Technical Team (Technical 
 
 ## Open questions
 
-1. Which row then carries the pipeline steps to a Product Team: possibly "pipeline tooling, CI checks" (CI/CD practices & pipeline tooling to DevOps); nothing records it for automation. Needs agreement from `tech-delivery-practices-tooling`.
+1. *Closed* (Delivery Practices & Tooling 4; Knowledge Engineering 3): packaged steps reach the Product Teams' DevOps on the row "pipeline tooling, CI checks and release practice", released directly by CI/CD practices & pipeline tooling (`ontology-check-integration`, guarantees 6 and 8).
 2. Whether anything comes back: packaging faults, or which teams run the steps.
 3. Whether CI/CD practices & pipeline tooling may package automation that has not been approved here (the Ontology check integration contract has its own approval by the Pipeline tooling engineer; whether that replaces or follows this one is not recorded). Needs agreement from `tech-delivery-practices-tooling`.
 4. Whether the tool-catalog refresh travels on this row or only on "MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh".

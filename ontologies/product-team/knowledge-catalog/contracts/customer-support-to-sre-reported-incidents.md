@@ -42,14 +42,14 @@ Customer support (Product Team, Customer Experience) owns the meaning of the rep
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The reported incident | That customer reports point to a product incident, with what customers reported and when, confirmed by the Support specialist | Open: yes where it names the customers who reported or the people a report describes (open question 2) | Once the Support specialist has confirmed it (`pt:catalog/contract/incident-intake-and-reporting`, guarantees 1 and 2) |
-| Further reports on the same incident | That more customers report the same problem | Open, as above | Open: whether they are passed on as they arrive (open question 3) |
+| The reported incident | That customer reports point to a product incident, with what customers reported and when, *Proposed:* confirmed by the Support specialist | *Proposed:* Open: yes where it names the customers who reported or the people a report describes (open question 2) | *Proposed:* Once the Support specialist has confirmed it (`pt:catalog/contract/incident-intake-and-reporting`, guarantees 1 and 2) |
+| *Proposed.* Further reports on the same incident | That more customers report the same problem | Open, as above | Open: whether they are passed on as they arrive (open question 3) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from SRE on this row | Open: whether SRE sends back the incident's status and the affected customers for Customer support to tell them (the graph's "status updates to support during a live incident"; open question 1) | Open | Open |
+| *Proposed.* Nothing is recorded as needed from SRE on this row | Open: whether SRE sends back the incident's status and the affected customers for Customer support to tell them (the graph's "status updates to support during a live incident"; open question 1) | Open | Open |
 
 ## Permitted interactions
 
@@ -57,14 +57,14 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Customer support (Support specialist) | Pass on reported incidents it has confirmed; keep affected customers informed with notices it has approved | Classify a reported incident as a security incident, rate it, or handle or resolve it; decide whether a breach is notified; pass on a reported incident nobody has confirmed |
-| SRE (Incident coordinator, Site reliability engineer) | Classify and handle the incident in Incident response; engage Security operations & incident response (Business Support) where security is involved (domain map, SRE row; Business Support's incident handling contract) | Open: whether SRE tells customers directly, or only through Customer support (open question 4) |
+| Customer support (Support specialist) | Pass on reported incidents *Proposed:* it has confirmed; keep affected customers informed *Proposed:* with notices it has approved | Classify a reported incident as a security incident, rate it, or handle or resolve it; decide whether a breach is notified; *Proposed:* pass on a reported incident nobody has confirmed |
+| SRE (Incident coordinator, Site reliability engineer) | Classify and handle the incident in Incident response; engage Security operations & incident response (Business Support) where security is involved (domain map, SRE row; Business Support's incident handling contract) | *Proposed:* Open: whether SRE tells customers directly, or only through Customer support (open question 4) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Reported incident | pt (proposed in this run) | Context-map wording; in no glossary |
+| Reported incident | pt | In the Product Team glossary (context-map wording) |
 | Customer support request | pt | Already in the Product Team glossary |
 | Security incident | bss | In the Business Support glossary; how an event becomes one is not defined |
 
@@ -72,14 +72,14 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A reported incident is passed on before the Support specialist has confirmed it | `pt.not-ready.incident-report-not-confirmed` | SRE receives nothing as a reported incident; its own detection (Reliability monitoring) is unaffected |
+| *Proposed.* A reported incident is passed on before the Support specialist has confirmed it | `pt.not-ready.incident-report-not-confirmed` | SRE receives nothing as a reported incident; its own detection (Reliability monitoring) is unaffected |
 | Customer support is asked to classify or handle the incident | `pt.not-permitted.incident-handling-sits-in-sre` | SRE classifies and handles it in Incident response |
-| SRE asks for a reported incident that is not held | `pt.not-found.reported-incident-not-found` | Checks which incident is meant |
-| Status or affected customers are to come back from SRE and nothing carries them | `pt.undecided.incident-updates-from-sre-not-agreed` | Stops and raises the open question |
+| *Proposed.* SRE asks for a reported incident that is not held | `pt.not-found.reported-incident-not-found` | Checks which incident is meant |
+| *Proposed.* Status or affected customers are to come back from SRE and nothing carries them | `pt.undecided.incident-updates-from-sre-not-agreed` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: Customer support: [`incident-intake-and-reporting.md`](incident-intake-and-reporting.md). SRE: Incident response (`pt:capability/incident-response`), being written in the same run by `pt-product-development`.
+- Capability contracts on each side: Customer support: [`incident-intake-and-reporting.md`](incident-intake-and-reporting.md). SRE: [`incident-response.md`](incident-response.md).
 - Specifications: [`../specifications/incident-intake-and-reporting.feature`](../specifications/incident-intake-and-reporting.feature)
 - Rules: [`security-incidents-coordinated-below-declared-emergency`](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft), point 1.
 - Decisions: Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?" (the team keeps handling its own product incidents below that level).

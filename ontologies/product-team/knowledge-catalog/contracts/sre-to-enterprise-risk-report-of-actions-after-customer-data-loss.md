@@ -27,10 +27,10 @@ Promises Enterprise risk (Management Team) that a Product Team which has lost or
 
 ## Context-map link realized
 
-- Product Team context map, section 4, Management Team: "SRE | Report of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team" (`ontologies/product-team/domain-models/context-map.md`).
-- Management context map, section 3: "Product Teams | Enterprise risk | Report of actions taken after customer data is lost or corrupted without a security breach | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+- Product Team context map, section 4, Management Team: "SRE | First and final reports of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Management context map, section 3: "Product Teams | Enterprise risk | First and final report of customer data loss, with the actions taken after customer data is lost or corrupted without a security breach | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
 
-The two maps word what crosses the same way; the Management map names "Product Teams" without a subdomain.
+Both maps say a first and a final report (Risk & Compliance 4); the Management map names "Product Teams" without a subdomain.
 
 ## Owner
 
@@ -40,7 +40,7 @@ SRE (Product Team, Product Development) owns the handling of the loss and so the
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The report of the actions taken | The event (customer data lost or corrupted without a breach) and the actions the team has taken, in the team's own terms. Open: what else it contains (open question 1) | Open: flagged yes until it is decided whether it may identify a customer (`mgmt:catalog/contract/enterprise-risk-register`, Inputs) | When the Site reliability engineer has accepted it (`pt:catalog/contract/customer-data-loss-handling`, guarantee 5). Open: once after recovery, or also as the loss is handled (open question 2) |
+| The report of the actions taken | The event (customer data lost or corrupted without a breach) and the actions the team has taken, in the team's own terms. *Proposed:* Open: what else it contains (open question 1) | *Proposed:* Open: flagged yes until it is decided whether it may identify a customer (`mgmt:catalog/contract/enterprise-risk-register`, Inputs) | When the Site reliability engineer has accepted it (`pt:catalog/contract/customer-data-loss-handling`, guarantee 5). A first report as soon as the loss is known, and a final report at the end (Risk & Compliance 4) |
 
 ## Required
 
@@ -61,15 +61,15 @@ An **agreed message** out of the Product Team, not an approval gate.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Customer data loss without a breach | Open | Proposed for the Product Team glossary in this run; the decisions word it "customer data that is lost or corrupted inside a product without a security breach" |
-| Report of actions taken | Open | Proposed for the Product Team glossary in this run; the Management glossary was not found to hold it |
+| Customer data loss without a breach | Product Team | In the Product Team glossary (draft); the decisions word it "customer data that is lost or corrupted inside a product without a security breach" |
+| Report of actions taken | Product Team | In the Product Team glossary (draft); the Management glossary was not found to hold it |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A report is asked for and the Site reliability engineer has not accepted one | `pt.not-ready.data-loss-findings-not-accepted` (new, this run) | Waits for the team's report |
-| It must be said what a report contains, when it is sent, or whether it may identify a customer | `pt.undecided.data-loss-report-content` (new, this run) | Raises the open question with the team |
+| *Proposed.* It must be said what a report contains, or whether it may identify a customer | `pt.undecided.data-loss-report-content` (new, this run) | Raises the open question with the team |
 | A report would hold a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (existing) | Records nothing about the person; asks the team for the report without it |
 
 ## Links
@@ -82,5 +82,5 @@ An **agreed message** out of the Product Team, not an approval gate.
 ## Open questions
 
 1. What the report contains, and whether it may identify a customer (`mgmt:catalog/contract/enterprise-risk-register`, open questions 3 and 6). Needs agreement from `mgmt-risk-compliance`.
-2. When it is sent: once after the data is recovered, or as soon as the loss is known and again at the end.
+2. *Settled (Risk & Compliance 4):* a first report as soon as the loss is known, a final report at the end. Open: what the first report must hold.
 3. Business Support's Data governance & stewardship helps draft the account of actions taken (`bss:catalog/contract/data-loss-recovery-support`, guarantee 5); whether it also reports to Enterprise risk is that contract's open question 2. Under this link the report is the team's.

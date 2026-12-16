@@ -26,16 +26,16 @@ sources:
 
 # Control testing: capability contract
 
-Promises Enterprise risk that what it receives as control status rests on a test result the Compliance officer has approved, and never on a draft; and promises that a shortfall a test finds is passed on for follow-up. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises Enterprise risk that what it receives as control status rests on a test result the Compliance officer has approved, or on the outside auditor's result as given, and never on a draft; and promises that a shortfall a test finds is passed on for follow-up. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The required control | A control published with the obligation it meets | Compliance (`mgmt:capability/obligations-register-publication`) | no | always |
-| Evidence of the control's working | What shows whether the control works | The domain that operates the control. Open: which domain, and no context-map row carries it (entry, open questions 2 and 3) | no: named control-test evidence that law requires is kept and inspected inside Human Resources, and only what identifies no person reaches Compliance (steward survey Risk & Compliance 7) | Open |
+| Evidence of the control's working | What shows whether the control works | The domain that operates the control. *Proposed:* Open: which domain, and no context-map row carries it (entry, open questions 2 and 3) | no: named control-test evidence that law requires is kept and inspected inside Human Resources, and only what identifies no person reaches Compliance (steward survey Risk & Compliance 7) | *Proposed:* Open |
 | The outside auditor's test result | The result of the auditor's testing of a control | Outside auditor (external party, through an anti-corruption layer; context map, "External auditors, Compliance, Control testing") | no | when the auditor has tested |
-| The approval or the decline | The Compliance officer's decision on a drafted test result | Compliance officer | no | before a result stands as control status |
+| The approval or *Proposed:* the decline | The Compliance officer's decision on a drafted test result | Compliance officer | no | before a result stands as control status |
 
 ## Outputs
 
@@ -50,13 +50,13 @@ Promises Enterprise risk that what it receives as control status rests on a test
 
 1. The control to be tested is a required control published with its obligation (scenario "A tested control has a known status once the Compliance officer approves the result"; policy `obligations-published-once-for-every-domain`).
 2. A test has been made and its result drafted, or the outside auditor's result has reached Compliance (same scenario; "Testing by the outside auditor is taken in as control testing").
-3. Before a result of Compliance's own testing stands as control status: the Compliance officer has approved it ("A test result that is not approved is not control status"). An outside auditor's result needs no such approval: it stands as given (steward survey Risk & Compliance 8).
+3. *Proposed:* Before a result of Compliance's own testing stands as control status: the Compliance officer has approved it ("A test result that is not approved is not control status"). An outside auditor's result needs no such approval: it stands as given (steward survey Risk & Compliance 8).
 4. For the outside auditor's testing: Governance has arranged the outside auditor ("Testing by the outside auditor is taken in as control testing"; domain map, Decisions from review).
 
 ## Guarantees
 
 1. A tested control whose result the Compliance officer has approved has a known control status ("A tested control has a known status once the Compliance officer approves the result").
-2. Nothing from Compliance's own testing is given as control status, or as a finding, until the Compliance officer has approved the result; a draft is never given in its place (an outside auditor's result is guarantee 7) ("A test result that is not approved is not control status").
+2. *Proposed.* Nothing from Compliance's own testing is given as control status, or as a finding, until the Compliance officer has approved the result; a draft is never given in its place (an outside auditor's result is guarantee 7) ("A test result that is not approved is not control status").
 3. Approved control status is reported back to Enterprise risk ("Control status is reported back to Enterprise risk").
 4. A result of the outside auditor's testing is recorded as coming from the outside auditor ("Testing by the outside auditor is taken in as control testing").
 5. A shortfall an approved result shows is passed to control remediation follow-up; control testing agrees no fix ("A shortfall a test finds is passed to remediation follow-up").
@@ -72,12 +72,12 @@ All codes are new in this run and are reported for `errors.md`.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The control to be tested is not a published required control | `mgmt.not-found.required-control-not-published` | Nothing is tested against an assumed control | Has the control published with its obligation |
-| Control status is asked for and no result has been approved | `mgmt.not-ready.control-test-result-not-approved` | No draft is given as control status (guarantee 2) | Waits; asks the Compliance officer |
-| The Compliance officer does not accept a drafted result | `mgmt.declined.control-test-result-not-accepted` | The draft does not stand; the control has no new status | The test is made or drafted again |
-| An approval or a decline is given for a result that was never drafted | `mgmt.not-found.control-test-result-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a result was drafted |
-| It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
-| Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
-| The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
+| *Proposed.* Control status is asked for and no result has been approved | `mgmt.not-ready.control-test-result-not-approved` | No draft is given as control status (guarantee 2) | Waits; asks the Compliance officer |
+| *Proposed.* The Compliance officer does not accept a drafted result | `mgmt.declined.control-test-result-not-accepted` | The draft does not stand; the control has no new status | The test is made or drafted again |
+| *Proposed.* An approval or a decline is given for a result that was never drafted | `mgmt.not-found.control-test-result-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a result was drafted |
+| *Proposed.* It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
+| *Proposed.* The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
 
 ## Rules enforced
 

@@ -56,17 +56,15 @@ A template holds no personal data: it names no counterparty and no signatory. Sh
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No approved standard template exists for the kind of contract | `bss.not-found.no-standard-template-for-contract-kind` (*new*) | Nothing is put forward as a template (guarantee 1); drafting goes ahead without one (guarantee 7) | Takes the request to contract drafting |
-| A changed template or clause is asked for and the Contract counsel has approved no change | `bss.not-ready.template-change-not-approved` (*new*) | The wording as last approved stands (guarantee 3) | Uses the current template; asks the Contract counsel |
-| The Contract counsel does not accept a drafted change | `bss.declined.template-change-not-accepted` (*new*) | The change does not stand; the wording as last approved stands. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
-| The outside service does not deliver the drafted wording | `bss.provider-unavailable.legal-expert-service-not-delivered` | No change takes effect, and no wording is written in its place (guarantee 4). Open: what happens next | Open |
-| A template is to be treated as a signed contract, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 2) | Takes the final contract to the check against the delegated signature limits |
+| No approved standard template exists for the kind of contract | `bss.not-found.no-standard-template-for-contract-kind` | Nothing is put forward as a template (guarantee 1); drafting goes ahead without one (guarantee 7) | Takes the request to contract drafting |
+| A changed template or clause is asked for and the Contract counsel has approved no change | `bss.not-ready.template-change-not-approved` | The wording as last approved stands (guarantee 3) | Uses the current template; asks the Contract counsel |
+| *Proposed.* The Contract counsel does not accept a drafted change | `bss.declined.template-change-not-accepted` | The change does not stand; the wording as last approved stands. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
+| *Proposed.* The outside service does not deliver the drafted wording | `bss.provider-unavailable.legal-expert-service-not-delivered` | No change takes effect, and no wording is written in its place (guarantee 4). Open: what happens next | Open |
+| A template is to be treated as a signed contract, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 2) | Takes the final contract to Signature routing |
 | A change to a template carrying regulatory terms is to take effect before the law change behind it is assessed | `bss.not-ready.regulatory-template-awaiting-law-assessment` | The wording as last approved stands (guarantee 8) | Waits for the assessment from Regulatory & compliance advisory |
-| A template is to be published, or used by a team with no contract drafting, and no source says where or whether | `bss.undecided.standard-template-publication` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 3 to 5) |
+| *Proposed.* A template is to be published, or used by a team with no contract drafting, and no source says where or whether | `bss.undecided.standard-template-publication` | Nothing is assumed | Stops and raises the open question (entry, open questions 3 to 5) |
 
 ## Rules enforced
 
@@ -74,7 +72,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: guarantee 2 and the not-permitted error.
 - Context map, section 3 (anti-corruption layer): guarantee 4. Not a catalog rule.
 - Context map, design principles ("Product Teams are customers"; "Enable, don't gate"): precondition 1 and guarantee 6. Not a catalog rule.
-- Guarantee 3 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 3 rests on the decided scenario "A change to a template or clause takes effect only after the Contract counsel has approved it", not on a catalog rule.
 
 ## Related capabilities
 
@@ -105,4 +103,4 @@ No edge is reported to the capabilities of stage 3 (`bss:capability/legal-constr
 5. What the Contract counsel's approval covers (entry, open question 6); guarantee 3 says only that it comes first.
 6. Whether the third-party expert service is the context map's "External law firms" party, and how this capability relates to Outside counsel engagement, which precedes it in `bss:journey/contract-template-upkeep`.
 7. What happens when the service cannot deliver or a change is not accepted, and whether any review interval applies.
-8. The `requires` edge from this capability to `bss:capability/legal-obligation-tracking` that Legal 4 implies holds only for templates carrying regulatory terms; the graph has no way to scope an edge to some templates (survey knock-on notes, `bss-legal`).
+8. The `requires` edge from this capability to `bss:capability/legal-obligation-tracking` that Legal 4 implies holds only for templates carrying regulatory terms; the graph edge's note scopes it to those templates (closed).

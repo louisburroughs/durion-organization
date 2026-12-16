@@ -53,7 +53,7 @@ Promises the Business Support Team that it shows at kaizen and gemba walks only 
 1. Only a process change the team adopted by consensus and carried out is shown as one of the team's improvements ("A carried-out process change is shown at a kaizen and gemba walk"; "A process change not yet adopted or carried out is not shown").
 2. An improvement brought back is passed to Team process improvement as a starting point for a proposal; it changes nothing in the team's way of working until the team adopts a change by consensus, never by a vote or a tie-breaker ("An improvement brought back is a starting point, not a change"; `bss:journey/kaizen-gemba-walk`, stage 4 gap; `pt:catalog/invariant/consensus-not-voting`).
 3. No other team, walk host or central function decides what the Business Support Team adopts, and the team decides nothing for another team ("No other team or central function decides what the team adopts"; domain map, Decisions from review, "There is no central quality function"; `bss:journey/kaizen-gemba-walk`, outcome).
-4. No AI agent shows an improvement or chooses what to bring back for the team; members take part in person ("No AI agent takes part in a walk for the team"; graph mode human-only). Whether an AI agent may prepare or record, as the graph's mode reason allows, is open (open question 4).
+4. *Proposed.* No AI agent shows an improvement or chooses what to bring back for the team; members take part in person ("No AI agent takes part in a walk for the team"; graph mode human-only). Whether an AI agent may prepare or record, as the graph's mode reason allows, is open (open question 4).
 5. What is shown at a walk is the process only: no coaching or conflict-coaching content is shown, and nothing that identifies a member unless that member agrees ("A walk shows only the process"; steward survey, Team Management 14).
 6. Offering a carried-out change to show needs no consensus of its own; the work coordinator offers it ("Offering a change to show needs no consensus of its own"; steward survey, Team Management 4).
 7. A walk is optional: the team's offer starts a walk, the team may decline to take part in one, and nothing in the team waits on a walk ("A walk is optional and starts on the team's offer"; steward survey, Coaching & Advice 9).
@@ -65,14 +65,14 @@ All codes below are new with this contract, except where marked (exists). `bss.u
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An improvement is offered to show and it is not a process change the team adopted and carried out | `bss.not-ready.own-improvement-not-carried-out` | Nothing is shown (guarantee 1) | Take it through Team process improvement first |
-| The team's improvements are asked for and none is recorded | `bss.not-found.own-process-change-not-found` (exists) | Nothing changes | Propose a change, or ask again after the team has adopted one |
+| *Proposed.* The team's improvements are asked for and none is recorded | `bss.not-found.own-process-change-not-found` (exists) | Nothing changes | Propose a change, or ask again after the team has adopted one |
 | An improvement is offered and the offer does not say the change is in use | `bss.not-ready.own-improvement-not-carried-out` | Nothing is shown (precondition 1) | Offer it once the change is in use |
 | An improvement is to be brought back and no walk was organized | `bss.not-ready.no-kaizen-walk-organized` | Nothing is recorded | Ask Team & individual coaching which walk is meant; an offer of the team's own starts a walk |
-| Improvements brought back are asked for and none is recorded | `bss.not-found.own-improvement-brought-back-not-found` | Nothing changes | Ask again after a walk |
+| *Proposed.* Improvements brought back are asked for and none is recorded | `bss.not-found.own-improvement-brought-back-not-found` | Nothing changes | Ask again after a walk |
 | An improvement brought back is to be put into effect without the team's consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing changes (guarantee 2) | Put a proposal to the team through Team process improvement |
 | Another team, the walk host or anyone outside the team directs the team to adopt an improvement | `bss.not-permitted.own-improvement-adoption-directed-from-outside` | The direction adopts nothing (guarantee 3) | Offer it to the team as an improvement brought back |
-| An AI agent is asked to show an improvement or choose what to bring back for the team | `bss.not-permitted.own-walk-participation-by-ai-agent` | Nothing is shown or brought back on its output (guarantee 4) | A member does it in person |
-| An improvement to show would show coaching or conflict-coaching content, or identify a member who has not agreed | Open: no code is defined yet (listed for the error vocabulary) | Only the process is shown; the content or the member's identity is left out (guarantee 5) | Offer the process alone, or ask the member's agreement |
+| *Proposed.* An AI agent is asked to show an improvement or choose what to bring back for the team | `bss.not-permitted.own-walk-participation-by-ai-agent` | Nothing is shown or brought back on its output (guarantee 4) | A member does it in person |
+| *Proposed.* An improvement to show would show coaching or conflict-coaching content, or identify a member who has not agreed | Open: no code is defined yet (listed for the error vocabulary) | Only the process is shown; the content or the member's identity is left out (guarantee 5) | Offer the process alone, or ask the member's agreement |
 
 ## Rules enforced
 
@@ -101,7 +101,7 @@ Not reported: the return of an improvement brought back to Team process improvem
 
 ## Open questions
 
-1. Settled; no longer open: the route is decided (steward survey, open register bss-066: Project management to Team & individual coaching, request for a walk, open host service, the same as the two-way walk rows for the other teams), and the context map carries it ("Project management | Team & individual coaching | a process improvement to show at a walk, process only"). The row is drawn in one direction only; bss-066 makes it two-way, which is the cartographer's to draw. No cross-domain contract is needed: both subdomains are in the Business Support Team, so the message is an agreed one between its domains.
+1. Settled; no longer open: the route is decided (steward survey, open register bss-066: Project management to Team & individual coaching, request for a walk, open host service, the same as the two-way walk rows for the other teams), and the context map carries it ("Project management | Team & individual coaching (both ways)"). No cross-domain contract is needed: both subdomains are in the Business Support Team, so the message is an agreed one between its domains.
 2. Settled; no longer open: showing needs no consensus of its own (guarantee 6; steward survey, Team Management 4).
 3. Settled; no longer open: only the process is shown (guarantee 5; steward survey, Team Management 14). Still open: how a member's agreement to be identified is asked for and recorded, and no error code is defined for a showing that would break guarantee 5.
 4. Whether an AI agent may prepare the team's material or record what was brought back (graph mode reason against mode human-only).

@@ -35,57 +35,55 @@ Promises the Product Team that carries out an off-boarding, and Contract support
 | The customer data in scope | Which kinds of customer data the product holds, and where they are held. Kinds, never the data | Data steward (graph: "Identification of the customer data in scope"); within the domain, Data governance & stewardship. Open: how the Product Team's knowledge of what its product holds comes in (open question 1) | no; a kind of data can be personal data, and the list says so without holding any | always |
 | The published retention periods | How long each kind of record in scope is kept | Records management & retention (`bss:capability/retention-schedule-management`) | no | always. None is published yet |
 | The privacy requirements for return and deletion of personal data | What the return and deletion of personal data must meet | Privacy & data protection (graph edge; context map, section 1, "retention rules") | no | when a kind of customer data is personal data. None is published yet |
-| The data-return and deletion terms the customer contract carries | What the customer contracts provide for the customer's data at their ending | Contract support (graph edge). Open: no context-map row carries them (open question 1) | Open: yes where a contract names a person | Open (open question 3) |
+| *Proposed.* The data-return and deletion terms the customer contract carries | What the customer contracts provide for the customer's data at their ending | Contract support (graph edge). Open: no context-map row carries them (open question 1) | Open: yes where a contract names a person | Open (open question 3) |
 | The legal holds in force | Whether a hold covers customer data of a kind in scope | Records management & retention (`bss:capability/legal-hold-handling`) | Open: yes where a hold's scope names a person | always |
-| The Records manager's approval | That the Records manager approved the drafted data rules, or did not | Records manager | no | before any rule is supplied |
+| *Proposed.* The Records manager's approval | That the Records manager approved the drafted data rules, or did not | Records manager | no | before any rule is supplied |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted data rules | For each kind of customer data in scope: returned, kept as a company record or deleted | Records manager | no |
+| *Proposed.* The drafted data rules | For each kind of customer data in scope: returned, kept as a company record or deleted | Records manager | no |
 | The approved data rules | The same, approved | Customer success & accounts (Product Team), by the context-map row "Data rules for customer off-boarding (what is returned, kept or deleted)". Contract support, to carry inside the off-boarding process it supplies, with the privacy check, to Automation & agent tooling (Data Management & Security 15); no context-map row carries them to Contract support yet. Open for Product succession & continuity (open question 1) | no |
-| The record of the approval | That the Records manager approved the data rules, and which | Held in Records management & retention | no |
+| *Proposed.* The record of the approval | That the Records manager approved the data rules, and which | Held in Records management & retention | no |
 
 No customer data enters or leaves this capability; it stays with whoever holds it. This file names kinds of fact only and holds no personal data.
 
 ## Preconditions
 
 1. The product is named, and for this journey the Management Team has decided to retire it (`mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`; scenario "Data rules are supplied only once the Records manager has approved them", Given). Open for a succession or a transfer (open question 2).
-2. The kinds of customer data the product holds have been identified (scenario "The data rules say what is returned, what is kept and what is deleted", Given; graph, Data steward).
-3. To supply the data rules: the Records manager has approved them (scenario "Data rules are supplied only once the Records manager has approved them").
+2. *Proposed.* The kinds of customer data the product holds have been identified (scenario "The data rules say what is returned, what is kept and what is deleted", Given; graph, Data steward).
+3. *Proposed.* To supply the data rules: the Records manager has approved them (scenario "Data rules are supplied only once the Records manager has approved them").
 
 ## Guarantees
 
-1. No data rule is supplied before the Records manager has approved it ("Data rules are supplied only once the Records manager has approved them").
-2. The approved data rules say, for each identified kind of customer data, whether it is returned to the customer, kept as a company record or deleted ("The data rules say what is returned, what is kept and what is deleted"). That no identified kind is left without a rule is *Proposed* shape.
+1. *Proposed.* No data rule is supplied before the Records manager has approved it ("Data rules are supplied only once the Records manager has approved them").
+2. *Proposed.* The approved data rules say, for each identified kind of customer data, whether it is returned to the customer, kept as a company record or deleted ("The data rules say what is returned, what is kept and what is deleted"). That no identified kind is left without a rule is *Proposed* shape.
 3. No customer data is returned, kept or deleted here: the Product Team that holds the data carries the rules out ("The data is returned, kept or deleted where it is held"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 4. The data rules lift no legal hold and shorten no published retention period: data a hold covers is kept while the hold applies ("Customer data under a legal hold is not to be deleted").
 5. Supplying the data rules approves and refuses nothing: the decision on the product stays the Management Team's, and the off-boarding stays the Product Team's ("Supplying the data rules approves nothing").
-6. No retention period and no privacy requirement is assumed: a rule that needs one that is not published is not drafted on a guess (entry, Exceptions; *Proposed* shape, no scenario covers it).
-7. The approved data rules and the record of their approval can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+6. *Proposed.* No retention period and no privacy requirement is assumed: a rule that needs one that is not published is not drafted on a guess (entry, Exceptions; *Proposed* shape, no scenario covers it).
+7. *Proposed.* The approved data rules and the record of their approval can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
 8. The data rules are drafted in parallel with the off-boarding process; only the process's data steps wait for the approved rules ("The data rules and the off-boarding process are drafted in parallel"; Data Management & Security 15).
 9. The approved rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, not by a separate hand-over from Records management & retention (same scenario; Data Management & Security 15).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Data rules are to be drafted and the kinds of customer data the product holds have not been identified | `bss.not-found.customer-data-in-scope-not-identified` (*new*) | Nothing is drafted on an assumed list (precondition 2) | Has the customer data identified, with the Data steward |
-| Data rules are relied on and the Records manager has not yet approved them | `bss.not-ready.off-boarding-data-rules-not-approved` (*new*) | No rule is supplied (guarantee 1) | Waits for the approval |
-| The Records manager does not accept the drafted data rules | `bss.declined.off-boarding-data-rules-not-accepted` (*new*) | The draft does not stand; rules already approved stay as they are | Changes the draft and proposes it again |
-| Data rules are asked for and none is approved for the product | `bss.not-found.no-off-boarding-data-rules-published` (*new*) | Nothing is stated as a rule | Asks Records management & retention for the rules to be drafted |
-| A rule needs a retention period and none is published for the kind of record | `bss.not-found.no-retention-period-published` | No period is assumed (guarantee 6) | Asks for a period to be set (Retention schedule management) |
-| A rule needs a privacy requirement for return or deletion and none is published | `bss.not-found.no-privacy-requirement-published` | No requirement is assumed (guarantee 6) | Raises it with Privacy & data protection |
-| This capability is asked to return, keep or delete customer data | `bss.declined.customer-data-handled-by-its-holder` (*new*) | No customer data is touched (guarantee 3) | The Product Team that holds the data carries the rules out |
-| This capability is asked to approve or refuse a retirement or an off-boarding | `bss.declined.data-rules-approve-nothing` (*new*) | Nothing is approved or refused (guarantee 5) | Takes the decision where it sits: the Management Team for the product, the Product Team for the off-boarding |
-| The customer contract's data-return or deletion terms and a data rule differ | `bss.undecided.data-rule-against-contract-term` (*new*) | Neither is set aside on an assumption | Stops and raises the open question (open question 3) |
-| Data rules are asked for a product that is succeeded or transferred, not retired | `bss.undecided.customer-data-on-succession-or-transfer` (*new*) | No rule for a retirement is applied to it | Stops and raises the open question (open question 2) |
-| The decision, the customer data in scope, the contract terms or the data rules are to pass to or from a subdomain no context-map row links to Records management & retention for it | `bss.undecided.off-boarding-data-rules-handover-message` (*new*) | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
-| Evidence of return, keeping or deletion is asked for or offered | `bss.undecided.off-boarding-data-evidence` (*new*) | No evidence is stated as held or checked | Stops and raises the open question (open question 4) |
-| A rule says data is kept as a company record and the product that holds it is to be switched off | `bss.undecided.kept-records-of-a-retired-system` | The data is not deleted on the ground that the product is retired | Stops and raises the open question (open question 5) |
+| *Proposed.* Data rules are to be drafted and the kinds of customer data the product holds have not been identified | `bss.not-found.customer-data-in-scope-not-identified` | Nothing is drafted on an assumed list (precondition 2) | Has the customer data identified, with the Data steward |
+| *Proposed.* Data rules are relied on and the Records manager has not yet approved them | `bss.not-ready.off-boarding-data-rules-not-approved` | No rule is supplied (guarantee 1) | Waits for the approval |
+| *Proposed.* The Records manager does not accept the drafted data rules | `bss.declined.off-boarding-data-rules-not-accepted` | The draft does not stand; rules already approved stay as they are | Changes the draft and proposes it again |
+| *Proposed.* Data rules are asked for and none is approved for the product | `bss.not-found.no-off-boarding-data-rules-published` | Nothing is stated as a rule | Asks Records management & retention for the rules to be drafted |
+| *Proposed.* A rule needs a retention period and none is published for the kind of record | `bss.not-found.no-retention-period-published` | No period is assumed (guarantee 6) | Asks for a period to be set (Retention schedule management) |
+| *Proposed.* A rule needs a privacy requirement for return or deletion and none is published | `bss.not-found.no-privacy-requirement-published` | No requirement is assumed (guarantee 6) | Raises it with Privacy & data protection |
+| This capability is asked to return, keep or delete customer data | `bss.declined.customer-data-handled-by-its-holder` | No customer data is touched (guarantee 3) | The Product Team that holds the data carries the rules out |
+| This capability is asked to approve or refuse a retirement or an off-boarding | `bss.declined.data-rules-approve-nothing` | Nothing is approved or refused (guarantee 5) | Takes the decision where it sits: the Management Team for the product, the Product Team for the off-boarding |
+| *Proposed.* The customer contract's data-return or deletion terms and a data rule differ | `bss.undecided.data-rule-against-contract-term` | Neither is set aside on an assumption | Stops and raises the open question (open question 3) |
+| *Proposed.* Data rules are asked for a product that is succeeded or transferred, not retired | `bss.undecided.customer-data-on-succession-or-transfer` | No rule for a retirement is applied to it | Stops and raises the open question (open question 2) |
+| *Proposed.* The decision, the customer data in scope, the contract terms or the data rules are to pass to or from a subdomain no context-map row links to Records management & retention for it | `bss.undecided.off-boarding-data-rules-handover-message` | Nothing is reported as handed over on an unrecorded link | Stops and raises the open question (open question 1) |
+| *Proposed.* Evidence of return, keeping or deletion is asked for or offered | `bss.undecided.off-boarding-data-evidence` | No evidence is stated as held or checked | Stops and raises the open question (open question 4) |
+| *Proposed.* A rule says data is kept as a company record and the product that holds it is to be switched off | `bss.undecided.kept-records-of-a-retired-system` | The data is not deleted on the ground that the product is retired | Stops and raises the open question (open question 5) |
 
 `bss.declined.records-under-legal-hold` and `pt.declined.customer-data-under-legal-hold` (existing) are raised by the capabilities that hold and delete the data, not here.
 

@@ -37,10 +37,10 @@ Promises a Product Team and the corporation that every fee due on a subscription
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Billing data | The subscription facts central billing bills and collects on: that a subscription is active, changed or ended, on which plan and price, and how it is to be paid (Product Team's cross-domain contract, Exposed) | Pricing & subscriptions (Product Team), from the product's embedded billing; held in the standard billing service, in Revenue collection & billing operations | yes where the customer is a person | always |
-| That a fee is due | A billing date has arrived, or a customer buys or tops up a prepayment (trigger of `mgmt:journey/subscription-billing-to-cash`). Open: when fees fall due (entry, open question 5) | The standard billing service, on the plan's rules | no | always |
+| That a fee is due | A billing date has arrived, or a customer buys or tops up a prepayment (trigger of `mgmt:journey/subscription-billing-to-cash`). *Proposed:* Open: when fees fall due (entry, open question 5) | The standard billing service, on the plan's rules | no | always |
 | The result of the charge or the draw-down | That the card payment was collected or failed, or the prepayment was drawn or is exhausted (context map: "Invoicing, card payments, sales tax") | Billing service provider (external party, through an anti-corruption layer) | as above | always |
-| The result of trade screening for the customer | Cleared or blocked | Compliance (Risk & Compliance). Open: no context-map row carries it to billing, and whether billing waits for it is not decided (entry, open question 3) | Open | Open |
-| The wish to know whether a subscription can be billed, or what has been billed | Which subscription; an input fact, not a request that is approved | Revenue collection & billing operations; Pricing & subscriptions and DevOps (Product Team). Open: no row carries the answer to the team (entry, open question 6) | no | when asked |
+| *Proposed.* The result of trade screening for the customer | Cleared or blocked | Compliance (Risk & Compliance). Open: no context-map row carries it to billing, and whether billing waits for it is not decided (entry, open question 3) | Open | Open |
+| *Proposed.* The wish to know whether a subscription can be billed, or what has been billed | Which subscription; an input fact, not a request that is approved | Revenue collection & billing operations; Pricing & subscriptions and DevOps (Product Team). Open: no row carries the answer to the team (entry, open question 6) | no | when asked |
 
 ## Outputs
 
@@ -49,14 +49,14 @@ Promises a Product Team and the corporation that every fee due on a subscription
 | The invoice | The fee due on a subscription, as the plan and price give it (context map, Customers: "Invoices, payments") | External party: customers, through the standard billing service | yes where the customer is a person |
 | The collected payment | That a customer's card payment or prepayment was collected (Management glossary, "Collected payment") | Revenue collection & billing operations (central revenue collection; same subdomain) | as above |
 | The failed payment | That a card payment failed or a prepayment is exhausted | Revenue collection & billing operations (failed payment follow-up; same subdomain) | as above |
-| The billing record of a subscription | What has been invoiced, collected or failed. *Proposed:* shape only | Revenue collection & billing operations (held in the standard billing service) | as above |
-| That the subscription can be billed, or what is missing | Whether the billing data has arrived, the plan and price are set up and a way of paying is present. *Proposed:* shape only; an answer, never an approval | Revenue collection & billing operations. Open: the Product Team (entry, open question 6) | no |
+| *Proposed.* The billing record of a subscription | What has been invoiced, collected or failed. *Proposed:* shape only | Revenue collection & billing operations (held in the standard billing service) | as above |
+| *Proposed.* That the subscription can be billed, or what is missing | Whether the billing data has arrived, the plan and price are set up and a way of paying is present. *Proposed:* shape only; an answer, never an approval | Revenue collection & billing operations. Open: the Product Team (entry, open question 6) | no |
 
 ## Preconditions
 
 1. The subscription's billing data has reached Revenue collection & billing operations (`pt:capability/subscription-order-handling`, guarantee 5; the Product Team's cross-domain contract for billing data).
 2. The subscription is set up to be paid by card on file or by prepayment (`pt:capability/payment-terms-and-service-suspension`, guarantee 1; specification, "A subscription fee is invoiced and collected through the standard billing service", Given).
-3. The plan and price the subscription is on are set up in the standard billing service (`pt:capability/billing-service-configuration`; `mgmt:capability/billing-service-configuration`. Open: how the two divide, entry, open question 4).
+3. The plan and price the subscription is on are set up in the standard billing service (`pt:capability/billing-service-configuration`; `mgmt:capability/billing-service-configuration`. the team publishes its prices and plans and hands them over; Revenue collection & billing operations configures them in the billing service as a service (Go-to-Market 5)).
 4. A fee is due on the subscription (same scenario, When).
 
 ## Guarantees
@@ -71,30 +71,30 @@ Promises a Product Team and the corporation that every fee due on a subscription
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes. No scenario covers the `undecided`, `not-found` and `provider-unavailable` ones.
+No scenario covers the `undecided`, `not-found` and `provider-unavailable` ones.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A fee is to be billed and no billing data for the subscription has reached central billing | `mgmt.not-ready.subscription-billing-data-not-received` (*new*) | Nothing is invoiced or charged | The team's embedded billing supplies the data (Product Team's cross-domain contract), then billing starts again |
-| The subscription has no card on file and no prepayment to draw on | `mgmt.not-ready.no-payment-method-for-billing` (*new*) | Nothing is charged; no credit is given (guarantee 4) | The customer gives a card or a prepayment through the product (the team's payment terms capability) |
-| The plan or price the billing data names is not set up in the billing service | `mgmt.not-ready.plan-not-set-up-for-billing` (*new*) | Nothing is invoiced at a guessed price (guarantee 3) | Has the plan and price set up (billing service configuration), then starts again |
-| The card payment fails or the prepayment is exhausted | `mgmt.declined.payment-not-collected` (*new*) | The fee is not treated as collected and is not left on credit; the failed payment is with failed payment follow-up (guarantee 4) | Failed payment follow-up takes it; what follows there is that capability's |
-| The billing service provider does not complete the invoicing or the charge | `mgmt.provider-unavailable.billing-run-not-completed` (*new*) | Nothing is treated as invoiced or collected that the provider has not confirmed | Runs it again; raises it through billing provider management |
-| A price, a plan or an agreed term is to be changed, or an order refused, in billing | `mgmt.not-permitted.price-or-terms-changed-in-billing` (*new*) | Nothing is changed (guarantee 3) | Takes it to the Product Team (Pricing & subscriptions) |
-| A fee is to be invoiced or collected outside the standard billing service | `mgmt.not-permitted.billing-outside-the-standard-billing-service` (*new*) | Nothing is invoiced or collected that way (guarantee 2) | Bills it through the standard billing service |
-| Payment later, on credit, is asked for | `mgmt.not-permitted.customer-credit-in-billing` (*new*) | No credit is given (guarantee 4) | Offers card on file or prepayment |
-| It must be known what billing does when a self-service order and payment method are taken, or whether a subscription is active before its first fee is collected | `mgmt.undecided.billing-part-in-taking-an-order` (*new*) | Nothing is assumed; the team's order handling and payment terms contracts stand | Stops and raises the open question (entry, open questions 1 and 2) |
-| A customer that trade screening has not cleared is to be billed | `mgmt.undecided.screening-handover-not-agreed` (existing) | Nothing is assumed about the screening result | Stops and raises the open question (entry, open question 3) |
-| It must be known when a fee falls due, what an invoice contains or how a part-period fee is worked out, and the plan's rules do not say | `mgmt.undecided.invoice-content-and-timing-not-defined` (*new*) | Nothing is invoiced on an assumed rule | Stops and raises the open question (entry, open question 5) |
-| A fee is in a currency other than the US dollar | `mgmt.undecided.billing-in-another-currency` (*new*) | Open | Stops and raises the open question (entry, open question 7) |
-| A billing record is asked for and the subscription has none | `mgmt.not-found.billing-record-not-found` (*new*) | Nothing is returned | Checks which subscription is meant |
+| *Proposed.* A fee is to be billed and no billing data for the subscription has reached central billing | `mgmt.not-ready.subscription-billing-data-not-received` | Nothing is invoiced or charged | The team's embedded billing supplies the data (Product Team's cross-domain contract), then billing starts again |
+| The subscription has no card on file and no prepayment to draw on | `mgmt.not-ready.no-payment-method-for-billing` | Nothing is charged; no credit is given (guarantee 4) | The customer gives a card or a prepayment through the product (the team's payment terms capability) |
+| *Proposed.* The plan or price the billing data names is not set up in the billing service | `mgmt.not-ready.plan-not-set-up-for-billing` | Nothing is invoiced at a guessed price (guarantee 3) | Has the plan and price set up (billing service configuration), then starts again |
+| The card payment fails or the prepayment is exhausted | `mgmt.declined.payment-not-collected` | The fee is not treated as collected and is not left on credit; the failed payment is with failed payment follow-up (guarantee 4) | Failed payment follow-up takes it; what follows there is that capability's |
+| *Proposed.* The billing service provider does not complete the invoicing or the charge | `mgmt.provider-unavailable.billing-run-not-completed` | Nothing is treated as invoiced or collected that the provider has not confirmed | Runs it again; raises it through billing provider management |
+| A price, a plan or an agreed term is to be changed, or an order refused, in billing | `mgmt.not-permitted.price-or-terms-changed-in-billing` | Nothing is changed (guarantee 3) | Takes it to the Product Team (Pricing & subscriptions) |
+| A fee is to be invoiced or collected outside the standard billing service | `mgmt.not-permitted.billing-outside-the-standard-billing-service` | Nothing is invoiced or collected that way (guarantee 2) | Bills it through the standard billing service |
+| Payment later, on credit, is asked for | `mgmt.not-permitted.customer-credit-in-billing` | No credit is given (guarantee 4) | Offers card on file or prepayment |
+| *Proposed.* It must be known what billing does when a self-service order and payment method are taken, or whether a subscription is active before its first fee is collected | `mgmt.undecided.billing-part-in-taking-an-order` | Nothing is assumed; the team's order handling and payment terms contracts stand | Stops and raises the open question (entry, open questions 1 and 2) |
+| *Proposed.* A customer that trade screening has not cleared is to be billed | `mgmt.undecided.screening-handover-not-agreed` | Nothing is assumed about the screening result | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It must be known when a fee falls due, what an invoice contains or how a part-period fee is worked out, and the plan's rules do not say | `mgmt.undecided.invoice-content-and-timing-not-defined` | Nothing is invoiced on an assumed rule | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A fee is in a currency other than the US dollar | `mgmt.undecided.billing-in-another-currency` | Open | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* A billing record is asked for and the subscription has none | `mgmt.not-found.billing-record-not-found` | Nothing is returned | Checks which subscription is meant |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service`: guarantees 2 to 5 and the three `not-permitted` errors.
 - `pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment`: precondition 2 and guarantee 4.
 - `pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit`: guarantee 3 (prices and plans are the team's).
-- The capability's candidate mode (graph: "run on the billing service's rules with no judgement per case"): guarantee 1. A candidate, not a rule.
+- Guarantee 1 rests on the decided scenario "A subscription fee is invoiced and collected through the standard billing service"; the mode (graph: "run on the billing service's rules with no judgement per case") is a candidate, not a rule.
 
 ## Related capabilities
 

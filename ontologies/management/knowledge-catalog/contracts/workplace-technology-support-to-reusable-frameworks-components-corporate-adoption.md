@@ -28,7 +28,7 @@ sources:
 
 # A corporate adoption of a recommended item: cross-domain contract
 
-When an approved workplace technology plan adopts, for the corporation, an item the Technical Team's register of recommendations and adoptions shows as recommended, Workplace technology & support has the adoption recorded in that register, so that the corporation can be reached later like an adopting team. Written in the fifth open register (work item mgmt5-080) for the row the fourth open register drew (mgmt4-055 (a)), with the sending capability that mgmt5-040 settled. It promises nothing about which items are recommended: that stays the Technical Team's.
+When an approved workplace technology plan adopts, for the corporation, an item the Technical Team's register of recommendations and adoptions shows as recommended, the adoption is recorded in that register from Workplace technology & support, so that the corporation can be reached later like an adopting team. Written in the fifth open register (work item mgmt5-080) for the row the fourth open register drew (mgmt4-055 (a)), with the sending capability that mgmt5-040 settled. It promises nothing about which items are recommended: that stays the Technical Team's.
 
 ## Context-map link realized
 
@@ -40,7 +40,7 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 ## Owner
 
-The sending side is Workplace technology & support, Shared Operations domain, Management Team: it decides for the corporation what workplace technology is adopted. The register and the meaning of an adoption entry are the Technical Team's (`tech:subdomain/reusable-frameworks-components`; owned by `tech-architecture-standards`, which confirms the receiving side, mgmt5-056). A subdomain says where the responsibility lives; the accountable role is a separate question.
+The sending side is Workplace technology & support, Shared Operations domain, Management Team: what workplace technology the corporation adopts is decided there. The register and the meaning of an adoption entry are the Technical Team's (`tech:subdomain/reusable-frameworks-components`; owned by `tech-architecture-standards`, which confirms the receiving side, mgmt5-056). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
 Source capability: `mgmt:capability/workplace-technology-planning`, from `mgmt:operation/workplace-technology-planning/approve-system-requirements` when an approved plan adopts an item from the register (fifth open register, mgmt5-040; closes X22). Receiving capability: `tech:capability/recommendation-and-adoption-register` (operation `tech:operation/recommendation-and-adoption-register/record-adoption`, input "A corporate adoption of a recommended item").
 
@@ -72,7 +72,7 @@ Kind of interface: an open host service the Technical Team publishes once and th
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Recommendation and adoption register | Technical | One register; a recommendation is not a requirement |
-| Corporate adoption | Management (draft) | An adoption by the corporation for its own workplace technology, not by a Product Team |
+| *Proposed.* Corporate adoption | none (proposed for the Management glossary) | An adoption by the corporation for its own workplace technology, not by a Product Team |
 
 ## Error behaviour
 

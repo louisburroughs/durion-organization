@@ -11,9 +11,12 @@ sources:
   - mgmt:catalog/capability/employee-record-keeping
   - mgmt:catalog/specification/employee-record-keeping
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/policy/employment-and-payroll-records-kept
+  - mgmt:catalog/policy/new-hire-reporting-to-the-state-directory
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 23)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-031)
@@ -32,9 +35,9 @@ Promises Payroll & benefits, and the rest of Human Resources, that a new employe
 | --- | --- | --- | --- | --- |
 | The approved hire | The selected person's identity, and that the hire is approved at intake on the published conditions only, after the checks (open register mgmt-094) | New-hire intake (Talent acquisition); held in Employment & separation | yes | always |
 | Where the person works | The person's work location. Open: what counts as a work location for a remote workforce, and who supplies it (entry, open question 2) | Open | yes | always |
-| The published role the person holds | Published role | New-hire intake (Talent acquisition) | no | Open: what the record holds beyond the work location is not defined (entry, open question 1) |
-| The team the person is a member of | Which team | New-hire intake (Talent acquisition) | no | Open: as above |
-| That the employment agreement is in force | A fact about the hire's agreement | Employment agreements (Employment & separation) | yes | Open: the journey gives an order only (entry, open question 4) |
+| *Proposed.* The published role the person holds | Published role | New-hire intake (Talent acquisition) | no | Open: what the record holds beyond the work location is not defined (entry, open question 1) |
+| *Proposed.* The team the person is a member of | Which team | New-hire intake (Talent acquisition) | no | Open: as above |
+| *Proposed.* That the employment agreement is in force | A fact about the hire's agreement | Employment agreements (Employment & separation) | yes | Open: the journey gives an order only (entry, open question 4) |
 
 ## Outputs
 
@@ -61,9 +64,9 @@ Promises Payroll & benefits, and the rest of Human Resources, that a new employe
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The hire is not approved at intake (not yet approved, or declined) | `mgmt.not-ready.hire-not-approved` | No record is opened | Waits for the approval at intake |
-| Where the person works is not known or not recorded | `mgmt.not-ready.work-location-not-recorded` | No record is reported as open to Payroll & benefits (guarantee 1) | Supplies the work location; Open: who supplies it |
-| A record is asked for and none has been opened for the person | `mgmt.not-found.employee-record-not-opened` | Nothing is returned | Asks for the record to be opened |
-| The person withdraws before employment starts, after the record is opened | `mgmt.withdrawn.selected-person-withdrew` | Open: what happens to the record is not recorded | Open (entry, Exceptions) |
+| *Proposed.* Where the person works is not known or not recorded | `mgmt.not-ready.work-location-not-recorded` | No record is reported as open to Payroll & benefits (guarantee 1) | Supplies the work location; Open: who supplies it |
+| *Proposed.* A record is asked for and none has been opened for the person | `mgmt.not-found.employee-record-not-opened` | Nothing is returned | Asks for the record to be opened |
+| *Proposed.* The person withdraws before employment starts, after the record is opened | `mgmt.withdrawn.selected-person-withdrew` | Open: what happens to the record is not recorded | Open (entry, Exceptions) |
 | Employment eligibility is not verified | `mgmt.declined.published-condition-not-met` (raised by intake) | No record is opened: eligibility is verified before the hire approval and the agreement (open register mgmt-094, mgmt-095) | Waits for the hiring journey to return to selection |
 
 ## Rules enforced
@@ -87,8 +90,8 @@ Edges from Payroll processing, Payroll tax withholding and Benefits administrati
 
 - Capability entry: [`../capabilities/employee-record-keeping.md`](../capabilities/employee-record-keeping.md)
 - Specification: [`../specifications/employee-record-keeping.feature`](../specifications/employee-record-keeping.feature)
-- Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
-- Decisions: Management domain map, Decisions from review, "Who owns time worked, leave and the record of where people work?", "How are roles and base pay set?", "How far do legal holds and the retention schedule reach?"
+- Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/employment-and-payroll-records-kept.md`](../policies/employment-and-payroll-records-kept.md), [`../policies/new-hire-reporting-to-the-state-directory.md`](../policies/new-hire-reporting-to-the-state-directory.md)
+- Decisions: steward survey Human Resources 3 and 9; survey knock-on conflict 23; open register mgmt-031, mgmt-090, mgmt-094 and mgmt-095. Management domain map, Decisions from review, "Who owns time worked, leave and the record of where people work?", "How are roles and base pay set?", "How far do legal holds and the retention schedule reach?"
 - Cross-domain contracts it relies on: none. The record's users in this journey are in Human Resources (shared kernel).
 
 ## Open questions
@@ -96,4 +99,3 @@ Edges from Payroll processing, Payroll tax withholding and Benefits administrati
 1. `mgmt.not-ready.hire-not-approved` is defined for the employment agreement; its meaning would have to be widened to cover the record.
 2. Who supplies where the person works, and what counts as a work location (entry, open question 2).
 3. The retention and privacy rules for the record, and the rules that depend on where a person works, reach Employment & separation by no context-map row (entry, open questions 6 and 7), so no cross-domain contract is written or relied on.
-4. Whether the eligibility verification record and the background-check outcome are part of the employment record or kept apart (Management domain map, open question 8).
