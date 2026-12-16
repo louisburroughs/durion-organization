@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/employee-expense-reimbursement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payables-specialist
 # capability: mgmt:capability/employee-expense-reimbursement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Payables; Decisions from review, who owns
 #          employee expenses, company cards and financial fraud),
 #          ontologies/management/domain-models/context-map.md (Payables to Accounting & financial
@@ -21,6 +24,7 @@ Feature: Employee expense reimbursement
     Then the employee is reimbursed
     And the expense is charged to that team
 
+  @proposed
   Scenario: A claim outside the expense rules goes to a role holder and is not paid by the check
     Given an employee has made an expense claim
     And the claim is outside the expense rules

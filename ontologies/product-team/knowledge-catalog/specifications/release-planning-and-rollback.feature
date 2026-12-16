@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/release-planning-and-rollback
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/release-planning-and-rollback
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10, Product Ontology 11, Product Ontology 14); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-017, pt2-036)
-# Roles are candidates from the Product Team graph. No times, thresholds or risk levels are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No times, thresholds or risk levels are stated because none is recorded.
 # The Delivery engineer's acceptance of the deployment risk rests on the graph's candidate mode (AI-led and human-approved)
 #          and its reason ("a role accepts the deployment risk for each release"); that it is this role is Proposed.
 # Not specified because undecided: how a higher-risk release is agreed;
@@ -14,6 +17,7 @@ Feature: Release planning and rollback
   and telling those affected what is changing.
 
   # Graph mode reason; pt:journey/production-release, stage 1.
+  @proposed
   Scenario: A release plan stands only once the Delivery engineer has accepted its deployment risk
     Given Product engineering has passed a release to DevOps
     And a plan for it, with its deployment risk weighed, has been drafted

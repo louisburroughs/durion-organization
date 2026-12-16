@@ -1,26 +1,29 @@
 # id: mgmt:catalog/specification/venture-establishment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/venture-establishment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Capital planning;
 #          Human Resources; Decisions from review, who forms the first members or rebuilds a team),
 #          ontologies/management/domain-models/context-map.md (Product portfolio management to Talent acquisition;
 #          section 2, Strategy & Governance to Human Resources),
 #          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-08)
 # rules: mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio, pt:catalog/policy/team-selects-its-own-members
 # Decided in Strategy & Governance 12 (decisions-steward-survey.md): selection in the team's place by named hand-over
 # until the team can reach consensus; the proposing team's members join by transfer.
 # Not covered, because undecided: what a mandate holds; how many members
-# are "first members"; the context-map row that carries a person chosen; what happens when no funding envelope is set, no suitable
+# are "first members"; the context-map row that carries a person chosen; whether a venture can be stood up before its envelope is set (an authorization lapses without one, Strategy & Governance 12); what happens when no suitable
 # person is available or a person chosen declines; whether the published conditions of employment apply to a
 # first member. See Open questions in capabilities/venture-establishment.md.
 # The second scenario follows the graph edge "taken over once the first members are formed" (candidate).
 Feature: Venture establishment
 
   Scenario: An authorized venture is stood up as a product with its mandate and funding envelope
-    Given Product portfolio management has authorized a new venture
-    And Capital planning has set the venture's funding envelope
+    Given a new venture has been authorized in Product portfolio management
+    And the venture's funding envelope has been set in Product portfolio management, within the portfolio envelope set in Capital planning
     When the venture is established
     Then the venture stands as a product of the portfolio
     And the venture has its mandate and its funding envelope
@@ -34,7 +37,7 @@ Feature: Venture establishment
 
   Scenario: Members are selected in the forming team's place by a named hand-over until the team can reach consensus
     Given an established venture whose Product Team cannot yet reach consensus
-    When Product portfolio management chooses a first member
+    When a first member is chosen in Product portfolio management
     Then the chosen person is handed over by name to Talent acquisition
     And the proposing team's members join by transfer
 

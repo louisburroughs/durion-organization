@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/vendor-selection-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/vendor-relationship-advisor
 # capability: bss:capability/vendor-selection-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding";
 #          Decisions from review, "Who buys, and who advises?"),
@@ -10,7 +12,7 @@
 #          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Scenarios cover only what recorded sources settle.
 # No scenario covers the content of the criteria or steps, how a vendor reaches sanctions and export screening, a team that is not a Product Team, a vendor
 # already held in the Management Team's Procurement, or the review after the guidance is handed over: each is an
 # open question in the capability entry.

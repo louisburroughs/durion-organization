@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corporate-performance-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/corporate-performance-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges; basis: proposal),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-strategy-cycle, stage 7;
 #          mgmt:journey/board-reporting-cycle, stage 1),
@@ -10,7 +13,7 @@
 # Not covered, because undecided: which measures are chosen; how often they are
 # monitored; a source that is missing or a period that is not closed; a corporate measure that differs
 # from a common metric definition; a goal changed while a measure rests on it.
-# The second and fourth scenarios rest on the capability's candidate mode (deterministic; AI-assisted
+# The second scenario rests on the capability's candidate mode (deterministic; AI-assisted
 # for choosing and baselining).
 # See Open questions in capabilities/corporate-performance-measurement.md.
 Feature: Corporate performance measurement
@@ -21,6 +24,7 @@ Feature: Corporate performance measurement
     Then each measure shows progress toward a corporate goal
     And each measure has a baseline
 
+  @proposed
   Scenario: A defined measure is monitored by its definition
     Given a corporate performance measure has been defined and baselined
     And the financial actuals and the other sources it needs are at hand

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/contract-compatibility-checking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/api-contract-steward
 # capability: tech:capability/contract-compatibility-checking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; purpose; scope decisions),
 #          ontologies/technical/domain-models/context-map.md ("capability & cross-domain contracts"; "pipeline tooling,
 #          CI checks"; domain coupling), ontologies/technical/domain-models/journey-map.md (Providing and evolving contract
@@ -9,9 +12,10 @@
 #          the catalog first, stage 5), guidelines/product-ontology/05-contracts-and-tools.md ("Backend contracts",
 #          Established), graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
-#        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+#        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
+#        tech:catalog/policy/engineering-principles-architecture
 # Not covered, because undecided: which kinds of change count as incompatible; how a deliberate breaking change is
-# versioned and announced. What follows an incompatible change is settled on the Technical side (a finding the team
+# announced (EP-ARC-07 settles its versioning). What follows an incompatible change is settled on the Technical side (a finding the team
 # weighs, blocking only where the team or an approved standard makes it so; open register 2, Q-126) and is stated in
 # contract guarantee 6; scenario added by the third open register, tech3-012. See Open questions in capabilities/contract-compatibility-checking.md. The route to a Product Team is
 # settled: only the row "pipeline tooling, CI checks" to DevOps (open register 2, FINAL-SET.md tech2-032).
@@ -40,6 +44,7 @@ Feature: Contract compatibility checking
     And the team remains accountable for its own contracts and decides what it does with the finding
     And the Technical Team runs no pipeline, approves or blocks nothing, and runs nothing in production
 
+  @proposed
   Scenario: The same two versions give the same findings
     Given a release of the contract compatibility check
     And two versions of a contract that have not changed

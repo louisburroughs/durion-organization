@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/service-usage-recording
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-request-coordinator
 # capability: bss:capability/service-usage-recording
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; row
 #          "service usage"),
@@ -19,6 +22,7 @@
 # capabilities/service-usage-recording.md.
 Feature: Service usage recording
 
+  @proposed
   Scenario: A team's recorded training request is recorded as service usage
     Given a team's service request for hiring and interviewing training has been recorded at intake
     When service usage is recorded
@@ -37,8 +41,10 @@ Feature: Service usage recording
     Then it is not provided for that purpose
     And no team is charged for its use of Business Support services
 
+  @proposed
   Scenario: No service usage is recorded where no service request was recorded
     Given no service request has been recorded at intake for a team and a service
+    And the service is neither a delivered screening nor a deal request
     When service usage is to be recorded for that team and service
     Then no service usage is recorded
 
@@ -49,7 +55,7 @@ Feature: Service usage recording
 
   Scenario: A delivered screening is recorded as service usage with no candidate data
     Given a team's screening request went straight to Candidate screening support
-    And Candidate screening support has reported that the screening was delivered to the team
+    And a report that the screening was delivered to the team has come from Candidate screening support
     When service usage is recorded
     Then the record of service usage shows that a screening was delivered to the team
     And it holds no candidate data
@@ -62,7 +68,7 @@ Feature: Service usage recording
 
   Scenario: A team's deal requests are recorded as one count per period
     Given a team's deal requests went straight to Contract support
-    And Contract support has reported the team's count of deal requests for the period
+    And the team's count of deal requests for the period has been reported from Contract support
     When service usage is recorded
     Then the record of service usage shows one count of deal requests for the team and the period
     And it holds no deal terms, customer names, values or the request's wording

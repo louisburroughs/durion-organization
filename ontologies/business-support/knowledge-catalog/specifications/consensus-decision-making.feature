@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/consensus-decision-making
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-consensus-steward
 # capability: bss:capability/consensus-decision-making
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation", "Membership & hiring");
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 3 and 6);
@@ -10,7 +12,7 @@
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7);
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
-# Not specified because undecided: what counts as consensus; who must take part; a member's personal stake.
+# Not specified because undecided: what counts as consensus; who must take part; Governance's conflict-of-interest rule (settled in part: a member with a personal stake gives facts when asked, then leaves; K-24, P-40).
 # Settled (steward survey, Conflict 4 and Coaching & Advice 1; open register 2, CONFIRMATIONS point 16): no criteria
 #          for a "persistent deadlock" are needed; any member may escalate once consensus facilitation has failed.
 #          See Open questions in capabilities/consensus-decision-making.md.
@@ -53,7 +55,7 @@ Feature: Consensus decision-making
   Scenario: An unresolved matter leaves the team undecided, not outvoted
     Given the team has not reached consensus
     When the team cannot settle the matter on its own
-    Then the unresolved issue goes to the Management Team
+    Then the unresolved issue goes first to consensus facilitation by a Coaching & Advice member who steps outside the debate, then to the Management Team
     And the matter is still not a decision of the team
 
   # Decision of 5 December 2026 (Management domain map, Decisions from review).

@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/breach-notification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/privacy-officer
 # capability: bss:capability/breach-notification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Privacy & data protection),
 #          ontologies/business-support/domain-models/context-map.md (breach notification triggers),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, outside
@@ -29,6 +32,7 @@ Feature: Breach notification
     Then whether the incident triggers notification duties is assessed
     And the incident itself is not investigated or contained in Privacy & data protection
 
+  @proposed
   Scenario: Outside expertise assesses and the Privacy officer decides
     Given the incident's facts and scope have been handed over
     When the outside legal expertise has assessed whether notice duties apply
@@ -68,7 +72,7 @@ Feature: Breach notification
     Given a notice has gone to an authority
     When the authority follows up with an inquiry
     Then the inquiry is led from the Management Team's Compliance
-    And Privacy & data protection supplies the facts
+    And the facts are supplied from Privacy & data protection
 
   Scenario: The affected team tells its customers
     Given the Privacy officer has decided that customers of a product are to be told

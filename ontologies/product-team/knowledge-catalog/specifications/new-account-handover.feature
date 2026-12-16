@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/new-account-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/new-account-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/context-map.md (section 1: "new accounts"),
 #          ontologies/product-team/domain-models/journey-map.md (Winning a customer, stages 6 to 8),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
@@ -26,6 +29,7 @@ Feature: New account handover
     Then they are the terms the customer contract register holds
     And nothing is agreed or changed with the customer by the handover
 
+  @proposed
   Scenario: Customer success reviews the handover afterwards
     Given a new account has been handed over with no person present
     When the Customer success partner reviews the handover
@@ -37,4 +41,4 @@ Feature: New account handover
     And its subscription is taken and not active because activation failed
     When the new account is handed over
     Then the customer is handed over as won
-    And Customer success & accounts knows the subscription is not active
+    And Customer success & accounts is told the subscription is not active

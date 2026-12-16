@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/service-standards-alignment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/shared-services-agreement-owner
 # capability: mgmt:capability/service-standards-alignment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Standards row, "Only approved standards bind teams"; Shared services management row),
 #          ontologies/management/domain-models/context-map.md (Standards to Shared services management, "Service standards"),
 #          ontologies/business-support/domain-models/journey-map.md (Introducing a new Business Support service, stages 2 to 5),
@@ -35,6 +38,7 @@ Feature: Service standards alignment
     Then the proposed standard is not applied
     And the agreement is not amended on it
 
+  @proposed
   Scenario: An amendment the agreement owner has not approved changes nothing
     Given an alignment amendment has been drafted for a new service's agreement
     And the Shared services agreement owner has not approved it, or has declined it

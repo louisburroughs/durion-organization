@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/advancement-outcome-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/reward-and-retention-specialist
 # capability: mgmt:capability/advancement-outcome-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent retention),
 #          ontologies/management/domain-models/context-map.md (Technical Team and Talent retention,
 #          advancement and transfer outcomes), ontologies/management/knowledge-graph/graph.yaml,

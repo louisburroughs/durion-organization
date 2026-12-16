@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/tmlu-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/tmlu-steward
 # capability: tech:capability/tmlu-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records; bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode reason and role edges of the capability),
@@ -11,7 +14,8 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1 and other 12),
-#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), CONFIRMATIONS-3.md (K-03, K-05)
 # Not specified because undecided: where a revised TMLU is negotiated, agreed and recorded after an advancement;
 # whether the review may itself revise a TMLU; whether the review waits for the pay
 # and reward decision; who takes part in the review conversation; whether a member's disagreement with the result
@@ -24,6 +28,7 @@ Feature: TMLU review
   Background:
     Given a Technical Team member has a current TMLU in the team's own TMLU records
 
+  @proposed
   Scenario: A review after a change of responsibilities finds that the TMLU is to be revised
     Given the member's responsibilities have changed
     When the member's TMLU is reviewed against what was agreed and the responsibilities the member now holds
@@ -31,6 +36,7 @@ Feature: TMLU review
     Then the result of the review is that a revision is needed
     And the member's current TMLU stands until an agreed TMLU replaces it
 
+  @proposed
   Scenario: A review confirms a TMLU that still matches
     When the member's TMLU is reviewed against what was agreed and the responsibilities the member now holds
     And the people in the review conversation find that it still matches them
@@ -75,3 +81,4 @@ Feature: TMLU review
     Then the revised TMLU is recorded in TMLU record keeping without a consensus decision of the whole team
     And a dispute over it goes to the team's consensus
     And a dispute the team cannot settle goes to Business Support's consensus facilitation, then to the Management Team, whose decision binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03)
+    And the Management Team's decision cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (The Board, K-05)

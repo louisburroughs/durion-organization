@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/succession-case-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/continuity-steward
 # capability: pt:capability/succession-case-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
 #        mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team,
 #        mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
@@ -11,7 +14,10 @@
 #          arranging cover when the team cannot run its product is reserved to the Management Team; rebuilding sits in
 #          Product portfolio management);
 #          ontologies/management/domain-models/journey-map.md ("Deciding the succession, transfer or retirement of a
-#          product", stage 1)
+#          product", stage 1);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-040);
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
 # The steps "the members have written it themselves" and "the Continuity steward records" rest on the graph's candidate
 #          mode, its reason and its owner.
 # Not specified because undecided: how the case reaches the Management Team; what a case must hold and whether it may
@@ -28,6 +34,7 @@ Feature: Succession case preparation
     Then the succession case stands with the situation and the options it sets out
     And it is ready to be a ground for the Management Team's succession decision
 
+  @proposed
   Scenario: A drafted text alone is not the team's succession case
     Given an AI agent has drafted a succession case
     And the Continuity steward has not recorded it as the members' own

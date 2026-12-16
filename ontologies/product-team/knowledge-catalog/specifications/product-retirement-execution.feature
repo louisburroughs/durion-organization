@@ -1,11 +1,16 @@
 # id: pt:catalog/specification/product-retirement-execution
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/retirement-coordinator
 # capability: pt:capability/product-retirement-execution
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance,
-#        mgmt:catalog/invariant/only-management-ends-employment
+#        mgmt:catalog/invariant/only-management-ends-employment,
+#        pt:catalog/policy/team-keeps-its-customer-contract-register,
+#        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: "Who carries out a product
 #          retirement (customer notice, data return or deletion, ending contracts, switching off)?"; "How far do legal
 #          holds and the retention schedule reach?"; "What the team decides, and what is reserved");
@@ -21,12 +26,13 @@
 #          accounts, DevOps and Pricing & subscriptions (Business Support Legal 12; open register 2, confirmation 16).
 # Added in the fourth open register (pt4-032, pt4-059): completion confirmed by Product portfolio management
 #          (pt3-038 B, R-43); a deletion recorded on the closure's disposal confirmation; guarantee 6.
-# Not specified because undecided: what a customer notice holds and how it is given; a customer who disputes the
+# Not specified because undecided: what a customer notice holds and how it is given (60 days' notice and pro rata refunds within 30 days are minimums: third open register P-35, P-36; K-19); a customer who disputes the
 #          ending; what happens to the team afterwards; a retirement decision changed after execution has begun.
 Feature: Product retirement execution
   Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their
   data, ending contracts and switching the product off.
 
+  @proposed
   Scenario: A retirement the Management Team has decided is carried out
     Given the Management Team has decided to retire the product
     And the customer contracts to be ended are listed in the customer contract register

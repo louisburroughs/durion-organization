@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/innovation-capture
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/innovation-liaison
 # capability: pt:capability/innovation-capture
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "Local innovation");
 #          ontologies/product-team/domain-models/context-map.md ("Product engineering | Local innovation | discoveries");
 #          ontologies/product-team/domain-models/journey-map.md ("Sharing a local innovation with the Technical Team",
@@ -30,11 +33,13 @@ Feature: Innovation capture
     Then the innovations held in Local innovation and the product's reusable knowledge, such as its ontology and lessons, are gathered
     And Innovation sharing can hand them to the Technical Team
 
+  @proposed
   Scenario: A member records an innovation that only they noticed
     Given a member has noticed an innovation that was not logged from the team's work
     When the member records it
     Then the innovation is held in Local innovation in the same way as one logged from the team's work
 
+  @proposed
   Scenario: Recording does not wait for the Innovation liaison's review
     Given an innovation has been logged from the team's work
     When the Innovation liaison has not yet reviewed it
@@ -44,7 +49,7 @@ Feature: Innovation capture
   Scenario: Capturing an innovation shares and passes on nothing
     Given an innovation is held in Local innovation
     And no write-up and no referral of it has been approved by the Innovation liaison
-    When the Technical Team or New product & ontology proposals looks for it
+    When the Technical Team looks for it, or it is looked for in New product & ontology proposals
     Then nothing has been handed to the Technical Team
     And nothing has been passed on as a new product idea
 

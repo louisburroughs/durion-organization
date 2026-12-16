@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/sourcing-strategy-and-spend-overview
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/sourcing-strategy-and-spend-overview
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from
 #          review, "Who runs workplace technology and buys for the corporation?"),
 #          ontologies/management/domain-models/context-map.md (Procurement and Payables; design rules on
@@ -13,8 +16,8 @@
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved, with a
 # deterministic secondary mode; the graph: "The spend view is compiled by rule and AI can draft category
 # approaches; a role holder approves the strategy"). It is not a recorded decision.
-# Not covered, because undecided: by which context-map row Payables' records reach Procurement and a team
-# vendor's risk reaches Enterprise risk; what the buying categories are; whether
+# Not covered, because undecided: by which context-map row Payables' records reach Procurement; what the
+# buying categories are; whether
 # sourcing for a need must follow the category approach; the period and the readers of the overview; whether
 # a payee can be a person.
 # See Open questions in capabilities/sourcing-strategy-and-spend-overview.md.
@@ -32,6 +35,7 @@ Feature: Sourcing strategy and spend overview
     When the Corporate buyer approves the category approach
     Then that category approach stands for the corporation's own buying in the category
 
+  @proposed
   Scenario: No category approach stands before the Corporate buyer has approved it
     Given a category approach has been drafted
     And the Corporate buyer has not approved it

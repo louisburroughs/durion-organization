@@ -1,15 +1,20 @@
 # id: tech:catalog/specification/adr-method-and-templates
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/adr-method-and-templates
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason, roles; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Architecture decision practice (ADRs); scope decision "Architecture & platform services"),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2),
 #          ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 3),
 #          guidelines/product-ontology/03-knowledge-authority.md (Decision records: ADRs Established),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
-# Not covered, because undecided: what the agreed link with DDR practice carries;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
+# rules: tech:catalog/policy/engineering-principles-architecture (EP-ARC-17)
+# Not covered, because undecided:
 # how the method reaches Product Teams; how teams learn of a changed method. See Open questions in
 # capabilities/adr-method-and-templates.md.
 Feature: ADR method and templates
@@ -20,6 +25,7 @@ Feature: ADR method and templates
     Then the method asks that the decision be kept as an architecture decision record
     And that the record be linked to the business decision it implements
 
+  @proposed
   Scenario: A drafted method is not offered until the Reference architect adopts it
     Given an AI agent has helped draft a revision of the ADR method and templates
     And the Reference architect has not adopted it
@@ -27,6 +33,7 @@ Feature: ADR method and templates
     Then the drafted revision is not part of it
     And the method adopted before still stands
 
+  @proposed
   Scenario: A draft the Reference architect sets aside does not stand
     Given a drafted revision of the ADR method and templates
     When the Reference architect sets it aside

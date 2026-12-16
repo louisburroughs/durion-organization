@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/knowledge-graph-authoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/knowledge-graph-authoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 17);
 #          guidelines/product-ontology/08-how-to-build.md (step 18);

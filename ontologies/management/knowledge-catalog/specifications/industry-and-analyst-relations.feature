@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/industry-and-analyst-relations
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/industry-and-analyst-relations
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Brand & corporate communications),
 #          ontologies/management/domain-models/context-map.md (External parties: Industry analysts & associations; design rules),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-communication-release, stage 1),

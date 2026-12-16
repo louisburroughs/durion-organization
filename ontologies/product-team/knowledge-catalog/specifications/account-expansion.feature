@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/account-expansion
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/account-expansion
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Customer success & accounts),
 #          ontologies/product-team/domain-models/context-map.md (renewal & expansion signals),
 #          ontologies/product-team/domain-models/journey-map.md (Expanding an existing customer account; Amending a
@@ -15,6 +18,7 @@
 # See Open questions in capabilities/account-expansion.md.
 Feature: Account expansion
 
+  @proposed
   Scenario: An identified opportunity is pursued only by a person's decision
     Given an account review, a usage pattern or a customer request shows an opportunity for a customer to use more of the product
     And the opportunity is recorded as an expansion opportunity

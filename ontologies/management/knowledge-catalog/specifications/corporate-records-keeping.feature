@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corporate-records-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/corporate-records-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review: the
 #          corporation's own records, who sets the C-level roles, board membership changes),
 #          ontologies/management/domain-models/context-map.md (Registered agent and Governance),
@@ -20,7 +23,7 @@ Feature: Corporate records keeping
   Scenario: A legal hold on the corporate records reaches Governance as a holder
     Given Records management & retention issues a legal hold that covers board minutes and resolutions
     When the hold notice is sent to the Management Team's list of holders
-    Then Governance receives it as the holder of the corporate records
+    Then it is received in Governance as the holder of the corporate records
     And the records it covers are not disposed of while the hold lasts
 
   Scenario: The record of a within-limit signing is not kept with the corporate records
@@ -29,6 +32,7 @@ Feature: Corporate records keeping
     Then it is kept by Contract support with the signing
     And it is not added to the corporate records
 
+  @proposed
   Scenario: A decision of the board is kept as a minute and a resolution
     Given the board has decided a matter put to it
     And Board reporting has brought the board's decision back for the corporate record
@@ -36,6 +40,7 @@ Feature: Corporate records keeping
     Then the minute and the resolution are part of the corporate records
     And they state the decision as the board gave it
 
+  @proposed
   Scenario: A drafted record is not a corporate record until a role holder has approved it
     Given a minute, a resolution or a register change has been drafted
     And the Corporate secretary has not approved it

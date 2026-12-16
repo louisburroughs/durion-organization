@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/security-incident-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-incident-responder
 # capability: bss:capability/security-incident-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Security operations & incident
 #          response; Decisions from review, emergencies that cross teams),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, who declares and
@@ -12,15 +14,15 @@
 #          reason, relates_to edges and contributing roles, candidate);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
 #          Security 3, 5; Procurement Advisory 10);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2; A5, pt3-047)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/procurement-advice-is-advisory
 # Scope: a security or data incident at a team's vendor that affects the product
 # (bss:journey/vendor-failure-advice, stage 2).
 # Not covered, because undecided: how an event is classified as an incident and rated; how the report
-# and the vendor's account arrive; the escalation criteria; engaging outside responders; evidence
-# preservation. See Open questions in capabilities/security-incident-response.md.
+# and the vendor's account arrive; the escalation criteria; engaging outside responders; how evidence
+# preservation links to a legal hold. See Open questions in capabilities/security-incident-response.md.
 Feature: Security incident response
 
   Scenario: A product incident at a vendor is contained and recovered jointly with the Product Team
@@ -81,7 +83,7 @@ Feature: Security incident response
     Given SRE's Incident response has carried a confirmed report into triage and triggered incident response
     And the incident is still open
     When Product engineering has built a hardening for the cause
-    Then Security operations confirms to Product engineering whether the hardening closes the cause
+    Then the Security incident responder confirms to Product engineering whether the hardening closes the cause
     And the hardening is released only once that is confirmed
 
   # Business Support steward survey, Procurement Advisory 10.

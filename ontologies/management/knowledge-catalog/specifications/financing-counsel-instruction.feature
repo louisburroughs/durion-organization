@@ -1,15 +1,19 @@
 # id: mgmt:catalog/specification/financing-counsel-instruction
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/treasurer
 # capability: mgmt:capability/financing-counsel-instruction
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations),
 #          ontologies/management/domain-models/context-map.md (section 3, External legal counsel),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 5),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056, mgmt-057, bss-119, bss-120)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056, mgmt-057, bss-119, bss-120),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-03, R-14, R-19)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Not covered, because undecided: which role instructs; who signs the engagement; what choosing a firm tests; who approves counsel's bill.
+# Not covered, because undecided: who signs the engagement; what choosing a firm tests; who approves counsel's bill.
 # See Open questions in capabilities/financing-counsel-instruction.md.
 Feature: Financing counsel instruction
 
@@ -27,6 +31,7 @@ Feature: Financing counsel instruction
     And it is Capital planning for a credit facility or other planned capital with no investor audience
     And it is Existing investor relations for a matter with existing shareholders
 
+  @proposed
   Scenario: Nothing reaches a firm on a comparison or a draft alone
     Given firms have been compared and an instruction drafted with AI help
     And no role holder has chosen the firm or confirmed the instruction
@@ -37,11 +42,11 @@ Feature: Financing counsel instruction
     Given financing counsel has been chosen
     When the engagement is made
     Then it is handed to Corporate purchasing in Procurement as a purchase
-    And Procurement chooses no legal strategy
+    And no legal strategy is chosen in Procurement
 
   Scenario: Governance and Legal do not instruct financing counsel
     Given a financing needs outside counsel
-    When counsel is to be instructed from Governance, Legal or Disputes & claims
+    When counsel is to be instructed from Governance or Legal, or from Disputes & claims while no dispute has taken the matter over
     Then no financing counsel is instructed from there
 
   Scenario: Legal explains Durion-side constraints on request
@@ -55,4 +60,4 @@ Feature: Financing counsel instruction
     Given financing counsel is instructed for a financing
     When the financing becomes a dispute
     Then the matter is handed to Disputes & claims
-    And the instructing subdomain supplies the facts and records
+    And the facts and records are supplied from the instructing subdomain

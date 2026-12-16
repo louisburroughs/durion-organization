@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/licence-clearance-recording
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/ip-recorder
 # capability: bss:capability/licence-clearance-recording
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (description and mode_reason),
 #          ontologies/technical/domain-models/journey-map.md (build-or-buy decision, stage 5),
 #          ontologies/product-team/domain-models/domain-map.md and ontologies/technical/domain-models/domain-map.md
@@ -11,7 +13,6 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7 and 8)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: whether the team's decision is recorded; who other than the team that asked may read a
 # record; how long a record is kept; changed licence terms after recording; material that is not software.
 # See Open questions in capabilities/licence-clearance-recording.md.

@@ -1,11 +1,16 @@
 # id: pt:catalog/specification/customer-breach-notice-delivery
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/customer-breach-notice-delivery
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7),
-#          bss:catalog/contract/breach-notification (guarantee 2)
+#          bss:catalog/contract/breach-notification (guarantee 2),
+#          ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 16)
+# rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: who tells the individuals when Durion serves a business customer; the law and
 # timing of telling customers (open register 2, pt2-020). See Open questions in
 # capabilities/customer-breach-notice-delivery.md.
@@ -27,8 +32,9 @@ Feature: Customer breach notice delivery
     Given an approved breach notice
     When it is delivered
     Then the customer is told only what the approved notice says
-    And Customer success & accounts writes or alters no notice text
+    And no notice text is written or altered in Customer success & accounts
 
+  @proposed
   Scenario: Delivery waits for the row from Privacy & data protection
     Given the row from Privacy & data protection to Customer success & accounts is not recorded
     When delivery of a notice is asked for

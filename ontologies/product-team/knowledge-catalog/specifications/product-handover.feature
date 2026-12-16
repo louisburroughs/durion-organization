@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/product-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/continuity-steward
 # capability: pt:capability/product-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio, mgmt:catalog/invariant/only-management-ends-employment,
-#        pt:catalog/policy/team-keeps-its-own-tmlu-records
+#        pt:catalog/policy/team-keeps-its-own-tmlu-records, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
 # sources: ontologies/product-team/domain-models/domain-map.md (Product succession & continuity: the Management Team decides
 #          on splitting the team, recruiting successors and transferring the product; Decisions from review: cover is
 #          arranged by the Management Team; rebuilding sits in Product portfolio management);
@@ -15,10 +17,9 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059);
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-039; R-36, pt3-076; P-54, pt3-059);
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-044; P-38; R-13; bss4-032)
-# The rebuild scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of
+# The rebuild scenario rests on the journey mgmt:journey/product-team-rebuild (accepted in round 4b) and the entry's Starts when: the graph's description of
 #          the capability names a transfer and cover, not a rebuild (capability entry, open question 1).
-# Collision to confirm: R-36 (The Board's choice) puts the readiness confirmation with the Portfolio steward, a Product
-#          portfolio management role; pt-059 had said Product portfolio management does not confirm readiness. R-36 is applied.
+# R-36 (pt3-076) prevails over pt-059 on who confirms readiness: the Portfolio steward (The Board, round 5b, 15 December 2026, G6).
 # Not specified because undecided: whether customer contracts, vendor arrangements, budget and profit participation pass
 #          by this capability; what personal data may pass beyond what the privacy policy allows.
 Feature: Product handover
@@ -47,7 +48,7 @@ Feature: Product handover
     And Product handover has chosen none of them
 
   Scenario: The members of a rebuilt team receive the product's knowledge
-    Given Product portfolio management is rebuilding the team
+    Given the team is being rebuilt in Product portfolio management
     And a formed member has joined the team
     When the product's knowledge is handed over
     Then the product's knowledge passes to the new member
@@ -69,13 +70,13 @@ Feature: Product handover
     Given the Management Team has decided to transfer the product to a receiving team
     When the Portfolio steward confirms in Product handover that the receivers are ready on the four conditions
     Then Product handover records the confirmation
-    And Product portfolio management records that the transfer is complete, at stage 7 of the product transfer journey
+    And that the transfer is complete is recorded in Product portfolio management, at stage 7 of the product transfer journey
 
   Scenario: On-call and access overlap during a transfer
     Given the Management Team has decided to transfer the product to a receiving team
     When the product's operation and access are transferred
     Then both teams hold on-call duty and production access for an overlap
-    And Identity & access management grants the receivers' access and revokes the handing-over team's under Business Support's policy
+    And the receivers' access is granted and the handing-over team's revoked in Identity & access management, under Business Support's policy
     And the whole catalog history passes to the receiving team with its holds
 
   # Third open register, P-54 (pt3-059), 10 December 2026.
@@ -83,7 +84,7 @@ Feature: Product handover
     Given a transfer's handover has been confirmed
     When the receiving team has carried one full on-call rotation alone without calling the handing-over team, or 30 days have passed since the confirmation, whichever comes first
     Then the overlap ends
-    And the handing-over team's access is removed by Identity & access management
+    And the handing-over team's access is removed in Identity & access management
 
   # Third open register, pt3-039; fourth open register P-38 (pt4-080) and R-13 (pt4-086), The Board, 11 December 2026.
   Scenario: The hand-back from cover is recorded

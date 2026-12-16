@@ -1,17 +1,20 @@
 # id: mgmt:catalog/specification/sanctions-and-export-screening
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/trade-compliance-officer
 # capability: mgmt:capability/sanctions-and-export-screening
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, who owns
 #          trade compliance), ontologies/management/domain-models/context-map.md (Product Teams and
 #          Compliance), ontologies/management/domain-models/journey-map.md (Screening a party against
 #          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-055, P-11)
 # rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
 # Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
-# for a vendor; what the prospect is told on a blocked result; what must follow a true match; rescreening
+# for a vendor; what may be disclosed to a blocked party beyond the one fixed message (needs evidence, E-07); what must follow a true match; rescreening
 # when a list changes and a live subscription on a match; how a self-service sign-up reaches screening.
 # States no law: the RAG holds no source on sanctions or export controls.
 # See Open questions in capabilities/sanctions-and-export-screening.md.
@@ -74,13 +77,13 @@ Feature: Sanctions and export screening
 
   Scenario: A blocked result closes the opportunity
     Given the Trade compliance officer has decided that a prospective customer is blocked
-    When Sales & customer contracts receives the result
+    When the result reaches Sales & customer contracts
     Then the result binds
     And the opportunity is closed
 
   Scenario: A blocked prospect is given one fixed message
     Given a prospective customer has been blocked on screening
     When the prospect asks why the sale cannot go ahead
-    Then Sales & customer contracts gives only the one fixed message that Durion cannot go ahead with the sale
+    Then only the one fixed message that Durion cannot go ahead with the sale is given from Sales & customer contracts
     And no reason, screening detail or result is given
-    And any further question is referred to Compliance and not answered by Sales
+    And any further question is referred to Compliance and not answered in Sales & customer contracts

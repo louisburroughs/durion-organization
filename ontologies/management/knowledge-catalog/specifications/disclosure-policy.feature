@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/disclosure-policy
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/disclosure-policy
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Existing investor relations),
 #          ontologies/management/domain-models/context-map.md (sections 1, 2 and 3),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate)
@@ -17,7 +19,7 @@ Feature: Disclosure policy
     Given a disclosure policy is in force
     And material for an outside audience has been brought to the disclosure gate
     When the material is cleared under the disclosure policy
-    Then Governance's half of the disclosure gate is passed for that material
+    Then the disclosure gate's one decision clears that material
     And the one who brought the material is told it is cleared
 
   Scenario: Material that has not passed the disclosure gate does not leave the company
@@ -33,7 +35,7 @@ Feature: Disclosure policy
 
   Scenario: What is said to investors follows the disclosure policy
     Given a disclosure policy is in force
-    When Existing investor relations prepares a report to investors
+    When a report to investors is prepared in Existing investor relations
     Then the report says only what the disclosure policy allows to be said to investors
 
   Scenario: One disclosure gate gives one decision and tells the submitter

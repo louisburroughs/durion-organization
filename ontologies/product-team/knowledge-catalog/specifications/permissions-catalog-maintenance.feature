@@ -1,17 +1,20 @@
 # id: pt:catalog/specification/permissions-catalog-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/permissions-catalog-maintenance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 19);
 #          guidelines/product-ontology/05-contracts-and-tools.md (Established); guidelines rules 8 and 9 (Established);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7 and 10)
-# rules: pt:catalog/policy/catalog-updated-before-behavior-changes, bss:catalog/policy/access-follows-access-policy
+# rules: pt:catalog/policy/catalog-updated-before-behavior-changes, bss:catalog/policy/access-follows-access-policy; tech:catalog/policy/engineering-principles-security (EP-SEC-05, EP-SEC-06); tech:catalog/policy/engineering-principles-delivery (EP-OPS-06); tech:catalog/policy/engineering-principles-ai (EP-AI-03, EP-AI-12)
 # Decided 7 December 2026: permissions come first and access capabilities sit here; the lexicon sits in MCP catalog
 # generation (Product Ontology 7); a missing or stale entry is a finding for the team's release decision, blocking only
 # under an approved standard or a check the team adopted (Product Ontology 10).
-# Not covered, because undecided: whether the record travels to Product engineering on the contracts row; how it
-# meets Business Support's access policy and agent identities. See Open questions in capabilities/permissions-catalog-maintenance.md.
+# Decided 10 December 2026 (third open register, pt3-043.7): the record travels to Product engineering on the row
+# "contracts, MCP catalog".
+# Not covered, because undecided: how the record meets Business Support's access policy and agent identities. See Open questions in capabilities/permissions-catalog-maintenance.md.
 Feature: Permissions catalog maintenance
 
   Scenario: The permissions each operation requires are recorded once approved

@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/team-vendor-exit-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-purchasing-coordinator
 # capability: pt:capability/team-vendor-exit-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/contract/contract-ending-and-transfer-support; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
-# Roles are candidates from the graphs. "Vendor dependency assessment" and "vendor exit plan" are proposed names
+# Roles are from the graphs, accepted in approval round 4a. "Vendor dependency assessment" and "vendor exit plan" are proposed names
 # for what the capability produces.
 # The plan stands on the team's consensus: The Board's role answer R-37 (third open register, 10 December 2026;
 # ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md) replaces the Team purchasing coordinator's
@@ -28,6 +31,7 @@ Feature: Team vendor exit planning
     And the Team purchasing coordinator's approval alone does not make the plan stand
 
   # Graph mode (candidate); role answer R-37
+  @proposed
   Scenario: A drafted exit plan that the team does not agree does not stand
     Given a vendor exit plan has been drafted for a team vendor
     When the Product Team declines the plan, or does not reach consensus on it
@@ -53,7 +57,7 @@ Feature: Team vendor exit planning
     Given a team vendor has failed or announced the end of its service
     When the Product Team asks the Business Support Team for advice on the way out
     Then the advice comes from Renewal and exit advice
-    And the team activates its own approved exit plan
+    And the team activates its own exit plan agreed by consensus
 
   # Decision: Finance 13.
   Scenario: A product's end leaves shared vendors untouched
@@ -63,7 +67,7 @@ Feature: Team vendor exit planning
     Then the shared vendor and its contract with Procurement are left untouched
     And no exit plan for the shared vendor is prepared in the team
 
-  # Decision: Finance other 18. Needs agreement from pt-product-development.
+  # Decision: Finance other 18.
   Scenario: A model change notice reaches the team's buying through Product engineering
     Given the Technical Team has given notice that an AI model the product depends on changes or is ending
     When the notice reaches the Product Team

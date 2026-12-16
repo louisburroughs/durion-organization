@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/support-demand-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-demand-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason,
 #          owner edge, relations to Project management and Business analytics),
 #          ontologies/product-team/domain-models/journey-map.md (Designing and reviewing the support service, stages 2, 4 and 5),
@@ -14,6 +17,7 @@
 # See Open questions in capabilities/support-demand-planning.md.
 Feature: Support demand planning
 
+  @proposed
   Scenario: Support demand is forecast and the effort needed is made known
     Given customer support requests are held in Customer support
     And the support service comes up for review

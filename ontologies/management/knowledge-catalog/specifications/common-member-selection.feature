@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/common-member-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/common-member-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/screening-is-advisory, mgmt:catalog/policy/hire-approval-on-published-conditions
 # sources: pt:catalog/specification/member-selection-and-hiring; bss:catalog/specification/member-selection;
@@ -13,9 +15,9 @@
 #          Team Management 10, Management Team): a member with a personal stake in a selection declares it and stands
 #          aside; if too few remain to reach consensus, the failed-hiring route applies.
 # Not specified because undecided: who interviews; lawful selection criteria and what AI may
-#          do; how facilitation and escalation work; what happens if the team still cannot reach consensus after the
-#          matter has returned to it; whether the team may keep looking instead. See the entry's Differences and Open
-#          questions.
+#          do; how facilitation and escalation work; whether the team may keep looking instead. Decided (K-04;
+#          mgmt5-021): nobody is selected until the team agrees, and the team may withdraw the need.
+#          See the entry's Differences and Open questions.
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's selection; it only
 #          returns the matter to the team as direction, and the team must then reach consensus itself. For the Management
 #          Team's own hires, what the CEO or the CTO decides on the team's deadlock is direction to the team.

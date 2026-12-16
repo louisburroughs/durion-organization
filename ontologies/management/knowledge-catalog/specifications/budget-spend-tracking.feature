@@ -1,13 +1,15 @@
 # id: mgmt:catalog/specification/budget-spend-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-budget-steward
 # capability: mgmt:capability/budget-spend-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, relations and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Team budget & profit-share allocation; Payables; Decisions from
 #          review, 5 December 2026: the budget, and any change to it, is agreed by the team's consensus),
 #          ontologies/management/domain-models/journey-map.md (mgmt-operating-budget-cycle stages 4 and 5; mgmt-team-spending
 #          stage 4; team-spend-and-results-reporting stage 4),
-#          ontologies/product-team/domain-models/journey-map.md (product-purchase-to-payment stage 7)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17: Product Team journeys no longer use this capability)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team
 # Not covered, because undecided: what counts as drift and what the team must then do; whether the corporation's own
 # capital spending is tracked here; what happens when no spend report reaches the team. See Open questions in
@@ -25,7 +27,7 @@ Feature: Budget spend tracking
   Scenario: Drift is made known so that plans are adjusted
     Given the tracked spending has drifted from the operating budget
     When the drift is found
-    Then the drift is made known to the Management Team budget steward
+    Then the drift is made known to the Management Team
     And plans are adjusted in the team's work planning
 
   Scenario: Tracking changes neither the budget nor the books

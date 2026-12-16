@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/billing-service-configuration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/billing-service-configuration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations;
 #          Decisions from review, "Is the standard billing service part of the finance system?"),
 #          ontologies/management/domain-models/context-map.md (Workplace technology & support to Revenue
@@ -21,12 +24,14 @@ Feature: Billing service configuration
     When the Billing operations specialist approves the change
     Then the change is in effect in the billing service
 
+  @proposed
   Scenario: A prepared change that is not approved changes nothing
     Given a change to the configuration of the standard billing service has been prepared
     And no role holder has approved it
     When the configuration of the billing service is used to bill customers
     Then the configuration is the one in effect before the change was prepared
 
+  @proposed
   Scenario: A declined change does not stand
     Given a change to the configuration of the standard billing service has been prepared
     When the Billing operations specialist declines the change
@@ -60,7 +65,7 @@ Feature: Billing service configuration
   Scenario: A sales tax difference is corrected only after Tax & statutory filings decides it
     Given sales tax oversight has found a difference in a plan's sales tax treatment
     When a correction to the configuration is asked for
-    Then the configuration is not corrected until Tax & statutory filings has decided the difference
+    Then the configuration is not corrected until the difference has been decided in Tax & statutory filings
 
   Scenario: Billing for a retired product ends only after refunds
     Given a product is being wound down under the retirement decision

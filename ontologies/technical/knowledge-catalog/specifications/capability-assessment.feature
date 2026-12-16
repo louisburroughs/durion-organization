@@ -1,14 +1,18 @@
 # id: tech:catalog/specification/capability-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/capability-assessor
 # capability: tech:capability/capability-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development),
 #          ontologies/technical/domain-models/journey-map.md (Onboarding and assessing a new hire placed in
 #          the Technical Team, stages 4 and 5), tech:catalog/contract/new-hire-onboarding (guarantee 5),
 #          tech:catalog/contract/technical-skills-framework (guarantees 1 and 2),
 #          graph mode and mode reason of tech:capability/capability-assessment (candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5 and 8),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18),
+#          open-register/FINAL-SET.md (bss-061: assessments are held in Onboarding & capability assessment)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what an assessment consists of; a person who disagrees with the
 # assessment; an assessment that finds the person does not fit the team; a framework revised while an
@@ -31,6 +35,7 @@ Feature: Capability assessment
     Then no assessment is recorded for the person
     And no draft of the framework is used in the framework's place
 
+  @proposed
   Scenario: Prepared evidence is not an assessment until the Capability assessor has judged it
     Given an AI agent has prepared exercises and summarised evidence about the person's work
     And the Capability assessor has not yet made a judgement

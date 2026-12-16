@@ -1,19 +1,21 @@
 # id: mgmt:catalog/specification/reserved-authority-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/reserved-authority-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Scope; Governance),
 #          ontologies/product-team/domain-models/context-map.md (design rule 4, Reserved decisions are explicit),
 #          ontologies/management/domain-models/journey-map.md (Revising an operating rule),
 #          mgmt:rag/organizational-operating-model (Product Teams; Corporate governance),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 19)
 # rules: mgmt:catalog/invariant/only-management-ends-employment,
 #        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team,
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 19)
 # Not covered, because undecided: which list is the definition.
 # See Open questions in capabilities/reserved-authority-definition.md.
 Feature: Reserved authority definition

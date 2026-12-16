@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/ai-assisted-interview-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/practitioner-research-methodologist
 # capability: tech:capability/ai-assisted-interview-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Equipping a new product ontology, stage 5),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "practitioner research methods" and "interview & observation agents"),
@@ -35,6 +38,7 @@ Feature: AI-assisted interview method
     Then the findings are recorded as evidence in the team's RAG
     And they become approved knowledge only after human stewards and practitioners validate the interpretations through the team's catalog
 
+  @proposed
   Scenario: An interview guide drafted with AI help is not the method until the methodologist sets it
     Given an AI agent has drafted a revised interview guide
     And the Practitioner research methodologist has not set it

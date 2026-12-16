@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/technical-team-member-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/technical-team-member-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-selects-members-from-the-technical-team, pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md (Management domain, "Membership & hiring"; "What the team
 #          decides, and what is reserved");

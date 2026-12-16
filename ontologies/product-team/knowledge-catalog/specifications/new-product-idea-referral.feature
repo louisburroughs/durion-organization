@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/new-product-idea-referral
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/innovation-liaison
 # capability: pt:capability/new-product-idea-referral
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "Product roadmap & improvement",
 #          "Local innovation", "New product & ontology proposals");
 #          ontologies/product-team/domain-models/context-map.md ("Local innovation | New product & ontology proposals | new product ideas");
@@ -45,6 +48,7 @@ Feature: New product idea referral
     Then no referral is made
     And the idea is taken straight to New product & ontology proposals
 
+  @proposed
   Scenario: A referral ends when the idea is taken up or declined with reasons
     Given the Innovation liaison has approved the referral of a new product idea
     When the Venture proposer takes the idea up, or declines it and gives reasons

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/well-being-programmes
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/well-being-programmes
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Organizational well-being),
 #          ontologies/management/domain-models/journey-map.md (Carrying out a collective separation, stage 7;
 #          Running well-being programmes), ontologies/management/knowledge-graph/graph.yaml (mode reason),
@@ -14,6 +17,7 @@
 # See Open questions in capabilities/well-being-programmes.md.
 Feature: Well-being programmes
 
+  @proposed
   Scenario: A well-being programme runs for the remote workforce
     Given the Well-being and safety coordinator has designed a well-being programme
     When the programme is delivered
@@ -35,8 +39,8 @@ Feature: Well-being programmes
     And who is affected remains as the measure recorded it
 
   Scenario: Support is delivered by a provider engaged in advance
-    Given Organizational well-being has chosen a well-being provider
-    And Procurement has contracted the provider and holds the contract
+    Given a well-being provider has been chosen in Organizational well-being
+    And the provider has been contracted in Procurement, where the contract is held
     When well-being support is needed for an event
     Then the support is delivered by that provider
     And no provider is first sought when the event happens

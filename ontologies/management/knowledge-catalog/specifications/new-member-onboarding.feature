@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/new-member-onboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/new-member-onboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description and relations; a proposal),
 #          ontologies/management/domain-models/journey-map.md (new-hire-employment stage 9; mgmt-member-hiring stages 7 and 8),
 #          ontologies/management/domain-models/domain-map.md (Team Management; Workplace technology & support; Human Resources)

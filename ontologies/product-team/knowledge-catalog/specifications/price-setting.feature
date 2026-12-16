@@ -1,16 +1,20 @@
 # id: pt:catalog/specification/price-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/price-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; delegated and reserved),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 3 to 5),
 #          ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 7, 14),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-31, P-63, P-64, pt3-027),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/financial-advice-is-advisory
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
-# Not covered, because undecided: what the limit measures.
+# Not covered, because undecided: the limit's figures (not yet set in Governance or published).
 # See Open questions in capabilities/price-setting.md.
 Feature: Price setting
 
@@ -48,7 +52,7 @@ Feature: Price setting
 
   Scenario: Governance's answer approves one price and leaves the limit unchanged
     Given a price outside the team pricing limit has gone to Governance as a request
-    When Governance approves it
+    When it is approved in Governance
     Then that one price is approved as a recorded exception
     And the team pricing limit is unchanged
     And a change of the limit is a separate act under Governance's reserved authority, after which prices are re-checked
@@ -58,14 +62,14 @@ Feature: Price setting
     And the team has agreed a price proposal by consensus
     When the proposal is checked against the limit
     Then the agreed prices stand as the product's prices
-    And they are marked to be re-checked once Governance publishes a value
+    And they are marked to be re-checked once a value is set in Governance and published by Business Support
 
   Scenario: A revised price leaves existing customers on their terms until renewal
     Given the team has agreed a revised price
     And customers hold subscriptions on the old price
     When the revised price stands
     Then the existing customers keep their terms until renewal
-    And Customer success & accounts moves them at renewal
+    And they are told and moved at renewal from Customer success & accounts
 
   Scenario: Pricing advice remains advice
     Given the team has asked Business Support for pricing advice

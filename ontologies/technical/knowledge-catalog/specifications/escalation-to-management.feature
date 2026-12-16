@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/escalation-to-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/consensus-facilitator
 # capability: tech:capability/escalation-to-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/common-consensus-decision-making (guarantee 8)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Consensus decisions & escalation;
 #          Decisions from review, 5 December 2026), ontologies/management/domain-models/domain-map.md
@@ -27,6 +30,7 @@ Feature: Escalation to Management
 
   Scenario: An issue the team cannot resolve by consensus is taken to the Management Team
     Given the Technical Team has sought consensus on an issue and has not reached it
+    And Business Support's consensus facilitation has also failed to bring consensus
     And the team's members judge that consensus has failed
     When the Consensus facilitator takes the issue to the Management Team
     Then the issue is with the Management Team for a decision
@@ -92,7 +96,7 @@ Feature: Escalation to Management
     When the matter is taken further
     Then the previous agenda stands meanwhile
     And Business Support's consensus facilitation advises first
-    And then the Management Team decides, and its decision binds the team
+    And if facilitation also fails, the Management Team decides, and its decision binds the team (The Board, K-03)
 
   Scenario: Help ended closes the team's facilitation request even when facilitation succeeds
     Given the team asked Business Support for consensus facilitation and recorded the request with its reference
@@ -102,6 +106,7 @@ Feature: Escalation to Management
     And nothing is escalated
     And the record holds no outcome and nothing said in facilitation
 
+  @proposed
   Scenario: Help ended for a request the team has no record of closes nothing
     Given the team has no record of a facilitation request with a given reference
     When a notice that help has ended arrives for that reference

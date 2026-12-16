@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/team-work-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/team-work-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management; Decisions
 #          from review on a mandatory cross-team change), ontologies/technical/knowledge-graph/graph.yaml
 #          (description, mode reason and relations of the capability; the Work coordinator's edge to
@@ -10,10 +12,10 @@
 #          mandatory-change-work-planning),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6 and 14;
 #          Experimentation & Innovation 12)
-# rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
+# rules: tech:catalog/policy/scouted-work-share-of-planned-research; consensus follows mgmt:catalog/capability/common-consensus-decision-making
 # Open register 9 December 2026 (tech-065): a replanning within the cycle needs the agreement of the members
 # whose commitments change, not whole-team consensus (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md).
-# Not specified because undecided: where mentor capacity is replanned; what a planning period is.
+# Not specified because undecided: what a planning period is.
 # See Open questions in capabilities/team-work-planning.md.
 Feature: Team work planning
   Planning the Technical Team's own work across its experiments, methods and tooling.
@@ -32,13 +34,13 @@ Feature: Team work planning
     And the workload view from the planned work is available to the Membership coordinator for staffing needs planning
 
   Scenario: Method and tooling work for a mandatory cross-team change is planned in time for its fixed date
-    Given Shared services management has declared a cross-team change mandatory and stated its fixed date
+    Given the Management Team has declared a cross-team change mandatory, in Shared services management, and stated its fixed date
     When the team's work is planned
     Then the work plan holds the method work and the tooling work the Technical Team supplies for the change
     And that work is planned to be ready in time for the fixed date
 
   Scenario: The team plans no work to run or track a mandatory cross-team change
-    Given Shared services management has declared a cross-team change mandatory
+    Given the Management Team has declared a cross-team change mandatory, in Shared services management
     When work to run the change in a team, or to track it, is put forward for the work plan
     Then that work is not planned in the Technical Team
     And the work plan holds only the method and tooling the team supplies
@@ -86,12 +88,12 @@ Feature: Team work planning
     Then the remaining gap is reported to Team risk reporting
 
   Scenario: Method or tooling for a mandatory change cannot be ready in time
-    Given Shared services management has declared a cross-team change mandatory and stated its fixed date
+    Given the Management Team has declared a cross-team change mandatory, in Shared services management, and stated its fixed date
     And the method or tooling work the Technical Team supplies cannot be ready in time
     When this is found
     Then the subdomain that supplies the late work is told at once: CI/CD practices & pipeline tooling for tooling, Technology portability & migration methods for a method
-    And that subdomain tells Shared services management at once
-    And Shared services management decides what gives way
+    And the notice goes from there to Shared services management at once
+    And what gives way is decided in Shared services management (Management Team)
     And the Technical Team does not decide it
 
   Scenario: Unmatched work is replanned, then goes to the team and to Staffing needs planning

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/tax-assessment-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/tax-assessment-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Tax & statutory filings; Compliance; Decisions
 #          from review, "Who leads when a government agency opens an inquiry or audit?", "Who may request a
 #          legal hold?"),
@@ -29,6 +32,7 @@ Feature: Tax assessment handling
     When the Financial controller approves the facts and records assembled
     Then the facts and records are supplied to Compliance
 
+  @proposed
   Scenario: Nothing is supplied to Compliance until a role holder has approved it
     Given the facts and records asked for have been assembled
     And the Financial controller has not approved them

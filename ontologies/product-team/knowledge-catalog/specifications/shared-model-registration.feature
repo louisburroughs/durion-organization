@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/shared-model-registration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/shared-model-registration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions; tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description, mode reason and the
 #          Catalog steward's contribution); ontologies/technical/domain-models/domain-map.md (Decisions from review: "Who
@@ -64,7 +66,7 @@ Feature: Shared model registration
     Given a model this team governs is in the Shared semantic model registry
     When another Durion product asks to reuse it
     Then the reuse is authorized or refused by this team as the governing team
-    And Business Support's Intellectual property support advises
+    And advice comes from Business Support's Intellectual property support
     And no intellectual property is assigned by the authorization
 
   Scenario: A decision not to adopt is shared only by the team's choice

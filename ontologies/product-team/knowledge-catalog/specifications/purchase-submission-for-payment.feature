@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/purchase-submission-for-payment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-purchasing-coordinator
 # capability: pt:capability/purchase-submission-for-payment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; mgmt:catalog/contract/team-purchase-payment
-# Roles are candidates from the graph. No amount or limit value is stated because none is recorded.
+# Roles are from the graph, accepted in approval round 4a. No amount or limit value is stated because none is recorded.
 # Not specified because undecided: payment due before anything is received; where the supplier's invoice is
 #          matched; a partial or disputed delivery; who may confirm receipt; anything coming back from Payables.
 Feature: Purchase submission for payment
@@ -11,6 +14,7 @@ Feature: Purchase submission for payment
   Management Team's Payables to be paid.
 
   # Journey: bss:journey/recruiting-partner-engagement, stage 6; Product Team journey "Buying for the product", stage 5
+  @proposed
   Scenario: A purchase whose receipt is confirmed is passed to Payables
     Given the Product Team has placed an order within its limits
     And the Team purchasing coordinator has confirmed that what was ordered was received

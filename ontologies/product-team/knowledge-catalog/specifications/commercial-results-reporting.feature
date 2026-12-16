@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/commercial-results-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/commercial-results-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Business analytics),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Reporting commercial results; Setting sales and
@@ -36,6 +39,7 @@ Feature: Commercial results reporting
     Then the commercial results report gives the results as baselines
     And it says that no goals are agreed
 
+  @proposed
   Scenario: The same data gives the same figures
     Given a commercial results report has been recorded from prepared data
     When the figures are computed again from the same prepared data

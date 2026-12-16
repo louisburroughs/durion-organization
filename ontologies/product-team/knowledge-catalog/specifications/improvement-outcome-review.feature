@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/improvement-outcome-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/roadmap-steward
 # capability: pt:capability/improvement-outcome-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
-# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted outcome conclusion" and "outcome judgement" are proposed names (shape only).
 # The form of the intended result: third open register P-55 (pt3-060), 10 December 2026
 #          (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md).
@@ -38,6 +41,7 @@ Feature: Improvement outcome review
     And its review sits in Business Support's Team & individual coaching
 
   # Graph mode and mode reason (candidates).
+  @proposed
   Scenario: A drafted conclusion is not the judgement until it is accepted
     Given a drafted outcome conclusion for a released improvement
     And the Roadmap steward has not accepted it
@@ -46,6 +50,7 @@ Feature: Improvement outcome review
     And nothing from it is fed back into the roadmap
 
   # Graph mode (candidate).
+  @proposed
   Scenario: A declined conclusion does not stand
     Given a drafted outcome conclusion for a released improvement
     When the Roadmap steward declines it

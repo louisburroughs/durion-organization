@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/access-provisioning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/access-administrator
 # capability: bss:capability/access-provisioning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions
 #          from review, emergency access, and where granting a new employee's access sits, 4 December 2026),
 #          ontologies/business-support/domain-models/context-map.md
@@ -18,8 +21,8 @@
 # triggers access provisioning.
 # Not covered, because undecided: which role asks for further access; what the trigger from joiner setup
 # carries; the case where no access policy covers the role; the
-# case where the person has no identity yet; the moment from which access may be granted; what happens
-# to granted access when the person does not start. See Open questions in capabilities/access-provisioning.md.
+# case where the person has no identity yet; whether any access waits for eligibility verification.
+# See Open questions in capabilities/access-provisioning.md.
 Feature: Access provisioning
 
   Scenario: A new employee is granted the access the access policy sets
@@ -29,6 +32,7 @@ Feature: Access provisioning
     Then the new employee is granted the access the access policy sets
     And no access is granted that the access policy does not set
 
+  @proposed
   Scenario: Access outside the policy's rules, or privileged access, is granted only once a role approves it
     Given access is requested for a new employee
     And the request is outside the access policy's rules or is for privileged access
@@ -53,7 +57,7 @@ Feature: Access provisioning
   Scenario: Payroll, finance or billing access for a new joiner needs approval
     Given joiner setup has installed the standard software bundle for a new joiner
     When access to a payroll, finance or billing system is asked for the new joiner
-    Then nothing is granted to that system until it is approved
+    Then nothing is granted to that system until the owning function's role has approved it and the Access administrator has checked it against the access policy
     And the standard software bundle itself needed no per-joiner approval
 
   # Product Team steward survey, Product Evolution 15.

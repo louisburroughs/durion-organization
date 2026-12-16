@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/ontology-method-coaching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-methodologist
 # capability: tech:capability/ontology-method-coaching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, secondary mode, mode reason, contributing roles; candidate),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 3),
 #          ontologies/technical/domain-models/journey-map.md (Coaching a Product Team on its ontology, stages 3 to 5),

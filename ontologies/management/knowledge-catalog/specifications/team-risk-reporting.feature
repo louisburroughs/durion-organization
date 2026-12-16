@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/team-risk-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only; pt:catalog/invariant/consensus-not-voting;
 #        mgmt:catalog/contract/enterprise-risk-register (guarantees 2, 4, 7 and 9)
 # sources: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-083),
@@ -9,10 +11,11 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5 and 7),
 #          ontologies/management/domain-models/journey-map.md (Reducing key-person dependency in the Management Team, stage 5),
 #          pt:catalog/specification/team-risk-reporting (the model)
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30; The Board, 10 December 2026)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-32, R-30; The Board, 10 December 2026),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-22, mgmt4-040, mgmt4-048)
 # Decided 10 December 2026: the cycle and what the report holds (P-32); a group under 5 is not reported (P-15); the work
 # coordinator owns the capability (R-30).
-# Not specified because undecided: what a team risk is.
+# Decided 11 December 2026 (The Board, fourth open register P-22): what a team risk is and how it is rated.
 # See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
   Assembling the Management Team's own one risk report for each cycle, agreeing it by consensus and sending it

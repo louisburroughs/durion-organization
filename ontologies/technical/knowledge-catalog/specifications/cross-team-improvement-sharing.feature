@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/cross-team-improvement-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/cross-team-improvement-sharing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management; Decisions from review
 #          'Who measures and improves the company's own processes' and 'Who organizes the kaizen and gemba walks'),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, owner, relations),
@@ -44,6 +47,7 @@ Feature: Cross-team improvement sharing
     Then the change is not shown
     And once the team offers it and says it is in use, it may be shown
 
+  @proposed
   Scenario: Material an AI agent prepared is not shown or brought back on its own
     Given an AI agent has prepared material to show, or written up what another team showed
     When the material is to be shown at the walk or kept as the team's lesson

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/agent-framework-evaluation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/agent-framework-evaluation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; purpose rules
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Security,
 #          identity & compliance"),
@@ -36,6 +39,7 @@ Feature: Agent framework evaluation
     Then the trial runs in the Technical Team's tools-development sandbox and not in production
     And the framework evaluation records the Agent tooling engineer's judgement of the candidate's fit for teams
 
+  @proposed
   Scenario: A comparison prepared with AI is not an evaluation until a person has judged it
     Given trials and comparisons of a candidate automation tool have been prepared with AI
     And the Agent tooling engineer has not judged the candidate's fit for teams

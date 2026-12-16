@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/team-spend-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payables-specialist
 # capability: mgmt:capability/team-spend-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Payables;
 #          Decisions from review, "Who owns employee expenses, company cards and financial fraud?"),
 #          ontologies/management/domain-models/context-map.md (Payables rows for Product Teams, the
@@ -29,8 +32,8 @@ Feature: Team spend reporting
     Given the spend report for a team has been issued
     When the report is sent out
     Then the team receives it
-    And Business Support's Financial Advisory does not receive it from Payables
-    And Financial Advisory sees the report only when the team shares it with its request for advice
+    And no copy goes from Payables to Business Support's Financial Advisory
+    And the report reaches Financial Advisory only when the team shares it with its request for advice
 
   Scenario: The spend report is set against the budget held in the books
     Given a team has registered its agreed budget in the books
@@ -39,6 +42,7 @@ Feature: Team spend reporting
     And Payables holds no register of the team's budget
 
   # Proposal, resting on Finance & Investor Relations 1 and conflict 6 (second confirmation cycle, Q-047)
+  @proposed
   Scenario: A team with no registered budget is reported its spend only
     Given a team has its accounts in the books and spend that belongs to it is recorded there
     And the team has not yet registered an agreed budget in the books

@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/trade-compliance-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/trade-compliance-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Regulatory & compliance advisory; Decisions
 #          from review, who owns trade compliance; legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (design principles; section 1, "regulatory
@@ -10,7 +13,6 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Roles named here are candidate roles from the graph; none is agreed.
 # No scenario states a law: the RAG holds no source on sanctions or export controls (US, Canada or elsewhere).
 # Not covered, because undecided: the outside service cannot deliver; the Regulatory advisor does not accept the
 # advice; what follows when the advice says a deal cannot go ahead; a question that names a person; advice and
@@ -31,6 +33,7 @@ Feature: Trade compliance advice
     When the one who asked looks for the advice
     Then no advice has been passed on
 
+  @proposed
   Scenario: The Product Team classifies its own product
     Given a member of a Product Team has asked how to classify its product
     When the Regulatory advisor has approved the advice

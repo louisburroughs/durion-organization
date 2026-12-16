@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/vendor-and-licence-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sourcing-analyst
 # capability: tech:capability/vendor-and-licence-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode and reason; basis
 #          "proposal"),
 #          ontologies/technical/domain-models/domain-map.md (Component sourcing (build or buy); scope decision
@@ -25,18 +28,21 @@ Feature: Vendor and licence assessment
     Then the vendor and licence assessment stands in Component sourcing
     And it can be relied on when the component is sourced
 
+  @proposed
   Scenario: A drafted assessment the Sourcing analyst has not approved is not an assessment
     Given an assessment has been drafted
     When the Sourcing analyst has not approved it
     Then no vendor and licence assessment stands
     And nothing is sourced on the draft
 
+  @proposed
   Scenario: A declined assessment does not stand
     Given an assessment has been drafted
     When the Sourcing analyst declines it
     Then the draft does not stand as an assessment
     And an earlier approved assessment of the same vendor or component is unchanged
 
+  @proposed
   Scenario: A legal doubt about a licence is referred on, not decided in the assessment
     Given a drafted assessment raises a legal doubt about a licence
     When the Sourcing analyst approves the assessment of technical fit

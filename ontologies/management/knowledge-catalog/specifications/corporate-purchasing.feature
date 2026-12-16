@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corporate-purchasing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/corporate-purchasing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from
 #          review, "Who runs workplace technology and buys for the corporation?"),
 #          ontologies/management/domain-models/context-map.md (Procurement to Payables; Procurement to
@@ -16,9 +19,7 @@
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# The Corporate buyer's approval in these scenarios rests on the capability's candidate mode (AI-led and
-# human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
-# limits are defined"). It is not a recorded decision. The recorded capital decision and the requester's
+# The Corporate buyer's approval of the order stays beside the recorded capital decision (mgmt4-038). The recorded capital decision and the requester's
 # confirmation of receipt rest on Shared Operations 9.
 # The line between routine and board spending is The Board's P-39 (third open register, 10 December 2026).
 # The fourth open register (11 December 2026) settled that P-31 does not bind the corporation's own
@@ -61,6 +62,7 @@ Feature: Corporate purchasing
     Then the order is placed with the supplier for the corporation
     And Workplace technology & support is told that the order is placed
 
+  @proposed
   Scenario: An outside outplacement provider is ordered for a collective separation
     Given Outplacement support needs an outside provider for the people affected by a collective separation
     And the need names no person affected
@@ -154,6 +156,7 @@ Feature: Corporate purchasing
     And the engagement stays on Procurement's Suppliers row
     And the instructions to counsel come from the named subdomain on its own link to External legal counsel, not through Procurement
 
+  @proposed
   Scenario: A financing engagement with no named instructing subdomain is not ordered
     Given a financing needs outside counsel
     And no instructing subdomain is named on the engagement

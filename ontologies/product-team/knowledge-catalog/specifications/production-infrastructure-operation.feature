@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/production-infrastructure-operation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/production-infrastructure-operation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 5 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; bss:catalog/policy/emergency-access-not-held-in-identity-access-management; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
-# Roles are candidates from the Product Team and Business Support graphs. No times or thresholds are stated because none is recorded.
+# Roles are from the Product Team and Business Support graphs (accepted, approval round 4a). No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: when the handing-over members' access is removed in a transfer and which team's
 #          Delivery engineer approves; whether provider
@@ -17,6 +20,7 @@ Feature: Production infrastructure operation
     Given the product's production hosting and services are running
     Then operational signals from production are available to the Site reliability engineer
 
+  @proposed
   Scenario: A change to production takes effect only once the Delivery engineer has approved it
     Given a change to the product's production hosting or services has been drafted
     And the Delivery engineer has not approved it
@@ -25,6 +29,7 @@ Feature: Production infrastructure operation
     Then the change takes effect in production
 
   # Journey: pt:journey/production-access, stages 1 and 2. Rule: bss policies/access-follows-access-policy.
+  @proposed
   Scenario: A member's need for production access is passed on as an access request and is not granted here
     Given a member of the Product Team needs access to the product's production systems or providers
     When the Delivery engineer approves the request
@@ -32,6 +37,7 @@ Feature: Production infrastructure operation
     And no access is granted within Production infrastructure operation
 
   # Journey: pt:journey/product-transfer, stage 3.
+  @proposed
   Scenario: Access for the receiving team is asked for when a product is transferred
     Given the Management Team has decided to transfer the product to a receiving team
     And a member of the receiving team needs access to the product's production systems or providers
@@ -55,6 +61,7 @@ Feature: Production infrastructure operation
     Then the product is not switched off
 
   # Product Team decisions-steward-survey.md, Product Development 12; bss policy retention-schedule-and-legal-holds-reach-everything.
+  @proposed
   Scenario: Data under a legal hold is preserved before the product is switched off
     Given every customer environment closure is confirmed or recorded as an exception
     And a legal hold covers data held in the product
@@ -64,6 +71,7 @@ Feature: Production infrastructure operation
 
   # Product Team decisions-steward-survey.md, Product Evolution 13: Product retirement execution holds the plan and
   # orders the switch-off; Production infrastructure operation carries it out.
+  @proposed
   Scenario: The switch-off is carried out on Product retirement execution's order
     Given every customer environment closure is confirmed or recorded as an exception
     And data under any legal hold is preserved

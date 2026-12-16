@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/support-launch-readiness-confirmation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-launch-readiness-confirmation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10; Go-to-Market 10),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51: support's minimum list, draft;
@@ -10,11 +12,12 @@
 # See Open questions in capabilities/support-launch-readiness-confirmation.md.
 Feature: Support launch readiness confirmation
 
-  Scenario: Support is confirmed ready when the three checks hold
+  Scenario: Support is confirmed ready when the checks of the minimum list hold
     Given a launch or major release is to reach customers
     And the team has agreed a support service design
     And the help content for the release is published
     And the limits for AI answering are set
+    And support has been briefed on the release, the known issues are listed and an escalation route is named
     When the Support specialist confirms readiness
     Then support readiness is confirmed explicitly for the launch
 

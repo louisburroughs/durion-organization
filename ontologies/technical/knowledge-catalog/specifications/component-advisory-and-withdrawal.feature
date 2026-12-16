@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/component-advisory-and-withdrawal
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/component-advisory-and-withdrawal
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions
 #          "Security, identity & compliance" and "Production operations"),
@@ -27,6 +30,7 @@ Feature: Component advisory and withdrawal
     Then the advisory is sent to every adopting team the register shows
     And it states whether a corrected release will be issued or the faulty release is withdrawn
 
+  @proposed
   Scenario: A drafted advisory that is not approved reaches no team
     Given an advisory for a faulty shared component has been drafted
     When the Component maintainer has not approved it, or declines it
@@ -56,7 +60,7 @@ Feature: Component advisory and withdrawal
     Given an item is only a packaged innovation and has not been taken into the maintained reusable set
     When it is found faulty after adoption
     Then no advisory is drafted in Reusable frameworks & components
-    And Packaging & dissemination warns its adopters and corrects or withdraws it
+    And its adopters are warned, and it is corrected or withdrawn, in Packaging & dissemination
 
   Scenario: A vulnerability reaches the owning team in one notice
     Given a vulnerability affects a shared component in the maintained reusable set

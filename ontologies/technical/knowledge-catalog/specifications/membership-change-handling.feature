@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/membership-change-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/membership-coordinator
 # capability: tech:capability/membership-change-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Membership & hiring; Decisions from review,
 #          "Where is a team member's resignation handled?" and "Who decides a transfer?"),
 #          ontologies/technical/domain-models/context-map.md (Management Team, "A team member's resignation,
@@ -18,6 +20,7 @@
 # resignation passed on holds; any time limit.
 # See Open questions in capabilities/membership-change-handling.md.
 Feature: Membership change handling
+  Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team.
 
   Scenario: A member's resignation is received in the team and passed on for the employment side
     Given a Technical Team member has told the team that the member is resigning

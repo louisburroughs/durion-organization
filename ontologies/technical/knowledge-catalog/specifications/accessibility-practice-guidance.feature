@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/accessibility-practice-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/design-system-steward
 # capability: tech:capability/accessibility-practice-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Design systems & UX practices; purpose; Decisions from
 #          review, "Who covers design and user experience?" and "Who approves technical standards?"),
 #          ontologies/technical/domain-models/journey-map.md (Updating design and accessibility practice, stage 3),
@@ -9,7 +12,7 @@
 #          ontologies/technical/domain-models/context-map.md and ontologies/product-team/domain-models/context-map.md
 #          ("design methods & systems"), ontologies/technical/knowledge-graph/graph.yaml (description, mode, roles),
 #          pt:catalog/policy/team-designs-its-own-product
-# rules: pt:catalog/policy/team-designs-its-own-product
+# rules: pt:catalog/policy/team-designs-its-own-product, tech:catalog/policy/engineering-principles-user-experience (EP-UX-01, -02, -04)
 # Help content and training: decided in the steward survey, Customer Experience 11
 #          (ontologies/product-team/domain-models/decisions-steward-survey.md).
 # Not covered, because undecided: which accessibility laws and standards the practice draws on; demonstration on a team's
@@ -22,6 +25,7 @@ Feature: Accessibility practice guidance
     When the Design system steward approves it
     Then the accessibility practice is offered to every Product Team's Product design & UX
 
+  @proposed
   Scenario: Drafted accessibility practice that is not approved is offered to no team
     Given accessibility practice has been drafted with AI
     When the Design system steward declines it, or has not approved it

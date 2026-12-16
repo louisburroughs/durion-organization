@@ -1,11 +1,12 @@
 # id: pt:catalog/specification/revenue-expectation-forecasting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/revenue-expectation-forecasting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6 and 7)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
-# The approval by the Pricing steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Roles are from the Product Team graph, accepted in approval round 4a. No amounts, periods or thresholds are stated because none is recorded.
 # Settled (Finance 7): revenue expectations stand on the Pricing steward's approval; only the budget needs consensus.
 # Not specified because undecided: which periods they cover; what they must contain; what happens to earlier revenue expectations when new
 #          ones are approved.

@@ -1,15 +1,17 @@
 # id: mgmt:catalog/specification/business-model-development
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/business-model-development
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of
 #          the capability; mgmt:journey/business-model-revision; candidates),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, "Who owns the
 #          profit participation rules?" and "The Management Team sets the profit rules it is paid
-#          under. Is there a check?")
+#          under. Is there a check?"),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 2)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
-# Not covered, because undecided: who may change the business model and whether the board must
-# approve; what the business model holds; what happens when a revision is not approved; a product's
+# Not covered, because undecided: what the business model holds; what happens when a revision is not approved; a product's
 # business model that no longer fits the corporate one.
 # See Open questions in capabilities/business-model-development.md.
 Feature: Business model development

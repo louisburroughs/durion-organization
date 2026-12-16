@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/employee-hr-enquiries
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/employee-hr-enquiries
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: employee relations;
 #          a team member's long absence),
@@ -34,6 +37,7 @@ Feature: Employee HR enquiries
     Then the question is passed to a person in Human Resources first
     And the AI agent does not answer it on its own
 
+  @proposed
   Scenario: A question that records and published rules do not answer goes to a person
     Given an employee asks a question about their pay, benefits, leave or employment
     And neither the employee's records nor the published rules hold the answer

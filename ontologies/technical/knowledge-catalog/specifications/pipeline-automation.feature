@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/pipeline-automation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/pipeline-automation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (purpose rules "Practices and tooling, not execution" and
 #          "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (row "Automation & agent tooling | CI/CD practices &

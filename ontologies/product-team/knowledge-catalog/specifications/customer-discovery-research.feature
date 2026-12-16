@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/customer-discovery-research
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-insight-steward
 # capability: pt:capability/customer-discovery-research
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode, its edges to Product design & UX
 #          and to the Product designer and Practitioner researcher roles);
 #          ontologies/product-team/domain-models/journey-map.md ("Researching customer problems", stages 1 to 4;
@@ -12,10 +14,10 @@
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9);
 #            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52: draft policy content,
 #            needs evidence; P-57: draft, needs evidence only in part, see the scenario comment);
-#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-42, C-03: draft, needs evidence)
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-42, C-03: draft, needs evidence);
+#            ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-057)
 # Not specified because undecided: how findings cross to Product design & UX or Knowledge acquisition & practitioner
-#          research (no context-map row); whether findings may identify a customer or a person; what happens when too few
-#          customers take part or a participant withdraws.
+#          research (no context-map row); what happens when too few customers take part or a participant withdraws.
 #          See Open questions in capabilities/customer-discovery-research.md.
 Feature: Customer discovery research
   Actively exploring customer problems through interviews, surveys and observation,
@@ -52,7 +54,7 @@ Feature: Customer discovery research
     And the customers it would serve include people who are not customers of the existing product
     When the Customer insight steward explores their problems
     Then the research is done in Customer feedback & discovery under the Research privacy safeguards, widened to cover it
-    And Marketing, not this capability, studies the new market
+    And the new market is studied in Marketing, not in this capability
 
   # Open register 3, P-57 (The Board, 10 December 2026; draft). Voluntary taking part, withdrawal and the points explained first
   # are supported in part by pt:rag/research-note-research-participants-consent-and-payments (findings 2 and 4);

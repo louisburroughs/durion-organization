@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/graduate-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/onboarding-guide
 # capability: tech:capability/graduate-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
 #          5 December 2026, placement is not part of hiring),
 #          ontologies/technical/domain-models/context-map.md (External parties, "graduate hires";
@@ -66,14 +68,14 @@ Feature: Graduate intake
 
   Scenario: A further ask for the same person states what has changed
     Given the Technical Team has declined the placement of a graduate hire and recorded what would have to change
-    When Talent acquisition puts the same person to the Technical Team again without stating what has changed against that record
+    When the same person is put to the Technical Team again from Talent acquisition without stating what has changed against that record
     Then the ask is not put to the Technical Team
     And the role holder may still place the person elsewhere or leave the person where they are
 
   Scenario: A further ask that states a change needs no waiting period
     Given the Technical Team has declined the placement of a graduate hire and recorded what would have to change
     And a new assessment of the person has been made outside the Technical Team since the decline
-    When Talent acquisition puts the same person to the Technical Team again, stating that change
+    When the same person is put to the Technical Team again from Talent acquisition, stating that change
     Then the ask is put to the Technical Team without any waiting period
     And the Technical Team reaches a new admission consensus
 

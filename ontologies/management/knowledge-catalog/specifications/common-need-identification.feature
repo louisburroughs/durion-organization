@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/common-need-identification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/common-need-identification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: none of its own; the decision on opening a vacancy (stage 3, after the budget check) is governed by
 #        pt:catalog/invariant/consensus-not-voting. The need is not a consensus decision of its own (decision of 5 December 2026).
 # sources: ontologies/management/domain-models/journey-map.md ("Common journey shapes", stage 1);
@@ -26,6 +28,7 @@ Feature: Need identification (common)
 
   Scenario: No role approves a stated membership need
     Given a membership need has been stated
+    And the team is the Management Team, the Business Support Team or the Technical Team
     When it goes on
     Then it goes straight to the team's own check of the planned hire against the team budget
     And no role approves it first

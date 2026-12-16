@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/non-production-isolation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sandbox-steward
 # capability: tech:capability/non-production-isolation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Tools-development sandboxes; scope decision
 #          "Production operations"; Decisions from review, "Lab environments"),
 #          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 3;

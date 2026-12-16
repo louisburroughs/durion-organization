@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/access-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/access-administrator
 # capability: bss:capability/access-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Identity & access management; Decisions from review,
 #          4 December 2026, where granting, reviewing and revoking access sits; emergency access),
 #          ontologies/business-support/domain-models/journey-map.md (Reviewing who holds access),
@@ -9,7 +12,6 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml
 # rules: bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/emergency-access-not-held-in-identity-access-management
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: how often a review is due; who confirms need for a system or inside a team
 # without managers; what happens when need is neither confirmed nor denied; how the result reaches Workplace
 # technology & support. See Open questions in capabilities/access-review.md.
@@ -26,6 +28,7 @@ Feature: Access review
     Then for each access held it is recorded whether it is still needed
     And access found to be no longer needed is passed on for removal in access revocation
 
+  @proposed
   Scenario: A review that is not confirmed changes nothing
     Given the access held on a system has been compared with the access policy and removals have been proposed
     And the Access administrator has not confirmed the review

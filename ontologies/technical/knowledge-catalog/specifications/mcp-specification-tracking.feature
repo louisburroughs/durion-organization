@@ -1,15 +1,18 @@
 # id: tech:catalog/specification/mcp-specification-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mcp-generator-maintainer
 # capability: tech:capability/mcp-specification-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose; scope decision
 #          "Production operations"; Decisions from review, mandatory cross-team change),
 #          ontologies/technical/domain-models/context-map.md (section 3, Specification bodies; section 4,
 #          Product Teams, "MCP generators"),
-#          ontologies/technical/domain-models/journey-map.md (Scouting a new technology into an experiment;
-#          Taking up a change to the MCP specification),
+#          ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
+# rules: none in a catalog (Technical domain map, purpose and scope decision "Production operations"; context-map design rules)
 # Not covered, because undecided: the limits of unattended watching; where tracking stops and generator
 # update begins; what follows a declined update; what happens when the specification cannot be read.
 # See Open questions in capabilities/mcp-specification-tracking.md.
@@ -27,6 +30,7 @@ Feature: MCP specification tracking
     When the MCP generator maintainer has not approved the generator update
     Then the generator update does not go to release
 
+  @proposed
   Scenario: Watching the specification needs no person and changes no generator by itself
     Given no person is present
     When the MCP specification is watched for new or changed versions

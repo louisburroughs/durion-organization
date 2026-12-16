@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/product-team-rebuilding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/product-team-rebuilding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Human Resources;
 #          Decisions from review, who forms the first members or rebuilds a team),
 #          ontologies/management/domain-models/journey-map.md (Rebuilding a Product Team),
@@ -33,7 +36,7 @@ Feature: Product Team rebuilding
   Scenario: Members are selected by named hand-over until the team can reach consensus
     Given a Product Team is being rebuilt
     And the team cannot yet reach consensus
-    When Product portfolio management chooses a member
+    When a member is chosen in Product portfolio management
     Then the chosen person is handed over by name to Talent acquisition
     And the team's TMLUs are agreed before hiring returns to the team
 
@@ -43,6 +46,7 @@ Feature: Product Team rebuilding
     Then the person is taken on as an employee in Talent acquisition
     And no employment is created or ended in Product portfolio management
 
+  @proposed
   Scenario: The choice of a member is made by a person
     Given a Product Team is being rebuilt
     When a member is chosen for the team

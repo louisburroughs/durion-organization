@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/subscription-end-data-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/subscription-end-data-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Contract support; Records management &
 #          retention; Decisions from review, who owns the end of a customer subscription, which subdomains
 #          hold customer off-boarding, and how far legal holds and the retention schedule reach),
@@ -17,7 +20,6 @@
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
 # Scope: the data rules for the customers of a product the Management Team has decided to retire
 # (mgmt:journey/product-succession-or-retirement, stage 3) only.
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: what the data rules contain; whether the check at stage 3 can send the
 # decision back; what applies on a succession or a transfer; which prevails where a customer contract and
 # a data rule differ; how the rules reach Product succession & continuity, and the context-map row to
@@ -27,6 +29,7 @@ Feature: Subscription-end data handling
   The data rules say what customer data is returned to the customer, what is kept as a company record
   and what is deleted when a product is retired. They are supplied; the data is handled where it is held.
 
+  @proposed
   Scenario: Data rules are supplied only once the Records manager has approved them
     Given the Management Team has decided to retire a product
     And data rules for that product's customer data have been drafted
@@ -34,6 +37,7 @@ Feature: Subscription-end data handling
     Then the data rules are available to the Product Team that carries out the off-boarding
     And no data rule was supplied before that approval
 
+  @proposed
   Scenario: The data rules say what is returned, what is kept and what is deleted
     Given the kinds of customer data the product holds have been identified
     When the Records manager approves the data rules for the product

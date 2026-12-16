@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/contract-negotiation-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/contract-negotiation-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (stance; Contract support; Scope decisions,
 #          Contract signature; Decisions from review, legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (design principles),
@@ -9,7 +11,6 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the negotiation of a product's sale or spin-off (whether this capability covers
 # it); what ends the support; the outside service cannot deliver in time; dealing with the counterparty directly;
 # a team that acts against a position. See Open questions in capabilities/contract-negotiation-support.md.

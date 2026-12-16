@@ -1,8 +1,10 @@
 # id: pt:catalog/specification/rule-classification-and-state-modeling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/rule-classification-and-state-modeling
-# rules: pt:catalog/policy/rules-classified-by-kind; pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# rules: pt:catalog/policy/rules-classified-by-kind; pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog; pt:catalog/policy/catalog-updated-before-behavior-changes; tech:catalog/policy/engineering-principles-domain-modelling (EP-DOM-06, EP-DOM-08, EP-DOM-09, EP-DOM-10, EP-DOM-13, EP-DOM-14)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build, stages 13 and 14);
 #          guidelines/product-ontology/03-knowledge-authority.md ("Four kinds of rule", Established);

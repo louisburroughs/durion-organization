@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/external-coach-engagement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/self-management-coach
 # capability: bss:capability/external-coach-engagement
-# Roles named here are candidate roles from the graph; none is agreed. The capability is a proposal.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/capacity-shortfall-response, stage 4.
 # The buyer and budget, capacity as well as expertise, who starts the engagement, a provider that
 # does not deliver, and what goes to and comes back from the provider follow the steward survey,
@@ -63,6 +66,7 @@ Feature: External coach engagement
     Then only process history is recorded: the sessions held, and whether the coaching finished or not
     And no coaching content is recorded
 
+  @proposed
   Scenario: A person scopes the need and AI only helps with paperwork
     Given a coaching need cannot be met in house
     When the Self-management coach, with the help of AI, prepares the paperwork for the engagement

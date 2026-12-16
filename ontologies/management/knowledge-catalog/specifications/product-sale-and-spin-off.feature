@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/product-sale-and-spin-off
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/product-sale-and-spin-off
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Governance; Decisions from
 #          review, "Who owns restructuring, mergers, acquisitions and exit?", "Who owns employment termination?"),
 #          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),

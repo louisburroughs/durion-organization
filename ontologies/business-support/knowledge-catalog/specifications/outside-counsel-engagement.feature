@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/outside-counsel-engagement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/outside-counsel-engagement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Decisions from review, disputes and
 #          litigation; Scope decisions, Buying services from outside),
 #          ontologies/business-support/domain-models/context-map.md (section 3, External law firms),
@@ -12,10 +14,11 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-105)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-105),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-02, P-05)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
-# Roles named here are candidate roles from the graph; none is agreed.
 # Which role buys is answered (The Board, R-02, bss3-070: the Regulatory advisor); a fee above the outside-buying
 # limit takes the above-limit route (P-05). Not covered, because undecided: a firm that cannot deliver outside a capacity shortfall;
 # a brief that identifies a person. See Open questions in

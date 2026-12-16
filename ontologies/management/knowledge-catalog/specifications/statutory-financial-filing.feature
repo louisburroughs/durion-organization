@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/statutory-financial-filing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/statutory-financial-filing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Tax & statutory filings; New investor relations;
 #          Decisions from review, degree of automation),
 #          ontologies/management/domain-models/context-map.md (Accounting & financial reporting to Tax & statutory
@@ -41,14 +44,16 @@ Feature: Statutory financial filing
     Then it is not filed here
     And it stays with Payroll & benefits
 
+  @proposed
   Scenario: A statutory financial filing is submitted once the Financial controller has approved it
     Given a statutory financial filing has fallen due
     And the outside filing service has prepared the filing on the Financial controller's instruction
     And the Financial controller has reviewed and approved the filing
     When the filing is submitted
     Then the authority the filing is due to has the filing
-    And Tax & statutory filings keeps a record that the filing was made
+    And a record that the filing was made is kept in Tax & statutory filings
 
+  @proposed
   Scenario: A prepared filing is not submitted until it is approved
     Given the outside filing service has prepared a statutory financial filing
     And the Financial controller has not approved it

@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/budget-to-actuals-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-budget-steward
 # capability: bss:capability/budget-to-actuals-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/journey-map.md ("Setting and managing the team's operating budget", stages 4 and 5);
@@ -12,8 +14,7 @@
 # Scope: bss:journey/operating-budget-cycle, stages 4 and 5, only.
 # Decided 7 December 2026 (steward survey, Team Management 10 and 11): after a divergence the work plan is adjusted under the
 #          team's usual planning agreement and the budget changes only by consensus; all actuals come from the books.
-# Not specified because undecided: what counts as a divergence; the period compared; how actuals beyond the spend report
-#          reach the team (no context-map row). See Open questions in capabilities/budget-to-actuals-tracking.md.
+# Not specified because undecided: what counts as a divergence; the period compared. See Open questions in capabilities/budget-to-actuals-tracking.md.
 Feature: Budget-to-actuals tracking
   Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge.
 

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/plan-service-level-confirmation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/plan-service-level-confirmation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-032)
 # Roles and mode confirmed by The Board on 9 December 2026 (AI-led and human-approved; the Site reliability engineer confirms).
 # What a confirmation holds and how it reaches Pricing & subscriptions (the requires edge, no context-map row) are decided (open register 2, pt2-032).

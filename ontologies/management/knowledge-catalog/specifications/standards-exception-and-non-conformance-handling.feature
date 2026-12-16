@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/standards-exception-and-non-conformance-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/standards-exception-and-non-conformance-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Standards; Decisions from review, retirement and exceptions),
 #          ontologies/management/domain-models/context-map.md (Product Teams to Standards, exception requests; Technical
 #          Team to Standards, advice), ontologies/management/knowledge-graph/graph.yaml (description, relates_to edges),

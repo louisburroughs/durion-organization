@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/observability-pattern-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/observability-pattern-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Reference architectures & patterns, "including how
 #          to observe them"; purpose, "Practices and tooling, not execution" and "Demonstrate, don't police";
 #          scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review
@@ -10,13 +12,15 @@
 #          ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to
 #          retirement, stage 3),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11 and 12)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11 and 12),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50: who decides
+#          between revising and withdrawing a pattern at retirement)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1),
+#        tech:catalog/policy/engineering-principles-security (EP-SEC-10, EP-SEC-14),
+#        tech:catalog/policy/engineering-principles-delivery (EP-OPS-05, EP-OPS-09)
 # Not covered, because undecided: what a pattern contains; what "workable" is checked against; whether the
 # demonstration must be confirmed first; personal data a pattern may tell a team to capture; what else
 # starts a revision. See Open questions in capabilities/observability-pattern-design.md.
-# Sources also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50: who decides
-#          between revising and withdrawing a pattern at retirement).
 Feature: Observability pattern design
 
   Scenario: An observability pattern is made available once the Reference architect approves it

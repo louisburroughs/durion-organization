@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/progress-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/progress-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 4 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management, Project management),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
 #          ontologies/business-support/domain-models/journey-map.md (team-work-planning-cycle, stages 4 and 5, outcome),
@@ -20,24 +23,28 @@ Feature: Progress tracking
   Background:
     Given the Business Support Team has a current, approved work plan
 
+  @proposed
   Scenario: The progress of the team's work against the plan is visible without action per item
     Given the status of the planned work items can be gathered
     When the status is gathered
     Then the progress of the team's work against the plan is recorded
     And it is visible to the team's members and the Business Support work coordinator without anyone acting on each item
 
+  @proposed
   Scenario: Status that cannot be gathered is not guessed
     Given the status of a planned work item cannot be gathered
     When the progress of the team's work is recorded
     Then no status is recorded for that work item on a guess
     And that work item is shown as not known
 
+  @proposed
   Scenario: The outcome is reviewed after it is recorded
     Given the progress of the team's work has been recorded and made visible
     When the Business Support work coordinator reviews the outcome for the team
     Then the review covers whether the recorded progress is accurate
     And the progress was visible before the review
 
+  @proposed
   Scenario: Evidence of delivered work for a TMLU review rests on matched work only
     Given planned work has been matched to a member who accepted it
     When evidence of the member's delivered work is asked for a TMLU review

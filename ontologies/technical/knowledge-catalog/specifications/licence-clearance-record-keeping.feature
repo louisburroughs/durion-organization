@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/licence-clearance-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sourcing-analyst
 # capability: tech:capability/licence-clearance-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Decisions from review, "Who records the
 #          third-party and open-source components products ship?" and "How far do legal holds and the
 #          retention schedule reach?"),
@@ -30,6 +33,7 @@ Feature: Licence clearance record keeping
     Then Business Support's licence clearance record is the authority on the licence
     And this record answers only for the sourcing decision
 
+  @proposed
   Scenario: A drafted assessment is not kept as a licence record
     Given a vendor and licence assessment has been drafted
     And the Sourcing analyst has not approved it

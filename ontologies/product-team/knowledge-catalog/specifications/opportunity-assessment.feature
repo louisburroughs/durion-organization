@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/opportunity-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/venture-proposer
 # capability: pt:capability/opportunity-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "Product roadmap & improvement",
 #          "New product & ontology proposals"; open question 5);
 #          ontologies/product-team/domain-models/context-map.md ("Local innovation | New product & ontology proposals | new product ideas");
@@ -37,7 +39,7 @@ Feature: Opportunity assessment
 
   Scenario: A market study is used where one exists but is not a condition
     Given the case for a new product idea carries evidence of customer needs with its basis stated
-    And Marketing has made no study of the new market
+    And no study of the new market has been made in Marketing
     When the Venture proposer approves the opportunity assessment
     Then the opportunity assessment can support a venture proposal
 

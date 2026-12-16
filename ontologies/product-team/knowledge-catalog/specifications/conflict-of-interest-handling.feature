@@ -1,14 +1,19 @@
 # id: pt:catalog/specification/conflict-of-interest-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/consensus-facilitator
 # capability: pt:capability/conflict-of-interest-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/context-map.md ("Code of conduct and conflict-of-interest
 #          rule"), ontologies/product-team/domain-models/journey-map.md (consensus-decision, stage 2;
 #          tmlu-agreement, stage 3), ontologies/management/domain-models/domain-map.md (Decisions from
 #          review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?");
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40),
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-24)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance,
 #        pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: the rest of the conflict-of-interest rule's content; an undeclared stake; a stake found after the decision. See
@@ -29,6 +34,7 @@ Feature: Conflict of interest handling
     Then no rule of the team's own stands
     And the rule set in Governance is the one the team applies
 
+  @proposed
   Scenario: A possible stake found by a check is not a declared interest
     Given a check of the matter against known stakes shows a member may have a stake in it
     When the member has not declared the stake
@@ -69,9 +75,11 @@ Feature: Conflict of interest handling
     Then the member is heard first
     And the member stands aside from the decision
 
-  # Open register, pt-099 (9 December 2026). Proposal: part (c) stays a Proposal.
-  Scenario: A member's own TMLU is not a stake to stand aside from
+  # The Board, P-27 (third open register, 10 December 2026); K-24.
+  Scenario: A member's own TMLU is a stake the member declares, and the member still agrees as a party
     Given the team agrees a member's own TMLU
     When the member takes part as a party to it
-    Then the member does not stand aside
+    Then the member declares the stake
+    And the member does not count when the team consents on its side
+    And the member still agrees or declines as a party to the TMLU
     And no member is barred from a TMLU they are party to

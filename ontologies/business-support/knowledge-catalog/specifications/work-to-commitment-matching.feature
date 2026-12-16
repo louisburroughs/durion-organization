@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/work-to-commitment-matching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/work-to-commitment-matching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management; Responsibilities & TMLUs),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 6, stage 5 before open register 2, bss2-001;
 #          team-work-planning-cycle, stages 3 and 5), ontologies/business-support/knowledge-graph/graph.yaml

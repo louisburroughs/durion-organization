@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/records-disposal
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/records-disposal
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention; Decisions from review,
 #          "How far do legal holds and the retention schedule reach?"),
 #          ontologies/business-support/domain-models/journey-map.md (Keeping and disposing of records under the retention schedule),
@@ -9,10 +11,9 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 # rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: the disposal method; what evidence a holder returns and whether it is checked;
-# what an exception is; who holds the records of an internal system being retired; where records that must
-# still be kept go when their system is retired. See Open questions in capabilities/records-disposal.md.
+# Not covered, because undecided: the disposal method for records held outside a product; what evidence a holder
+# returns and whether it is checked; what an exception is; who holds the records of an internal system being
+# retired; where records that must still be kept go when an internal system is retired. See Open questions in capabilities/records-disposal.md.
 Feature: Records disposal
   Records are disposed of at the end of their retention period in a controlled, evidenced way, by whoever
   holds them.

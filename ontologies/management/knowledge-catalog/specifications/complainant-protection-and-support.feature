@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/complainant-protection-and-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/complainant-protection-and-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Organizational well-being; Decisions from review:
 #          employee relations; complaints about Management Team members),
@@ -15,6 +18,7 @@
 # capabilities/complainant-protection-and-support.md.
 Feature: Complainant protection and support
 
+  @proposed
   Scenario: A person takes up protection and support for the person who raised a complaint
     Given a complaint has been received
     And the person who raised it has been handed over for protection and support

@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/ip-registration-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/ip-recorder
 # capability: bss:capability/ip-registration-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Intellectual property support: "preparing assignments
 #          and registrations for Management Team approval"; Decisions from review, legal advice by a third-party expert
 #          service), ontologies/business-support/domain-models/context-map.md (section 3, Patent & trademark offices),
@@ -10,9 +12,7 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: by which route the Management Team approves a registration, and what
-# follows a decline beyond its record; which IP Durion registers and where; who files;
+# Not covered, because undecided: what follows a decline beyond its record; which IP Durion registers and where; who files;
 # prosecution; office fees; an application that identifies a person. See Open questions in
 # capabilities/ip-registration-preparation.md.
 Feature: IP registration preparation

@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/tmlu-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-tmlu-record-keeper
 # capability: bss:capability/tmlu-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 4 scenarios tagged @proposed stay proposals (approval round 5c)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records, mgmt:catalog/invariant/only-management-ends-employment
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/tmlu-review, description and mode reason);
 #          ontologies/business-support/domain-models/journey-map.md ("Resolving an unfulfilled TMLU commitment", stages 1, 2
@@ -13,7 +16,7 @@
 #          commitment missed by its agreed date; the direct discussion is part of TMLU review; a held review comes before
 #          renegotiation; progress tracking only shows deviations.
 # Not specified because undecided: the interval of a scheduled review and who takes part; what follows when the
-#          member disagrees; how a personal stake is handled; the hand-over to conflict coaching inside the team; what AI
+#          member disagrees; how a personal stake is handled; what AI
 #          may read. See Open questions in capabilities/tmlu-review.md.
 Feature: TMLU review
   Reviewing each Business Support Team member's TMLU commitments and finding which no longer fit,
@@ -35,6 +38,7 @@ Feature: TMLU review
     Then no TMLU review is opened by progress tracking
     And the deviation is only shown to the team
 
+  @proposed
   Scenario: A direct discussion finds that an unmet commitment is being met again
     Given a member has raised that one of the member's commitments is not being met
     When the member and the rest of the team review the commitment in a direct discussion
@@ -42,6 +46,7 @@ Feature: TMLU review
     Then the result of the review is that the commitment stands
     And the member's current TMLU stands
 
+  @proposed
   Scenario: A commitment the direct discussion does not settle goes to renegotiation
     Given a member has raised that one of the member's commitments is not being met
     When the member and the rest of the team review the commitment in a direct discussion
@@ -57,6 +62,7 @@ Feature: TMLU review
     Then no renegotiation is started
     And the review is to be held first
 
+  @proposed
   Scenario: A flag raised with the help of AI is not a review
     Given an AI agent has flagged a commitment that no longer fits the work
     And no review has been held between the member and the rest of the team
@@ -64,6 +70,7 @@ Feature: TMLU review
     Then there is no result
     And the member's current TMLU stands
 
+  @proposed
   Scenario: What is said in a review stays in the team's own records
     Given the member and the rest of the team have reviewed the member's commitments
     When another capability, another domain or the Management Team asks about the review

@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/funding-and-phasing-options
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/pricing-and-budget-advisor
 # capability: bss:capability/funding-and-phasing-options
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          ontologies/business-support/knowledge-graph/graph.yaml (candidate capability and roles),
@@ -10,10 +12,11 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-023),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-046)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-01),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-046, C-08, P-36, P-37)
 # rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
 #        pt:catalog/invariant/consensus-not-voting
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle.
 # Before a first operating budget, "its budget" means the product's funding envelope (fourth open register,
 # bss4-046; P-01). How the envelope reaches this subdomain is still open (capability entry, open question 4).
 Feature: Funding and phasing options

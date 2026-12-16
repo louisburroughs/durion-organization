@@ -1,24 +1,28 @@
 # id: bss:catalog/specification/credit-and-refund-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-credit-financial-advisor
 # capability: bss:capability/credit-and-refund-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Product Teams, row "Advice on the financial effect of a service credit or refund"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (bss:journey/credit-refund-financial-effect),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10; Go-to-Market 7),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-090, Q-093),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-20, P-31, P-64, bss3-031, R-31),
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-23),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-065)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle.
 # No scenario is written for: the review after the effect; the measure against the team pricing limit
-# (decided, P-31 and P-64, but not yet published with its dollar cap). Each is an open question in the capability entry.
+# (decided, P-31, P-64, P-17, P-03, bss4-045 and P-18 A, but not yet published, and the cap has no dollar amount). Each is an open question in the capability entry.
 Feature: Credit and refund advice
   Advises a team on the financial effect of the service credits and refunds it is considering or has promised.
   The team decides; advice never becomes approval.
 
   Background:
-    Given a Product Team whose Customer success & accounts handles a customer's service credit or refund
+    Given a Product Team in which a customer's service credit or refund is handled in Customer success & accounts
 
   Scenario Outline: A team is told the financial effect of a service credit or refund
     Given product results for the team's product are available from Product economics & profit participation

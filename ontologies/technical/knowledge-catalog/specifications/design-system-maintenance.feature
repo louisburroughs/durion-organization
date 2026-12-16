@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/design-system-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/design-system-steward
 # capability: tech:capability/design-system-maintenance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Design systems & UX practices; purpose; Decisions from
 #          review, "Who covers design and user experience?" and "Who approves technical standards?"),
 #          ontologies/product-team/domain-models/domain-map.md (Product design & UX),
@@ -10,7 +12,8 @@
 #          ("design methods & systems"), ontologies/technical/knowledge-graph/graph.yaml (description, mode, owner),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change, stage 5),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
-# rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (not settled for design systems)
+# rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (not settled for design systems),
+#        tech:catalog/policy/engineering-principles-user-experience (EP-UX-02, -10, -13)
 # Not covered, because undecided: whether and how an approved corporate brand change is carried into the Technical
 # Team's design systems (journey gap, stage 5); recording
 # in the one register; withdrawing a released version. See Open questions in capabilities/design-system-maintenance.md.
@@ -18,7 +21,8 @@ Feature: Design system maintenance
 
   Scenario: A design system change the Design system steward approves is released for teams to adopt
     Given a change to a reusable design system has been drafted in Design systems & UX practices
-    When the Design system steward approves it for design quality and consistency
+    When the Design system steward has checked it for design quality and consistency
+    And the Component maintainer has given the release approval in Component maintenance and release
     Then a new design system version containing the change is released
     And it is available to every Product Team's Product design & UX
 

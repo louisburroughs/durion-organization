@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/pattern-catalog-curation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/pattern-catalog-curation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reference architectures & patterns; purpose
 #          "Demonstrate, don't police"; Decisions from review "Who approves technical standards?"),
 #          ontologies/technical/domain-models/context-map.md (section 1, "portability patterns" and
@@ -9,8 +12,13 @@
 #          ontologies/technical/domain-models/journey-map.md (Developing a technology migration method,
 #          stage 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
-#          tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
-# rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
+#          tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns,
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-50),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-028),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-024)
+# rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1),
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-02),
+#        tech:catalog/policy/engineering-principles-user-experience (EP-UX-07, -08, -09, -12, -14)
 # Decided in the steward survey (ontologies/technical/domain-models/decisions-steward-survey.md):
 # Experimentation & Innovation 7 and 10; and in ontologies/management/domain-models/reviews/open-register/FINAL-SET.md
 # (tech-049).
@@ -26,12 +34,14 @@ Feature: Pattern catalog curation
     When the Reference architect confirms that the pattern was proven in use
     Then the pattern is in the pattern catalog with the transfer records it draws on
 
+  @proposed
   Scenario: A described pattern is not in the catalog until it is confirmed
     Given a description of a pattern has been drafted with AI
     And the Reference architect has not confirmed it
     When the pattern catalog is read
     Then the pattern is not in it
 
+  @proposed
   Scenario: A declined pattern does not enter the catalog
     Given a description of a pattern has been drafted with AI
     When the Reference architect declines it

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/tmlu-procedure-stewardship
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/tmlu-procedure-stewardship
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who owns the TMLU procedures?"),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4),
@@ -27,7 +29,7 @@ Feature: TMLU procedure stewardship
   Scenario: Interim TMLU procedures are in force until the full procedures are published
     Given the full TMLU procedures have not been published
     When a team or Business Support's TMLU facilitation asks for the TMLU procedures
-    Then it receives the interim TMLU procedures Governance has issued
+    Then it receives the interim TMLU procedures issued in Governance
     And the negotiation and facilitation of TMLUs are not held back for the full procedures
 
   Scenario: The interim procedures say how a negotiated TMLU becomes agreed
@@ -90,14 +92,14 @@ Feature: TMLU procedure stewardship
     And the person covering the governance role stores it
 
   # BOARD-ANSWERS.md (C-01); ROUND-3-OUTCOME.md (Q-036, items 1 to 3)
-  Scenario: Governance follows up only when an original does not arrive
+  Scenario: A follow-up is made from Governance only when an original does not arrive
     Given Employment & separation has opened a case that may lead to a member's termination
     And the member has been told that the case has started
     And Employment & separation has told the member's team, without the grounds, that the original is to be handed to Governance
     When the original has not arrived in Governance
-    Then Governance follows up with the member's team for the original
+    Then a follow-up is made from Governance to the member's team for the original
     And the follow-up names no grounds
-    And Governance sends no routine request when the original arrives without one
+    And no routine request is sent from Governance when the original arrives without one
 
   # ROUND-2-OUTCOME.md (Q-033)
   Scenario: A copy is never taken in place of the original

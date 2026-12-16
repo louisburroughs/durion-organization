@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/anonymised-pattern-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/self-management-coach
 # capability: bss:capability/anonymised-pattern-sharing
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/engagement-and-retention-review, stage 3. No scenario hands a pattern
 # to the Management Team's Talent retention (no context-map row carries it) or states the test
 # for adequate anonymisation: both are open questions in the capability entry. What crosses the
@@ -27,6 +30,7 @@ Feature: Anonymised pattern sharing
     When the coach judges that the pattern could identify a person or an engagement
     Then the pattern is not shared
 
+  @proposed
   Scenario: AI helps word only what the coach has already stripped
     Given the Self-management coach has stripped a recurring theme of what was said and of anything naming people
     When AI helps word the pattern

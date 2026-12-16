@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/standards-proposal-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/standards-proposer
 # capability: tech:capability/standards-proposal-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Technical standards; purpose; Decisions from review,
 #          "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an
 #          exception to one?"), ontologies/technical/domain-models/context-map.md (section 2; Management Team rows
@@ -12,14 +15,19 @@
 #          Experimentation & Innovation 7),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1 and 2),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
-# rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043),
+#          open register 2 confirmation apply, Q-123 (the one intake is held here; confirmed 10 December 2026),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-026, tech3-032,
+#          tech3-046, tech3-048),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-052)
+# rules: bss:catalog/policy/security-policies-published-once-for-every-team,
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1),
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-13),
+#        tech:catalog/policy/engineering-principles-security (EP-SEC-04, -10); others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
 # Not covered, because undecided: what a proposal holds, including a successor. See Open questions in
 # capabilities/standards-proposal-drafting.md.
-# Sources also: open register 2 confirmation apply, Q-123 (the one intake is held here; confirmed 10 December 2026);
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046: resubmission
-#          after a return; tech3-032: the rows a request travels on).
 Feature: Standards proposal drafting
 
   Scenario: An approved draft is submitted to Standards as a proposed standard
@@ -28,30 +36,32 @@ Feature: Standards proposal drafting
     Then the proposed standard is submitted to Standards
     And the Standards steward has it for a decision
 
+  @proposed
   Scenario: A draft the Standards proposer has not approved is not a proposal
     Given a draft of a technical standard, a revision or a retirement has been prepared with AI help
     When the Standards proposer has not approved it
     Then nothing is submitted to Standards
     And no proposal from the Technical Team exists for it
 
+  @proposed
   Scenario: A declined draft is not submitted
     Given a draft of a technical standard is awaiting the Standards proposer
     When the Standards proposer declines the draft
     Then nothing is submitted to Standards
     And the approved standards in force are unchanged
 
-  Scenario: A proposal binds no team until Standards approves it
+  Scenario: A proposal binds no team until it is approved in Standards
     Given a proposed standard, revision or retirement has been submitted to Standards
-    When Standards has not approved it
+    When it has not been approved in Standards
     Then it binds no team and stays advice
     And an approved standard it would revise or retire still applies
 
   Scenario: A product ontology guideline proposal drafted in Knowledge Engineering is submitted through Technical standards
-    Given Knowledge Engineering has drafted a proposed product ontology guideline and Product ontology guideline drafting has handed the draft to Standards proposal drafting
+    Given a proposed product ontology guideline has been drafted in Knowledge Engineering and Product ontology guideline drafting has handed the draft to Standards proposal drafting
     When the Standards proposer approves it as the Technical Team's proposal
     Then it is submitted to Standards by Standards proposal drafting
     And the submitting capability is Standards proposal drafting, not another Technical standards capability
-    And Standards decides it in its one approval capability
+    And it is decided in Standards' one approval capability
     And it is not submitted to Standards by any other route
 
   Scenario: A revision or retirement is proposed only for a published standard
@@ -82,7 +92,7 @@ Feature: Standards proposal drafting
 
   # Third open register, tech3-046 (10 December 2026).
   Scenario: A returned proposal is put forward again only as a new version that answers each reason
-    Given Standards has returned a proposed standard to the Technical Team with its reasons recorded
+    Given a proposed standard has been returned from Standards to the Technical Team with its reasons recorded
     When a new version of the proposal answers each of Standards' recorded reasons
     And the Standards proposer approves it
     Then the new version is submitted to Standards through the same route
@@ -90,7 +100,7 @@ Feature: Standards proposal drafting
 
   # Third open register, tech3-046 (10 December 2026).
   Scenario: A new version that does not answer each reason is not submitted
-    Given Standards has returned a proposed standard to the Technical Team with its reasons recorded
+    Given a proposed standard has been returned from Standards to the Technical Team with its reasons recorded
     When a new version is put forward that leaves one of Standards' recorded reasons unanswered
     Then nothing is submitted to Standards
     And the returned proposal stays as returned

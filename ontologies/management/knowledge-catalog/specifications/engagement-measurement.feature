@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/engagement-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/engagement-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Human Resources: "Personal data stays inside this
 #          domain"; Organizational well-being: aggregate signals, never individual data),
@@ -24,6 +27,7 @@ Feature: Engagement measurement
     Then the engagement signals are held in Organizational well-being
     And the engagement signals are shared with Talent retention
 
+  @proposed
   Scenario: The results are reviewed by a person afterwards
     Given engagement signals have been gathered without a person present
     When the gathering ends

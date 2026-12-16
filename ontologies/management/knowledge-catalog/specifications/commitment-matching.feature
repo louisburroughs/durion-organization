@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/commitment-matching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/commitment-matching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations),
 #          ontologies/management/domain-models/domain-map.md (Team Management, Project management and Responsibilities & TMLUs),
 #          ontologies/management/domain-models/journey-map.md (mgmt-member-departure-handover stages 3 to 5),

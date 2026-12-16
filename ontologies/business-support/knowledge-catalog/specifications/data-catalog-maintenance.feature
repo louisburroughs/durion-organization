@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/data-catalog-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/data-steward
 # capability: bss:capability/data-catalog-maintenance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data governance & stewardship),
 #          ontologies/business-support/domain-models/context-map.md (data inventory to Privacy & data
 #          protection), ontologies/business-support/domain-models/journey-map.md (Producing records for an
@@ -37,6 +40,7 @@ Feature: Data catalog maintenance
     When the entry is marked as holding personal data, the Privacy officer's part in the catalog
     Then the entry is part of the data inventory Privacy & data protection starts from
 
+  @proposed
   Scenario: The catalog says where records live and hands nothing over
     Given Records production is finding the records a production request calls for
     When the Records manager asks the catalog where those records live

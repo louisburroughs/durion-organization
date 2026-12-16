@@ -1,13 +1,17 @@
 # id: pt:catalog/specification/subscription-order-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/subscription-order-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: off-boarding; customer
 #          credit; service credits and refunds), ontologies/product-team/knowledge-graph/graph.yaml
 #          (description and mode reason), ontologies/product-team/domain-models/context-map.md (billing data),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2, 3, 4, 14, 15),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3),
+#          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; pt5-063),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-35, P-36, pt3-048)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
 # Not covered, because undecided: a self-service customer's acceptance of standard terms.
 # See Open questions in capabilities/subscription-order-handling.md.
@@ -95,7 +99,7 @@ Feature: Subscription order handling
     And a customer holds a subscription on the old price or plan
     When the change is published
     Then the customer's subscription is not changed before its renewal
-    And at renewal the subscription is changed when Customer success & accounts moves the customer
+    And at renewal the subscription is changed when the customer is moved from Customer success & accounts
 
   Scenario: Order handling sets no price and decides no refund
     Given a change to a subscription is asked for
@@ -105,11 +109,11 @@ Feature: Subscription order handling
 
   Scenario: The subscription is ended when the customer is off-boarded
     Given a customer is being off-boarded
-    When Customer success & accounts carries out the off-boarding
+    When the off-boarding is carried out in Customer success & accounts
     Then the customer's subscription is ended
 
   Scenario: A subscription stopped for non-payment is recorded as ended, not ended here
-    Given Revenue collection & billing operations has stopped a subscription for non-payment
+    Given a subscription has been stopped for non-payment in Revenue collection & billing operations
     And central billing has ended it after the set period and sent "The end of a long-stopped subscription" to Customer success & accounts
     When the off-boarding carries billing's end date to order handling
     Then order handling records the end on billing's end date

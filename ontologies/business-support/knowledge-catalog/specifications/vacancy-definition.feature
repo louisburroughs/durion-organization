@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/vacancy-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/vacancy-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation", "Membership & hiring");

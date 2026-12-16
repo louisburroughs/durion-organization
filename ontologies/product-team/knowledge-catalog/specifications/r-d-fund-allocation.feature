@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/r-d-fund-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/profit-participation-steward
 # capability: pt:capability/r-d-fund-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/profit-share-allocation; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
-# Roles are candidates from the graph. No amounts or percentages are stated because none is recorded.
+# Roles are from the graph, accepted in approval round 4a. No amounts or percentages are stated because none is recorded.
 # Not specified because undecided: carry-over of unspent R&D funds; a commitment larger than the R&D portion.
 # Decided 7 December 2026 (steward survey, Product Evolution 6 and Management 7): agreeing the split by consensus commits
 #          the fund; trials come from the operating budget until a profit share exists; a commitment is reopened only by consensus.

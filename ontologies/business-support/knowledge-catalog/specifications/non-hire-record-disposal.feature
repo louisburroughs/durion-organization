@@ -1,11 +1,13 @@
 # id: bss:catalog/specification/non-hire-record-disposal
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/candidate-screener
 # capability: bss:capability/non-hire-record-disposal
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # The retention period is The Board's policy answer P-18 (third open register, 10 December 2026; draft): 2 years from the end of the hiring.
 # When retention starts follows bss3-027 (third open register): on the team's hiring-ended event, whatever its reason.
-# sources: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-027, P-18)
+# sources: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-027, P-18); ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2); ontologies/business-support/domain-models/domain-map.md (Decisions from review: how far legal holds and the retention schedule reach)
 Feature: Non-hire record disposal
   The records of candidates who were not hired are kept for the period the
   retention schedule sets and then disposed of in an evidenced way.

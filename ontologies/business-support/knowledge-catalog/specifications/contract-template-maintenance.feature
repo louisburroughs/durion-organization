@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/contract-template-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/contract-template-maintenance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Contract support; Decisions from review,
 #          legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (sections 1 and 3),
@@ -12,7 +14,6 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: whether a new template follows when none fits; the outside service cannot deliver; the
 # Contract counsel does not accept a change; a team uses a template with no contract drafting; where templates
 # are published; what a change means for signed contracts. See Open questions in

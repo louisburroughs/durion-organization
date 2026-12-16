@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/security-awareness-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-risk-architect
 # capability: bss:capability/security-awareness-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Security policy & risk),
 #          ontologies/business-support/domain-models/context-map.md (section 2, Data Management &
 #          Security to other domains and to Product Teams),
@@ -23,6 +26,7 @@ Feature: Security awareness guidance
     Then the joiner receives an explanation drawn from the published policy and approved awareness material
     And the explanation names the policy it explains
 
+  @proposed
   Scenario: Awareness material is used only once the Security risk architect has approved it
     Given new awareness material has been drafted
     And the Security risk architect has not approved it
@@ -37,6 +41,7 @@ Feature: Security awareness guidance
     And no security policy is changed or waived
     And no access is granted
 
+  @proposed
   Scenario: A question no published policy covers is not answered with an invented rule
     Given no published security policy covers the new joiner's question
     When the joiner asks the question

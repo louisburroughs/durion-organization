@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/technical-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/technical-risk-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Architecture decision practice (ADRs); scope
 #          decisions "Architecture & platform services" and "Security, identity & compliance"),
 #          ontologies/technical/domain-models/context-map.md (Management Team, "technical risk"),
@@ -26,6 +29,7 @@ Feature: Technical risk reporting
     Then the technical risk is reported to the Management Team, in Enterprise risk
     And the Enterprise risk officer can take the technical risk into the enterprise risk register
 
+  @proposed
   Scenario: A drafted report reports nothing until the Reference architect has approved it
     Given a technical risk report has been drafted
     When the Reference architect has not approved the report

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/product-continuity-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/continuity-steward
 # capability: pt:capability/product-continuity-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
 #        pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/team-keeps-its-own-tmlu-records,
 #        mgmt:catalog/invariant/only-management-ends-employment
@@ -20,7 +22,7 @@
 # Not specified because undecided: what a continuity plan must hold and how often the periodic review takes place; what
 #          may be recorded of a member's intentions and circumstances; who plans when most members have left.
 # A review the members cannot agree leaves the earlier plan standing and follows the team's consensus-failure route
-#          (Strategy & Governance 6 and 7; open register 2, confirmation 16); that route is specified with Consensus
+#          (Product Evolution 1; third open register, escalation path E-0 to E-3, open-register-3/REVISIT.md, 10 December 2026, and K-03, superseding Strategy & Governance 6 and 7 and open register 2, confirmation 16); that route is specified with Consensus
 #          decisions & escalation, not here.
 Feature: Product continuity planning
   Planning how a successful product stays supported as the team and its members change.
@@ -36,7 +38,7 @@ Feature: Product continuity planning
     Given the Continuity steward has proposed a continuity plan for the product
     And the members have not agreed it
     When the plan is relied on
-    Then no continuity plan stands
+    Then the proposed continuity plan does not stand
     And an earlier agreed plan stays as it was
 
   Scenario: The plan decides nothing that is reserved to the Management Team

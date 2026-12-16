@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/product-ontology-guideline-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-methodologist
 # capability: tech:capability/product-ontology-guideline-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines, trigger and stage 2),
 #          ontologies/technical/domain-models/domain-map.md (purpose; Decisions from review on standards),

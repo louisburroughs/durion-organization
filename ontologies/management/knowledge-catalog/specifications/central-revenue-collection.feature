@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/central-revenue-collection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/central-revenue-collection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations),
 #          ontologies/management/domain-models/context-map.md (Revenue collection & billing operations to
 #          Accounting & financial reporting, "Revenue by team"; to Capital planning, "Cash receipts"),

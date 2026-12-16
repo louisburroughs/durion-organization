@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/member-selection-and-hiring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/member-selection-and-hiring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-selects-its-own-members, pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md ("What the team decides, and what is reserved"; Management domain, "Membership & hiring");
 #          ontologies/business-support/domain-models/domain-map.md ("Candidate screening support");
@@ -9,8 +11,9 @@
 # Not specified because undecided: the content of corporate personnel and budget procedures (they bind at intake only
 #          once published as conditions; steward survey, Management 2); what AI may do in comparing candidates. (Decided 4 December 2026: the Management Team makes the offer, in
 #          Talent acquisition, and may decline a selected hire only where a published condition of employment is not met.)
-#          Also undecided: how facilitation and escalation work, what happens if the team still cannot reach consensus
-#          after the matter has returned to it, and whether the team may keep looking instead.
+#          Decided (CONFIRMATIONS-3.md, K-01 and K-04; open-register-3 bss3-027): a Coaching & Advice member outside
+#          the debate facilitates; without consensus after the matter has returned, nobody is handed over and the
+#          team may withdraw the need; the team may give the hiring up with nobody selected.
 # Decided 5 December 2026 (ontologies/management/domain-models/domain-map.md, Decisions from review): the need is not
 #          agreed by a consensus decision of its own; the only consensus before selection is the one to open the vacancy.
 #          No budget confirmation is a condition of the selection or of the hand-over (the budget check is the team's own).

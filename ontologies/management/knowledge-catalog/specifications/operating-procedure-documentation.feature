@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/operating-procedure-documentation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/operating-procedure-documentation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description and mode reason; candidate),
 #          ontologies/management/domain-models/journey-map.md (Revising an operating rule),
 #          mgmt:rag/organizational-operating-model (Management ontology and corporate constitution),
@@ -25,6 +28,7 @@ Feature: Operating procedure documentation
     Then it is passed to the capability that sets the rule, which drafts the change
     And nothing is drafted or published here on the need alone
 
+  @proposed
   Scenario: A decided rule is documented with a named owner and published
     Given an operating rule has been decided
     And the rule has a named owner
@@ -33,6 +37,7 @@ Feature: Operating procedure documentation
     Then the rule is in the organization ontology's knowledge catalog with its named owner
     And the rule is published
 
+  @proposed
   Scenario: Text the named owner has not approved is not authoritative
     Given the text of an operating rule has been written
     And the named owner has not approved the text

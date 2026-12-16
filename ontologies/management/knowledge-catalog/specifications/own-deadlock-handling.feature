@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/own-deadlock-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-consensus-facilitator
 # capability: mgmt:capability/own-deadlock-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, relations and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Consensus decisions & escalation; Decisions from review:
 #          "How are the Management Team's own deadlocks resolved?"; 5 December 2026, "When a hiring decision has gone
@@ -18,7 +21,9 @@
 # referred, with no weight test (third open register P-28, 10 December 2026); which matter falls under which subject
 # (open register mgmt-085); still no consensus after direction goes to the board of directors (D-02, C-02, C-32; kept by E-1); a hiring decision
 # still without consensus after the board's direction stays with the team (fifth open register mgmt5-021); opening a vacancy
-# and the hiring decision are separate decisions (L-29), and on opening a vacancy the answer binds (L-29a).
+# and the hiring decision are separate decisions (L-29), and on opening a vacancy the answer binds (L-29a); the CEO's
+# or the CTO's answer depends on the subject (B1, The Board, round 5c, 15 December 2026); another team's escalated
+# matter the Management Team cannot agree on goes straight to the board of directors (mgmt5-022, K-03).
 # Not covered, because undecided: a deadlock on the team's own matter that the decider is party to.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
@@ -58,6 +63,7 @@ Feature: Own-deadlock handling
       | strategy and product direction | CEO       |
       | technical matters              | CTO       |
 
+  # The subject rule (B1, The Board, round 5c, 15 December 2026; Team Management 2, mgmt-085, L-29a).
   Scenario Outline: On people and hiring, finance or sales the answer is direction to the team
     Given the deadlocked matter is one of <subject>
     And coaching by Business Support has not resolved it
@@ -66,10 +72,10 @@ Feature: Own-deadlock handling
     And the matter is settled only when the team itself reaches consensus
 
     Examples:
-      | subject           |
-      | people and hiring |
-      | finance           |
-      | sales             |
+      | subject                                         |
+      | people and hiring, other than opening a vacancy |
+      | finance                                         |
+      | sales                                           |
 
   Scenario Outline: The matter's subject follows the recorded classification
     Given the deadlocked matter is <matter>
@@ -94,6 +100,7 @@ Feature: Own-deadlock handling
     And no tie-breaker inside the team settles it
     And the matter is settled only when the team itself reaches consensus
 
+  @proposed
   Scenario: Both executives disagree on a reserved matter
     Given the deadlocked matter is a reserved matter
     And the CEO and the CTO do not agree
@@ -127,15 +134,11 @@ Feature: Own-deadlock handling
     Given Governance is resolving another team's escalated deadlock by the Management Team's consensus
     And the Management Team cannot reach consensus on it
     When the Management Team consensus facilitator recognizes the deadlock
-    Then the Management Team's own-deadlock route applies to the Management Team's decision
+    Then the matter goes straight to the board of directors, with no CEO or CTO step
     And the escalating team is told that the matter has stalled
 
-  Scenario: A CEO or CTO who is party to an escalated matter steps aside
-    Given the Management Team's deadlock on an escalated matter goes to the CEO or the CTO
-    And one of the CEO and the CTO is party to the matter
-    When the matter is referred
-    Then that executive steps aside
-    And the other answers it
+  # Retired (approval round 5c, B2, The Board, 15 December 2026): the scenario in which a CEO or CTO who is party to an
+  # escalated matter steps aside; mgmt5-022 and K-03 leave no CEO or CTO step on a team's escalated matter.
 
   # Decided 10 December 2026 (The Board, third open register P-28, mgmt3-072): no weight test.
   Scenario: Every matter coaching has not resolved may be referred

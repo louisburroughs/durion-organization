@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/product-results-explanation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/product-economics-analyst
 # capability: bss:capability/product-results-explanation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (row "team P&L explained, profit participation"; Financial Advisory -> Product Teams),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/profit-rule-or-limit-change-impact, stage 3),
@@ -9,12 +11,14 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-035)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055, bss-069, bss-080),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-035, P-31)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
-#        bss:catalog/policy/financial-advice-is-advisory
-# Written for bss:journey/profit-rule-or-limit-change-impact, stage 3. Roles named here are candidates from the knowledge graph.
-# Scenarios cover only what recorded sources settle. No scenario is written for: a limit with no value, or a change
+#        bss:catalog/policy/financial-advice-is-advisory,
+#        pt:catalog/policy/team-allocates-its-own-profit-participation
+# Written for bss:journey/profit-rule-or-limit-change-impact, stage 3. Roles named here are accepted roles (approval round 4a).
+# Scenarios cover only what recorded sources settle. No scenario is written for: a limit not yet published in the service catalog, or a change
 # to the outside-buying or signature limit; see the capability entry's open questions.
 Feature: Product results explanation
   Walks a team through its numbers, explaining what drove the period's results
@@ -23,7 +27,7 @@ Feature: Product results explanation
   Scenario: A team is walked through its numbers
     Given a product-level P&L view has been built for a Product Team's product
     And the team's profit participation has been calculated under the profit participation rules in force
-    And Accounting & financial reporting has confirmed the calculated profit participation against the books
+    And the calculated profit participation has been confirmed against the books in Accounting & financial reporting
     When the team's numbers are explained to it
     Then the team is shown what drove the period's results
     And the team is shown how its profit participation was derived from them

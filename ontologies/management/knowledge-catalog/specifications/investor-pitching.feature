@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/investor-pitching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/investor-pitching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (New investor relations),
 #          ontologies/management/domain-models/context-map.md (Capital planning to New investor relations,
 #          "Funding needs"; the disclosure gate; Prospective investors),
@@ -34,6 +37,7 @@ Feature: Investor pitching
     Then the material is not presented
     And internal plans and the portfolio model are not exposed
 
+  @proposed
   Scenario: A person presents the case and answers the prospective investor
     Given material for the case has been prepared with the help of AI
     When the case is presented to a prospective investor

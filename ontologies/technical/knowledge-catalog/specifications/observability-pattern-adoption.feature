@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/observability-pattern-adoption
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/observability-tooling-engineer
 # capability: tech:capability/observability-pattern-adoption
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
 #          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
@@ -16,12 +19,14 @@
 # fourth open register, tech4-061 (last scenario).
 Feature: Observability pattern adoption
 
+  @proposed
   Scenario: An observability practice is offered only once the Observability tooling engineer has approved it
     Given a reference architecture has an observability pattern from Reference architectures & patterns
     And an observability practice has been drafted from the pattern
     When the Observability tooling engineer approves the practice
     Then the practice is offered to every Product Team's SRE
 
+  @proposed
   Scenario: A drafted practice that is not approved, or is declined, is offered to no team
     Given an observability practice has been drafted from an observability pattern
     When the Observability tooling engineer has not approved it, or declines it

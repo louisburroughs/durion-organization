@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/service-level-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-catalog-owner
 # capability: bss:capability/service-level-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Scope decisions, Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; section 2,
 #          Service Management to Product Teams; section 4, Product Teams and Management Team),
@@ -18,7 +21,7 @@
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # Limited to the journey bss:journey/method-library-review, stage 4, except the scenario on Technical Team
-# drafts, which carries Shared Operations 10, and the last three, which carry Q-111 (any service).
+# drafts, which carries Shared Operations 10, and the last four, which carry Q-111 (any service) and bss3-046.
 # Not covered, because undecided: what a service level promises and its values; what a retired method does to
 # the offer's service level during its notice period; how teams are told of a change; whether the capacity
 # planned in stage 3 binds the level; who sets a Technical Team service's level after the Technical Team drafts
@@ -40,8 +43,9 @@ Feature: Service level definition
     And a service level proposal for that service does not match the service agreement
     When the service levels of the offer are published
     Then the service level proposal is not published
-    And changing the service agreement is left to Shared services management in the Management Team
+    And changing the service agreement sits in Shared services management in the Management Team
 
+  @proposed
   Scenario: AI analysis informs a service level and a person sets it
     Given a service level proposal has been prepared with AI analysis of past performance and demand
     When the service level is to be published
@@ -75,6 +79,7 @@ Feature: Service level definition
     Then the Technical Team drafts them as a party to the service agreement
     And they are published in the same service catalog as Business Support's service levels
 
+  @proposed
   Scenario: Any service's level may be published provisional before its service agreement is in force
     Given a Business Support service, or a Technical Team service whose level the Technical Team has drafted, is listed in the service catalog
     And no service agreement is in force yet for that service
@@ -92,7 +97,7 @@ Feature: Service level definition
   Scenario: A first service agreement coming into force reaches the service level without anyone acting by hand
     Given a service level is published marked provisional
     And no service agreement has been in force for that service before
-    When Shared services management records the first service agreement for that service
+    When the first service agreement for that service is recorded in Shared services management
     Then the notice that the agreement is in force reaches the service level proposal
     And a service level is proposed against that agreement
     And the Service catalog owner marks the level agreed once it is in step with the agreement

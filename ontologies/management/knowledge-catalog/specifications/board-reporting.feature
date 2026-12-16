@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/board-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/board-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Team budget & profit-share allocation;
 #          Decisions from review on the board and the outside auditor),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance; External parties),
@@ -28,6 +31,7 @@ Feature: Board reporting
     And the board has received the risk appetite reporting
     And the board has received the audit and control findings
 
+  @proposed
   Scenario: A board pack is not passed to the board until a role holder has approved it
     Given a board pack has been assembled from the measures and findings
     And the Corporate secretary has not approved it
@@ -78,10 +82,10 @@ Feature: Board reporting
     Then nothing is sent to the board as a shared emergency decision
 
   Scenario: The result of an outside fraud investigation reaches the board
-    Given Compliance has told Governance that an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting is open
+    Given Governance has been told from Compliance that an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting is open
     When the investigation closes
     Then the established loss and the control failures found go to the board in the board pack
-    And Governance neither investigates nor decides any outcome on them
+    And nothing is investigated and no outcome is decided on them in Governance
 
   Scenario: The review of an emergency's binding decisions reaches the board
     Given an emergency has been closed and Enterprise risk has reviewed its binding decisions
@@ -94,7 +98,7 @@ Feature: Board reporting
     Given a founder in the CEO or CTO role is leaving
     And the Management Team has stated the need, described the role, and screened and proposed candidates, giving its view by consensus
     When the matter is put to the board through Board reporting
-    Then the board chooses and appoints the successor, and Governance records the appointment
+    Then the board chooses and appoints the successor, and the appointment is recorded in Governance
     And the appointee joins through the usual new-hire intake
     And the Management Team does not appoint
 
@@ -107,13 +111,13 @@ Feature: Board reporting
     And no other hire reaches new-hire intake through board reporting
 
   # open-register-3/REVISIT.md (E-0, E-3)
-  Scenario: A team's matter the Management Team could not agree is put to the board by Governance
+  Scenario: A team's matter the Management Team could not agree is put to the board through Governance
     Given a team escalated a matter and the Management Team could not reach consensus on it
     And the referral to the board has been made and recorded on the Management side
     When the next board pack is assembled
     Then the matter is put to the board for its answer
     And it is not refused as a matter outside the reserved set
-    And Governance adds nothing to the matter and decides nothing on it
+    And nothing is added to the matter or decided on it in Governance
 
   # open-register-3/REVISIT.md (E-0)
   Scenario: A matter a team sends to the board itself is not put

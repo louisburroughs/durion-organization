@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/management-member-complaint-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/management-member-complaint-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance row; Decisions from review on complaints
 #          about Management Team members), ontologies/management/domain-models/context-map.md (section 1; section 3),
 #          ontologies/management/domain-models/journey-map.md (Handling a complaint about a Management Team member;

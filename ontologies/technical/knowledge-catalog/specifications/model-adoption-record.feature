@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/model-adoption-record
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/model-adoption-record
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
 #          "Who governs shared semantic models?" and "How many registers does the Technical Team keep ...?"),
 #          ontologies/technical/domain-models/journey-map.md (Reusing a shared semantic model, stages 3 to 5 and outcome;
@@ -20,6 +23,7 @@
 # See Open questions in capabilities/model-adoption-record.md.
 Feature: Model adoption record
 
+  @proposed
   Scenario: An approved adoption is recorded with the adopting team and the version
     Given a Product Team's Domain modeler has approved the adoption of a registered model in the team's shared model registration
     And the team has recorded its dependency on the model in its own product

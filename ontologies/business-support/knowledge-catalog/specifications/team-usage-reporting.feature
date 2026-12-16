@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/team-usage-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-demand-analyst
 # capability: bss:capability/team-usage-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 3; rows
 #          "service usage" and "usage reports"),
@@ -76,7 +78,7 @@ Feature: Team usage reporting
     And that use is counted only in one Business Support-wide total of confidential-service use
 
   Scenario: Whether a team has fewer than 5 members comes from its own Membership & hiring as yes or no
-    Given a team's own Membership & hiring has given its member count at the end of the reporting period, as a number only with no names
+    Given a team's member count at the end of the reporting period has been given from its own Membership & hiring, as a number only with no names
     And the count was given by that team's membership role
     When the team's usage report is issued
     Then the report takes only whether the team has fewer than 5 members

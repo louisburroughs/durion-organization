@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-process-improvement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/team-process-improvement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Project management; Decisions from review,
 #          "Who measures and improves the company's own processes", "Who organizes the kaizen and gemba walks",
 #          "How are the Management Team's own deadlocks resolved?"), ontologies/management/knowledge-graph/graph.yaml
@@ -9,8 +11,7 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (bss:journey/kaizen-gemba-walk)
 # rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/common-consensus-decision-making
 # Not covered, because undecided: what the team's processes are measured by and how often; whether a measure may
-# show a member's work; whether a CEO's or CTO's outcome on a deadlocked process change is carried out as it stands;
-# whether every adopted change is offered for a walk.
+# show a member's work.
 Feature: Team process improvement
 
   Scenario: A process change the Management Team adopts by consensus is carried out

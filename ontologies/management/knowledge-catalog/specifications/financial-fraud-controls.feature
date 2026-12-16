@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/financial-fraud-controls
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/financial-fraud-controls
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Compliance;
 #          Decisions from review, "Who owns employee expenses, company cards and financial fraud?"),
 #          ontologies/management/domain-models/context-map.md (Compliance to Accounting & financial
@@ -16,7 +19,7 @@
 Feature: Financial fraud controls
 
   Scenario: The controls are operated under Compliance's fraud-prevention strategy
-    Given Compliance has set the fraud-prevention strategy
+    Given the fraud-prevention strategy has been set in Compliance
     When the fraud controls are operated in Accounting & financial reporting
     Then the controls operated are those the strategy calls for
     And the strategy itself is not set or changed by operating the controls
@@ -26,6 +29,7 @@ Feature: Financial fraud controls
     When a payment, an expense claim, card spend, a billing item or an entry in the books arises
     Then the transaction is checked by the controls for its area
 
+  @proposed
   Scenario: An anomaly is flagged and reviewed by the accountable role holder afterwards
     Given the fraud controls are in operation
     When a control finds an anomaly in a transaction
@@ -64,4 +68,4 @@ Feature: Financial fraud controls
     Given a finding implicates someone in Accounting & financial reporting
     When it is passed to Compliance
     Then it is handed over by name
-    And Compliance has it investigated by an outside investigator
+    And the Compliance officer instructs an outside investigator

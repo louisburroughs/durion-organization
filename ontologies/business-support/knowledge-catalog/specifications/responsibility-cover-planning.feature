@@ -1,20 +1,24 @@
 # id: bss:catalog/specification/responsibility-cover-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-tmlu-record-keeper
 # capability: bss:capability/responsibility-cover-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from
 #          review, key-person dependency and long absence), ontologies/management/domain-models/journey-map.md
 #          (long-absence, stage 3), ontologies/business-support/domain-models/journey-map.md
 #          (long-absence-cover; key-person-cover-planning), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode reason and relations of the capability), mgmt:catalog/contract/leave-administration;
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
-# rules: none in the Business Support catalog; the decisions are cited in capabilities/responsibility-cover-planning.md
+# rules: mgmt:catalog/invariant/only-management-ends-employment; the decisions are cited in capabilities/responsibility-cover-planning.md
 # Decided 7 December 2026 (steward survey, Team Management 9): when no present member can cover, the team makes its
 #          budget check and then decides by consensus between a staffing need and outside help.
 # Not covered, because undecided: what counts as a long absence; what the team is told of an absence;
 # the split with Member departure handover; how cover ends on return.
 Feature: Responsibility cover planning
 
+  @proposed
   Scenario: A responsibility only one member can carry gets a second member able to cover it
     Given a responsibility of the Business Support Team can be carried by one member only
     And another member agrees to cover it
@@ -22,6 +26,7 @@ Feature: Responsibility cover planning
     Then the cover arrangement is recorded for that responsibility
     And the Business Support work coordinator can see that the work no longer depends on a single member
 
+  @proposed
   Scenario: No cover arrangement is recorded without the covering member's agreement
     Given a cover arrangement has been proposed for a responsibility only one member can carry
     And the member who would cover has not agreed
@@ -37,6 +42,7 @@ Feature: Responsibility cover planning
     And the leave is administered in Payroll & benefits, not by the Business Support Team
     And the reason for the absence is not held by the Business Support Team
 
+  @proposed
   Scenario: A dependency left without cover stays visible and ends no employment
     Given a responsibility only one member can carry for which no cover arrangement is recorded
     When the Business Support TMLU record keeper approves recording it as having no cover

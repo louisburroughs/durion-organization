@@ -1,14 +1,17 @@
 # id: tech:catalog/specification/advancement-criteria-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/talent-pathway-steward
 # capability: tech:capability/advancement-criteria-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, mode and roles;
-#          tech:journey/advancement-criteria-setting, a candidate journey),
+#          tech:journey/advancement-criteria-setting, accepted in approval round 4b),
 #          ontologies/technical/domain-models/domain-map.md (Advancement & transfer pathways; Decisions from review, "Who decides a transfer?"),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1 and 2)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay,
 #        pt:catalog/invariant/consensus-not-voting
-# The order "team agreement, then publication" rests on the candidate journey (stages 4 and 5). Who agrees the
+# The order "team agreement, then publication" rests on the journey (stages 4 and 5) and the entry's Exceptions. Who agrees the
 # criteria, the invitation of views and the read of the role and pay framework rest on the steward survey decisions.
 # Open register (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, tech-059 and tech-063):
 # a draft that does not match the published role and pay framework is not published; the agreed criteria are
@@ -71,6 +74,7 @@ Feature: Advancement criteria definition
     Then the draft is not published
     And the criteria stand as they were last published, or no criteria are published
 
+  @proposed
   Scenario: A draft prepared with AI is not the criteria
     Given an AI agent has helped draft criteria or checked them for consistency with the skills framework
     When nobody answerable for them has agreed the draft

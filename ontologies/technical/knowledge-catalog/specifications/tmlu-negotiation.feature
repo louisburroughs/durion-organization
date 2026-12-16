@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/tmlu-negotiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/tmlu-steward
 # capability: tech:capability/tmlu-negotiation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode, mode reason and relations of the capability),
@@ -10,7 +13,8 @@
 #          (TMLU facilitation), ontologies/technical/domain-models/decisions-steward-survey.md
 #          (Team Management 1, 3, 9 and 10; Talent Development 7, 9 and other 12),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017),
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), CONFIRMATIONS-3.md (K-03, K-05)
 # See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's Team Member Letter of Understanding with the team.
@@ -42,6 +46,7 @@ Feature: TMLU negotiation
     And the negotiated commitments are held in the Technical Team's own TMLU records
     And Business Support holds no TMLU record
 
+  @proposed
   Scenario: No AI agent takes part in a negotiation
     Given a member's TMLU is being negotiated
     When a commitment is proposed, negotiated or accepted
@@ -72,7 +77,7 @@ Feature: TMLU negotiation
     And the team's consensus does not settle the dispute
     When the dispute is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
-    And the Management Team's decision binds the team
+    And the Management Team's decision binds the team only on a decision that belongs to it, and cannot stand in for the member's own agreement: the TMLU is not agreed until the member agrees (The Board, K-05)
     And the team sends nothing to the board of directors itself
     And no negotiated commitments stand as the member's TMLU meanwhile; a current TMLU stands
 

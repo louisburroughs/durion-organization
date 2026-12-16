@@ -1,21 +1,24 @@
 # id: tech:catalog/specification/technology-transfer-experiments
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/portability-method-steward
 # capability: tech:capability/technology-transfer-experiments
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
 #          Tools-development sandboxes; scope decision "Production operations"; Decisions from review),
 #          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
 #          cross-team change, stage 3; Developing a technology migration method, stage 3),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8 and 9)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (points 1 and 2);
-#        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3)
-# The second scenario rests on the graph's candidate mode (AI-led and human-approved) and its reason, not
-# on a recorded decision.
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8 and 9),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-034; P-21, C-05)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (points 1 and 2);
+#        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3)
+# The second scenario rests on the graph's candidate mode (AI-led and human-approved) and its reason, not
+# on a recorded decision.
 # Not covered, because undecided: which role runs the ontology check (a role question);
 # which application a trial transfers. See Open questions in
 # capabilities/technology-transfer-experiments.md.
@@ -28,12 +31,14 @@ Feature: Technology transfer experiments
     When a trial transfer of the method is carried out
     Then the trial runs in that sandbox and in no production system, product environment or Product Team sandbox
 
+  @proposed
   Scenario: A trial result is not a judgement until the Portability method steward has judged it
     Given an AI agent has carried out a trial transfer in a tools-development sandbox
     When the Portability method steward has not judged the trial result
     Then the trial is not recorded as judged
     And the method is not shown as tried
 
+  @proposed
   Scenario: A judged trial is recorded with the method it tried
     Given the Portability method steward has judged a trial result
     When the judgement is recorded
@@ -80,5 +85,5 @@ Feature: Technology transfer experiments
 
   Scenario: A copy of a product's own application is tried only on the conditions The Board set
     Given a copy of a Product Team's own application is to be used in a trial transfer
-    When the copy holds a database copy, backup or log from a running environment, a secret, key or production address, or unmasked personal data, or the owning Product Team has not agreed
+    When the copy holds a database copy, backup or log from a running environment, a secret, key or production address, or customer or personal data, or the owning Product Team has not agreed
     Then the copy is not placed in the sandbox for the trial

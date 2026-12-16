@@ -1,14 +1,17 @@
 # id: mgmt:catalog/specification/employment-eligibility-verification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/employment-eligibility-verification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 5)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090, mgmt-092, mgmt-094, mgmt-095)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law requires (US federal and state
-# first, then Canada); how, when and by whom the verification is done; a verification that cannot be
-# completed; the record and its retention.
+# first, then Canada); how and by whom the verification is done; a verification that cannot be
+# completed; how long the record is kept and who may see it.
 # The right to work is an example in the decision, not yet a published condition.
 # See Open questions in capabilities/employment-eligibility-verification.md.
 Feature: Employment eligibility verification

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/strategic-partnership-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/strategic-partnership-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review on running a strategic
 #          partner and licensing IP, and on trade compliance), ontologies/management/domain-models/context-map.md
 #          (strategic partners; disclosure gate), mgmt:journey/strategic-partnership-planning,
@@ -11,9 +13,8 @@
 # Decided in Strategy & Governance 1 and 2 and Talent Development 11 (decisions-steward-survey.md files): the Management
 # Team decides by consensus; a partner reaches Strategy through the domain that owns the relationship; nothing is
 # shared with a research partner before Management agreement and a research agreement.
-# Not covered, because undecided: whether a research partnership counts as a strategic partnership; what follows a
+# Not covered, because undecided: what follows a
 # block in screening; a partner who withdraws.
-# The second scenario rests on the capability's candidate mode (AI-assisted).
 # See Open questions in capabilities/strategic-partnership-planning.md.
 Feature: Strategic partnership planning
 

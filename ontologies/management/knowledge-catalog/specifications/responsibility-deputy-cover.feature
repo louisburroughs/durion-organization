@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/responsibility-deputy-cover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/responsibility-deputy-cover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations; a proposal),
 #          ontologies/management/domain-models/journey-map.md (long-absence stage 3; mgmt-member-long-absence-cover stage 2;
 #          mgmt-sudden-unavailability-cover stage 1 and outcome; mgmt-responsibility-coverage-cycle stage 3 and outcome),

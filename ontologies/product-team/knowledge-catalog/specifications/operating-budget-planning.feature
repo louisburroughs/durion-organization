@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/operating-budget-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-finance-steward
 # capability: pt:capability/operating-budget-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026); mgmt:catalog/specification/common-operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5); ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2); ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No amounts, periods or thresholds are stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 5 to 9 and 11): draft from the forecast, then Business Support's advice and
 #          limit guidance on the draft, then the team's consensus; the agreed budget goes to the books; extra funding is a
 #          separate request to Product portfolio management; an item above a limit may be planned, the Management Team decides it.
@@ -142,4 +144,4 @@ Feature: Operating budget planning
     And the budget is not settled by a majority vote or a tie-breaker
     And the Product Team may ask the Business Support Team to facilitate
     And an issue that stays unresolved is sent by the Consensus facilitator to the Management Team for a decision
-    And the Management Team's decision binds the team
+    And the Management Team's decision binds the team once the team and facilitation have both failed

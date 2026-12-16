@@ -1,20 +1,27 @@
 # id: pt:catalog/specification/renewal-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/renewal-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Customer success & accounts),
 #          ontologies/product-team/domain-models/context-map.md (renewal & expansion signals; Customers, renewals, reviews),
 #          ontologies/product-team/domain-models/journey-map.md (Renewing a customer; Amending a customer contract
 #          for renewal or expansion), pt:catalog/contract/customer-terms-negotiation (guarantee 3)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
-#        pt:catalog/policy/team-keeps-its-customer-contract-register
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+#        pt:catalog/policy/team-keeps-its-customer-contract-register,
+#        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
+#        pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14);
+#            ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
 # Not covered, because undecided: how far ahead a renewal approaches and what notice the customer is owed;
 # a subscription that renews under the plan's rules with no conversation; a non-renewal the team wants;
 # a customer who changes its mind after the outcome is recorded. See Open questions in
 # capabilities/renewal-management.md.
 Feature: Renewal management
 
+  @proposed
   Scenario: The renewal conversation is held by a person and its outcome is recorded
     Given a customer's subscription approaches its renewal
     And the renewal has been prepared from the account's health and the terms in the customer contract register
@@ -44,5 +51,5 @@ Feature: Renewal management
     And an existing customer's subscription has not yet reached its renewal
     When the customer's renewal approaches
     Then the customer keeps its current terms until renewal
-    And Customer success & accounts tells the customer of the change and moves it to the new terms at renewal
-    And Pricing & subscriptions makes the subscription change
+    And the customer is told of the change, and moved to the new terms at renewal, in Customer success & accounts
+    And the subscription change is made in Pricing & subscriptions

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/practical-experimentation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/technology-researcher
 # capability: tech:capability/practical-experimentation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Technology research & experiments; purpose
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision
 #          "Production operations"),
@@ -10,7 +13,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation
 #          tool, stage 3; Scouting a new technology into an experiment, outcome; Investigating an innovation
 #          a Product Team discovered, outcome),
-#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8: the fifth scenario)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The second scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a
@@ -31,6 +35,7 @@ Feature: Practical experimentation
     Then the experiment runs in the tools-development sandbox
     And nothing of the experiment runs in production
 
+  @proposed
   Scenario: A person decides what an experiment proves and confirms what it found
     Given an AI agent has built and run much of an experiment
     When the Technology researcher has not stated what the experiment is to prove, or has not confirmed the findings

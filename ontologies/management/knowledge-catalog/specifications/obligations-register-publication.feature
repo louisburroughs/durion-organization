@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/obligations-register-publication
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/obligations-register-publication
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance; Compliance),
 #          ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains;
 #          section 3, External legal counsel and Compliance; Business Support Team and Compliance),
@@ -10,7 +13,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 3),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049)
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-049),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-015, mgmt5-016),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: what happens when outside counsel cannot say whether an obligation binds;
 # obligations of US states and Canadian provinces (the places are not listed); when a published version
@@ -45,6 +50,7 @@ Feature: Obligations register publication
     Then the change is published as a new version of the register
     And the earlier version can still be told apart from the new one
 
+  @proposed
   Scenario: Nothing is published without approval
     Given a version of the obligations register has been drafted
     And the Compliance officer has not approved it
@@ -67,21 +73,21 @@ Feature: Obligations register publication
 
   Scenario: The register is the single source and is read directly
     Given Regulatory & compliance advisory has learned of a change in the law
-    When it passes the change to Compliance
-    Then Compliance updates the obligations register
+    When the change is passed to Compliance
+    Then the obligations register is updated
     And no Business Support view of the obligations stands beside the register
     And Privacy & data protection and People-practice training & materials read the published version directly
 
   Scenario: Compliance declares a legal change and Shared services management carries it to the teams
     Given an obligation in the published obligations register has changed and requires a change from the teams
-    When Compliance declares the change as mandatory and fixes its date
-    Then Shared services management publishes the change to the teams
-    And Shared services management tracks progress and takes requests for a later date
-    And Compliance does not track delivery
+    When the Compliance officer declares the change as mandatory and fixes its date
+    Then the change is published to the teams from Shared services management
+    And progress is tracked and requests for a later date are taken there
+    And delivery is not tracked in Compliance
 
   Scenario: A condition of employment required by law is held once, in the register
     Given a condition of employment is required by law
-    When Talent acquisition publishes the condition
+    When the condition is published in Talent acquisition
     Then the published condition cites its entry in the obligations register
     And the legal text is not restated outside the register
     And a condition Durion sets itself is published in Talent acquisition alone

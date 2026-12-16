@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/vendor-data-recovery
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/vendor-data-recovery
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; pt:catalog/contract/team-vendor-management; ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046, bss-037)
-# Roles are candidates. The approving role is a Proposal (the Delivery engineer); who holds it is a role question.
+# Roles are from the graphs (accepted, approval round 4a). The approving role is a Proposal (the Delivery engineer); who holds it is a role question.
 # That the export and transfer are scripted and a role approves the result rests on the mode decided in the open register (pt-046): AI-led and human-approved, deterministic secondary.
 # Not specified because undecided: how long the vendor has to return data; what law applies to personal data in it.
 Feature: Vendor data recovery

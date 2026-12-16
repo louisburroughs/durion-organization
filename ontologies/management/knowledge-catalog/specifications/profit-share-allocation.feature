@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/profit-share-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-budget-steward
 # capability: mgmt:capability/profit-share-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management, Team budget & profit-share
 #          allocation; Payroll & benefits; Decisions from review, "Is the Management Team included in
 #          corporate profit sharing?", "What may the Management Team's profit share be used for?"),
@@ -56,11 +58,11 @@ Feature: Profit-share allocation
     Given the Management Team cannot reach consensus on its allocation after Business Support's coaching
     When the CEO or the CTO answers the escalation
     Then the answer is direction back to the team
-    And the allocation stands only once the team reaches consensus and the board approves
+    And the allocation stands only once the team reaches consensus and the board approves, or once the board of directors has answered the matter after the team still could not reach consensus
 
   Scenario: The team is told the effect of a profit-rule change before it applies
     Given a profit rule the Management Team's share is calculated under is to change
-    When Financial Advisory explains the effect to the team
+    When the effect is explained to the team in Financial Advisory
     Then the explanation comes before the effective date, on a modelled figure that states the date
 
   Scenario: No AI agent decides the allocation

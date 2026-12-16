@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/profit-share-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/team-budget-steward
 # capability: tech:capability/profit-share-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/profit-sharing-follows-team-membership,
 #        mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support,
 #        pt:catalog/invariant/consensus-not-voting
@@ -11,10 +14,13 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-share-bonus-payout, stage 2),
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-08, P-12),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-23)
 # Not specified because undecided: the basis for allocating among members; whether part of the share may go to
 # something other than the members; how a personal stake that
-# every member has is handled; whom the allocation covers when membership changed within the period; whether the
+# every member has is handled; whether a person who transferred or was in development for part of the period shares
+# beyond P-08's day count; whether the
 # allocation must add up to the calculated share.
 # Fourth open register, 11 December 2026 (tech4-044, mgmt4-009, C52): the allocation crosses to Payroll & benefits
 # on one route with its stated basis (team consensus, or the Management Team's binding decision, K-03, K-06).
@@ -63,6 +69,7 @@ Feature: Profit-share allocation
     Then the allocation is made from that calculated share
     And the team neither calculates the share nor changes the rules it was calculated under
 
+  @proposed
   Scenario: No AI agent settles how members share
     Given the team's calculated share is to be allocated among its members
     When an allocation is proposed, weighed or agreed

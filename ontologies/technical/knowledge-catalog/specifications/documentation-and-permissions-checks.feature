@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/documentation-and-permissions-checks
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/documentation-and-permissions-checks
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason, roles; candidate),
 #          ontologies/technical/domain-models/domain-map.md (CI/CD practices & pipeline tooling; Scope decisions
 #          "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical
@@ -14,13 +17,16 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-006)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/engineering-principles-delivery,
+#        tech:catalog/policy/engineering-principles-security
 # Not covered, because undecided: what "stale" means;
 # whether a check may be made mandatory in Product Team pipelines; whether a sandbox trial must come before a
 # release of the checks; whether findings reach Standards or the Technical Team.
 # See Open questions in capabilities/documentation-and-permissions-checks.md.
 Feature: Documentation and permissions checks
 
+  @proposed
   Scenario: An operation with missing documentation or no permission entry is rejected by the check the team runs
     Given a Product Team runs the documentation and permissions checks in its own pipeline
     And an operation in the team's OpenAPI document lacks documentation the confirmed standards check definition requires, or has no entry in the team's permissions file
@@ -49,6 +55,7 @@ Feature: Documentation and permissions checks
     Then no check is built from it
     And no check tests for more than a confirmed definition states
 
+  @proposed
   Scenario: An AI-drafted change to the check rules stands only once the Pipeline tooling engineer approves it
     Given a change to the rules of the documentation and permissions checks has been drafted with AI help
     When the Pipeline tooling engineer has not approved it

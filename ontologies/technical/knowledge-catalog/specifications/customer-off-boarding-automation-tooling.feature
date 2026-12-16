@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/customer-off-boarding-automation-tooling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/off-boarding-automation-engineer
 # capability: tech:capability/customer-off-boarding-automation-tooling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; scope decision
 #          "Production operations"; Decisions from review, "Who owns the end of a customer subscription
 #          (off-boarding)?" and "Which subdomains hold customer off-boarding in each team?"),
@@ -34,6 +37,7 @@ Feature: Customer off-boarding automation tooling
     Then the tools are not available to any Product Team
     And no customer's off-boarding rests on them
 
+  @proposed
   Scenario: No tools are built to a process Business Support has not supplied
     Given Contract support has not supplied the customer off-boarding process
     When off-boarding tools are asked for

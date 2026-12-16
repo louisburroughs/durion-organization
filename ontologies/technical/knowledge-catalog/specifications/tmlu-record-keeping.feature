@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/tmlu-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/tmlu-steward
 # capability: tech:capability/tmlu-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records; bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs;
 #          Decisions from review, "How far do legal holds and the retention schedule reach?"),
@@ -12,8 +14,10 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10;
 #          Talent Development 4 and other 12),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12),
-#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2 and 16)
-# Not specified because undecided: how long a TMLU record is kept; how a hold or a disposal is confirmed to
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2 and 16),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-24); P-44;
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+# Not specified because undecided: whether each revision restarts the retention period (P-24 sets 3 years, draft); how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
   Keeping the Technical Team's own TMLU records current and accessible to the team, and carrying out the

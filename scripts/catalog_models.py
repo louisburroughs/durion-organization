@@ -95,7 +95,7 @@ MODELS = {"glossary": Glossary, "errors": ErrorVocabulary, "capability": Capabil
 
 # Specification header --------------------------------------------------------------------------
 
-HEADER_KEYS = ("id", "status", "steward", "capability", "sources", "rules", "decisions")
+HEADER_KEYS = ("id", "status", "version", "steward", "capability", "sources", "rules", "decisions", "decision")
 
 
 class SpecificationHeader(Record):
@@ -108,6 +108,8 @@ class SpecificationHeader(Record):
     sources: StrictStr = None
     rules: StrictStr = None
     decisions: StrictStr = None
+    version: Version = None
+    decision: StrictStr = None
 
 
 def header_fields(text: str) -> dict:

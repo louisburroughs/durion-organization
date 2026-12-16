@@ -1,16 +1,19 @@
 # id: pt:catalog/specification/marketing-materials-production
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/marketing-materials-production
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its edges);
 #          ontologies/product-team/domain-models/domain-map.md (Marketing; authority table);
 #          ontologies/product-team/domain-models/journey-map.md ("Running a marketing campaign", stage 3;
 #          "Bringing marketing in line with a change of meaning", stages 2 and 3);
 #          pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning;
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Not specified because undecided: who checks material against advertising and marketing-consent rules before
-#          release; whether material passes the disclosure gate; how material
-#          in circulation is found after a change of meaning; whether material may name a person.
+# Not specified because undecided: how material in circulation is found after a change of meaning; whether
+#          material may name a person.
+# Settled: material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8); product
+#          marketing passes no disclosure gate (Marketing & Analytics Enablement 9).
 #          See Open questions in capabilities/marketing-materials-production.md.
 Feature: Marketing materials production
   Producing the team's own marketing content and collateral for the product.

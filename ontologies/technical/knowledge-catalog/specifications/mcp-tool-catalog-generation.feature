@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/mcp-tool-catalog-generation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mcp-generator-maintainer
 # capability: tech:capability/mcp-tool-catalog-generation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose rules; scope decision
 #          "Production operations"), ontologies/technical/domain-models/context-map.md (sections 1 and 4),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 20),
@@ -12,7 +14,7 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8 and 19)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what happens while no standard setting the permission-mapping rules is approved; the
-# rows for the register entry and the referral to Business Support. See Open questions in
+# row for the register entry. See Open questions in
 # capabilities/mcp-tool-catalog-generation.md.
 Feature: MCP tool catalog generation
 

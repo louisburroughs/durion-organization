@@ -1,10 +1,13 @@
 # id: bss:catalog/specification/analytics-data-use-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/analytics-methods-steward
 # capability: bss:capability/analytics-data-use-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
-# Roles named here are candidate roles from the graph; none is agreed.
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # No scenario names a US state or Canadian province whose law allows identifiable
 # customer data: which apply is open (entry, open question 1).
 Feature: Analytics data-use guidance
@@ -18,6 +21,7 @@ Feature: Analytics data-use guidance
     Then the team receives the guidance, the published requirements it rests on and why they apply
     And the team needs no approval to receive it
 
+  @proposed
   Scenario: New or privacy-sensitive guidance is not issued until it is approved
     Given new, revised or privacy-sensitive data-use guidance has been drafted
     And the analytics methods steward has not approved it
@@ -51,8 +55,9 @@ Feature: Analytics data-use guidance
     And it says identifiable customer data may be used only where the customer contract and the applicable state or provincial law allow, under Business Support's privacy policy
     And the guidance does not state which state or province applies when that is not recorded
 
+  @proposed
   Scenario: Guidance is revised after a published requirement changes
     Given approved data-use guidance rests on a published requirement
-    When Data Management & Security publishes a change to that requirement
+    When a change to that requirement is published in Data Management & Security
     Then the affected guidance is revised to match the changed requirement
     And the revised guidance is issued only once the analytics methods steward has approved it

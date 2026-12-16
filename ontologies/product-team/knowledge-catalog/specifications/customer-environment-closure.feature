@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/customer-environment-closure
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/customer-environment-closure
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
-# Roles are candidates from the Product Team graph. No times, periods or forms of return are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No times, periods or forms of return are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: what is returned, in what form and by when;
 #          a cancellation withdrawn after closure has begun.
@@ -24,6 +27,7 @@ Feature: Customer environment closure
     And the closure is confirmed to Customer success
 
   # Graph, mode reason: "deletion is irreversible and contract-bound, so a role approves each closure".
+  @proposed
   Scenario: Nothing is closed, returned or deleted until the Delivery engineer has approved the closure
     Given a closure has been prepared for a departing customer
     And the Delivery engineer has not approved it

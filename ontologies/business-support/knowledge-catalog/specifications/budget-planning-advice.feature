@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/budget-planning-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/pricing-and-budget-advisor
 # capability: bss:capability/budget-planning-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Service Management; scope decisions),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
@@ -10,9 +12,11 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-19)
-# rules: bss:catalog/policy/financial-advice-is-advisory, pt:catalog/invariant/consensus-not-voting
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-19),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 8)
+# rules: bss:catalog/policy/financial-advice-is-advisory, pt:catalog/invariant/consensus-not-voting,
+#        mgmt:catalog/policy/hiring-within-corporate-procedures
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle;
 # see the capability entry's open questions for the rest.
 Feature: Budget planning advice
   Helps a team draft and review its budget against its actual product results.

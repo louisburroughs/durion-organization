@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/escalation-to-management-team
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-consensus-steward
 # capability: bss:capability/escalation-to-management-team
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/common-consensus-decision-making (guarantee 8);
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management, Consensus decisions & escalation;
@@ -30,6 +33,7 @@ Feature: Escalation to Management Team
 
   Scenario: An issue the team cannot resolve by consensus is taken to the Management Team
     Given the Business Support Team has sought consensus on an issue and has not reached it
+    And consensus facilitation has been tried on it and consensus is still not reached
     And the team's members judge that consensus has failed
     When the Business Support consensus steward takes the issue to the Management Team
     Then the issue is with the Management Team for a decision
@@ -96,6 +100,7 @@ Feature: Escalation to Management Team
     Then it is referred to Enterprise risk as a possible emergency
     And it is not sent as a separate team risk report
 
+  @proposed
   Scenario: A drafted escalation record is not an escalation and holds no coaching content
     Given an AI agent has drafted the escalation record from the steps already taken
     And the team's members have not judged that consensus has failed

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/time-recording
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/time-recording
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review:
 #          time worked and leave),
@@ -38,6 +41,7 @@ Feature: Time recording
     Then the time record meets the rules published for that place
     And the pay benchmark is not used as the place where the person works
 
+  @proposed
   Scenario: No wage and hour rules are assumed for a place that has none published
     Given the employment record states where the employee works
     And no wage and hour rules are published for that place

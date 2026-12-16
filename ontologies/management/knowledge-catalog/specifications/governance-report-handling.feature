@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/governance-report-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employee-relations-investigator
 # capability: mgmt:capability/governance-report-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
 #          from review: who handles a complaint about a Management Team member; who decides the outcome;
@@ -51,6 +54,7 @@ Feature: Governance report handling
     Then they are for the C-level executives to decide the outcome
     And nothing about the individuals concerned leaves Human Resources except for that decision
 
+  @proposed
   Scenario: A person handles the report, with AI help only for the record
     Given a report about Governance is being handled
     When it is received, routed or passed on

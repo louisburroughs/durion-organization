@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/accounting-policy-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/accounting-policy-maintenance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (capability description and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Decisions
 #          from review, "Who runs the corporation's HR/payroll and finance systems?"),
@@ -20,6 +23,7 @@ Feature: Accounting policy maintenance
     Then the per-team books and the consolidated books follow that policy for the matter
     And the policy is documented where those who keep and read the books can find it
 
+  @proposed
   Scenario: A drafted policy is not followed until the accountable role holder has set it
     Given a draft of an accounting policy has been prepared
     And the Financial controller has not set it

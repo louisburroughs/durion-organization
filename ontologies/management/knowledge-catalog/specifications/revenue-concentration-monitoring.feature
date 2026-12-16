@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/revenue-concentration-monitoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/enterprise-risk-officer
 # capability: mgmt:capability/revenue-concentration-monitoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description and mode; a proposal),
 #          ontologies/management/domain-models/context-map.md (External parties, Large clients & key
 #          accounts to Enterprise risk, Revenue concentration risk)
@@ -18,6 +21,7 @@ Feature: Revenue concentration monitoring
     Then the exposure from dependence on large clients and key accounts is known
     And the exposure is in the enterprise risk register
 
+  @proposed
   Scenario: The same revenue data and thresholds give the same exposure
     Given the Enterprise risk officer has set the thresholds and rules for revenue concentration
     When revenue concentration is measured twice from the same revenue data

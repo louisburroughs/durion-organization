@@ -1,9 +1,14 @@
 # id: bss:catalog/specification/onboarding-and-feedback-materials
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/people-practice-trainer
 # capability: bss:capability/onboarding-and-feedback-materials
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-047)
+# rules: bss:catalog/policy/people-practice-materials-follow-management-frameworks,
+#        mgmt:catalog/policy/published-roles-and-base-pay
 Feature: Onboarding and feedback training and materials
   Teams are trained in onboarding new members and giving each other
   feedback, and are given the materials they use to do both.
@@ -33,6 +38,7 @@ Feature: Onboarding and feedback training and materials
     When the people-practice trainer approves the revised release
     Then the current onboarding and feedback materials reflect the changed framework
 
+  @proposed
   Scenario: A release that is not approved is not the current materials
     Given a revised release of the onboarding and feedback materials has been drafted
     And the people-practice trainer has not approved it

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/non-payment-service-stop
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/non-payment-service-stop
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations;
 #          Decisions from review, "Who decides customer credit and what happens on non-payment?",
 #          "Who stops and resumes service on non-payment, and who tells the customer?"),
@@ -16,12 +18,12 @@
 # Also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33: the set time is
 #       4 hours after the payment is confirmed; P-34: the set period is 90 days after the stop, with
 #       reminders at 30 and 60 days; draft figures The Board accepted, "needs evidence")
-# Not covered, because undecided: what a stop withholds; what the notice says. See Open questions in
+# Not covered, because undecided: what a stop withholds. See Open questions in
 # capabilities/non-payment-service-stop.md.
 Feature: Non-payment service stop
 
   Scenario: The billing integration applies the stop and reports back
-    Given Revenue collection & billing operations has set a stop or a resumption in the billing service
+    Given a stop or a resumption has been set in the billing service in Revenue collection & billing operations
     When the product's billing integration applies it
     Then the integration reports back that it took effect
     And only then are the customer and the Product Team told it is in effect
@@ -47,7 +49,7 @@ Feature: Non-payment service stop
     Given a customer's service has stayed stopped for non-payment past the set period
     When the period ends
     Then the subscription ends
-    And Customer success & accounts in the Product Team carries out off-boarding
+    And off-boarding is carried out in Customer success & accounts in the Product Team
 
   Scenario: A stopped subscription ends 90 days after the stop, after two reminders
     Given a customer's service was stopped for non-payment and has not been paid

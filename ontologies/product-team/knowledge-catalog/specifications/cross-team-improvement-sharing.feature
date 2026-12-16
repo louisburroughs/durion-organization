@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/cross-team-improvement-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/cross-team-improvement-sharing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review 'Who measures and improves the
 #          company's own processes' and 'Who organizes the kaizen and gemba walks'),
 #          ontologies/product-team/domain-models/context-map.md (Business Support row on Project management),

@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/release-and-roll-back-practice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/release-and-roll-back-practice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode reason, roles; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Scope decisions "DevOps, CI/CD & reliability" and
 #          "Production operations"; Decisions from review, "Who approves technical standards?"),

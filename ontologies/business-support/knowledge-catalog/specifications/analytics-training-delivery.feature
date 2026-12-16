@@ -1,15 +1,19 @@
 # id: bss:catalog/specification/analytics-training-delivery
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/marketing-analytics-trainer
 # capability: bss:capability/analytics-training-delivery
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 6),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
 # The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
-# policy content The Board set in the third open register; they are draft until the apply is confirmed.
-# Roles named here are candidate roles from the graph; none is agreed.
+# policy content The Board set in the third open register; the apply was confirmed (CONFIRMATIONS-3.md).
+# Roles named here are roles from the graph, accepted in approval round 4a.
 Feature: Analytics training delivery
   Team members are trained in the shared analytics methods and reporting
   standards they need, so that Product Teams and the Management Team
@@ -23,6 +27,7 @@ Feature: Analytics training delivery
     Then the requesting team members have received training in the analytics methods and reporting standards they need
     And the team's analysis stays the team's own work
 
+  @proposed
   Scenario: Training whose method content is not approved is not delivered
     Given analytics training has been drafted or revised
     And the analytics methods steward has not approved its method content
@@ -36,6 +41,7 @@ Feature: Analytics training delivery
     Then the count of participants per team for the session is recorded in Business analytics methods & training
     And no participant is named
 
+  @proposed
   Scenario: Training that is not approved is not delivered
     Given analytics training has been drafted or revised
     And the marketing and analytics trainer has not approved it
@@ -55,6 +61,7 @@ Feature: Analytics training delivery
     Then the teams correct their own figures if they need to
     And Business Support neither judges nor corrects the teams' numbers
 
+  @proposed
   Scenario: At the scheduled review the training offer is marked to keep, revise or retire
     Given the scheduled review point has been reached
     And usage and satisfaction evidence has been gathered

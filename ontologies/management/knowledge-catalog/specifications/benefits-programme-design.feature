@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/benefits-programme-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/benefits-programme-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Organizational
 #          well-being; Payroll & benefits), ontologies/management/domain-models/context-map.md
 #          (Benefits & wellness providers and Organizational well-being),
@@ -15,12 +18,14 @@
 # See Open questions in capabilities/benefits-programme-design.md.
 Feature: Benefits programme design
 
+  @proposed
   Scenario: A benefits programme is chosen from the options the benefits adviser prepares
     Given a benefits adviser has prepared options for the benefits programme
     When the Well-being and safety coordinator chooses among the options and approves a programme
     Then that programme is the benefits programme offered to employees
     And the choice is Durion's, not the adviser's
 
+  @proposed
   Scenario: Nothing is on offer until a programme is approved
     Given a benefits programme has been proposed
     When it has not been approved by the Well-being and safety coordinator
@@ -39,9 +44,9 @@ Feature: Benefits programme design
     And enrolment remains benefits administration in Payroll & benefits
 
   Scenario: Well-being chooses the provider and Procurement contracts it
-    Given Organizational well-being has chosen a benefits provider
+    Given a benefits provider has been chosen in Organizational well-being
     When the provider is to be engaged
-    Then Procurement sources and contracts the provider and holds the contract
+    Then the provider is sourced and contracted in Procurement, and the contract is held there
     And the provider is engaged in advance of any need
 
   Scenario: A plan is offered only with a plan document and named fiduciaries

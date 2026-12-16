@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/team-decision-log
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-consensus-steward
 # capability: bss:capability/team-decision-log
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation";
 #          Decisions from review: "How far do legal holds and the retention schedule reach?", "Who may request a legal hold?");

@@ -1,14 +1,18 @@
 # id: bss:catalog/specification/hiring-under-corporate-procedures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/hiring-under-corporate-procedures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/hire-approval-on-published-conditions,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation", "Membership & hiring");
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 6 and 7 and outcome);
 #          ontologies/management/domain-models/journey-map.md ("Employing a person a team has selected", stages 1 and 9);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026);
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3; Team Management other 18; open register bss-067);
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-104);
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
 #          a selected person who withdraws; what the team does with
 #          its vacancy after a decline. See Open questions in capabilities/hiring-under-corporate-procedures.md.

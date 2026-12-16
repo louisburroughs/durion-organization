@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/research-privacy-safeguards
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/practitioner-researcher
 # capability: pt:capability/research-privacy-safeguards
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/business-support/domain-models/journey-map.md
 #          (Setting and maintaining privacy requirements, stage 5); ontologies/product-team/domain-models/journey-map.md
 #          (Running a round of practitioner research, stages 3 and 7);
@@ -37,7 +39,7 @@
 Feature: Research privacy safeguards
 
   Scenario: The published privacy requirements are applied to the team's practitioner research
-    Given Privacy & data protection has published privacy requirements approved by the Privacy officer
+    Given privacy requirements approved by the Privacy officer have been published in Privacy & data protection
     And the team plans practitioner research
     When the Practitioner researcher applies the requirements to the research
     Then the research applies the published requirements as they are
@@ -57,7 +59,7 @@ Feature: Research privacy safeguards
   Scenario: Research records are kept by the retention schedule, not by a period of the team's own
     Given research records are held in Knowledge acquisition & practitioner research
     When the team decides how long to keep them
-    Then they are kept for the period Records management & retention sets for their kind
+    Then they are kept for the period set for their kind in Records management & retention
     And the team sets no period of its own
 
   Scenario: Research records under a legal hold are not disposed of
@@ -80,7 +82,7 @@ Feature: Research privacy safeguards
     Then the practitioner is not recorded
 
   Scenario: The Technical Team's safeguards bind only where Standards approves them or they carry the privacy policy
-    Given Practitioner research methods offers a safeguard for practitioner research
+    Given a safeguard for practitioner research is offered from the Technical Team's Practitioner research methods
     And Standards has not approved it
     And it does not carry Business Support's privacy policy
     When the team applies safeguards to its research
@@ -104,7 +106,7 @@ Feature: Research privacy safeguards
     And the team holds usability and research session material
     When the team keeps them
     Then the practitioner research personal data is kept in the restricted research store held in Knowledge acquisition & practitioner research
-    And the usability and research session material is kept in the product research repository held by Product design & UX
+    And the usability and research session material is kept in the product research repository held in Product design & UX
     And each store has one named holder under the retention schedule
 
   Scenario: A withdrawal is recorded and nothing more is recorded from the practitioner

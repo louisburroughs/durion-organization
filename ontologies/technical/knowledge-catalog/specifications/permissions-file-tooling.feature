@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/permissions-file-tooling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/api-contract-steward
 # capability: tech:capability/permissions-file-tooling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; MCP tool generation;
 #          purpose; scope decisions), ontologies/technical/domain-models/context-map.md ("OpenAPI.yaml, permissions.yaml"),
 #          ontologies/technical/domain-models/journey-map.md (Setting up OpenAPI generation for a product; Setting up the
@@ -9,9 +12,10 @@
 #          ontology of an existing product, stage 19; Exposing a capability as an AI agent tool, stage 3),
 #          guidelines/product-ontology/05-contracts-and-tools.md (Established parts), graph description, mode and
 #          mode reason (candidate), graph mode of pt:capability/permissions-catalog-maintenance (candidate)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/engineering-principles-security
 # Not covered, because undecided: the format of permissions.yaml the MCP generators expect; what a proposed entry
-# holds; whether an out-of-step file is rejected.
+# holds; which capability's check rejects an out-of-step file (EP-SEC-06 requires the pipeline to fail on one).
 # See Open questions in capabilities/permissions-file-tooling.md. The route to a Product Team is settled: only the
 # row "pipeline tooling, CI checks and release practice" to DevOps (open register 2, Q-126, extending tech2-032;
 # contract guarantee 6; scenario added by the third open register, tech3-012).
@@ -43,6 +47,7 @@ Feature: Permissions file tooling
     Then the Technical Team decides no permission and approves or blocks nothing
     And the team remains accountable for its own permissions file
 
+  @proposed
   Scenario: The same files give the same findings
     Given a release of the permissions file tooling
     And a permissions file and an OpenAPI document that have not changed

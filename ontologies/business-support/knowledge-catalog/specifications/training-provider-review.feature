@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/training-provider-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/people-practice-trainer
 # capability: bss:capability/training-provider-review
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # No scenario states the measures, the collection rule or how often summaries are reviewed: none is defined.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8 and 9); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-032, bss-033)
 Feature: Training provider review
@@ -36,6 +39,7 @@ Feature: Training provider review
     Then the summary is corrected
     And the recommendation made from it is revisited
 
+  @proposed
   Scenario: No results are held for a provider
     Given no results have been collected for a training provider
     When a summary is asked for

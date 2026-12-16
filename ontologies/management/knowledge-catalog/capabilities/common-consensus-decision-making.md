@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/common-consensus-decision-making
 status: accepted
 steward: mgmt:role/management-consensus-facilitator
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/common-consensus-decision-making]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -18,6 +18,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-018)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Consensus decision-making (common)
@@ -75,7 +76,7 @@ Recording the decision is a separate capability in each team, not part of this o
 - **Matter within one member's delegated authority.** Not a collective decision: individuals act independently within agreed delegated authority (operating model, "Consensus, not voting").
 - **Matter reserved outside the team.** The team cannot decide it by consensus.
 - **Opening a vacancy for a planned hire that does not fit the budget.** The team's consensus to open a vacancy can only be taken on a result of "fits" from its own budget check; a result of "does not fit" stops the vacancy, and the members' agreement to open it anyway does not make it a decision of the team (decision of 5 December 2026, Management domain map, Decisions from review). The check is the team's own and nobody approves or confirms it. What the team does next is not recorded ([Operating budget planning (common)](common-operating-budget-planning.md), open questions 9 to 11).
-- **A member has a personal stake.** The rule comes from the Management Team (Governance: code of conduct and conflict-of-interest rule) and is not in a catalog. How it changes a consensus decision is not recorded.
+- **A member has a personal stake.** Anyone may raise a stake; the member declares it and stands aside, and the other members decide by consensus; the handling is judged and recorded only if the stake is disputed. A decision every member deciding it shares in goes ahead with every stake declared (steward survey, 7 December 2026: Team Management 10, one shape for every team (Board answer 9, tech2-012); Management other 18 and Finance 2 for the Product Team). The conflict-of-interest rule itself is Governance's and is not in a catalog.
 
 ## Rules it depends on
 
@@ -115,7 +116,7 @@ Where the versions differ the Product Team's wording is kept, except where the s
 2. **Who must take part** for a decision to stand, and how a member's absence is treated.
 3. **Escalation procedure** is still to define. The decision of 5 December 2026 on where a failed hiring consensus goes and The Board's escalation answers of 10 December 2026 (E-0 to E-3, `open-register-3/REVISIT.md`) set the route, not the procedure. No criteria for persistent deadlock are needed: any member may escalate once facilitation has failed (Q-045; third open register, mgmt3-012).
 4. **Time limits.** None is recorded for any decision, hiring included.
-5. **Does a member with a personal stake take part?** Depends on the Management Team's conflict-of-interest rule, which is not in a catalog.
+5. *Settled (Team Management 10; corrected in approval round 5c, B3, The Board, 15 December 2026):* a member with a personal stake declares it and stands aside (Exceptions). What Governance's conflict-of-interest rule adds is not in a catalog.
 6. **May the team delegate the opening of a vacancy or the selection to one member** under agreed delegated authority? No source says.
 7. Settled; no longer open (difference 1). The number is kept so that references to the questions below still hold.
 8. Settled; no longer open: an unresolved matter of the Management Team itself goes first to Business Support, which coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to (there is no weight test: P-28, P-10) (Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?"; confirmed for its own hires by the decision of 5 December 2026; Exceptions). For a hiring decision, what the CEO or the CTO decides is direction returned to the team, not the team's decision (question 12). The number is kept so that references to the questions still hold.

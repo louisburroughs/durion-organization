@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/mediation-suitability-screening
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/mediator
 # capability: bss:capability/mediation-suitability-screening
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability is a
 # proposal (label: Conflict coaching suitability check; the id keeps the earlier name).
 # No scenario covers a matter that holds both a disagreement and a complaint, or what Business
@@ -32,8 +34,20 @@ Feature: Conflict coaching suitability check
 
   Scenario: A complaint about a Management Team member is pointed to Governance
     Given people have asked for conflict coaching
-    When the Conflict coach judges the matter to be a conduct or wage complaint about a Management Team member
+    When the Conflict coach judges the matter to be a conduct or wage complaint about a Management Team member who does not work in Governance and is not a C-level executive
     Then the person is told that such complaints are received in Governance
+    And the decision to report stays with the person
+
+  Scenario: A complaint about someone working in Governance is pointed to Employment & separation
+    Given people have asked for conflict coaching
+    When the Conflict coach judges the matter to be a conduct or wage complaint about a Management Team member who works in Governance
+    Then the person is told that it is a report about Governance, received at complaint intake in Employment & separation
+    And the decision to report stays with the person
+
+  Scenario: A complaint about a C-level executive is pointed to the board of directors
+    Given people have asked for conflict coaching
+    When the Conflict coach judges the matter to be a conduct or wage complaint about a C-level executive
+    Then the person is told that such reports are received by the board of directors
     And the decision to report stays with the person
 
   Scenario: A complaint that comes up during conflict coaching is checked in the same way

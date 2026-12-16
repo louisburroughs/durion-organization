@@ -1,10 +1,13 @@
 # id: pt:catalog/specification/customer-data-loss-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/customer-data-loss-handling
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-handles-customer-data-loss-without-a-breach; pt:catalog/contract/backup-and-restore-operation; bss:catalog/contract/data-loss-recovery-support; mgmt:catalog/contract/enterprise-risk-register
-# Roles are candidates from the graphs. No time limits or report contents are stated because none is recorded.
-# Not specified because undecided: what the report contains and when it is sent;
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-handles-customer-data-loss-without-a-breach; pt:catalog/contract/backup-and-restore-operation; bss:catalog/contract/data-loss-recovery-support; mgmt:catalog/contract/enterprise-risk-register; ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047)
+# Roles are from the graphs (accepted, approval round 4a). No time limits or report contents are stated because none is recorded.
+# Not specified because undecided: what the report contains (when it is sent is settled: Risk & Compliance 4);
 #          whether and how affected customers must be told; who approves a restore when SRE leads recovery.
 # Settled: a security cause found during handling moves the case to Incident response with Security operations;
 #          a first report already sent stands (third open register pt3-047; contract guarantee 7; last scenario).
@@ -45,6 +48,7 @@ Feature: Customer data loss handling
     And recording it in Enterprise risk does not approve or decide anything the team did
 
   # Graph mode reason: "a person is accountable for the findings and the report to Enterprise risk."
+  @proposed
   Scenario: A report drafted by AI is not sent until a person has accepted it
     Given an AI agent has drafted the findings or the report of the actions taken
     When the Site reliability engineer has not accepted them

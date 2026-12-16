@@ -1,23 +1,29 @@
 # id: mgmt:catalog/specification/dispute-settlement-and-resolution
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/disputes-and-claims-coordinator
 # capability: mgmt:capability/dispute-settlement-and-resolution
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from
 #          review, who owns disputes and litigation; legal advice from a third-party expert service),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 6 to 8),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate; mode reason),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14),
-#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 14; Risk & Compliance
+#          other 16),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, R-18),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01, mgmt4-061),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (mgmt5-041)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
 # Not covered, because undecided: the dollar values of the delegated limit and the material line; how a settlement within
-# limits is signed; the policy's consent terms; who pays a settlement or judgment; whether the insurer must agree; appeal
+# limits is signed; the policy's consent terms; which Payables capability takes the payment due; appeal
 # of a judgment; release of the legal hold. See Open questions in capabilities/dispute-settlement-and-resolution.md.
 Feature: Dispute settlement and resolution
 
   Scenario: A judgment or the other party's withdrawal is recorded as the end of the dispute
     Given a claim is recorded in Disputes & claims
     And the case has been passed on from Defence direction because a judgment or the other party's withdrawal ends it
-    When the Disputes and claims coordinator records the end of the dispute
+    When the Disputes and claims lead records the end of the dispute
     Then the end of the dispute is recorded with the claim
     And what the corporation owes or is owed under it is recorded with it
 
@@ -32,7 +38,7 @@ Feature: Dispute settlement and resolution
     Given a settlement of a claim is being weighed in Disputes & claims
     When its terms are judged in law
     Then the judgement is outside counsel's advice, recorded with the claim
-    And the Disputes and claims coordinator works with that advice
+    And the Disputes and claims lead works with that advice
 
   Scenario: What the insurance may cover and the change in risk are passed to Enterprise risk
     Given the end of a dispute is recorded with the claim
@@ -89,6 +95,7 @@ Feature: Dispute settlement and resolution
       | more than 1% and up to 5%    | the CEO                      |
       | more than 5%                 | the board                    |
 
+  @proposed
   Scenario: No limit is applied in dollars before the first operating budget
     Given the first operating budget is not yet approved
     When the dollar value of the delegated limit or the material line is needed

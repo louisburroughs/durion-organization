@@ -1,17 +1,22 @@
 # id: mgmt:catalog/specification/term-sheet-negotiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/term-sheet-negotiation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (New investor relations; Governance),
 #          ontologies/management/domain-models/context-map.md (Capital planning to New investor relations;
 #          Prospective investors), ontologies/management/domain-models/journey-map.md (Raising capital
 #          from new investors, stages 5 to 7), ontologies/management/knowledge-graph/graph.yaml
 #          (candidate mode and role contributions),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2,
-#          14, 15)
+#          14, 15),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-03),
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-12)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
-# Not covered, because undecided: who may agree or sign a term sheet when the list names nobody for
-# financing documents; terms that do not fit the capital plan; what follows a board refusal; a
+# Not covered, because undecided: what the board's authorisation for the CEO to sign financing documents
+# must state (the CEO signs as the board authorises: R-03, K-12); terms that do not fit the capital plan; what follows a board refusal; a
 # withdrawal. See Open questions in capabilities/term-sheet-negotiation.md.
 Feature: Term sheet negotiation
 
@@ -47,6 +52,7 @@ Feature: Term sheet negotiation
     When the terms are considered
     Then the Treasurer's assessment of the terms against the capital plan is to hand before anything is agreed
 
+  @proposed
   Scenario: A person negotiates and agrees; modelling terms agrees nothing
     Given terms have been modelled and options compared with the help of AI
     When the comparison is given to the Investor relations officer

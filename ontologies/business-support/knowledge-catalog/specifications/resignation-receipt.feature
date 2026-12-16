@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/resignation-receipt
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/resignation-receipt
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Membership & hiring; Decisions from review,
 #          "Where is a team member's resignation handled?"),
 #          ontologies/business-support/domain-models/context-map.md (Management Team, "A team member's resignation,
@@ -33,6 +36,7 @@ Feature: Resignation receipt
     Then the Business Support Team passes nothing to Employment & separation
     And the resignation is taken to the person's own team
 
+  @proposed
   Scenario: A resignation is received by a person
     Given a Business Support Team member has told the team that the member is resigning
     When the resignation is received and passed on

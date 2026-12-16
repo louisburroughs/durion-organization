@@ -1,13 +1,16 @@
 # id: pt:catalog/specification/scope-change-modeling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/scope-change-modeling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason; roles;
 #          pt:journey/product-scope-change stages 1 to 5; pt:journey/scope-change-remodeling stages 2 and 4);
 #          ontologies/product-team/domain-models/context-map.md ("scope changes", "proposed ontology", "agreed model");
 #          ontologies/product-team/domain-models/domain-map.md ("What the team decides, and what is reserved");
 #          pt:catalog/invariant/consensus-not-voting; guidelines/product-ontology/README.md (rules 2, 3, 4 and 5)
-# Roles are candidates from the Product Team graph. The mode (AI-assisted) is a candidate.
+# rules: pt:catalog/invariant/consensus-not-voting
+# The mode (AI-assisted) is a candidate.
 # Decided 9 December 2026 (open register pt-078, Product Evolution 2): this capability is for changes to an existing
 #          product; a proposed ontology is drafted in Strategic domain modeling.
 # Not specified because undecided: where a scope change becomes a replacement of the product mandate; what happens to a reworked model when a reserved change is declined; whether

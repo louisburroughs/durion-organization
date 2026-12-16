@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/advancement-and-transfer-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/talent-pathway-steward
 # capability: tech:capability/advancement-and-transfer-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
 #          "Who decides a transfer?"),
 #          ontologies/technical/domain-models/context-map.md (Management Team, "advancement & transfer outcomes"),
@@ -87,6 +90,7 @@ Feature: Advancement and transfer reporting
     Then none of these records is in the report
     And they stay in the Technical Team's own record
 
+  @proposed
   Scenario: A compiled report reports nothing until the Talent pathway steward has approved it
     Given a report of advancement and transfer outcomes has been compiled
     When the Talent pathway steward has not approved the report

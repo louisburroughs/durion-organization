@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/regulatory-filings-and-inspections
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/regulatory-filings-and-inspections
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from
 #          review, who leads a government inquiry or audit),
 #          ontologies/management/domain-models/context-map.md (section 3, External parties),
@@ -38,6 +41,7 @@ Feature: Regulatory filings and inspections
     Then the notice is passed to the government inquiry response
     And the notice is not answered as a routine notice
 
+  @proposed
   Scenario: Tax, statutory financial and offering filings are not made here
     Given a filing that falls due is a tax return, a statutory financial filing or an offering filing
     When the filing is brought as a routine compliance filing

@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/user-guide-and-help-content-authoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/education-content-author
 # capability: pt:capability/user-guide-and-help-content-authoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its edges);
 #          ontologies/product-team/domain-models/domain-map.md (Customer onboarding & education; Decisions from review);
 #          ontologies/product-team/domain-models/journey-map.md ("Launching a product or major release to market", stage 4;
@@ -9,8 +12,10 @@
 #          stages 2 and 4);
 #          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10 and 11; Go-to-Market 10 and 11; Product Ontology 14);
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
-# Not specified because undecided: which accessibility standard binds in law; what "ready" means for a launch;
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51; pt3-046 code 71)
+# Not specified because undecided: which accessibility standard binds in law; what "ready" means for help content
+#          beyond "help content published" (open register 3, P-51);
 #          whether it passes the disclosure gate; where describing the product ends and publishing catalog content
 #          begins; what becomes of content written from an entry later corrected.
 #          See Open questions in capabilities/user-guide-and-help-content-authoring.md.
@@ -24,12 +29,14 @@ Feature: User guide and help content authoring
     Then the content can be published for customers
     And Customer support is told what the content now says
 
+  @proposed
   Scenario: Help content that is not approved is not published
     Given a draft guide or piece of help content has been written
     And the Education content author has not approved it
     When the content is asked for to be published
     Then the content is not published
 
+  @proposed
   Scenario: Declined help content does not stand
     Given a draft guide or piece of help content has been written
     When the Education content author declines the content at the check

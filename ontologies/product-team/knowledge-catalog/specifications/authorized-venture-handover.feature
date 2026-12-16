@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/authorized-venture-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/venture-proposer
 # capability: pt:capability/authorized-venture-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "New product & ontology proposals";
 #          reserved column: "assign IP"; Decisions from review: "Who forms the first members of a new Product Team");
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who approves IP assignments and owns
@@ -21,7 +23,7 @@ Feature: Authorized venture handover
 
   Scenario: An authorized venture is handed over to those who take it up
     Given the Management Team has authorized the proposed venture
-    And Product portfolio management has formed the first members of the new Product Team
+    And the first members of the new Product Team have been formed in Product portfolio management
     When the Venture proposer hands over the venture
     Then the first members hold the venture proposal, the drafted ontology and what the proposing team learned
 
@@ -43,7 +45,7 @@ Feature: Authorized venture handover
     And its assignment to Durion has not been executed
     When a hand-over of the venture is asked for
     Then nothing is handed over
-    And the hand-over goes ahead once Product portfolio management has approved the assignment and a listed signatory has signed it
+    And the hand-over goes ahead once the assignment has been approved in Product portfolio management and signed by a listed signatory
 
   Scenario: The proposing team keeps its own product
     Given the Management Team has authorized the proposed venture

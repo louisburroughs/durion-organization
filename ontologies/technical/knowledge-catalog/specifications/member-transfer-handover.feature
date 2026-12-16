@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/member-transfer-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mentor
 # capability: tech:capability/member-transfer-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
 #          "Who decides a transfer?"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
@@ -34,6 +37,7 @@ Feature: Member transfer handover
     Then nothing about the member's skills or development needs is handed over
     And the member remains a member of the Technical Team
 
+  @proposed
   Scenario: A drafted summary is not the hand-over
     Given a receiving team has selected a member
     And a hand-over summary has been drafted for the Mentor
@@ -56,7 +60,7 @@ Feature: Member transfer handover
     And the Management Team is told of the transfer only in Advancement and transfer reporting
 
   Scenario: A hand-over is made for every agreed move the member consents to
-    Given a move of a member has been agreed that is not a selection by a running Product Team or the Business Support Team, such as a member exchange or a team rebuilt by Product portfolio management
+    Given a move of a member has been agreed that is not a selection by a running Product Team or the Business Support Team, such as a member exchange or a team rebuilt in Product portfolio management
     And the member consents to the move
     When the Mentor makes the hand-over with the member taking part
     Then the team the member joins is handed what it needs to know about the member's skills and remaining development needs

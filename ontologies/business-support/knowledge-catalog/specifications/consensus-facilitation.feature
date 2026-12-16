@@ -1,12 +1,15 @@
 # id: bss:catalog/specification/consensus-facilitation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/consensus-facilitator
 # capability: bss:capability/consensus-facilitation
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/new-team-self-management-start, stage 5, where the team is a Product Team.
 # Who may ask, how a request arrives and closes, the route for every matter, the order against
 # first TMLUs and the Business Support Team's own case follow the steward survey, Coaching &
-# Advice 1 to 6. A first TMLU not agreed after a transfer follows Team Management 6, a data
+# Advice 1 to 6. A first TMLU not agreed after a transfer follows Team Management 6, with the route after facilitation replaced by E-0 to E-2 and K-05, a data
 # owner's request follows Data Management & Security 16, and the offer of a check of remaining
 # steps follows the Product Team's Management 11. No scenario covers what counts as consensus,
 # what else is kept of a facilitation, or what AI may be given of what the team says: all are
@@ -84,6 +87,7 @@ Feature: Consensus facilitation
     When the team asks for help
     Then a Coaching & Advice member who steps outside the debate helps the team reach consensus, taking no side
     And a first TMLU still not agreed goes to the Management Team for a decision
+    And that decision does not set the member's TMLU, which is not agreed until the member agrees
     And the transfer stands
 
   Scenario: A data owner asks for facilitation on a data problem it has not fixed
@@ -105,6 +109,7 @@ Feature: Consensus facilitation
     Then nothing that was said is passed on
     And on escalation the Management Team learns only which steps have been taken
 
+  @proposed
   Scenario: A person facilitates and AI only helps to prepare and to record proposals
     Given a team has asked for help reaching consensus on a decision
     When the Consensus facilitator, with the help of AI, prepares an agenda and a summary of the options

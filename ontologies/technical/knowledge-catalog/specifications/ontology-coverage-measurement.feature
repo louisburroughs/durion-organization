@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/ontology-coverage-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-quality-toolsmith
 # capability: tech:capability/ontology-coverage-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose),
 #          ontologies/technical/domain-models/context-map.md ("quality criteria"; "ontology validation tooling"),
 #          ontologies/technical/domain-models/journey-map.md (Developing a technology migration method, stage 4;
@@ -9,9 +12,9 @@
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9;
-#            Experimentation & Innovation 9)
-# Not covered, because undecided: how domain coverage and guide 6 completeness are each computed; how the
-# transfer measure applies to a trial transfer with no product catalog; the limits of the AI comparison;
+#            Knowledge Engineering 4 and 12; Experimentation & Innovation 4 and 9); open-register/FINAL-SET.md (tech-053); open-register-2/FINAL-SET.md (tech2-041); open-register-3/FINAL-SET.md (P-83)
+# Not covered, because undecided: how domain coverage and guide 6 completeness are each computed;
+# the limits of the AI comparison;
 # what follows an estimate found wrong at review.
 # See Open questions in capabilities/ontology-coverage-measurement.md.
 Feature: Ontology coverage measurement
@@ -30,6 +33,7 @@ Feature: Ontology coverage measurement
     And nothing is approved or required of the Product Team
     And the Product Team remains accountable for its ontology
 
+  @proposed
   Scenario: An AI estimate of coverage is reviewed after it is recorded
     Given AI has estimated how much of a domain an ontology covers
     When the coverage measurement is recorded

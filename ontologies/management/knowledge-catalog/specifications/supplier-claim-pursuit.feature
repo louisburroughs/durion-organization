@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/supplier-claim-pursuit
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/disputes-and-claims-coordinator
 # capability: mgmt:capability/supplier-claim-pursuit
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from
 #          review, who owns disputes and litigation; every claim whoever the other party is; legal advice from a
 #          third-party expert service),
@@ -9,9 +11,11 @@
 #          claims; Business Support Team and Disputes & claims),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim, stages 3 to 5),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 15)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13, 15),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-24, R-18),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-01)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: the delegated limits and what makes a matter material; when outside counsel is
+# Not covered, because undecided: the dollar values of the delegated limits; when outside counsel is
 # needed; how a report from a Product Team reaches Disputes & claims; whether a team's own supplier claim is
 # pursued here. (The contract facts for a vendor claim come from Procurement on their own row: The Board,
 # second confirmation cycle, C-19; covered by lawsuit-and-claim-intake.) See Open questions in
@@ -37,7 +41,7 @@ Feature: Claim pursuit
     When the claim calls for a legal assessment or for representation
     Then the direction given in Disputes & claims is handed over to outside counsel
     And what counsel advises and reports is recorded with the claim
-    And Disputes & claims gives no legal judgement of its own
+    And no legal judgement of its own is given in Disputes & claims
 
   Scenario: Business Support's Legal domain supports the pursuit and does not direct it
     Given a claim by the corporation is being pursued in Disputes & claims

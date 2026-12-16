@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/channel-performance-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/channel-performance-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, destinations and mode reason),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, sales partners),
 #          ontologies/product-team/domain-models/journey-map.md (sales channel review; commercial goal setting),

@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/product-p-l-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-finance-steward
 # capability: pt:capability/product-p-l-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/contract/product-results-explanation; bss:catalog/policy/financial-advice-is-advisory
-# Roles are candidates from the graph. No figures, lines or periods are stated because none is recorded.
+# Roles are from the graph, accepted in approval round 4a. No figures, lines or periods are stated because none is recorded.
 # Not specified because undecided: reading the books directly; what follows a reading found wrong at review.
 # Not specified here because decided elsewhere: a disputed figure stays as reported (scenario "Reading the P&L
 #          changes none of its figures") and goes to Product economics & profit participation (Financial
@@ -16,6 +19,7 @@ Feature: Product P&L review
 
   # Journeys: pt:journey/product-p-l-review, stages 2 and 3; pt:journey/product-results-and-portfolio-exchange, stage 1
   # Mode (graph, candidate): AI-autonomous, reviewed afterwards
+  @proposed
   Scenario: The team's product P&L for a closed period is read and interpreted
     Given the Management Team has closed the period
     And the Business Support Team has reported and explained the team's product P&L for the period

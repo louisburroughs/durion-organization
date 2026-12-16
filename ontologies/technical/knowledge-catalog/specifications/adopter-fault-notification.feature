@@ -1,18 +1,22 @@
 # id: tech:catalog/specification/adopter-fault-notification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/adopter-fault-notification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions
 #          "Security, identity & compliance" and "Production operations"),
 #          ontologies/technical/domain-models/journey-map.md (Warning adopters of a faulty packaged innovation, stages 2 to 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3, 4 and 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3, 4 and 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046),
+#          ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-47)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/security-policies-published-once-for-every-team
-# Not covered, because undecided: which capability of Packaging & dissemination corrects or withdraws a faulty
-# packaged innovation outside the maintained reusable set; teams not shown in the register; the hand-overs with
+# Not covered, because undecided: teams not shown in the register; the hand-overs with
 # no context-map row; what the guidance says and whether or by when a team must act.
 # See Open questions in capabilities/adopter-fault-notification.md.
 Feature: Adopter fault notification
@@ -25,6 +29,7 @@ Feature: Adopter fault notification
     Then the warning is sent to every adopting team the register shows
     And it names the teams, never a person
 
+  @proposed
   Scenario: A drafted warning that is not approved reaches no team
     Given a warning about a faulty packaged innovation has been drafted
     When the Innovation disseminator has not approved it, or declines it

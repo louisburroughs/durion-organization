@@ -1,14 +1,18 @@
 # id: tech:catalog/specification/capability-and-cross-domain-contract-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/specification-practice-coach
 # capability: tech:capability/capability-and-cross-domain-contract-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "specification & contract templates" and "capability & cross-domain contracts"),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 18),
 #          guidelines/product-ontology/05-contracts-and-tools.md (Backend contracts, Established),
 #          ontologies/_templates/contract.md (Proposed)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
-# Not covered, because undecided: whether a team must follow the template; the receiving Product Team subdomain;
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3); ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
+# Not covered, because undecided: the receiving Product Team subdomain;
 # how teams and contract tooling learn of a changed method. See Open questions in
 # capabilities/capability-and-cross-domain-contract-method.md.
 Feature: Capability and cross-domain contract method
@@ -19,6 +23,7 @@ Feature: Capability and cross-domain contract method
     Then the team can take up the method without asking for it
     And API documentation & contract tooling can work from the same method
 
+  @proposed
   Scenario: A cross-domain contract is written only for a link the context maps carry
     Given a capability hands something to another domain
     And no context-map row carries the hand-over
@@ -26,6 +31,7 @@ Feature: Capability and cross-domain contract method
     Then the method asks for no cross-domain contract for it
     And it asks that the hand-over be reported as an open question
 
+  @proposed
   Scenario: A drafted method is not offered until the coach approves it
     Given an AI agent has drafted a revision of the contract template
     And the Specification practice coach has not approved it

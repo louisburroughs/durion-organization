@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/vendor-sourcing-and-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/vendor-sourcing-and-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from
 #          review, "Who runs workplace technology and buys for the corporation?"; "Who holds the contract and
 #          owns the relationship with a vendor every product depends on, such as the billing provider?"),
@@ -15,8 +18,8 @@
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
 # graph: "a role holder makes each choice because it commits the corporation"). It is not a recorded decision.
-# Not covered, because undecided: who chooses a benefits provider (this capability or benefits programme
-# design); what a choice is measured against and how many quotes are needed; a need with no
+# Decided (Human Resources 4 and 18): a benefits provider is chosen in Organizational well-being.
+# Not covered, because undecided: what a choice is measured against and how many quotes are needed; a need with no
 # confirmed budget; no supplier answering; a need withdrawn during the comparison.
 # See Open questions in capabilities/vendor-sourcing-and-selection.md.
 Feature: Vendor sourcing and selection
@@ -28,6 +31,7 @@ Feature: Vendor sourcing and selection
     Then that supplier is the chosen supplier for the need
     And no order is placed and no contract is signed by the choice
 
+  @proposed
   Scenario: No supplier stands as chosen before the Corporate buyer has approved the choice
     Given quotes and proposals have been compared for a need of the corporation
     And the Corporate buyer has not approved a choice
@@ -40,7 +44,7 @@ Feature: Vendor sourcing and selection
     And the need names no employee
     When suppliers are found and compared for it
     Then the quotes and proposals are asked for without any fact about a person
-    And the comparison is put to the Corporate buyer
+    And the comparison is put to Organizational well-being, where the provider is chosen
 
   Scenario: A vendor every product depends on is selected only among those the Technical Team has evaluated
     Given a vendor is needed that every product will depend on
@@ -56,7 +60,7 @@ Feature: Vendor sourcing and selection
     And the Technical Team has not evaluated the vendor Procurement wants
     When Procurement is to select it
     Then no supplier is chosen
-    And the matter goes back to the Technical Team
+    And the vendor may be put to the Technical Team only as a candidate for Build-or-buy evaluation, not as a return
 
   Scenario: A shared vendor that fails the vendor checks returns to the Technical Team
     Given Procurement has a vendor every product depends on from the Technical Team's recommendation

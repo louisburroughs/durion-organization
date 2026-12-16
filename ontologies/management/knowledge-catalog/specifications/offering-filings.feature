@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/offering-filings
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/offering-filings
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (New investor relations; Decisions from
 #          review, legal advice from a third-party expert service),
 #          ontologies/management/domain-models/context-map.md (Securities regulators; New investor
@@ -9,9 +12,12 @@
 #          ontologies/management/domain-models/journey-map.md (Raising capital from new investors, stage 6),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode, provider and role contributions)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14, 15)
-# Not covered, because undecided: which filings an offering needs and by when; how the outside legal
-# service is engaged; a shortfall never made good; who signs. See Open questions in
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14, 15),
+#       ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26),
+#       ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
+#       ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-14)
+# Not covered, because undecided: which filings an offering needs and by when; a shortfall never made
+# good; who signs. See Open questions in
 # capabilities/offering-filings.md.
 Feature: Offering filings
 
@@ -21,6 +27,7 @@ Feature: Offering filings
     When the filing is submitted
     Then the securities regulators have the offering filing
 
+  @proposed
   Scenario: A prepared filing is not submitted until it is approved
     Given the outside legal service has prepared an offering filing
     And the Investor relations officer has not approved it
@@ -55,11 +62,11 @@ Feature: Offering filings
     And the compliance gate has cleared it
     And the Investor relations officer has approved it
     When it is submitted
-    Then New investor relations submits it to the securities regulators
+    Then it is submitted from New investor relations to the securities regulators
     And its timing follows the law, not the receipt of the capital
 
   Scenario: A regulator inquiry goes to Compliance
     Given a securities regulator questions an offering filing
     When the inquiry reaches New investor relations
     Then it is not answered here
-    And Compliance takes it over
+    And the response is led from Compliance

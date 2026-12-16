@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-spending-decisions
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-budget-steward
 # capability: mgmt:capability/team-spending-decisions
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management, Team budget & profit-share
 #          allocation; Capital planning; Procurement; Consensus decisions & escalation),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges, candidates)

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/product-cover-arrangement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/product-cover-arrangement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from review,
 #          who keeps a product running when its Product Team cannot, and which subdomain arranges cover),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, what is reserved in an emergency),
@@ -33,6 +36,7 @@ Feature: Product cover arrangement
     When the people who will keep the product running are arranged
     Then the Technical Team does not run the product in production
 
+  @proposed
   Scenario: People are asked and terms agreed by a person
     Given people who are available and able to keep the product running have been found with AI help
     When cover is arranged

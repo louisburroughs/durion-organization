@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/service-request-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-request-coordinator
 # capability: bss:capability/service-request-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode reason;
 #          the description of bss:role/service-request-coordinator),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; row "service usage";
@@ -60,7 +63,7 @@ Feature: Service request intake
 
   Scenario: A request closes when the providing domain reports that help has ended
     Given a team's request for conflict coaching was recorded and routed
-    When Conflict coaching & advice reports that the help has ended
+    When Business Support reports, from Conflict coaching & advice, that the help has ended
     Then the team's request is closed with the team
     And intake records no content of the coaching
 
@@ -82,6 +85,7 @@ Feature: Service request intake
     Then the request is available to be recorded as service usage
     And the record is not provided as a basis for charging a team
 
+  @proposed
   Scenario: A misrouted request is reviewed afterwards and reaches the domain that provides the service
     Given a service request has been routed to a domain that does not provide the service
     When the Service request coordinator reviews the routing afterwards

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/mandatory-change-tooling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/mandatory-change-tooling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (CI/CD practices & pipeline tooling; Scope decisions,
 #          "Production operations"; Decisions from review, "Does the Technical Team run a mandatory cross-team
 #          change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?"),
@@ -59,6 +62,7 @@ Feature: Mandatory change tooling
     And the team passes the result to Shared services management
     And the Technical Team reports nothing about the team itself
 
+  @proposed
   Scenario: Tooling drafted with AI help reaches no team until it is approved
     Given tooling for a declared mandatory cross-team change has been drafted with AI help
     When the Pipeline tooling engineer has not approved it

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/generator-fault-notification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mcp-generator-maintainer
 # capability: tech:capability/generator-fault-notification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose rules "Practices and tooling,
 #          not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and
 #          "Production operations"),
@@ -17,6 +20,7 @@
 # capabilities/generator-fault-notification.md.
 Feature: Generator fault notification
 
+  @proposed
   Scenario: Nothing reaches a team until the MCP generator maintainer confirms the fault and approves the warning
     Given a team or a pipeline check reports that a released MCP generator produced a wrong MCP tool catalog or permission mapping
     And a warning and a fix have been drafted with AI
@@ -54,7 +58,7 @@ Feature: Generator fault notification
   Scenario: A mapping that grants more than permissions.yaml allows is referred to Business Support
     Given the MCP generator maintainer has confirmed that a released generator produced a permission mapping granting more than the team's permissions.yaml allows
     When the fault is handled
-    Then it is referred to Business Support's Data Management & Security
+    Then it is referred once, as a security-relevant generator fault, to Business Support's Security operations & incident response
     And whether it is a security incident is left to Business Support
     And the warning to the adopting teams is not held back for the referral
 

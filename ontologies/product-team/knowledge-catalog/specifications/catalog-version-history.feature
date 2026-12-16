@@ -1,8 +1,10 @@
 # id: pt:catalog/specification/catalog-version-history
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/catalog-version-history
-# rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description, mode reason and
 #          relations to Contracts & MCP tool catalog and Records management & retention);
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review: "How far do legal holds and the
@@ -13,7 +15,7 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15 and 16)
 # Decided 7 December 2026: a version is recorded at approval and is in force from release (Product Evolution 16); the
 #          whole history passes on a transfer, with its holds (Product Evolution 15).
-# Not specified because undecided: who holds the history after a transfer (pt:journey/product-transfer, stage 2); how long the history is kept and whether it is ever disposed of; whether
+# Not specified because undecided: how long the history is kept and whether it is ever disposed of; whether
 #          the evidence behind a version is part of the history.
 # Decided 10 December 2026 (third open register, R-39): the approver recorded is "the team" with the team decision
 #          record id where consensus is needed, or the role id for an ordinary entry; never a person's name.
@@ -46,7 +48,7 @@ Feature: Catalog version history
     Then the history shows which catalog version those contracts and that MCP catalog were generated from
 
   Scenario: Catalog history under a legal hold is kept
-    Given Records management & retention has told the team that a legal hold covers catalog history the team holds
+    Given the team has been told from Records management & retention that a legal hold covers catalog history the team holds
     When disposal of that history is asked for
     Then the history is kept
     And the team has set no legal hold of its own

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/campaign-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/campaign-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode, secondary mode and mode reason,
 #          its role edges); ontologies/product-team/domain-models/domain-map.md (Marketing; authority table; Decisions
 #          from review on purchasing); ontologies/product-team/domain-models/context-map.md (Marketing channels &

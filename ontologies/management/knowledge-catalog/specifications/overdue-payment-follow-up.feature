@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/overdue-payment-follow-up
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/overdue-payment-follow-up
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations;
 #          Decisions from review, "Who decides customer credit and what happens on non-payment?",
 #          "Who stops and resumes service on non-payment, and who tells the customer?"),

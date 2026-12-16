@@ -1,15 +1,18 @@
 # id: mgmt:catalog/specification/investor-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/investor-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Existing investor relations),
 #          ontologies/management/domain-models/context-map.md (links into Existing investor relations; the disclosure gate),
 #          ontologies/management/domain-models/journey-map.md (Holding a shareholder or investor vote, stage 5)
 # Not covered, because undecided: what investors are told about a company-level transaction and when;
 # what a report must contain and its dates; figures of a period that is not closed; reports that differ
 # by class of investor. See Open questions in capabilities/investor-reporting.md.
-# The second scenario rests on the capability's candidate mode (graph); the fourth on a candidate
-# journey (mgmt:journey/shareholder-vote), not on a recorded decision.
+# The second scenario rests on the capability's candidate mode (graph); the fourth on
+# mgmt:journey/shareholder-vote, stage 5, accepted in approval round 4b.
 Feature: Investor reporting
 
   Scenario: Investors and shareholders are reported the use of capital, portfolio progress and the financial statements
@@ -19,6 +22,7 @@ Feature: Investor reporting
     Then investors and shareholders receive the report
     And the report covers the use of capital, the portfolio progress and the financial statements
 
+  @proposed
   Scenario: A report is not delivered until a role holder has approved it
     Given a report to investors has been drafted
     When the Investor relations officer has not approved it

@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/incident-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/incident-coordinator
 # capability: pt:capability/incident-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; bss:catalog/policy/security-incidents-coordinated-below-declared-emergency; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; mgmt:catalog/contract/emergency-declaration-and-coordination; pt:catalog/contract/on-call-and-operating-procedures; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1, 2)
-# Roles are candidates from the graphs. No severity levels, response times or classification are stated because none is recorded.
+# Roles are from the graphs (accepted, approval round 4a). No severity levels, response times or classification are stated because none is recorded.
 # Not specified because undecided: how an incident is classified; the criteria for passing an incident on for referral;
 #          what the team does while a declaration is awaited; how incident status reaches customers.
 # Containment that takes the product offline is settled (third open register, conflict A5 / pt3-047 containment-decision-side, option (a),
@@ -99,6 +102,7 @@ Feature: Incident response
 
   # Graph mode reason: "AI detects, diagnoses and applies runbook fixes, but a person must command serious incidents,
   # decide trade-offs and refer them onward"; pt:catalog/contract/on-call-and-operating-procedures, guarantee 3.
+  @proposed
   Scenario: A person commands a serious incident and AI applies only approved runbook fixes
     Given an AI agent has detected and diagnosed a product incident
     When a fix is to be applied from a runbook

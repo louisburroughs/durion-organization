@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/team-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/team-risk-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management; Project management),
 #          ontologies/technical/domain-models/journey-map.md (Reporting the team's own risks),
 #          ontologies/management/domain-models/domain-map.md (Enterprise risk),
@@ -9,23 +12,25 @@
 #          mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4),
 #          tech:catalog/capability/technical-risk-reporting,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
 # Fourth open register: what a team risk is (P-22) and when reporting happens (quarterly, within
 # 15 working days of quarter end; P-32, P-40) are drafts from The Board's answers; risk insight back
 # is mgmt:event/risk-insight-sharing/risk-insight-issued (mgmt4-041).
 # Not covered, because undecided: a cross-domain contract for the report;
-# a new risk between quarters;
-# (the team agrees the report by consensus first: decided, open register tech-068); a breached
+# a new risk between quarters; a breached
 # sandbox isolation; a dependency on a single member; one report or
 # two with Technical risk reporting; what comes back from the Management Team.
 # See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
+  Identifying the risks to the Technical Team's own work, commitments and budget and reporting them to the Management Team.
 
   Scenario: The team's risks are reported to the Management Team once the report is approved
     Given a reporting period for enterprise risk has opened
     And a team risk report has been drafted from the Technical Team's work, commitments and budget
-    When the Work coordinator approves the report
+    And the Work coordinator has approved the draft
+    When the team agrees the report by consensus
     Then the team's risks are reported to the Management Team, in Enterprise risk
     And the report is in the Technical Team's own terms, not in the enterprise risk taxonomy
 
@@ -54,6 +59,7 @@ Feature: Team risk reporting
     Then the technical risk is not reported in the team risk report
     And reporting it stays with Technical risk reporting, in Architecture decision practice (ADRs)
 
+  @proposed
   Scenario: A team risk report names no member
     Given a risk to the team's work rests on one member's commitment
     When a team risk report is drafted
@@ -70,7 +76,7 @@ Feature: Team risk reporting
   Scenario: One approved report is given each cycle, saying no risk when there is none
     Given a reporting period for enterprise risk has opened
     And the team has found no risk to its work, commitments or budget
-    When the Work coordinator approves the report for the cycle
+    When the Work coordinator has approved the report for the cycle and the team has agreed it by consensus
     Then one approved report is given to the Management Team, in Enterprise risk
     And it says "no risk"
     And a report that finds risk carries the team's residual key-person dependency and continuity input, naming no member
@@ -85,6 +91,7 @@ Feature: Team risk reporting
     And once the team has agreed the report by consensus, recorded by the Consensus facilitator, the Work coordinator sends it within 15 working days of quarter end
 
   # Fourth open register, mgmt4-041
+  @proposed
   Scenario: Risk insight from Enterprise risk is taken in, not obeyed
     Given Enterprise risk shares insight that concerns the risks the Technical Team reported
     When the insight is received

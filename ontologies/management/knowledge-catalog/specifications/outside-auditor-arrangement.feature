@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/outside-auditor-arrangement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/outside-auditor-arrangement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review on the
 #          independent audit, the outside auditor as a role and roles held outside Durion),
 #          ontologies/management/domain-models/context-map.md (External parties, External auditors and Governance),
@@ -9,7 +11,7 @@
 #          mgmt:catalog/contract/financial-statement-preparation (precondition 2),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8)
 # rules: mgmt:catalog/policy/outside-audit-arranged-in-governance
-# Not covered, because undecided: what makes an auditor independent; who signs the engagement; what follows
+# Not covered, because undecided: what makes an auditor independent; which listed signatory signs the engagement (it is signed through Above-limit contract signature); what follows
 # when the auditor does not take the engagement or reports late.
 # See Open questions in capabilities/outside-auditor-arrangement.md.
 Feature: Outside auditor arrangement
@@ -49,7 +51,7 @@ Feature: Outside auditor arrangement
     Then nothing is handed to the auditor
     And the selection is taken to the board through board reporting
 
-  Scenario: Governance passes the auditor's findings to Compliance
+  Scenario: The auditor's findings pass from Governance to Compliance
     Given the outside auditor's findings have been recorded in Governance
     When the findings are passed on for follow-up
-    Then Compliance receives them from Governance
+    Then the findings reach Compliance from Governance

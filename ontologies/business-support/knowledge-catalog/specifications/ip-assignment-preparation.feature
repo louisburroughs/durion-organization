@@ -1,16 +1,17 @@
 # id: bss:catalog/specification/ip-assignment-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/ip-recorder
 # capability: bss:capability/ip-assignment-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Intellectual property support; Decisions from
 #          review, legal advice by a third-party expert service), ontologies/business-support/domain-models/context-map.md
 #          ("IP assignments for approval"), ontologies/management/domain-models/domain-map.md (Decisions from review,
 #          IP assignments; licensing out of scope), mgmt:catalog/contract/ip-ownership-and-assignment-approval
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside service cannot deliver; the IP recorder does not accept the draft;
-# how the Management Team's decision comes back; who signs; whether preparation waits for a recorded decision to
+# who signs; whether preparation waits for a recorded decision to
 # sell; an assignment whose other party is a person. See Open questions in capabilities/ip-assignment-preparation.md.
 Feature: IP assignment preparation
   IP assignments are prepared for Management Team approval, including those the sale or spin-off of a product needs.

@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/local-innovation-trials
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/innovation-liaison
 # capability: pt:capability/local-innovation-trials
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "Local innovation");
 #          ontologies/product-team/domain-models/journey-map.md ("Sharing a local innovation with the Technical Team",
 #          stages 1 and 3);
@@ -13,7 +16,7 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6);
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14);
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-042; P-66, pt3-070)
-# Not specified because undecided: what happens to an innovation whose trial shows no value.
+# Not specified because undecided: what happens to an innovation whose trial shows no value; what the team does when no fund covers a trial (the trial is not recorded, Product Evolution 6).
 #          See Open questions in capabilities/local-innovation-trials.md.
 # Confirmed by The Board (K-16, 10 December 2026): P-66 governs a Product Team's own trial, which may run in
 #          production behind a switch for consenting customers; Experimentation & Innovation 14 covers only the
@@ -49,6 +52,7 @@ Feature: Local innovation trials
     And it uses only the data the sandbox policy allows
 
   # Third open register, pt3-042 and P-66 (pt3-070), 10 December 2026.
+  @proposed
   Scenario: A trial stays small-scale
     Given the Innovation liaison has chosen to try an innovation
     And the trial would change a contract, a price, a data rule or an approved standard, or cannot be switched off at once, or has no set end date
@@ -79,7 +83,7 @@ Feature: Local innovation trials
   Scenario: A trial shares and passes on nothing
     Given a trial result is recorded with an innovation
     And no write-up and no referral of it has been approved by the Innovation liaison
-    When the Technical Team or New product & ontology proposals looks for it
+    When the Technical Team looks for it, or it is looked for in New product & ontology proposals
     Then nothing has been handed to the Technical Team
     And nothing has been passed on as a new product idea
     And no intellectual property has been recorded or assigned by the trial

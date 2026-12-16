@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/marketing-template-provision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/marketing-methods-steward
 # capability: bss:capability/marketing-template-provision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
@@ -9,9 +12,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
-# Roles named here are candidate roles from the graph; none is agreed.
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
-# policy content The Board set in the third open register; they are draft until the apply is confirmed.
+# policy content The Board set in the third open register; the apply was confirmed (CONFIRMATIONS-3.md).
 Feature: Marketing template provision
   Reusable marketing templates are approved and published once, and each
   team adapts them for its own product and produces its own marketing.
@@ -77,6 +80,7 @@ Feature: Marketing template provision
     Then the template carries them as advice
     And the team's adaptation of the template is not conditioned on them
 
+  @proposed
   Scenario: A template that is not approved is not published
     Given a new or revised marketing template has been drafted
     And the marketing methods steward has not approved it

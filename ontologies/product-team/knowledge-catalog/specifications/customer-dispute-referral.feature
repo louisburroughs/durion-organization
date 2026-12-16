@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/customer-dispute-referral
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/customer-dispute-referral
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, chargebacks; disputes),
 #          mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
@@ -18,6 +21,7 @@ Feature: Customer dispute referral
     Then the dispute is passed to Disputes & claims
     And the register entry of the contract and the facts of the disagreement are supplied with it
 
+  @proposed
   Scenario: Nothing is referred until a person makes the referral
     Given signals that a disagreement may have become a dispute have been flagged
     And the contract and the facts have been assembled into a prepared referral

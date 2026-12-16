@@ -1,23 +1,29 @@
 # id: bss:catalog/specification/ip-recording
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/ip-recorder
 # capability: bss:capability/ip-recording
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason),
 #          ontologies/business-support/domain-models/domain-map.md (Intellectual property support),
 #          ontologies/business-support/domain-models/journey-map.md (Recording of a new IP asset),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4),
 #          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-65)
 # rules: mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #        pt:catalog/policy/reference-material-rights-not-assumed
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: by which route notice of a new asset reaches Intellectual property support; an origin that is unknown or names a person;
 # what follows an entry the review finds wrong; reporting the record to Product portfolio management.
 # See Open questions in capabilities/ip-recording.md.
 Feature: IP recording
   Durion's intellectual property assets are recorded with where they came from.
 
+  @proposed
   Scenario: A new asset is recorded with its origin
     Given Intellectual property support has learned of an asset that may be Durion IP
     And the asset's origin is stated

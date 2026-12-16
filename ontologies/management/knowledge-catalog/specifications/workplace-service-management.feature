@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/workplace-service-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-support-agent
 # capability: mgmt:capability/workplace-service-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Workplace technology & support;
 #          Decisions from review, where granting a new employee's access sits, 4 December 2026),
 #          ontologies/management/domain-models/journey-map.md (Planning workplace technology and internal
@@ -27,6 +30,7 @@ Feature: Workplace service management
     Then the review has the support performance summary, taken against the support offering
     And the summary shows recurring problems and needs by kind and never by person
 
+  @proposed
   Scenario: How support is offered does not stand before it is approved
     Given a support offering has been drafted
     When the Workplace support agent has not approved it

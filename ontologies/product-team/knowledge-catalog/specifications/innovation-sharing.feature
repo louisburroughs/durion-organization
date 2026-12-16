@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/innovation-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/innovation-liaison
 # capability: pt:capability/innovation-sharing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "Local innovation");
 #          ontologies/product-team/domain-models/context-map.md (Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team");
 #          ontologies/technical/domain-models/context-map.md (design rule 3, "Generalize at the boundary"; Product Teams:
@@ -58,7 +60,7 @@ Feature: Innovation sharing
     Given the Innovation liaison has approved the write-up of an innovation
     When the innovation is handed to the Technical Team
     Then Local innovation's journey ends at the hand-over to the Technical Team's generalization and validation journey
-    And Local innovation later receives the outcome and the credit for the discovery from that journey
+    And the outcome and the credit for the discovery later come back to Local innovation from that journey
 
   # Open register, pt-075 and tech-079 (one sender); pt-062 (the record).
   Scenario: The outcome and credit are sent by the Technical Team's innovation intake and recorded

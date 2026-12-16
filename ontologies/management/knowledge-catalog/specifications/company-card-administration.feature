@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/company-card-administration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payables-specialist
 # capability: mgmt:capability/company-card-administration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Payables; Decisions from review, who owns
 #          employee expenses, company cards and financial fraud),
 #          ontologies/management/domain-models/context-map.md (Payables to Accounting & financial
@@ -21,6 +24,7 @@ Feature: Company card administration
     When the card is issued
     Then the employee holds a company card
 
+  @proposed
   Scenario: No card is issued without a role holder's approval
     Given a company card has been asked for an employee
     And the Payables specialist has not approved the issue

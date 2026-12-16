@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/out-of-hours-security-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-incident-responder
 # capability: bss:capability/out-of-hours-security-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: graph node bss:capability/out-of-hours-security-response (description, mode reason, relates_to
 #          edges to pt:subdomain/sre and mgmt:subdomain/workplace-technology-support, candidate);
 #          Business Support and Product Team context maps ("incident handling");
@@ -11,8 +14,7 @@
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/emergency-access-not-held-in-identity-access-management,
 #        mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk (point 5)
-# Not covered, because undecided: working hours, which roles hold the on-call rotation and how fast they
-# answer; how long to wait before escalating; the route to Workplace technology & support. See Open
+# Not covered, because undecided: working hours, how the role on call is reached and how fast it answers; how long to wait before escalating; the route to Workplace technology & support. See Open
 # questions in capabilities/out-of-hours-security-response.md.
 Feature: Out-of-hours security response
 
@@ -20,8 +22,9 @@ Feature: Out-of-hours security response
     Given it is outside working hours
     When a security alert is raised or a suspected security incident is reported
     Then it is received through Out-of-hours security response
-    And a reachable Security incident responder is brought in to start the incident response
+    And the Security incident responder on call is brought in to triage it, and the incident response starts once triage confirms an incident
 
+  @proposed
   Scenario: AI receives and triages out of hours; a person starts the response
     Given AI has received and triaged an alert outside working hours
     When the incident response is to start

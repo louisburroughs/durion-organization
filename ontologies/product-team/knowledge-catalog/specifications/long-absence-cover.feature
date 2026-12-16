@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/long-absence-cover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/tmlu-steward
 # capability: pt:capability/long-absence-cover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/team-keeps-its-own-tmlu-records
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review, "Where does a team member's
 #          long absence sit?"; Management domain, "Responsibilities & TMLUs");
@@ -10,10 +12,12 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason of the capability; candidates);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16: the hand-back on return
 #          sits here; on non-return the cover stands until the team reallocates by consensus)
-# Not specified because undecided: how the team learns of the absence and what it is told, what length makes an
-#          absence long, whether cover needs the team's consensus beyond the colleague's agreement, whether cover
-#          changes a TMLU, how a partial or contested hand-back is agreed, what passes to Product succession &
-#          continuity.
+# Not specified because undecided: whether the member tells the team directly, what length makes an absence long,
+#          whether cover changes a TMLU, how a partial or contested hand-back is agreed, what passes to Product
+#          succession & continuity.
+# Decided (Management Human Resources 16; open register mgmt-079, pt-097; conflict 9): Payroll & benefits tells the
+#          team the fact of the absence only; cover stands on the covering member's agreement, and a disagreement
+#          goes to the team.
 Feature: Long-absence cover
   Reallocating an absent member's responsibilities and planning cover when a
   member is away for a long period.

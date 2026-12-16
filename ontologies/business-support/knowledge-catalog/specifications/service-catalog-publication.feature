@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/service-catalog-publication
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-catalog-owner
 # capability: bss:capability/service-catalog-publication
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Scope decisions, Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; section 2,
 #          Service Management to Product Teams; section 4, Product Teams),
@@ -30,6 +33,7 @@ Feature: Service catalog publication
     And the listing says what the service is and how to request it
     And every team finds it in the one service catalog
 
+  @proposed
   Scenario: A catalog change that is not approved is not published
     Given a catalog change has been drafted for a listing
     And the Service catalog owner has not approved it
@@ -38,7 +42,7 @@ Feature: Service catalog publication
     And the drafted catalog change is not shown to any team
 
   Scenario: The catalog lists the service and does not hold the materials
-    Given People-practice training & materials has published a new release of the people-practice materials
+    Given a new release of the people-practice materials has been published in People-practice training & materials
     And the people-practice service itself has not changed
     When a team looks for the people-practice service in the service catalog
     Then the listing of the people-practice service is as it was

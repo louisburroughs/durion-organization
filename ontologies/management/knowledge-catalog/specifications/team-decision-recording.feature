@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-decision-recording
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-consensus-facilitator
 # capability: mgmt:capability/team-decision-recording
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Management domain map extends consensus to this team)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation";
 #          Decisions from review: "How far do legal holds and the retention schedule reach?", "Who may request a legal hold?");

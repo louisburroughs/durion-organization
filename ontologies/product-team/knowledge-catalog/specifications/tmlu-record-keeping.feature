@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/tmlu-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/tmlu-steward
 # capability: pt:capability/tmlu-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from
 #          review, "How far do legal holds and the retention schedule reach?"),
 #          ontologies/product-team/domain-models/journey-map.md (tmlu-agreement, stage 4;
@@ -18,7 +20,9 @@
 # Decided 10 December 2026 (open-register-2/confirm-apply: Q-033; Q-036 with The Board's answer C-01): the team keeps a
 # copy marked as a copy; Employment & separation tells the team that a case has started, after the member has been
 # told; Governance sends no routine request.
-# Not covered, because undecided: the retention period (of a record and of a copy); who in the team may see a record;
+# Decided (open-register-3, P-44 and R-41): a copy is kept exactly as long as the record it belongs to and is
+# disposed of with it.
+# Not covered, because undecided: the record's own retention period; who in the team may see a record;
 # what becomes of a record when a member leaves; producing records for a case.
 # See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
@@ -42,7 +46,7 @@ Feature: TMLU record keeping
 
   Scenario: A member's negotiated TMLU is recorded in the team's own TMLU records
     Given a member of the Product Team and the team have negotiated the member's commitments
-    And the team has agreed them by consensus, with the member as a decider
+    And the team has agreed them by consensus and the member has agreed to them as a party
     And the negotiated commitments have been passed on to be recorded
     When the TMLU steward has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records

@@ -1,17 +1,20 @@
 # id: bss:catalog/specification/expense-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/pricing-and-budget-advisor
 # capability: bss:capability/expense-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decision "Funding"; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams; row "product results"),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 # rules: bss:catalog/policy/financial-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
 #        pt:catalog/invariant/consensus-not-voting
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle.
 Feature: Expense advice
   Advises a team on planned and recurring expenses and how they affect its product economics and budget.
   The team decides; advice never becomes approval.

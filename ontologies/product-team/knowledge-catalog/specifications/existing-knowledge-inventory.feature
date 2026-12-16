@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/existing-knowledge-inventory
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/practitioner-researcher
 # capability: pt:capability/existing-knowledge-inventory
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing roles);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
 #          stages 5 and 6); guidelines/product-ontology/08-how-to-build.md (step 3, a method, not a ratified rule);
@@ -66,6 +69,7 @@ Feature: Existing knowledge inventory
     And each conflict is listed as a gap for the Catalog steward
 
   # Basis: The Board's answer C-05 (fourth open register) and pt5-060 (fifth open register, 11 December 2026; Proposal)
+  @proposed
   Scenario: A Technical Team draft that does not state masking is not taken in
     Given the team has asked the Technical Team for labelled draft proposals from the product's code and stories
     And a draft arrives without a statement that personal data was masked, with its masking record id

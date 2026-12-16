@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/benefits-administration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/benefits-administration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources: Organizational
 #          well-being; Payroll & benefits), ontologies/management/domain-models/context-map.md
 #          (Benefits & wellness providers and Payroll & benefits),

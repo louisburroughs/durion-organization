@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/ai-agent-standards-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/ai-agent-standards-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, AI governance),
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard: trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, candidate mode and roles),
@@ -11,7 +13,8 @@
 # in Technical standards approval, by Management Team consensus with the CTO's agreement, and recorded with its reasons.
 # Decided (Shared Operations 2): the check against security policies and obligations comes before the decision;
 # there is no consultation of Standards' own.
-# Not covered, because undecided: what follows a return; what the requirements hold; whether a check of
+# Decided (third open register, tech3-046): a returned proposal may be put forward again as a new version answering each recorded reason.
+# Not covered, because undecided: what the requirements hold; whether a check of
 # something against approved requirements sits here.
 # See Open questions in capabilities/ai-agent-standards-approval.md.
 Feature: AI agent standards approval

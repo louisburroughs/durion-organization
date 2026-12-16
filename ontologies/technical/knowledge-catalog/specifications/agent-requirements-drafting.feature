@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/agent-requirements-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/agent-requirements-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Decisions from review, "Who approves technical standards?" and
 #          "Who owns AI governance for product AI agents?"),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent evaluation tooling),
@@ -10,11 +13,12 @@
 #          Architecture & Standards 4)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: the context-map row by which the draft reaches Technical standards; how the security
+# Not covered, because undecided: the cross-domain contract for the row to Technical standards; how the security
 # and privacy policies reach Automation & agent tooling. See Open questions in
 # capabilities/agent-requirements-drafting.md.
 Feature: Agent requirements drafting
 
+  @proposed
   Scenario: A draft no person has confirmed goes nowhere
     Given AI has helped draft AI agent requirements
     And the Agent tooling engineer has not confirmed the draft

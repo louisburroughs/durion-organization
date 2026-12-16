@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/contract-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/contract-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Contract support; Scope decisions, Contract
 #          signature; Decisions from review, legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (sections 1, 3 and 4),
@@ -11,10 +13,12 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-14, R-10)
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-14, R-10, C-02),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-043),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Financing documents are not drafted in Contract support (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, bss-119); no scenario is needed.
 # Not covered, because undecided: the transaction contracts of a product's sale or spin-off (whether this
 # capability covers them); the outside service cannot deliver; the Contract counsel does
@@ -66,7 +70,7 @@ Feature: Contract drafting
     And the team has agreed terms with the counterparty
     When the team brings the agreed terms back for drafting
     Then a final draft on the agreed terms is drafted and approved by the Contract counsel
-    And the final draft goes on to the check against the delegated signature limit
+    And the final draft goes on to the check in Signature routing, against the delegated signature limit for a purchase only
 
   Scenario: Purchase requirements reach drafting only with the team's request
     Given a team asks for a vendor contract and brings its purchase requirements with the request

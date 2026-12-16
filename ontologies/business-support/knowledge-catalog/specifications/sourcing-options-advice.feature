@@ -1,20 +1,24 @@
 # id: bss:catalog/specification/sourcing-options-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/sourcing-advisor
 # capability: bss:capability/sourcing-options-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement", "Funding"
 #          and "Buying services from outside"; Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2; rows "partner requirements",
 #          "team budgets" and "sourcing and vendor advice"),
 #          bss:catalog/contract/recruiting-partner-search (guarantee 2),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4 and 10; People Enablement 11;
+#          Service Management 1),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-07: no separate limit for a model provider account),
-#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-16: "used across teams" is Procurement's list of shared vendors)
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-16: "used across teams" is Procurement's list of shared vendors),
+#          ontologies/management/domain-models/reviews/open-register-5 (mgmt5-028: the event shared-vendor-listed)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement and
-# its list of shared vendors become known, a team that is not a Product Team, a route that depends on an
+# Scenarios cover only what recorded sources settle.
+# No scenario covers the full list of sourcing routes, how the vendors held in the Management Team's Procurement for every product become known,
+# a team that is neither a Product Team nor Business Support buying outside help for its own services, a route that depends on an
 # outside-buying limit (no limit has a value), when a person joins for an unusual or large purchase, or the review
 # after the advice is handed over: each is an open question in the capability entry.
 Feature: Sourcing options advice
@@ -48,10 +52,10 @@ Feature: Sourcing options advice
     Then the options point the team to a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment
     And no build-or-buy decision is taken by the Business Support Team
 
-  Scenario: Something used across teams is bought by the Management Team's Procurement
+  Scenario: Something used across teams is bought in the Management Team's Procurement
     Given the need is for something used across teams
     When sourcing options are set out for the team
-    Then the options state that the Management Team's Procurement buys it and holds the contract
+    Then the options state that it is bought, and its contract held, in the Management Team's Procurement
     And no order for it is placed by the team or by the Business Support Team
 
   Scenario: A team's own AI model provider account is bought by the team within its limits
@@ -64,7 +68,7 @@ Feature: Sourcing options advice
     Given the need is an AI model provider account
     And the provider is on the Management Team Procurement's published list of shared vendors
     When sourcing options are set out for the team
-    Then the options state that the provider is used across teams and that Procurement buys it and holds the contract
+    Then the options state that the provider is used across teams and that it is bought, and its contract held, in Procurement
     And the advice decides nothing and adds no provider to the list
 
   Scenario: A provider not on the list stays the team's own account

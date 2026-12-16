@@ -1,17 +1,22 @@
 # id: tech:catalog/specification/technical-service-offering
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/technical-service-offering
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (purpose; Packaging & dissemination; scope decision
 #          "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (rows "service catalog" and "service agreements: research,
 #          tools, methods"),
 #          ontologies/management/domain-models/context-map.md (Technical Team row with Shared services management),
 #          ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement, stage 2),
-#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations)
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what a description holds; where the proposed service levels of a Technical Team
-# service are drafted; whether the service catalog lists Technical Team services; what follows a decline.
+# service are drafted; what follows a decline.
 # See Open questions in capabilities/technical-service-offering.md.
 Feature: Technical service offering
 
@@ -22,6 +27,7 @@ Feature: Technical service offering
     Then the technical service offering description passes to Service catalog & service levels
     And it passes to Shared services management, for the check against service standards and the agreement of terms
 
+  @proposed
   Scenario: A drafted description is not passed on until the Innovation disseminator approves it
     Given an offering description has been drafted
     When the Innovation disseminator has not approved it, or declines it

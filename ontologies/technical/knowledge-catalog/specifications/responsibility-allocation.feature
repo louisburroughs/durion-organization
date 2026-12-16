@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/responsibility-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/tmlu-steward
 # capability: tech:capability/responsibility-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason, relation to Project management and
 #          role edges of the capability), ontologies/technical/domain-models/journey-map.md

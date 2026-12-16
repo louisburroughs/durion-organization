@@ -1,13 +1,15 @@
 # id: pt:catalog/specification/roadmap-prioritization
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/roadmap-steward
 # capability: pt:capability/roadmap-prioritization
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3, Finance 6, Management 7)
-# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No periods, counts or thresholds are stated because none is recorded.
 # "Prioritization proposal" and "agreed roadmap" are proposed names (shape only).
 # Not specified because undecided: what a roadmap must contain and the period it covers; which inputs must be present
 #          before an order is proposed; where the line of the existing product scope falls; whether a strategic theme
-#          binds the roadmap; what follows when the team still cannot reach consensus.
+#          binds the roadmap; what counts as deadlock beyond P-17 (the route is decided: E-0 to E-3, K-03).
 Feature: Roadmap prioritization
   Deciding and ordering the improvements to the product within its existing scope,
   as a collective team decision informed by strategy, feedback and analysis.
@@ -53,7 +55,7 @@ Feature: Roadmap prioritization
   # Decisions from the steward survey, Product Evolution 3.
   Scenario: An imposed change is re-prioritized only on Product engineering's assessment
     Given a mandatory cross-team change, a retired standard or an ending AI model affects the product
-    And Product engineering has not yet reported its assessment of the change
+    And the assessment of the change from Product engineering is not yet in hand
     When the Roadmap steward is to propose a new order for the change
     Then no order is proposed for it
     And once the assessment is in hand, the team orders the change by consensus

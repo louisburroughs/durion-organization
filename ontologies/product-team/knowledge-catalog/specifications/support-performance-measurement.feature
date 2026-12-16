@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/support-performance-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-performance-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason,
 #          role edges, relations to Customer feedback & discovery and Business analytics),
 #          ontologies/product-team/domain-models/context-map.md (row "questions & complaints"; section 2),

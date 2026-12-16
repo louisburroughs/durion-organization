@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/openapi-specification-generation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/api-contract-steward
 # capability: tech:capability/openapi-specification-generation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; purpose; scope decisions),
 #          ontologies/technical/domain-models/context-map.md ("OpenAPI.yaml, permissions.yaml"; "API documentation
 #          standards"; external party "Specification bodies OpenAPI · MCP · OKF"), ontologies/technical/domain-models/journey-map.md
@@ -37,6 +40,7 @@ Feature: OpenAPI specification generation
     And the human-readable and machine-readable descriptions come from the same implementation metadata
     And nothing in the team's API source or contracts is changed by the generation
 
+  @proposed
   Scenario: The same API source gives the same OpenAPI document
     Given a release of the OpenAPI generation tooling
     And an API source that has not changed

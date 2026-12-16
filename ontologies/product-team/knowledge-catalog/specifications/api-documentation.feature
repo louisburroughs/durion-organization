@@ -1,12 +1,15 @@
 # id: pt:catalog/specification/api-documentation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/api-documentation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          guidelines/product-ontology/05-contracts-and-tools.md (Document at the point of implementation; Generate the
 #          human and machine interfaces; both Established); guidelines rule 8 (Established);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8 and 10)
-# rules: none in a catalog; guidelines rules 7 and 8 (Established)
+# rules: tech:catalog/policy/engineering-principles-architecture (EP-ARC-03); guidelines rules 7 and 8 (Established)
 # Decided 7 December 2026: documentation goes on to guide 5 when no Technical standard is maintained; "stale" means out
 # of step with the capability contract or the OpenAPI document (Product Ontology 8); missing or stale documentation is a
 # finding for the team's release decision, blocking only under an approved standard or a check the team adopted
@@ -34,6 +37,7 @@ Feature: API documentation
     When the documentation is generated
     Then the description is at most eight sentences long
 
+  @proposed
   Scenario: AI-written explanatory text is reviewed after it is published
     Given explanatory text for an operation has been written by AI within set limits
     When the documentation is published

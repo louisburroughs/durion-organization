@@ -1,17 +1,20 @@
 # id: tech:catalog/specification/innovation-generalization
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-generalizer
 # capability: tech:capability/innovation-generalization
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Generalization & validation; purpose),
 #          ontologies/technical/domain-models/context-map.md (design principle 3; rows "promising results" and
 #          "validated innovations"; section 2, "ACL in Experimentation & Innovation"),
-#          ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stages 5 and 6),
+#          ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stage 5), ontologies/technical/domain-models/journey-map.md (Generalizing and validating an innovation, stage 1),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
 #          tech:catalog/contract/product-team-innovation-intake (guarantees 1, 5 and 10),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not covered, because undecided: generalizing with no Technical Team experiment; waiting for the recording of intellectual property; data in the material; withdrawal by the origin team;
+# Not covered, because undecided: generalizing with no Technical Team experiment; waiting for the recording of intellectual property; how personal data in the material is masked; withdrawal by the origin team;
 # shared semantic models.
 # See Open questions in capabilities/innovation-generalization.md.
 Feature: Innovation generalization
@@ -23,6 +26,7 @@ Feature: Innovation generalization
     Then the innovation stands as a generalized innovation, naming its origin team
     And it is available for cross-context validation
 
+  @proposed
   Scenario: A draft generalization is not a generalization until the Innovation generalizer approves it
     Given a draft generalization has been prepared
     When the Innovation generalizer has not approved it, or declines it because it does not keep the original meaning

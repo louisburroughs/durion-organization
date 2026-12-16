@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/bundle-indexing-and-competency-testing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/bundle-indexing-and-competency-testing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason;
 #          roles; relations; pt:journey/pre-release-ontology-check stages 1, 2, 5 and 6;
 #          pt:journey/existing-product-ontology-build stage 22); guidelines/product-ontology/06-quality.md;
@@ -10,8 +13,8 @@
 #          Product Team glossary ("Validation tooling");
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10 and 11);
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
-# Roles are candidates from the Product Team graph. The mode (deterministic, secondary AI-led and human-approved) is
-#          a candidate.
+# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+# The mode (deterministic, secondary AI-led and human-approved) is a candidate.
 # Decided 7 December 2026: a first build must pass its competency tests before the bundle becomes the working source;
 #          other failures are findings for the team's release decision, blocking only under an approved standard or a
 #          check the team adopted (Product Ontology 10); the findings go into Catalog change control's pre-release
@@ -41,6 +44,7 @@ Feature: Bundle indexing and competency testing
     And nothing in the bundle is approved or corrected by the checks
 
   # Basis: graph mode reason ("competency questions are AI-drafted and approved by a role holder")
+  @proposed
   Scenario: A drafted competency question counts only once it is approved
     Given a competency question for a domain has been drafted
     When the Catalog steward approves it

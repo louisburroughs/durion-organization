@@ -1,17 +1,20 @@
 # id: bss:catalog/specification/marketing-compliance-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/marketing-methods-steward
 # capability: bss:capability/marketing-compliance-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
-# Roles named here are candidate roles from the graph; none is agreed.
-# No scenario states a law: the RAG holds no source on advertising,
-# marketing-consent or privacy law (US federal or state, or Canada).
+# Roles named here are roles from the graph, accepted in approval round 4a.
+# No scenario states a law: the RAG holds one research note on marketing and consent
+# (US federal, Canada federal), evidence and not policy, and no source for any US state or Canadian province.
 Feature: Marketing compliance guidance
-  The advertising, consent and privacy constraints that Legal has explained
-  and Privacy & data protection has published are built into the shared
+  The advertising, consent and privacy constraints explained in Regulatory & compliance advisory
+  and published in Privacy & data protection are built into the shared
   marketing methods and templates, so teams' own marketing starts from a
   compliant pattern.
 
@@ -20,14 +23,15 @@ Feature: Marketing compliance guidance
     And the regulatory advisor has explained the advertising and consent constraints that apply to it
     When the marketing methods steward approves the constraints built into it
     Then the method or template carries those constraints
-    And it states no legal constraint that Legal has not explained
+    And it states no legal constraint that has not been explained in Regulatory & compliance advisory
 
   Scenario: Privacy requirements are carried as published
-    Given Privacy & data protection has published privacy requirements that bear on marketing
+    Given privacy requirements that bear on marketing have been published in Privacy & data protection
     When the requirements are built into a marketing method or template
     Then the method or template carries the published requirements as they are
-    And Marketing methods & training keeps no version of the requirements of its own
+    And no version of the requirements of its own is kept in Marketing methods & training
 
+  @proposed
   Scenario: Constraints that are not approved are not carried into a published method or template
     Given constraints have been drafted into a marketing method or template
     And the marketing methods steward has not approved them
@@ -37,8 +41,8 @@ Feature: Marketing compliance guidance
 
   Scenario: New or changed constraints are confirmed before they are approved
     Given privacy constraints and advertising and consent constraints that are new or changed have been drafted into a method or template
-    When Privacy & data protection has confirmed the privacy constraints
-    And Regulatory & compliance advisory has confirmed the advertising and consent constraints
+    When the privacy constraints have been confirmed in Privacy & data protection
+    And the advertising and consent constraints have been confirmed in Regulatory & compliance advisory
     And the marketing methods steward approves the constraints built in
     Then the check of the method or template has passed
 
@@ -65,7 +69,7 @@ Feature: Marketing compliance guidance
 
   Scenario: Affected methods and templates are flagged and updated after a change in marketing rules
     Given a change in advertising, consent or privacy rules affecting marketing has been identified
-    And Legal has explained the changed obligations
+    And the changed obligations have been explained
     And a published method or template carries the constraints that changed
     When the change is known and the update is not yet approved
     Then the method or template stays available, flagged as carrying a superseded constraint

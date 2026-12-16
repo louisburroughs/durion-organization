@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/ontology-freshness-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-quality-toolsmith
 # capability: tech:capability/ontology-freshness-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose),
 #          ontologies/technical/domain-models/context-map.md ("quality criteria"; "ontology validation tooling"),
 #          ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stages 2 and 3),
@@ -15,6 +18,7 @@
 # version is measured here. See Open questions in capabilities/ontology-freshness-measurement.md.
 Feature: Ontology freshness measurement
 
+  @proposed
   Scenario: Stale entries are found by comparing entries with their sources
     Given an ontology is to be measured
     And its entries record their review dates and the sources they rest on

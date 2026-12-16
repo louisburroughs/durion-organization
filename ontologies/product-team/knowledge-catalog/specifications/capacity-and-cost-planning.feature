@@ -1,14 +1,18 @@
 # id: pt:catalog/specification/capacity-and-cost-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/capacity-and-cost-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/revenue-and-cost-forecasting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
-# Roles are candidates from the Product Team graph. No amounts, periods, margins or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No amounts, periods, margins or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason,
 # and on Finance 7: plans that shape spending stand on the accountable role's approval.
 # Not specified because undecided: what a capacity plan must contain and the periods it covers;
-#          (where the tracked cost comes from is settled, third open register pt3-047: the providers' own figures, reconciled in Team budget & P&L; no scenario written yet);
 #          what happens to an earlier plan when a new one is approved; whether usage trends are a condition of a plan.
+# Settled: the tracked cost comes from the providers' own figures, reconciled in Team budget & P&L (third open register pt3-047);
+#          no scenario written yet (whether to add one is open).
 Feature: Capacity and cost planning
   Forecasting production load, planning the infrastructure capacity to meet it
   and tracking what that capacity costs.
@@ -41,6 +45,7 @@ Feature: Capacity and cost planning
     When the production and infrastructure cost forecast is asked for to gather the planned spend
     Then the drafted cost forecast is not given as the production and infrastructure cost forecast
 
+  @proposed
   Scenario: A draft the Delivery engineer declines does not stand
     Given a capacity plan and its cost forecast have been drafted
     When the Delivery engineer declines the draft

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/common-hiring-within-corporate-procedures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/common-hiring-within-corporate-procedures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/hire-approval-on-published-conditions,
 #        pt:catalog/invariant/consensus-not-voting
 # sources: pt:catalog/specification/member-selection-and-hiring; bss:catalog/specification/hiring-under-corporate-procedures;
@@ -15,8 +18,8 @@
 #          See the entry's Differences and Open questions.
 # Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own).
 # Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's selection; it only
-#          returns the matter to the team, and nobody is handed over for employment on it alone. Not specified because
-#          undecided: what happens if the team still cannot reach consensus.
+#          returns the matter to the team, and nobody is handed over for employment on it alone. Decided (K-04;
+#          mgmt5-021): nobody is handed over until the team agrees, and the team may withdraw the need.
 Feature: Hiring within corporate procedures (common)
   The team hands its selected hire over for employment and follows the corporate hiring procedures.
 
@@ -45,6 +48,7 @@ Feature: Hiring within corporate procedures (common)
     Then no hire is handed over to the Management Team
     And a hire is handed over only when the team itself has reached consensus on a candidate
 
+  @proposed
   Scenario: The hand-over does not offer or employ
     Given the team has handed over the person it selected
     When the hire is carried through

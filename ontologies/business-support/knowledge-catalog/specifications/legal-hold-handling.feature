@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/legal-hold-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/legal-hold-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention;
 #          Decisions from review, who may request a legal hold, and how far legal holds and the
 #          retention schedule reach),
@@ -20,12 +23,12 @@
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
 # (mgmt:journey/workplace-leaver-recovery, stage 4) only.
 # Not covered, because undecided: whether the stage only checks for a hold or can lead to a new one;
-# how the holder is told and how it confirms that disposal is suspended; how the check is ordered
-# against the closing of accounts and release of licences in the leaver journey; what a hold's scope
+# how the holder is told and how it confirms that disposal is suspended; what a hold's scope
 # records about a person; what the law requires to be preserved. See Open questions in
 # capabilities/legal-hold-handling.md.
 Feature: Legal hold handling
 
+  @proposed
   Scenario: A legal hold is placed only once the Records manager has approved what it covers
     Given Legal, Disputes & claims or Compliance has requested a legal hold
     And what the hold covers has been proposed
@@ -53,6 +56,7 @@ Feature: Legal hold handling
     Then it learns that none does
     And the mail and chat are kept and disposed of under the retention schedule
 
+  @proposed
   Scenario: A legal hold is lifted only when the matter has ended and the Records manager approves
     Given a legal hold is in place
     And the matter has ended and lifting the hold has been asked for

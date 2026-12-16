@@ -1,9 +1,13 @@
 # id: bss:catalog/specification/external-training-programme-sourcing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/people-practice-trainer
 # capability: bss:capability/external-training-programme-sourcing
-# Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7 and 9; Data Management & Security 12), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-101)
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7 and 9; Data Management & Security 12), ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-101), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05)
+# rules: bss:catalog/policy/people-practice-materials-follow-management-frameworks,
+#        mgmt:catalog/policy/published-roles-and-base-pay
 Feature: External training programme sourcing
   Programmes and materials from outside training providers are searched for,
   judged for fit and adapted to Durion's practices. The training gap is

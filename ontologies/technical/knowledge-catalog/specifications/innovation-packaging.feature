@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/innovation-packaging
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/innovation-packaging
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; purpose; Decisions from review,
 #          "How many registers…"),
 #          ontologies/technical/domain-models/context-map.md (rows "validated innovations" and "reusable components"),
@@ -27,6 +30,7 @@ Feature: Innovation packaging
     Then the tooling is a packaged innovation, a reusable asset other teams can pick up
     And it passes to Adoption documentation and to Reusable frameworks & components
 
+  @proposed
   Scenario: An assembled package is not released until the Innovation disseminator approves it
     Given a package has been assembled
     When the Innovation disseminator has not approved it, or declines it
@@ -50,6 +54,7 @@ Feature: Innovation packaging
     Then packaging drafts no standard proposal and sends nothing straight to Technical standards
     And the item can go towards a standard proposal only through the pattern catalog, once it is proven in use
 
+  @proposed
   Scenario: A packaged innovation outside the maintained reusable set is corrected only on approval
     Given a packaged innovation is not in the maintained reusable set
     And adopters have been told of a fault in it

@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/innovation-adoption-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/innovation-adoption-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; Reusable frameworks &
 #          components; purpose "Demonstrate, don't police"; Decisions from review, "How many registers does the
 #          Technical Team keep of what it has recommended and who adopted it?"),

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/equipment-disposal
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/equipment-disposal
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Workplace technology & support; Decisions from review,
 #          disposal of old equipment; reach of legal holds and the retention schedule),
 #          ontologies/management/knowledge-graph/graph.yaml (capability description, mode reason, relates_to edges),
@@ -23,6 +26,7 @@ Feature: Equipment disposal
     Then the equipment is out of use and disposed of
     And the disposal is recorded
 
+  @proposed
   Scenario: Nothing is disposed of before a role holder confirms that company data is removed
     Given a piece of workplace equipment is to be taken out of use
     And no role holder has confirmed that company data has been removed from it

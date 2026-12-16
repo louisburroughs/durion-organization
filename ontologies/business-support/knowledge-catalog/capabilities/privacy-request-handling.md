@@ -2,8 +2,8 @@
 id: bss:catalog/capability/privacy-request-handling
 status: accepted
 steward: bss:role/privacy-officer
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [bss:capability/privacy-request-handling]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Privacy & data protection; Decisions from review, how far legal holds and the retention schedule reach)
@@ -31,7 +31,7 @@ This entry states no law. No source in the RAG covers a person's rights over the
 
 Privacy & data protection subdomain, Data Management & Security domain, Business Support Team (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
 
-The graph relates the capability to the Management Team's Compliance, "lead of an authority's inquiry; the single point of contact". The Management Team's decision is that Compliance always leads a government inquiry, on any subject including privacy, and that the subdomain that knows the subject supplies the facts and records ([policy](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md), points 1 and 2). The Business Support context map also has "Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way"; how the two fit is open (open question 1).
+The graph relates the capability to the Management Team's Compliance, "lead of an authority's inquiry; the single point of contact". The Management Team's decision is that Compliance always leads a government inquiry, on any subject including privacy, and that the subdomain that knows the subject supplies the facts and records ([policy](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md), points 1 and 2). The Business Support context map also has "Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way". How the two fit is settled: later inquiries are led from Compliance, with Privacy & data protection supplying the facts (Business Support steward survey, Data Management & Security 7).
 
 ## Roles
 
@@ -48,7 +48,7 @@ Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic
 ## Starts when
 
 - For an authority's inquiry: a data protection authority's inquiry is led from Compliance and Compliance asks Privacy & data protection for the facts and records (graph description; policy point 2).
-- In this journey: after notices have been delivered (stage 5), an authority asks questions about the breach (stage 6). Whether every such question is an "inquiry" in the sense of the Compliance policy is not recorded (open question 1).
+- In this journey: after notices have been delivered (stage 5), an authority asks questions about the breach (stage 6). Such later inquiries are led from Compliance (Data Management & Security 7).
 - For an individual: "A person asks to see, correct, delete, move or stop the use of their personal data, directly or through a customer" (trigger of `bss:journey/privacy-request-handling`, candidate).
 
 ## Ends when
@@ -61,6 +61,7 @@ Candidate, from the graph. Mode: AI-led and human-approved, with a deterministic
 Settled by a recorded source:
 
 - **Compliance leads an authority's inquiry and is the single point of contact**; Privacy & data protection supplies the facts and records and does not answer the authority itself (graph description and edge; [Management policy](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md), points 1 and 2).
+- **An authority's later inquiries after a breach notice are led from Compliance**, with Privacy & data protection supplying the facts; the notice itself goes on the Data protection authorities row (Business Support steward survey, Data Management & Security 7).
 - **Nothing about a person is released and nothing deleted until a role approves it**; AI finds the data and drafts (graph mode reason, candidate).
 - **Retained records are retrieved by the Records manager** (graph, contributing role). Company records called for by an inquiry are found and handed over in [Records production](records-production.md), which sits beside this capability at stage 6.
 - **Action on a person's data is taken by whoever holds it** (stage 5 of `bss:journey/privacy-request-handling`, "Action by whoever holds the data"; [policy](../policies/retention-schedule-and-legal-holds-reach-everything.md), point 2, for the same pattern on retention).
@@ -68,7 +69,6 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- Whether an authority's follow-up questions after a breach notice go through Compliance as an inquiry, or are answered from Privacy & data protection under the Data protection authorities row.
 - Where Durion processes data on a business customer's behalf, whether a person's request is the customer's to answer (gap in `bss:journey/privacy-request-handling`, stage 1).
 - Which law applies to a person or to an authority: the US states and Canadian provinces involved are not recorded (gap in the same journey, stage 2; gap in `bss:journey/personal-data-breach-notification`, stage 2).
 - How facts and records reach Compliance, and how an action reaches a holder in another team: no context-map row carries either.
@@ -99,7 +99,7 @@ Nothing in the Business Support or Management RAG covers what a person may ask a
 
 ## Open questions
 
-1. **Authority follow-up after a breach: inquiry through Compliance, or the Data protection authorities row?** The graph and the Management policy put the lead and the single point of contact in Compliance; the Business Support context map links data protection authorities to Privacy & data protection, two-way, for "notifications, inquiries". Which governs follow-up questions after a breach notice is not recorded, and the line between a routine notice and an inquiry is not defined (Management policy, open questions). Reported as a cross-team conflict.
+1. **Closed.** Authority follow-up after a breach: later inquiries are led from Compliance, with Privacy & data protection supplying the facts (Business Support steward survey, Data Management & Security 7; The Board, round 5c, 15 December 2026, B3).
 2. **The route for facts and records to Compliance.** No context-map row carries them; the two maps carry "privacy obligations", two-way, between Privacy & data protection and Compliance, which may or may not cover it. Government inquiry response lists the same gap from its side.
 3. **What may go to Compliance about a person**, and whether it is reviewed for personal data first (`mgmt.undecided.personal-data-for-an-inquiry` on the Management side).
 4. **The approving role.** The mode reason says "a role approves each release or deletion"; read as the Privacy officer.

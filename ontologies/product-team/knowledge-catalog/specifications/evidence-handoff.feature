@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/evidence-handoff
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/practitioner-researcher
 # capability: pt:capability/evidence-handoff
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing role);
 #          ontologies/product-team/domain-models/context-map.md (row "evidence");
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
@@ -23,6 +26,7 @@ Feature: Evidence handoff
     When the evidence is prepared for the catalog
     Then it is handed to Catalog stewardship & change control with the provenance of each piece
 
+  @proposed
   Scenario: Evidence whose provenance is not known is not handed over
     Given a piece of evidence has been gathered
     And where it came from is not known
@@ -41,6 +45,7 @@ Feature: Evidence handoff
     When the evidence is handed over
     Then the research records it was drawn from stay in Knowledge acquisition & practitioner research
 
+  @proposed
   Scenario: Each handoff is reviewed by the Catalog steward after it is made
     Given evidence has been handed over without waiting on a person
     When the Catalog steward reviews the handoff

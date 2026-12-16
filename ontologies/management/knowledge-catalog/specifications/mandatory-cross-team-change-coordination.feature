@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/mandatory-cross-team-change-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/shared-services-agreement-owner
 # capability: mgmt:capability/mandatory-cross-team-change-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Who runs a change that
 #          every Product Team must make by a fixed date?"; "Which Technical Team subdomain supplies the method
 #          and tooling ...?"), ontologies/management/domain-models/context-map.md (Product Teams and Shared
@@ -17,7 +19,7 @@
 # approved standard that forces change, or a decision to exit a vendor); the declaration triggers the Technical
 # Team's method (needs agreement from tech-experimentation-innovation).
 # Not covered, because undecided: what happens when a team will miss the fixed date of a change forced by a
-# vendor's exit; whether Business Support and the Technical Team are bound; how a fixed date is chosen or moved.
+# vendor's exit; whether Business Support and the Technical Team are bound; how a fixed date is chosen, and whether it may move other than as C-16 allows.
 # See Open questions in capabilities/mandatory-cross-team-change-coordination.md.
 Feature: Mandatory cross-team change coordination
 
@@ -41,7 +43,7 @@ Feature: Mandatory cross-team change coordination
 
   Scenario: No change is declared without a recorded decision behind it
     Given a change is proposed as mandatory
-    And no approved standard forces it and no decision to exit a vendor has been recorded
+    And no approved standard forces it, no decision to exit a vendor has been recorded and no published legal obligation forces it
     When its declaration is asked for
     Then it is not declared mandatory
     And it binds no team

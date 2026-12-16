@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/tmlu-commitment-negotiation-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/tmlu-facilitator
 # capability: bss:capability/tmlu-commitment-negotiation-support
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/product-team-rebuild, stage 5. A negotiation without agreement
 # follows the steward survey, Coaching & Advice 1 and 12, and the Business Support Team's own
 # case Coaching & Advice 6. Who must agree follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20),
@@ -49,7 +51,7 @@ Feature: TMLU commitment negotiation support
     When the member and the colleagues the TMLU affects do not reach agreement
     Then nothing is recorded, since a TMLU is recorded only after agreement of those affected
     And whole-team consensus applies only to a dispute
-    And the matter goes to consensus facilitation, then to the Management Team for a decision
+    And the matter goes to consensus facilitation, then to the Management Team for a decision, which does not set the member's TMLU
     And neither the facilitator nor AI decides the commitments
 
   Scenario: A Business Support Team member's renegotiation after a held review needs the consensus of the member and the team
@@ -57,7 +59,7 @@ Feature: TMLU commitment negotiation support
     And a renegotiation of the member's commitments is facilitated
     When the member and the team do not reach consensus
     Then nothing is recorded in Responsibilities & TMLUs
-    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate, then to the Management Team for a decision
+    And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate, then to the Management Team for a decision, which does not set the member's TMLU
     And neither the facilitator nor AI decides the commitments
 
   Scenario: The Business Support Team's own negotiation is facilitated

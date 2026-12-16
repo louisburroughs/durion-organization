@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/cross-team-improvement-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/cross-team-improvement-sharing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Management domain map extends consensus to this team)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review: "Who measures and improves the company's
 #          own processes, and is there a company-wide quality system?"; "Who organizes the kaizen and gemba walks"); both teams'

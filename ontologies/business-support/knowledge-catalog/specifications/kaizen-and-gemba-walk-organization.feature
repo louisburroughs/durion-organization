@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/kaizen-and-gemba-walk-organization
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/improvement-walk-host
 # capability: bss:capability/kaizen-and-gemba-walk-organization
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/team-process-improvement, stage 4. How a walk starts, whether a team
 # must take part and AI's part follow the steward survey, Coaching & Advice 9; which changes
 # reach a walk, Coaching & Advice 10; what may be shown, Coaching & Advice 11 and Team

@@ -1,16 +1,19 @@
 # id: pt:catalog/specification/customer-onboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/onboarding-specialist
 # capability: pt:capability/customer-onboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its edges);
 #          ontologies/product-team/domain-models/domain-map.md (Customer onboarding & education; Decisions from review,
 #          "Where does customer-specific setup sit when a new customer starts");
-#          ontologies/product-team/domain-models/journey-map.md ("Expanding an existing customer account", stages 3 to 5;
+#          ontologies/product-team/domain-models/journey-map.md ("Expanding an existing customer account", stages 3 to 6;
 #          "Onboarding a new customer", stages 1 to 7; "Preparing a new customer's environment", stages 1 and 6);
 #          pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education;
 #          pt:catalog/contract/customer-environment-and-data-migration (guarantee 2);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1 and 2;
-#          Go-to-Market 15; Product Development 9 and 10)
+#          Go-to-Market 15; Product Development 9 and 10);
+#          ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-079)
 # Not specified because undecided: how the agreed terms reach Customer onboarding & education.
 #          See Open questions in capabilities/customer-onboarding.md.
 Feature: Customer onboarding
@@ -35,9 +38,9 @@ Feature: Customer onboarding
 
   Scenario: Contact with the customer's people is led and arranged in onboarding
     Given the setup calls for contact with the customer's people
-    When Product engineering or DevOps needs to reach them
-    Then Customer onboarding & education leads and arranges the contact
-    And Product engineering connects to the customer's systems on its own row through an anti-corruption layer
+    When work in Product engineering or DevOps needs to reach them
+    Then the contact is led and arranged in Customer onboarding & education
+    And the connection to the customer's systems is made in Product engineering, on its own row through an anti-corruption layer
 
   Scenario: An integration is handed back only after it is deployed
     Given Product engineering has built an integration the setup asked for
@@ -88,7 +91,7 @@ Feature: Customer onboarding
   Scenario: Only an expansion that needs setup goes through it, on a request from Customer success & accounts
     Given an existing customer's subscription has been expanded on agreed terms
     When the expansion needs new configuration, data migration or integration
-    Then Customer success & accounts asks Customer onboarding & education for the setup
+    Then the setup is asked of Customer onboarding & education from Customer success & accounts
     And the Onboarding specialist confirms the scope before the setup is planned
 
   Scenario: An expansion that needs no setup does not pass through onboarding

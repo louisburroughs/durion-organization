@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/story-to-capability-decomposition-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/specification-practice-coach
 # capability: tech:capability/story-to-capability-decomposition-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Specification & contract methods; purpose
 #          "Demonstrate, don't police"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "specification & contract templates";
@@ -18,6 +21,7 @@
 # capabilities/story-to-capability-decomposition-method.md.
 Feature: Story-to-capability decomposition method
 
+  @proposed
   Scenario: A drafted revision becomes the method only once the Specification practice coach approves it
     Given a need to change the template for turning user stories into capabilities has been found
     And an AI agent has drafted a revised method and template from worked examples
@@ -25,12 +29,14 @@ Feature: Story-to-capability decomposition method
     Then the revised method and template are offered to the Product Teams
     And the method approved before is replaced
 
+  @proposed
   Scenario: A declined revision leaves the method as it was
     Given an AI agent has drafted a revised method and template
     When the Specification practice coach declines the revision
     Then nothing is offered to the Product Teams
     And the method approved before stands
 
+  @proposed
   Scenario: The method follows the guidelines' meaning of a capability
     Given a revised method is drafted
     When the Ontology methodologist checks it against the domain decomposition

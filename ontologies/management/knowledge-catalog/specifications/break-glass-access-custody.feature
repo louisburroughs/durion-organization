@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/break-glass-access-custody
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/break-glass-access-custody
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, who holds emergency
 #          (break-glass) access to critical accounts held by one person or one team),
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review, does Identity &
@@ -20,7 +23,7 @@
 # Support); the Product Team's request event (pt4-039); the row to Enterprise risk (mgmt4-056, row 2).
 # Not covered, because undecided: whether
 # emergency access is used while the departing member is still available; what makes an account critical;
-# who the authorised holder is and who names them; who is told of a use.
+# who the authorised holder is and who names them; who, besides the requesting team (mgmt5-008), is told of a use.
 # See Open questions in capabilities/break-glass-access-custody.md.
 Feature: Break-glass access custody
 
@@ -43,6 +46,7 @@ Feature: Break-glass access custody
     When emergency access to the account is held or used
     Then it is held and used within that access policy
 
+  @proposed
   Scenario: Only a person uses emergency access
     Given emergency access to a critical account is held
     When the account has to be recovered

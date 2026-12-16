@@ -1,14 +1,15 @@
 # id: mgmt:catalog/specification/strategic-theme-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/strategic-theme-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Governance; Consensus decisions & escalation),
 #          ontologies/management/domain-models/context-map.md (Governance to Strategy; Strategy to Product
 #          portfolio management; Strategy to Capital planning; Product Teams and Strategy),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 2)
 # Not covered, because undecided: what happens when the Management Team does not reach consensus on them;
 # a theme changed or withdrawn while plans rest on it; whether a theme binds a Product Team.
-# The second scenario rests on the capability's candidate mode (AI-assisted).
 # See Open questions in capabilities/strategic-theme-setting.md.
 Feature: Strategic theme setting
 
@@ -26,8 +27,8 @@ Feature: Strategic theme setting
     Then the draft is not given as the corporate themes and goals
     And nothing is passed to Product portfolio management, Capital planning or the Product Teams on the draft
 
-  Scenario: The themes and goals are set within the authority Governance grants
-    Given Governance has granted the decision rights within which strategy is set
+  Scenario: The themes and goals are set within the authority granted in Governance
+    Given the decision rights within which strategy is set have been granted in Governance
     When the Management Team agrees the corporate themes and goals
     Then the themes and goals rest on those decision rights
 

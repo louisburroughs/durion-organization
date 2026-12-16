@@ -1,21 +1,21 @@
 # id: bss:catalog/specification/budget-and-limit-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/sourcing-advisor
 # capability: bss:capability/budget-and-limit-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement", "Funding",
 #          "Buying services from outside"; Decisions from review, "Who sets the limits ..." and "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (rows "team budgets" and "sourcing and vendor advice"),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
-# rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
-#        pt:catalog/invariant/consensus-not-voting
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
-#          ontologies/management/domain-models/decisions-steward-survey.md (D-07, R-31: the route above a limit)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5; Finance other 16),
+#          ontologies/management/domain-models/decisions-steward-survey.md (D-07, R-31: the route above a limit),
 #          ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-020)
-# No scenario covers what follows when the review finds guidance
-# wrong, or whether the current period's budget counts while the next is being set: each is an open question in the
-# capability entry.
+# rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/financial-advice-is-advisory,
+#        bss:catalog/policy/alternatives-when-a-plan-does-not-fit, pt:catalog/invariant/consensus-not-voting
+# Scenarios cover only what recorded sources settle.
+# No scenario covers what follows when the review finds guidance wrong: it is an open question in the capability entry.
 Feature: Budget and limit guidance
   Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets.
   The team buys; guidance never becomes approval.
@@ -25,7 +25,7 @@ Feature: Budget and limit guidance
 
   Scenario: A team is shown how its planned buying fits within its budget and the published limits
     Given the outside-buying limits set by the Management Team are published in the service catalog
-    And the team's budget is known to Sourcing & purchasing advice
+    And the team has shared the budget line and amount for its planned buying with its request
     When the team asks the Business Support Team for budget and limit guidance
     Then the team receives guidance on how its planned buying fits within its budget
     And the team receives guidance on how its planned buying fits within the published outside-buying limits

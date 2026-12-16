@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/rag-source-curation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/practitioner-researcher
 # capability: pt:capability/rag-source-curation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Bringing a reference source into the RAG and
 #          keeping it current); ontologies/technical/domain-models/journey-map.md (Turning agent methods into
@@ -13,6 +16,7 @@
 # adopts agent tooling. Decided 9 December 2026 (open register pt-006): entries resting on a withdrawn source. See Open questions in capabilities/rag-source-curation.md.
 Feature: RAG source curation
 
+  @proposed
   Scenario: A source is held as evidence only once a person confirms its licence and accepts it
     Given a reference source has been found and summarised, with where it comes from
     When the Practitioner researcher confirms its licence and accepts it as evidence
@@ -31,6 +35,7 @@ Feature: RAG source curation
     Then it is used as evidence only
     And it is not treated as a rule of the product until the catalog approves the meaning
 
+  @proposed
   Scenario: Each review of a source's currency is recorded
     Given a source is held in the product's RAG
     When the Practitioner researcher reviews whether it is current

@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/outside-service-contracting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-purchasing-coordinator
 # capability: pt:capability/outside-service-contracting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1); ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
-# Roles are candidates from the graphs. No amount or limit value is stated because none is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance; bss:catalog/contract/contract-drafting; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1); ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7); ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-32)
+# Roles are from the graphs, accepted in approval round 4a. No amount or limit value is stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 11 to 13): one limit check against the service catalog; the signature
 #          result comes back here; a provider is a team vendor only once signed; shared vendors are considered first.
 # Decided 7 December 2026 (Legal 1, Service Management 7): the one check sits in Contract support's signature routing;
@@ -16,7 +18,7 @@
 #          that the results that apply to the route are on record, without judging them; the team makes and keeps its own result.
 # Not specified because undecided: whether engaging a provider or accepting
 #          terms needs the team's consensus; what follows when a commitment does not fit the budget; whether a team
-#          may hold a separate contract of its own with a shared vendor; renewals, terminations and notices.
+#          may hold a separate contract of its own with a shared vendor; terminations and notices (a renegotiated contract or a changing amendment is measured again: P-32).
 Feature: Outside service contracting
   Agreeing terms with outside service providers, with contract support, and routing
   anything above the delegated limits for signature.
@@ -64,7 +66,7 @@ Feature: Outside service contracting
     Then the provider is not a team vendor
     And the team may change the terms and pass the contract on again, or withdraw
 
-  # Decision: Finance 13. Needs agreement from mgmt-shared-operations.
+  # Decision: Finance 13.
   Scenario: Shared vendors are considered first but do not bind the team
     Given Procurement of the Management Team has published which vendors are shared
     When the Product Team looks for an outside service provider
@@ -86,7 +88,7 @@ Feature: Outside service contracting
     When the choice needs a contract with the provider
     Then the Team purchasing coordinator asks for the contract here with the chosen provider
 
-  # Decision: open point 2. Needs agreement from mgmt-shared-operations.
+  # Decision: open point 2.
   Scenario: A team's own vendor within its limits needs no supplier risk result from Procurement
     Given the provider is not a vendor every product depends on
     And the contract is within the team's limits

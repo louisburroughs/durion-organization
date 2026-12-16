@@ -1,13 +1,17 @@
 # id: mgmt:catalog/specification/government-inquiry-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/government-inquiry-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from
 #          review, who leads a government inquiry or audit; who may request a legal hold),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10, 11, 13 and 14)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10, 11, 13 and 14;
+#          Finance & Investor Relations 14; Risk & Compliance other 16),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7, 13)
 # rules: mgmt:catalog/policy/compliance-leads-every-government-inquiry,
 #        bss:catalog/policy/who-may-request-a-legal-hold,
 #        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
@@ -51,10 +55,10 @@ Feature: Government inquiry response
     And the response is recorded with the inquiry
 
   Scenario: A legal hold is widened while gathering and released at closure
-    Given Compliance has requested a legal hold for a recorded inquiry
+    Given the Compliance officer has requested a legal hold for a recorded inquiry
     When gathering facts shows that more records must be preserved
-    Then Compliance requests that the hold be widened
-    And when the inquiry closes, Compliance requests the release of every hold it requested for it
+    Then the Compliance officer requests that the hold be widened
+    And when the inquiry closes, the Compliance officer requests the release of every hold it requested for it
 
   Scenario: Records go to Compliance with a privacy review only when personal data is found
     Given an inquiry is recorded in Compliance
@@ -74,4 +78,4 @@ Feature: Government inquiry response
     When the agency proposes a penalty or a settlement
     Then no penalty or settlement is agreed in Compliance
     And it is decided in Disputes & claims within delegated limits, by the CEO above a limit, or by the board for a material matter, and signed in Governance
-    And Compliance carries out the outcome once it is decided
+    And a penalty or settlement the corporation owes is paid through Payables as a payment due

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-work-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/team-work-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Management domain map extends consensus to this team)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management: "Project management", "Responsibilities & TMLUs";
 #          Decisions from review: "How are the Management Team's own deadlocks resolved?"; 5 December 2026, the outcome of an
@@ -11,8 +13,8 @@
 #          mgmt:catalog/contract/own-deadlock-handling (guarantee 6);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11);
 #          Management domain map, Decisions from review, 7 December 2026 (what a CEO's or CTO's answer after the team's own
-#          deadlock does, by subject)
-# Not specified because undecided: which matters fall under which subject; how work in another domain is planned; the
+#          deadlock does, by subject; B1, The Board, round 5c, 15 December 2026)
+# Not specified because undecided: an outcome whose subject the record does not show; how work in another domain is planned; the
 #          planning period. See Open questions in capabilities/team-work-planning.md.
 Feature: Team work planning
   Planning and coordinating the Management Team's own work.
@@ -53,17 +55,17 @@ Feature: Team work planning
     And no work that carries it out is planned until the team itself reaches consensus
 
     Examples:
-      | subject           |
-      | people and hiring |
-      | finance           |
-      | sales             |
+      | subject                                         |
+      | people and hiring, other than opening a vacancy |
+      | finance                                         |
+      | sales                                           |
 
   Scenario: Direction on a deadlocked hiring decision is not planned as the team's decision
-    Given the Management Team could not reach consensus on one of its own hiring decisions
+    Given the Management Team could not reach consensus on the choice of a candidate for one of its own open vacancies
     And the CEO or the CTO has decided the matter after coaching did not resolve it
     When the outcome reaches the team's work planning
     Then it is treated as direction to the team
-    And no work to open the vacancy or to hand over a selected candidate is planned until the team itself reaches consensus
+    And no work to hand over a selected candidate is planned until the team itself reaches consensus
 
   Scenario: During an open complaint the team plans from a cover notice only
     Given Employment & separation has told the team that a member's responsibilities need cover for a time

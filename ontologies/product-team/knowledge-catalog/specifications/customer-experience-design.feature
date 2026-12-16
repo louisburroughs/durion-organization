@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/customer-experience-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/customer-experience-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/journey-map.md (Designing the customer experience, stages 1 to 5;
 #          Keeping the product's design system and accessibility current, stages 4 and 5),
@@ -39,6 +42,7 @@ Feature: Customer experience design
     Then the alignment is recorded with any differences found
     And the product's interface is not designed or changed here
 
+  @proposed
   Scenario: A clash with the agreed customer experience is settled by the team's consensus
     Given the team has an agreed customer experience design
     And the alignment of an interface change finds a difference from it

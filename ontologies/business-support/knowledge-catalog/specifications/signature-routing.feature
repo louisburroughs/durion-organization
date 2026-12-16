@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/signature-routing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/delegated-contract-signatory
 # capability: bss:capability/signature-routing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Contract support; Scope decisions, Contract
 #          signature; Decisions from review, who sets the limits),
 #          ontologies/business-support/domain-models/context-map.md (section 4, Management Team, "contracts above
@@ -18,30 +21,30 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-11, P-31, P-62),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-050, pt4-054, C-01, C-02, P-13),
-#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-044, bss5-045), BOARD-ANSWERS.md (P-32)
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-044, bss5-045, bss5-046), BOARD-ANSWERS.md (P-32),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 # The signing itself within the limit is the capability bss:capability/delegated-contract-signing (its own specification); the scenarios here that mention it state only what this capability promises.
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Roles named here are candidate roles from the graph; none is agreed.
-# Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
+# Every scenario assumes a published delegated signature limit. Its form is set (P-31) but its dollar cap is not (the Management Team, at the first operating budget), so no purchase can be checked today; a customer contract on the standard terms is not measured against it (K-17, C-01 A).
 # Not covered, because undecided: a contract tested with no limit value; a contract the Management Team
 # returns with reasons; a limit that changes before signature. See Open questions in
 # capabilities/signature-routing.md.
 Feature: Signature routing
-  A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
+  A contract is checked once before signature. A purchase contract is checked against the delegated signature limit, and one above it goes to the Management Team. A customer contract is checked only for the team's own approval and for standard terms, and non-standard terms go to the Management Team. A partner or other contract with no purchase goes to the Management Team for signature.
 
   Background:
     Given the Management Team has set a delegated signature limit
     And Business Support has published it in the service catalog
 
   Scenario: A contract above the delegated signature limit goes to the Management Team for signature
-    Given a final contract has been prepared for signature
+    Given a final purchase contract has been prepared for signature
     When the check finds the contract above the delegated signature limit
     Then the contract is sent to the Management Team for signature
     And the team that asked is told that the contract is above the limit
 
   Scenario: A contract within the delegated signature limit is not sent to the Management Team
-    Given a final contract has been prepared for signature
+    Given a final purchase contract has been prepared for signature
     When the check finds the contract within the delegated signature limit
     Then the contract is not sent to the Management Team
     And the team that asked is told that the contract is signed under the delegated authority
@@ -54,13 +57,13 @@ Feature: Signature routing
 
   Scenario: A Product Team's contract is checked by the one check in Contract support
     Given Sales & customer contracts or Purchasing & outside services has a final contract ready for signature
-    When it asks for the contract to be checked against the delegated signature limit
-    Then the check is made here, against the limit Governance set and the service catalog published
+    When it asks for the contract to be checked before signature
+    Then the one check is made here, by the rule for the contract's type, against the limit Governance set and the service catalog published for a purchase
     And the Product Team keeps no second check of its own
     And the Product Team keeps the request, the customer relationship and the hand-over of an above-limit contract to Governance
 
-  Scenario: Sales receives the signed result of a contract signed within the limit
-    Given a customer contract was signed within the limit by a Contract support role on Governance's list of signatories
+  Scenario: Sales receives the signed result of a contract signed under the delegated authority
+    Given a customer contract on the standard terms was signed under the delegated authority by a Contract support role on Governance's list of signatories
     When the signing is complete
     Then Sales & customer contracts receives the signed result
 
@@ -90,6 +93,7 @@ Feature: Signature routing
     Then the check confirms only that each required result is on record
     And it does not judge the result or ask for checks the contract's type does not require
 
+  @proposed
   Scenario: A contract with a required result missing is not routed for signature
     Given a final contract whose type requires a result that is not on record
     When the contract is put forward for signature routing
@@ -97,7 +101,7 @@ Feature: Signature routing
     And the team that asked is told which result is missing
 
   Scenario: The check compares the contract with the published limit and judges nothing else
-    Given a final contract has been prepared for signature
+    Given a final purchase contract has been prepared for signature
     When the contract is checked against the delegated signature limit
     Then the result says only whether the contract is within the limit or above it
     And whether to enter the deal and on what terms stays with the team that asked
@@ -148,6 +152,7 @@ Feature: Signature routing
     And the contract's value is not compared with the delegated signature limit
     And the contract is not sent to the Management Team
 
+  @proposed
   Scenario: A customer contract without the team's approval on record is not routed
     Given a final customer contract whose Sales & customer contracts' approval is not on record
     When the contract is put forward for signature routing

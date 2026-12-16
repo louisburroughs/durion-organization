@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/component-adoption-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/component-adoption-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions
 #          "Production operations" and "Billing"),
@@ -10,12 +13,15 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
 #        tech:catalog/policy/one-standard-billing-service-for-every-product (point 1);
-#        pt:catalog/policy/team-records-the-components-its-product-ships
+#        pt:catalog/policy/team-records-the-components-its-product-ships;
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions (points 1 and 3);
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-08)
 # Not covered, because undecided: help for components outside the maintained reusable set; which questions
 # AI answers with no person present; whether or by when a team must upgrade; what follows documentation
 # found wrong at review. See Open questions in capabilities/component-adoption-support.md.
 Feature: Component adoption support
 
+  @proposed
   Scenario: A published release is documented for embedding and upgrade without waiting for a person
     Given the Component maintainer has approved a release of a shared component and it is published
     When the release is documented

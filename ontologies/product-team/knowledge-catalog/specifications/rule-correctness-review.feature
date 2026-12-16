@@ -1,13 +1,15 @@
 # id: pt:catalog/specification/rule-correctness-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/rule-correctness-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, role edges);
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, the method for checking that a rule is right);
 #          ontologies/product-team/domain-models/journey-map.md (Correcting a wrong catalog entry, stage 2;
-#          Reviewing that approved rules are right in practice, outcome); pt:catalog/contract/catalog-error-correction (precondition 2)
-# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog; pt:catalog/policy/domain-agents-propose-stewards-decide
+#          Reviewing that approved rules are right in practice, outcome); pt:catalog/contract/catalog-error-correction (precondition 2);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12 and 13)
+# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog; pt:catalog/policy/domain-agents-propose-stewards-decide
 # Decided 7 December 2026: the rule correctness review method from Ontology quality & validation tooling governs, the
 # rule correction method is optional coaching, rules are picked by the method's criteria, and the team may review
 # without the method, recording that it did (Product Ontology 12); a rule needing remodeling goes in as a scope change

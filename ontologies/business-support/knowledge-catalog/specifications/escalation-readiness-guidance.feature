@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/escalation-readiness-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/consensus-facilitator
 # capability: bss:capability/escalation-readiness-guidance
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/consensus-facilitation, stage 6. The capability is kept (steward
 # survey, Coaching & Advice 1). The route for every matter (consensus facilitation, then the
 # Management Team for a decision: The Board, E-0 to E-3, 10 December 2026, open-register-3/REVISIT.md,
@@ -81,6 +84,7 @@ Feature: Escalation readiness guidance
     Then nothing that was said is passed on
     And the guidance names only steps
 
+  @proposed
   Scenario: A team that wants a person is taken up by the Consensus facilitator
     Given a team has asked which resolution steps remain
     When the team asks to talk it through with a person

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/media-relations
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/media-relations
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/media-enquiry, trigger and outcome;
 #          mgmt:journey/emergency-communications, stage 5), ontologies/management/knowledge-graph/graph.yaml (candidate)

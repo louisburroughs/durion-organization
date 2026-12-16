@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/demand-and-capacity-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-demand-analyst
 # capability: bss:capability/demand-and-capacity-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 3; rows
 #          "service usage" and "demand for capacity planning"),
@@ -20,6 +23,7 @@ Feature: Demand and capacity planning
     Then the demand view rests on the recorded service usage
     And it shows where Business Support's capacity is needed
 
+  @proposed
   Scenario: A demand view is relied on only once the Service demand analyst has approved it
     Given a demand view has been proposed from recorded service usage
     When the Service demand analyst approves the demand view

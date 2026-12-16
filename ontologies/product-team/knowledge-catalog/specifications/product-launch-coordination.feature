@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/product-launch-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/product-launch-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason, its relations and role edges);
 #          ontologies/product-team/domain-models/journey-map.md ("Launching a product or major release to market", trigger, outcome, stages 1 and 4;
 #          "Preparing customers and support for a release", stage 4);
@@ -9,9 +12,12 @@
 #          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10; Customer Experience 10)
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109: the billing setup is a condition
-#          of sales readiness, see specifications/sales-readiness-confirmation.feature)
+#          of sales readiness, see specifications/sales-readiness-confirmation.feature);
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-51, pt3-056);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
 # Not specified because undecided: whether the market launch
-#          waits for deployment; whether launch messages pass the disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
+#          waits for deployment. See Open questions in capabilities/product-launch-coordination.md.
+# Settled: launch messages pass no disclosure gate (Marketing & Analytics Enablement 9).
 Feature: Product launch coordination
   Preparing and running the market launch of a product or major release,
   checking that the team is ready for it and reviewing it afterwards.
@@ -26,14 +32,14 @@ Feature: Product launch coordination
     Given a launch has been taken in
     And the team's positioning is agreed, the marketing material is approved and the plans for the release are agreed
     When the Account executive has confirmed sales readiness
-    And Customer Experience has confirmed that support and education are ready
+    And it has been confirmed through release education readiness in Customer Experience that support and education are ready
     Then the launch readiness is recorded as confirmed in every area
 
   Scenario: An area that has not confirmed is not recorded as ready
     Given a launch has been taken in
     When one of sales, support or education has not confirmed its readiness
     Then the launch readiness is not recorded as confirmed
-    And Marketing does not confirm that area's readiness on its behalf
+    And that area's readiness is not confirmed in Marketing on its behalf
 
   Scenario: Support and education readiness come from release education readiness
     Given a launch has been taken in
@@ -41,6 +47,7 @@ Feature: Product launch coordination
     Then it takes Customer Experience's result of release education readiness
     And it does not call a support readiness or training readiness capability directly
 
+  @proposed
   Scenario: AI tracks readiness and drafts the review but decides nothing
     Given AI has tracked the readiness checklists and drafted a launch review
     When no person has made the launch decision or recorded the review
@@ -62,7 +69,7 @@ Feature: Product launch coordination
 
   Scenario: The launch is reviewed afterwards
     Given the launch has run
-    And Business analytics has passed post-launch results to Marketing
+    And post-launch results have passed from Business analytics to Marketing
     When the Product marketer records the launch review on stage 6
     Then the launch review is recorded in Marketing
     And nothing in the review changes the agreed roadmap

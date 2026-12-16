@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/budget-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/team-budget-steward
 # capability: tech:capability/budget-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, relations, candidate mode and mode reason),
 #          ontologies/technical/domain-models/domain-map.md (Team budget & profit-share allocation),
 #          ontologies/technical/domain-models/context-map.md (Payables row into Team budget & profit-share allocation),
@@ -18,7 +20,7 @@ Feature: Budget tracking
 
   Scenario: The Technical Team's spending is followed against its operating budget
     Given the Technical Team has an operating budget
-    And the team's spend for a period has been reported to it by Payables
+    And the team's spend for a period has been reported to it from Payables (Management Team)
     When the spend is tracked
     Then the team's spending for the period is compared with its operating budget
     And the comparison shows only spend that was reported and a budget the team has set
@@ -60,7 +62,7 @@ Feature: Budget tracking
     And the team has not been able to settle it by consensus
     When the overspend is taken further
     Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
-    And the Management Team's decision binds the team
+    And the Management Team's decision binds the team once the team and facilitation have both failed
 
   Scenario: Paid training outside every agreed budget line is not committed
     Given Mentoring & skill growth has proposed a member's paid training

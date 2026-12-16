@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/cross-team-improvement-sharing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/cross-team-improvement-sharing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management; Decisions from review,
 #          "Who measures and improves the company's own processes", "Who organizes the kaizen and gemba walks"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and edges of the capability;
@@ -61,6 +64,7 @@ Feature: Cross-team improvement sharing
     Then the direction adopts nothing
     And whether to adopt it stays the Business Support Team's own consensus decision
 
+  @proposed
   Scenario: No AI agent takes part in a walk for the team
     Given a kaizen and gemba walk is held
     When an AI agent is asked to show an improvement or choose what to bring back for the Business Support Team

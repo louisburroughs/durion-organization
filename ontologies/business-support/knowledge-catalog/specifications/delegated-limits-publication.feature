@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/delegated-limits-publication
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-catalog-owner
 # capability: bss:capability/delegated-limits-publication
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Decisions from
 #          review, "Who sets the limits ..." and "Is there a separate delegated limit for service
 #          credits and refunds?"),
@@ -12,7 +14,10 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode)
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-05, The Board,
-#          10 December 2026)
+#          10 December 2026),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 # rules: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
 # Not covered, because undecided: a limit that has no value (none is defined yet); the check of
 # explanatory wording; how those who rely on a limit are told of a change; a "spending" limit; which

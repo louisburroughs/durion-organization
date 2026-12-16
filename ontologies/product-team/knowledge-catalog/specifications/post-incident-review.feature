@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/post-incident-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/incident-coordinator
 # capability: pt:capability/post-incident-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling; ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
-# Roles are candidates from the graphs. "Blameless" rests on the candidate Incident coordinator role and on a candidate journey stage name.
+# Roles are from the graphs (accepted). "Blameless" rests on the accepted Incident coordinator role and the accepted stage name of pt:journey/product-incident.
 # Not specified because undecided: how lessons from a declared emergency reach the continuity plan and the risk register;
 #          whether committing to fixes is a decision of the team by consensus;
 #          which incidents are reviewed.
@@ -12,6 +15,7 @@ Feature: Post-incident review
 
   # Graph description; context-map row "SRE | Product engineering | fixes, sandbox environments" ("Incidents become fixes");
   # pt:journey/product-incident, stages 7 and 8.
+  @proposed
   Scenario: A handled incident is reviewed and the committed fixes pass to Product engineering
     Given a product incident has been handled in Incident response
     When the Incident coordinator holds the post-incident review
@@ -19,6 +23,7 @@ Feature: Post-incident review
     And the fixes they commit to pass to Product engineering to be built
 
   # Graph mode reason: "AI assembles the timeline and drafts findings; people must agree honestly on causes and which fixes to commit to."
+  @proposed
   Scenario: Findings drafted by AI are not the review's findings until people agree on them
     Given an AI agent has assembled the incident's timeline and drafted findings
     When the people taking part have not yet agreed on the causes

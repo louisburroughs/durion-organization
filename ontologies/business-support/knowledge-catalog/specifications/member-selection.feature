@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/member-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/member-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, bss:catalog/policy/screening-is-advisory,
 #        mgmt:catalog/policy/hire-approval-on-published-conditions,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
@@ -10,15 +12,15 @@
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 5 to 7);
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026)
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1, Team Management 3)
-# Not specified because undecided: a member's personal
-#          stake in a candidate; lawful selection criteria and what AI may do. See Open questions in capabilities/member-selection.md.
+# Not specified because undecided: Governance's conflict-of-interest rule (a member's personal
+#          stake in a candidate, settled in part by K-24 and P-40); lawful selection criteria and what AI may do. See Open questions in capabilities/member-selection.md.
 # Decided 7 December 2026 (steward survey, Team Management 3): the team interviews and selects by consensus, the member
 #          who screened takes part as an ordinary member, and only the team hands its selected hire over.
 # Decided 5 December 2026 (Management domain map, Decisions from review): a selection the team cannot reach by consensus
 #          goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome
-#          only returns the matter to the team and is not its selection. Not specified because undecided: how facilitation
-#          and escalation work, what happens if the team still cannot reach consensus, and (parked) that Business Support
-#          would be facilitating its own disagreement.
+#          only returns the matter to the team and is not its selection. Not specified because undecided: whether the team
+#          may keep looking or give up the vacancy instead; what happens if the team still cannot reach consensus after the
+#          matter has returned to it.
 Feature: Member selection
   Choosing who joins the Business Support Team, with the team making the selection decision.
 

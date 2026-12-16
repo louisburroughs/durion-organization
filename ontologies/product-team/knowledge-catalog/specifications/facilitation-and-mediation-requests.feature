@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/facilitation-and-mediation-requests
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/consensus-facilitator
 # capability: pt:capability/facilitation-and-mediation-requests
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/facilitation-and-mediation-requests);
 #          ontologies/product-team/domain-models/context-map.md (Business Support Team row "conflict coaching");

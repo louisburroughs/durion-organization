@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/marketing-fund-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/profit-participation-steward
 # capability: pt:capability/marketing-fund-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/profit-share-allocation; pt:catalog/contract/campaign-management; pt:catalog/contract/operating-budget-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13); ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
-# Roles are candidates from the graph. No amounts or percentages are stated because none is recorded.
+# Roles are from the graph, accepted in approval round 4a. No amounts or percentages are stated because none is recorded.
 # Not specified because undecided: carry-over of unspent marketing funds; a commitment larger than the
 #          marketing portion; whether goals come first.
 # Decided 7 December 2026 (steward survey, Go-to-Market 13 and Management 7): agreeing the split by consensus commits

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/renewal-and-licence-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/renewal-and-licence-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement),
 #          ontologies/management/domain-models/context-map.md (Procurement to Workplace technology & support),
 #          ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stage 4; Renewing or

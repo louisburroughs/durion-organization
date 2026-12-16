@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/capacity-planning-practice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reliability-practice-engineer
 # capability: tech:capability/capacity-planning-practice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
 #          reliability" and "Production operations"),
@@ -11,12 +14,11 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: whether the load and usage
-# metrics tooling is offered here or in Monitoring tooling provision; what prompts a practice and what is checked
-# before approval; what a practice may say about what a capacity plan's approval commits, the periods a plan covers
-# or where tracked cost comes from. See Open questions in capabilities/capacity-planning-practice.md.
+# Not covered, because undecided: what prompts a practice and what is checked before approval; what a practice may
+# say about the periods a plan covers. See Open questions in capabilities/capacity-planning-practice.md.
 Feature: Capacity planning practice
 
+  @proposed
   Scenario: A capacity planning practice is offered only once the Reliability practice engineer has approved it
     Given a practice and tooling for forecasting load, planning capacity and its cost and comparing actual use with the forecast have been drafted with AI
     When the Reliability practice engineer approves the practice
@@ -24,6 +26,7 @@ Feature: Capacity planning practice
     And they reach the team's SRE on the row "reliability and observability practices & tooling"
     And DevOps reads them through SRE and the row "pipeline tooling, CI checks"
 
+  @proposed
   Scenario: A drafted practice that is not approved, or is declined, is offered to no team
     Given a capacity planning practice has been drafted
     When the Reliability practice engineer has not approved it, or declines it

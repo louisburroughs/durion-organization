@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/identity-lifecycle-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/access-administrator
 # capability: bss:capability/identity-lifecycle-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions
 #          from review, where granting a new employee's access sits, 4 December 2026),
 #          ontologies/business-support/domain-models/context-map.md (Management Team: the joiner signal
@@ -79,6 +82,7 @@ Feature: Identity lifecycle management
     Then the restoration takes effect only once the Security incident responder agrees
     And the suspension is not lifted in Identity & access management before that agreement
 
+  @proposed
   Scenario: Creation and retirement by rule wait for no approval
     Given the rule for creating or retiring an identity is met
     When identity lifecycle management runs

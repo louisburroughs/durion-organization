@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/role-competency-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/role-competency-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode and relations),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay;
 #          Adding a role a team needs),
@@ -21,6 +24,7 @@ Feature: Role competency definition
     Then the role has a competency definition
     And the competencies are part of the role frameworks teams hire within
 
+  @proposed
   Scenario: Drafted competencies do not stand until they are approved
     Given the competencies for a role have been drafted
     And the People and pay framework steward has not approved them

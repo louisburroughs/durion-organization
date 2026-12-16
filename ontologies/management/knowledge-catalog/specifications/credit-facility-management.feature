@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/credit-facility-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/treasurer
 # capability: mgmt:capability/credit-facility-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning;
 #          Decisions from review, "Who keeps the corporation's own records and the list of who may bind it"),
 #          ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning;
@@ -45,6 +48,7 @@ Feature: Credit facility management
     When the Management Team has not agreed the borrowing by consensus or the board has not approved it
     Then the facility is not recorded as in place
 
+  @proposed
   Scenario: A covenant report goes to the lender only after a role holder approves it
     Given the Financial controller has supplied the financial figures for covenant reporting
     And a covenant report has been drafted from them

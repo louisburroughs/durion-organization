@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/scope-change-initiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/roadmap-steward
 # capability: pt:capability/scope-change-initiation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1 and 16; Product Ontology 13)
-# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No periods, counts or thresholds are stated because none is recorded.
 # "Flagged scope change" and "confirmed scope change" are proposed names (shape only).
 # Not specified because undecided: where the existing product scope ends and how it is stated;
 #          how the domain model reaches the comparison;
@@ -54,7 +56,7 @@ Feature: Scope change initiation
 
   # Decisions from the steward survey, Product Ontology 13.
   Scenario: A rule needing remodeling is taken in as a scope change
-    Given Catalog stewardship & change control has found that a business rule needs remodeling
-    When it sends the rule to Product roadmap & improvement
+    Given a business rule has been found in Catalog stewardship & change control to need remodeling
+    When the rule is sent to Product roadmap & improvement
     Then the rule is taken in as a candidate scope change and compared with the domain model
     And it starts with the model only once the Roadmap steward confirms it

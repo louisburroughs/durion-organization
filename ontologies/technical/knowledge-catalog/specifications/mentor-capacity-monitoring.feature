@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/mentor-capacity-monitoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/talent-pathway-steward
 # capability: tech:capability/mentor-capacity-monitoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development),
 #          ontologies/technical/domain-models/journey-map.md (Keeping enough experienced mentors;
 #          Hiring a Technical Team member, stage 1),
@@ -19,6 +22,7 @@
 # See Open questions in capabilities/mentor-capacity-monitoring.md.
 Feature: Mentor capacity monitoring
 
+  @proposed
   Scenario: A mentor shortfall is raised to where the staffing need is worked out
     Given what counts as enough experienced mentors has been set for the Technical Team
     And the Mentors' load and availability are noted
@@ -29,6 +33,7 @@ Feature: Mentor capacity monitoring
     And the Talent pathway steward is told of the shortfall
     And the shortfall names no member
 
+  @proposed
   Scenario: Nothing is raised when the team has enough experienced mentors
     Given what counts as enough experienced mentors has been set for the Technical Team
     And the Mentors' load and availability are noted

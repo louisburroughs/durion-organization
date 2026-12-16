@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/responsibility-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/tmlu-steward
 # capability: pt:capability/responsibility-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md ("What the team decides, and what is reserved": "Allocate responsibilities";
 #          Management domain, "Responsibilities & TMLUs"); ontologies/product-team/domain-models/context-map.md
@@ -24,7 +26,8 @@ Feature: Responsibility allocation
     Given a responsibility that no present member takes
     When the TMLU steward surfaces the gap
     Then the gap is brought to the team for a collective decision
-    And whether the team needs a new member is decided by consensus, not by the allocation
+    And the allocation does not settle how the gap is filled
+    And a membership need stated from the gap is approved by the Membership coordinator, not by a consensus decision of its own
 
   Scenario: A responsibility held by one member only is surfaced
     Given a responsibility held by one member only

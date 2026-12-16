@@ -1,13 +1,17 @@
 # id: pt:catalog/specification/consensus-decision-making
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/consensus-facilitator
 # capability: pt:capability/consensus-decision-making
-# rules: pt:catalog/invariant/consensus-not-voting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/team-selects-its-own-members
 # sources: ontologies/product-team/domain-models/domain-map.md (Purpose; Management domain, "Consensus decisions & escalation");
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
 #          mgmt:catalog/specification/common-consensus-decision-making (the common version this capability fills)
-# Not specified because undecided: what counts as consensus, who must take part, how facilitation works.
+# Not specified because undecided: what counts as consensus, who must take part.
+# Decided (The Board, K-01, CONFIRMATIONS-3.md): a Coaching & Advice member outside the debate facilitates;
+#          the Consensus facilitator sends an unresolved matter to the Management Team at any member's request (R-40, E-3).
 # Decided 7 December 2026 (ontologies/management/domain-models/decisions-steward-survey.md, Strategy & Governance 7;
 #          carried through 10 December 2026, open-register-2/CONFIRMATIONS.md point 16): for every matter, direct
 #          discussion and consensus facilitation come before escalation, and any member may escalate once
@@ -49,8 +53,8 @@ Feature: Consensus decision-making
   Scenario: An unresolved matter leaves the team undecided, not outvoted
     Given the team has not reached consensus
     When the team cannot settle the matter on its own
-    Then the team can ask Business Support to coach and advise it
-    And a matter that stays unresolved goes to the Management Team
+    Then the matter goes first to Business Support's consensus facilitation
+    And a matter that stays unresolved after facilitation is sent to the Management Team by the Consensus facilitator, at any member's request
     And the matter is still not a decision of the team
 
   # Decision of 5 December 2026 (Management domain map, Decisions from review).

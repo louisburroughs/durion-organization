@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/member-departure-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-tmlu-record-keeper
 # capability: bss:capability/member-departure-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, bss:catalog/policy/access-follows-access-policy
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Responsibilities & TMLUs";
 #          Decisions from review, "Where is a team member's resignation handled?", "Where does a team member's
@@ -48,6 +51,7 @@ Feature: Member departure handover
     And a handover not finished by then continues from preserved records and break-glass custody
     And the membership change is recorded in Membership & hiring, not by the handover
 
+  @proposed
   Scenario: Nothing is reallocated until a remaining member has agreed to take it
     Given a member of the Business Support Team is leaving the team
     And the member's open work and commitments have been listed with the help of AI

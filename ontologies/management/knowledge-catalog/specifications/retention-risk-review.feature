@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/retention-risk-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/reward-and-retention-specialist
 # capability: mgmt:capability/retention-risk-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent retention),
 #          ontologies/management/domain-models/context-map.md (engagement signals; aggregate people risk;
 #          advancement and transfer outcomes), ontologies/management/domain-models/journey-map.md,
@@ -10,8 +13,8 @@
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only, mgmt:catalog/policy/published-roles-and-base-pay,
 #        tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, pt:catalog/policy/team-selects-its-own-members,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-# Not covered, because undecided: whether the Technical Team's report names the member or counts; whether anything goes
-# back to the Technical Team; a group so small that a trend points to one person; which signals a
+# Not covered, because undecided: whether anything goes
+# back to the Technical Team; which signals a
 # review must draw on. See Open questions in capabilities/retention-risk-review.md.
 Feature: Retention risk review
 
@@ -22,6 +25,7 @@ Feature: Retention risk review
     Then where people may leave is known in aggregate
     And the suggested actions are passed to where retention actions are decided
 
+  @proposed
   Scenario: Nothing from a compiled review is passed on until a person has approved it
     Given a retention-risk review has been compiled by an AI agent
     When no person holding the Reward and retention specialist role has approved it

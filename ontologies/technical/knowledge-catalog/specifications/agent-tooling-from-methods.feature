@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/agent-tooling-from-methods
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-methods-engineer
 # capability: tech:capability/agent-tooling-from-methods
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Domain agent methods; Automation & agent tooling; purpose
 #          rules "Practices and tooling, not execution" and "Demonstrate, don't police"),
 #          ontologies/technical/domain-models/context-map.md (section 1, "agent tooling"; section 3, anti-corruption layer),

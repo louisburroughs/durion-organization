@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/technical-standards-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/technical-standards-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, retirement and exceptions),
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard; Retiring an approved standard),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason), tech:catalog/contract/standards-proposal-drafting,
@@ -11,7 +13,7 @@
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-053, mgmt2-098),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-046; R-22)
 # Not covered, because undecided: whether a security standard binds only once approved here;
-# how a refused retirement reaches the Technical Team; when an approved standard starts to bind.
+# how a refused retirement reaches a team that asked for it; when an approved standard starts to bind.
 # See Open questions in capabilities/technical-standards-approval.md.
 Feature: Technical standards approval
 

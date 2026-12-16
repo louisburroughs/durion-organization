@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/mcp-catalog-generation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/mcp-catalog-generation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 20);
 #          guidelines/product-ontology/05-contracts-and-tools.md; guidelines/product-ontology/README.md (rules 8 and 9);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7, 8, 10 and 19)
-# rules: none in the catalog; guidelines rules 8 and 9 (Established)
+# rules: tech:catalog/policy/engineering-principles-security (EP-SEC-06, EP-SEC-13); tech:catalog/policy/engineering-principles-delivery (EP-OPS-06); tech:catalog/policy/engineering-principles-ai (EP-AI-08); guidelines rules 8 and 9 (Established)
 # Decided 7 December 2026: the catalog holds every documented operation and is generated in the pipeline from
 # OpenAPI.yaml and permissions.yaml after implementation; exposure selects a subset for the product's agent; the lexicon
 # is produced here (Product Ontology 7). An operation with a missing input is left out and named, and the catalog is

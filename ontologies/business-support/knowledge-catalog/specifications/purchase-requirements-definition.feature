@@ -1,14 +1,16 @@
 # id: bss:catalog/specification/purchase-requirements-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/sourcing-advisor
 # capability: bss:capability/purchase-requirements-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding";
 #          Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; row "sourcing and vendor advice"),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Scenarios cover only what recorded sources settle.
 # No scenario covers the use at stage 4 of bss:journey/contract-request-to-signature as distinct from any other use,
 # what passes to Contract support for a vendor contract, a request drafted when no vendor security requirements are
 # published, a team that is not a Product Team, or the review after the drafts are handed over: each is an open

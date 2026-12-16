@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/decision-input-to-standards
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/decision-input-to-standards
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Architecture decision practice (ADRs); purpose;
 #          Decisions from review "Who approves technical standards?"), ontologies/technical/domain-models/context-map.md
 #          (section 1, row "decisions: Decisions inform standards"; section 2), ontologies/technical/knowledge-graph/graph.yaml
@@ -17,7 +20,7 @@ Feature: Decision input to standards
   Scenario: Flagged recorded decisions reach Technical standards as input
     Given recorded architecture decisions have been flagged as input to standards
     When the input is passed on
-    Then Technical standards has the input for drafting
+    Then the input is in Technical standards for drafting
     And the Standards proposer can see which recorded decisions it rests on
 
   Scenario: Input to standards proposes nothing and binds no team
@@ -27,6 +30,7 @@ Feature: Decision input to standards
     And no team is bound by it
     And no recorded architecture decision is changed
 
+  @proposed
   Scenario: Input is passed on without waiting for a person and reviewed afterwards
     Given an AI agent has passed input to standards on with no person present
     When the Reference architect next reviews the input passed on since the last review
@@ -41,7 +45,7 @@ Feature: Decision input to standards
     Given a recorded architecture decision is marked "no business decision" with a reason
     And it has been flagged as input to standards
     When the input is passed on
-    Then Technical standards has it as input
+    Then it is in Technical standards as input
     And the input marks it as unlinked, with the reason
 
   Scenario: A Product Team's records are read only when the team shares them

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/provision-and-liability-accounting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/provision-and-liability-accounting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Disputes & claims),
 #          ontologies/management/domain-models/journey-map.md (Financial wind-down of a retired, sold or
 #          transferred product; Closing the books for a period),
@@ -19,12 +22,14 @@ Feature: Provision and liability accounting
     When the Financial controller approves the proposed provision
     Then the provision is recorded in the books
 
+  @proposed
   Scenario: A proposed provision that is not approved changes nothing in the books
     Given a provision has been proposed for an obligation
     And the Financial controller has not approved it
     When the books are read
     Then no provision is recorded for the obligation
 
+  @proposed
   Scenario: A declined provision does not stand
     Given a provision has been proposed for an obligation
     When the Financial controller declines it

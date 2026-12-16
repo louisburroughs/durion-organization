@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/budget-tracking-and-variance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-finance-steward
 # capability: pt:capability/budget-tracking-and-variance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/spend-reported-back-to-each-team; mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No amounts, periods or thresholds are stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 8 to 10): actuals come back from the books and the remaining budget is
 #          worked out from the latest actuals; a shortfall is made known and a deferral or refusal is recorded here;
 #          an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit.

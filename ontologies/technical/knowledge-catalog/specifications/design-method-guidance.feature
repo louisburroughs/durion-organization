@@ -1,13 +1,16 @@
 # id: tech:catalog/specification/design-method-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/design-system-steward
 # capability: tech:capability/design-method-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Design systems & UX practices; purpose; Decisions from
 #          review, "Who covers design and user experience?" and "Who approves technical standards?"),
 #          ontologies/product-team/domain-models/domain-map.md (Product design & UX),
 #          ontologies/technical/domain-models/context-map.md and ontologies/product-team/domain-models/context-map.md
 #          ("design methods & systems"), ontologies/technical/knowledge-graph/graph.yaml (description, mode, owner)
-# rules: none in a catalog (see "Rules it depends on" in the entry)
+# rules: tech:catalog/policy/engineering-principles-user-experience (EP-UX-05, -06, -07, -10, -11, -13, -15); tech:catalog/policy/one-register-of-recommendations-and-adoptions (not settled for design methods)
 # Not covered, because undecided: demonstration of a method on a team's own feature and how a team asks; which
 # methods are offered; lessons back from teams; recording in the one register; methods involving the product's
 # users; withdrawing a superseded method. See Open questions in capabilities/design-method-guidance.md.
@@ -18,6 +21,7 @@ Feature: Design method guidance
     When the Design system steward accepts it
     Then the design method is offered to every Product Team's Product design & UX
 
+  @proposed
   Scenario: A drafted design method that is not accepted is offered to no team
     Given a design method has been drafted with AI help
     When the Design system steward declines it, or has not accepted it

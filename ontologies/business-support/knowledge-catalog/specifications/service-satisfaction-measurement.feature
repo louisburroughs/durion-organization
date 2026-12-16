@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/service-satisfaction-measurement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/service-demand-analyst
 # capability: bss:capability/service-satisfaction-measurement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Scope decisions, Funding),
 #          ontologies/business-support/domain-models/context-map.md (design principles 2 and 3; section 4, Product Teams),
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode),

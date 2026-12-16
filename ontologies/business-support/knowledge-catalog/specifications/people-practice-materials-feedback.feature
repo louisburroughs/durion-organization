@@ -1,10 +1,12 @@
 # id: bss:catalog/specification/people-practice-materials-feedback
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/people-practice-trainer
 # capability: bss:capability/people-practice-materials-feedback
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # A training gap is as the Business Support glossary defines it (open register bss2-040). The review cycle and the keeping period are The Board's policy answer P-04 (third open register, 10 December 2026; draft).
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-038); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-04)
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 7); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-030, bss-038); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-040); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-04); ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-053)
 Feature: People-practice materials feedback
   Feedback on the people-practice materials is collected from teams and
   screeners, and the training gaps it shows are identified.

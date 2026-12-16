@@ -1,16 +1,21 @@
 # id: pt:catalog/specification/support-service-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-service-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges,
 #          relations to SRE and Customer onboarding & education),
 #          ontologies/product-team/domain-models/journey-map.md (Designing and reviewing the support service, stages 3 to 5;
 #          Preparing customers and support for a release, stage 3; Designing the customer experience, stage 5),
 #          ontologies/product-team/domain-models/domain-map.md (Purchasing & outside services; SRE),
 #          pt:catalog/contract/customer-support-to-sre-reported-incidents
-# rules: pt:catalog/invariant/consensus-not-voting
+# rules: pt:catalog/invariant/consensus-not-voting,
+#        pt:catalog/policy/team-keeps-its-customer-contract-register,
+#        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
 # decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6),
-#            ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
+#            ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023),
+#            ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
 # Not covered, because undecided:
 # how the proposal reaches and the decision returns from Consensus decisions & escalation; escalation alignment
 # with SRE beyond reported incidents; support hours and on-call; what else a design contains.

@@ -1,12 +1,15 @@
 # id: bss:catalog/specification/compliant-path-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/compliant-path-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Legal; stance; Decisions from review,
 #          legal advice from a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; Product Teams,
 #          compliant-path design),
-#          graph node bss:capability/compliant-path-design (description, mode reason, candidate);
+#          graph node bss:capability/compliant-path-design (description, mode reason);
 #          bss:role/regulatory-advisor ("without holding a veto");
 #          bss:journey/method-application-help (stage 4, outcome); bss:journey/compliant-path-design
 #          (stages 2, 4 and 5, outcome);
@@ -37,6 +40,7 @@ Feature: Compliant-path design
     Then the team does its own marketing or analysis on it
     And no marketing, analysis or change to the team's plan is done in Regulatory & compliance advisory
 
+  @proposed
   Scenario: A jurisdiction that is not known is named as an open point
     Given an alternative depends on which US state, or whether Canada, applies to the team's customers or people
     And that is not recorded

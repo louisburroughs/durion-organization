@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/billing-service-sourcing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sourcing-analyst
 # capability: tech:capability/billing-service-sourcing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Component sourcing (build or buy); scope decision
 #          "Billing"; Decisions from review, "Billing component"),
 #          ontologies/technical/domain-models/context-map.md (Management Team, "billing requirements ⇄ standard
@@ -11,7 +14,8 @@
 #          ontologies/technical/domain-models/journey-map.md (Sourcing and integrating the standard billing service),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 # rules: tech:catalog/policy/one-standard-billing-service-for-every-product,
-#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-10)
 # Not covered, because undecided: which part of choosing the provider is decided here and which in Shared
 # vendor selection; what the billing requirements hold and
 # what is handed back to Revenue collection & billing operations, and when; whose agreement the choice needs;
@@ -19,6 +23,7 @@
 # before or after selection. See Open questions in capabilities/billing-service-sourcing.md.
 Feature: Billing service sourcing
 
+  @proposed
   Scenario: Candidate billing services are set against the billing requirements and the result is decided by the Sourcing analyst
     Given the Management Team's billing requirements are stated
     And candidate billing services have been compared against them, with the Component maintainer's view of integration feasibility
@@ -32,6 +37,7 @@ Feature: Billing service sourcing
     Then no billing sourcing result is recorded
     And the billing requirements are asked for from Revenue collection & billing operations
 
+  @proposed
   Scenario: A comparison of billing services is not a result until the Sourcing analyst has decided
     Given a comparison of candidate billing services has been prepared with AI
     When the Sourcing analyst has not decided

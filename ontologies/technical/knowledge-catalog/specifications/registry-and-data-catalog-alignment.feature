@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/registry-and-data-catalog-alignment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/registry-and-data-catalog-alignment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/context-map.md (Business Support Team, "data catalog, stewardship";
 #          external parties, "knowledge formats"),
 #          ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance,
@@ -14,7 +17,7 @@
 #        bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5),
 #            ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
-#            ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-052)
+#            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-056), open-register-2/FINAL-SET.md (tech2-052)
 # Not covered, because undecided: licence and decision records; assets with no registered model; review
 # points. See Open questions in capabilities/registry-and-data-catalog-alignment.md.
 Feature: Registry and data catalog alignment
@@ -26,6 +29,7 @@ Feature: Registry and data catalog alignment
     Then the comparison uses identifier, label, meaning, owner and status
     And no storage format is required of either side
 
+  @proposed
   Scenario: A field one side does not expose is not reported as agreeing
     Given the data catalog entry for an asset does not expose its meaning
     When the registry entry is compared with the data catalog entry
@@ -44,12 +48,14 @@ Feature: Registry and data catalog alignment
     Then where they agree, the agreement is recorded
     And every difference is listed for the Semantic registry curator and the Data steward
 
+  @proposed
   Scenario: A proposed alignment of the registry changes nothing until the Semantic registry curator approves it
     Given the agent has proposed an alignment of a registry entry with the data catalog
     When the Semantic registry curator has not yet approved it
     Then the registry entry is unchanged
     And once the curator approves it, the registry entry is aligned and the approval is recorded with it
 
+  @proposed
   Scenario: A declined alignment does not stand
     Given the agent has proposed an alignment of a registry entry with the data catalog
     When the Semantic registry curator declines it

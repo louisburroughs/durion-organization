@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/team-work-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/team-work-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 6, stage 5 before open register 2, bss2-001;
 #          team-work-planning-cycle), ontologies/business-support/knowledge-graph/graph.yaml

@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/team-process-improvement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/team-process-improvement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management; Decisions from review
 #          'Who measures and improves the company's own processes' and 'Who organizes the kaizen and gemba walks'),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, owner, contributing role

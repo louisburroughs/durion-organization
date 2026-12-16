@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/conflict-of-interest-rule-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/conflict-of-interest-rule-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, code of conduct and
 #          conflict-of-interest rule), ontologies/management/domain-models/context-map.md (Governance and the
 #          other teams), ontologies/management/domain-models/journey-map.md (Revising an operating rule),
@@ -37,7 +39,7 @@ Feature: Conflict-of-interest rule setting
     Given a conflict-of-interest rule is in force
     When a member of a team has a personal stake in a matter the team is deciding
     Then the stake is handled in that team under the rule
-    And nothing about the member or the stake passes to Governance through the rule
+    And only a disputed stake goes to Governance's intake, or to complaint intake in Employment & separation when the person works in Governance
 
   Scenario: The rule says declare and stand aside, and a shared stake goes ahead
     Given a conflict-of-interest rule is in force

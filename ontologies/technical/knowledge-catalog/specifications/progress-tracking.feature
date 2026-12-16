@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/progress-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/progress-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason and role edges of the
 #          capability; graph edge of tech:role/work-coordinator to TMLU review), ontologies/technical/domain-models/journey-map.md
@@ -19,18 +22,21 @@ Feature: Progress tracking
     Given the Technical Team has a work plan
     And planned work has been matched to members' commitments in Commitment matching
 
+  @proposed
   Scenario: The progress of the team's work is visible to its members
     Given the status of planned work can be gathered
     When the status is gathered
     Then the progress of the team's work is recorded
     And it is visible to the team's members without anyone acting on each item
 
+  @proposed
   Scenario: Status that cannot be gathered is not guessed
     Given the status of a piece of planned work cannot be gathered
     When the progress of the team's work is recorded
     Then no status is recorded for that work on a guess
     And that work is shown as not known
 
+  @proposed
   Scenario: The Work coordinator reviews the accuracy afterwards
     Given the progress of the team's work has been recorded and made visible
     When the Work coordinator reviews it afterwards

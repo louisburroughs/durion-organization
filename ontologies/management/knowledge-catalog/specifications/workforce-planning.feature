@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/workforce-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/workforce-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition;
 #          Decisions from review, people strategy and workforce planning),
 #          ontologies/management/domain-models/context-map.md (Product portfolio management to

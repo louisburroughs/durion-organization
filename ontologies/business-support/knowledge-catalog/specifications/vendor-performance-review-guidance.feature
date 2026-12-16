@@ -1,17 +1,21 @@
 # id: bss:catalog/specification/vendor-performance-review-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/vendor-relationship-advisor
 # capability: bss:capability/vendor-performance-review-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and
 #          "Funding"; Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/external-training-programme-adoption, stage 6;
 #          bss:journey/vendor-performance-review, stages 1, 2 and 4),
-#          bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/team-vendor-management (guarantee 4)
+#          bss:catalog/contract/contract-obligation-advice, pt:catalog/contract/team-vendor-management (guarantee 4),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8 and 9),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers a team that is not a Product Team (the case in bss:journey/external-training-programme-adoption,
-# where the vendor is Business Support's own training provider), the content of the review method, measures or
+# Scenarios cover only what recorded sources settle.
+# No scenario covers a team that is not a Product Team (other than Business Support's own training provider, settled by
+# People Enablement 8 and 9 and not yet given a scenario), the content of the review method, measures or
 # cadence, tracking done anywhere but in the team, the review after the guidance is handed over, or how the result
 # of a review reaches renewal and exit advice: each is an open question in the capability entry.
 Feature: Vendor performance review guidance

@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/help-content-currency
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/education-content-author
 # capability: pt:capability/help-content-currency
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its edges);
 #          ontologies/product-team/domain-models/domain-map.md (Customer onboarding & education; Decisions from review);
 #          ontologies/product-team/domain-models/journey-map.md ("Changing product behavior through the catalog first",
@@ -18,7 +21,7 @@ Feature: Help content currency
 
   Scenario: A change of the published language finds the help content that lags it
     Given approved meaning has changed and the published language states the changed meaning
-    When Customer onboarding & education checks its guides, help content and training against the change
+    When the guides, help content and training of Customer onboarding & education are checked against the change
     Then every piece of content that describes the changed meaning is identified as lagging
     And the Education content author can see which content lags and why
 
@@ -29,6 +32,7 @@ Feature: Help content currency
     Then the content is in step with the published language
     And it is no longer recorded as lagging
 
+  @proposed
   Scenario: An update that is not approved does not stand
     Given an update to lagging help content has been drafted
     When the Education content author declines the update, or has not approved it
@@ -44,7 +48,7 @@ Feature: Help content currency
 
   Scenario: A gap support reveals is taken up as a currency signal
     Given the Support specialist reports help content that is outdated or missing
-    When Customer onboarding & education takes up the report
+    When the report is taken up in Customer onboarding & education
     Then the content the report concerns is checked against the published language
     And content found to lag is identified as lagging
 

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/service-performance-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/shared-services-agreement-owner
 # capability: mgmt:capability/service-performance-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance, stages 1 to 6, trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
 #          mgmt:catalog/contract/service-agreement-management, bss:catalog/contract/service-level-performance-reporting,
@@ -20,6 +23,7 @@ Feature: Service performance review
     Then the review result shows how the service performed against its agreement and its published service levels
     And the review result is to hand for agreeing improvements
 
+  @proposed
   Scenario: A drafted review is not the review's result
     Given a review of a Business Support service has been drafted
     And the Shared services agreement owner has not approved it

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/leave-administration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/leave-administration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review:
 #          time worked and leave; a team member's long absence),
@@ -34,6 +37,7 @@ Feature: Leave administration
     Then the leave rules published for that place are applied
     And the pay benchmark is not used as the place where the person works
 
+  @proposed
   Scenario: No leave rules are assumed for a place that has none published
     Given no leave rules are published for the place where the employee works
     When the employee's leave entitlement is worked out
@@ -48,7 +52,7 @@ Feature: Leave administration
 
   Scenario: The team is told the fact of a long absence and of the return
     Given an employee's long absence starts
-    When Payroll & benefits tells the member's team
+    When the member's team is told from Payroll & benefits
     Then the team is told that the member is away
     And the team is not told the reason
     And when the member returns the team is told that the member has returned

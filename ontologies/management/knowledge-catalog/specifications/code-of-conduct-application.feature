@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/code-of-conduct-application
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-consensus-facilitator
 # capability: mgmt:capability/code-of-conduct-application
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, relations and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who sets the code of conduct and the
 #          conflict-of-interest rule for consensus decisions?"; "Who handles a complaint about a Management Team member?";
@@ -73,6 +76,7 @@ Feature: Code of conduct application
     Then it is not referred to Governance
     And complaint intake in Employment & separation is where it is received
 
+  @proposed
   Scenario: A person applies the code to a colleague
     Given a conduct concern about a member is before the team
     When the code of conduct is applied to it

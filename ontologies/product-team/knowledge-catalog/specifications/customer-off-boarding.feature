@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/customer-off-boarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/customer-off-boarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Customer success & accounts; Decisions from review:
 #          off-boarding, the subdomains that hold it, legal holds and retention, product retirement),
 #          ontologies/product-team/domain-models/context-map.md (the off-boarding process; data rules; tools),
@@ -29,6 +32,7 @@ Feature: Customer off-boarding
     And the customer's data is returned, kept or deleted as the data rules say
     And the off-boarding is recorded as complete only when each of those is done, and completion is confirmed to the customer
 
+  @proposed
   Scenario: Nothing irreversible happens until a person has approved the case
     Given an off-boarding case has been prepared for a customer
     And the Customer success partner has not approved it
@@ -63,7 +67,7 @@ Feature: Customer off-boarding
 
   Scenario: A product retirement opens one off-boarding case per customer
     Given the Management Team has decided to retire a product
-    When Product succession & continuity carries the retirement out
+    When the retirement is carried out in Product succession & continuity
     Then one off-boarding case is opened in Customer success & accounts for each customer of the product
     And no case covers more than one customer
 
@@ -87,13 +91,13 @@ Feature: Customer off-boarding
 
   Scenario: A subscription stopped past the set period is off-boarded
     Given central billing has stopped a customer's subscription for non-payment
-    When Revenue collection & billing operations ends the subscription after the set period
-    Then Customer success & accounts carries out the customer's off-boarding
+    When the subscription is ended in Revenue collection & billing operations after the set period
+    Then the customer's off-boarding is carried out in Customer success & accounts
     And no stopped subscription is off-boarded before it has been ended
 
   # Open register 3, P-34 (The Board, 10 December 2026; draft, needs evidence).
   Scenario: A subscription stopped for non-payment is off-boarded after 90 days
     Given central billing stopped a customer's subscription for non-payment
     And the customer was reminded in the app and by email 30 and 60 days after the stop
-    When 90 days have passed since the stop and Revenue collection & billing operations has ended the subscription
-    Then Customer success & accounts off-boards the customer
+    When 90 days have passed since the stop and the subscription has been ended in Revenue collection & billing operations
+    Then the customer is off-boarded in Customer success & accounts

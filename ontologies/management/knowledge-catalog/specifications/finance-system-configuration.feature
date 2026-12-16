@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/finance-system-configuration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/finance-system-configuration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Decisions from
 #          review, "Who runs the corporation's HR/payroll and finance systems?"),
 #          ontologies/management/domain-models/context-map.md (Workplace technology & support to
@@ -56,6 +59,7 @@ Feature: Finance system configuration
     When entries are posted in the books
     Then that role holder does not post them
 
+  @proposed
   Scenario: A prepared change does not take effect until a role holder approves it
     Given a change to the finance system's configuration has been prepared
     And no role holder has approved it
@@ -80,14 +84,14 @@ Feature: Finance system configuration
     And it is a matter for platform administration in Workplace technology & support
 
   Scenario: Records Compliance names are preserved
-    Given Compliance has requested a legal hold on the outside fraud investigation
-    And it has said which records in the finance system are to be preserved
+    Given a legal hold on the outside fraud investigation has been requested from Compliance
+    And the records in the finance system to be preserved have been named from Compliance
     When the instruction is recorded in Accounting & financial reporting
     Then those records are kept from change and disposal while the hold lasts
     And a disposal of any record still checks the legal hold when it takes effect
 
   Scenario: Only which records to preserve is taken in from Compliance
-    Given Compliance sends an instruction on the outside fraud investigation
+    Given an instruction on the outside fraud investigation is sent from Compliance
     When the instruction would carry the hold notice or say who is implicated
     Then only which records to preserve is taken in
     And the hold notice stays with Compliance

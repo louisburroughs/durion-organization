@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/emergency-declaration-and-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/continuity-and-emergency-coordinator
 # capability: mgmt:capability/emergency-declaration-and-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from
 #          review on declaring emergencies, emergency communications and break-glass access),
 #          ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate
@@ -11,10 +14,17 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-23, mgmt3-067; R-15, mgmt3-092;
+#          pt3-037),
+#          ontologies/management/domain-models/reviews/approval/round-5c-specifications/ROUND-5C.md (B1, The Board,
+#          round 5c, 15 December 2026)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
-#        mgmt:catalog/policy/outside-communications-in-the-corporations-name
+#        mgmt:catalog/policy/outside-communications-in-the-corporations-name,
+#        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
+#        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
 # Not covered, because undecided: the criteria for declaring; what a binding decision may cover during the emergency
 # within what a team decides for itself (what outlasts closure is decided, P-23);
 # who reviews the binding decisions afterwards (a role question); what a notice of a loss must hold.
@@ -23,7 +33,7 @@ Feature: Emergency declaration and coordination
 
   Scenario: A referred incident is declared an emergency and coordinated in Enterprise risk
     Given a team has referred an incident that crosses teams or cannot wait for consensus
-    When a person in the Management Team declares the emergency
+    When the Continuity and emergency coordinator declares the emergency
     Then the declared emergency is recorded in Enterprise risk
     And the team that referred the incident is told that the emergency is declared and coordinated from Enterprise risk
     And Brand & corporate communications is told that an emergency is declared
@@ -52,6 +62,8 @@ Feature: Emergency declaration and coordination
     Then the binding decision is recorded with the declared emergency
     And the teams it binds are told of it
 
+  # The Board, round 5c, 15 December 2026 (B1): in an emergency that cannot wait, the CEO or the CTO decides by its
+  # domain, for its duration, and the decisions are reviewed afterwards (Risk & Compliance 1).
   Scenario: A binding decision is taken by the CEO or the CTO, by the emergency's domain
     Given an emergency is declared and recorded in Enterprise risk
     When a binding decision is needed in coordinating the response
@@ -88,7 +100,7 @@ Feature: Emergency declaration and coordination
 
   Scenario: The emergency is closed in Enterprise risk and its binding decisions are reviewed afterwards
     Given an emergency is declared and recorded in Enterprise risk
-    When Enterprise risk closes the emergency
+    When the Continuity and emergency coordinator closes the emergency in Enterprise risk
     Then the closure is recorded with the declared emergency
     And the binding decisions taken during it stop binding
     And the teams are told that the emergency is closed and the matter is back with them
@@ -99,12 +111,13 @@ Feature: Emergency declaration and coordination
     Given an emergency is declared and recorded in Enterprise risk
     And a contract was signed under a binding decision during it
     And another measure was decided during it
-    When Enterprise risk closes the emergency
+    When the Continuity and emergency coordinator closes the emergency in Enterprise risk
     Then the signed contract is recorded as standing
     And the other measure binds nobody after the closure
     And the emergency's records are kept
     And a referring Product Team is told by an event that the binding decisions no longer prevail
 
+  @proposed
   Scenario: The binding decisions are reviewed in Enterprise risk after closure and the result goes to Governance for the board
     Given an emergency has been closed in Enterprise risk
     When the binding decisions taken during it are reviewed
@@ -125,11 +138,11 @@ Feature: Emergency declaration and coordination
 
   Scenario: A security referral does not wait for the Privacy officer's notification assessment
     Given Security operations & incident response is handling a security case that crosses teams or cannot wait for consensus
-    When it refers the case to Enterprise risk
+    When the case is referred from Security operations & incident response to Enterprise risk
     Then the referral is received before any notification assessment by the Privacy officer is made
 
   Scenario: A second referral of the same situation joins the case the first one opened
     Given a referral has opened a case in Enterprise risk
-    When the owning team or Security operations & incident response refers the same situation
+    When the same situation is referred by the owning team or from Security operations & incident response
     Then the second referral joins the open case
     And no second case is opened

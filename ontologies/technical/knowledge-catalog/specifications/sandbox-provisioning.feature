@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/sandbox-provisioning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sandbox-steward
 # capability: tech:capability/sandbox-provisioning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; scope decision
 #          "Production operations"; Decisions from review, "Lab environments"),
 #          ontologies/technical/domain-models/context-map.md (Tools-development sandboxes to Technology
@@ -16,8 +18,8 @@
 # an identifiable person stays out (The Board, P-21, fifth open register, 11 December 2026; Canada federal: tech:rag/research-note-public-data-about-people-california-and-canada, finding 2;
 # US federal and state law still need evidence, tech4-093).
 # The first scenario rests on The Board's P-78 (open register 3, FINAL-SET.md, 10 December 2026) and K-21
-# (both lists allowed, 10 December 2026). The data scenarios after the last one rest on K-21 (tech4-033),
-# P-21 and C-05 (open register 4, FINAL-SET.md and BOARD-ANSWERS.md, 11 December 2026).
+# (both lists allowed, 10 December 2026). The eighth to thirteenth scenarios rest on K-21 (tech4-033),
+# P-21 (the ninth also on tech5-067) and C-05 (open register 4, FINAL-SET.md and BOARD-ANSWERS.md, 11 December 2026).
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
 

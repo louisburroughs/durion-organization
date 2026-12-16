@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/marketing-material-compliance-check
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/marketing-material-compliance-check
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3 and 8),
 #          bss:catalog/contract/marketing-compliance-guidance (guarantees 4 and 5),
 #          pt:catalog/contract/marketing-materials-production, pt:catalog/contract/campaign-management

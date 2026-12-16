@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/regulatory-requirements-translation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/regulatory-requirements-translation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Standards row, "Only approved standards bind teams"),
 #          ontologies/management/domain-models/context-map.md (Compliance to Standards, "Regulatory requirements"),
 #          ontologies/management/domain-models/journey-map.md (obligation-adoption stage 4; regulatory-requirement-to-standard outcome),
@@ -38,6 +41,7 @@ Feature: Regulatory requirements translation
     Then it is not passed to publication
     And it binds no team
 
+  @proposed
   Scenario: A declined draft is not used
     Given a working standard has been drafted from a regulatory requirement
     When the Management Team declines the draft

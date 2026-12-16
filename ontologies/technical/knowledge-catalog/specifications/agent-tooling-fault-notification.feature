@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/agent-tooling-fault-notification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/agent-tooling-fault-notification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; purpose rules "Practices
 #          and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "Who owns AI governance
 #          for product AI agents?" and "Who watches the risk from AI agents and from the AI model providers they
@@ -9,15 +12,16 @@
 #          ontologies/technical/domain-models/journey-map.md (Learning from a product agent incident),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1 and 2;
-#          Experimentation & Innovation 5),
+#          Experimentation & Innovation 5; Delivery Practices & Tooling 3),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-039; P-14; P-78)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: how incident findings reach the Technical Team; how the warning reaches a Product
-# Team; when the recommendation is withdrawn instead; adopters the register does not show.
+# Not covered, because undecided: how findings about agent tooling reach Automation & agent tooling from Incident
+# practice guidance; how the warning reaches a Product Team; when the recommendation is withdrawn instead; adopters the register does not show.
 # See Open questions in capabilities/agent-tooling-fault-notification.md.
 Feature: Agent tooling fault notification
 
+  @proposed
   Scenario: Nothing reaches a team until the Agent tooling engineer confirms the fault and approves the notice
     Given analysis of a Product Team's agent incident suggests that recommended agent tooling is faulty
     And a warning and a corrected version have been drafted with AI

@@ -1,10 +1,12 @@
 # id: pt:catalog/specification/customer-integration-building
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/customer-integration-building
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/customer-environment-and-data-migration; bss:catalog/policy/access-follows-access-policy; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9, 10)
-# Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
-# The approval by the Product engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Roles are from the Product Team graph (accepted, approval round 4a). No times or thresholds are stated because none is recorded.
+# The approval by the Product engineer rests on Product Development 9.
 # Not specified because undecided: the data handling rules for customer data an integration carries.
 # Settled: an integration that cannot be built or is not accepted changes nothing in production; Customer onboarding &
 #          education decides with the customer what follows (third open register pt3-047; contract guarantee 8; last scenario).

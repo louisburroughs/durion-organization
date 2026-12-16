@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/roadmap-item-handoff
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/roadmap-steward
 # capability: pt:capability/roadmap-item-handoff
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/work-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3 and 18)
-# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted roadmap item" is a proposed name (shape only).
 # The form of the intended result: third open register P-55 (pt3-060), 10 December 2026
 #          (ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md).
@@ -47,6 +50,7 @@ Feature: Roadmap item handoff
     Then the roadmap items are handed to Project management to be planned into work
 
   # Graph mode and mode reason (candidates).
+  @proposed
   Scenario: A drafted roadmap item is not handed on until it is confirmed
     Given a drafted roadmap item
     And the Roadmap steward has not confirmed it
@@ -54,6 +58,7 @@ Feature: Roadmap item handoff
     Then the drafted item is not among them
 
   # Graph mode (candidate).
+  @proposed
   Scenario: A declined drafted item is not handed on
     Given a drafted roadmap item
     When the Roadmap steward declines it

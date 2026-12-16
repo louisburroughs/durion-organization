@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/billing-operations
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/billing-operations
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations;
 #          Tax & statutory filings; Decisions from review, "Who decides customer credit and what happens on
 #          non-payment?"),

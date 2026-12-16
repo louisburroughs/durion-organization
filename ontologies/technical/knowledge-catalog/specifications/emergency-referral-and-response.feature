@@ -1,17 +1,21 @@
 # id: tech:catalog/specification/emergency-referral-and-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/consensus-facilitator
 # capability: tech:capability/emergency-referral-and-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk (points 1 and 3)
 # sources: ontologies/technical/domain-models/context-map.md (Management Team, Consensus decisions & escalation,
 #          emergency referrals row), ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode
 #          reason of the capability), ontologies/technical/domain-models/journey-map.md (Referral and response in an
 #          emergency), ontologies/management/domain-models/domain-map.md (Decisions from review on emergencies),
 #          mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination,
-#          mgmt:catalog/contract/emergency-declaration-and-coordination (guarantee 3)
+#          mgmt:catalog/contract/emergency-declaration-and-coordination (guarantee 3),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 # Not specified because undecided: what kind of matter the Technical Team refers; the criteria for "crosses teams
 # or cannot wait for consensus"; which Technical Team role refers; what a binding decision may cover and how it
-# sits with the team's consensus; how the emergency is closed and the team returns to consensus decision-making.
+# sits with the team's consensus.
 # See Open questions in capabilities/emergency-referral-and-response.md.
 Feature: Emergency referral and response
   Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's
@@ -29,6 +33,7 @@ Feature: Emergency referral and response
     Then no emergency is declared by the team
     And the matter is referred to the Management Team instead
 
+  @proposed
   Scenario: A drafted referral is not a referral
     Given an AI agent has drafted an emergency referral
     And no person in the team has judged that the matter crosses teams or cannot wait for consensus

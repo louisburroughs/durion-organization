@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/feedback-loop-closure
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-insight-steward
 # capability: pt:capability/feedback-loop-closure
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/journey-map.md (Agreeing the product roadmap, stages 7 to 9;
 #          Turning customer feedback into roadmap needs, stage 4),
@@ -20,6 +23,7 @@ Feature: Feedback loop closure
     When a reply has been drafted from the agreed roadmap and the Customer insight steward approves it
     Then the customers who gave the feedback are told what was taken up and what was not
 
+  @proposed
   Scenario: No reply is given until a person has approved it
     Given a reply has been drafted telling a customer that its feedback was not taken up
     And the Customer insight steward has not approved it
@@ -42,6 +46,7 @@ Feature: Feedback loop closure
     Then it reaches customers through Customer success & accounts and Customer support
     And it does not go directly from Customer feedback & discovery
 
+  @proposed
   Scenario: A declined reply is not given
     Given a reply has been drafted from the agreed roadmap
     When the Customer insight steward declines it

@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/backup-and-restore-operation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/backup-and-restore-operation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-062); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Roles are candidates from the Product Team and Business Support graphs. No schedules, periods or recovery times are stated because none is recorded.
+# Roles are from the Product Team and Business Support graphs (accepted, approval round 4a). No schedules, periods or recovery times are stated because none is recorded.
 # That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
 # Not specified because undecided: what the approved backup and recovery requirements say; how long backups are kept;
 #          who approves a restore in an incident; what happens when the provider holding the backups is unavailable.
@@ -21,6 +24,7 @@ Feature: Backup and restore operation
     And the backup is recorded
 
   # Graph mode reason: "a restore overwrites production data, so a role approves each one."
+  @proposed
   Scenario: A restore takes effect only once the Delivery engineer has approved it
     Given a restore of the product's production data from a backup has been drafted
     And the Delivery engineer has not approved it

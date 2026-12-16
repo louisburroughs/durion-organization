@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/revenue-and-cost-forecasting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-finance-steward
 # capability: pt:capability/revenue-and-cost-forecasting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5); ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7); ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No amounts, periods or thresholds are stated because none is recorded.
 # The approval by the Team finance steward rests on the graph's candidate mode (AI-led and human-approved) and its reason,
 #          and on the steward survey decision Finance 7: the forecast stands on the role's approval, with no consensus.
 # Decided (Finance 6): cost, roadmap and people inputs reach the draft budget through the forecast.

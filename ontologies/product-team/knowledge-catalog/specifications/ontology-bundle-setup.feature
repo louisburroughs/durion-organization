@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/ontology-bundle-setup
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/ontology-bundle-setup
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4);
 #          guidelines/product-ontology/03-knowledge-authority.md (stewardship and intellectual capital, Established);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1 and 15)
-# rules: pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+# rules: pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
 # Decided 10 December 2026 (second confirmation cycle, Q-129): licence advice is sought only on the team's request,
 # never as a step of setup; no scenario changes.
 # Decided (open register 3, FINAL-SET pt3-045 oq 2, oq 6 and conflict A4): each steward is recorded as a role id,

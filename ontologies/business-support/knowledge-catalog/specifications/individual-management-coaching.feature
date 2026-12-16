@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/individual-management-coaching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/self-management-coach
 # capability: bss:capability/individual-management-coaching
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/quarterly-tmlu-review, stage 4, for a member of a Product Team who asks.
 # Who may start coaching, what the team is told and how help ends follow the steward survey,
 # Coaching & Advice 2 to 4. No scenario covers what else is kept of an engagement, or what AI may
@@ -55,6 +58,7 @@ Feature: Individual management coaching
     Then Business Support reports to the member that its help has ended, so that the record of the request closes
     And nothing said and no solution is recorded as an outcome
 
+  @proposed
   Scenario: A person coaches and AI only helps to prepare
     Given a member has asked for coaching on self-management
     When the Self-management coach, with the help of AI, prepares sessions and practice material

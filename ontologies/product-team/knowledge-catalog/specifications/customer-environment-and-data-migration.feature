@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/customer-environment-and-data-migration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/customer-environment-and-data-migration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
-# Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: the data handling rules for migrated customer data.
 # Settled since: a failed or declined migration (third open register pt3-047); customer user accounts at setup (fourth open

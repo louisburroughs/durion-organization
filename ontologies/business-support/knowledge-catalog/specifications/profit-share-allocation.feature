@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/profit-share-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-budget-steward
 # capability: bss:capability/profit-share-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/profit-sharing-follows-team-membership, mgmt:catalog/policy/published-roles-and-base-pay,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Team budget & profit-share allocation", "Consensus decisions & escalation");
@@ -10,7 +12,9 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (roles of the budget steward and the consensus steward);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11, Financial Advisory 11,
 #          Coaching & Advice 1); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13);
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2);
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3);
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-06)
 # Scope: mgmt:journey/profit-share-bonus-payout, stage 2, for the Business Support Team's own share.
 # Decided 7 December 2026 (steward survey): every team's allocation reaches Bonus payout by one route, with the team's
 #          recorded decision, and nothing is paid while consensus fails (Management, Human Resources 13); a failed consensus
@@ -18,8 +22,8 @@
 #          (10 December 2026) ends in a binding Management Team decision; the effect of a profit-rule change is
 #          explained before its effective date (Financial Advisory 11).
 # Not specified: a person who joined or left during the period (P-08 applies; the pro rata payment is Bonus payout's,
-#          bss5-052). Not specified because undecided: uses of the share other than payments to members; a member's personal stake; an allocation that does not add up to the share; the context-map row that
-#          carries the agreed allocation to Payroll & benefits. See Open questions in capabilities/profit-share-allocation.md.
+#          bss5-052). Not specified because undecided: uses of the share other than payments to members; an allocation that
+#          does not add up to the share; Governance's conflict-of-interest rule (a member's personal stake, settled in part by K-24). See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating among members the Business Support Team's agreed percentage of total company profits.
 

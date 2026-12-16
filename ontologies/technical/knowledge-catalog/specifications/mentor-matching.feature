@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/mentor-matching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/talent-pathway-steward
 # capability: tech:capability/mentor-matching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/context-map.md (Onboarding & capability assessment to
 #          Mentoring & skill growth, "development plans"), ontologies/technical/domain-models/journey-map.md
 #          (Onboarding and assessing a new hire placed in the Technical Team, stages 4 to 6),
@@ -13,7 +15,7 @@
 # The order "assessment, then match, then plan" and the two acceptances as the only approval rest on
 # Talent Development 8; the service to Product Teams rests on Talent Development 10.
 # Not covered, because undecided: what the person does when no experienced mentor is available; what
-# makes a mentor experienced or suited; a pairing that ends or changes; whether a pairing touches the
+# makes a mentor suited (who is experienced is set by P-31, open-register-4/BOARD-ANSWERS.md, draft); a pairing that ends or changes; whether a pairing touches the
 # Mentor's TMLU. What a match for a member a Product Team hired directly is made from is decided
 # (open-register/FINAL-SET.md, tech-060).
 # See Open questions in capabilities/mentor-matching.md.

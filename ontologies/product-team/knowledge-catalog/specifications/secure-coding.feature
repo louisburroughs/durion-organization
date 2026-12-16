@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/secure-coding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/secure-coding
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/security-policies-published-once-for-every-team; bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies; mgmt:catalog/contract/standards-to-product-engineering-approved-standards; pt:catalog/contract/incident-response; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
-# Roles are candidates from the Product Team graph. No security policy content, standard, time or threshold is stated because none is recorded.
-# The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/security-policies-published-once-for-every-team; bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies; mgmt:catalog/contract/standards-to-product-engineering-approved-standards; pt:catalog/contract/incident-response; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2, 7)
+# Roles are from the Product Team graph (accepted, approval round 4a). No security policy content, standard, time or threshold is stated because none is recorded.
+# The Product engineer's approval before DevOps rests on Product Development 7.
 # Not specified because undecided: whether an interim exception to a security policy can be asked for; where hardening ends and Live
-#          product maintenance begins; how rated findings or vulnerability notices reach Product engineering.
+#          product maintenance begins; how rated security-test findings reach Product engineering.
 Feature: Secure coding
   Building the product so that it meets the security policies and approved
   standards it must accept.
@@ -17,6 +19,7 @@ Feature: Secure coding
     And the Product engineer has not approved it
     Then the product is unchanged by the draft
     When the Product engineer approves the change
+    And its automated tests pass
     Then the change is passed to DevOps as a release
 
   # bss policy security-policies-published-once-for-every-team, points 3 and 4; cross-domain contract, error row
@@ -46,6 +49,7 @@ Feature: Secure coding
     And the incident is still open
     When the Product engineer approves the hardening change
     And Security operations & incident response confirms that the change closes the incident's cause
+    And its automated tests pass
     Then the change is passed to DevOps as a release
     And Secure coding deploys nothing itself
 
@@ -64,7 +68,7 @@ Feature: Secure coding
     Given the joint post-incident review of a security incident has found fixes for the product
     When the fixes are built
     Then they are drafted and approved through Secure coding
-    And approved fixes are passed to DevOps as a release
+    And approved fixes whose automated tests pass are passed to DevOps as a release
 
   # Error bss.not-found.no-security-policy-covers-question ("Take the question to the Security risk architect").
   Scenario: A security question no published policy covers is not answered with an invented rule

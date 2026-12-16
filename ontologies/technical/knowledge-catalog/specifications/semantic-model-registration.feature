@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/semantic-model-registration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/semantic-model-registration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
 #          "Who governs shared semantic models?" and "How many registers ...?"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "shared model registry; originating team
@@ -12,12 +14,12 @@
 #          pt:catalog/contract/shared-model-registration (output "A model offered for registration"),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
 # decisions: ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
-#            ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+#            ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16); open-register/FINAL-SET.md (pt-076); open-register-3/FINAL-SET.md (pt3-045); open-register-4/FINAL-SET.md (tech4-063, pt4-064); open-register-4/BOARD-ANSWERS.md (P-33)
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 2)
 # Not covered, because undecided: whether the knowledge a business data asset carries is registered when no model is
-# offered; registration criteria; when a person checks an unclear entry; the versioning convention and the names of
+# offered; registration criteria; when a person checks an unclear entry; the versioning convention beyond P-33 and the names of
 # entry statuses; offers from teams
 # that are not Product Teams; rights to reuse. See Open questions in capabilities/semantic-model-registration.md.
 Feature: Semantic model registration

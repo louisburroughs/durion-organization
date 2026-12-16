@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/team-capacity-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/team-capacity-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Project management"; Service Management: "Service usage & demand reporting");
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 1 and 2; "Team capacity and staffing review", stages 1 to 3);

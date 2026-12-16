@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/development-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/capability-assessor
 # capability: tech:capability/development-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/context-map.md (Onboarding & capability assessment to
 #          Mentoring & skill growth, "development plans"), ontologies/technical/domain-models/journey-map.md
 #          (Onboarding and assessing a new hire placed in the Technical Team, stages 4 to 7),
@@ -9,7 +11,8 @@
 #          tech:catalog/contract/mentor-matching (guarantee 3),
 #          tech:catalog/contract/technical-skills-framework (guarantees 1 and 2),
 #          graph mode and mode reason of tech:capability/development-planning (candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5, 8 and 9)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5, 8 and 9),
+#          open-register/FINAL-SET.md (tech-061: joining an experiment is a revision of the plan; bss-061)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what happens when the person and the Mentor do not agree; what a plan
 # holds; closing a plan; who else may read it and for how long.

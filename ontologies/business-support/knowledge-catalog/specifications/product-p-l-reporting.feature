@@ -1,16 +1,21 @@
 # id: bss:catalog/specification/product-p-l-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/product-economics-analyst
 # capability: bss:capability/product-p-l-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Decisions from review, "Who handles finance transactions?"),
 #          ontologies/business-support/domain-models/context-map.md (rows "team books & actuals" and "product results"),
 #          ontologies/management/domain-models/context-map.md (row "Team books and actuals, so Business Support can explain each team's numbers"),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-10),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-29, P-09)
 # rules: bss:catalog/policy/financial-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle;
-# the content of the cost allocation method and of the report definitions are open questions in the capability entry.
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle;
+# the cost allocation method is decided (direct costs only, P-29 A) but not yet in force, and the report definitions are open; see the capability entry's open questions.
 Feature: Product P&L reporting
   Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps.
   The view informs; it decides nothing.
@@ -49,7 +54,7 @@ Feature: Product P&L reporting
 
   Scenario: Costs are assigned to products in one consistent way
     When the product-level P&L view is built for the team
-    Then shared and direct costs are assigned to the product by the same cost allocation method that is applied to every product
+    Then costs are assigned to the product by the same cost allocation method that is applied to every product
     And the product's results can be compared like with like with another product's
 
   Scenario: Building the view changes nothing in the books

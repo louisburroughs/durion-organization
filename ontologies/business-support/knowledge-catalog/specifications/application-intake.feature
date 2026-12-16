@@ -1,9 +1,13 @@
 # id: bss:catalog/specification/application-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/candidate-screener
 # capability: bss:capability/application-intake
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)
+# rules: bss:catalog/policy/screening-is-advisory,
+#        mgmt:catalog/policy/hiring-within-corporate-procedures
 Feature: Application intake
   Applications from candidates and shortlists from recruiting partners are
   received for a team's open role. Intake makes no judgement about a candidate.

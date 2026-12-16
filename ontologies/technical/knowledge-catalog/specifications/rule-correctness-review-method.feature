@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/rule-correctness-review-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-quality-toolsmith
 # capability: tech:capability/rule-correctness-review-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md and ontologies/product-team/domain-models/domain-map.md
 #          (Decisions from review, the method for checking that a rule is right; purpose, "Demonstrate, don't police"),
@@ -11,8 +14,9 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3);
-#        pt:catalog/policy/domain-agents-propose-stewards-decide (point 2)
-# Not covered, because undecided: what the selection criteria say; where a review outcome is recorded;
+#        pt:catalog/policy/domain-agents-propose-stewards-decide (point 2);
+#        pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# Not covered, because undecided:
 # how a team learns of a new version;
 # how a shared case reaches the Technical Team.
 # See Open questions in capabilities/rule-correctness-review-method.md.
@@ -24,6 +28,7 @@ Feature: Rule correctness review method
     Then the method is available to Product Teams
     And no team is required to follow it
 
+  @proposed
   Scenario: A draft is not offered as the method
     Given a drafted version of the method has not been set by the Ontology quality toolsmith
     When a Catalog steward asks for the method for checking that a rule is right

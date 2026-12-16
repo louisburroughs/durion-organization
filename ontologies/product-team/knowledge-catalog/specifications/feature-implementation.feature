@@ -1,11 +1,13 @@
 # id: pt:catalog/specification/feature-implementation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/feature-implementation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; guidelines/product-ontology/README.md (rule 3, Established); pt:catalog/contract/project-management-to-product-engineering-planned-work; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; ontologies/technical/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 7, 9, 14); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
-# Roles are candidates from the Product Team graph. No times, dates or thresholds are stated because none is recorded.
-# The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: how the method and the tooling reach Product engineering; how progress goes back to
+# Roles are from the Product Team graph (accepted, approval round 4a). No times, dates or thresholds are stated because none is recorded.
+# The Product engineer's approval before DevOps rests on Product Development 7.
+# Not specified because undecided: how progress goes back to
 #          Project management; what follows a missed fixed date; whether a second review applies to a higher-risk change.
 Feature: Feature implementation
   Building and coding the product to the approved catalog and contracts.
@@ -65,7 +67,7 @@ Feature: Feature implementation
     Given the Management Team has declared a mandatory change with its fixed date
     And the team has planned the change into its approved planned work
     When the change is carried out
-    Then the Product engineer's team builds it in its own product
+    Then the team builds it in its own product
     And the Technical Team makes no change in the product
 
   # Context map, "Product engineering | DevOps | releases"; Product Team decisions-steward-survey.md, Product Development 9.

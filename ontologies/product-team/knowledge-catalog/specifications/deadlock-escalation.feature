@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/deadlock-escalation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/consensus-facilitator
 # capability: pt:capability/deadlock-escalation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/deadlock-escalation: description, mode
 #          and mode reason); ontologies/product-team/domain-models/domain-map.md (Management, Consensus decisions &
@@ -27,7 +29,7 @@
 #          open-register-4/BOARD-ANSWERS.md (The Board, 11 December 2026: P-35, what an escalation holds; P-34, no
 #          separate test of a persistent deadlock) and FINAL-SET.md (pt4-038, withdrawing an escalation; bss4-059 and
 #          C54, the board's answer on the Management Team's referral)
-# Not specified: the stall notices of P-09 (contract guarantee 14) and guarantee 7. See Open questions in
+# Not specified: guarantee 7. See Open questions in
 #          capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
   Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching
@@ -151,3 +153,10 @@ Feature: Deadlock escalation
     When the board's answer reaches the team on the row that carries the Management Team's decision back
     Then the Consensus facilitator records it as "The board's answer, given on the Management Team's referral", apart from the team's own consensus
     And it binds the team, unless the matter is a hiring decision, where it is input and the matter goes back to the team
+
+  # The Board, P-09 (fourth open register, 11 December 2026).
+  Scenario: The team is told when an escalation stalls
+    Given the team has escalated a matter to the Management Team
+    When the Management Team finds it cannot agree, or 10 working days pass with no decision
+    Then the team is told at once, and again every 10 working days after
+    And each notice says only that the matter has stalled and at which step

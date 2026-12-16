@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/certification-and-external-audits
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/certification-and-external-audits
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Standards: "Only approved
 #          standards bind teams"), ontologies/management/domain-models/context-map.md (Standards &
 #          certification bodies and Standards, "Certifications, audits"), ontologies/management/domain-models/
@@ -12,11 +15,12 @@
 # The review of evidence by the Standards steward rests on the capability's candidate mode and provider
 # (AI-assisted, third-party; the graph: "a Durion role holder works closely with them, with AI gathering the
 # evidence"). It is not a recorded decision.
-# Not covered, because undecided: the context-map row that carries findings to Compliance;
+# Not covered, because undecided: a cross-domain contract for the findings row to Compliance;
 # who signs the engagement; a body that does not take the audit or does not give an outcome.
 # See Open questions in capabilities/certification-and-external-audits.md.
 Feature: Certification and external audits
 
+  @proposed
   Scenario: An audit that falls due is handed to the certification body
     Given Durion holds a certification
     And a surveillance or renewal audit of it falls due
@@ -24,6 +28,7 @@ Feature: Certification and external audits
     Then the audit is recorded in Standards as handed over to that body
     And the audit itself is the certification body's work
 
+  @proposed
   Scenario: Evidence gathered with AI help is handed over only after the Standards steward has reviewed it
     Given evidence for a certification audit has been gathered with AI help
     And the Standards steward has not reviewed it

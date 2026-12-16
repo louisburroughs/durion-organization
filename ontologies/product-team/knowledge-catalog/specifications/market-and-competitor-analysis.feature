@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/market-and-competitor-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/market-and-competitor-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Go-to-Market: "The team produces its own marketing and
 #          analysis using Business Support's methods and training"; authority table; Product Evolution);
 #          ontologies/product-team/domain-models/context-map.md (Business Support Team: "Marketing | marketing methods, training");
@@ -54,7 +56,7 @@ Feature: Market and competitor analysis
 
   Scenario: A market study for a new product idea is used where it exists
     Given a new product idea is being assessed
-    When Marketing has studied the new market and the Business analyst has approved the study
+    When the new market has been studied in Marketing and the Business analyst has approved the study
     Then the assessment of the opportunity uses the study
     And where no approved study exists the assessment goes ahead without one
 

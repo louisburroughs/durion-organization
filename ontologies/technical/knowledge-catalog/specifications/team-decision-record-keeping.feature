@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/team-decision-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/consensus-facilitator
 # capability: tech:capability/team-decision-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation";
 #          Decisions from review: "How far do legal holds and the retention schedule reach?");
@@ -28,7 +30,7 @@ Feature: Team decision record keeping
     Then the team's decision record does not show it as a decision of the team
 
   Scenario: An escalation's outcome on a hiring decision is not recorded as the team's decision
-    Given an escalation has returned a hiring decision to the Technical Team with direction
+    Given an escalation has returned a hiring decision to the Technical Team with the Management Team's input
     When the outcome is brought to the team's decision record
     Then the team's decision record does not show the outcome as a decision of the team
 

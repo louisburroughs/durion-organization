@@ -1,13 +1,15 @@
 # id: mgmt:catalog/specification/above-limit-purchase-decision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/above-limit-purchase-decision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-024),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
-# Not covered, because undecided: the value of the outside-buying limit; the accountable role;
-# whether the recorded exceptions are evidence for reviewing the limit.
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-029, mgmt3-062, R-31)
+# Not covered, because undecided: the upper dollar cap on the outside-buying limit (draft value set, P-31).
 # See Open questions in capabilities/above-limit-purchase-decision.md.
 Feature: Above-limit purchase decision
 

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/opportunity-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/opportunity-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/context-map.md (Marketing to Sales & customer contracts, leads;
 #          Business Support Team, contract drafts for deals), ontologies/product-team/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1),
@@ -14,7 +16,7 @@
 Feature: Opportunity management
 
   Scenario: A lead from Marketing is qualified as a sales opportunity
-    Given Marketing has handed a lead to Sales & customer contracts
+    Given a lead has been handed from Marketing to Sales & customer contracts
     When the Account executive decides that the lead is worth pursuing
     Then the lead is recorded as a qualified sales opportunity
     And the decision is the Account executive's
@@ -38,7 +40,7 @@ Feature: Opportunity management
 
   Scenario: A blocked screening result closes the opportunity
     Given a qualified sales opportunity
-    And Compliance has returned a blocked trade-screening result for the prospect
+    And a blocked trade-screening result for the prospect has come back from Compliance
     When the result is recorded
     Then the opportunity is closed
     And it is not worked further

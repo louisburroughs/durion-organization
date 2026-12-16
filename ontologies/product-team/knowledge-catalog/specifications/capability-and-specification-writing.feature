@@ -1,14 +1,17 @@
 # id: pt:catalog/specification/capability-and-specification-writing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/capability-and-specification-writing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing roles,
 #          relation to Catalog stewardship & change control); ontologies/product-team/domain-models/journey-map.md
 #          (Building the ontology of an existing product, stage 12); operating model, step 3;
 #          guidelines/product-ontology/08-how-to-build.md (step 15, a method, not a ratified rule)
-# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: how stories arrive and specifications reach Product engineering; who approves
-# meaning. See Open questions in capabilities/capability-and-specification-writing.md.
+# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, pt:catalog/policy/catalog-updated-before-behavior-changes
+# Decided 10 December 2026 (third open register): stories and specifications travel on a two-way row between Catalog
+# stewardship & change control and Product engineering (pt3-043.12); the Catalog steward brings meaning to approval
+# and the approval is the team's (R-44). See Open questions in capabilities/capability-and-specification-writing.md.
 Feature: Capability and specification writing
 
   Scenario: Stories are organized into capabilities placed in the domain model
@@ -27,8 +30,8 @@ Feature: Capability and specification writing
     Given a specification has been written with acceptance criteria in Gherkin
     And each scenario names a business outcome
     When the Contract and tool curator approves its acceptance criteria
-    Then the specification is prepared for Catalog stewardship & change control to approve as meaning
-    And it is not part of the approved catalog until Catalog stewardship & change control approves it
+    Then the specification is prepared for approval as meaning in Catalog stewardship & change control
+    And it is not part of the approved catalog until its meaning is approved in Catalog stewardship & change control
 
   Scenario: A specification whose acceptance criteria are not approved does not go forward
     Given a specification has been written with acceptance criteria in Gherkin

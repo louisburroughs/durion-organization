@@ -1,19 +1,23 @@
 # id: mgmt:catalog/specification/controller-fraud-outside-investigation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/controller-fraud-outside-investigation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15; Finance & Investor Relations 9),
 #          ontologies/management/domain-models/domain-map.md (Compliance),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/suspected-financial-fraud),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-022, mgmt2-031, mgmt2-032, mgmt2-033, mgmt2-034, mgmt2-097),
-#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (5, 20)
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (5, 20),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-21, mgmt3-065; mgmt3-016),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-04, mgmt4-064; R-01, mgmt4-073; C-06),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (L4-21),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-012, mgmt5-013)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-21, mgmt3-065; mgmt3-016)
-#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-04, mgmt4-064; R-01, mgmt4-073; C-06)
-# Not covered, because undecided: reporting to an authority (needs evidence); whether anything still goes to
-# Accounting & financial reporting about the records on this branch.
+# Not covered, because undecided: reporting to an authority (needs evidence).
 # See Open questions in capabilities/controller-fraud-outside-investigation.md.
 Feature: Outside investigation of fraud implicating someone in Accounting & financial reporting
 
@@ -51,7 +55,7 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
   # Fourth open register, R-01 (mgmt4-073) and C-06.
   Scenario: On this branch the Records manager places the hold and receives what to preserve
     Given a suspicion implicating someone in Accounting & financial reporting has been handed to Compliance
-    When Compliance requests the legal hold on finance records
+    When the Compliance officer requests the legal hold on finance records
     Then the Compliance officer records in the hold request that implication of Accounting & financial reporting cannot be ruled out
     And the Records manager places the hold
     And which records to preserve goes to Records management & retention, not to Accounting & financial reporting
@@ -69,7 +73,7 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     And no legal hold covering the records has been requested
     When the outside investigator is to be instructed
     Then nobody is instructed
-    And Compliance requests a legal hold through Legal hold handling first
+    And the Compliance officer first requests a legal hold through Legal hold handling
 
   Scenario: The outside investigator is engaged through Corporate purchasing
     Given the Compliance officer has decided that an outside investigator is needed
@@ -84,9 +88,9 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     And the person implicated holds none of them
 
   Scenario: Compliance holds the hold notice and only what to preserve leaves Compliance
-    Given Compliance has requested a legal hold covering the records of an outside investigation
+    Given the Compliance officer has requested a legal hold covering the records of an outside investigation
     When records must be preserved under it
-    Then Compliance holds the hold notice
+    Then the hold notice is held in Compliance
     And Records management & retention is told only which records to preserve
     And Accounting & financial reporting is given nothing about the hold: not the hold notice, the hold request, the judgement or which records to preserve
 
@@ -122,6 +126,7 @@ Feature: Outside investigation of fraud implicating someone in Accounting & fina
     Then no outcome about the employment of the person implicated is decided in the investigation
     And no claim is taken in or pursued in the investigation
 
+  @proposed
   Scenario: No AI agent instructs the investigator or records the findings
     Given an outside investigation is open
     When an AI agent is asked to instruct the investigator or record the findings

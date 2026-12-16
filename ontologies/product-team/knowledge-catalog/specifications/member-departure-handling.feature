@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/member-departure-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/member-departure-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Membership & hiring; Decisions from review,
 #          "Where is a team member's resignation handled?"),
 #          ontologies/product-team/domain-models/context-map.md (Management Team, "A team member's resignation,

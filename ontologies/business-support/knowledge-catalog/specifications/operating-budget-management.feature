@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/operating-budget-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-budget-steward
 # capability: bss:capability/operating-budget-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay,
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Team budget & profit-share allocation", "Consensus decisions & escalation");
@@ -38,6 +41,7 @@ Feature: Operating budget management
     Then the team knows whether the planned vacancy fits its operating budget
     And the team has the result before the vacancy is opened
 
+  @proposed
   Scenario: The cost set against the budget is that of a planned vacancy, never of a person
     Given a staffing need has been stated
     And the team has not yet selected a candidate

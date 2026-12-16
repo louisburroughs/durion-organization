@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/research-method-piloting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/practitioner-research-methodologist
 # capability: tech:capability/research-method-piloting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Releasing a practitioner research method, stages 1 to 5),
 #          ontologies/technical/domain-models/context-map.md (design principle 2; section 3 "method pilots"),
@@ -32,6 +35,7 @@ Feature: Research method piloting
     Then no session with practitioners is held
     And the draft is put to the Practitioner research methodologist
 
+  @proposed
   Scenario: An assessment drafted with AI help is not a pilot result until the methodologist judges it
     Given an AI agent has drafted an assessment of how a piloted method worked
     And the Practitioner research methodologist has not recorded a judgement
@@ -55,7 +59,7 @@ Feature: Research method piloting
     Given a willing Product Team runs a pilot inside its own practitioner research
     When the pilot's sessions are recorded
     Then the recordings, transcripts and consent are held by that Product Team under the retention rule
-    And Practitioner research methods keeps only de-identified findings about the method
+    And only de-identified findings about the method are kept in Practitioner research methods
 
   Scenario: A pilot is an open invitation that a Product Team may decline
     Given a new interview or observation method is ready to pilot
@@ -76,7 +80,7 @@ Feature: Research method piloting
     Given a Product Team has accepted to host a pilot
     When practitioners are needed for the pilot
     Then the hosting Product Team recruits them in its own research after the safeguards and consent are recorded
-    And Practitioner research methods recruits nobody
+    And nobody is recruited from Practitioner research methods
     And a practitioner's withdrawal is recorded in the team's research, and nothing more is recorded from that practitioner
 
   Scenario: A pilot with too few practitioners or weakened by a withdrawal is recorded as incomplete

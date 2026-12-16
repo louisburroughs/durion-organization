@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/accessibility-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-designer
 # capability: pt:capability/accessibility-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason; roles),
 #          ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review),
 #          ontologies/technical/domain-models/domain-map.md (Design systems & UX practices),
