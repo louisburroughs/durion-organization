@@ -69,3 +69,35 @@ The reviewers did not all read the brief the same way. One reading must hold in 
 | B36 | AI `with_person` reads what is said in coaching and in a facilitated discussion; the coaching-wall policy's open question 3 leaves it undecided, so it stays a proposal with the mode. | bss-data-management-security | bss-coaching-advice |
 | B37 | Stale text found in accepted contracts, outside this round's files (policy non-conformance handling, permissions catalog maintenance, rule correctness review, shared-model fault notification, seven Procurement Advisory contracts, two personal-data cells): list for later work, not changed in this round. | several | all |
 | B38 | Hand-written descriptions in `permissions.yaml` and `access-capabilities.yaml` were read in full by few reviewers (most searched them for stale wording). Is that enough for approval, or do they stay as they are, with the wrong ones found fixed? | several | all |
+
+## Round 1: outcome
+
+All 29 domain agents answered (`consent/`). Each consented to its own findings; a few rows were changed or withdrawn on new evidence, as each file says.
+
+**Settled, no objection:**
+
+- **A1 strict** (all 29): an operation that cites a draft code is proposed. Round 6 accepted every code a decided row uses, so a draft code sits on a *Proposed* row.
+- **A2 strict** (28 hold it; Product Evolution holds narrow and can live with strict).
+- **A4:** `open: true` becomes `open: false` where the note names only settled points; the fix cites the settling decision and is named per operation. A note that names evidence still needed or a figure still to be set does not qualify (Finance & Investor Relations).
+- **A7 literal** (all 29): an event is decided by its own contract row. Added by Legal, with B5 and B17: an event whose id the contract marks *Proposed* is proposed.
+- **A8** (Data Management & Security; the others defer): a decided cell: the mark follows it. A conditional cell ("yes where it names a person"): `true`, as a proposal. The same fact marked two ways in one file: align to `true`. A bare Open or *Proposed* cell: no flag. A decided "no" that a neighbouring contract contradicts: open, no fix.
+- **A9 broad** (Data Management & Security and AI & Agent Engineering; the others defer): rule 8 of the runtime-access policy reaches every unattended operation, so `on_behalf_of` is `required` unless a rule 9 exception is recorded. Open, parked in the Technical domain map: the field names a role and rule 8 a person.
+- **B4:** the tool check does not forbid removing the two approve operations (AI & Agent Engineering: F11 tests each command's own approval block; no shape requires an approve operation). Both are removed.
+- **Part B otherwise:** consented or left open as raised, with these corrections: B9 is for mgmt-strategy-governance (the emitting file is Governance's); B10: risk-insight-issued and screened-candidates are consumed in Business Support's designs, and Strategy & Governance holds its fix for the counterparty financial findings event; B20: the `shared-vendor-listed` entry to the Product Team already cites the contract between domains and is decided, and only the entry to Business Support is proposed; B21 is five operations, and the code is retired at apply; B33: Data Management & Security withdrew to "open" the fixes that contradict an accepted contract cell (they go to the later-work list), and holds the board-reporting rows; B38: the hand-written descriptions stay as they are with the wrong ones found fixed, and the record says they were not read in full.
+
+**Not settled:**
+
+- **A3.** Strict is held by 24. Narrow is held by Service Management, Marketing & Analytics Enablement, Customer Experience, Financial Advisory (can live with strict) and Human Resources. Human Resources and Shared Operations each put the same middle reading: the field is read strictly, and where the open point is not the operation's own, the point moves to the file's `open_questions`, `open` becomes `false`, and the operation is decided.
+- **A5.** Strict is held by 11, narrow by 13; 5 hold no reading. Data Management & Security, whose flags these are, holds: narrow for the personal-data cell only (the flag review covers it); retention and "when available" follow A6. Procurement Advisory would object to narrow without a recorded decision.
+- **A6.** Strict is held by 18 (some for operations only), narrow by 11, most of them only where the finding names the decided part the operation uses and the *Proposed* part is plainly one it does not use.
+- **B17.** Delivery Practices & Tooling objects: `fault-warning-issued` is not decided, because the accepted contract marks the event id *Proposed* (pt5-030); it consents to the consumes entry.
+
+## Round 2: what each agent answers
+
+Add a section "Round 2" to `consent/<your-agent-name>.md`, at most 15 lines. Hold your round 1 position unless there is new evidence; say only whether you **object** (with the source) to each reading below being the one reading for every domain. "I hold another reading but do not object" is a full answer.
+
+- **A3-M (the middle reading of Human Resources and Shared Operations):** `open: true` always means proposed. Where the open point is not the operation's own, the home agent moves the point to the file's `open_questions`, sets `open: false`, and the operation is then decided if nothing else stands against it.
+- **A5-D (Data Management & Security's reading):** a row whose only *Proposed* part is its personal-data cell does not make the operation or event proposed. A row whose *Proposed* part is retention or "when available" follows A6.
+- **A6-S (strict):** an operation that cites a term or uses a row that is *Proposed* in part is proposed, and its note names the part.
+- **A6-N (narrow):** such an operation is decided where the finding names the decided part it uses and the *Proposed* part is plainly one it does not use; otherwise it is proposed.
+- **B17 (pt-product-development only):** do you accept that `fault-warning-issued` stays proposed on both sides?
