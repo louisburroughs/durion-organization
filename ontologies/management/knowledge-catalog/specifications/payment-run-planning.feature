@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/payment-run-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/treasurer
 # capability: mgmt:capability/payment-run-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning),
 #          ontologies/management/domain-models/context-map.md (section 1, Capital planning to Payables,
 #          "Payment runs"; Governance to Capital planning),
@@ -38,6 +41,7 @@ Feature: Payment run planning
     When the Treasurer approves the payment run
     Then Payables has it as a payment run to execute
 
+  @proposed
   Scenario: A prepared payment run does not stand until a role holder approves it
     Given a payment run has been prepared from the payments due
     And no role holder has approved it
@@ -61,4 +65,4 @@ Feature: Payment run planning
     And an approved cash forecast exists as the cash plan
     When the payroll funding is approved within the cash plan
     Then the approved funding passes to Treasury controls administration for release under the bank mandate
-    And Payables pays the payroll once the funding is released
+    And the payroll is paid from Payables once the funding is released

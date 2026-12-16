@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/service-credit-and-refund-decisions
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/service-credit-and-refund-decisions
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Customer success & accounts; Decisions from review:
 #          what the team owes a customer after signature, which subdomain decides a credit or refund, no separate
 #          limit, where Business Support's advice sits),
@@ -12,12 +15,15 @@
 #          mgmt:catalog/contract/refund-and-credit-issuance (guarantees 3 and 4)
 # rules: pt:catalog/policy/team-decides-service-credits-and-refunds,
 #        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
-#        bss:catalog/policy/financial-advice-is-advisory
+#        bss:catalog/policy/financial-advice-is-advisory,
+#        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
+#        pt:catalog/policy/team-keeps-its-customer-contract-register
 # decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7);
 #            ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7, 10 and 11);
 #            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056);
 #            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-64);
-#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-17)
+#            ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-17);
+#            ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-18)
 # Not covered, because undecided: a check against a limit whose draft value (one month's fees, P-31; its meaning,
 # P-17) is not yet published and whose dollar cap (rule P-03) has no dollar amount until the budgets are approved; whether the decision is one role's or the team's by consensus; a credit or refund due at a
 # subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost
@@ -32,6 +38,7 @@ Feature: Service credit and refund decisions
     Then the decided credit or refund is passed to Revenue collection & billing operations to be issued through central billing
     And the team issues nothing itself
 
+  @proposed
   Scenario: Nothing is passed on until a person has approved the decision
     Given a credit or refund has been recommended for a case
     And the Customer success partner has not approved it
@@ -67,6 +74,7 @@ Feature: Service credit and refund decisions
 
   # Open register 3, pt3-025 and mgmt3-047 (ROUND-2-OUTCOME 2.1): the request command, the one answer event,
   # and the exception travelling with the credit or refund on the existing contract.
+  @proposed
   Scenario: Governance's recorded exception travels with the above-limit credit or refund to central billing
     Given the team has sent a planned credit or refund above the team pricing limit to Governance as a request
     When Governance's answer arrives as a recorded exception

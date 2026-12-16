@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/hr-payroll-system-configuration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/hr-payroll-system-configuration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review,
 #          "Who runs the corporation's HR/payroll and finance systems?"),
 #          ontologies/management/domain-models/context-map.md (Workplace technology & support to
@@ -23,6 +26,7 @@ Feature: HR/payroll system configuration
     When the Payroll and benefits administrator approves the change
     Then the HR/payroll system holds the published base pay rate for each published role
 
+  @proposed
   Scenario: A prepared change does not take effect until a role holder approves it
     Given a change that loads the published base pay rates has been prepared
     And no role holder has approved it

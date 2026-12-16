@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/supplier-payment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payables-specialist
 # capability: mgmt:capability/supplier-payment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Payables; Decisions from review, who buys for
 #          the corporation), ontologies/management/domain-models/context-map.md (Procurement to Payables;
 #          Capital planning to Payables; Payables to Accounting & financial reporting),

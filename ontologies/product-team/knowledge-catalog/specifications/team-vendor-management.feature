@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/team-vendor-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-purchasing-coordinator
 # capability: pt:capability/team-vendor-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
-# Roles are candidates from the graphs. "Team vendor record" is a proposed name for what the capability keeps.
+# Roles are from the graphs, accepted in approval round 4a. "Team vendor record" is a proposed name for what the capability keeps.
 # The approval by the Team purchasing coordinator rests on the graph's candidate mode (AI-led and human-approved).
 # Who decides a renewal, a renegotiation or an exit: The Board's role answer R-37 (third open register, 10 December 2026;
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md, pt3-030).
@@ -40,7 +42,7 @@ Feature: Team vendor management
   Scenario: Vendor advice leaves the decision with the team
     Given the Vendor relationship advisor of the Business Support Team has given advice about a team vendor
     Then the Business Support Team neither approves nor refuses anything about the vendor
-    And the team vendor record changes only on the Team purchasing coordinator's approval
+    And the team decides: the Team purchasing coordinator renews on unchanged terms, and a renegotiation or an exit stands only on the team's consensus
 
   # Decision: Procurement Advisory 3 (Business Support); Legal 10 (renewals and exits are decided in Purchasing & outside services)
   Scenario: The team is warned before a notice date when renewal advice is not ready

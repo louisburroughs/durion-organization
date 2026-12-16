@@ -1,13 +1,15 @@
 # id: pt:catalog/specification/model-decision-record
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/model-decision-record
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/context-map.md ('agreed model');
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 7, 8 and 13);
 #          guidelines/product-ontology/03-knowledge-authority.md (Decision records; DDR parts are Proposed);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
-# rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, tech:catalog/policy/engineering-principles-domain-modelling (EP-DOM-16)
 # Decided 7 December 2026 (Product Ontology 3): each business rule's decision is recorded here as a Domain Decision
 # Record; ADRs stay in Product engineering's ADR set and link to the records both ways.
 # Not covered, because undecided: how a record is revisited or superseded; who confirms a record once its authors have left; how long records

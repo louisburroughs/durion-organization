@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/disagreement-mediation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/mediator
 # capability: bss:capability/disagreement-mediation
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # The capability's label is "Conflict coaching"; its id keeps the earlier name.
 # Written for pt:journey/member-removal, stage 1, where the team is a Product Team. The case of
 # an unfulfilled TMLU commitment is one case of this capability (steward survey, Coaching &
@@ -89,5 +91,5 @@ Feature: Conflict coaching
   Scenario: An unsettled TMLU commitment goes to consensus facilitation, then escalation
     Given the people concerned have been given conflict coaching and the commitment stays unresolved
     When the team cannot settle it by consensus
-    Then the team may ask for consensus facilitation, then escalate to the Management Team (Governance)
+    Then the team may ask for consensus facilitation, then escalate to the Management Team for a decision
     And no approval and no recommendation from Conflict coaching & advice is given

@@ -1,14 +1,16 @@
 # id: pt:catalog/specification/actor-role-and-journey-modeling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/actor-role-and-journey-modeling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason; roles; relations to
 #          Product design & UX, Customer feedback & discovery and Contracts & MCP tool catalog;
 #          pt:journey/existing-product-ontology-build stages 11, 12, 15 and 16); guidelines/product-ontology/README.md
 #          (rules 2, 5 and 9); guidelines/product-ontology/08-how-to-build.md (step 13);
 #          guidelines/product-ontology/09-capabilities-and-roles.md (Roles; Journeys);
 #          guidelines/product-ontology/04-practitioner-research.md (Safeguards)
-# Roles are candidates from the Product Team graph. The mode (AI-led, human-approved) is a candidate.
+# The mode (AI-led, human-approved) is a candidate.
 # Not specified because undecided: which role holder confirms the draft; how personas and observed journeys reach
 #          Domain modeling & context mapping.
 # See Open questions in capabilities/actor-role-and-journey-modeling.md.

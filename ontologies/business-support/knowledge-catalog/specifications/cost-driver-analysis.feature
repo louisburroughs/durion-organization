@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/cost-driver-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/product-economics-analyst
 # capability: bss:capability/cost-driver-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (rows "team books & actuals" and "product results"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/pricing-advice, stage 3),
@@ -11,7 +14,7 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        mgmt:catalog/policy/books-kept-per-team-and-consolidated
-# Written for bss:journey/pricing-advice, stage 3. Roles named here are candidates from the knowledge graph.
+# Written for bss:journey/pricing-advice, stage 3. Roles named here are accepted roles (approval round 4a).
 # Scenarios cover only what recorded sources settle. No scenario is written for: a product with no actual
 # figures, or a driver that would show one person's pay; see the capability entry's open questions.
 Feature: Cost driver analysis
@@ -41,6 +44,7 @@ Feature: Cost driver analysis
     Then the analysis reaches the team in the message "team P&L explained"
     And the message lands in Team budget & P&L
 
+  @proposed
   Scenario: The analysis is reviewed before anyone relies on it
     Given cost drivers have been found and measured for the team's product
     When the Product economics analyst has not yet reviewed them

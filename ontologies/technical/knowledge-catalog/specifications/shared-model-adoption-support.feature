@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/shared-model-adoption-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/shared-model-adoption-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
 #          "Who governs shared semantic models?"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "shared model registry; originating team
@@ -13,10 +16,11 @@
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 2)
 # Not covered, because undecided: when a person steps in for a difficult adoption; the registry's limits; what is
-# offered for a faulty, superseded or withdrawn model; help for a team that is not a Product Team; an existing
+# offered for a superseded model, and the names of the registry statuses (faulty and withdrawn models stay findable with a warning, Product Ontology 16); help for a team that is not a Product Team; an existing
 # product's own overlapping model; rights to reuse. See Open questions in capabilities/shared-model-adoption-support.md.
 Feature: Shared model adoption support
 
+  @proposed
   Scenario: A team looking for a model learns which registered models may fit
     Given a Product Team building the ontology of its product looks for an existing model for part of its domain
     When the Semantic registry curator's agent searches the shared semantic model registry
@@ -29,6 +33,7 @@ Feature: Shared model adoption support
     Then the team has been asked for no approval and given none
     And the team remains free not to adopt the model
 
+  @proposed
   Scenario: Help with adoption follows the compatibility judgement and leaves the work to the team
     Given the compatibility of a registered model with a Product Team's product has been judged
     And the team has decided to adopt the model

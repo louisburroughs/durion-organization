@@ -1,13 +1,15 @@
 # id: mgmt:catalog/specification/above-limit-contract-signature
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/above-limit-contract-signature
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/above-limit-contract-signature;
 #          mgmt:journey/product-sale-or-spin-off, stage 4), ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5, 9)
 # rules: mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Not covered, because undecided: the values of the limits; who on the list signs which contract; what the
+# Not covered, because undecided: the upper dollar cap's figure (draft relative values set, P-31, P-62; the figure follows P-03's rule at the first operating budget, P-02); who on the list signs which contract; what the
 # review tests; what a team does after a return; where a signed contract is registered.
 # See Open questions in capabilities/above-limit-contract-signature.md.
 Feature: Above-limit contract signature

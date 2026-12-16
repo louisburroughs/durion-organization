@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/company-benchmarking
 status: accepted
 steward: mgmt:role/chief-executive-officer
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/company-benchmarking]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy row; Decisions from review, "Who owns lobbying, community relations and benchmarking?"; open question 3)
@@ -39,7 +39,7 @@ A portfolio review is due or the strategy changes (`mgmt:journey/portfolio-revie
 
 ## Ends when
 
-A comparison the accountable role holder has approved is available to strategy work in Strategy and, where it concerns the products and Product Teams, to Product portfolio management (graph edge, "destination of comparisons relevant to the products and Product Teams"); or the compiled comparison is returned with reasons and nothing relies on it.
+A comparison the Management Team has approved by consensus (mgmt-088) is available to strategy work in Strategy and, where it concerns the products and Product Teams, to Product portfolio management (graph edge, "destination of comparisons relevant to the products and Product Teams"); or the compiled comparison is returned with reasons and nothing relies on it.
 
 ## Exceptions
 

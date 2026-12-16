@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/meaning-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/meaning-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 16;
 #          Approving a new term or rule into the catalog, stage 4); guidelines/product-ontology/03-knowledge-authority.md;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
-# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, pt:catalog/invariant/consensus-not-voting
 # Decided 7 December 2026 (Product Ontology 1): decision rights are agreed once by consensus in Ontology bundle
 # setup; the first model needs team consensus; ordinary entries are approved under those rights. No scenario names a
 # role, since the rights are the team's. See Open questions in capabilities/meaning-approval.md.

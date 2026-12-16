@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/signing-authority-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/signing-authority-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who keeps the
 #          corporation's own records and the list of who may bind it ...?"),
 #          ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning,
@@ -58,6 +61,7 @@ Feature: Signing authority register
     And if no listed holder can sign, the contract returns to the requesting team with the reason
     And it does not go to Governance as above the limit
 
+  @proposed
   Scenario: A check discloses only whether a person may sign
     Given Business Support's Contract counsel prepares a contract for signature
     When the Contract counsel checks whether a person may sign it

@@ -1,14 +1,20 @@
 # id: tech:catalog/specification/business-decision-traceability
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reference-architect
 # capability: tech:capability/business-decision-traceability
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, secondary mode, mode reason, roles),
 #          ontologies/technical/domain-models/domain-map.md (Architecture decision practice (ADRs); scope decision
 #          "Architecture & platform services"; Decisions from review "Who approves technical standards?"),
 #          ontologies/technical/domain-models/journey-map.md (Recording an architecture decision, stage 3),
 #          guidelines/product-ontology/03-knowledge-authority.md (Decision records), guidelines/product-ontology/README.md (rule 10),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 1, 2 and 3)
-# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (by analogy)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 1, 2 and 3),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-46, R-49),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
+# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (by analogy),
+#        tech:catalog/policy/engineering-principles-ai (EP-AI-10)
 # Not covered, because undecided: the size of the sampled review; what follows a review that finds a link wrong.
 # See Open questions in capabilities/business-decision-traceability.md.
 Feature: Business decision traceability
@@ -72,6 +78,7 @@ Feature: Business decision traceability
     Then no link is made by this capability
     And the Product Team links its own decision to the business decision it implements
 
+  @proposed
   Scenario: Links are made without waiting for a person and a sample is reviewed afterwards
     Given an AI agent has linked architecture decisions with no person present
     When the Reference architect next reviews the links made since the last review

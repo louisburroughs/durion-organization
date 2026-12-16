@@ -1,14 +1,17 @@
 # id: tech:catalog/specification/new-hire-onboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/onboarding-guide
 # capability: tech:capability/new-hire-onboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; scope decision
 #          "Production operations"), ontologies/technical/domain-models/context-map.md (Management Team,
 #          "new hires placed"), ontologies/technical/domain-models/journey-map.md,
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 9),
 #          ontologies/management/domain-models/domain-map.md (Human Resources),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7 and other 14),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8),
+#          survey-knock-on/conflicts/OUTCOME.md (conflict 7), open-points/OUTCOME.md (point 1), open-points/leftovers/OUTCOME.md (L1, L2)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/invariant/only-management-ends-employment
 # The order employment, placement proposed, admission by the team's consensus, then onboarding rests on
 # Talent Development 7; lab access and the existing sandbox rest on Talent Development other 14.

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/product-ontology-guideline-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/product-ontology-guideline-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Standards), ontologies/management/knowledge-graph/graph.yaml
 #          (description, mode reason; journey mgmt:journey/product-ontology-guideline-approval, trigger and outcome),
 #          guidelines/product-ontology/README.md (Who decides; How to read the rules), CLAUDE.md (Product ontology guidelines),
@@ -43,6 +46,7 @@ Feature: Product-ontology guideline approval
     Then the comments are those the Technical Team's proposal records
     And Standards runs no consultation of its own
 
+  @proposed
   Scenario: A review of a proposed guideline is not an approval
     Given a proposed product-ontology guideline has been reviewed against the existing guidelines and recorded decisions
     And the Management Team has not decided on it

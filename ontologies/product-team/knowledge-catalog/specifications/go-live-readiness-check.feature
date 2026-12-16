@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/go-live-readiness-check
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/go-live-readiness-check
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043); ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-042)
-# Roles are candidates. The approving role is the Delivery engineer, not the role that ran the check (third open register, R-35, 10 December 2026).
+# Roles are from the graphs (accepted, approval round 4a). The approving role is the Delivery engineer, not the role that ran the check (third open register, R-35, 10 December 2026).
 # That the checks run automatically and a role approves the go-live rests on the mode decided in the open register (pt-043): AI-led and human-approved, deterministic secondary.
 # Not specified because undecided: what the approved backup and recovery requirements say; where the team's own recorded targets are kept.
 Feature: Go-live readiness check

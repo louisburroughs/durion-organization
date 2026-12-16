@@ -1,16 +1,20 @@
 # id: pt:catalog/specification/team-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/team-risk-reporting
-# rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4)
-# sources: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# rules: pt:catalog/invariant/consensus-not-voting; pt:catalog/policy/team-manages-its-own-key-person-dependency
+# sources: mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
 #          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position, stage 1),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
-# Not specified because undecided: the cycle's length and the report's content (Enterprise risk's policy content);
-# what a team risk is; which role records the consensus. See Open questions in capabilities/team-risk-reporting.md.
+# Decided but not yet specified: the cycle is quarterly, the report due within 15 working days of quarter end (P-32);
+# the report's content and what a team risk is (P-40, P-22); which role records the consensus (R-26, R-34); a new risk
+# between quarters (pt5-044). See capabilities/team-risk-reporting.md, Open questions 1, 2, 4 and 9.
 Feature: Team risk reporting
   Assembling the team's one risk report for each cycle, agreeing it by consensus and sending it to Enterprise risk.
 
@@ -60,7 +64,7 @@ Feature: Team risk reporting
     And what the periodic report holds is not fixed by this specification
 
   Scenario: The key-person dependency is an aggregate input
-    Given a residual key-person dependency has been tracked in Product succession and continuity
+    Given a residual key-person dependency has been tracked in Product succession & continuity
     When the reporting cycle's report is assembled
     Then the dependency is an input as an aggregate with no personal data
 

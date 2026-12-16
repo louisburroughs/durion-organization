@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/health-and-safety-obligation-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/health-and-safety-obligation-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Compliance row; Organizational well-being row; Decisions
 #          from review, who owns workplace health and safety),
 #          ontologies/management/domain-models/context-map.md (Compliance to Organizational well-being, "Health and
@@ -19,7 +21,7 @@ Feature: Health and safety obligation tracking
     Given the health and safety obligations are published in the obligations register
     When they are tracked for the corporation
     Then they are tracked in Compliance as published, with no version of their own
-    And they are made known to Organizational well-being, which runs health and safety day to day
+    And they are made known to Organizational well-being, where health and safety is run day to day
 
   Scenario: The health and safety content of a routine filing comes only from what Organizational well-being has recorded
     Given a routine compliance filing that falls due needs health and safety content
@@ -52,5 +54,5 @@ Feature: Health and safety obligation tracking
   Scenario: The day-to-day running of health and safety stays in Organizational well-being
     Given an employee's report of a hazard, an injury or an illness is recorded in Organizational well-being
     When its incident facts are reported back to Compliance
-    Then Compliance tracks the obligation and the reporting it requires
+    Then the obligation and the reporting it requires are tracked in Compliance
     And the follow-up of the report and the support for the person stay in Organizational well-being

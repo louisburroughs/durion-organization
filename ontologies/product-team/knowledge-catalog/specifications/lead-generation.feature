@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/lead-generation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/lead-generation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/context-map.md (sections 1 and 3: "leads"; "interest, leads"),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          pt:catalog/contract/opportunity-management
@@ -22,6 +25,7 @@ Feature: Lead generation
     Then it is not given as one
     And qualifying it remains the Account executive's in Opportunity management
 
+  @proposed
   Scenario: Lead quality is reviewed afterwards
     Given leads have been captured and handed over with no person present
     When the Product marketer reviews the quality of the leads

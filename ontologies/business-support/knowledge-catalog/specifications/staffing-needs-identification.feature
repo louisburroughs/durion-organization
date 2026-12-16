@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/staffing-needs-identification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/staffing-needs-identification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: none of its own; the decision on opening a vacancy (stage 3, after the budget check) is governed by
 #        pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it
 #        to this team). The need is not a consensus decision of its own (decision of 5 December 2026).

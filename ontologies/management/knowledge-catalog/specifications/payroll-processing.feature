@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/payroll-processing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/payroll-processing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review,
 #          "How are roles and base pay set?", "How can team members earn more than base pay?"),
 #          ontologies/management/domain-models/context-map.md (Talent retention to Payroll & benefits;

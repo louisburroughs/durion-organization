@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/ontology-check-integration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/ontology-check-integration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (purpose; Delivery Practices & Tooling; scope decisions),
 #          ontologies/technical/domain-models/context-map.md ("ontology checks"; "pipeline tooling, CI checks";
 #          domain coupling), ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and
@@ -16,12 +19,14 @@
 # See Open questions in capabilities/ontology-check-integration.md.
 Feature: Ontology check integration
 
+  @proposed
   Scenario: A release of the pipeline ontology checks is packaged as pipeline steps for approval
     Given Ontology quality & validation tooling has made a release of the pipeline ontology checks available
     When the release is packaged as pipeline steps
     Then the packaged pipeline steps are put to the Pipeline tooling engineer for approval
     And the packaged pipeline steps stand for nothing until they are approved
 
+  @proposed
   Scenario: Packaged steps stand only once the Pipeline tooling engineer approves them
     Given packaged pipeline steps await approval
     When the Pipeline tooling engineer declines them

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/fixed-asset-accounting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/fixed-asset-accounting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting),
 #          ontologies/management/domain-models/journey-map.md (Financial wind-down of a retired, sold or
 #          transferred product; Closing the books for a period),
@@ -25,6 +28,7 @@ Feature: Fixed-asset accounting
     When a period's depreciation falls due
     Then the depreciation is recorded in the books by the rule in force for the asset
 
+  @proposed
   Scenario: A disposal judgement takes effect only once a role holder has approved it
     Given a disposal of an asset has been proposed
     And the Financial controller has not approved it

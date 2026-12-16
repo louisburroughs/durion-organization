@@ -1,18 +1,22 @@
 # id: pt:catalog/specification/catalog-error-correction
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/catalog-error-correction
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, role edges);
 #          ontologies/product-team/domain-models/journey-map.md (Halting and correcting the product's AI agent, stages 4 and 5;
 #          Correcting a wrong catalog entry, stages 2, 3, 5 and 6); pt:catalog/contract/catalog-version-history (guarantee 3);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1, 12 and 13)
-# rules: pt:catalog/policy/catalog-updated-before-behavior-changes; pt:catalog/policy/domain-agents-propose-stewards-decide
+# rules: pt:catalog/policy/catalog-updated-before-behavior-changes; pt:catalog/policy/domain-agents-propose-stewards-decide; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
 # Decided 7 December 2026: the Catalog steward approves under the team's decision rights (Product Ontology 1); the
 # Technical rule correction method is optional coaching (Product Ontology 12); a correction takes Data governance's
 # approved assessment as input, the notice crosses on "grounded answers", Support request handling tells affected
 # customers, and a rule needing remodeling goes in as a scope change through Product roadmap & improvement
 # (Product Ontology 13).
-# Not covered, because undecided: which moment counts as "in force"; when a catalog error is reported as risk.
+# Decided 7 December 2026 (Product Evolution 16): a version is in force from release, so "since when" is the release
+# that carried the wrong version.
+# Not covered, because undecided: when a catalog error is reported as risk.
 # See Open questions in capabilities/catalog-error-correction.md.
 Feature: Catalog error correction
 
@@ -47,7 +51,7 @@ Feature: Catalog error correction
     And the product's AI agent is neither halted nor restored by it
 
   Scenario: A correction rests on Data governance's approved assessment
-    Given Data governance has not approved an assessment of the wrong entry
+    Given no assessment of the wrong entry has been approved in Data governance
     When a correction is asked for
     Then no correction is drafted
 

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/responsibility-coverage-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/responsibility-coverage-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations; a proposal),
 #          ontologies/management/domain-models/journey-map.md (mgmt-member-hiring stage 1; mgmt-responsibility-coverage-cycle stages 1, 2 and 5),
 #          ontologies/management/domain-models/domain-map.md (Team Management; Decisions from review, 5 December 2026),

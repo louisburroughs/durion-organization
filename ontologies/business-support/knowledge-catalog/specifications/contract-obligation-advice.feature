@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/contract-obligation-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/contract-obligation-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges,
 #          bss:journey/contract-obligation-question and bss:journey/contract-ending-on-product-retirement-or-sale),
 #          ontologies/business-support/domain-models/domain-map.md (Legal, Contract support; Decisions from review:
@@ -9,11 +11,11 @@
 #          subdomain decides a service credit or refund; no separate limit for credits and refunds),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-042)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: a contract that cannot be found; a contract silent on the point asked; the
 # outside service cannot deliver; which of this capability and contract ending and transfer support analyses the
 # terms when a product ends; a team that acts before or against the advice.

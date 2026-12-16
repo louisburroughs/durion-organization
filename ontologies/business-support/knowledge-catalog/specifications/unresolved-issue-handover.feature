@@ -1,13 +1,15 @@
 # id: bss:catalog/specification/unresolved-issue-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/mediator
 # capability: bss:capability/unresolved-issue-handover
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 4. The capability is a proposal.
 # No scenario covers whether the people coached must agree to the hand-over, what the
 # hand-over names of the issue, when conflict coaching counts as not having settled a
-# matter, what the Consensus facilitator does on receipt, or the Business Support Team's own
-# issue: all are open questions in the capability entry.
+# matter, or what the Consensus facilitator does on receipt: all are open questions in the
+# capability entry. The Business Support Team's own issue is settled (Coaching & Advice 6) and not yet a scenario.
 Feature: Unresolved issue handover
   A collective issue that the people could not settle with conflict coaching
   is passed on to consensus facilitation, without what was said.

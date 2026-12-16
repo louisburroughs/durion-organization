@@ -1,15 +1,19 @@
 # id: pt:catalog/specification/customer-terms-negotiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/customer-terms-negotiation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Pricing & subscriptions;
 #          Decisions from review, customer credit and non-payment), ontologies/product-team/domain-models/context-map.md
 #          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-63),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03, P-41)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Not covered, because undecided: whether a discount or non-standard term counts against the team pricing limit; a
-# negotiation that ends without agreement or by withdrawal; the order of negotiation and drafting.
+# Not covered, because undecided: a negotiation that ends without agreement or by withdrawal; the order of negotiation
+# and drafting; the limits' figures (not yet set or published).
 # See Open questions in capabilities/customer-terms-negotiation.md.
 Feature: Customer terms negotiation
 
@@ -47,7 +51,7 @@ Feature: Customer terms negotiation
     And the agreed terms do not go to signature until the result is clear
 
   Scenario: A blocked screening result ends the negotiation
-    Given Compliance has returned a blocked result for a prospect
+    Given a blocked result for a prospect has come back from Compliance
     When terms are to be agreed with the prospect
     Then no terms are recorded as agreed
     And the opportunity is closed

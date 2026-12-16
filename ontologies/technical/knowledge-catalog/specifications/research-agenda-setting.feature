@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/research-agenda-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/technology-researcher
 # capability: tech:capability/research-agenda-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Scouting a new technology into an experiment,
 #          stage 2; Setting the research agenda, stages 1 to 4),
@@ -22,11 +25,13 @@
 # Team work planning. See Open questions in capabilities/research-agenda-setting.md.
 Feature: Research agenda setting
 
+  @proposed
   Scenario: A candidate topic the Technology researcher chooses is put on the agenda draft
     Given a technology found by technology scouting is a candidate topic
     When the Technology researcher chooses it for the research agenda
     Then it is on the agenda draft with where it came from
 
+  @proposed
   Scenario: A ranking an AI agent prepares is not a choice
     Given an AI agent has gathered and ranked the candidate topics
     And no Technology researcher has chosen any of them

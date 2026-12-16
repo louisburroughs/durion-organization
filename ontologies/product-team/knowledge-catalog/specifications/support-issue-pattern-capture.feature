@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/support-issue-pattern-capture
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-issue-pattern-capture
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges,
 #          relation to Customer feedback & discovery),
 #          ontologies/product-team/domain-models/context-map.md (rows "questions & complaints", "grounded answers"),
@@ -11,7 +14,9 @@
 #          pt:catalog/contract/support-request-handling
 # rules: pt:catalog/invariant/consensus-not-voting,
 #        pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11);
+#            ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-055);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-61, P-67)
 # Not covered, because undecided: how unanswered questions are used in competency testing and the context-map
 # row that carries them to Catalog stewardship & change control; whether a pattern may carry a customer's details; which role reviews patterns and when;
 # the form of recorded patterns; what counts as recurring; how long patterns are kept.
@@ -25,12 +30,14 @@ Feature: Support issue pattern capture
     Then the question or complaint is recorded as a support issue pattern, with how often it recurs and the requests it was seen in
     And the pattern is available to Customer feedback & discovery as questions and complaints
 
+  @proposed
   Scenario: Patterns are recorded without waiting for a person
     Given a question or complaint recurs across customer support requests
     When it is recorded as a support issue pattern
     Then it is recorded without a person approving it first
     And the recorded patterns are open to review in Customer feedback & discovery
 
+  @proposed
   Scenario: A recurring question support could not answer from the approved catalog is marked as a gap
     Given a release of the product is being prepared
     And a question recurs that the Support specialist could not answer from the approved catalog
@@ -49,7 +56,7 @@ Feature: Support issue pattern capture
     And a question recurs that the Support specialist could not answer from the approved catalog
     When it has been recorded as a support issue pattern
     Then it is sent to Catalog stewardship & change control as a gap
-    And Catalog stewardship & change control includes it in the one pre-release report for Release planning
+    And it is included, in Catalog stewardship & change control, in the one pre-release report for Release planning
 
   # Open register 5, pt5-055 (option B); third open register, P-67 and P-61 (draft).
   Scenario: A suspected catalog error is sent de-identified as a signal for review

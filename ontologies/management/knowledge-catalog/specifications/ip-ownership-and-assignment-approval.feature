@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/ip-ownership-and-assignment-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/ip-ownership-and-assignment-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from
 #          review, "Who approves IP assignments and owns Durion's intellectual property?" and "Who owns
 #          licensing Durion's intellectual property to others ...?"),
@@ -11,9 +13,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
-# The approval scenarios rest on the capability's candidate mode (AI-led and human-approved).
 # Not covered, because undecided: which listed signatory signs an assignment; whether the proposing team's
-# own work needs an assignment; an assignment out of Durion beyond a sale; the approver's personal stake;
+# own work needs an assignment; an assignment out of Durion beyond a sale;
 # anything the law requires (no source in the RAG).
 # See Open questions in capabilities/ip-ownership-and-assignment-approval.md.
 Feature: IP ownership and assignment approval

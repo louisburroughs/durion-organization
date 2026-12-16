@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/refund-and-credit-issuance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/refund-and-credit-issuance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review: who owns what Durion owes
 #          a customer; which Product Team subdomain decides a credit or refund; no separate limit),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Revenue collection & billing
@@ -58,8 +60,8 @@ Feature: Refund and credit issuance
   Scenario: A discretionary credit at a wind-down is issued only as decided
     Given a product is being wound down
     When a discretionary credit for one of its customers is to be issued
-    Then it is issued only as Customer success & accounts has decided it
-    Or, once the team is gone, as Product portfolio management has decided it
+    Then it is issued only as decided in Customer success & accounts
+    Or, once the team is gone, as decided in Product portfolio management
 
   Scenario: Billing ends only after the final refunds
     Given a product is being wound down

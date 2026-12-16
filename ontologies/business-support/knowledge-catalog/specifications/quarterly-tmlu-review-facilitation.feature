@@ -1,14 +1,17 @@
 # id: bss:catalog/specification/quarterly-tmlu-review-facilitation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/tmlu-facilitator
 # capability: bss:capability/quarterly-tmlu-review-facilitation
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/quarterly-tmlu-review, stages 1 and 2, and settled for a Product Team
 # and for the Business Support Team's own reviews (steward survey, Coaching & Advice 6). Review
 # dates and reminders follow Coaching & Advice 7, and who starts coaching Coaching & Advice 3.
-# No scenario covers the review interval (Governance's procedure content), what AI may be given,
-# requests from the Technical or Management Teams, or what a facilitator may note: all are open
-# questions in the capability entry.
+# Requests from the Technical or Management Teams are served as a Product Team's (decisions row
+# bss-065; open register 2, bss2-008). No scenario covers the review interval (Governance's
+# procedure content), what AI may be given, or what a facilitator may note: all are open questions
+# in the capability entry.
 Feature: Quarterly TMLU review facilitation
   A team that asks is supported through the review of a member's TMLU.
   The review, its result and its record stay with the member and the team.

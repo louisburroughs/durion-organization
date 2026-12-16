@@ -1,10 +1,12 @@
 # id: pt:catalog/specification/imposed-change-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/imposed-change-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
-# Roles are candidates (the Product engineer). That AI helps and a person records rests on the mode decided in the open register (pt-053): AI-assisted.
-# Not specified because undecided: what an assessment holds; the row that carries it to Product roadmap & improvement.
+# Roles are from the Product Team graph (the Product engineer; accepted, approval round 4a). That AI helps and a person records rests on the mode decided in the open register (pt-053): AI-assisted.
+# Not specified because undecided: what an assessment holds. The row is settled (open register 2, pt2-050).
 Feature: Imposed change assessment
   Assessing what a change the team did not choose does to the product.
 

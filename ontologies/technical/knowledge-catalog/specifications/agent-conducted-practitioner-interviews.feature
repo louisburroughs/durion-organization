@@ -1,18 +1,22 @@
 # id: tech:catalog/specification/agent-conducted-practitioner-interviews
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-methods-engineer
 # capability: tech:capability/agent-conducted-practitioner-interviews
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/product-team/domain-models/journey-map.md (Running a round of practitioner research, stage 2),
 #          ontologies/technical/domain-models/journey-map.md (Adapting practitioner interviews for agents),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "interview & observation agents" and "domain agent methods"),
-#          guidelines/product-ontology/04-practitioner-research.md (last paragraph)
+#          guidelines/product-ontology/04-practitioner-research.md (last paragraph),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
 # rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1 to 6; Proposed safeguards);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
-# Not covered, because undecided: whether an agent may conduct a session with no person present; how consent is
-# obtained and recorded; which US states' or Canadian law applies. See Open questions in capabilities/agent-conducted-practitioner-interviews.md.
+# Not covered, because undecided: whether an agent may conduct a session with no person present; at what point in an
+# agent-run session the agent asks for the separate yes to an AI agent taking part (P-60 settles consent before any
+# session); which US states' or Canadian law applies. See Open questions in capabilities/agent-conducted-practitioner-interviews.md.
 Feature: Agent-conducted practitioner interviews
 
   Scenario: A completed agent-conducted method carries the practitioner research safeguards
@@ -29,6 +33,7 @@ Feature: Agent-conducted practitioner interviews
     Then the drafted version is not among the methods offered
     And the version completed before still stands
 
+  @proposed
   Scenario: No version is adapted before the safeguards are set
     Given no practitioner research safeguards have been set
     When the Agent methods engineer is asked to adapt the interview and observation methods for agent-run sessions

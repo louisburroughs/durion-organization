@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/cross-team-migration-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/portability-method-steward
 # capability: tech:capability/cross-team-migration-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
 #          Decisions from review "Does the Technical Team run a mandatory cross-team change ...?" and
 #          "Which Technical Team subdomain supplies the method and tooling ...?"),
@@ -38,6 +41,7 @@ Feature: Cross-team migration method
     When a method for the move is prepared
     Then it is not supplied as the method for a mandatory change
 
+  @proposed
   Scenario: A method drafted with AI help is not supplied until a person has decided it
     Given an AI agent has drafted a method for a declared mandatory change
     When the Portability method steward has not decided the method

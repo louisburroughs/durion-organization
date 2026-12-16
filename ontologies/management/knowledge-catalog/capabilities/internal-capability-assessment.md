@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/internal-capability-assessment
 status: accepted
 steward: mgmt:role/chief-executive-officer
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/internal-capability-assessment]
 sources:
   - ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, how a capability's degree of automation is recorded)
@@ -41,7 +41,7 @@ One of two things happens (triggers of the candidate journeys that use it):
 
 ## Ends when
 
-The assessment is approved by the accountable role holder and is available as an input to strategy, or it is returned unapproved and nothing relies on it. It decides nothing: themes and goals are set in [Strategic theme setting](strategic-theme-setting.md), and a company-level move is planned and led in [Corporate restructuring and transactions](corporate-restructuring-and-transactions.md).
+The assessment is approved by the Management Team's consensus (mgmt-088) and is available as an input to strategy, or it is returned unapproved and nothing relies on it. It decides nothing: themes and goals are set in [Strategic theme setting](strategic-theme-setting.md), and a company-level move is planned and led in [Corporate restructuring and transactions](corporate-restructuring-and-transactions.md).
 
 ## Exceptions
 

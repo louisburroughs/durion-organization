@@ -1,9 +1,14 @@
 # id: bss:catalog/specification/applicant-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/candidate-screener
 # capability: bss:capability/applicant-record-keeping
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2; Team Management 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+# rules: bss:catalog/policy/access-follows-access-policy,
+#        bss:catalog/policy/screening-is-advisory
 Feature: Applicant record keeping
   For each role a team asks to have screened, the record of the applications
   received, the screening steps taken and their outcomes is kept in Candidate
@@ -22,6 +27,7 @@ Feature: Applicant record keeping
     Then the applicant record shows the partner's candidates
     And that they came from that partner
 
+  @proposed
   Scenario: The requesting team sees the record for its own role only
     Given an applicant record is kept for a role a team asked to have screened
     When the requesting team asks to see the record

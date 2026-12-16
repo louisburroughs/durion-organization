@@ -1,15 +1,19 @@
 # id: mgmt:catalog/specification/risk-assessment-and-treatment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/enterprise-risk-officer
 # capability: mgmt:capability/risk-assessment-and-treatment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, edges and mode; a proposal),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance; All domains
 #          to Risk & Compliance), ontologies/management/domain-models/journey-map.md (Treating an
 #          enterprise risk),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
-# rules: none in the catalog
-# Not covered, because undecided: the form of the risk input to delegated limits; a residual risk above the
-# risk appetite; no agreement on a treatment; the scoring and ranking method; a risk with no clear owner.
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3; Strategy &
+#          Governance other 18),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030)
+# rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
+# Not covered, because undecided: the form of the risk input to delegated limits; the scoring and ranking method; a risk with no clear owner.
 # See Open questions in capabilities/risk-assessment-and-treatment.md.
 Feature: Risk assessment and treatment
 
@@ -48,4 +52,4 @@ Feature: Risk assessment and treatment
     Given a treatment has been agreed for a risk
     And the treatment creates an obligation or a control
     When the treatment is recorded
-    Then Compliance knows of the obligation the treatment creates
+    Then the obligation the treatment creates is passed to Compliance

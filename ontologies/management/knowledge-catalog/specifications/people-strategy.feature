@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/people-strategy
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/people-strategy
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition;
 #          Team Management, Consensus decisions & escalation),
 #          ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan),

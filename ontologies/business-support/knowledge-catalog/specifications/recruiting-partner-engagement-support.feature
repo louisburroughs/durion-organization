@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/recruiting-partner-engagement-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/recruiting-partner-liaison
 # capability: bss:capability/recruiting-partner-engagement-support
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12)
 Feature: Recruiting partner engagement support
   A team is helped to engage the recruiting partner it has chosen,
@@ -12,7 +14,7 @@ Feature: Recruiting partner engagement support
     Given a Product Team has chosen a recruiting partner
     And the team has asked Business Support for help engaging it
     When terms have been agreed with the partner
-    And Contract support has drafted the partner contract
+    And the partner contract has been drafted in Contract support
     Then a signed contract with the partner is in place
     And the partner is the team's vendor, which the team manages itself
 

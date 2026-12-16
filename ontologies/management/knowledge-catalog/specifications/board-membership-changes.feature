@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/board-membership-changes
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/board-membership-changes
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, board membership changes),
 #          ontologies/management/domain-models/context-map.md (Existing investor relations to Governance),
 #          ontologies/management/domain-models/journey-map.md (Changing the board's membership; Raising capital from new investors)
@@ -23,6 +26,7 @@ Feature: Board membership changes
     When the change is put forward for the register of directors
     Then the register of directors is unchanged
 
+  @proposed
   Scenario: A decided change reaches the register of directors on the Corporate secretary's approval
     Given a decision on a change to the board's membership is recorded
     And the resolution and the register update have been prepared

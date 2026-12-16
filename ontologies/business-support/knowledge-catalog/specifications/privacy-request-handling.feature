@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/privacy-request-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/privacy-officer
 # capability: bss:capability/privacy-request-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Privacy & data protection; Decisions
 #          from review, how far legal holds and the retention schedule reach),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, who leads when a
@@ -13,8 +16,7 @@
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: supplying facts and records for an authority's inquiry after a breach
 # (bss:journey/personal-data-breach-notification, stage 6), and, as far as the sources reach, a person's request.
-# Not covered, because undecided: whether an authority's follow-up questions after a breach notice are an
-# inquiry led from Compliance or are answered under the Data protection authorities row; requests about data
+# Not covered, because undecided: requests about data
 # held for a business customer; which law applies; how facts reach Compliance and actions reach holders in
 # other teams. No scenario states a law. See Open questions in capabilities/privacy-request-handling.md.
 Feature: Privacy request handling
@@ -22,10 +24,11 @@ Feature: Privacy request handling
   Scenario: An authority's inquiry is led from Compliance and Privacy & data protection supplies the facts
     Given a data protection authority's inquiry is led from Compliance
     When Compliance asks for the facts and records about the privacy matter
-    Then Privacy & data protection supplies them to Compliance
+    Then they are supplied to Compliance from Privacy & data protection
     And Compliance remains the single point of contact with the authority
-    And Privacy & data protection does not answer the authority itself
+    And no answer goes to the authority from Privacy & data protection
 
+  @proposed
   Scenario: Nothing about a person is released until the Privacy officer approves it
     Given the facts and records for an inquiry, or a response to a person, have been found and drafted with AI
     When they would release personal data

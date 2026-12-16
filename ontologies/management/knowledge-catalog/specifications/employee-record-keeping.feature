@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/employee-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/employee-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Decisions from review,
 #          "Who owns time worked, leave and the record of where people work?" and "How are roles and
 #          base pay set?"), ontologies/management/domain-models/journey-map.md (new-hire-employment,

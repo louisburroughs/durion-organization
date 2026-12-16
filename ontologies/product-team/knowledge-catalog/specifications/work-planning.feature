@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/work-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/work-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # rules: pt:catalog/invariant/consensus-not-voting; pt:catalog/policy/team-keeps-its-own-tmlu-records;
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
 # sources: ontologies/product-team/domain-models/domain-map.md (Management domain, "Project management");
@@ -22,6 +25,7 @@ Feature: Work planning
   Background:
     Given a Product Team that manages its own projects
 
+  @proposed
   Scenario: Roadmap items become planned work when the plan is approved
     Given roadmap items the team has agreed have been handed on for planning
     And a work plan has been drafted from them
@@ -29,12 +33,14 @@ Feature: Work planning
     Then the work in the plan is the team's planned work
     And the planned work is available for matching to members' commitments
 
+  @proposed
   Scenario: A drafted plan is not the team's planned work until it is approved
     Given a work plan has been drafted
     When the plan has not been approved
     Then nothing in the draft is the team's planned work
     And the planned work the team already has is unchanged
 
+  @proposed
   Scenario: A decided retirement is planned into the team's work
     Given the Management Team has decided to retire the product
     And the Retirement coordinator has passed the retirement plan to the Work coordinator

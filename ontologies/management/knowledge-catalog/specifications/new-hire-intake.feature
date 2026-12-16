@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/new-hire-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/new-hire-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition),
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition;
 #          Talent acquisition and Talent retention, new-hire handover),

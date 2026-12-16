@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/common-operating-budget-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-budget-steward
 # capability: mgmt:capability/common-operating-budget-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (as each team's domain map and the operating model extend it to that team),
 #        mgmt:catalog/policy/hiring-within-corporate-procedures, bss:catalog/policy/financial-advice-is-advisory
 # sources: pt:catalog/specification/operating-budget-planning; bss:catalog/specification/operating-budget-management;

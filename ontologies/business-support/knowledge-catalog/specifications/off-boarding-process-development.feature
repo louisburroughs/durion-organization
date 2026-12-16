@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/off-boarding-process-development
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/off-boarding-process-development
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges,
 #          bss:journey/customer-off-boarding-process-development and bss:journey/subscription-end-data-disposition),
 #          ontologies/business-support/domain-models/domain-map.md (Legal, Contract support; Decisions from review:
@@ -15,7 +17,6 @@
 # rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: where a team's reason for departing is recorded; one process or one per
 # product; a contract's ending terms and a data rule that differ;
 # a product's retirement; a subscription stopped for non-payment; an off-boarding under way when the process is

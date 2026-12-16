@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/cross-context-validation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-generalizer
 # capability: tech:capability/cross-context-validation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Generalization & validation; purpose; scope decision
 #          "Production operations"; Decisions from review, "Lab environments"),
 #          ontologies/technical/domain-models/context-map.md (row "validated innovations"),
@@ -15,9 +18,7 @@
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-70, P-77, P-78)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what happens to an item other than agent tooling that does not hold up;
-# whether public data that relates to no person and Durion's own non-personal artifacts may enter a Technical Team sandbox (point to
-# confirm); how the tooling reaches Generalization & validation.
+# Not covered, because undecided: what happens to an item other than agent tooling that does not hold up.
 # See Open questions in capabilities/cross-context-validation.md.
 Feature: Cross-context validation
 
@@ -28,6 +29,7 @@ Feature: Cross-context validation
     Then the result states where the tooling was shown to work beyond its origin and where it was not
     And tooling shown to work passes to Packaging & dissemination as a validated innovation
 
+  @proposed
   Scenario: A prepared validation result is not a validation until the Innovation generalizer approves it
     Given a validation result has been prepared
     When the Innovation generalizer has not approved it, or declines it

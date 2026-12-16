@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/member-departure-handover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/member-departure-handover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations),
 #          ontologies/management/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs; Decisions from review:
 #          resignation, long absence, break-glass access, the split of accounts and access of 4 December 2026, the hiring

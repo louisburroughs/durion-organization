@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/fraud-prevention-strategy
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/fraud-prevention-strategy
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from
 #          review, "Who owns employee expenses, company cards and financial fraud?"),
 #          ontologies/management/domain-models/context-map.md (Compliance to Accounting & financial reporting),
@@ -9,12 +11,11 @@
 #          and 6; Setting and revising the fraud-prevention strategy, trigger, outcome and stages 1 and 4),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, edge to Enterprise risk),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15;
-#          Finance & Investor Relations 9)
+#          Finance & Investor Relations 9),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
-# The Compliance officer as the one who sets the strategy rests on the candidate role graph (owned_by) and the
-# candidate mode (AI-assisted). Neither is agreed.
 # Not covered, because undecided: who agrees the strategy (the Compliance officer or the Management Team); what
-# the strategy contains and how often it is reviewed; how findings reach Compliance (no context-map row); whether
+# the strategy contains and how often it is reviewed; how the operation of the controls comes back to Compliance; whether
 # the strategy reaches Payables directly; who changes a fraud control; whether payroll is covered.
 # See Open questions in capabilities/fraud-prevention-strategy.md.
 Feature: Fraud-prevention strategy
@@ -48,8 +49,8 @@ Feature: Fraud-prevention strategy
     When the fraud risk it addresses is reported
     Then the fraud risk is passed to Enterprise risk for the enterprise risk register
 
-  Scenario: Fraud implicating the Financial controller is investigated under Compliance
-    Given a suspected financial fraud implicates the Financial controller
+  Scenario: Fraud implicating anyone in Accounting & financial reporting is investigated under Compliance
+    Given a suspected financial fraud implicates the Financial controller or anyone else in Accounting & financial reporting
     When the suspicion is to be investigated
     Then it is not investigated in Accounting & financial reporting
     And it is investigated under Compliance with an outside investigator
@@ -59,5 +60,5 @@ Feature: Fraud-prevention strategy
     And the finding implicates someone in Accounting & financial reporting
     When the finding is passed on
     Then it reaches Compliance by named hand-over
-    And Compliance has it investigated by an outside investigator
+    And the Compliance officer instructs an outside investigator
     And every other finding reaches Compliance without names

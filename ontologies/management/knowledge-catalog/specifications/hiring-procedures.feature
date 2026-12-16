@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/hiring-procedures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/hiring-procedures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition),
 #          ontologies/management/domain-models/context-map.md (Product Teams, Business Support Team and Compliance links to Talent acquisition),
 #          mgmt:rag/organizational-operating-model (section 08; evidence, working draft)
@@ -24,13 +26,13 @@ Feature: Hiring procedures
     And the hiring procedures do not name or choose the person
 
   Scenario: Employment rules reach the procedures through Compliance
-    Given Compliance publishes a change in employment rules that affects hiring
+    Given a change in employment rules that affects hiring is published in Compliance
     When the People and pay framework steward revises the hiring procedures
     Then the published hiring procedures reflect the changed employment rules
     And every team hires within the revised procedures from then on
 
   Scenario: Business Support equips teams from the current procedures
     Given the hiring procedures have been revised and published
-    When Business Support's People Enablement aligns its hiring training and screening criteria
+    When the hiring training and screening criteria are aligned in Business Support's People Enablement
     Then the training and screening that teams receive match the published hiring procedures
     And the hiring decision still stays with the team

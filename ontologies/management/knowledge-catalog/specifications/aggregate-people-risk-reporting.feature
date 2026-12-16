@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/aggregate-people-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/aggregate-people-risk-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Organizational well-being; Enterprise risk),
 #          ontologies/management/domain-models/context-map.md (Organizational well-being to Enterprise risk;
 #          All domains to Risk & Compliance),
@@ -24,6 +27,7 @@ Feature: Aggregate people-risk reporting
     Then Enterprise risk holds a current aggregate people-risk picture
     And the report holds nothing about one person
 
+  @proposed
   Scenario: Nothing is reported until a person has approved the report
     Given a people-risk report has been compiled
     And the Well-being and safety coordinator has not approved it

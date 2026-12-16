@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/workplace-asset-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/workplace-asset-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and edges),
 #          ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 6;
 #          Recovering technology from a leaver, outcome and stage 6),

@@ -1,27 +1,33 @@
 # id: mgmt:catalog/specification/corporate-continuity-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/continuity-and-emergency-coordinator
 # capability: mgmt:capability/corporate-continuity-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from
 #          review, "Who owns business continuity?"), ontologies/management/domain-models/journey-map.md
 #          (Exiting or replacing a critical vendor, stages 2 and 4; Keeping the corporate continuity plan ready,
-#          stages 1 and 3), ontologies/management/knowledge-graph/graph.yaml (description and mode reason)
+#          stages 1 and 3), ontologies/management/knowledge-graph/graph.yaml (description and mode reason),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5 and 7, Shared
+#          Operations 5), ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 # rules: mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
 #        pt:catalog/policy/team-manages-its-own-key-person-dependency
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the graph:
 # "an accountable role must approve what the corporation commits to"). Who approves is a recorded gap.
 # Not covered, because undecided: who approves the plan; what the plan must hold and how often it is reviewed;
-# how inputs reach Enterprise risk where no context-map row carries them; whether the plan is made known to the
-# other teams; a vendor that fails before the plan addresses it.
+# whether the plan is made known to the other teams; a vendor that fails before the plan addresses it.
 # See Open questions in capabilities/corporate-continuity-planning.md.
 Feature: Corporate continuity planning
 
+  @proposed
   Scenario: An approved plan stands as the corporation's continuity plan
     Given inputs on the corporation's critical people, systems, suppliers and cash have been gathered
     When a continuity plan is drafted from them
     And the role holder accountable for the plan approves it
     Then the plan stands as the corporation's continuity plan in Enterprise risk
 
+  @proposed
   Scenario: No draft stands as the plan before it is approved
     Given a continuity plan or a revision of it has been drafted
     And the role holder accountable for the plan has not approved it

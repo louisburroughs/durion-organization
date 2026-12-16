@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/data-protection-impact-checks
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/privacy-officer
 # capability: bss:capability/data-protection-impact-checks
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Purpose; Data Management & Security; People Enablement),
 #          ontologies/business-support/domain-models/context-map.md (section 1, "data inventory"; section 2),
 #          ontologies/business-support/domain-models/journey-map.md (Checking a plan for privacy impact; Finding and
@@ -10,9 +13,8 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12, 18; People Enablement 10)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: when a check of a planned feature or process is required; what follows when no compliant
-# path is found; which jurisdictions' requirements apply; how a request and a result cross to a team. See Open
+# path is found; which jurisdictions' requirements apply; how a request and a result cross to a Product Team or Vendor management advice. See Open
 # questions in capabilities/data-protection-impact-checks.md.
 Feature: Data protection impact checks
   A planned feature, process or vendor is checked for privacy impact, and the team is helped to design a
@@ -25,6 +27,7 @@ Feature: Data protection impact checks
     When the Privacy officer has approved the result of the check
     Then the team is told the privacy impact found and which published requirements the plan meets and does not meet
 
+  @proposed
   Scenario: A result that is not approved is relied on by nobody
     Given a plan has been checked against the published privacy requirements
     And the Privacy officer has not approved the result

@@ -1,16 +1,19 @@
 # id: bss:catalog/specification/privacy-requirements-publication
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/privacy-officer
 # capability: bss:capability/privacy-requirements-publication
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; section 1, "legal
 #          requirements"; section 2, Conformist row; section 4, "privacy requirements"),
 #          ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 4;
-#          Marketing & Analytics Enablement 2)
-# rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: a team that asks for an exception to a requirement or disagrees with it; a requirement
+#          Marketing & Analytics Enablement 2; Data Management & Security 18)
+# rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
+#        bss:catalog/policy/one-exception-route-for-security-and-privacy-policies
+# Not covered, because undecided: a team that disagrees with a requirement; a requirement
 # that is needed and has not been published (candidate data included); a published requirement that proves
 # wrong; how a change is made known to teams. See Open questions in
 # capabilities/privacy-requirements-publication.md.
@@ -25,6 +28,7 @@ Feature: Privacy requirements publication
     Then the privacy requirements are published once, for every team, including the Technical Team
     And each requirement names the jurisdiction of the law it comes from
 
+  @proposed
   Scenario: A draft that is not approved is not a privacy requirement
     Given privacy requirements have been drafted
     And the Privacy officer has not approved the draft
@@ -67,6 +71,6 @@ Feature: Privacy requirements publication
   Scenario: Privacy constraints in a new or changed method are confirmed once
     Given a marketing or analytics method, template or data-use guidance is new or changed
     When the privacy constraints built into it are to be relied on
-    Then Privacy & data protection confirms those privacy constraints
+    Then those privacy constraints are confirmed in Privacy & data protection
     And the method steward approves the method
     And a later reuse of the confirmed constraints needs no second confirmation

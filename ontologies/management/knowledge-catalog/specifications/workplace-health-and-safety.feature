@@ -1,22 +1,27 @@
 # id: mgmt:catalog/specification/workplace-health-and-safety
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/well-being-and-safety-coordinator
 # capability: mgmt:capability/workplace-health-and-safety
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Organizational well-being; Compliance; Decisions
 #          from review: workplace health and safety),
 #          ontologies/management/domain-models/context-map.md (Compliance to Organizational well-being;
 #          Organizational well-being to Enterprise risk),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/long-absence stage 6;
-#          mgmt:journey/health-and-safety-report)
+#          mgmt:journey/health-and-safety-report),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7, Human Resources 16)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: a request for a workplace accommodation; a workers' compensation claim;
-# whether incident facts passed to Compliance may identify a person; what the follow-up of a return from
+# what the follow-up of a return from
 # a long absence holds; how far health and safety reaches into a remote employee's own workplace; the
-# level of aggregation for trends.
+# size below which a group of trends is too small (a small group is merged or withheld: Risk & Compliance 7).
 # See Open questions in capabilities/workplace-health-and-safety.md.
 Feature: Workplace health and safety
 
+  @proposed
   Scenario: A report of a hazard, injury or illness is received and followed up by a person
     Given an employee reports a hazard, an injury or an illness
     When the report is received

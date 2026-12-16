@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/change-impact-tracing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/change-impact-tracing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting. Also rests on the product ontology guidelines, rules 2, 3 and 5,
 #        and guide 3, Change control (Established), which are not catalog entries.
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description, mode reason and

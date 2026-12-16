@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/shared-vendor-contract-ownership
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/shared-vendor-contract-ownership
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Who holds the contract
 #          and owns the relationship with a vendor every product depends on, such as the billing provider?";
 #          "Is the standard billing service part of the finance system?"; "Who runs workplace technology and

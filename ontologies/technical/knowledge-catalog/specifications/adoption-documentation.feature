@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/adoption-documentation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/adoption-documentation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; purpose "Demonstrate,
 #          don't police"; Decisions from review on customer off-boarding),
 #          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 5),
@@ -21,6 +24,7 @@ Feature: Adoption documentation
     Then the documentation is available to the teams
     And a team can understand and adopt the item without its originators
 
+  @proposed
   Scenario: Drafted documentation reaches no team until the Innovation disseminator has approved it
     Given documentation has been drafted
     When the Innovation disseminator has not approved it, or declines it

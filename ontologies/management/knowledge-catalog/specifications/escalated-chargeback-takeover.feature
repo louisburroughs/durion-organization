@@ -1,16 +1,19 @@
 # id: mgmt:catalog/specification/escalated-chargeback-takeover
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/disputes-and-claims-coordinator
 # capability: mgmt:capability/escalated-chargeback-takeover
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Where do card chargebacks end
 #          and disputes begin ...?", "When does a card chargeback become a legal claim?"),
 #          ontologies/management/domain-models/context-map.md (Revenue collection & billing operations to Disputes &
 #          claims), ontologies/management/domain-models/journey-map.md (Handling a chargeback handed back as a legal
 #          claim, stages 2 and 4), ontologies/product-team/domain-models/journey-map.md (Referring a customer contract
 #          dispute, stage 2), ontologies/management/knowledge-graph/graph.yaml (description, mode reason, relates_to)
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-18)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Recording on the hand-back alone, and the coordinator's power only to send the file back for correction, rest on
+# Recording on the hand-back alone, and the lead's power only to send the file back for correction, rest on
 # the steward survey decision (Product Team, Go-to-Market 17); the graph's candidate mode still names an approval.
 # Not covered, because undecided: who corrects a file sent back; what the hand-over must hold; links with no
 # context-map row (account history, the books).
@@ -19,7 +22,7 @@ Feature: Escalated chargeback takeover
 
   Scenario: A chargeback the billing provider hands back is recorded as a claim on the hand-back alone
     Given the third-party billing provider has handed a chargeback back to Durion
-    And Revenue collection & billing operations has handed it to Disputes & claims with the evidence gathered
+    And it has been handed from Revenue collection & billing operations to Disputes & claims with the evidence gathered
     When the hand-back arrives
     Then the chargeback is recorded as a claim through Lawsuit and claim intake with its evidence and history
     And no role holder's acceptance is needed
@@ -32,13 +35,13 @@ Feature: Escalated chargeback takeover
     Then it is not taken over as a claim
     And it stays with Revenue collection & billing operations as routine
 
-  Scenario: The coordinator may only send the file back for correction
+  Scenario: The lead may only send the file back for correction
     Given a handed-back chargeback has been recorded as a claim
     And its claim file needs correcting
-    When the Disputes and claims coordinator reviews the file
-    Then the coordinator may send the file back for correction, with the reason
+    When the Disputes and claims lead reviews the file
+    Then the lead may send the file back for correction, with the reason
     And the claim stays recorded
-    And the coordinator cannot refuse the takeover
+    And the lead cannot refuse the takeover
 
   Scenario: The books change at the claim's outcome
     Given a handed-back chargeback has been recorded as a claim

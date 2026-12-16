@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/key-person-dependency-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/key-person-dependency-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations; basis "map"),
 #          ontologies/management/domain-models/journey-map.md (corporate-continuity-plan stage 1; mgmt-key-person-dependency
 #          stages 1, 2 and 4, and outcome),
@@ -9,8 +11,8 @@
 #          break-glass access; the hiring decisions of 5 December 2026)
 # rules: pt:catalog/policy/team-manages-its-own-key-person-dependency; the decision "Who holds emergency (break-glass) access
 #        to critical accounts held by one person or one team?"
-# Not covered, because undecided: whether the input to the continuity plan names members; how the team's aggregate
-# people-risk signal reaches Enterprise risk; who confirms a dependency and who judges that only a new member can relieve it;
+# Not covered, because undecided: whether the input to the continuity plan names members;
+# who confirms a dependency and who judges that only a new member can relieve it;
 # how often the review is held; what makes an account critical; a dependency nobody can take on with no hire in sight.
 # See Open questions in capabilities/key-person-dependency-management.md.
 Feature: Key-person dependency management

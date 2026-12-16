@@ -1,9 +1,11 @@
 # id: pt:catalog/specification/shipped-component-inventory
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/shipped-component-inventory
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-records-the-components-its-product-ships; tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No times or thresholds are stated because none is recorded.
 # Not specified because undecided: which tooling generates it; what an entry holds beyond component and version.
 # Licence advice before shipping is settled (third open register, pt3-047, 10 December 2026); its scenario below is draft.
 Feature: Shipped component inventory

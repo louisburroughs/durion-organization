@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/customer-need-synthesis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-insight-steward
 # capability: pt:capability/customer-need-synthesis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/context-map.md (row "feedback & needs"),
 #          ontologies/product-team/domain-models/journey-map.md (Agreeing the product roadmap, stage 2;
@@ -21,12 +24,14 @@ Feature: Customer need synthesis
     Then it is a stated need
     And it is available to Product roadmap & improvement for the Roadmap steward to take in
 
+  @proposed
   Scenario: A drafted need does not reach the roadmap until a person has confirmed it
     Given a need has been drafted from the body of feedback
     And the Customer insight steward has not confirmed it
     When the roadmap is to act on it
     Then it is not a stated need and does not reach Product roadmap & improvement
 
+  @proposed
   Scenario: A drafted need the Customer insight steward declines is not stated
     Given a need has been drafted from the body of feedback
     When the Customer insight steward declines it

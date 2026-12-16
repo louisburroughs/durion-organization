@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/tooling-needs-gathering
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/tooling-needs-gathering
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; purpose),
 #          ontologies/technical/domain-models/journey-map.md (Setting the research agenda, stages 1 to 4),
@@ -20,6 +23,7 @@ Feature: Tooling needs gathering
     When the Innovation disseminator records the stated tooling need with the team it came from
     Then the need is available to Research agenda setting as a candidate topic
 
+  @proposed
   Scenario: A need drawn by AI from usage signals is a draft until the Innovation disseminator records it
     Given an AI agent has drawn a possible need from usage signals or survey answers
     When the Innovation disseminator has not recorded it

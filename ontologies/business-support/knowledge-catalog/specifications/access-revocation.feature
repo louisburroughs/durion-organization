@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/access-revocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/access-administrator
 # capability: bss:capability/access-revocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions
 #          from review, emergency access, and where granting a new employee's access sits, 4 December 2026),
 #          ontologies/business-support/domain-models/context-map.md
@@ -20,8 +23,8 @@
 # stage 5), and the triggers and order decided on 7 December 2026 for a leaver, a move, a hire that does
 # not go ahead, review findings and system retirement (Data Management & Security 8), with the change of
 # shared secrets at revocation (Data Management & Security 9).
-# Not covered, because undecided: which fact Joiner and leaver setup sends and on which row; the case
-# where no access policy covers the role; how long a transfer's overlap lasts; what "promptly" means; a member exchange that is not lasting;
+# Not covered, because undecided: which fact Joiner and leaver setup sends for a move; the case
+# where no access policy covers the role; how long a transfer's overlap lasts; a member exchange that is not lasting;
 # who is told. See Open questions in capabilities/access-revocation.md.
 Feature: Access revocation
 
@@ -39,6 +42,7 @@ Feature: Access revocation
     When access revocation runs for the employee's move
     Then that access is not removed
 
+  @proposed
   Scenario: Removal by rule waits for no approval
     Given the employee holds access that the access policy does not set for their role
     When access revocation runs

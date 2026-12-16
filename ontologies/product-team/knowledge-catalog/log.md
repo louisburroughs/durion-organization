@@ -5,6 +5,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 ## 2026-12-15
 
 - Approval round 5b: this catalog's 180 capability entries and 2 binding entries accepted (`status: accepted`, `version: 1.0.0`, the capability's accountable role as steward and a `decision` field naming the Management domain map row of 15 December 2026); "How it is done" stays a proposal until the tool designs, and open questions stay open. Ledger: `ontologies/management/domain-models/reviews/approval/round-5b-entries/ROUND-5B.md`.
+- Approval round 5c: this catalog's 180 specifications accepted (`# status: accepted`, `# version: 1.0.0`, the capability entry's steward and a `# decision` line naming the Management domain map row of 15 December 2026), covering only the scenarios a decision settles; 134 scenarios are tagged `@proposed` and stay proposals. Ledger: `ontologies/management/domain-models/reviews/approval/round-5c-specifications/ROUND-5C.md`.
 
 - Approval round 5a: this catalog's 24 policies and 1 invariant accepted (`status: accepted`, `version: 1.0.0`, a steward role and a `decision` field naming the Management domain map row of 15 December 2026); open questions stay open. Ledger: `ontologies/management/domain-models/reviews/approval/round-5a-rules/ROUND-5A.md`.
 

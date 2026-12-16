@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/account-health-monitoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/account-health-monitoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, non-payment),
 #          ontologies/product-team/domain-models/journey-map.md (Reviewing product health and continuity,
@@ -15,12 +18,14 @@
 # See Open questions in capabilities/account-health-monitoring.md.
 Feature: Account health monitoring
 
+  @proposed
   Scenario: Each account's health is recorded from its usage and support signals
     Given an account is with Customer success & accounts
     And usage and support signals for the account are available
     When the account's health is monitored
     Then its health is recorded with the signals it rests on, without a person approving it first
 
+  @proposed
   Scenario: An account at risk is flagged and the Customer success partner reviews the flag afterwards
     Given an account's recorded health shows it at risk
     When the account is flagged

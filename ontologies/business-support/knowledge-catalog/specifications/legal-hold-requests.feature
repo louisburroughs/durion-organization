@@ -1,14 +1,16 @@
 # id: bss:catalog/specification/legal-hold-requests
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/legal-hold-requester
 # capability: bss:capability/legal-hold-requests
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Decisions from review, who may
 #          request a legal hold, how far legal holds reach, legal advice from a third-party expert
 #          service),
 #          ontologies/business-support/domain-models/context-map.md (Regulatory & compliance advisory
 #          to Records management & retention, Legal hold requests),
 #          graph node bss:capability/legal-hold-requests (description, mode reason and relates_to
-#          edges, candidate); bss:journey/legal-hold, stage 1,
+#          edges); bss:journey/legal-hold, stage 1,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (R-01, C-06)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
@@ -40,6 +42,7 @@ Feature: Legal hold requests
 
   Scenario: A legal hold request preserves nothing itself
     Given the Legal domain's legal hold request has been received
+    When the request is handled
     Then whether and what is placed is decided in Records management & retention
     And disposal is suspended by whoever holds the records the hold covers
     And no record is preserved, kept or disposed of in Regulatory & compliance advisory

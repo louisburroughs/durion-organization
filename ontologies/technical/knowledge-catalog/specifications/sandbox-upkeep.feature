@@ -1,23 +1,25 @@
 # id: tech:catalog/specification/sandbox-upkeep
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sandbox-steward
 # capability: tech:capability/sandbox-upkeep
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Tools-development sandboxes; scope decision
 #          "Production operations"; Decisions from review, "Lab environments" and "How far do legal holds
 #          and the retention schedule reach?"), ontologies/technical/domain-models/journey-map.md (Retiring
 #          agent tooling or a generator, stage 5; Providing a tools-development sandbox, stages 5 and 6),
 #          graph mode reason of tech:capability/sandbox-upkeep (candidate),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
-#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-71, P-76; The Board,
 #          10 December 2026; P-71 needs evidence),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-23, P-24, tech4-067;
-#          The Board, 11 December 2026; the 10% is a Proposal figure; P-24 needs evidence for any period)
+#          The Board, 11 December 2026; the 10% is a Proposal figure; P-24 needs evidence for any period),
 #          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-19: the team sets
 #          the line's amount by consensus at its first operating budget; P-20: nothing of P-24's added kinds
 #          is disposed of until the research on spending records returns; The Board, 11 December 2026)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: the amount of the sandbox line (set at the team's first operating
 # budget); one period for each record kind P-24 adds (The Board sets them once tech5-077 returns); how the notice that a sandbox is no longer needed
 # arrives; whether retirement waits for migration help to end.

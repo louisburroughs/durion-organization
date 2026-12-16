@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/company-software-administration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/company-software-administration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who runs
 #          the HR/payroll and finance systems; the standard billing service; where granting a new employee's
 #          access sits, 4 December 2026),
@@ -14,7 +16,7 @@
 # Scope: setting up the company software for a new employee (journey mgmt:journey/workplace-joiner-equipping,
 # stage 4).
 # The standard bundle with no per-joiner approval, and the wait for a missing licence, rest on Shared
-# Operations 13. The graph's candidate mode (AI-led and human-approved) has not yet been changed to match.
+# Operations 13.
 # Not covered, because undecided: what the standard bundle holds; software outside it; software not set up
 # by the first day; a hire that does not go ahead; whether a joiner is set up on the HR/payroll, finance or
 # billing platforms.
@@ -32,7 +34,7 @@ Feature: Company software administration
     And the corporation holds every licence the standard bundle needs
     When the standard bundle is set up
     Then no approval is asked for this joiner
-    And only access to the payroll, finance or billing system waits for an approval, granted in Identity & access management
+    And only access to the payroll, finance or billing system waits for an approval by the owning function's role, and is then checked and granted in Identity & access management
 
   Scenario: A missing licence holds the set-up
     Given a licence the standard bundle needs is missing

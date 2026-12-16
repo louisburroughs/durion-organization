@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/termination-execution
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/termination-execution
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation),
 #          ontologies/management/knowledge-graph/graph.yaml (mode reason; edge to Payroll & benefits),
 #          ontologies/management/domain-models/journey-map.md (termination; collective-separation),
@@ -20,6 +23,7 @@ Feature: Termination execution
     Then nothing is passed to the team
     And the team is told the fact of the departure only once the member has been told
 
+  @proposed
   Scenario: A decided termination is carried out and a person tells the employee
     Given a decision to terminate an employee's employment is recorded
     When the termination is carried out

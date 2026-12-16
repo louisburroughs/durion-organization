@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/supplier-risk-and-exit-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/supplier-risk-and-exit-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from
 #          review, "Who holds the contract and owns the relationship with a vendor every product depends on,
 #          such as the billing provider?"; "Who runs workplace technology and buys for the corporation?"),
@@ -18,8 +21,8 @@
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
 # condition of signature are decided (Shared Operations 5 and 6).
-# Not covered, because undecided: what the risk is measured against and what an exit plan must hold; how
-# supplier risk reaches the enterprise risk register (no context-map row); a vendor that fails before a plan
+# Not covered, because undecided: what the risk is measured against and what an exit plan must hold; a
+# vendor that fails before a plan
 # exists; the return or destruction of Durion's data at exit.
 # See Open questions in capabilities/supplier-risk-and-exit-planning.md.
 Feature: Supplier risk and exit planning
@@ -66,6 +69,7 @@ Feature: Supplier risk and exit planning
     And the Management Team decides the exit by consensus
     And the plan alone exits no vendor
 
+  @proposed
   Scenario: No assessment or plan stands before the Corporate buyer has accepted it
     Given a supplier risk assessment or an exit plan has been prepared for a vendor
     And the Corporate buyer has not accepted it

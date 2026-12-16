@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/workplace-technology-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-planner
 # capability: mgmt:capability/workplace-technology-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, who plans
 #          the company's internal (non-product) systems; who runs the HR/payroll and finance systems; the
 #          standard billing service),
@@ -31,6 +34,7 @@ Feature: Workplace technology planning
     Then the system requirements stand for sourcing to work from
     And they are stated within Business Support's security policies
 
+  @proposed
   Scenario: Requirements do not stand before they are approved
     Given system requirements have been drafted for an internal system
     When the Workplace technology planner has not approved them

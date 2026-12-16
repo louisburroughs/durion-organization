@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/personal-data-inventory
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/privacy-officer
 # capability: bss:capability/personal-data-inventory
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Privacy & data protection),
 #          ontologies/business-support/domain-models/context-map.md (data inventory; breach notification
 #          triggers), ontologies/business-support/domain-models/journey-map.md (Notifying a personal data
@@ -23,6 +26,7 @@ Feature: Personal data inventory
     And whose data it is
     And the jurisdictions it falls under
 
+  @proposed
   Scenario: Entries stand without waiting and the Privacy officer reviews them afterwards
     Given an inventory entry has been recorded from catalog and product metadata
     When nobody has yet reviewed it

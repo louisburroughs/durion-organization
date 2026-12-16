@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/common-member-selection
 status: accepted
 steward: mgmt:role/management-membership-steward
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/common-member-selection]
 sources:
   - ontologies/management/domain-models/domain-map.md
@@ -17,6 +17,7 @@ sources:
   - bss:catalog/contract/member-selection
   - bss:rag/research-note-selection-and-applicant-records
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Member selection (common)
@@ -118,7 +119,7 @@ Where the versions differ the Product Team's wording is kept. Nothing here is de
 1. Who interviews, what record of interviews the team keeps and for how long.
 2. Settled; no longer open: where a failed consensus on a candidate goes (Exceptions; Differences, 9; decision of 5 December 2026). The number is kept so that references to the questions still hold. Still open: whether the team may keep looking, and whether it selects again after a decline or a withdrawal. Withdrawing the need is allowed (K-04).
 3. What AI may do in comparing candidates, and which selection criteria are lawful: no rule is in a catalog. US federal law first, then the states involved, which are not listed; Canada differs by province.
-4. Whether a member with a personal stake in a candidate takes part.
+4. *Settled (steward survey, 7 December 2026: Team Management 10, one shape for every team (Board answer 9, tech2-012); Management other 18 for the Product Team; Team Management 7 for the Technical Team; corrected in approval round 5c, B3, The Board, 15 December 2026):* a member with a personal stake in a candidate declares it and stands aside; if too few remain to reach consensus, the failed-hiring route applies. What Governance's conflict-of-interest rule adds is not in a catalog.
 5. Who tells the candidates not selected.
 6. Whether the team may delegate the selection to one member under agreed delegated authority.
 7. Whether the team has any say in a new member's pay beyond the published role and base pay is not recorded.

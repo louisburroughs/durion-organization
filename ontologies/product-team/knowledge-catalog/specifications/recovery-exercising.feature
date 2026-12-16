@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/recovery-exercising
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/recovery-exercising
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/capability/backup-and-restore-operation; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
-# Roles are candidates from the Product Team graph. No frequencies, recovery times or thresholds are stated because none is recorded.
+# Roles are from the Product Team graph (accepted, approval round 4a). No frequencies, recovery times or thresholds are stated because none is recorded.
 # That an AI agent may run a scripted rehearsal and a role confirms the result rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: whether a rehearsal may touch production; how often recovery is rehearsed; recovery from loss of service.
 # Results to Enterprise risk: settled by the fourth open register, mgmt4-056 row 3 (a report, never a gate).
@@ -12,6 +15,7 @@ Feature: Recovery exercising
   recording whether it met the approved requirements.
 
   # Graph mode reason; pt:journey/backup-and-recovery-assurance, stages 6 and 7.
+  @proposed
   Scenario: A rehearsal's result stands only once the Site reliability engineer confirms it
     Given the product's backups are set up
     And a rehearsal of recovery from backup has been run
@@ -19,6 +23,7 @@ Feature: Recovery exercising
     When the Site reliability engineer confirms the result against the approved requirements
     Then it is recorded whether recovery met the requirements
 
+  @proposed
   Scenario: A drafted result that is not confirmed is not a recorded result
     Given a rehearsal's result has been drafted
     And the Site reliability engineer has not confirmed it

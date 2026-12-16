@@ -1,15 +1,18 @@
 # id: bss:catalog/specification/analytics-method-library
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/analytics-methods-steward
 # capability: bss:capability/analytics-method-library
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-053; R-04, bss4-077)
-# Roles named here are candidate roles from the graph; none is agreed.
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
-# policy content The Board set in the third open register; they are draft until the apply is confirmed.
+# policy content The Board set in the third open register; the apply was confirmed (CONFIRMATIONS-3.md).
 Feature: Analytics method library
   The shared analytics methods are published and kept current, and
   Product Teams and the Management Team use them to produce their own
@@ -22,6 +25,7 @@ Feature: Analytics method library
     Then Product Teams and the Management Team can pick the method up
     And no team needs an approval to use it
 
+  @proposed
   Scenario: A method that is not approved is not published
     Given a new or revised analytics method has been drafted
     And the analytics methods steward has not approved it
@@ -36,6 +40,7 @@ Feature: Analytics method library
     Then the method is not published
     And what was last published stays the published method
 
+  @proposed
   Scenario: At the scheduled review each method is marked to keep, revise or retire
     Given the scheduled review point of the library is reached
     And usage and satisfaction evidence for the methods has been gathered
@@ -76,7 +81,7 @@ Feature: Analytics method library
     And the question turns on a legal constraint
     When the analytics methods steward takes the question
     Then the steward refers it to Regulatory & compliance advisory
-    And the alternatives Legal finds go to the team subdomain that asked
+    And the alternatives found in Regulatory & compliance advisory go to the team subdomain that asked
     And if no compliant path is found the team decides with Legal's advice on record
     And the legal obligations still bind the team
 

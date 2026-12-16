@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/emergency-referral-and-response
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-governance-liaison
 # capability: pt:capability/emergency-referral-and-response
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review, "What is reserved to the
 #          Management Team in an emergency?"), ontologies/product-team/domain-models/context-map.md (section 4,
 #          Consensus decisions & escalation, emergency referrals row), ontologies/product-team/knowledge-graph/graph.yaml
@@ -21,12 +24,14 @@ Feature: Emergency referral and response
     And the team keeps handling its product incident
     And the team has declared no emergency
 
+  @proposed
   Scenario: A drafted referral is not a referral
     Given an AI agent has flagged signals and drafted an emergency referral
     When no person in the team has judged that the situation cannot wait
     Then nothing is referred to the Management Team
     And the draft stays in the team
 
+  @proposed
   Scenario: A referral that is not declared an emergency stays with the team
     Given the team has referred a situation to the Management Team
     When the Management Team does not declare an emergency

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/research-partnership-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/technology-researcher
 # capability: tech:capability/research-partnership-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; "Practices and
 #          tooling, not execution"; scope decision "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (External parties, "research partnerships";
@@ -11,7 +14,8 @@
 #          "Contract signature"),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11;
-#          Talent Development 11; Q-084: Strategy agrees, a research agreement goes to Contract support),
+#          Talent Development 11),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-084: Strategy agrees, a research agreement goes to Contract support),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-052: the request's
 #          wording; R-10, R-11; P-14: what a research agreement settles; tech4-019: the two contracts)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
@@ -38,6 +42,7 @@ Feature: Research partnership coordination
     When a joint experiment is run
     Then nothing of the joint experiment runs in production
 
+  @proposed
   Scenario: Prepared material reaches a research partner only through a person
     Given material for a research partner has been prepared with the help of an AI agent
     When the material has not been sent by a person holding the Technology researcher role

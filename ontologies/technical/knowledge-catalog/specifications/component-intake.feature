@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/component-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/component-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (purpose, "Practices and tooling, not execution"
 #          and "Demonstrate, don't police"; scope decision "Production operations"),
 #          ontologies/technical/domain-models/context-map.md ("sourced or built components" and
@@ -9,11 +12,13 @@
 #          ontologies/technical/domain-models/journey-map.md (Deciding to build or buy a technical
 #          component, stage 6; Shared component from intake to retirement, stage 1),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044, tech-045)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-08)
 # Not covered, because undecided: the intake criteria beyond a licence record and a standing outcome; what
-# happens to a declined candidate; whether intake makes a recommendation; which capability holds the review
-# after a withdrawal. See Open questions in capabilities/component-intake.md.
+# happens to a declined candidate; whether intake makes a recommendation. See Open questions in
+# capabilities/component-intake.md.
 Feature: Component intake
 
   Scenario: The Component maintainer takes a sourced or built component into the reusable set
@@ -25,11 +30,13 @@ Feature: Component intake
     And its maintenance sits in Reusable frameworks & components
 
   Scenario: A packaged innovation is taken into the reusable set
-    Given Packaging & dissemination has handed over a packaged reusable component
+    Given a packaged reusable component has been handed over from Packaging & dissemination
+    And a licence record is kept for the component
     And a check of the candidate component has been prepared
     When the Component maintainer accepts the candidate component
     Then the component is in the maintained reusable set
 
+  @proposed
   Scenario: A prepared check is not an intake
     Given a check of a candidate component has been prepared with AI
     And the Component maintainer has not accepted the candidate component

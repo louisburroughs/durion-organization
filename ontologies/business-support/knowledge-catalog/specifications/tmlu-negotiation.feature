@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/tmlu-negotiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-tmlu-record-keeper
 # capability: bss:capability/tmlu-negotiation
-# rules: pt:catalog/policy/team-keeps-its-own-tmlu-records
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# rules: pt:catalog/policy/team-keeps-its-own-tmlu-records, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Responsibilities & TMLUs";
 #          Decisions from review, "Who keeps TMLU records?");
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode, mode reason and relations of the capability);
@@ -10,7 +13,8 @@
 #          ontologies/technical/domain-models/journey-map.md ("Transferring a member to the Business Support Team", stage 6);
 #          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2);
 #          bss:catalog/contract/tmlu-commitment-negotiation-support (guarantee 5);
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, 6, 7 and 16)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, 6, 7 and 16);
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-05)
 # Decided 7 December 2026 (steward survey): a first TMLU, of a new or transferred member, is negotiated after the first
 #          responsibilities are allocated by consensus, and is agreed by the team's consensus before it is recorded
 #          (Team Management 5); a transferred member's first TMLU that cannot be agreed leaves the transfer standing, goes
@@ -28,8 +32,8 @@
 # Decided 10 December 2026 (The Board, E-0 to E-3; open-register-3/REVISIT.md): after facilitation, a matter the team
 #          cannot agree goes to the Management Team for a decision, which binds the team (input only on a hiring
 #          decision; K-03); it no longer returns from Governance for the team to agree itself. This replaces the step
-#          "then to Governance, which returns the matter to the team" above. Whether a Management Team decision can
-#          stand in for the member's own agreement to a TMLU is a point to confirm.
+#          "then to Governance, which returns the matter to the team" above. The Management Team's decision cannot stand
+#          in for the member's own agreement: the TMLU is not agreed until the member agrees (The Board, K-05).
 # Not specified because undecided: what becomes of a transferred member's earlier TMLU.
 #          See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
@@ -66,7 +70,8 @@ Feature: TMLU negotiation
     And the transfer is reported with the member's first TMLU marked pending
     And the first TMLU goes to facilitation by a Coaching & Advice member who steps outside the debate
     And if it is still not agreed, the Business Support consensus steward sends it to the Management Team for a decision
-    And the first TMLU is recorded when the team agrees it by consensus or the Management Team has decided it
+    And the Management Team's decision does not stand in for the member's own agreement
+    And the first TMLU is recorded only once the member and the team agree it by consensus
 
   # Steward survey, Team Management 7 (7 December 2026).
   Scenario: A missed commitment is renegotiated only after a held review
@@ -90,7 +95,8 @@ Feature: TMLU negotiation
     And the member's current TMLU stands
     And the matter goes to facilitation by a Coaching & Advice member who steps outside the debate
     And if it is still not agreed, the Business Support consensus steward sends it to the Management Team for a decision
-    And the renegotiated TMLU is recorded when the member and the team agree it by consensus or the Management Team has decided it
+    And the Management Team's decision does not stand in for the member's own agreement
+    And the renegotiated TMLU is recorded only once the member and the team agree it by consensus
 
   Scenario: The negotiated commitments stay in the team's own TMLU records
     Given a member and the rest of the team have negotiated the member's commitments
@@ -110,6 +116,7 @@ Feature: TMLU negotiation
     Then it is given by a Coaching & Advice member who is not party to the negotiation
     And the facilitator holds no TMLU record and decides no commitment
 
+  @proposed
   Scenario: No AI agent takes part in a negotiation
     Given a member's TMLU is being negotiated
     When a commitment is proposed, negotiated or accepted

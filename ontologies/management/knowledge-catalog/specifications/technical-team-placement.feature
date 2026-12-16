@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/technical-team-placement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/technical-team-placement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition, Talent retention),
 #          ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition),
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
@@ -32,6 +35,7 @@ Feature: Technical Team placement
     And the person remains an employee of Durion
     And the placed person is passed to the Technical Team for onboarding
 
+  @proposed
   Scenario: Prepared options place nobody
     Given options for a placement have been prepared
     And no role holder has decided the placement

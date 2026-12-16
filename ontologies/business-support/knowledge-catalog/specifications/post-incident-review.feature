@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/post-incident-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-incident-responder
 # capability: bss:capability/post-incident-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: graph node bss:capability/post-incident-review (description, mode reason, relates_to edge to
 #          Security policy & risk, contributing role, candidate); Business Support domain map (Data Management
 #          & Security; the team's description); Business Support context map ("security policies";
@@ -13,6 +16,7 @@
 # people. See Open questions in capabilities/post-incident-review.md.
 Feature: Post-incident review
 
+  @proposed
   Scenario: Each security incident is reviewed after it is contained and recovered
     Given a security incident has been contained and recovered
     When it is reviewed
@@ -37,6 +41,7 @@ Feature: Post-incident review
     Then the review is held jointly with the Product Team's Incident coordinator
     And the product side of the review stays in the Product Team's own post-incident review
 
+  @proposed
   Scenario: Findings that are not approved are not passed on
     Given AI has drafted the findings of a review
     When the Security incident responder does not approve them

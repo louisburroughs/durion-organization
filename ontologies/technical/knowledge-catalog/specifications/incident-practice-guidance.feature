@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/incident-practice-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reliability-practice-engineer
 # capability: tech:capability/incident-practice-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
 #          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
@@ -18,11 +21,13 @@
 # See Open questions in capabilities/incident-practice-guidance.md.
 Feature: Incident practice guidance
 
+  @proposed
   Scenario: An incident practice is offered only once the Reliability practice engineer has accepted it
     Given an incident handling or post-incident review practice has been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice is offered to every Product Team
-    And it reaches the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+    And it reaches the team's SRE on the row "reliability and observability practices & tooling"
+    And DevOps reads it through SRE
 
   Scenario: A lesson from a team's post-incident review comes in directly
     Given a Product Team's post-incident review points to a gap in shared practice or tooling
@@ -37,6 +42,7 @@ Feature: Incident practice guidance
     Then they point to the runbook practice in Reliability practice guidance
     And no separate runbook practice is offered by Incident practice guidance
 
+  @proposed
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given an incident practice has been drafted
     When the Reliability practice engineer has not accepted it, or declines it

@@ -1,11 +1,13 @@
 # id: mgmt:catalog/specification/above-limit-price-decision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/above-limit-price-decision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010, mgmt2-058, pt2-028)
-# Not covered, because undecided: the value of the team pricing limit.
+# Not covered, because undecided: the upper dollar cap on the team pricing limit (draft values set, P-31, P-63, P-64; the cap is set by the Management Team at the first operating budget, K-18).
 # See Open questions in capabilities/above-limit-price-decision.md.
 Feature: Above-limit price decision
 

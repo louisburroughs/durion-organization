@@ -1,14 +1,18 @@
 # id: bss:catalog/specification/cost-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/product-economics-analyst
 # capability: bss:capability/cost-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; Decisions from review, "Who handles finance transactions?"),
 #          ontologies/business-support/knowledge-graph/graph.yaml (description and reason for the mode of bss:capability/cost-allocation),
 #          ontologies/management/domain-models/journey-map.md ("Adjusting published pay for inflation", stages 2 and 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-29); CONFIRMATIONS-5.md (L-53)
 # rules: bss:catalog/policy/financial-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Roles named here are accepted roles (approval round 4a). Scenarios cover only what recorded sources settle.
 # Planned costs, the yearly inflation adjustment included, are not allocated here (Financial Advisory 1).
 Feature: Cost allocation
   Applies one consistent method for assigning shared and direct costs to products
@@ -18,7 +22,7 @@ Feature: Cost allocation
     Given a cost allocation method has been agreed
     And the costs to be assigned have been received as the Management Team's books record them for a closed period
     When the cost allocation method is applied to the costs
-    Then shared and direct costs are assigned to each product by the same cost allocation method
+    Then costs are assigned to each product by the same cost allocation method
     And the allocated costs of one product can be compared like with like with another product's
 
   Scenario: Applying the method changes nothing in the books

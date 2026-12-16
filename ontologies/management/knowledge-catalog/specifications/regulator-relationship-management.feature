@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/regulator-relationship-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/regulator-relationship-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7;
 #          mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6),
 #          ontologies/management/domain-models/context-map.md (section 3, External parties),
@@ -15,6 +18,7 @@
 # See Open questions in capabilities/regulator-relationship-management.md.
 Feature: Regulator relationship management
 
+  @proposed
   Scenario: The outcome of an inquiry is recorded in the history of dealings with the agency
     Given an inquiry or audit recorded in Compliance has closed
     When the record of the inquiry is passed on
@@ -32,11 +36,13 @@ Feature: Regulator relationship management
     Then the regulator or agency is among those the corporation deals with
     And the dealing is the first entry in its history
 
+  @proposed
   Scenario: What was recorded is reviewed afterwards by the Compliance officer
     Given a dealing has been recorded in the history
     When the Compliance officer reviews the entry
     Then the history shows the entry as reviewed
 
+  @proposed
   Scenario: The history conducts no dealing
     Given a filing, an inspection or an inquiry is still to be made, hosted or answered
     When it is brought to the history of dealings

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/common-vacancy-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/common-vacancy-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay,
 #        pt:catalog/invariant/consensus-not-voting (as each team's domain map and the operating model extend it to that team)
 # sources: bss:catalog/specification/vacancy-definition; mgmt:catalog/contract/hiring-procedures (guarantee 1);
@@ -24,12 +26,13 @@ Feature: Vacancy definition (common)
     Given the Management Team has published the hiring procedures
     And the team has identified a need for a new member
 
-  # The approval step rests on the Business Support filler only (entry, Differences, 3).
+  # In every team the team's consensus approves the role description (B4, The Board, round 5c, 15 December 2026;
+  # Business Support Team Management 4, Product Team Management 1, pt-124).
   Scenario: The team's vacancy is opened for a published role within the hiring procedures
     Given the result of the team's own check is that the planned hire fits the team's existing operating budget
     And the team has agreed by consensus to open a vacancy
     And the role the team needs to fill is in the published role and pay frameworks
-    And the role description has been approved
+    And the role description has been approved by the team's consensus
     When the team's membership role asks for the vacancy to be opened
     Then the vacancy is opened within corporate hiring procedures for that published role
     And the vacancy carries the published base pay for the role
@@ -52,6 +55,7 @@ Feature: Vacancy definition (common)
   # consensus facilitation and escalation, does the outcome count as the team's own decision?"
   Scenario: No vacancy is opened on the outcome of an escalation alone
     Given the team has not agreed by consensus to open a vacancy
+    And the team is a Product Team, the Technical Team or the Business Support Team
     And the matter has gone through consensus facilitation and escalation
     And the escalation has given its direction
     When a vacancy is to be defined for the need
@@ -59,12 +63,21 @@ Feature: Vacancy definition (common)
     And no vacancy is opened
     And the vacancy can be opened only when the team itself has agreed by consensus to open it
 
+  # B4 (The Board, round 5c, 15 December 2026).
   Scenario: A role description is not put forward until it is approved
     Given the team has agreed by consensus to open a vacancy
     And a role description has been drafted from the need
-    And the role description has not been approved
+    And the role description has not been approved by the team's consensus
     When the vacancy is to be opened
     Then the vacancy is not asked to be opened on the drafted role description
+
+  # B4 (The Board, round 5c, 15 December 2026); W-30 (Q-019, decisions-steward-survey.md).
+  Scenario: A C-level successor's role description goes to the board of directors
+    Given the need is for a C-level successor
+    And the team has drafted the role description by consensus
+    When the role description is put forward
+    Then the role description and the stated need go to the board of directors with the team's proposal
+    And the team opens no vacancy on its own consensus
 
   Scenario: No vacancy is opened for a role that is not published
     Given the team has agreed by consensus to open a vacancy

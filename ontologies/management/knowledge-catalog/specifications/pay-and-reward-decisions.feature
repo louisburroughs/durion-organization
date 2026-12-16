@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/pay-and-reward-decisions
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/reward-and-retention-specialist
 # capability: mgmt:capability/pay-and-reward-decisions
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, hiring and pay model;
 #          Talent retention; Payroll & benefits; Decisions from review, roles and base pay and earning
 #          more than base pay), ontologies/management/domain-models/context-map.md (Talent retention
@@ -29,7 +31,7 @@ Feature: Pay and reward decisions
     When the pay and reward decisions for the adjustment are made
     Then each employee's base pay is the adjusted published rate for the employee's role
 
-  Scenario: Payroll pays what Talent retention has decided
+  Scenario: Payroll pays what is decided in Talent retention
     Given a pay and reward decision applies the published rate of the role an employee holds
     When the decision is made
     Then the decision is passed to Payroll & benefits to be paid

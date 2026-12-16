@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/contract-ending-and-transfer-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/contract-counsel
 # capability: bss:capability/contract-ending-and-transfer-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges and
 #          bss:journey/contract-ending-on-product-retirement-or-sale), ontologies/business-support/domain-models/domain-map.md
 #          (Scope decisions, Contract signature; Decisions from review, legal advice by a third-party expert
@@ -10,11 +12,13 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-045)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: whether documents for a sale are prepared before the transaction is approved
 # and signed; a contract that cannot be assigned; an abandoned sale; an incomplete list of affected contracts;
 # the outside service cannot deliver.
@@ -47,7 +51,7 @@ Feature: Contract ending and transfer support
     Given a termination or an assignment has been prepared for an affected contract
     And the contract is not ending because of a product's sale
     When it is ready to be signed
-    Then it goes to the check against the delegated signature limits
+    Then it goes to Signature routing and is routed as the contract it ends or transfers was routed
     And the Contract counsel has not signed it
 
   Scenario: A sale's terminations and assignments go straight to Management Team signature

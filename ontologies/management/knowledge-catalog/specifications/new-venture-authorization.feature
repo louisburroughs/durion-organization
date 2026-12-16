@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/new-venture-authorization
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/portfolio-steward
 # capability: mgmt:capability/new-venture-authorization
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from
 #          review, "How do the executives fit a Management Team that decides by consensus?"),
 #          ontologies/management/domain-models/context-map.md (section 3, Product Teams and Product
@@ -12,7 +14,7 @@
 # consensus; an approved case is required; the authorization lapses without a funding envelope; a proposal from any
 # team carries all three parts.
 # Not covered, because undecided: what a proposal is judged on; conditions, partial
-# authorization or return for rework; a member's personal stake; a decline that is contested.
+# authorization or return for rework; a decline that is contested.
 # See Open questions in capabilities/new-venture-authorization.md.
 Feature: New venture authorization
 
@@ -62,4 +64,5 @@ Feature: New venture authorization
     Given the Management Team has considered a proposal
     When its members do not reach consensus
     Then the proposal is neither authorized nor declined
-    And no vote or tie-breaker settles it
+    And no vote settles it
+    And the matter follows the Management Team's own-deadlock route: Business Support's coaching, then the CEO or the CTO, whose answer binds on strategy and product direction or on technical matters (The Board, round 5c, 15 December 2026)

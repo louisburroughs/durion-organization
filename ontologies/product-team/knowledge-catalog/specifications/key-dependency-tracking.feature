@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/key-dependency-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/continuity-steward
 # capability: pt:capability/key-dependency-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # rules: pt:catalog/policy/team-manages-its-own-key-person-dependency, pt:catalog/policy/team-keeps-its-own-tmlu-records
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: "Who holds the company-wide view of
 #          key-person dependency?" Nobody centrally; each team manages its own);
@@ -18,6 +21,7 @@ Feature: Key dependency tracking
   Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access
   rests with a single holder, and reducing those dependencies before they threaten support of the product.
 
+  @proposed
   Scenario: A single-holder dependency is identified and agreed
     Given the team's record of who holds which responsibility
     And the product's production accounts and provider access
@@ -26,6 +30,7 @@ Feature: Key dependency tracking
     And each finding carries a proposed remedy
     And the findings stand once the Continuity steward has agreed them
 
+  @proposed
   Scenario: Findings the Continuity steward has not agreed do not stand
     Given key dependency findings have been prepared
     When the Continuity steward does not agree a finding or its remedy

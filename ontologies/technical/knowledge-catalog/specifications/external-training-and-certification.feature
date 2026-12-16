@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/external-training-and-certification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mentor
 # capability: tech:capability/external-training-and-certification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: graph description, mode and mode reason of tech:capability/external-training-and-certification (candidate),
 #          ontologies/technical/domain-models/journey-map.md (Arranging external training or certification for a
 #          member, trigger, stages 1, 3, 5 and 6, outcome), tech:catalog/contract/development-planning (guarantee 3),
@@ -16,6 +19,7 @@
 # See Open questions in capabilities/external-training-and-certification.md.
 Feature: External training and certification
 
+  @proposed
   Scenario: A training arrangement is proposed for a skill mentoring and experiments do not cover
     Given a member has an agreed development plan
     And the Mentor or the Capability assessor has found a skill in the plan that mentoring and experiments do not cover
@@ -23,6 +27,7 @@ Feature: External training and certification
     Then a training arrangement is proposed for the member, naming the training provider and the course or certification
     And the proposed arrangement is not yet in effect
 
+  @proposed
   Scenario: A proposed arrangement takes no effect until the Mentor approves it
     Given a training arrangement has been proposed for a member
     And the Mentor has not approved it

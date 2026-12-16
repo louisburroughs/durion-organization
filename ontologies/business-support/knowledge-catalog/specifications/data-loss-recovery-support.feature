@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/data-loss-recovery-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/data-steward
 # capability: bss:capability/data-loss-recovery-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data governance & stewardship; Decisions
 #          from review, who owns customer data lost or corrupted inside a product without a security breach,
 #          and which Business Support subdomain helps), ontologies/business-support/domain-models/context-map.md
@@ -26,7 +28,7 @@ Feature: Data loss recovery support
     Given what was lost and the state to restore have been established
     When the data is to be restored
     Then the Product Team restores it and owns the incident in its product
-    And Data governance & stewardship restores nothing itself
+    And nothing is restored in Data governance & stewardship
 
   Scenario: Privacy & data protection joins when personal data is involved
     Given the customer data lost or corrupted includes personal data
@@ -37,7 +39,7 @@ Feature: Data loss recovery support
   Scenario: A security cause moves the case to security incident response
     Given a security incident is found to lie behind the loss
     When the cause is confirmed
-    Then Security operations & incident response takes the case over
+    Then the case moves to Security operations & incident response
 
   Scenario: The account of actions taken is the Product Team's report
     Given the loss has been handled

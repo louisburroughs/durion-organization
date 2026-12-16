@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/device-provisioning-and-lifecycle
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/device-provisioning-and-lifecycle
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations; Workplace technology & support, Procurement),
 #          ontologies/management/domain-models/context-map.md (Procurement to Workplace technology & support, devices and software),
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8;
@@ -19,6 +22,7 @@
 # See Open questions in capabilities/device-provisioning-and-lifecycle.md.
 Feature: Device provisioning and lifecycle
 
+  @proposed
   Scenario: A new employee is issued a workplace device
     Given the joiner setup has asked for a workplace device for a new employee
     And a workplace device is available

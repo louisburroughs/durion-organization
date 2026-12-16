@@ -1,10 +1,12 @@
 # id: bss:catalog/specification/tmlu-procedure-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/tmlu-facilitator
 # capability: bss:capability/tmlu-procedure-guidance
-# Roles named here are candidate roles from the graph; none is agreed.
-# Written for tech:journey/first-tmlu-agreement, stage 2. The sources settle the service for
-# a Product Team only. Uncertain cases and the review of AI's explanation follow the steward
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
+# Written for tech:journey/first-tmlu-agreement, stage 2. The service is settled for every team
+# (decisions row bss-065; Coaching & Advice 6). Uncertain cases and the review of AI's explanation follow the steward
 # survey, Coaching & Advice 7; approval before the explanation reaches the team follows the
 # Technical Team's steward survey, Team Management 11. No scenario says what the TMLU procedures require (their content
 # is not recorded), what makes a case unusual, how a question reaches Governance, or what

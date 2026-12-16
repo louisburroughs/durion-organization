@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/renewal-and-exit-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/vendor-relationship-advisor
 # capability: bss:capability/renewal-and-exit-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; Legal, Contract support; scope decisions
 #          "Procurement" and "Funding"; Decisions from review, "Who buys, and who advises?"),
@@ -16,8 +18,8 @@
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-040: a notice date stated fewer than 30 days ahead is warned at once),
 #          ontologies/management/domain-models/reviews/open-register-4/README.md (bss4-022: no security re-check is a precondition of the advice)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
+# Scenarios cover only what recorded sources settle.
+# The approval in the second scenario rests on Procurement Advisory 3 (unapproved advice is not released).
 # A customer contract is covered only as far as Legal 8 settles it (pointed to Contract support).
 # No scenario covers what the advice is prepared from and how it arrives, a team that is not a Product Team, the order of this advice and contract
 # obligation advice, or what follows a refused approval: each is an open question in the capability entry.
@@ -98,7 +100,7 @@ Feature: Renewal and exit advice
     And it has asked how to secure exit and data-return terms with that vendor
     When renewal and exit advice is prepared for the team
     Then the advice says how to secure exit and data-return terms
-    And Contract support drafts and negotiates the terms
+    And the terms are drafted and negotiated in Contract support
     And Data loss recovery support takes no part in securing them
     And what to prepare and whether to ask the vendor stay the team's decision
 

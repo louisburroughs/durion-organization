@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/data-quality-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/data-steward
 # capability: bss:capability/data-quality-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data governance & stewardship;
 #          Decisions from review on customer data lost without a security breach),
 #          ontologies/business-support/domain-models/journey-map.md (Resolving a business data quality
@@ -18,6 +21,7 @@
 # capabilities/data-quality-management.md.
 Feature: Data quality management
 
+  @proposed
   Scenario: A quality expectation stands only once the Data steward approves it
     Given a quality expectation for a business data asset in the data catalog has been drafted
     When the Data steward approves the expectation

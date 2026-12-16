@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/team-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/team-risk-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: none in a catalog. Rests on mgmt:catalog/contract/enterprise-risk-register (guarantees 2, 4 and 7) and the
 #        Management context map, section 2 (ACL in Risk & Compliance).
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
@@ -19,6 +22,7 @@ Feature: Team risk reporting
   Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the
   Management Team's enterprise risk owner.
 
+  @proposed
   Scenario: A drafted risk list reports nothing until the Business Support work coordinator has approved it
     Given an AI agent has drafted the list of risks to the team's delivery and budget from plan and budget data
     And the Business Support work coordinator has not approved it

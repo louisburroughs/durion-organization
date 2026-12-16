@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/standard-billing-integration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/standard-billing-integration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose,
 #          "Practices and tooling, not execution"; scope decisions "Billing" and "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing
@@ -9,12 +11,16 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          ontologies/product-team/knowledge-catalog/contracts/billing-integration-operation.md (guarantee 4),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-19, bss4-073),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 15)
 # rules: tech:catalog/policy/one-standard-billing-service-for-every-product,
-#        tech:catalog/policy/tools-development-sandboxes-are-non-production
+#        tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-09, -10, -11)
 # Not covered, because undecided: what is checked before a change is approved; whether and by when a Product
 # Team must take a release, and how teams are told; whether work may start before the provider's contract is
-# signed; what billing and payment data the integration handles; what follows a faulty release. See Open
+# signed; what billing data other than card data the integration handles (P-19: Durion holds no card data); what follows a faulty release. See Open
 # questions in capabilities/standard-billing-integration.md.
 Feature: Standard billing integration
 

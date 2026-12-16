@@ -1,19 +1,22 @@
 # id: mgmt:catalog/specification/continuity-plan-exercising
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/continuity-and-emergency-coordinator
 # capability: mgmt:capability/continuity-plan-exercising
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Who owns business continuity?",
 #          "Which Management subdomain declares and coordinates an emergency?"), ontologies/management/domain-models/
 #          journey-map.md (Keeping the corporate continuity plan ready, stages 4 and 5; Declaring and coordinating an
 #          emergency, stage 7 and its outcome), ontologies/management/knowledge-graph/graph.yaml (description, mode
-#          reason, relates_to edges)
+#          reason, relates_to edges), ontologies/management/domain-models/decisions-steward-survey.md (Risk &
+#          Compliance 1 and 7), ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-056)
 # rules: mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
 #        mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
 # Who holds the exercise rests on the capability's candidate mode (AI-assisted; the graph: "the people who would act in
-# a disruption must rehearse it themselves"). The review of a declared emergency rests on a candidate journey's stage 7
-# and outcome, whose gap says no capability names a corporate review.
-# Not covered, because undecided: whether the corporate review of a declared emergency sits here; whether it waits for
-# closure; how often the plan is exercised and on which scenarios; whether findings may name people.
+# a disruption must rehearse it themselves").
+# Not covered, because undecided: how often the plan is exercised and on which scenarios.
 # See Open questions in capabilities/continuity-plan-exercising.md.
 Feature: Continuity plan exercising
 
@@ -38,6 +41,7 @@ Feature: Continuity plan exercising
     And the Enterprise risk officer receives it for risk reporting
     And each team's post-incident review remains the team's
 
+  @proposed
   Scenario: No exercise of the corporate plan is held when no plan has been approved
     Given no corporate continuity plan has been approved
     When an exercise of the corporate plan is asked for

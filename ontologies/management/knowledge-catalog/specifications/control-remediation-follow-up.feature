@@ -1,16 +1,20 @@
 # id: mgmt:catalog/specification/control-remediation-follow-up
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/compliance-officer
 # capability: mgmt:capability/control-remediation-follow-up
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Compliance),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations;
 #          control status"), ontologies/management/domain-models/journey-map.md (control testing cycle,
 #          stages 4 and 7), ontologies/management/knowledge-graph/graph.yaml,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3; Strategy &
+#          Governance 8)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: a fix that is late or not made; a fix that requires a working standard to
-# change; how shortfalls arrive from the outside auditor or a government inquiry.
+# change; how shortfalls arrive from a government inquiry.
 # See Open questions in capabilities/control-remediation-follow-up.md.
 Feature: Control remediation follow-up
 
@@ -40,7 +44,7 @@ Feature: Control remediation follow-up
 
   Scenario: Open shortfalls show as control status in Enterprise risk
     Given a shortfall is recorded as open
-    When Enterprise risk takes in control status
+    When control status is taken into Enterprise risk
     Then the open shortfall is part of the control status
 
   Scenario: A fix that meets a legal obligation binds the operating domain
@@ -67,7 +71,7 @@ Feature: Control remediation follow-up
 
   Scenario: A certification finding passed on by Standards is recorded as a shortfall
     Given a certification audit has found a shortfall, or a certification has been refused or lost
-    When Standards passes it to Compliance
+    When it is passed from Standards to Compliance
     Then it is recorded as an open shortfall against the control it concerns
     And it is followed to remediation and a retest as any other shortfall
-    And Compliance does not deal with the certification body
+    And the certification body is not dealt with in Compliance

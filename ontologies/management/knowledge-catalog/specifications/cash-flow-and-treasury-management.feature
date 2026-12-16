@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/cash-flow-and-treasury-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/treasurer
 # capability: mgmt:capability/cash-flow-and-treasury-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning),
 #          ontologies/management/domain-models/context-map.md (section 1, Revenue collection & billing
 #          operations and Accounting & financial reporting to Capital planning; Capital planning to
@@ -29,13 +32,14 @@ Feature: Cash flow and treasury management
     And it is not left for the next periodic report
 
   Scenario: An approved cash forecast is available to capital allocation
-    Given Revenue collection & billing operations has supplied the cash receipts
-    And Accounting & financial reporting has supplied the actuals
+    Given the cash receipts have been supplied from Revenue collection & billing operations
+    And the actuals have been supplied from Accounting & financial reporting
     And a cash forecast has been built from them
     When the Treasurer approves the cash forecast
     Then the approved cash forecast is the forecast of available cash and funding sources
     And it is available to capital allocation
 
+  @proposed
   Scenario: A prepared forecast does not stand until a role holder approves it
     Given a cash forecast has been built from the cash receipts and the actuals
     And no role holder has approved it

@@ -1,19 +1,21 @@
 # id: mgmt:catalog/specification/offer-of-employment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/offer-of-employment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Who makes the
 #          offer to the person a team has selected: the team or the Management Team?" and "When is
 #          employment eligibility verified ...?"),
 #          ontologies/product-team/domain-models/domain-map.md (the matching row),
 #          ontologies/management/domain-models/context-map.md (Recruiters & candidates and Talent acquisition)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/published-roles-and-base-pay
-# The capability is a proposal. The scenarios marked "Order decided" rest on the place of the offer
+# The capability is accepted (approval round 3). The scenarios marked "Order decided" rest on the place of the offer
 # (after receipt, before the checks and the approval), decided in the open register (mgmt-094,
 # 9 December 2026); the others rest on the recorded decisions.
 # Not covered, because undecided: who may make an offer that binds the corporation; what the offer
 # states beyond the published role, base pay and conditions; how long it stays open; a selected person
-# who declines, does not answer or asks for other terms; a team that withdraws its selection.
+# who does not answer or asks for other terms (a decline is recorded at new-hire intake, C-06); a team that withdraws its selection.
 # See Open questions in capabilities/offer-of-employment.md.
 Feature: Offer of employment
 

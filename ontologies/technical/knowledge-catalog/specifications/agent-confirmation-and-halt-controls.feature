@@ -1,19 +1,22 @@
 # id: tech:catalog/specification/agent-confirmation-and-halt-controls
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/agent-confirmation-and-halt-controls
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; purpose rules "Practices
 #          and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "Who owns AI governance
 #          for product AI agents?"),
 #          ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and access),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent confirmation and halt controls),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: how the controls reach a Product Team or another team; which wrong actions halt
-# an agent automatically; which autonomy levels exist. See Open questions in
+# Not covered, because undecided: how the controls reach the Management or Business Support Team for their corporate
+# agents, and how a team's request comes in; which wrong actions halt an agent automatically; which autonomy levels exist. See Open questions in
 # capabilities/agent-confirmation-and-halt-controls.md.
 Feature: Agent confirmation and halt controls
 

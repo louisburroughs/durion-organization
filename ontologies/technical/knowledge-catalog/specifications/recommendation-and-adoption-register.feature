@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/recommendation-and-adoption-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/recommendation-and-adoption-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; Decisions from
 #          review, "How many registers does the Technical Team keep of what it has recommended and who
 #          adopted it?", "Who records the third-party and open-source components products ship?" and "How
@@ -12,7 +14,10 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 10;
 #          Knowledge Engineering 4),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085, tech-050),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-28),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-048, mgmt4-055, pt4-061)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
@@ -58,7 +63,7 @@ Feature: Recommendation and adoption register
     And Model provider watch reads them from the product's shipped-component record
 
   Scenario: Every released version of an AI & Agent Engineering item is entered
-    Given AI & Agent Engineering releases a version of an MCP generator, an agent framework, an automation tool or a model integration
+    Given a version of an MCP generator, an agent framework, an automation tool or a model integration is released in AI & Agent Engineering
     When the release is recorded
     Then the register shows that version
     And the teams that adopted it, as their shipped-component records show
@@ -81,7 +86,7 @@ Feature: Recommendation and adoption register
     Then the entry is kept
 
   Scenario: Ontology quality tooling is entered as a component
-    Given Knowledge Engineering releases ontology quality tooling
+    Given ontology quality tooling is released in Knowledge Engineering
     When the release is recorded
     Then the register shows the tooling as a component
     And a team's adoption of it is recorded from the team's own dependency record

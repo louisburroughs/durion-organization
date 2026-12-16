@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/complaint-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employee-relations-investigator
 # capability: mgmt:capability/complaint-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Employment & separation row; Decisions from review,
 #          "Who owns employee relations ...?", "Who handles a complaint about a Management Team member?"),
 #          ontologies/management/domain-models/journey-map.md (Handling a conduct complaint; Handling a wage complaint),
@@ -10,8 +12,7 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 14)
 # rules: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance,
 #        mgmt:catalog/policy/people-risk-reported-in-aggregate-only
-# Not covered, because undecided: what a complaint holds; who takes a complaint when every holder of the intake
-# role is named in it (R-25 settles the rest); who says a
+# Not covered, because undecided: what a complaint holds; who says a
 # matter is a peer disagreement; a withdrawn complaint; how long the record is kept.
 # See Open questions in capabilities/complaint-intake.md.
 Feature: Complaint intake

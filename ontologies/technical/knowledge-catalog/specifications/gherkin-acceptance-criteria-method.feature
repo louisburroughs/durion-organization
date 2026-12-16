@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/gherkin-acceptance-criteria-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/specification-practice-coach
 # capability: tech:capability/gherkin-acceptance-criteria-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; row "specification & contract templates"),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 12),
@@ -18,6 +21,7 @@ Feature: Gherkin acceptance criteria method
     Then the team can take up the practice without asking for it
     And the practice asks that each scenario state a business outcome, not a click path
 
+  @proposed
   Scenario: A drafted practice is not offered until the coach approves it
     Given an AI agent has drafted a revision of the practice
     And the Specification practice coach has not approved it
@@ -25,6 +29,7 @@ Feature: Gherkin acceptance criteria method
     Then the drafted revision is not part of it
     And the practice approved before still stands
 
+  @proposed
   Scenario: A declined draft does not stand
     Given an AI agent has drafted a revision of the practice
     When the Specification practice coach declines it

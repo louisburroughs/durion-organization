@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/backup-and-recovery-practice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reliability-practice-engineer
 # capability: tech:capability/backup-and-recovery-practice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
 #          reliability" and "Production operations"; Decisions from review "Who sets the backup and recovery
@@ -19,6 +22,7 @@
 # (third open register, tech3-010; fourth open register, tech4-058) and change no scenario's outcome.
 Feature: Backup and recovery practice
 
+  @proposed
   Scenario: A backup and recovery practice is offered only once the Reliability practice engineer has accepted it
     Given Standards has approved backup and recovery requirements
     And a practice and tooling for meeting them have been drafted with the help of AI
@@ -36,6 +40,7 @@ Feature: Backup and recovery practice
     And Records management & retention and Security policy & risk review the draft before it goes to Standards
     And this capability approves no requirement
 
+  @proposed
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given a backup and recovery practice has been drafted
     When the Reliability practice engineer has not accepted it, or declines it

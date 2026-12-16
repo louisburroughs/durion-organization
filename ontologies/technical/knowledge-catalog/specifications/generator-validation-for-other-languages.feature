@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/generator-validation-for-other-languages
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mcp-generator-maintainer
 # capability: tech:capability/generator-validation-for-other-languages
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose rules; scope decision
 #          "Production operations"), ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP
 #          specification, stage 3; Validating a generator written in another language),
@@ -20,11 +23,13 @@ Feature: Generator validation for other languages
     And the comparison finds their MCP tool catalogs equivalent
     Then the generator in another language is recorded as equivalent to that reference generator version
 
+  @proposed
   Scenario: An AI-written test suite is used only once the MCP generator maintainer approves it
     Given a test suite for the comparison has been written with AI
     When the MCP generator maintainer has not approved it
     Then no finding rests on it
 
+  @proposed
   Scenario: A difference the comparison cannot explain waits for the MCP generator maintainer
     Given the comparison finds a difference between the two catalogs that it cannot explain
     When the MCP generator maintainer has not approved a finding on that difference

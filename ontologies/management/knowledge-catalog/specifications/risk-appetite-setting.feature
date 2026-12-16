@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/risk-appetite-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/risk-appetite-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037, mgmt2-038),
@@ -11,16 +13,16 @@
 # See Open questions in capabilities/risk-appetite-setting.md.
 Feature: Risk appetite setting
 
-  Scenario: Governance drafts the risk appetite from Enterprise risk's input and submits it to the board
-    Given Enterprise risk has given its input on the risk position
-    When Governance drafts the risk appetite
+  Scenario: The risk appetite is drafted in Governance from Enterprise risk's input and submitted to the board
+    Given input on the risk position has come from Enterprise risk
+    When the risk appetite is drafted in Governance
     Then the draft is submitted for the board's approval
     And the draft is not the risk appetite in force
 
   Scenario: A risk that cannot be brought within the appetite leads to a new draft
     Given a risk cannot be brought within the risk appetite in force
-    When Enterprise risk reports it to Governance as its risk appetite reporting
-    Then Governance drafts the risk appetite again and submits it for the board's approval
+    When it is reported to Governance in Enterprise risk's risk appetite reporting
+    Then the risk appetite is drafted again in Governance and submitted for the board's approval
     And the new draft is made at the risk and capital input of delegated limit setting, or as a separate act of risk appetite setting
     And it is not drafted inside Enterprise risk's assessment against the appetite
     And the appetite in force stands until the board approves the new one
@@ -28,8 +30,8 @@ Feature: Risk appetite setting
   Scenario: The approved appetite and each revision reach Enterprise risk
     Given the board has approved a risk appetite, or a revision of it
     When the approval is recorded
-    Then Enterprise risk receives the appetite in force from Governance
-    And Enterprise risk reads it when it assesses and ranks risks against the appetite
+    Then the appetite in force reaches Enterprise risk from Governance
+    And it is read in Enterprise risk when risks are assessed and ranked against it
 
   Scenario: Only the board's approval makes a risk appetite the one in force
     Given a risk appetite has been drafted
@@ -39,9 +41,9 @@ Feature: Risk appetite setting
 
   Scenario: Enterprise risk does not originate the risk appetite
     Given the board has approved a risk appetite
-    When Enterprise risk applies it in an assessment
-    Then it applies the appetite Governance set and the board approved
-    And Enterprise risk has not set or changed it
+    When it is applied in an assessment in Enterprise risk
+    Then the appetite applied is the one set in Governance and approved by the board
+    And it has not been set or changed in Enterprise risk
 
   Scenario: Delegated limits wait for the approved appetite
     Given the board has not approved the risk appetite
@@ -49,7 +51,7 @@ Feature: Risk appetite setting
     Then no limit is drafted
 
   Scenario: A drafted appetite states each of the six categories with a sentence, a level and tolerance measures
-    Given Governance drafts the risk appetite
-    When it states the appetite
+    Given the risk appetite is being drafted in Governance
+    When the appetite is stated
     Then each of the six categories has one plain sentence, a level and its named tolerance measures
     And no threshold is given for a measure before four quarterly team risk reports have been made

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/readiness-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/capability-assessor
 # capability: tech:capability/readiness-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
 #          "Who decides a transfer?"),
 #          ontologies/technical/domain-models/context-map.md (Mentoring & skill growth to Advancement &
@@ -34,6 +37,7 @@ Feature: Readiness review
     Then the member is not a ready member
     And the member is not made available for selection on this finding
 
+  @proposed
   Scenario: Assembled evidence is not a finding until the Capability assessor has judged it
     Given evidence of a member's growth has been assembled against the published criteria
     When the Capability assessor has made no judgement

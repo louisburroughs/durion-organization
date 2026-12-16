@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/member-tmlu-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/member-tmlu-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records; bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record;
 #        mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
 # sources: ontologies/management/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs; Decisions from review,

@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/agent-evaluation-tooling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/agent-evaluation-tooling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; purpose rules "Practices
 #          and tooling, not execution" and "Demonstrate, don't police"; Decisions from review, "Who owns AI governance
 #          for product AI agents?"),

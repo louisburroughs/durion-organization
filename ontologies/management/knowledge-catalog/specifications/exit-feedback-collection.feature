@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/exit-feedback-collection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/reward-and-retention-specialist
 # capability: mgmt:capability/exit-feedback-collection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Human Resources: "Personal data stays inside this
 #          domain"; Organizational well-being: aggregate signals, never individual data),
@@ -29,6 +32,7 @@ Feature: Exit feedback collection
     Then the record holds the reasons the person gave
     And no reason is recorded that the person did not give
 
+  @proposed
   Scenario: A person who prefers to talk has a person to talk to
     Given a departure has been signalled from offboarding
     When the person leaving prefers to talk to a person

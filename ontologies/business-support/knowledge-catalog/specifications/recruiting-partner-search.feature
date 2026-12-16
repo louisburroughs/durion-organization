@@ -1,13 +1,17 @@
 # id: bss:catalog/specification/recruiting-partner-search
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/recruiting-partner-liaison
 # capability: bss:capability/recruiting-partner-search
-# Roles named here are candidate roles from the graph; none is agreed.
-# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11; Data Management & Security 12); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-025)
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11; Data Management & Security 12); ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-025)
 Feature: Recruiting partner search
   Outside recruiting partners and agencies that fit a team's hiring need
   are found, so the team can choose one.
 
+  @proposed
   Scenario: A team is shown recruiting partners that fit its hiring need
     Given a Product Team has a hiring need it wants outside help to fill
     And the team has asked Business Support to find recruiting partners

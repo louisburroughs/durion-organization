@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/rule-proposal-for-stewards
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-methods-engineer
 # capability: tech:capability/rule-proposal-for-stewards
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Domain agent methods; purpose rules; Decisions from review,
 #          "Reverse engineer existing product"), ontologies/technical/domain-models/context-map.md (section 4,
 #          "domain agent methods"), ontologies/product-team/domain-models/journey-map.md (Building the ontology of an

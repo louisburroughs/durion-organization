@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/model-integration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-tooling-engineer
 # capability: tech:capability/model-integration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; purpose rules "Practices
 #          and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (section 3, AI model providers, anti-corruption layer;

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/progress-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-work-coordinator
 # capability: mgmt:capability/progress-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management: "Project management");
 #          ontologies/management/domain-models/journey-map.md ("Resolving a deadlock in the Management Team", stage 6
 #          and outcome; "Planning and tracking the Management Team's own work", stages 4 and 5);
@@ -15,6 +18,7 @@ Feature: Progress tracking
   Background:
     Given the Management Team has a current, approved work plan
 
+  @proposed
   Scenario: Progress of the work that carries an outcome out is visible without action per item
     Given the plan holds the work that carries out the recorded outcome of a deadlock
     When the status of that work is gathered
@@ -22,6 +26,7 @@ Feature: Progress tracking
     And the members and the Management Team work coordinator can see whether the outcome has been carried out
     And no one has had to act on each work item for it
 
+  @proposed
   Scenario: The tracked result is reviewed after it is recorded
     Given the progress of the team's work has been recorded
     When the members review the result

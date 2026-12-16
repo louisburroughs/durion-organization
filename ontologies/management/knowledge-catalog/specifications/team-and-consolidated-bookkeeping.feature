@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/team-and-consolidated-bookkeeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/team-and-consolidated-bookkeeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations; Accounting & financial reporting),
 #          ontologies/management/domain-models/context-map.md (links of Accounting & financial reporting; Business Support Team rows),
 #          ontologies/product-team/domain-models/domain-map.md (Team budget & P&L),
@@ -27,6 +30,7 @@ Feature: Team and consolidated bookkeeping
     Then each team has its own accounts
     And the corporation has consolidated accounts kept from the same records
 
+  @proposed
   Scenario: An entry that no rule posts is reviewed at the close
     Given an item was recorded without a posting rule
     When the period is closed
@@ -45,7 +49,7 @@ Feature: Team and consolidated bookkeeping
 
   Scenario: A team's agreed operating budget is registered in the books as a fact the team owns
     Given a team has agreed its operating budget by consensus and recorded the decision
-    When the team's budget subdomain sends the agreed budget to Accounting & financial reporting
+    When the agreed budget is sent from the team's budget subdomain to Accounting & financial reporting
     Then the agreed budget is registered in the team's books
     And the registered budget is not changed by the registration
     And only the team changes its budget, by consensus

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/contract-signature-routing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/contract-signature-routing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; reserved decisions),
 #          ontologies/product-team/domain-models/journey-map.md (Getting an above-limit contract signed),
 #          mgmt:catalog/contract/above-limit-contract-signature,
@@ -27,7 +29,7 @@ Feature: Contract signature routing
     And the customer's trade-screening result is clear
     When the contract is routed for signature
     Then it is signed by a Contract support role named on Governance's list of delegated signatories
-    And Sales & customer contracts receives the signed result
+    And the signed result comes back to Sales & customer contracts
     And it is not sent to the Management Team
 
   Scenario: A customer contract with terms outside the standard terms goes to the Management Team whatever its value
@@ -59,7 +61,7 @@ Feature: Contract signature routing
 
   Scenario: No contract is signed while the trade-screening result is not clear
     Given the customer and the team have agreed the terms of a customer contract
-    And Compliance has returned no result for the customer, or a match is pending
+    And no screening result for the customer has come back from Compliance, or a match is pending
     When the contract is routed for signature
     Then the contract is not signed
     And it is not sent to the Management Team
@@ -95,4 +97,4 @@ Feature: Contract signature routing
     Given a customer contract on standard terms has been signed by a Contract support signatory
     When the signed contract returns to Sales & customer contracts
     Then the Customer contract register keeps the contract, the fact that it was signed and under which authority
-    And the record of who signed, when and under which entry of the signing authority register is kept by Contract support
+    And the record of who signed, when and under which entry of the signing authority register is kept in Contract support

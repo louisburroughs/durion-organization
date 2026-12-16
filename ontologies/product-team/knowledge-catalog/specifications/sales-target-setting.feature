@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/sales-target-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/sales-target-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Setting sales and marketing goals, stages 2, 4 and 5),
 #          ontologies/business-support/domain-models/journey-map.md (Help for a team applying a method, stage 3),
@@ -38,6 +41,7 @@ Feature: Sales target setting
     Then Business Support supplies the method and help in applying it and sets no target
     And the targets the team drafts with the method are the team's own
 
+  @proposed
   Scenario: Scenarios modelled by AI are not targets
     Given AI has modelled scenarios and proposed measures for the sales targets
     When the draft is recorded
@@ -48,4 +52,4 @@ Feature: Sales target setting
     Given the team has agreed its sales targets by consensus
     When the team's budget is prepared
     Then the targets are used in Revenue expectation forecasting
-    And Team budget & P&L receives the revenue expectation, not the targets
+    And the revenue expectation, not the targets, goes to Team budget & P&L

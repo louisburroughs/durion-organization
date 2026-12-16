@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/emergency-communications-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/emergency-communications-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, who coordinates and approves
 #          what Durion says outside during a declared emergency; which subdomain declares an emergency),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Brand & corporate communications;
@@ -14,12 +16,11 @@
 # Decided in Data Management & Security 7 (ontologies/business-support/domain-models/decisions-steward-survey.md):
 # a breach notice is approved in Privacy and data protection; only public messages are approved here.
 # Not covered, because undecided: who approves (the Brand and
-# communications steward or the CEO); how the two halves of the disclosure gate combine; correction of a
+# communications steward or the CEO); in which order the disclosure gate and the approval come; correction of a
 # released message; what law requires of a breach notice.
 # Decided in Strategy & Governance 10 (decisions-steward-survey.md), carried by
 # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16): the approved outside message governs.
 # See Open questions in capabilities/emergency-communications-coordination.md.
-# The approval in the second scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
 Feature: Emergency communications coordination
 
   Scenario: In a declared emergency, what Durion says outside is coordinated and approved for every audience

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/practitioner-research-safeguards
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/practitioner-research-methodologist
 # capability: tech:capability/practitioner-research-safeguards
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/business-support/domain-models/journey-map.md (Setting and maintaining privacy requirements, stage 5),
 #          ontologies/technical/domain-models/journey-map.md (Updating practitioner research safeguards after an outside change),
@@ -14,7 +17,7 @@
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team;
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (points 1 and 2)
 # Not covered, because undecided: how consent is obtained and in what form it is recorded; which US states' or Canadian law applies;
-# the retention period for research records; how the Technical Team learns of a changed privacy or retention rule;
+# the evidence for the draft retention periods (P-12, C-03) and their place in the published retention schedule; how the Technical Team learns of a changed privacy or retention rule;
 # how teams learn of a changed safeguard. See Open questions in capabilities/practitioner-research-safeguards.md.
 Feature: Practitioner research safeguards
 
@@ -25,6 +28,7 @@ Feature: Practitioner research safeguards
     Then the safeguards come with the methods
     And each states the published privacy requirements and retention rules it follows
 
+  @proposed
   Scenario: A safeguard drafted with AI help is not a safeguard until the methodologist sets it
     Given an AI agent has drafted a revised safeguard after a privacy requirement changed
     And the Practitioner research methodologist has not set it

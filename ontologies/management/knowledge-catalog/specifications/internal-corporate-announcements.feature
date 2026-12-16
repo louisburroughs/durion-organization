@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/internal-corporate-announcements
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/internal-corporate-announcements
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (capability description and mode reason; candidate),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/role-and-pay-framework-publication, stage 6),
 #          mgmt:catalog/contract/role-and-pay-frameworks (Outputs), mgmt:catalog/contract/team-decision-recording
@@ -12,18 +15,21 @@
 # See Open questions in capabilities/internal-corporate-announcements.md.
 Feature: Internal corporate announcements
 
+  @proposed
   Scenario: All teams are told of a corporate decision
     Given a corporate decision has been recorded
     And an announcement of it has been drafted from the recorded decision
     When the Brand and communications steward approves the announcement
     Then the announcement is communicated to all teams
 
+  @proposed
   Scenario: A drafted announcement is not communicated until it is approved
     Given an announcement has been drafted
     And the Brand and communications steward has not approved it
     When the announcement is asked to be communicated
     Then no team receives it
 
+  @proposed
   Scenario: An announcement of a decision says what the recorded decision says
     Given a corporate decision has been recorded
     When an announcement of the decision is communicated to all teams

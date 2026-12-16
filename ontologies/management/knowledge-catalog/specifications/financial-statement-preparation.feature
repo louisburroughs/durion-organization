@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/financial-statement-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/financial-statement-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Decisions
 #          from review, independent audit), ontologies/management/domain-models/context-map.md
 #          (Accounting & financial reporting to Existing investor relations and to Tax & statutory
@@ -26,6 +29,7 @@ Feature: Financial statement preparation
     And they are available to Existing investor relations
     And the financial records are available to Tax & statutory filings
 
+  @proposed
   Scenario: A drafted statement does not stand until the accountable role holder approves it
     Given financial statements have been drafted from the closed books
     And the Financial controller has not approved them
@@ -38,7 +42,7 @@ Feature: Financial statement preparation
     Then no statement is drafted as the company's financial statements for the period
 
   Scenario: The audit of the statements is supported and its findings go to the board
-    Given Governance has arranged an outside auditor
+    Given an outside auditor has been arranged in Governance
     And the company's financial statements for a period are approved
     When the Outside auditor asks for the statements and the records behind them
     Then the Financial controller answers the auditor from the books

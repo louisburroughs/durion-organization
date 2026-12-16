@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/recruiting-partner-performance-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/recruiting-partner-liaison
 # capability: bss:capability/recruiting-partner-performance-review
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # No scenario states the measures, the collection rule or how often summaries are reviewed: none is defined.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 8)
 Feature: Recruiting partner performance review
@@ -15,6 +18,7 @@ Feature: Recruiting partner performance review
     Then the partner's results are collected from the team and from the screening of partner-sourced candidates
     And Recruiting partner sourcing holds an up-to-date partner performance summary for that partner
 
+  @proposed
   Scenario: Summaries are reviewed periodically, not case by case
     Given a partner performance summary has been made for an engaged recruiting partner
     When the summary is needed before the recruiting partner liaison has reviewed it

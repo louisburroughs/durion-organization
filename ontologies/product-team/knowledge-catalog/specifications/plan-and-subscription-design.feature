@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/plan-and-subscription-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/plan-and-subscription-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; Decisions from review,
 #          record of promised service levels), ontologies/product-team/domain-models/journey-map.md
 #          (Introducing or changing prices and plans, stages 2 and 5), ontologies/product-team/knowledge-graph/graph.yaml,
@@ -26,16 +28,16 @@ Feature: Plan and subscription design
     When the product's plans are asked for
     Then the draft is not given as one of the product's plans
 
-  Scenario: SRE confirms a plan's service levels before the team agrees it
+  Scenario: A plan's service levels are confirmed in SRE before the team agrees it
     Given the Pricing steward has drafted a plan definition
-    And SRE has not confirmed that the service levels it offers can be kept
+    And it has not been confirmed in SRE that the service levels it offers can be kept
     When the plan is put to the team for agreement
     Then the team does not agree it yet
     And the draft is not the product's plan
 
   Scenario: The team agrees its plans
     Given the Pricing steward has drafted plan definitions
-    And SRE has confirmed that the service levels they offer can be kept
+    And it has been confirmed in SRE that the service levels they offer can be kept
     When the team agrees them by consensus
     Then they are the product's plans
 
@@ -44,7 +46,7 @@ Feature: Plan and subscription design
     And customers subscribe to the plan
     When the change stands
     Then the customers keep their terms until renewal
-    And Customer success & accounts moves them at renewal
+    And they are told and moved at renewal from Customer success & accounts
 
   Scenario: Promised service levels are read from the contract register
     Given customers hold service levels promised in confirmed entries of the customer contract register

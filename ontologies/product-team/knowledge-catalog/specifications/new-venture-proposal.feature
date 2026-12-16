@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/new-venture-proposal
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/venture-proposer
 # capability: pt:capability/new-venture-proposal
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution: "New product & ontology proposals";
 #          "What the team decides, and what is reserved");

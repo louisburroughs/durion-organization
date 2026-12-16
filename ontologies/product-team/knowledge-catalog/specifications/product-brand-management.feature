@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/product-brand-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/product-brand-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason, its relation and role edge);
 #          ontologies/product-team/domain-models/journey-map.md ("Positioning the product", outcome, stages 4 and 5);
 #          ontologies/management/domain-models/domain-map.md (Brand & corporate communications; product brands stay with Product Teams);
@@ -12,8 +14,9 @@
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
 # Not specified because undecided: which brand's rules govern material naming both brands; whether a new product
-#          brand is notified for IP recording; whether brand material passes the disclosure gate; what a product brand
-#          consists of; where a referred press enquiry is answered. See Open questions in capabilities/product-brand-management.md.
+#          brand is notified for IP recording; what a product brand consists of; where a referred press enquiry is
+#          answered. See Open questions in capabilities/product-brand-management.md.
+# Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9).
 Feature: Product brand management
   Creating and looking after the product's own brand,
   beside the Durion Software Solutions corporate brand.
@@ -52,4 +55,4 @@ Feature: Product brand management
     Given the team has a product brand
     When an assignment of the brand to another party is asked for
     Then nothing is assigned in the team
-    And an assignment is left to the Management Team, prepared by Business Support's Intellectual property support
+    And an assignment is left to the Management Team, prepared in Business Support's Intellectual property support

@@ -1,14 +1,17 @@
 # id: mgmt:catalog/specification/executive-decision-list
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-secretary
 # capability: mgmt:capability/executive-decision-list
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance row; Decisions from review),
 #          ontologies/management/domain-models/journey-map.md (Making a Management Team decision by consensus;
 #          Changing the executive decision list; Handling a complaint about a Management Team member)
 #          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 12, Team Management 13)
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085, mgmt-087, mgmt-088)
 # rules: mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
-# Not covered, because undecided: which other decisions are on the list; who decides a single-executive entry
+# Not covered, because undecided: who decides a single-executive entry
 # when that executive is a party to the matter.
 # See Open questions in capabilities/executive-decision-list.md.
 Feature: Executive decision list
@@ -38,6 +41,7 @@ Feature: Executive decision list
     When a matter is checked against the list
     Then the answer rests on the list in force without the proposed change
 
+  @proposed
   Scenario: A decided change is approved and published
     Given a change to the executive decision list has been decided by the Management Team's consensus
     And the board has approved the change
@@ -78,7 +82,6 @@ Feature: Executive decision list
     When the shared part is to be decided
     Then the CEO and the CTO each decide the part in their own domain
     And they decide the shared part together by consensus, for the emergency's duration only
-    And Governance tells the board at once through board reporting
 
   Scenario: A shared emergency decision the executives cannot agree goes to the board
     Given an emergency touches both the CEO's and the CTO's domains
@@ -86,6 +89,7 @@ Feature: Executive decision list
     When the shared part is still to be decided
     Then the shared part goes to the board, which is the tie-breaker for the founder-level pair
     And no tie-breaker is used inside the Management Team
+    And the board is told at once through board reporting
 
   Scenario: An emergency decision is taken by the executive who is available
     Given an emergency touches both domains

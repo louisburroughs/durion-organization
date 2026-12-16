@@ -1,11 +1,13 @@
 # id: pt:catalog/specification/profit-share-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/profit-participation-steward
 # capability: pt:capability/profit-share-allocation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/policy/bonus-structure-within-corporate-rules; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4); ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13); ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
-# Roles are candidates from the graphs. No percentages or amounts are stated because none is recorded.
-# Not specified because undecided: a nil share or a loss; uses other than marketing, bonuses and R&D;
-#          carry-over of what is not allocated; changing an agreed split after payment or after funds are committed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/policy/bonus-structure-within-corporate-rules; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4); ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13); ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2); ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-28)
+# Roles are from the graphs, accepted in approval round 4a. No percentages or amounts are stated because none is recorded.
+# Not specified because undecided: uses other than marketing, bonuses and R&D; carry-over of unspent marketing or R&D funds;
+#          the time limit after which a held share lapses to the company (P-28); changing an agreed split after payment or after funds are committed.
 # Decided 7 December 2026 (steward survey, Finance 1, 2 and 4): the split is agreed by consensus each period; a shared stake
 #          does not stop it; the team decision record holds the split; a correction before payment that changes it returns here.
 Feature: Profit share allocation

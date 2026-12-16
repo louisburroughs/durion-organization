@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/investor-feedback-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/investor-feedback-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/context-map.md (Existing investor relations to Strategy;
 #          Governance to Existing investor relations; Finance & Investor Relations to investors and regulators),
 #          ontologies/management/domain-models/domain-map.md (Strategy; Existing investor relations),
@@ -32,6 +35,7 @@ Feature: Investor feedback intake
     And only what the disclosure policy in force allows is said
     And internal plans and the portfolio model are not exposed directly
 
+  @proposed
   Scenario: A summary of investor feedback is not its weighing
     Given a summary of investor feedback has been prepared
     And no person holding an accountable role has weighed it

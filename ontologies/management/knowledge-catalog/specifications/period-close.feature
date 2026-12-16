@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/period-close
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/period-close
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting),
 #          ontologies/management/domain-models/context-map.md (Accounting & financial reporting to Capital planning),
 #          ontologies/management/domain-models/journey-map.md (Closing the books for a period; Financial
@@ -22,6 +25,7 @@ Feature: Period close
     Then the period's per-team and consolidated books are closed
     And the period's actuals are final for planning and reporting
 
+  @proposed
   Scenario: A proposed close that is not approved leaves the period open
     Given a close of a period has been proposed
     And the Financial controller has not approved it
@@ -29,6 +33,7 @@ Feature: Period close
     Then the period is not treated as closed
     And its actuals are not given as final
 
+  @proposed
   Scenario: A declined close does not stand
     Given a close of a period has been proposed
     When the Financial controller declines it

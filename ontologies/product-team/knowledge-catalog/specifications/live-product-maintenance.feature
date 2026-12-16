@@ -1,10 +1,12 @@
 # id: pt:catalog/specification/live-product-maintenance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/live-product-maintenance
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/contract/records-disposal; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039, pt-054)
-# Roles are candidates from the Product Team graph. No periods, times or thresholds are stated because none is recorded.
-# The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/contract/records-disposal; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039, pt-054); R-08 and L4-26 (cited on scenario 4)
+# Roles are from the Product Team graph (accepted, approval round 4a). No periods, times or thresholds are stated because none is recorded.
+# The Product engineer's approval before DevOps rests on Product Development 7.
 # Decided 9 December 2026 (open register, bss-039): disposal of product records sits in Backup and restore operation, not here.
 # Decided 9 December 2026 (open register, pt-054): this capability passes the model change notice.
 # Not specified because undecided: how a defect is triaged against planned work.
@@ -17,6 +19,7 @@ Feature: Live product maintenance
     And the Product engineer has not approved it
     Then the released product is unchanged by the draft
     When the Product engineer approves the change
+    And its automated tests pass
     Then the change is passed to DevOps as a release
 
   # Graph edge to DevOps ("deployment of the fixes and upgrades"); context map, "Product engineering | DevOps | releases".

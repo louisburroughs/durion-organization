@@ -1,14 +1,17 @@
 # id: pt:catalog/specification/production-ai-agent-oversight
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/production-ai-agent-oversight
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026)
-# Roles are candidates from the Product Team and Management graphs. The only periods stated are the log retention periods of the Business Support runtime policies; no other time or threshold is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029); ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-047); ontologies/business-support/domain-models/reviews/runtime-policies/OUTCOME.md (Business Support runtime policies, The Board, 14 December 2026); ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-35, pt3-075)
+# Roles are from the Product Team and Management graphs (accepted, approval round 4a). The only periods stated are the log retention periods of the Business Support runtime policies; no other time or threshold is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
 # Not specified because undecided: which wrong actions halt the agent automatically;
 #          which security events are agreed; what the AI standards require;
-#          how agent activity reaches Security monitoring (Business Support's to decide); what an agent risk report contains; how the schedule and holds
-#          reach SRE; what evidence of disposal is returned.
+#          how agent activity reaches Security monitoring (Business Support's to decide); what an agent risk report contains;
+#          what evidence of disposal is returned.
 Feature: Production AI agent oversight
   Watching the product's AI agent in production, keeping a trail of its actions,
   and halting or restricting it when it acts wrongly.
@@ -24,6 +27,7 @@ Feature: Production AI agent oversight
     And entries are de-identified before they are reviewed
 
   # Graph mode reason ("a person must stay accountable for restricting ... the agent").
+  @proposed
   Scenario: A restriction of the agent takes effect only once the Site reliability engineer has approved it
     Given the agent has been found acting wrongly
     And a restriction of the agent has been drafted

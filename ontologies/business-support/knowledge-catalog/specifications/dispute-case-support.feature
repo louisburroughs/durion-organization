@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/dispute-case-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/dispute-case-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges and
 #          bss:journey/dispute-case-support), ontologies/management/knowledge-graph/graph.yaml
 #          (mgmt:journey/lawsuit-defence), ontologies/business-support/domain-models/domain-map.md (Decisions from
@@ -13,7 +15,6 @@
 # rules: bss:catalog/policy/legal-supports-disputes-run-by-the-management-team,
 #        bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/who-may-request-a-legal-hold
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: earlier advice that cannot be found (no record of advice is kept); the outside service cannot
 # deliver; a case that identifies a person; protection of what is supplied from disclosure; a hand-over straight
 # to outside counsel. See Open questions in capabilities/dispute-case-support.md.

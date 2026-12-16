@@ -1,12 +1,16 @@
 # id: tech:catalog/specification/technical-skills-framework
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/capability-assessor
 # capability: tech:capability/technical-skills-framework
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, mode and relations),
 #          ontologies/technical/domain-models/journey-map.md (Keeping the technical skills framework current),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay, stage 2),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, "How are roles and base pay set?"),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved).
 # Not covered, because undecided: whether the Management Team must agree the framework; whether the team's consensus is needed before a
@@ -15,12 +19,14 @@
 # See Open questions in capabilities/technical-skills-framework.md.
 Feature: Technical skills framework
 
+  @proposed
   Scenario: Revised skills and levels stand once they are approved
     Given skill and level descriptions have been drafted or revised
     When the Capability assessor approves them
     Then they are the technical skills framework
     And capability assessments, development plans and advancement criteria are measured against them
 
+  @proposed
   Scenario: A drafted revision does not stand until it is approved
     Given a technical skills framework has been approved
     And a revision of it has been drafted

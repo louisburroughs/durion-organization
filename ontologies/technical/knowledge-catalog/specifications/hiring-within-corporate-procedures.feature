@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/hiring-within-corporate-procedures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/membership-coordinator
 # capability: tech:capability/hiring-within-corporate-procedures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/hire-approval-on-published-conditions,
 #        mgmt:catalog/policy/published-roles-and-base-pay
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, "Membership & hiring");
@@ -10,10 +13,10 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 December 2026: hire approval; who makes the offer;
 #          5 December 2026: no budget confirmation; the outcome of an escalation only returns the matter to the team);
 #          ontologies/technical/knowledge-graph/graph.yaml (the capability's mode reason and its relates_to edges);
-#          mgmt:catalog/specification/common-hiring-within-corporate-procedures (the common version of the slot this capability fills)
+#          mgmt:catalog/specification/common-hiring-within-corporate-procedures (the common version of the slot this capability fills);
+#          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), CONFIRMATIONS-3.md (K-03, K-04)
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
-#          what the team does when a hire is declined at intake or the selected person withdraws; sourcing of candidates;
-#          what happens if the team still cannot reach consensus after an escalation has returned the selection to it.
+#          what the team does when a hire is declined at intake or the selected person withdraws; sourcing of candidates.
 #          See Open questions in the capability entry.
 # Decided 5 December 2026: there is no budget confirmation. The budget check is the team's own check at stage 2 of the
 #          journey, a check and not an approval; it is not part of this capability and is no condition of the hand-over.
@@ -23,11 +26,13 @@
 Feature: Hiring within corporate procedures
   Hiring selected members in line with corporate personnel and budget procedures.
 
+  @proposed
   Scenario: The selected hire is handed over for employment
     Given the Technical Team has selected a person by consensus for a published role
     When the Membership coordinator approves the hand-over
     Then the selected hire is handed over to the Management Team for employment
 
+  @proposed
   Scenario: No hire proceeds without the Membership coordinator's approval
     Given the hand-over of a selected hire has been prepared
     When the Membership coordinator has not approved it

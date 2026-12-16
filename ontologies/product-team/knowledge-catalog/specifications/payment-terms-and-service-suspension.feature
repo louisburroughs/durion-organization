@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/payment-terms-and-service-suspension
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/payment-terms-and-service-suspension
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: customer credit and
 #          non-payment; who stops and resumes service), ontologies/product-team/domain-models/context-map.md
 #          (status of service stopped or resumed for non-payment),
@@ -34,7 +36,7 @@ Feature: Subscription payment terms
   Scenario: The team does not stop or resume service for non-payment
     Given a customer has not paid
     When service is stopped or resumed and the customer is told
-    Then Revenue collection & billing operations sets the stop or resumption and tells the customer
+    Then the stop or resumption is set, and the customer told, in Revenue collection & billing operations
     And the product's billing integration applies it automatically and reports back
     And no member of the Product Team takes any action
 

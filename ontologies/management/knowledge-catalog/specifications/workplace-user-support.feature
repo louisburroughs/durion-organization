@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/workplace-user-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-support-agent
 # capability: mgmt:capability/workplace-user-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Workplace technology & support;
 #          Decisions from review, where granting a new employee's access sits, 4 December 2026; who declares
 #          and coordinates an emergency),
@@ -26,12 +29,14 @@ Feature: Workplace user support
     And the problem is resolved or the request fulfilled within Business Support's security and access policies
     And the new employee confirms
 
+  @proposed
   Scenario: A request that needs administrative access goes to the Workplace technology administrator
     Given a support request from a new employee cannot be resolved without administrative access
     When the request is worked on
     Then it is passed to the Workplace technology administrator
     And the new employee's request stays open until it is resolved
 
+  @proposed
   Scenario: A person takes a request that is outside the limits set for AI
     Given a support request that cannot be resolved within the limits set for AI
     When the request is worked on

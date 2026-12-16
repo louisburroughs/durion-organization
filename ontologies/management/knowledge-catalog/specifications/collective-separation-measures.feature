@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/collective-separation-measures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/collective-separation-measures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment &
 #          separation; Compliance; Decisions from review, the record of where people work),
 #          ontologies/management/domain-models/journey-map.md (Setting the people strategy and

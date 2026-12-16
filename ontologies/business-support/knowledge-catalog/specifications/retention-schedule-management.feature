@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/retention-schedule-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/retention-schedule-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention;
 #          Decisions from review, how far legal holds and the retention schedule reach),
 #          ontologies/business-support/domain-models/context-map.md (Privacy & data protection to Records
@@ -21,6 +24,7 @@
 # capabilities/retention-schedule-management.md.
 Feature: Retention schedule management
 
+  @proposed
   Scenario: A retention period is published only once the Records manager has approved it
     Given a retention period for the employee records of former employees has been proposed
     When the Records manager approves the proposed period

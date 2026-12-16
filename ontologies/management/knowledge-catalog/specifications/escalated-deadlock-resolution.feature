@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/escalated-deadlock-resolution
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/escalated-deadlock-resolution
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, 5 December 2026),
 #          ontologies/management/domain-models/context-map.md (Product Teams, Business Support Team and
 #          Technical Team rows to Governance),
@@ -14,7 +17,8 @@
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-030, Q-086, Q-087),
 #          ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17),
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-03, K-04, K-07),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-17, P-40, R-20),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-035, mgmt4-036, bss4-059, pt4-038),
 #          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-09, P-35, R-12)
 # rules: mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance,
@@ -65,7 +69,7 @@ Feature: Escalated deadlock resolution
     Given Business Support's consensus facilitation has been tried and consensus is still not reached
     And the team has not told Governance that it held direct discussion
     When a member escalates the decision
-    Then Governance asks the team about direct discussion and records the answer as information
+    Then the Management Team asks the team about direct discussion and records the answer as information
     And Business Support does not verify direct discussion
     And the escalation is not blocked or delayed for want of it
 
@@ -129,7 +133,7 @@ Feature: Escalated deadlock resolution
     When the matter is referred to the board
     Then the Management Team's Consensus facilitator records the referral in own-deadlock handling, as a team's matter
     And the matter goes to the board with no CEO-or-CTO step
-    And Governance puts the matter to the board through board reporting
+    And the matter is put to the board through board reporting
     And the status quo stands until the board answers
 
   # confirm-apply/BOARD-ANSWERS.md (C-02); open-register-3/REVISIT.md (E-2, E-3); open-register-4 (mgmt4-035, bss4-059)
@@ -198,7 +202,7 @@ Feature: Escalated deadlock resolution
   Scenario: A risk treatment that is not agreed goes to Governance for direction
     Given the owning team and Enterprise risk have not agreed a risk treatment
     When the treatment is brought to Governance
-    Then Governance gives direction that returns the matter to the team
+    Then direction is given in Governance that returns the matter to the team
     And the team agrees the treatment by consensus, with no treatment imposed on it
     And a treatment that meets a legal obligation binds
     And a risk above appetite is never accepted
@@ -212,11 +216,13 @@ Feature: Escalated deadlock resolution
     And the current agreement stays in force meanwhile
     And it is not decided as an escalated deadlock
 
+  @proposed
   Scenario: An unfulfilled-commitment escalation is sent back without a TMLU review
     Given a team escalates a matter about an unfulfilled commitment
-    When Governance takes it up
+    When it is taken up in Governance
     Then the matter is sent back without a TMLU review
 
+  @proposed
   Scenario: A summary of the steps already taken is not a resolution
     Given a summary of the steps already taken has been prepared for an escalated decision
     And the Management Team has not reached a resolution

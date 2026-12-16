@@ -1,11 +1,14 @@
 # id: bss:catalog/specification/complaint-route-signposting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/self-management-coach
 # capability: bss:capability/complaint-route-signposting
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/management-member-complaint, stage 1. The capability is a proposal.
-# No scenario covers a complaint about a Management Team member whose responsibilities are in
-# Governance, what Business Support must do when the person does not report, whether the coach
+# A complaint about someone working in Governance and a report about a C-level executive follow
+# the Management steward survey, Human Resources 5 and Team Management 8 (as amended).
+# No scenario covers what Business Support must do when the person does not report, whether the coach
 # may pass a complaint on at the person's wish, or whether anything is kept of a signposting:
 # all are open questions in the capability entry. No scenario states any law.
 Feature: Complaint route signposting
@@ -13,11 +16,23 @@ Feature: Complaint route signposting
   complaints are received and leaves the decision to report with the person.
 
   Scenario: A concern about a Management Team member is pointed to Governance
-    Given a colleague raises a conduct or wage concern about a Management Team member in coaching
+    Given a colleague raises a conduct or wage concern in coaching about a Management Team member who does not work in Governance and is not a C-level executive
     When the Self-management coach signposts the complaint route
     Then the colleague is told that such complaints are received in Governance
     And the decision to report stays with the colleague
     And nothing that was said is passed on
+
+  Scenario: A concern about someone working in Governance is pointed to Employment & separation
+    Given a colleague raises a conduct or wage concern in coaching about a Management Team member who works in Governance
+    When the Self-management coach signposts the complaint route
+    Then the colleague is told that it is a report about Governance, received at complaint intake in Employment & separation
+    And the decision to report stays with the colleague
+
+  Scenario: A concern about a C-level executive is pointed to the board of directors
+    Given a colleague raises a conduct or wage concern in coaching about a C-level executive
+    When the Self-management coach signposts the complaint route
+    Then the colleague is told that such reports are received by the board of directors
+    And the decision to report stays with the colleague
 
   Scenario: Any other conduct or wage concern is pointed to Human Resources
     Given a colleague raises a conduct or wage concern in coaching that is not about a Management Team member

@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/marketing-goal-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/marketing-goal-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Setting sales and marketing goals, stages 3 and 4),
 #          ontologies/business-support/domain-models/journey-map.md (Help for a team applying a method, stage 3),
@@ -37,6 +40,7 @@ Feature: Marketing goal setting
     Then Business Support supplies the method and help in applying it and chooses no goal or measure
     And the goals the team drafts with the method are the team's own
 
+  @proposed
   Scenario: Candidate measures from AI are not goals
     Given AI has supplied data and candidate measures for the marketing goals
     When the draft is recorded

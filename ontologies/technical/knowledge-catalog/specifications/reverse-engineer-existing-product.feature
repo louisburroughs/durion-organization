@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/reverse-engineer-existing-product
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-methodologist
 # capability: tech:capability/reverse-engineer-existing-product
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Decisions from review on a method for an existing product),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 5, 7, 8, 12, 13),
@@ -29,6 +32,7 @@ Feature: Reverse engineer existing product
     Then the drafts the Domain modeler accepts enter the team's working drafts with status draft
     And none of them is approved meaning until the team has agreed it and its steward has approved it
 
+  @proposed
   Scenario: Each draft names the artifact it was recovered from
     Given the tooling has produced a draft rule from a business-rule document
     When the Catalog steward reads the draft
@@ -47,6 +51,7 @@ Feature: Reverse engineer existing product
     Then the technical choice is drafted as a link to its ADR, not as a catalog rule
     And any business decision the ADR implements is drafted separately for the team to review
 
+  @proposed
   Scenario: A drafted method revision is not used until it is approved
     Given an AI agent has drafted a revision of the reverse engineering method
     And the Ontology methodologist has not approved it

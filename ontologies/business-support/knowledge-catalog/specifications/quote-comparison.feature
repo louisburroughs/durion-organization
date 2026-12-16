@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/quote-comparison
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/sourcing-advisor
 # capability: bss:capability/quote-comparison
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding";
 #          Decisions from review, "Who buys, and who advises?"),
@@ -12,7 +14,7 @@
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-08: the eight elements of the fixed set),
 #          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-15: one fixed table, bss4-069)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Scenarios cover only what recorded sources settle.
 # No scenario covers a team that is not a
 # Product Team, what a quote may hold and who may see it, or what and how often the sampling covers: each is an
 # open question in the capability entry.

@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/commitment-matching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/commitment-matching
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, relation to
 #          Responsibilities & TMLUs and role edges of the capability), ontologies/technical/domain-models/journey-map.md

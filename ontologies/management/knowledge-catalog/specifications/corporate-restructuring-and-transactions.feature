@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/corporate-restructuring-and-transactions
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/corporate-restructuring-and-transactions
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Strategy; Governance; Decisions from review,
 #          "Who owns restructuring, mergers, acquisitions and exit?", "Who owns people strategy, workforce planning,
 #          collective redundancy and outplacement?", "Who owns employment termination?"),

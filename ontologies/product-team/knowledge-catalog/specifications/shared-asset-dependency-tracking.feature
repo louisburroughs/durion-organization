@@ -1,8 +1,10 @@
 # id: pt:catalog/specification/shared-asset-dependency-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/shared-asset-dependency-tracking
-# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, pt:catalog/policy/team-records-the-components-its-product-ships
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description, mode reason and
 #          relations to the Shared semantic model registry, MCP tool generation and Contracts & MCP tool catalog);
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build, stage 23;

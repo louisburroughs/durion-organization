@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/ambiguity-detection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-methods-engineer
 # capability: tech:capability/ambiguity-detection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Domain agent methods; purpose rules),
 #          ontologies/technical/domain-models/context-map.md (section 4, "domain agent methods"),
 #          ontologies/technical/domain-models/journey-map.md (Releasing a domain agent method, stage 3),

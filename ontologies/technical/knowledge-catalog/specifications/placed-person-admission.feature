@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/placed-person-admission
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/membership-coordinator
 # capability: tech:capability/placed-person-admission
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/decisions-steward-survey.md (Team Management, open point 1),
 #          ontologies/management/knowledge-catalog/specifications/technical-team-placement.feature,
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1, L2),
@@ -15,16 +17,17 @@
 # Not covered, because undecided: where the record is kept; how disposal is confirmed.
 # See Open questions in capabilities/placed-person-admission.md.
 Feature: Placed person admission
+  Recording the Technical Team's admission, or decline, of a person Talent acquisition has placed with it, after the team has decided by consensus.
 
   Scenario: The team admits a placed person by consensus
-    Given Talent acquisition has placed a person with the Technical Team
+    Given the Management Team has placed a person with the Technical Team, in Talent acquisition
     And the team has decided by consensus to admit the person
     When the Membership coordinator records the outcome
     Then the person's admission is recorded
     And the person is handed on to graduate intake or onboarding, and to first TMLU agreement
 
   Scenario: The team declines a placed person
-    Given Talent acquisition has placed a person with the Technical Team
+    Given the Management Team has placed a person with the Technical Team, in Talent acquisition
     And the team has decided by consensus to decline the person
     When the Membership coordinator records the outcome
     Then the decline is recorded with a team-level reason and no comparison of people

@@ -1,12 +1,15 @@
 # id: pt:catalog/specification/automated-testing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/automated-testing
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/knowledge-catalog/glossary.md (Release); guidelines/product-ontology/README.md (rules 2 and 3, Established); mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, 7, 15)
-# Roles are candidates from the Product Team graph. No coverage levels, times or thresholds are stated because none is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/knowledge-catalog/glossary.md (Release); guidelines/product-ontology/README.md (rules 2 and 3, Established); mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, 7, 8, 15)
+# Roles are from the Product Team graph (accepted, approval round 4a). No coverage levels, times or thresholds are stated because none is recorded.
 # The Product engineer's approval of a drafted test rests on the graph's candidate secondary mode (AI-led and human-approved).
-# Not specified because undecided: whether the Technical Team's tooling for a mandatory change carries tests the team
-#          must run, or shows the change done.
+# Settled: the check result is accepted as evidence, or the team declares the change with its own proof; use of the
+#          Technical Team's tooling is optional (Product Development 3; open register 2 confirmation 16).
 Feature: Automated testing
   Testing the product against its contracts and catalog rules before release.
 
@@ -54,6 +57,7 @@ Feature: Automated testing
     And otherwise the team's own tests are used and the missing evaluation is recorded as a gap
 
   # Graph mode reason: "AI writes new tests, which a role approves".
+  @proposed
   Scenario: A drafted test is used only once the Product engineer has approved it
     Given a new test has been drafted by AI
     And the Product engineer has not approved it

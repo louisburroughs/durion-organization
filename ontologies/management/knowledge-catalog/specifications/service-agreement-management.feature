@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/service-agreement-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/shared-services-agreement-owner
 # capability: mgmt:capability/service-agreement-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Shared services management row),
 #          ontologies/management/domain-models/context-map.md (Business Support Team and Shared services management, "Service agreements", Two-way),
 #          ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service, stages 2 to 5 and outcome),

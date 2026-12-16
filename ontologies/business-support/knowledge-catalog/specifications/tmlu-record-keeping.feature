@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/tmlu-record-keeping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-tmlu-record-keeper
 # capability: bss:capability/tmlu-record-keeping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from
 #          review, "Who keeps TMLU records?", "How far do legal holds and the retention schedule reach?"),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 5, stage 4 before open register 2, bss2-001;
@@ -9,7 +12,9 @@
 #          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8,
 #          Coaching & Advice 12); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118);
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017, Board answer 8; bss2-060)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017, Board answer 8; bss2-060);
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-17);
+#          ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-05)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
@@ -25,7 +30,7 @@
 # Decided 11 December 2026 (The Board, open register 4, P-20 option A; FINAL-SET.md tech4-043): a TMLU record is
 #          kept 3 years after the member leaves or a new TMLU replaces it, then disposed of with the approval of the
 #          record keeper's role unless a legal hold applies; nobody keeps the record of their own TMLU.
-# Not covered, because undecided: whether each revision restarts the period for earlier versions; who in the team may see a record;
+# Not covered, because undecided: who in the team may see a record;
 # what closing a record does; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
@@ -60,6 +65,7 @@ Feature: TMLU record keeping
     Then it reads them only through the reading of commitment facts, under an access grant limited to that reading
     And it reads nothing of the content of the TMLU
 
+  @proposed
   Scenario: The content of a TMLU stays in the team's own TMLU records
     Given a member has a current TMLU in the team's own TMLU records
     When another capability needs to know about the member's TMLU
@@ -97,7 +103,7 @@ Feature: TMLU record keeping
   Scenario: Nobody keeps the record of their own TMLU
     Given the holder of the Business Support TMLU record keeper's role is the member a TMLU record concerns
     When that record is to be kept, held or disposed of
-    Then another member covers it
+    Then the Corporate secretary covers it, or, if one person holds both roles, a member the team names by consensus
     And the team still keeps the record in its own TMLU records
 
   # The Board, open register 2, CONFIRMATIONS point 2, and confirm-apply C-01 A with Q-036 (10 December 2026).

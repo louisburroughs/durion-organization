@@ -1,11 +1,13 @@
 # id: pt:catalog/specification/glossary-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/glossary-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 10);
 #          guidelines/product-ontology/08-how-to-build.md (step 8); guidelines/product-ontology/README.md (rules 2 and 5)
-# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+# rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog; tech:catalog/policy/engineering-principles-domain-modelling (EP-DOM-02, EP-DOM-07); tech:catalog/policy/engineering-principles-ai (EP-AI-08)
 # Not covered, because undecided: which languages terms are drafted in; who verifies an identifier format;
 # how terms from help content reach the glossary. See Open questions in capabilities/glossary-drafting.md.
 Feature: Glossary drafting

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/usage-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/usage-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Business analytics),
 #          ontologies/product-team/domain-models/context-map.md (section 1: "usage insights"),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),

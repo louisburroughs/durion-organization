@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/incident-intake-and-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/incident-intake-and-reporting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/context-map.md (rows "reported incidents",
 #          "Approved outside messages in a declared emergency"),
@@ -12,10 +15,12 @@
 #          bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling,
 #          mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency (point 1),
-#        mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
+#        mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4),
+#        mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk (points 3 and 4)
 # decisions: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-24:
 #            this capability alone delivers the approved emergency message, from Emergency communications
-#            coordination; Support request handling no longer does)
+#            coordination; Support request handling no longer does);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-037)
 # Not covered, because undecided: what makes reports point to an incident; whether a suspected security
 # incident reported by a customer goes to SRE or straight to Security operations & incident response; how
 # status updates and the list of affected customers reach Customer support; out-of-hours reports.
@@ -23,6 +28,7 @@
 # See Open questions in capabilities/incident-intake-and-reporting.md.
 Feature: Incident intake and reporting
 
+  @proposed
   Scenario: Customer reports that point to a product incident are passed to SRE once a person confirms them
     Given customer support requests point to a possible product incident
     When the Support specialist confirms that they point to an incident
@@ -32,9 +38,10 @@ Feature: Incident intake and reporting
   Scenario: Whether a reported incident is a security incident is not decided in Customer support
     Given customer reports suggest that the product's security may be compromised
     When the reported incident is passed to SRE
-    Then Customer support does not classify it as a security incident or decide its severity
+    Then it is not classified as a security incident in Customer support, and its severity is not decided there
     And it does not decide whether Durion notifies anyone of a breach
 
+  @proposed
   Scenario: Affected customers are told only what a person has approved
     Given an incident affects the team's customers
     And a notice to the affected customers has been drafted

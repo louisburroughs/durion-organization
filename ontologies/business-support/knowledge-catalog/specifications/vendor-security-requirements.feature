@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/vendor-security-requirements
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-risk-architect
 # capability: bss:capability/vendor-security-requirements
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Procurement Advisory;
 #          Decisions from review, "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (section 1, "vendor security requirements"),
@@ -9,23 +12,24 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-100) and
-#          BOARD-ANSWERS.md (C-27, 10 December 2026)
+#          BOARD-ANSWERS.md (C-27, 10 December 2026),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 3)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: what follows when a vendor does not meet a requirement, beyond recommended terms;
-# which evidence from a vendor is acceptable; whether the requirements bear on a customer or partner contract; the
+# Not covered, because undecided: which evidence from a vendor is acceptable; whether the requirements bear on a customer or partner contract; the
 # context-map row that carries the results to Contract support. See Open questions in
 # capabilities/vendor-security-requirements.md.
 Feature: Vendor security requirements
   The security requirements vendors must meet are defined, and vendors are assessed against them with help for
   the team that asks.
 
+  @proposed
   Scenario: Vendor security requirements are published once the Security risk architect has approved them
     Given vendor security requirements have been drafted
     When the Security risk architect has reviewed and approved the draft
     Then the vendor security requirements are published
     And Vendor management advice has the published requirements to use in its guidance
 
+  @proposed
   Scenario: A draft that is not approved is not a vendor security requirement
     Given vendor security requirements have been drafted
     And the Security risk architect has not approved the draft

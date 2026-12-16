@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/reliability-practice-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/reliability-practice-engineer
 # capability: tech:capability/reliability-practice-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
 #          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
@@ -19,11 +22,13 @@
 # See Open questions in capabilities/reliability-practice-guidance.md.
 Feature: Reliability practice guidance
 
+  @proposed
   Scenario: A reliability practice is offered only once the Reliability practice engineer has accepted it
     Given a reliability practice on service-level targets or runbooks has been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice is offered to every Product Team
-    And it reaches the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+    And it reaches the team's SRE on the row "reliability and observability practices & tooling"
+    And DevOps reads it through SRE and the row "pipeline tooling, CI checks"
 
   Scenario: The runbook practice is drafted here and Incident practice guidance points to it
     Given a practice on writing or keeping up runbooks is to be drafted or revised
@@ -37,6 +42,7 @@ Feature: Reliability practice guidance
     Then the reliability practice it concerns may be revised here
     And the lesson does not pass through Product Team innovation intake
 
+  @proposed
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given a reliability practice has been drafted
     When the Reliability practice engineer has not accepted it, or declines it

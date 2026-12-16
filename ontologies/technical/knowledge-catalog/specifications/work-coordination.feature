@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/work-coordination
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/work-coordinator
 # capability: tech:capability/work-coordination
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Project management),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason and owner of the
 #          capability), ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle stages 4 to 6
@@ -22,6 +25,7 @@ Feature: Work coordination
     Given the Technical Team has a work plan
     And pieces of planned work in different domains of the team depend on each other
 
+  @proposed
   Scenario: Dependencies and hand-offs in the team's plan are watched and prompted
     Given a dependency between pieces of planned work is due, or a hand-off is ready
     When the dependencies of the team's planned work are watched

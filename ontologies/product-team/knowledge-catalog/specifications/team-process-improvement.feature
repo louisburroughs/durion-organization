@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/team-process-improvement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/team-process-improvement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Management, Project management; Decisions from review
 #          'Who measures and improves the company's own processes' and 'Who organizes the kaizen and gemba walks'),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, owner, contributing roles,
@@ -35,7 +37,7 @@ Feature: Team process improvement
     Given the team has agreed a process change by consensus
     When the agreed change is passed on
     Then it is recorded in the team decision record
-    And any part of it that alters who does what goes to Responsibilities and TMLUs, where the TMLU steward updates the allocation
+    And any part of it that alters who does what goes to Responsibilities & TMLUs, where the TMLU steward updates the allocation
     And Team process improvement changes no member's responsibilities itself
 
   Scenario: An agreed change is available for the team to show at a kaizen and gemba walk

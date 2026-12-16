@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/mcp-catalog-refresh
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/mcp-catalog-refresh
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (CI/CD practices & pipeline tooling; purpose; scope
 #          decisions), ontologies/technical/domain-models/context-map.md ("tool-catalog refresh"; "pipeline tooling,
 #          CI checks"; domain coupling), ontologies/product-team/domain-models/journey-map.md (Responding to a change
@@ -14,7 +17,8 @@
 # Not covered, because undecided: the line with Tool-catalog refresh in pipelines; what happens to the offer of a
 # step that runs a withdrawn generator version; whether it refreshes against the delivered or the deployed API
 # version.
-# The row used to offer the step to the teams ("pipeline tooling, CI checks") is Proposed.
+# The step is released on the row "pipeline tooling, CI checks" (Delivery Practices & Tooling 4, open register
+# tech-033); whether it also travels on "MCP generators" is open.
 # See Open questions in capabilities/mcp-catalog-refresh.md.
 Feature: MCP catalog refresh
 
@@ -31,6 +35,7 @@ Feature: MCP catalog refresh
     Then it runs the same released generator version and produces what it produced when it was made available
     And nothing is offered as a catalog refresh step that was not made available on that link
 
+  @proposed
   Scenario: A team's own pipeline refreshes its MCP tool catalog after a shared asset change
     Given a Product Team has taken a catalog refresh step into its own pipeline
     And the team has adapted its model and contracts after a notice of a change in a shared asset

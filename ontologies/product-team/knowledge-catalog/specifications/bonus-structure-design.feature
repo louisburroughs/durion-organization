@@ -1,11 +1,13 @@
 # id: pt:catalog/specification/bonus-structure-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/profit-participation-steward
 # capability: pt:capability/bonus-structure-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: mgmt:rag/organizational-operating-model; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/domain-map.md; pt:catalog/policy/bonus-structure-within-corporate-rules; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4); ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
-# Roles are candidates from the Product Team graph. No amounts, percentages, periods or dates are stated because none is recorded.
+# Roles are from the Product Team graph, accepted in approval round 4a. No amounts, percentages, periods or dates are stated because none is recorded.
 # Not specified because undecided: what the corporate rules require (Governance sets them; content not recorded);
-#          what happens to a held bonus portion or a loss; who the structure covers when membership changes within a period.
+#          the time limit after which a held portion lapses to the company (P-28); what the structure says for a membership change beyond the calendar-day share (P-08).
 # Decided 7 December 2026 (steward survey, Finance 1 to 4): a standing structure agreed by consensus, allocations by rule from it;
 #          only a stake particular to one member counts; Governance sets the corporate bonus rules and Payroll checks facts only;
 #          per-member allocations are kept in Profit participation allocation's own record and sent from there.
@@ -30,7 +32,7 @@ Feature: Bonus structure design
     Then the draft is not the team's bonus structure
     And it is not settled by a majority vote or a tie-breaker
     And an earlier agreed structure, if there is one, stands
-    And the Product Team may ask the Business Support Team to coach and advise it
+    And the matter goes to Business Support's facilitation, then the Consensus facilitator sends it to the Management Team for a decision, which binds the team once the team and facilitation have both failed
 
   # Rules: pt policies/bonus-structure-within-corporate-rules (point 1). What the rules require is not recorded.
   Scenario: A structure outside corporate rules is not set
@@ -97,7 +99,7 @@ Feature: Bonus structure design
     When the correction is to be sent
     Then the corrected allocations are sent to Payroll & benefits without a new consensus decision
 
-  # Decision: Finance 3. Needs agreement from mgmt-human-resources on the checks.
+  # Decisions: Finance 3; Human Resources 13 (Management).
   Scenario: Payroll & benefits returns only a failing item, with reasons
     Given the Product Team has sent its bonus allocations
     And one allocation is for a person who is not a current employee or not a member of the team, or the total is above the bonus portion

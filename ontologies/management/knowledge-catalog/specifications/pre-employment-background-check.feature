@@ -1,17 +1,17 @@
 # id: mgmt:catalog/specification/pre-employment-background-check
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/pre-employment-background-check
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, "Does new-hire
 #          intake approve the hire a team has selected?"),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 3)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/new-hire-employment, stage 3),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090, mgmt-091, mgmt-092, mgmt-094)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions
 # Not covered, because undecided or without evidence: what the law allows and requires (US federal and
 # state first, then Canada); what a check covers and for which roles; the person's agreement and any
-# dispute of a result; the screening provider; the order of the check and the offer (the check comes before the employment
-# agreement, by decision; the Management Team makes the offer, by decision of 4 December 2026, and a
-# check after the accepted offer is proposed in capabilities/offer-of-employment.md); the record and its
-# retention. A background check is an example in the decision, not yet a published condition.
+# dispute of a result; how long the record is kept and who may see it. A background check is an example in the decision, not yet a published condition.
 # See Open questions in capabilities/pre-employment-background-check.md.
 Feature: Pre-employment background check
 

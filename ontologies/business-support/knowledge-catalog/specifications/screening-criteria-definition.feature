@@ -1,9 +1,12 @@
 # id: bss:catalog/specification/screening-criteria-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/candidate-screener
 # capability: bss:capability/screening-criteria-definition
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)
+# rules: bss:catalog/policy/screening-is-advisory, bss:catalog/policy/people-practice-materials-follow-management-frameworks, pt:catalog/policy/team-selects-its-own-members
 Feature: Screening criteria definition
   The criteria candidates are filtered against are agreed with the requesting
   team before screening starts. The hiring decision is the team's.

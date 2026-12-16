@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/role-and-pay-frameworks
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/people-and-pay-framework-steward
 # capability: mgmt:capability/role-and-pay-frameworks
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources hiring and pay model;
 #          Decisions from review: roles and base pay, earning more than base pay, other countries, South Carolina rates),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11, Human Resources 12),

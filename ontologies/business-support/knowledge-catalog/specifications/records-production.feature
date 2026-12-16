@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/records-production
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/records-production
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention;
 #          Decisions from review, how far legal holds and the retention schedule reach),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, who leads when a
@@ -23,6 +26,7 @@
 # capabilities/records-production.md.
 Feature: Records production
 
+  @proposed
   Scenario: Records are handed over only once the Records manager has approved the hand-over
     Given Compliance has asked for company records that a government inquiry or audit calls for
     And the records found have been assembled into a proposed hand-over

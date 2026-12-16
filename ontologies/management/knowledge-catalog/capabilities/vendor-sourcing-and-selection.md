@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/vendor-sourcing-and-selection
 status: accepted
 steward: mgmt:role/corporate-buyer
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/vendor-sourcing-and-selection]
 sources:
   - ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?")
@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Vendor sourcing and selection
@@ -55,7 +56,7 @@ A supplier has been chosen for the need (graph description). The contract, the o
 Settled by a recorded decision:
 
 - The purchase is a Product Team's own. Its supplier is not chosen here: Product Teams place their own orders and manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
-- The vendor is one every product depends on (conflict 22; open point 4, decided 9 December 2026). The Technical Team recommends the vendor (build or buy, technical fit), and its choice binds on technical fit. Procurement confirms that the vendor checks (the supplier risk assessment and exit plan) are met and contracts with the vendor: it holds the contract and signs, and Legal drafts. Procurement's confirmation is of the checks, not of the Technical Team's choice. The supplier risk assessment and exit plan stay conditions of signing; a vendor that fails the checks returns to the Technical Team, and if Procurement wants another vendor the matter goes back to the Technical Team. No contract skips the vendor checks. "Selects" stays the verb for the corporation's own purchases, where Procurement does choose; this applies to vendors every product depends on, not to a Product Team's own vendor choices.
+- The vendor is one every product depends on (conflict 22; open point 4, decided 9 December 2026). The Technical Team recommends the vendor (build or buy, technical fit), and its choice binds on technical fit. Procurement confirms that the vendor checks (the supplier risk assessment and exit plan) are met and contracts with the vendor: it holds the contract and signs, and Legal drafts. Procurement's confirmation is of the checks, not of the Technical Team's choice. The supplier risk assessment and exit plan stay conditions of signing; a vendor that fails the checks returns to the Technical Team, and a failed check is the only reason for a return. Procurement may put another vendor to the Technical Team only as a candidate for Build-or-buy evaluation, not as a return (leftovers L4). No contract skips the vendor checks. "Selects" stays the verb for the corporation's own purchases, where Procurement does choose; this applies to vendors every product depends on, not to a Product Team's own vendor choices.
 - The need is for something the corporation or more than one team uses (shared components, AI model accounts, security tests). It is bought here; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7). It fits the decision above as open question 9 records (conflict 22; open point 4).
 - The vendor's security, privacy, supplier-risk and sanctions checks run during the vendor assessment and are conditions of signature. A failed check, or a contract left unsigned, returns the matter to selection, and nothing bought is integrated or added to the reusable set before signature (Shared Operations 6). A check records its result, not the underlying personal data (Shared Operations other 17). For a vendor contract, supplier risk is among the results Procurement records, and Signature routing checks only that the results that apply to that route are on record, without judging them; Legal does not judge them, and Enterprise risk does not assess individual vendors (conflict 12). The supplier risk condition covers the corporation's own purchases and the vendors every product depends on, and its result is produced in Procurement (`mgmt:capability/supplier-risk-and-exit-planning`). A Product Team's own vendor contract, within the team's limits, needs no Procurement result; Procurement Advisory gives the team supplier-risk guidance and a checklist on request, and the team makes and keeps its own result (open point 2).
 

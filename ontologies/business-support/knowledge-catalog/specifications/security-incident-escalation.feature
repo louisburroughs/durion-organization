@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/security-incident-escalation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-incident-responder
 # capability: bss:capability/security-incident-escalation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: graph node bss:capability/security-incident-escalation (description, mode reason, relates_to edges
 #          and contributing role, candidate); ontologies/business-support/domain-models/domain-map.md
 #          (Decisions from review, emergencies that cross teams); ontologies/management/domain-models/domain-map.md
@@ -23,6 +26,7 @@ Feature: Security incident escalation
     Then it is referred to the Management Team's Enterprise risk as an emergency referral, with what is known of it
     And Business Support declares no emergency
 
+  @proposed
   Scenario: The referral is the Security incident responder's judgement
     Given AI has flagged a security incident that may cross teams or may not wait for consensus
     When it is decided whether to refer the incident
@@ -38,7 +42,7 @@ Feature: Security incident escalation
   Scenario: Under a declared emergency the security response goes on under the Management Team's coordination
     Given the Management Team has declared the referred incident an emergency
     When the security response continues
-    Then it runs under the coordination of Enterprise risk, which makes the binding decisions
+    Then it runs under the coordination of Enterprise risk, and the binding decisions are the Management Team's
     And Business Support leads no part of the emergency
     And no outside message is approved in Security operations & incident response
 

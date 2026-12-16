@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/offboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/offboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation;
 #          Decisions from review, "Where is a team member's resignation handled?"),
 #          ontologies/management/knowledge-graph/graph.yaml (description; mode reason; edges to Payroll &
@@ -15,7 +18,7 @@
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/employment-and-payroll-records-kept
 # Not covered, because undecided: from whom a death reaches offboarding; what follows
 # with the person for equipment that is not returned (only the 30-day overdue rule is covered); a close-out with pay, benefits or equipment outstanding; what the leaver
-# signal carries. No law on what is owed to a person who leaves is
+# signal carries beyond the person reference and the leaving date (mgmt5-009). No law on what is owed to a person who leaves is
 # stated: it is not in the RAG.
 # See Open questions in capabilities/offboarding.md.
 Feature: Offboarding
@@ -34,6 +37,7 @@ Feature: Offboarding
       | a termination that has been carried out      |
       | death                                        |
 
+  @proposed
   Scenario: A close-out that has not been approved does not stand
     Given a close-out has been prepared for a person who is leaving
     When no person holding the accountable role has approved it
@@ -76,7 +80,7 @@ Feature: Offboarding
     Given a member who holds a C-suite position resigns
     When the resignation is handled
     Then it starts in the member's own team in Membership & hiring and passes to Employment & separation
-    And if the position is the CEO or CTO founder role, Governance also takes the resignation to the board
+    And if the position is the CEO or CTO founder role, the resignation is also taken to the board through Governance
 
   Scenario: Exit feedback is asked before access is recovered
     Given an employee is leaving
@@ -93,7 +97,7 @@ Feature: Offboarding
     And no account is closed, licence released or device wiped until the legal hold check clears
     And a sole-held account first goes into break-glass custody in Workplace technology & support
 
-  Scenario: Governance receives the leaver signal and removes signing authority at once
+  Scenario: The leaver signal reaches Governance and signing authority is removed at once
     Given an employee who holds signing authority is leaving
     When offboarding gives the leaver signal
     Then the leaver signal also goes to Governance
@@ -126,9 +130,9 @@ Feature: Offboarding
   # The Board, P-05, mgmt4-065 and mgmt4-010, fourth open register (11 December 2026).
   Scenario: A device left pending too long comes back for a decision
     Given a leaver's device was recorded as not returned
-    And Employment & separation decided its asset status was still pending
+    And its asset status was decided in Employment & separation as still pending
     When 30 calendar days have passed since it was recorded as not returned
-    Then Workplace technology & support flags the device as overdue and asks Employment & separation again
+    Then the device is flagged as overdue in Workplace technology & support and the asset status is asked for again in Employment & separation
     And the device stays locked remotely
-    And Employment & separation decides recovered or written off
+    And recovered or written off is decided in Employment & separation
     And the asset status goes back as one fact carrying only the device id and the status

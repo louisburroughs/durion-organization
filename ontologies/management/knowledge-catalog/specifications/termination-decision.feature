@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/termination-decision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/termination-decision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation;
 #          Decisions from review, "Who owns employment termination?"),
 #          ontologies/management/domain-models/context-map.md (Governance to Employment & separation,
@@ -38,7 +40,7 @@ Feature: Termination decision
     Given a termination case is about a C-level executive
     When the case is put for decision
     Then it goes to the board
-    And Employment & separation carries out what the board decides for its employment effects
+    And what the board decides is carried out in Employment & separation for its employment effects
 
   Scenario: A team's removal of a member is not a termination decision
     Given a team has removed a member from the team
@@ -64,7 +66,7 @@ Feature: Termination decision
     Given a termination case under the TMLU procedures concerning a member starts
     When the member's team is to be told
     Then the member is told first that the case has started
-    And Employment & separation then tells the member's team that a case concerning the member has started and that the original TMLU is to be handed to Governance
+    And the member's team is then told from Employment & separation that a case concerning the member has started and that the original TMLU is to be handed to Governance
     And the notice names no grounds
     And the notice is not the departure notice
     And Governance sends no routine request for the original

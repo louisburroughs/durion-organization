@@ -2,8 +2,8 @@
 id: bss:catalog/capability/security-incident-response
 status: accepted
 steward: bss:role/security-incident-responder
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [bss:capability/security-incident-response]
 sources:
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Security operations & incident response; Decisions from review, emergencies that cross teams)
@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (A5 / pt3-047)
 ---
 
 # Security incident response
@@ -73,13 +74,14 @@ Settled by a recorded source:
 - **An AI agent in an incident** (Data Management & Security 3): the owning team's halt control stops the agent first; once triage confirms an incident involving it, Identity & access management suspends its identity; the owning team restores the agent once the Security incident responder agrees. Corporate agents are treated the same.
 - **SRE hands over a confirmed report** (Product Team steward survey, Product Development 2): Incident response in SRE carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released.
 - **Vendor failure advice gets a summary only** (Business Support steward survey, Procurement Advisory 10): a summary of the incident's outcome passes to stages 3 to 6 of vendor failure advice, without the incident record itself. The context-map rows that carry it are drawn (open register pt-082).
+- **A team may contain a suspected incident at once** (Product Team steward survey, A5 / pt3-047, R3-2, option (a)): the team's Incident coordinator may contain it straight away, including taking the product offline, to stop harm that is happening now, and tells Security operations in the same step; the evidence is kept and no log is wiped. Once Security operations takes part, containment and recovery decisions, including bringing the product back online, are the Security incident responder's and are carried out jointly with the team in its product. A team that disagrees uses Security incident escalation, and the decision stands in the meantime.
 
 Not settled; each is an open question:
 
 - How an event is classified as a security incident and rated for severity.
 - How the vendor's account of its incident reaches Security operations & incident response.
 - How outside incident responders are engaged.
-- Whether evidence is preserved, and how that links to a legal hold.
+- How evidence preservation links to a legal hold (that the evidence is kept is settled by A5).
 
 ## Rules it depends on
 

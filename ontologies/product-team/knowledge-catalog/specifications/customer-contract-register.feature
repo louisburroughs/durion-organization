@@ -1,13 +1,18 @@
 # id: pt:catalog/specification/customer-contract-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/customer-contract-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Decisions from review:
 #          what the team owes a customer after signature; the record of promised service levels; reach of legal
 #          holds and the retention schedule), ontologies/product-team/domain-models/context-map.md (service levels
 #          promised to each customer), ontologies/product-team/knowledge-graph/graph.yaml (mode reason),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16; Customer Experience 6),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9; Legal 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9; Legal 10),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-057),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034, bss2-027)
 # rules: pt:catalog/policy/team-keeps-its-customer-contract-register,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
@@ -24,6 +29,7 @@ Feature: Customer contract register
     And the entry states what the contract obliges the team to do
     And the entry states the service levels promised to the customer
 
+  @proposed
   Scenario: A proposed entry that is not confirmed is not the register's entry
     Given a proposed entry has been extracted from a signed customer contract
     When the Account executive has not confirmed it
@@ -36,7 +42,7 @@ Feature: Customer contract register
     Then no entry is made
     And the team is held to nothing by it
 
-  Scenario: SRE, Pricing & subscriptions and Customer support read the promised service levels from the register
+  Scenario: The promised service levels are read from the register in SRE, Pricing & subscriptions and Customer support
     Given a confirmed entry states the service levels promised to a customer
     When the Site reliability engineer, the Pricing steward or the Support specialist needs the promised service levels
     Then they are read from the register
@@ -56,7 +62,7 @@ Feature: Customer contract register
 
   Scenario: Chargeback evidence is supplied from the register
     Given a customer has raised a card chargeback through the billing provider
-    And Revenue collection & billing operations has asked for evidence
+    And evidence has been asked for from Revenue collection & billing operations
     When the evidence is supplied
     Then it is drawn from the confirmed register entry only
     And nothing is referred to Disputes & claims

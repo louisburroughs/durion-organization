@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/team-hiring-within-procedures
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/team-hiring-within-procedures
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Team Management, Membership & hiring; Consensus decisions &
 #          escalation; Decisions from review of 4 December 2026: hire approval, who makes the offer; of 5 December 2026:
 #          no budget confirmation, the outcome of an escalation),
@@ -18,13 +20,13 @@
 #          Confirmed 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 1): the team states the need, describes
 #          the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints
 #          (Governance); the appointee joins through the usual new-hire intake.
-# Not covered, because not settled: which capability passes the appointee to new-hire intake, and whether the team's
-#          own budget check takes part.
+# Decided (Q-018, Q-019): Board reporting passes the appointee to new-hire intake; the team's budget check is information
+#          in its view to the board, not a gate.
 # Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own,
 #          at stage 2, in Operating budget planning).
 # Decided 5 December 2026: for the Management Team's own hires, what the CEO or the CTO decides on the team's deadlock is
-#          direction to the team, not its selection; nobody is handed over for employment on it alone. Not specified
-#          because undecided: what happens if the team still cannot reach consensus.
+#          direction to the team, not its selection; nobody is handed over for employment on it alone. Decided (D-02,
+#          E-1, mgmt5-021): the board of directors' answer on it is direction too; nobody is handed over until the team agrees, and the team may withdraw the need.
 Feature: Team hiring within procedures
   Hiring the Management Team's selected members within corporate personnel and budget procedures.
 

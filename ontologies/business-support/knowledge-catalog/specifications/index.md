@@ -6,150 +6,150 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Access provisioning](access-provisioning.feature) | 6 scenarios. | draft |
-| [Access review](access-review.feature) | 4 scenarios. | draft |
-| [Access revocation](access-revocation.feature) | 14 scenarios. | draft |
-| [Analytics data-use guidance](analytics-data-use-guidance.feature) | 7 scenarios. | draft |
-| [Analytics method library](analytics-method-library.feature) | 11 scenarios. | draft |
-| [Analytics training delivery](analytics-training-delivery.feature) | 11 scenarios. | draft |
-| [Anonymised pattern sharing](anonymised-pattern-sharing.feature) | 7 scenarios. | draft |
-| [Applicant record keeping](applicant-record-keeping.feature) | 8 scenarios. | draft |
-| [Application intake](application-intake.feature) | 4 scenarios. | draft |
-| [Breach notification](breach-notification.feature) | 12 scenarios. | draft |
-| [Budget and limit guidance](budget-and-limit-guidance.feature) | 8 scenarios. | draft |
-| [Budget planning advice](budget-planning-advice.feature) | 9 scenarios. | draft |
-| [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 5 scenarios. | draft |
-| [Business data ownership assignment](business-data-ownership-assignment.feature) | 6 scenarios. | draft |
-| [Complaint route signposting](complaint-route-signposting.feature) | 4 scenarios. | draft |
-| [Compliant-path design](compliant-path-design.feature) | 8 scenarios. | draft |
-| [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | draft |
-| [Consensus facilitation](consensus-facilitation.feature) | 13 scenarios. | draft |
-| [Contract drafting](contract-drafting.feature) | 12 scenarios. | draft |
-| [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 9 scenarios. | draft |
-| [Contract negotiation support](contract-negotiation-support.feature) | 5 scenarios. | draft |
-| [Contract obligation advice](contract-obligation-advice.feature) | 7 scenarios. | draft |
-| [Contract template maintenance](contract-template-maintenance.feature) | 7 scenarios. | draft |
-| [Cost allocation](cost-allocation.feature) | 7 scenarios. | draft |
-| [Cost driver analysis](cost-driver-analysis.feature) | 6 scenarios. | draft |
-| [Credit and refund advice](credit-and-refund-advice.feature) | 9 scenarios. | draft |
-| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 8 scenarios. | draft |
-| [Data catalog maintenance](data-catalog-maintenance.feature) | 9 scenarios. | draft |
-| [Data classification](data-classification.feature) | 6 scenarios. | draft |
-| [Data loss recovery support](data-loss-recovery-support.feature) | 6 scenarios. | draft |
-| [Data protection impact checks](data-protection-impact-checks.feature) | 7 scenarios. | draft |
-| [Data quality management](data-quality-management.feature) | 9 scenarios. | draft |
-| [Delegated contract signing](delegated-contract-signing.feature) | 10 scenarios. | draft |
-| [Delegated limits publication](delegated-limits-publication.feature) | 6 scenarios. | draft |
-| [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
-| [Conflict coaching](disagreement-mediation.feature) | 12 scenarios. | draft |
-| [Dispute case support](dispute-case-support.feature) | 7 scenarios. | draft |
-| [Escalation process history](escalation-process-history.feature) | 9 scenarios. | draft |
-| [Escalation readiness guidance](escalation-readiness-guidance.feature) | 10 scenarios. | draft |
-| [Escalation to Management Team](escalation-to-management-team.feature) | 11 scenarios. | draft |
-| [Expense advice](expense-advice.feature) | 8 scenarios. | draft |
-| [External coach engagement](external-coach-engagement.feature) | 9 scenarios. | draft |
-| [External training programme sourcing](external-training-programme-sourcing.feature) | 7 scenarios. | draft |
-| [Funding and phasing options](funding-and-phasing-options.feature) | 7 scenarios. | draft |
-| [Goal and measure-setting methods](goal-and-measure-setting-methods.feature) | 4 scenarios. | draft |
-| [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 9 scenarios. | draft |
-| [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 7 scenarios. | draft |
-| [Identity lifecycle management](identity-lifecycle-management.feature) | 11 scenarios. | draft |
-| [Individual management coaching](individual-management-coaching.feature) | 8 scenarios. | draft |
-| [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
-| [IP recording](ip-recording.feature) | 8 scenarios. | draft |
-| [IP registration preparation](ip-registration-preparation.feature) | 6 scenarios. | draft |
-| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 13 scenarios. | draft |
-| [Legal awareness training](legal-awareness-training.feature) | 7 scenarios. | draft |
-| [Legal constraint explanation](legal-constraint-explanation.feature) | 9 scenarios. | draft |
-| [Legal hold handling](legal-hold-handling.feature) | 13 scenarios. | draft |
-| [Legal hold requests](legal-hold-requests.feature) | 9 scenarios. | draft |
-| [Legal obligation tracking](legal-obligation-tracking.feature) | 6 scenarios. | draft |
-| [Licence clearance recording](licence-clearance-recording.feature) | 6 scenarios. | draft |
-| [Market and competitor research methods](market-and-competitor-research-methods.feature) | 4 scenarios. | draft |
-| [Marketing compliance guidance](marketing-compliance-guidance.feature) | 8 scenarios. | draft |
-| [Marketing method library](marketing-method-library.feature) | 14 scenarios. | draft |
-| [Marketing template provision](marketing-template-provision.feature) | 12 scenarios. | draft |
-| [Marketing training delivery](marketing-training-delivery.feature) | 12 scenarios. | draft |
-| [Conflict coaching suitability check](mediation-suitability-screening.feature) | 8 scenarios. | draft |
-| [Member departure handover](member-departure-handover.feature) | 6 scenarios. | draft |
-| [Member selection](member-selection.feature) | 8 scenarios. | draft |
-| [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
-| [Non-hire record disposal](non-hire-record-disposal.feature) | 6 scenarios. | draft |
-| [Off-boarding process development](off-boarding-process-development.feature) | 11 scenarios. | draft |
-| [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 8 scenarios. | draft |
-| [Open-source licence advice](open-source-licence-advice.feature) | 6 scenarios. | draft |
-| [Operating budget management](operating-budget-management.feature) | 10 scenarios. | draft |
-| [Out-of-hours security response](out-of-hours-security-response.feature) | 7 scenarios. | draft |
-| [Outside counsel engagement](outside-counsel-engagement.feature) | 11 scenarios. | draft |
-| [People-practice materials feedback](people-practice-materials-feedback.feature) | 9 scenarios. | draft |
-| [Personal data inventory](personal-data-inventory.feature) | 4 scenarios. | draft |
-| [Policy non-conformance handling](policy-non-conformance-handling.feature) | 8 scenarios. | draft |
-| [Post-incident review](post-incident-review.feature) | 5 scenarios. | draft |
-| [Preliminary candidate screening](preliminary-candidate-screening.feature) | 12 scenarios. | draft |
-| [Pricing advice](pricing-advice.feature) | 7 scenarios. | draft |
-| [Privacy request handling](privacy-request-handling.feature) | 5 scenarios. | draft |
-| [Privacy requirements publication](privacy-requirements-publication.feature) | 7 scenarios. | draft |
-| [Privileged access register](privileged-access-register.feature) | 8 scenarios. | draft |
-| [Product P&L reporting](product-p-l-reporting.feature) | 9 scenarios. | draft |
-| [Product results explanation](product-results-explanation.feature) | 9 scenarios. | draft |
-| [Profit participation calculation](profit-participation-calculation.feature) | 10 scenarios. | draft |
-| [Profit-share allocation](profit-share-allocation.feature) | 9 scenarios. | draft |
-| [Progress tracking](progress-tracking.feature) | 6 scenarios. | draft |
-| [Purchase requirements definition](purchase-requirements-definition.feature) | 5 scenarios. | draft |
-| [Quarterly TMLU review facilitation](quarterly-tmlu-review-facilitation.feature) | 7 scenarios. | draft |
-| [Quote comparison](quote-comparison.feature) | 11 scenarios. | draft |
-| [Records disposal](records-disposal.feature) | 7 scenarios. | draft |
-| [Records production](records-production.feature) | 4 scenarios. | draft |
-| [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 8 scenarios. | draft |
-| [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
-| [Recruiting partner search](recruiting-partner-search.feature) | 6 scenarios. | draft |
-| [Renewal and exit advice](renewal-and-exit-advice.feature) | 12 scenarios. | draft |
-| [Reporting standards definition](reporting-standards-definition.feature) | 9 scenarios. | draft |
-| [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
-| [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
-| [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
-| [Restricted repository management](restricted-repository-management.feature) | 5 scenarios. | draft |
-| [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | draft |
-| [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
-| [Screening criteria definition](screening-criteria-definition.feature) | 6 scenarios. | draft |
-| [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
-| [Security incident escalation](security-incident-escalation.feature) | 6 scenarios. | draft |
-| [Security incident response](security-incident-response.feature) | 13 scenarios. | draft |
-| [Security monitoring](security-monitoring.feature) | 6 scenarios. | draft |
-| [Security policy and standards](security-policy-and-standards.feature) | 9 scenarios. | draft |
-| [Security risk assessment](security-risk-assessment.feature) | 5 scenarios. | draft |
-| [Security testing](security-testing.feature) | 4 scenarios. | draft |
-| [Service catalog publication](service-catalog-publication.feature) | 8 scenarios. | draft |
-| [Service level definition](service-level-definition.feature) | 11 scenarios. | draft |
-| [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |
-| [Service request intake](service-request-intake.feature) | 10 scenarios. | draft |
-| [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
-| [Service usage recording](service-usage-recording.feature) | 8 scenarios. | draft |
-| [Signature routing](signature-routing.feature) | 30 scenarios. | draft |
-| [Sourcing options advice](sourcing-options-advice.feature) | 10 scenarios. | draft |
-| [Staffing needs identification](staffing-needs-identification.feature) | 6 scenarios. | draft |
-| [Subscription-end data handling](subscription-end-data-handling.feature) | 6 scenarios. | draft |
-| [Team capacity planning](team-capacity-planning.feature) | 6 scenarios. | draft |
-| [Team coaching](team-coaching.feature) | 6 scenarios. | draft |
-| [Team decision log](team-decision-log.feature) | 5 scenarios. | draft |
-| [Team process improvement](team-process-improvement.feature) | 7 scenarios. | draft |
-| [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | draft |
-| [Team usage reporting](team-usage-reporting.feature) | 14 scenarios. | draft |
-| [Team work planning](team-work-planning.feature) | 6 scenarios. | draft |
-| [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 8 scenarios. | draft |
-| [TMLU needs identification](tmlu-needs-identification.feature) | 6 scenarios. | draft |
-| [TMLU negotiation](tmlu-negotiation.feature) | 11 scenarios. | draft |
-| [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 6 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 13 scenarios. | draft |
-| [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
-| [Trade compliance advice](trade-compliance-advice.feature) | 6 scenarios. | draft |
-| [Training provider review](training-provider-review.feature) | 5 scenarios. | draft |
-| [Unresolved issue handover](unresolved-issue-handover.feature) | 4 scenarios. | draft |
-| [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
-| [Vendor dependency advice](vendor-dependency-advice.feature) | 7 scenarios. | draft |
-| [Vendor performance review guidance](vendor-performance-review-guidance.feature) | 4 scenarios. | draft |
-| [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 10 scenarios. | draft |
-| [Vendor security requirements](vendor-security-requirements.feature) | 11 scenarios. | draft |
-| [Vendor selection guidance](vendor-selection-guidance.feature) | 5 scenarios. | draft |
-| [Vulnerability tracking](vulnerability-tracking.feature) | 11 scenarios. | draft |
-| [Work-to-commitment matching](work-to-commitment-matching.feature) | 5 scenarios. | draft |
+| [Access provisioning](access-provisioning.feature) | 6 scenarios. | accepted |
+| [Access review](access-review.feature) | 4 scenarios. | accepted |
+| [Access revocation](access-revocation.feature) | 14 scenarios. | accepted |
+| [Analytics data-use guidance](analytics-data-use-guidance.feature) | 7 scenarios. | accepted |
+| [Analytics method library](analytics-method-library.feature) | 11 scenarios. | accepted |
+| [Analytics training delivery](analytics-training-delivery.feature) | 11 scenarios. | accepted |
+| [Anonymised pattern sharing](anonymised-pattern-sharing.feature) | 7 scenarios. | accepted |
+| [Applicant record keeping](applicant-record-keeping.feature) | 8 scenarios. | accepted |
+| [Application intake](application-intake.feature) | 4 scenarios. | accepted |
+| [Breach notification](breach-notification.feature) | 12 scenarios. | accepted |
+| [Budget and limit guidance](budget-and-limit-guidance.feature) | 8 scenarios. | accepted |
+| [Budget planning advice](budget-planning-advice.feature) | 9 scenarios. | accepted |
+| [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 5 scenarios. | accepted |
+| [Business data ownership assignment](business-data-ownership-assignment.feature) | 6 scenarios. | accepted |
+| [Complaint route signposting](complaint-route-signposting.feature) | 6 scenarios. | accepted |
+| [Compliant-path design](compliant-path-design.feature) | 8 scenarios. | accepted |
+| [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | accepted |
+| [Consensus facilitation](consensus-facilitation.feature) | 13 scenarios. | accepted |
+| [Contract drafting](contract-drafting.feature) | 12 scenarios. | accepted |
+| [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 9 scenarios. | accepted |
+| [Contract negotiation support](contract-negotiation-support.feature) | 5 scenarios. | accepted |
+| [Contract obligation advice](contract-obligation-advice.feature) | 7 scenarios. | accepted |
+| [Contract template maintenance](contract-template-maintenance.feature) | 7 scenarios. | accepted |
+| [Cost allocation](cost-allocation.feature) | 7 scenarios. | accepted |
+| [Cost driver analysis](cost-driver-analysis.feature) | 6 scenarios. | accepted |
+| [Credit and refund advice](credit-and-refund-advice.feature) | 9 scenarios. | accepted |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 8 scenarios. | accepted |
+| [Data catalog maintenance](data-catalog-maintenance.feature) | 9 scenarios. | accepted |
+| [Data classification](data-classification.feature) | 6 scenarios. | accepted |
+| [Data loss recovery support](data-loss-recovery-support.feature) | 6 scenarios. | accepted |
+| [Data protection impact checks](data-protection-impact-checks.feature) | 7 scenarios. | accepted |
+| [Data quality management](data-quality-management.feature) | 9 scenarios. | accepted |
+| [Delegated contract signing](delegated-contract-signing.feature) | 10 scenarios. | accepted |
+| [Delegated limits publication](delegated-limits-publication.feature) | 6 scenarios. | accepted |
+| [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | accepted |
+| [Conflict coaching](disagreement-mediation.feature) | 12 scenarios. | accepted |
+| [Dispute case support](dispute-case-support.feature) | 7 scenarios. | accepted |
+| [Escalation process history](escalation-process-history.feature) | 9 scenarios. | accepted |
+| [Escalation readiness guidance](escalation-readiness-guidance.feature) | 10 scenarios. | accepted |
+| [Escalation to Management Team](escalation-to-management-team.feature) | 11 scenarios. | accepted |
+| [Expense advice](expense-advice.feature) | 8 scenarios. | accepted |
+| [External coach engagement](external-coach-engagement.feature) | 9 scenarios. | accepted |
+| [External training programme sourcing](external-training-programme-sourcing.feature) | 7 scenarios. | accepted |
+| [Funding and phasing options](funding-and-phasing-options.feature) | 7 scenarios. | accepted |
+| [Goal and measure-setting methods](goal-and-measure-setting-methods.feature) | 4 scenarios. | accepted |
+| [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 9 scenarios. | accepted |
+| [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 7 scenarios. | accepted |
+| [Identity lifecycle management](identity-lifecycle-management.feature) | 11 scenarios. | accepted |
+| [Individual management coaching](individual-management-coaching.feature) | 8 scenarios. | accepted |
+| [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | accepted |
+| [IP recording](ip-recording.feature) | 8 scenarios. | accepted |
+| [IP registration preparation](ip-registration-preparation.feature) | 6 scenarios. | accepted |
+| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 13 scenarios. | accepted |
+| [Legal awareness training](legal-awareness-training.feature) | 7 scenarios. | accepted |
+| [Legal constraint explanation](legal-constraint-explanation.feature) | 9 scenarios. | accepted |
+| [Legal hold handling](legal-hold-handling.feature) | 13 scenarios. | accepted |
+| [Legal hold requests](legal-hold-requests.feature) | 9 scenarios. | accepted |
+| [Legal obligation tracking](legal-obligation-tracking.feature) | 6 scenarios. | accepted |
+| [Licence clearance recording](licence-clearance-recording.feature) | 6 scenarios. | accepted |
+| [Market and competitor research methods](market-and-competitor-research-methods.feature) | 4 scenarios. | accepted |
+| [Marketing compliance guidance](marketing-compliance-guidance.feature) | 8 scenarios. | accepted |
+| [Marketing method library](marketing-method-library.feature) | 14 scenarios. | accepted |
+| [Marketing template provision](marketing-template-provision.feature) | 12 scenarios. | accepted |
+| [Marketing training delivery](marketing-training-delivery.feature) | 12 scenarios. | accepted |
+| [Conflict coaching suitability check](mediation-suitability-screening.feature) | 10 scenarios. | accepted |
+| [Member departure handover](member-departure-handover.feature) | 6 scenarios. | accepted |
+| [Member selection](member-selection.feature) | 8 scenarios. | accepted |
+| [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | accepted |
+| [Non-hire record disposal](non-hire-record-disposal.feature) | 6 scenarios. | accepted |
+| [Off-boarding process development](off-boarding-process-development.feature) | 11 scenarios. | accepted |
+| [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 8 scenarios. | accepted |
+| [Open-source licence advice](open-source-licence-advice.feature) | 6 scenarios. | accepted |
+| [Operating budget management](operating-budget-management.feature) | 10 scenarios. | accepted |
+| [Out-of-hours security response](out-of-hours-security-response.feature) | 7 scenarios. | accepted |
+| [Outside counsel engagement](outside-counsel-engagement.feature) | 11 scenarios. | accepted |
+| [People-practice materials feedback](people-practice-materials-feedback.feature) | 9 scenarios. | accepted |
+| [Personal data inventory](personal-data-inventory.feature) | 4 scenarios. | accepted |
+| [Policy non-conformance handling](policy-non-conformance-handling.feature) | 8 scenarios. | accepted |
+| [Post-incident review](post-incident-review.feature) | 5 scenarios. | accepted |
+| [Preliminary candidate screening](preliminary-candidate-screening.feature) | 12 scenarios. | accepted |
+| [Pricing advice](pricing-advice.feature) | 7 scenarios. | accepted |
+| [Privacy request handling](privacy-request-handling.feature) | 5 scenarios. | accepted |
+| [Privacy requirements publication](privacy-requirements-publication.feature) | 7 scenarios. | accepted |
+| [Privileged access register](privileged-access-register.feature) | 8 scenarios. | accepted |
+| [Product P&L reporting](product-p-l-reporting.feature) | 9 scenarios. | accepted |
+| [Product results explanation](product-results-explanation.feature) | 9 scenarios. | accepted |
+| [Profit participation calculation](profit-participation-calculation.feature) | 10 scenarios. | accepted |
+| [Profit-share allocation](profit-share-allocation.feature) | 9 scenarios. | accepted |
+| [Progress tracking](progress-tracking.feature) | 6 scenarios. | accepted |
+| [Purchase requirements definition](purchase-requirements-definition.feature) | 5 scenarios. | accepted |
+| [Quarterly TMLU review facilitation](quarterly-tmlu-review-facilitation.feature) | 7 scenarios. | accepted |
+| [Quote comparison](quote-comparison.feature) | 11 scenarios. | accepted |
+| [Records disposal](records-disposal.feature) | 7 scenarios. | accepted |
+| [Records production](records-production.feature) | 4 scenarios. | accepted |
+| [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 8 scenarios. | accepted |
+| [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | accepted |
+| [Recruiting partner search](recruiting-partner-search.feature) | 6 scenarios. | accepted |
+| [Renewal and exit advice](renewal-and-exit-advice.feature) | 12 scenarios. | accepted |
+| [Reporting standards definition](reporting-standards-definition.feature) | 9 scenarios. | accepted |
+| [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | accepted |
+| [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | accepted |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | accepted |
+| [Restricted repository management](restricted-repository-management.feature) | 5 scenarios. | accepted |
+| [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | accepted |
+| [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | accepted |
+| [Screening criteria definition](screening-criteria-definition.feature) | 6 scenarios. | accepted |
+| [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | accepted |
+| [Security incident escalation](security-incident-escalation.feature) | 6 scenarios. | accepted |
+| [Security incident response](security-incident-response.feature) | 13 scenarios. | accepted |
+| [Security monitoring](security-monitoring.feature) | 6 scenarios. | accepted |
+| [Security policy and standards](security-policy-and-standards.feature) | 9 scenarios. | accepted |
+| [Security risk assessment](security-risk-assessment.feature) | 5 scenarios. | accepted |
+| [Security testing](security-testing.feature) | 4 scenarios. | accepted |
+| [Service catalog publication](service-catalog-publication.feature) | 8 scenarios. | accepted |
+| [Service level definition](service-level-definition.feature) | 11 scenarios. | accepted |
+| [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | accepted |
+| [Service request intake](service-request-intake.feature) | 10 scenarios. | accepted |
+| [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | accepted |
+| [Service usage recording](service-usage-recording.feature) | 8 scenarios. | accepted |
+| [Signature routing](signature-routing.feature) | 30 scenarios. | accepted |
+| [Sourcing options advice](sourcing-options-advice.feature) | 10 scenarios. | accepted |
+| [Staffing needs identification](staffing-needs-identification.feature) | 6 scenarios. | accepted |
+| [Subscription-end data handling](subscription-end-data-handling.feature) | 6 scenarios. | accepted |
+| [Team capacity planning](team-capacity-planning.feature) | 6 scenarios. | accepted |
+| [Team coaching](team-coaching.feature) | 6 scenarios. | accepted |
+| [Team decision log](team-decision-log.feature) | 5 scenarios. | accepted |
+| [Team process improvement](team-process-improvement.feature) | 7 scenarios. | accepted |
+| [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | accepted |
+| [Team usage reporting](team-usage-reporting.feature) | 14 scenarios. | accepted |
+| [Team work planning](team-work-planning.feature) | 6 scenarios. | accepted |
+| [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 8 scenarios. | accepted |
+| [TMLU needs identification](tmlu-needs-identification.feature) | 6 scenarios. | accepted |
+| [TMLU negotiation](tmlu-negotiation.feature) | 11 scenarios. | accepted |
+| [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 6 scenarios. | accepted |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 13 scenarios. | accepted |
+| [TMLU review](tmlu-review.feature) | 8 scenarios. | accepted |
+| [Trade compliance advice](trade-compliance-advice.feature) | 6 scenarios. | accepted |
+| [Training provider review](training-provider-review.feature) | 5 scenarios. | accepted |
+| [Unresolved issue handover](unresolved-issue-handover.feature) | 4 scenarios. | accepted |
+| [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | accepted |
+| [Vendor dependency advice](vendor-dependency-advice.feature) | 7 scenarios. | accepted |
+| [Vendor performance review guidance](vendor-performance-review-guidance.feature) | 4 scenarios. | accepted |
+| [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 10 scenarios. | accepted |
+| [Vendor security requirements](vendor-security-requirements.feature) | 11 scenarios. | accepted |
+| [Vendor selection guidance](vendor-selection-guidance.feature) | 5 scenarios. | accepted |
+| [Vulnerability tracking](vulnerability-tracking.feature) | 11 scenarios. | accepted |
+| [Work-to-commitment matching](work-to-commitment-matching.feature) | 5 scenarios. | accepted |

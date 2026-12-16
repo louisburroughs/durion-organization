@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/domain-modeling-and-context-mapping-method
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-methodologist
 # capability: tech:capability/domain-modeling-and-context-mapping-method
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Ontology engineering methods),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "ontology methods, coaching" and "knowledge-engineering method"),
@@ -23,6 +26,7 @@ Feature: Domain modeling and context mapping method
     Then the team can take up the method without asking for it
     And the method covers strategic domain modeling, decomposition into subdomains and context mapping
 
+  @proposed
   Scenario: A method drafted with AI help is not the method until the methodologist sets it
     Given an AI agent has drafted a revision of the method and compared it with the method in use
     And the Ontology methodologist has not set the revision
@@ -54,6 +58,7 @@ Feature: Domain modeling and context mapping method
     Then it crosses as a "method revised" message on the row "knowledge-engineering method"
     And no other hand-off step or capability is used
 
+  @proposed
   Scenario: A revision not yet set is not sent to Domain agent methods
     Given an AI agent has drafted a revision of the method
     And the Ontology methodologist has not set the revision

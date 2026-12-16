@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/usability-testing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-designer
 # capability: pt:capability/usability-testing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, candidate mode and its reason, roles),
 #          ontologies/product-team/domain-models/journey-map.md (feature delivery, stage 4),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14, Product Development 15),

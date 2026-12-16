@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/billing-service-configuration
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/pricing-steward
 # capability: pt:capability/billing-service-configuration
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 5 and 6),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
@@ -23,18 +26,20 @@ Feature: Agreed price and plan handover
     Then the agreed plans and prices are handed over to Revenue collection & billing operations
     And the hand-over states the plans and prices the team agreed
 
-  Scenario: Revenue collection & billing operations configures without re-checking the price
+  Scenario: The agreed plans and prices are configured without a re-check of the price
     Given the team has handed over its agreed plans and prices
-    When Revenue collection & billing operations configures them in the billing service
-    Then it configures them as a service
-    And it does not re-check or approve the price
+    When they are configured in the billing service in Revenue collection & billing operations
+    Then they are configured as a service
+    And the price is not re-checked or approved there
 
+  @proposed
   Scenario: A proposed hand-over goes nowhere until it is approved
     Given a hand-over of plans and prices has been proposed
     And the Pricing steward has not approved it
     When a customer is billed
     Then the customer is billed on the configuration as it was before the proposal
 
+  @proposed
   Scenario: A declined hand-over does not stand
     Given a hand-over of plans and prices has been proposed
     When the Pricing steward declines it
@@ -73,11 +78,11 @@ Feature: Agreed price and plan handover
     Given the team has agreed a price or plan
     When the price or plan is to be set up in the billing service
     Then the team hands it over
-    And Revenue collection & billing operations sets it up
+    And it is set up in Revenue collection & billing operations
 
   Scenario: The acceptance of the hand-over is received and held
     Given the team has handed over its agreed plans and prices
-    When Revenue collection & billing operations sends back that it has configured them, or returns the hand-over with reasons
+    When the acceptance comes back from Revenue collection & billing operations that they are configured, or the hand-over is returned from there with reasons
     Then the acceptance or the return is held with the hand-over
     And a hand-over returned with reasons is not held as accepted
     And Sales readiness confirmation can read it

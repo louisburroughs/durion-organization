@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/progress-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/progress-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
 #          ontologies/product-team/domain-models/domain-map.md (Management, Project management),
 #          ontologies/product-team/domain-models/context-map.md ("progress & trade-offs"),
@@ -20,18 +23,21 @@ Feature: Progress tracking
   Background:
     Given the Product Team has planned work from an approved work plan
 
+  @proposed
   Scenario: The progress of the planned work is visible to the team's members
     Given the status of planned work can be gathered
     When the status is gathered
     Then the progress of the planned work is recorded
     And it is visible to the team's members without anyone acting on each item
 
+  @proposed
   Scenario: Status that cannot be gathered is not guessed
     Given the status of a piece of planned work cannot be gathered
     When the progress of the planned work is recorded
     Then no status is recorded for that work on a guess
     And that work is shown as not known
 
+  @proposed
   Scenario: The members review the picture afterwards
     Given the progress of the planned work has been recorded and made visible
     When it is reviewed afterwards

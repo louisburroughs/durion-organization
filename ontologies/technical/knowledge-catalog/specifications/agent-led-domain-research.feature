@@ -1,19 +1,22 @@
 # id: tech:catalog/specification/agent-led-domain-research
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/agent-methods-engineer
 # capability: tech:capability/agent-led-domain-research
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Domain agent methods; purpose rules),
 #          ontologies/technical/domain-models/context-map.md (rows "knowledge-engineering method", "domain agent methods"),
 #          ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          guidelines/product-ontology/README.md (rules 2, 5, 6, 18), guidelines/product-ontology/02-lifecycle.md (step 4),
-#          guidelines/product-ontology/03-knowledge-authority.md, guidelines/product-ontology/07-domain-agents.md (Research, Jurisdiction)
+#          guidelines/product-ontology/03-knowledge-authority.md, guidelines/product-ontology/07-domain-agents.md (Research, Jurisdiction),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11; AI & Agent Engineering 10)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog,
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
 # Second confirmation cycle (10 December 2026, Q-120; open-register tech-041): last scenario added (no approval
 # before the sandbox trial; no separate test is invented).
-# Not covered, because undecided: how a revised ontology engineering method reaches Domain agent methods; on whose
-# domains a version is tried; whether it covers practitioner evidence.
+# Not covered, because undecided: what a revision of an ontology engineering method obliges the research method to
+# change; on whose domains a version is tried; whether it covers practitioner evidence.
 # See Open questions in capabilities/agent-led-domain-research.md.
 Feature: Agent-led domain research
 

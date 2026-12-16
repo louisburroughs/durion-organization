@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/product-trade-classification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/product-trade-classification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md (Decisions from review, who owns trade compliance); ontologies/product-team/domain-models/context-map.md; mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance; bss:catalog/contract/trade-compliance-advice
-# Roles are candidates from the graphs. No law, time limit or threshold is stated because none is recorded.
+# Roles are from the graphs (accepted, approval round 4a). No law, time limit or threshold is stated because none is recorded.
 # Not specified because undecided: which product changes call for reclassification; whether Compliance reviews a
 #          classification or records it as given; what the programme publishes to classify against; how a request for
 #          advice and the advice itself pass between Product engineering and Regulatory & compliance advisory.
@@ -19,6 +22,7 @@ Feature: Product trade classification
     Then the team records the approved classification as its product's trade classification
 
   # Graph mode reason: "a role approves each result because a wrong classification has legal consequences".
+  @proposed
   Scenario: A proposed classification that is not approved is not the product's classification
     Given a classification has been proposed for the product
     When the Product engineer has not approved it, or does not accept it
@@ -40,6 +44,7 @@ Feature: Product trade classification
     Then Compliance has the product's current classification
 
   # Graph description: "keeping the classification current as the product changes"; journey trigger.
+  @proposed
   Scenario: The classification is kept current when the characteristics it rests on change
     Given the team has recorded a classification of its product
     And the product's technical characteristics on which it rests have changed

@@ -1,8 +1,13 @@
 # id: bss:catalog/specification/role-and-pay-framework-alignment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/people-practice-trainer
 # capability: bss:capability/role-and-pay-framework-alignment
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
+# sources: ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml
+# rules: bss:catalog/policy/people-practice-materials-follow-management-frameworks,
+#        mgmt:catalog/policy/published-roles-and-base-pay
 Feature: Role and pay framework alignment
   Training and materials on hiring, interviewing, onboarding and feedback
   stay consistent with the Management Team's role and pay frameworks.

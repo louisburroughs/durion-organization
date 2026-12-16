@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/policy-non-conformance-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-risk-architect
 # capability: bss:capability/policy-non-conformance-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security),
 #          ontologies/business-support/domain-models/context-map.md (section 2, Conformist row; section 4, "security risk"),
 #          ontologies/business-support/domain-models/journey-map.md (Assessing security risk, stage 4; Handling a team that
@@ -11,10 +14,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team,
-#        bss:catalog/policy/privacy-requirements-published-once-for-every-team
-# Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: the risk appetite and which policies allow an exception; exceptions to a privacy
-# requirement; what follows a vendor's non-conformance; which rated risks count as a shortfall; how a team's report
+#        bss:catalog/policy/privacy-requirements-published-once-for-every-team,
+#        bss:catalog/policy/one-exception-route-for-security-and-privacy-policies
+# Not covered, because undecided: the risk appetite and which policies allow an exception; what follows a vendor's non-conformance; which rated risks count as a shortfall; how a team's report
 # reaches Security policy & risk; the rating scale. See Open questions in capabilities/policy-non-conformance-handling.md.
 Feature: Policy non-conformance handling
   Where a team cannot yet meet a security or privacy policy, the shortfall is recorded, the risk it leaves open is
@@ -48,6 +50,7 @@ Feature: Policy non-conformance handling
     Then the Privacy officer takes part in the assessment
     And the path to meeting the requirement is worked out with the team as for a security policy
 
+  @proposed
   Scenario: The open risk reaches Enterprise risk only as an approved assessment
     Given a team's shortfall has been recorded and the risk it leaves open has been rated
     When the Security risk architect has approved the assessment of that risk

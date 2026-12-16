@@ -1,14 +1,17 @@
 # id: pt:catalog/specification/agent-tool-exposure
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/agent-tool-exposure
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason; roles; relations;
 #          pt:journey/agent-tool-exposure-request trigger, outcome, stages and gaps); ontologies/product-team/domain-models/
 #          domain-map.md (Decisions from review: the product's AI agent; exceptions to an approved standard);
 #          pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; pt:catalog/contract/contract-definition (guarantee 2);
 #          guidelines/product-ontology/README.md (rules 5 and 9); guidelines/product-ontology/05-contracts-and-tools.md;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1, 7 and 9)
-# Roles are candidates from the graphs. The mode (AI-assisted) is a candidate.
+# rules: pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; tech:catalog/policy/engineering-principles-security (EP-SEC-05, EP-SEC-13); tech:catalog/policy/engineering-principles-ai (EP-AI-01, EP-AI-03, EP-AI-09, EP-AI-11)
+# The mode (AI-assisted) is a candidate.
 # Decided 7 December 2026: an exposure needs the team's consensus (Product Ontology 1); permissions come first and
 #          exposure selects a subset of the documented operations (Product Ontology 7); before any AI agent standard is
 #          approved, an exposure may be made provisionally after a check against Business Support's security and privacy
@@ -50,8 +53,8 @@ Feature: Agent tool exposure
   Scenario: An exposure outside the approved AI standards is not made without an exception
     Given an exposure has been checked against the approved AI standards and falls outside them
     Then the capability is not exposed
-    And the team may ask Standards for an exception
-    And the capability is exposed only if Standards grants the exception
+    And the team may ask for an exception in Standards
+    And the capability is exposed only if the exception is granted in Standards
 
   # Basis: guidelines rule 9 (Established); guide 5, "Keep the MCP catalog in sync"; graph relation to Product engineering
   Scenario: Leaving a tool out of the list is not access control
@@ -93,7 +96,7 @@ Feature: Agent tool exposure
     Given a capability is exposed provisionally
     When an AI agent standard is approved
     Then the exposure is rechecked against that standard
-    And it stays exposed only if it falls within the standard or Standards grants an exception
+    And it stays exposed only if it falls within the standard or an exception is granted in Standards
 
   # Basis: third open register, pt3-043.13 (FINAL-SET.md, 10 December 2026); steward survey, Product Ontology 1 and 9
   Scenario Outline: An exposed action needs a person's confirmation in the stated cases

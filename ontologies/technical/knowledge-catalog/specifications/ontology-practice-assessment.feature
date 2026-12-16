@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/ontology-practice-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-methodologist
 # capability: tech:capability/ontology-practice-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method, stage 1;
 #          Assessing the ontology practice across products; Revising the product-ontology guidelines, trigger),
@@ -14,12 +17,14 @@
 # other Technical Team domains. See Open questions in capabilities/ontology-practice-assessment.md.
 Feature: Ontology practice assessment
 
+  @proposed
   Scenario: An approved assessment names the method gaps to work on
     Given an AI agent has drafted a practice assessment from the quality measurements and method lessons available to the Ontology methodologist
     When the Ontology methodologist approves the assessment, judging which gaps justify changing the methods
     Then the assessment stands as input to revising the ontology engineering methods
     And it names the method gaps the Ontology methodologist judged worth a change
 
+  @proposed
   Scenario: A drafted assessment that is not approved starts no method change
     Given an AI agent has drafted a practice assessment
     When the Ontology methodologist declines it, or has not yet approved it

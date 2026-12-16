@@ -1,17 +1,19 @@
 # id: bss:catalog/specification/legal-constraint-explanation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/legal-constraint-explanation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Legal; Decisions from review, legal advice
 #          by a third-party expert service), ontologies/business-support/domain-models/context-map.md (design
 #          principle 2), ontologies/business-support/domain-models/journey-map.md,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside service cannot deliver; the Regulatory advisor does not accept
-# what comes back; a constraint that is a matter reserved to the Management Team; a team that disagrees with
+# what comes back; a team that disagrees with
 # the explanation; a question that holds personal data. See Open questions in
 # capabilities/legal-constraint-explanation.md.
 Feature: Legal constraint explanation

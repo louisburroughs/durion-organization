@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/new-member-onboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-membership-coordinator
 # capability: bss:capability/new-member-onboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/invariant/only-management-ends-employment
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Membership & hiring", "Responsibilities & TMLUs";
 #          Decisions from review, "Who keeps TMLU records?");

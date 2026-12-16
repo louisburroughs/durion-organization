@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/team-process-improvement
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/bss-work-coordinator
 # capability: bss:capability/team-process-improvement
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management; Decisions from review,
 #          "Who measures and improves the company's own processes"), ontologies/management/domain-models/journey-map.md
 #          (service-performance-review, stage 4), ontologies/business-support/knowledge-graph/graph.yaml

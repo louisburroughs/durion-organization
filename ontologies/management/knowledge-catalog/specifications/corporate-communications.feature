@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/corporate-communications
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/corporate-communications
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-communication-release;

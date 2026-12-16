@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/catalog-change-control
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/catalog-change-control
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Delivering a product feature, stage 2;
 #          Changing product behavior through the catalog first, stages 3 and 4); guidelines/product-ontology/03-knowledge-authority.md;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1, 10, 11 and 14)
-# rules: pt:catalog/policy/catalog-updated-before-behavior-changes
+# rules: pt:catalog/policy/catalog-updated-before-behavior-changes, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog, pt:catalog/invariant/consensus-not-voting
 # Decided 7 December 2026: a change of meaning is approved under the team's agreed decision rights (Product Ontology 1);
 # a fault the checks find is a finding weighed under those rights, blocking only under an approved standard or a check
 # the team adopted (Product Ontology 10); all findings are gathered into one pre-release report for Release planning,

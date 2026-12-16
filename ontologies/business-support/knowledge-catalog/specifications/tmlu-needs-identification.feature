@@ -1,8 +1,10 @@
 # id: bss:catalog/specification/tmlu-needs-identification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/tmlu-facilitator
 # capability: bss:capability/tmlu-needs-identification
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/new-member-onboarding, stage 3 (its own needs stage, open register 2,
 # bss2-001), and tech:journey/first-tmlu-agreement, stage 1. The order against responsibility
 # allocation (Coaching & Advice 5) and the Business Support Team's own case (Coaching & Advice 6)

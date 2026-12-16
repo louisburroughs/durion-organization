@@ -1,9 +1,15 @@
 # id: mgmt:catalog/specification/due-diligence-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/due-diligence-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (New investor relations),
-#          ontologies/management/domain-models/context-map.md (Prospective investors; the disclosure gate)
+#          ontologies/management/domain-models/context-map.md (Prospective investors; the disclosure gate),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-055),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9),
+#          second confirmation cycle (Q-088)
 # Not covered, because undecided: personal data in an answer; an undertaking of confidence;
 # what the disclosure policy allows a prospective investor or a counterparty to see; a withdrawn request.
 # See Open questions in capabilities/due-diligence-support.md.
@@ -21,6 +27,7 @@ Feature: Due diligence support
     Then the prospective investor receives the answer
     And the answer holds only the information cleared for release
 
+  @proposed
   Scenario: Nothing is released until a role holder has approved the release
     Given an answer to a due diligence request has been drafted
     When the Investor relations officer has not approved its release
@@ -43,14 +50,14 @@ Feature: Due diligence support
     And the decision on the raise or the transaction remains where it sits
 
   Scenario: A counterparty's due diligence request on Durion is answered through Strategy
-    Given Strategy has passed on a counterparty's due diligence request on Durion
+    Given a counterparty's due diligence request on Durion has been passed on through Strategy
     And the information asked for has been cleared for release under the disclosure policy
     When the Investor relations officer approves the release
     Then the answer goes back to Strategy
     And the answer holds only the information cleared for release
 
   Scenario: Financial diligence findings on a counterparty go back to Strategy once approved
-    Given Strategy has asked for support with diligence on a counterparty
+    Given support with diligence on a counterparty has been asked for from Strategy
     And the financial diligence findings on the counterparty have been drafted
     When the Investor relations officer approves the findings
     Then the findings go to Strategy only

@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/architecture-and-framework-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-engineer
 # capability: pt:capability/architecture-and-framework-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; mgmt:rag/organizational-operating-model; pt:catalog/invariant/consensus-not-voting; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3); ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
-# Roles are candidates from the Product Team, Technical Team and Management Team graphs. No times are stated because none is recorded.
+# Roles are from the Product Team, Technical Team and Management Team graphs (accepted, approval round 4a). No times are stated because none is recorded.
 # That an AI agent researches and drafts and does not record a choice by itself rests on the graph's candidate mode (AI-assisted) and its reason.
 # Not specified because undecided: where the decision is recorded; whether the team may build to a departure while its
 #          request is with Standards.
@@ -88,6 +91,7 @@ Feature: Architecture and framework selection
     Then the product is built to the standard
 
   # Graph mode reason: "AI researches options and drafts the record."
+  @proposed
   Scenario: An AI agent's draft is not the product's choice
     Given an AI agent has researched the options and drafted an architecture decision
     Then the draft is not recorded as the product's choice by the AI agent alone

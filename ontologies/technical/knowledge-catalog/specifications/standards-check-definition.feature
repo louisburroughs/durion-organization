@@ -1,13 +1,17 @@
 # id: tech:catalog/specification/standards-check-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/standards-proposer
 # capability: tech:capability/standards-check-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Technical standards; CI/CD practices & pipeline
 #          tooling; scope decisions; Decisions from review, "Who approves technical standards?"),
 #          ontologies/technical/domain-models/context-map.md ("standards checks"),
 #          ontologies/technical/domain-models/journey-map.md (Turning an approved standard into a documentation
-#          and permissions check), ontologies/technical/knowledge-graph/graph.yaml (description, mode, roles)
-# rules: none in a catalog (see "Rules it depends on" in the entry)
+#          and permissions check), ontologies/technical/knowledge-graph/graph.yaml (description, mode, roles),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-058)
+# rules: tech:catalog/policy/engineering-principles-architecture (EP-ARC-04, -14), tech:catalog/policy/engineering-principles-security (EP-SEC-02, -05, -11), tech:catalog/policy/engineering-principles-delivery (EP-OPS-01, -04), tech:catalog/policy/engineering-principles-user-experience (EP-UX-04)
 # Not covered, because undecided: whether Standards also confirms a definition; whether a check may be made
 # mandatory in team pipelines; how a shortfall found by a check reaches Standards; definitions for standards
 # that embed a security policy; revised and retired standards. See Open questions in
@@ -15,11 +19,12 @@
 Feature: Standards check definition
 
   Scenario: A confirmed check definition is available to pipeline tooling
-    Given Standards has approved a standard that a pipeline can test
+    Given a standard that a pipeline can test has been approved in Standards
     And the testable rules for it have been drafted with AI help
-    When the Standards proposer confirms that the rules mean what Standards approved
+    When the Standards proposer confirms that the rules mean what was approved in Standards
     Then the check definition is available to CI/CD practices & pipeline tooling to implement
 
+  @proposed
   Scenario: A drafted definition that is not confirmed goes nowhere
     Given testable rules for an approved standard have been drafted with AI help
     When the Standards proposer declines them, or has not confirmed them

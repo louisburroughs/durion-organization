@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/employment-agreements
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/employment-agreements
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Employment & separation;
 #          Decisions from review: employment termination, roles and base pay),
 #          mgmt:rag/organizational-operating-model (section 08 and TMLU section; evidence, working draft)
@@ -29,6 +32,7 @@ Feature: Employment agreements
     And only the Management Team can decide to terminate the employment
 
   # Rests on the operating model only (working draft): "The TMLU supplements employment agreements and company policies."
+  @proposed
   Scenario: The TMLU supplements the employment agreement and does not replace it
     Given an employee has an employment agreement with the corporation
     When the employee agrees a TMLU with the team

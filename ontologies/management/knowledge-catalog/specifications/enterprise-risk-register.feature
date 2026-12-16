@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/enterprise-risk-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/enterprise-risk-officer
 # capability: mgmt:capability/enterprise-risk-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being;
 #          Decisions from review on the customer data loss report and AI agents' risk),
 #          ontologies/management/domain-models/context-map.md (All domains to Risk & Compliance),
@@ -14,11 +17,15 @@
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029, tech-068),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054),
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-32, mgmt3-076),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, bss4-060)
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-040, bss4-060, mgmt4-041,
+#          mgmt4-048),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15, P-22),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-02)
 # rules: none in the catalog; the context-map pattern and the decisions above
-# Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
-# what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
-# to the portfolio review.
+# Not covered, because undecided: anything the taxonomy holds beyond its six categories, and where it is published;
+# what the review afterwards tests and what happens to an entry found wrong; what the register summary for the
+# portfolio review holds and how often.
 # See Open questions in capabilities/enterprise-risk-register.md.
 Feature: Enterprise risk register
 
@@ -39,6 +46,7 @@ Feature: Enterprise risk register
     And the report is kept as the domain or team gave it
     And the domain or team has not had to adopt the risk taxonomy
 
+  @proposed
   Scenario: What was recorded is reviewed afterwards by the Enterprise risk officer
     Given a reported risk has been recorded in the register
     When the Enterprise risk officer reviews the register
@@ -89,7 +97,7 @@ Feature: Enterprise risk register
     Then the report is recorded once for that team and cycle
     And the vendor risk and the financial risk are in that report
     And no separate vendor risk report or periodic financial risk report from the team is recorded
-    And Enterprise risk produces no per-vendor result
+    And no per-vendor result is produced in Enterprise risk
 
   Scenario: A Product Team's delivery risk and AI-agent risk join its periodic report, and an event keeps its own route
     Given a Product Team has a delivery risk and an AI-agent risk to report in the cycle
@@ -111,8 +119,8 @@ Feature: Enterprise risk register
     And no named health and safety or control-test evidence is recorded in the register
 
   Scenario: The risk of an accepted exception is entered in the register
-    Given Standards has accepted a team's exception to an approved standard
-    When Standards reports the risk of the exception to Enterprise risk
+    Given a team's exception to an approved standard has been accepted in Standards
+    When the risk of the exception is reported from Standards to Enterprise risk
     Then the risk is recorded in the enterprise risk taxonomy
     And the report is kept as Standards gave it
 

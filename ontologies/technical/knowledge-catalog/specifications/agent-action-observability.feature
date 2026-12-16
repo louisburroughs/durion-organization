@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/agent-action-observability
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/observability-tooling-engineer
 # capability: tech:capability/agent-action-observability
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 4 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; scope decisions
 #          "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review "Who approves technical
 #          standards?", "Who owns AI governance for product AI agents?", "How far do legal holds and the retention
@@ -19,10 +22,10 @@
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: what the trail holds; what the capability does for one agent in stage 5 and
 # whether Security monitoring takes the export (Business Support's decision); tooling built on
-# proposed requirements; a Product Team's need; personal data in the trail; the line with Monitoring tooling
-# provision; what the approval checks. See Open questions in capabilities/agent-action-observability.md.
+# proposed requirements; a Product Team's need; personal data in the trail; what the approval checks. See Open questions in capabilities/agent-action-observability.md.
 Feature: Agent action observability
 
+  @proposed
   Scenario: Agent observability tooling is offered only once the Observability tooling engineer has approved it
     Given agent observability tooling has been built with AI for observing a product AI agent's actions
     When the Observability tooling engineer approves the tooling
@@ -41,6 +44,7 @@ Feature: Agent action observability
     Then the tooling provides the export
     And whether and how Security monitoring takes agent activity is decided by Business Support
 
+  @proposed
   Scenario: Built tooling that is not approved, or is declined, is offered to no team
     Given agent observability tooling has been built
     When the Observability tooling engineer has not approved it, or declines it
@@ -60,6 +64,7 @@ Feature: Agent action observability
     And the Technical Team sets no retention period and disposes of no agent log
 
   # Business Support runtime policies, The Board, 14 December 2026 (C1 to C3; record ids only; fix 5).
+  @proposed
   Scenario: Agent logs are deleted by age, each class by its own period
     Given a Product Team runs an AI agent and keeps its logs with the offered tooling
     And Records management & retention has set the period of each log class: decision logs 13 months, allowed request text 30 days, security-incident logs their own period of at least 2 years
@@ -76,6 +81,7 @@ Feature: Agent action observability
     Then they are not deleted
     And they are deleted by age again only once the team records that the hold is lifted
 
+  @proposed
   Scenario: Each disposal of agent logs is recorded
     Given a disposal of agent logs has been approved and carried out
     When the disposal is recorded

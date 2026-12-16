@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/tmlu-negotiation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/tmlu-steward
 # capability: pt:capability/tmlu-negotiation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/policy/bonus-structure-within-corporate-rules
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/tmlu-negotiation);
 #          ontologies/product-team/domain-models/context-map.md (link "new members"; Business Support row
@@ -53,10 +55,11 @@ Feature: TMLU negotiation
     And the bonus structure is not changed by the negotiation
 
   # Steward survey, Management 8 (7 December 2026).
-  Scenario: A negotiated TMLU is agreed by the team's consensus with the member as a decider
+  Scenario: A negotiated TMLU is agreed by the team's consensus and by the member as a party
     Given a member and the team have negotiated the member's commitments, as a first TMLU or as a revision
     When the negotiated TMLU is put to the team
-    Then it becomes the member's TMLU only when the team reaches consensus on it, with the member deciding with the others
+    Then it becomes the member's TMLU only when the team reaches consensus on it and the member agrees to it as a party
+    And the member does not count when the team consents on its side
     And it is recorded only after that agreement
 
   # Steward survey, Management 8 (7 December 2026).

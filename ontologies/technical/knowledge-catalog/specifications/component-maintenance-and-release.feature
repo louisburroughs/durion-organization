@@ -1,17 +1,23 @@
 # id: tech:catalog/specification/component-maintenance-and-release
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/component-maintainer
 # capability: tech:capability/component-maintenance-and-release
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose,
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision
 #          "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing
 #          integration"),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10;
+#          AI & Agent Engineering 1 and 8),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16; Q-122)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
-#        tech:catalog/policy/one-standard-billing-service-for-every-product
-# Sources also: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
+#        tech:catalog/policy/one-standard-billing-service-for-every-product,
+#        tech:catalog/policy/engineering-principles-architecture (EP-ARC-08),
+#        tech:catalog/policy/engineering-principles-security (EP-SEC-03, EP-SEC-12)
 # Not covered, because undecided: what is checked before a release is approved; what a version means and how long an earlier
 # release stays available; how adopting teams are told of a release and whether a team must ever take one;
 # planned retirement. See Open questions in

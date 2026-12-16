@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corporate-capital-spending-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-budget-steward
 # capability: mgmt:capability/corporate-capital-spending-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, relations and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Team budget & profit-share allocation; Capital planning;
 #          Decisions from review: "Who plans the corporation's own capital spending?" and "Where does approval of the
@@ -9,10 +12,11 @@
 #          ontologies/management/domain-models/context-map.md (Board of directors & advisors and Team budget & profit-share allocation),
 #          ontologies/management/domain-models/journey-map.md (corporate-purchase stage 1; mgmt-corporate-capital-spending stages 1 to 5),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39, mgmt3-079: the line)
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-39, mgmt3-079: the line),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-044)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Not covered, because undecided: whether the annual operating budget the 5% is taken of includes capital spending; what makes an item capital rather than operating spending; an item that does not fit the budget or the cash
+# Not covered, because undecided: what makes an item capital rather than operating spending; an item that does not fit the budget or the cash
 # forecast; what the team may do when the board does not approve. See Open questions in
 # capabilities/corporate-capital-spending-planning.md.
 # The last scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
@@ -69,6 +73,7 @@ Feature: Corporate capital spending planning
     Then it is not planned in the Management Team's own budget
     And it is taken to Capital planning
 
+  @proposed
   Scenario: An AI agent prepares the case and does not decide
     Given an AI agent has prepared the case and compared the options for a capital item
     When the case is put to the team

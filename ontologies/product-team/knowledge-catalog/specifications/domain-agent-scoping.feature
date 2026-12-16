@@ -1,12 +1,14 @@
 # id: pt:catalog/specification/domain-agent-scoping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/domain-agent-scoping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing roles);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
 #          stage 21); guidelines/product-ontology/07-domain-agents.md and 08-how-to-build.md, step 9 (Proposed);
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
-# rules: pt:catalog/policy/domain-agents-propose-stewards-decide
+# rules: pt:catalog/policy/domain-agents-propose-stewards-decide, pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
 # Decided 7 December 2026 (Product Ontology 9): the approved AI agent standards cover the product's production agent;
 # the agents that draft the ontology follow guide 7.
 # Not covered, because undecided: whether an agent may conduct practitioner interviews; who the steward is per

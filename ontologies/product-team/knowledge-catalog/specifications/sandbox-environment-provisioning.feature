@@ -1,18 +1,26 @@
 # id: pt:catalog/specification/sandbox-environment-provisioning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/site-reliability-engineer
 # capability: pt:capability/sandbox-environment-provisioning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (SRE), ontologies/product-team/domain-models/context-map.md
 #          (SRE | Product engineering | fixes, sandbox environments), ontologies/product-team/domain-models/journey-map.md
 #          (Providing a development sandbox), ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason),
 #          ontologies/technical/domain-models/domain-map.md (Decisions from review, "Lab environments"),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-034, tech3-034),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-059, bss5-041),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (R-06, P-14),
+#          ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-21)
 # rules: pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
 # Not covered, because undecided: what counts as masked data; retiring sandboxes nobody asks to remove,
-# and their cost; use of a team's sandbox from outside the team; what the template and limits hold.
+# and their cost; use of a team's sandbox from outside the team other than a hosted Technical Team validation run (pt3-034); what the template and limits hold.
 # See Open questions in capabilities/sandbox-environment-provisioning.md.
 Feature: Sandbox environment provisioning
 
+  @proposed
   Scenario: A member who needs a non-production environment is given a sandbox from the template
     Given a member needs a non-production environment to develop or test the product
     And the request is within the sandbox limits
@@ -20,6 +28,7 @@ Feature: Sandbox environment provisioning
     Then a sandbox is created from the sandbox template
     And it is available to the member for development and testing
 
+  @proposed
   Scenario: A request outside the sandbox limits is not met
     Given a member asks for a sandbox
     And the request is outside the sandbox limits

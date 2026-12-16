@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/market-intelligence-gathering
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/market-intelligence-gathering
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Strategy),
 #          ontologies/management/domain-models/context-map.md (External parties: Industry analysts &
 #          associations, Large clients & key accounts; the disclosure gate)
@@ -25,6 +28,7 @@ Feature: Market intelligence gathering
     And the choice of themes and goals remains the Management Team's
     And nothing gathered is passed on as the corporate themes and goals
 
+  @proposed
   Scenario: Strategic account input is gathered by a person
     Given a key account has something to say that bears on strategy
     When the strategic account input is gathered

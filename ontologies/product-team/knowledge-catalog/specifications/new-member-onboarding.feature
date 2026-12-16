@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/new-member-onboarding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/new-member-onboarding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records, pt:catalog/policy/team-selects-its-own-members
 # sources: ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 9);
 #          ontologies/product-team/domain-models/journey-map.md (Integrating a new or successor member, stages 2 and 4);

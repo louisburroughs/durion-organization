@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/decision-conflict-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-consensus-facilitator
 # capability: mgmt:capability/decision-conflict-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, relations and candidate mode),
 #          ontologies/management/domain-models/domain-map.md (Governance; Consensus decisions & escalation; Decisions from
 #          review: "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?"; 5 December 2026),
@@ -77,6 +80,7 @@ Feature: Decision conflict handling
     When the team takes the matter to its consensus decision
     Then no member's part in the decision is changed
 
+  @proposed
   Scenario: A person declares and raises a stake
     Given a member may have a personal stake in a matter
     When the stake is raised or declared

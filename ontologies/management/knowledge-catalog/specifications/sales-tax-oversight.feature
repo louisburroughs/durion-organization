@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/sales-tax-oversight
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/sales-tax-oversight
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Tax & statutory filings; Revenue collection &
 #          billing operations; Accounting & financial reporting; Decisions from review, billing service
 #          separate from the finance system),
@@ -16,6 +19,7 @@
 # See Open questions in capabilities/sales-tax-oversight.md.
 Feature: Sales tax oversight
 
+  @proposed
   Scenario: Sales tax handled by the billing provider that agrees with the books is recorded as checked
     Given the billing provider's sales tax figures have been supplied from Revenue collection & billing operations
     And the financial records have been supplied from Accounting & financial reporting
@@ -51,6 +55,6 @@ Feature: Sales tax oversight
 
   Scenario: Tax & statutory filings decides each difference before anything is corrected
     Given a difference has been flagged
-    When Tax & statutory filings has decided the difference
+    When the difference has been decided in Tax & statutory filings
     Then the books or the billing service configuration are corrected as decided
     And nothing is corrected before the decision

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/marketing-effectiveness-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/marketing-effectiveness-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/context-map.md (Business analytics to Marketing, insights),
 #          ontologies/product-team/domain-models/domain-map.md (What the team decides),
@@ -28,9 +30,9 @@ Feature: Marketing effectiveness analysis
     When marketing effectiveness is to be measured
     Then no insights are recorded as measured against agreed measures
 
-  Scenario: Marketing reviews the insights when it acts on them
+  Scenario: The insights are reviewed when they are acted on in Marketing
     Given marketing effectiveness insights have been recorded with no person present
-    When Marketing acts on them
+    When they are acted on in Marketing
     Then the Product marketer reviews them
     And the insights did not wait for the review
 

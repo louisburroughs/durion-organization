@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/product-purchasing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-purchasing-coordinator
 # capability: pt:capability/product-purchasing
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
-# Roles are candidates from the graph. No amount or limit value is stated because none is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3); ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-15); ontologies/product-team/domain-models/decisions-steward-survey.md (pt4-052)
+# Roles are from the graph, accepted in approval round 4a. No amount or limit value is stated because none is recorded.
 # Decided 7 December 2026 (steward survey, Finance 7, 11 and 13): nothing commits spend until the agreed budget holds it;
 #          one check of each limit against the service catalog, above it the Management Team decides; shared vendors first.
 # Decided 9 December 2026 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, pt-084 and pt-085):
@@ -12,13 +15,14 @@
 #          the adoption is read from the product's shipped-component record; this capability sends no adoption output.
 #          Work row pt2-026 (register-product-team.md): the approved order under a shared contract is passed to Procurement.
 # Not specified because undecided: whether an order needs the team's consensus; which buys may be placed without a
-#          person; whether a contract must be signed before an order; which Management Team subdomain decides an
-#          above-limit purchase.
+#          person; whether a contract must be signed before an order.
+# Decided 10 December 2026 (C-15): Governance decides an above-limit purchase in mgmt:capability/above-limit-purchase-decision.
 Feature: Product purchasing
   Selecting and ordering goods and outside services for the product within the
   team's buying limits and budget.
 
   # Journey: bss:journey/recruiting-partner-engagement, stage 6; graph mode (candidate)
+  @proposed
   Scenario: An order within the limit and the budget is placed once it is approved
     Given the Product Team needs a good or an outside service for its product
     And the purchase is within the published outside-buying limit
@@ -28,12 +32,14 @@ Feature: Product purchasing
     And the order is recorded for submission for payment
 
   # Graph mode reason: "spending commits the team" (candidate)
+  @proposed
   Scenario: A drafted order commits nothing until it is approved
     Given an order has been drafted for the Product Team
     And the Team purchasing coordinator has not approved it
     Then no order is placed with the supplier
     And the team is committed to no spend
 
+  @proposed
   Scenario: An order the Team purchasing coordinator declines does not stand
     Given an order has been drafted for the Product Team
     When the Team purchasing coordinator declines it

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/profit-participation-rule-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/profit-participation-rule-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting; Decisions
 #          from review: who owns the profit participation rules; profit sharing, team and corporate;
 #          Product Team members and corporate profits; the board's approval of the Management Team's rules),
@@ -9,12 +12,16 @@
 #          financial reporting), ontologies/management/domain-models/journey-map.md (Moving an employee
 #          between teams, stage 3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-42, R-23),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C-04, P-12, P-37),
+#          ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-03, P-04)
 # rules: mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support, mgmt:catalog/policy/profit-sharing-follows-team-membership
 # Not covered, because undecided: the wording of the time-split rule for the year of a move (only that
 # it splits by time is decided); who approves the rules for the Product, Business Support and Technical
-# Team shares; how the Management Team's share is set; what the rules contain (distributable profit,
-# losses, reserves); which capability confirms calculated allocations. See Open questions in
+# Team shares; the reserve's percentage and the Management Team's percentage (set at the first operating
+# budget and after the first audited yearly accounts). See Open questions in
 # capabilities/profit-participation-rule-setting.md.
 Feature: Profit participation rule-setting
 
@@ -57,6 +64,7 @@ Feature: Profit participation rule-setting
     Then Accounting & financial reporting has confirmed them against the books
     And a team's dispute on the rules comes to Accounting & financial reporting after Product economics & profit participation has heard it
 
+  @proposed
   Scenario: A modelled effect is not a rule
     Given the effects of a proposed rule have been modelled
     When no person holding the accountable role has set the rule

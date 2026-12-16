@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/billing-integration-operation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/billing-integration-operation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20); ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
-# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20); ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5); ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-058); ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-19, The Board, 11 December 2026)
+# Roles are from the Product Team graph (accepted, approval round 4a). No amounts, periods or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate secondary mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: the split between the team's and central billing's configuration; which facts about
 #          a customer's means of payment pass through the integration; whether taking in a new release unchanged is a
@@ -64,6 +67,7 @@ Feature: Billing integration operation
     And at most the provider's reference token, the last four digits and the card type are held, only where a report needs them
 
   # Graph mode reason: changes touch customers' money, so a role approves each one.
+  @proposed
   Scenario: A change to the integration takes effect only once the Delivery engineer has approved it
     Given a change to the embedded billing integration has been drafted
     And the Delivery engineer has not approved it

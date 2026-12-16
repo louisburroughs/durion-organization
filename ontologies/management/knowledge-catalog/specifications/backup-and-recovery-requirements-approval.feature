@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/backup-and-recovery-requirements-approval
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/standards-steward
 # capability: mgmt:capability/backup-and-recovery-requirements-approval
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, business continuity),
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard: trigger and outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, candidate mode and roles),

@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/financial-fraud-investigation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/financial-fraud-investigation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting;
 #          Decisions from review, "Who owns employee expenses, company cards and financial fraud?"),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/suspected-financial-fraud;
@@ -23,7 +26,7 @@ Feature: Financial fraud investigation
     When it is taken up
     Then it is not investigated in Accounting & financial reporting
     And it passes to Compliance by named hand-over
-    And Compliance has it investigated by an outside investigator
+    And the Compliance officer instructs an outside investigator
 
   Scenario: Findings reach Compliance without names
     Given an investigation has established its findings
@@ -31,6 +34,7 @@ Feature: Financial fraud investigation
     When they are reported to Compliance
     Then no person is named in them
 
+  @proposed
   Scenario: Suspected fraud is investigated with a person leading and AI analysing the transactions
     Given a fraud control has raised a fraud alert, or someone has reported suspected financial fraud
     When the suspicion is taken up for investigation in Accounting & financial reporting
@@ -54,7 +58,7 @@ Feature: Financial fraud investigation
     Given an investigation's findings concern the conduct of an employee
     When the findings are reported
     Then no outcome about the employee is decided in the investigation
-    And the findings go to Employment & separation, which decides any conduct outcome
+    And the findings go to Employment & separation, where any conduct outcome is decided
 
   Scenario: Enterprise risk receives only the loss and the risk entry
     Given an investigation has established its findings

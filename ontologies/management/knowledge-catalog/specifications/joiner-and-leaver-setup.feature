@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/joiner-and-leaver-setup
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/workplace-technology-administrator
 # capability: mgmt:capability/joiner-and-leaver-setup
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations; Workplace technology & support),
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8;
 #          Equipping a new joiner, trigger and outcome),
@@ -48,7 +50,7 @@ Feature: Joiner and leaver setup
     Given the joiner setup has started for a new employee
     When the company software is set up
     Then the standard software bundle is installed without an approval for this joiner
-    And only access to the payroll, finance or billing system waits for an approval, granted in Identity & access management
+    And only access to the payroll, finance or billing system waits for an approval by the owning function's role, and is then checked and granted in Identity & access management
 
   Scenario: A missing licence starts a corporate purchase and set-up waits
     Given a licence the standard bundle needs is missing for a new employee
@@ -107,4 +109,5 @@ Feature: Joiner and leaver setup
   Scenario: Access nobody else holds is taken into custody
     Given a departing Management Team member's handover names access that nobody else holds
     When the handover reaches Workplace technology & support
-    Then that access is taken into break-glass custody before it is revoked
+    Then that access is taken into break-glass custody
+    And its revocation at the departure is not delayed

@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/member-resignation-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-membership-steward
 # capability: mgmt:capability/member-resignation-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations),
 #          ontologies/management/domain-models/domain-map.md (Team Management, Membership & hiring; Decisions from review,
 #          "Where is a team member's resignation handled?"),
@@ -58,5 +60,5 @@ Feature: Member resignation intake
   Scenario: A founder role's resignation also goes to the board through Governance
     Given the Management Team member who resigns holds the CEO or the CTO founder role
     When the resignation has been received in the team and passed on
-    Then Governance takes the resignation to the board, which sets the C-level roles
+    Then the resignation is taken to the board in Governance, and the board sets the C-level roles
     And the intake in the team does not take it to the board itself

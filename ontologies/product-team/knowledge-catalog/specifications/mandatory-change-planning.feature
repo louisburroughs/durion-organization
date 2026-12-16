@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/mandatory-change-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/work-coordinator
 # capability: pt:capability/mandatory-change-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate),
 #          ontologies/product-team/domain-models/context-map.md (Project management row on mandatory cross-team changes),
 #          ontologies/product-team/domain-models/journey-map.md (Fitting a mandatory change into the team's work),
@@ -14,12 +17,14 @@
 # See Open questions in capabilities/mandatory-change-planning.md.
 Feature: Mandatory change planning
 
+  @proposed
   Scenario: A declared mandatory change is planned into the team's work
     Given Shared services management has published a change declared mandatory with its fixed date
     When a plan that fits the change against the team's other commitments is drafted
     And the members approve the plan
     Then the change is part of the team's planned work toward the fixed date
 
+  @proposed
   Scenario: A drafted plan is not the team's plan
     Given a plan for a declared mandatory change has been drafted with AI help
     When the members have not approved it

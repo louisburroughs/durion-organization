@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/payroll-tax-withholding
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/payroll-and-benefits-administrator
 # capability: mgmt:capability/payroll-tax-withholding
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/context-map.md (Compliance to Payroll & benefits),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, "How are roles and
 #          base pay set?", "Who owns time worked, leave and the record of where people work?"),

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/recommended-component-watch
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sourcing-analyst
 # capability: tech:capability/recommended-component-watch
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (scope decision "Production operations"; Decisions
 #          from review, "Who records the third-party and open-source components products ship?" and "Does the
@@ -17,6 +20,7 @@
 # See Open questions in capabilities/recommended-component-watch.md.
 Feature: Recommended component watch
 
+  @proposed
   Scenario: An outside change to a recommended component is recorded and triggers Build-or-buy evaluation
     Given the recommendation and adoption register shows a component the Technical Team has recommended
     When a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affecting that component is detected

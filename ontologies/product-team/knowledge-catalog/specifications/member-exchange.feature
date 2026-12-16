@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/member-exchange
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/member-exchange
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-arranges-member-exchanges, pt:catalog/invariant/consensus-not-voting,
 #        mgmt:catalog/invariant/only-management-ends-employment
 # sources: ontologies/product-team/domain-models/domain-map.md (Management domain, "Membership & hiring"; "What the team
@@ -11,8 +13,9 @@
 #          "new members")
 # Not specified because undecided: the procedure for exchanges between teams and how the other team's agreement is
 #          recorded (gap on stage 1 of pt:journey/member-exchange; Product Team domain map, open question 3); which
-#          teams an exchange may be made with; whether the order set on 5 December 2026 for a failed hiring consensus
-#          holds for an exchange; whether an exchange changes profit-share eligibility; whether a move decided by the
+#          teams an exchange may be made with; whether an exchange is a hiring decision, on which the
+#          Management Team's decision would be input (the route for a failed consensus, facilitation and then the
+#          Management Team, is set for every matter: E-0 to E-3, K-01, K-03); whether an exchange changes profit-share eligibility; whether a move decided by the
 #          Management Team in a product transfer is an exchange.
 # Decided 7 December 2026 (ontologies/management/domain-models/decisions-steward-survey.md, Human Resources 10): the
 #          member must agree and may withdraw before the move takes effect; every agreed move is reported to Advancement

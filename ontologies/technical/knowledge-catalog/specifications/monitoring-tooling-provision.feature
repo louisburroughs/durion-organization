@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/monitoring-tooling-provision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/observability-tooling-engineer
 # capability: tech:capability/monitoring-tooling-provision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose
 #          "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations";
 #          Decisions from review "Who approves technical standards?", "How far do legal holds and the retention
@@ -13,8 +16,7 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: the line with Observability pattern adoption; the line with Agent action
-# observability and what is fitted for an agent's trail; a team's monitoring need; what the approval checks;
+# Not covered, because undecided: what is fitted for an agent's trail beyond offering an approved version; a team's monitoring need; what the approval checks;
 # personal data in what the tooling captures; retiring tooling. See Open questions in
 # capabilities/monitoring-tooling-provision.md.
 # Guarantee 10 (a security-relevant finding goes once to Security operations & incident response) has a scenario
@@ -22,11 +24,13 @@
 # policy content, accepted by The Board on 10 December 2026 and still draft.
 Feature: Monitoring tooling provision
 
+  @proposed
   Scenario: A version of the monitoring tooling is offered only once the Observability tooling engineer has approved it
     Given a version of the monitoring tooling has been built with AI
     When the Observability tooling engineer approves the version
     Then the version is offered to every Product Team's SRE
 
+  @proposed
   Scenario: A built version that is not approved, or is declined, is offered to no team
     Given a version of the monitoring tooling has been built
     When the Observability tooling engineer has not approved it, or declines it

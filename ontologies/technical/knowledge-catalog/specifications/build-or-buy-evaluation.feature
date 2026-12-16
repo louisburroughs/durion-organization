@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/build-or-buy-evaluation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/sourcing-analyst
 # capability: tech:capability/build-or-buy-evaluation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Component sourcing (build or buy); purpose,
 #          "Demonstrate, don't police"),
 #          ontologies/technical/domain-models/context-map.md (Component sourcing to Reusable frameworks &
@@ -12,9 +15,12 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15;
 #          Procurement Advisory 4),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044, mgmt-055)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044, mgmt-055),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-073),
+#          ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-032)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement,
-#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
+#        tech:catalog/policy/one-standard-billing-service-for-every-product
 # Not covered, because undecided: whether the outcome is a decision or a recommendation that needs agreement
 # elsewhere when money is spent; what the options are weighed against.
 # See Open questions in capabilities/build-or-buy-evaluation.md.
@@ -27,6 +33,7 @@ Feature: Build-or-buy evaluation
     Then the build-or-buy outcome is recorded in Component sourcing with the options compared
     And the outcome is known in Reusable frameworks & components, where the sourced or built component is to go
 
+  @proposed
   Scenario: A comparison of options is not an outcome until the Sourcing analyst has decided
     Given a comparison of the options has been prepared with AI
     When the Sourcing analyst has not decided
@@ -60,16 +67,16 @@ Feature: Build-or-buy evaluation
     And the watch itself changes no recommendation
 
   Scenario: A returned recommendation is confirmed again or replaced here
-    Given Procurement has returned the recommended vendor for a component every product depends on because it failed the supplier risk assessment, the exit plan or the vendor security and privacy check
+    Given the recommended vendor for a component every product depends on has been returned from Procurement because it failed the supplier risk assessment, the exit plan or the vendor security and privacy check
     And the recommendation stands as "returned: checks failed"
     When the Sourcing analyst confirms the same vendor once the failure is remedied, or approves a changed recommendation
     Then the outcome goes back to Procurement on the existing selection row
     And the vendor checks start again
-    And Procurement's suggestion of another vendor is only a candidate for evaluation, which the Sourcing analyst decides whether to take up
+    And another vendor suggested in Procurement is only a candidate for evaluation, which the Sourcing analyst decides whether to take up
 
   Scenario: A vendor returned because terms were not agreed is handled the same way
     Given the recommended vendor passed the vendor checks but will not sign on acceptable terms
-    And Procurement has recorded "returned: terms not agreed" and the recommendation stands as "returned"
+    And "returned: terms not agreed" has been recorded in Procurement and the recommendation stands as "returned"
     When the Sourcing analyst confirms the same vendor or approves a changed recommendation
     Then the outcome goes back to Procurement on the existing selection row
 

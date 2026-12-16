@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/team-rebuild-cooperation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/team-rebuild-cooperation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/policy/team-selects-its-own-members, pt:catalog/policy/team-keeps-its-own-tmlu-records
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: "Who forms the first members of a
 #          new Product Team, or rebuilds a team that has lost most of its people?" Product portfolio management);
@@ -32,8 +34,8 @@ Feature: Team rebuild cooperation
     When the Portfolio steward consults the remaining members on a person to join
     And a remaining member objects with reasons
     Then the objection and its reasons are passed to Product portfolio management
-    And Product portfolio management answers the objection on record
-    And Product portfolio management decides who joins
+    And the Portfolio steward answers the objection on record
+    And who joins is decided in Product portfolio management
 
   Scenario: The first members of a new team are formed in Product portfolio management
     Given a new Product Team whose first members are being formed

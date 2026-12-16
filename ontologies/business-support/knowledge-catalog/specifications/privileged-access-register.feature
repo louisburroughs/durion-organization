@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/privileged-access-register
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/access-administrator
 # capability: bss:capability/privileged-access-register
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions
 #          from review, emergency access),
 #          ontologies/business-support/domain-models/journey-map.md (Granting, changing and removing a
@@ -15,8 +17,7 @@
 # stages 4 and 6) only. Services and AI agents, the access review and the security risk assessment are
 # not covered.
 # Not covered, because undecided: what counts as administrative access, a critical system or a shared
-# secret; how access the register cannot see is declared; the rows that carry a flag to the holding
-# team. See Open questions in capabilities/privileged-access-register.md.
+# secret; how access the register cannot see is declared. See Open questions in capabilities/privileged-access-register.md.
 Feature: Privileged access register
 
   Scenario: Administrative access a person holds is shown in the register

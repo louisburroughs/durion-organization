@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/shared-model-fault-notification
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/shared-model-fault-notification
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
 #          "Who governs shared semantic models?"),
 #          ontologies/technical/domain-models/context-map.md (Product Teams, "shared model registry; originating team
@@ -21,6 +24,7 @@
 # capabilities/shared-model-fault-notification.md.
 Feature: Shared model notification
 
+  @proposed
   Scenario: Every recorded adopting team is warned of a faulty or withdrawn model
     Given the governing team of a registered model has found it faulty or has withdrawn it, and has raised it
     And the model adoption record shows the teams that have adopted the model
@@ -47,6 +51,7 @@ Feature: Shared model notification
     Then the model is not changed by the registry
     And the governing team still governs the model
 
+  @proposed
   Scenario: A model no team is recorded as having adopted
     Given the governing team has raised a fault in a registered model
     And the model adoption record shows no team as having adopted the model

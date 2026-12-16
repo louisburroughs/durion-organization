@@ -1,13 +1,15 @@
 # id: bss:catalog/specification/escalation-process-history
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/consensus-facilitator
 # capability: bss:capability/escalation-process-history
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 4. What is told, and when,
 # follows the steward survey, Coaching & Advice 1 and 2. No scenario covers how Business Support
 # learns of a team's own steps (direct discussion, renegotiation), how an engagement is tied to
-# an issue, what the Management Team does with the history, or the Management Team's own
-# deadlock: all are open questions in the capability entry.
+# an issue, or what the Management Team does with the history: both are open questions in the
+# capability entry. The Management Team's own deadlock is settled (bss4-042) and not yet a scenario.
 # The fact of a suitability check follows OUTCOME.md (conflict 3, answer A), and the steps
 # required follow conflict 4: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md.
 Feature: Escalation process history

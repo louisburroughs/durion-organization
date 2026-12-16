@@ -1,7 +1,9 @@
 # id: bss:catalog/specification/pricing-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/pricing-and-budget-advisor
 # capability: bss:capability/pricing-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decisions; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
@@ -9,11 +11,14 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7),
-#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-027)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-089),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-027, bss3-029, bss3-032, P-31, R-31),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-03, bss4-048, pt4-050, pt4-051)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
-#        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
-# Written for bss:journey/new-product-economics, stage 1. Roles named here are candidates from the knowledge graph.
-# Scenarios cover only what recorded sources settle. No scenario is written for a pricing limit with no value;
+#        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team,
+#        pt:catalog/invariant/consensus-not-voting
+# Written for bss:journey/new-product-economics, stage 1. Roles named here are accepted roles (approval round 4a).
+# Scenarios cover only what recorded sources settle. No scenario is written for a pricing limit not yet published in the service catalog (values set, P-31 and P-03; no dollar amount for the cap);
 # see the capability entry's open questions.
 Feature: Pricing advice
   Advises a team on pricing options within the published pricing limits.

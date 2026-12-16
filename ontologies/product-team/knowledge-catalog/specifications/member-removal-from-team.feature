@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/member-removal-from-team
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/membership-coordinator
 # capability: pt:capability/member-removal-from-team
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Membership & hiring; "What the team decides,
 #          and what is reserved"), ontologies/product-team/domain-models/journey-map.md (member-removal),
 #          ontologies/management/domain-models/journey-map.md (termination, stage 1),
@@ -12,8 +14,12 @@
 # a TMLU review or direct renegotiation is a condition before a removal is decided; Business Support's coaching is
 # never a condition; the removal is raised and recorded first, then reviewed; a member with no TMLU skips the review
 # with a recorded reason; an open review closes as overtaken; no AI agent prepares the comparison.
-# Not covered, because undecided: whether the member concerned takes part in the consensus; what a removal leads to (termination or redeployment) and what passes to
-# Employment & separation; a removal the team cannot agree on; the removed member's TMLU record.
+# Decided: the member concerned declares the stake, stands aside and is heard first (open register pt-099); a removal
+# the team cannot agree on goes to facilitation, then the Management Team, whose decision binds (K-03); the original
+# TMLU record stays with the team and goes to Governance only when a termination case starts (open register
+# confirmation 2).
+# Not covered, because undecided: what a removal leads to (termination or redeployment) and what passes to
+# Employment & separation; the rest of the removed member's TMLU record (see the entry, Open questions 6).
 # See capabilities/member-removal-from-team.md.
 Feature: Member removal from team
 
@@ -43,7 +49,7 @@ Feature: Member removal from team
   Scenario: The removed member's responsibilities are passed on to be reallocated
     Given the team has removed the member by consensus
     When the removal is recorded
-    Then Responsibilities & TMLUs learns that the person is no longer a member
+    Then the TMLU steward is told that the person is no longer a member
     And the responsibilities the person held are to be reallocated among the members
 
   # Steward survey, Management 12 (7 December 2026).

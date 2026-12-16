@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/user-experience-design
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-designer
 # capability: pt:capability/user-experience-design
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review,
 #          "Who covers design and user experience?"), ontologies/product-team/domain-models/context-map.md
 #          (Product design & UX | Product engineering | designs), ontologies/product-team/knowledge-graph/graph.yaml
@@ -19,6 +22,7 @@ Feature: User experience design
     When the Product designer records the design as the one to build
     Then the design is available to Product engineering to build
 
+  @proposed
   Scenario: A drafted design is not built until the Product designer records it
     Given a design has been drafted with the help of AI
     And the Product designer has not recorded it
@@ -37,6 +41,7 @@ Feature: User experience design
     Then the design is not recorded as one to build
     And the behaviour is taken to catalog change first
 
+  @proposed
   Scenario: The Product engineer's feasibility input is kept with the draft
     Given the Product designer has drafted a design
     When the Product engineer gives feasibility input on it before it is built

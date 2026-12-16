@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/business-data-ownership-assignment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/data-steward
 # capability: bss:capability/business-data-ownership-assignment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data governance & stewardship;
 #          Decisions from review on customer data lost without a security breach),
 #          ontologies/business-support/domain-models/journey-map.md (Recovering from customer data loss
@@ -22,6 +25,7 @@ Feature: Business data ownership assignment
     When the people concerned agree the owner's accountability for the asset
     Then the Data steward records the owner and the steward for the asset
 
+  @proposed
   Scenario: A suggestion that is not agreed names nobody
     Given an owner has been suggested for a business data asset
     When the people concerned do not agree the owner's accountability

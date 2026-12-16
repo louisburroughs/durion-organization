@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/tax-return-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/tax-return-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Tax & statutory filings; Capital planning;
 #          Decisions from review, degree of automation),
 #          ontologies/management/domain-models/context-map.md (Accounting & financial reporting to Tax & statutory
@@ -9,22 +12,25 @@
 #          ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings,
 #          description "from the closed books", stages 3 to 5; Producing the annual financial statements and their
 #          audit, stage 5),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and provider)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and provider),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
-# Not covered, because undecided: which returns are due, to which authorities and by when; whether an outside
-# tax firm is used and how it is engaged; who signs; a late, rejected or questioned return; a filed return
+# Not covered, because undecided: which returns are due, to which authorities and by when; how the outside
+# tax firm is engaged (one firm is used: Finance & Investor Relations 11); who signs; a late, rejected or questioned return; a filed return
 # found to be wrong; what is passed on for payment or a refund; whether a return waits for the audit and the
 # board stage. See Open questions in capabilities/tax-return-preparation.md.
 Feature: Tax return preparation
 
+  @proposed
   Scenario: A tax return is filed once the Financial controller has approved it
     Given a tax return has fallen due
     And the outside tax firm has prepared the return from the books on the Financial controller's instruction
     And the Financial controller has reviewed and approved the return
     When the return is filed
     Then the tax authority has the return
-    And Tax & statutory filings keeps a record that the return was filed
+    And a record that the return was filed is kept in Tax & statutory filings
 
+  @proposed
   Scenario: A prepared return is not filed until it is approved
     Given the outside tax firm has prepared a tax return
     And the Financial controller has not approved it

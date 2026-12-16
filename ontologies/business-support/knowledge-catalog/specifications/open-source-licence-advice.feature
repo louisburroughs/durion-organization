@@ -1,14 +1,18 @@
 # id: bss:catalog/specification/open-source-licence-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/ip-recorder
 # capability: bss:capability/open-source-licence-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/domain-models/domain-map.md (Decisions from review, legal advice by a
 #          third-party expert service), ontologies/business-support/domain-models/context-map.md (design
 #          principles), ontologies/product-team/domain-models/domain-map.md (Decisions from review, who records
 #          the components the product ships), ontologies/product-team/domain-models/journey-map.md,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-047),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-084),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: whether advice reaches the team before or after the IP recorder has seen it
 # (the limits for a routine clearance are not recorded); a clearance that is not routine; advice found wrong
 # at review; the outside service cannot deliver; changed licence terms after advice; a team that disagrees;

@@ -1,11 +1,14 @@
 # id: pt:catalog/specification/contract-definition
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/contract-and-tool-curator
 # capability: pt:capability/contract-definition
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/context-map.md ("rules to enforce"; "contracts, MCP catalog");
 #          guidelines/product-ontology/05-contracts-and-tools.md (Backend contracts, Established)
-# rules: pt:catalog/policy/catalog-updated-before-behavior-changes
+# rules: pt:catalog/policy/catalog-updated-before-behavior-changes; tech:catalog/policy/engineering-principles-delivery (EP-OPS-01, EP-OPS-02, EP-OPS-03)
 # Decided (Product Development 3): the Technical Team's template is an optional input and binds only once approved
 # as a standard; no scenario is added for it here (confirmations of 10 December 2026, point 16).
 # Not covered, because undecided: what follows an incompatible
@@ -23,7 +26,7 @@ Feature: Contract definition
     Given a contract has been drafted
     When the Contract and tool curator has not approved it
     Then the contract does not stand
-    And Product engineering does not build to it
+    And no code is built to it in Product engineering
 
   Scenario: A rule not yet approved in the catalog is not made enforceable
     Given a rule is still a proposal or a draft
@@ -36,6 +39,7 @@ Feature: Contract definition
     When the contract is maintained
     Then the contract is updated after the catalog, never before it
 
+  @proposed
   Scenario: A cross-domain contract is written only for a link the context maps carry
     Given something is to pass from one domain to another
     And no context-map link carries it

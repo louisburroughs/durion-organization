@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/complaint-investigation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employee-relations-investigator
 # capability: mgmt:capability/complaint-investigation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
 #          from review: employee relations; investigating a complaint about a Management Team member; nobody
@@ -13,7 +16,7 @@
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
 # "C-level executive" means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049).
-# Not covered, because undecided: how Procurement engages the outside investigator; how findings reach the
+# Not covered, because undecided: how findings reach the
 # C-level executives; how employment rules reach the investigation from Compliance; a payroll administrator's
 # own work in question; what the people concerned are told; what an investigation must contain and how long
 # it takes. See Open questions in capabilities/complaint-investigation.md.
@@ -27,7 +30,7 @@ Feature: Complaint investigation
 
   Scenario: A complaint about a Management Team member below C-level is investigated in Employment & separation
     Given a complaint about a Management Team member below C-level has been received in Governance
-    And Governance has passed it on for investigation
+    And it has been passed on from Governance for investigation
     When the complaint is investigated
     Then it is investigated in Employment & separation
     And the investigation findings, including whether the complaint is upheld, are recorded there
@@ -62,6 +65,7 @@ Feature: Complaint investigation
     Then it is measured against the code of conduct in force that Governance sets
     And no other text is used as if it were the code
 
+  @proposed
   Scenario: A person makes the findings, with AI help only in organising evidence and drafting the record
     Given a complaint is being investigated
     When the findings are recorded

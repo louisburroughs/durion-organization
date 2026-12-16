@@ -1,17 +1,20 @@
 # id: bss:catalog/specification/vendor-security-requirements-guidance
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/vendor-security-liaison
 # capability: bss:capability/vendor-security-requirements-guidance
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding"),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; row "vendor security requirements"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-security-check, outcome),
 #          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12; People Enablement 10; Legal 3; bss-041),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12; People Enablement 10; Legal 3),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-100 option (a)),
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-27 A, C-28 A)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team
-# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# Scenarios cover only what recorded sources settle.
 # The check is held in Security policy & risk by Vendor security requirements, which signs off the result (Legal 3;
 # open register bss-041). Since the second confirmation cycle (10 December 2026, Q-100 option (a), C-27 A) this
 # capability explains and points to the check; it produces, approves and declines no result. The scenario "The result
@@ -39,7 +42,7 @@ Feature: Vendor security requirements guidance
     Then the team is told which evidence the published requirements ask the vendor to show
     And the team is pointed to the vendor check held in Security policy & risk
     And no check result is produced, approved or declined by the guidance
-    And a result is explained to the team only once Security policy & risk has signed it off
+    And a result is explained to the team only once it has been signed off in Security policy & risk
 
   Scenario: A result is not a purchase decision
     Given a team has received a signed-off result of a vendor check

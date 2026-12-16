@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/delegated-limit-setting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/delegated-limit-setting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Responsibilities confirmed in
 #          review; Decisions from review, "Is there a separate delegated limit for service credits and
 #          refunds?"), ontologies/management/domain-models/context-map.md (Business Support Team and
@@ -9,8 +12,7 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5)
 # rules: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Not covered, because undecided: the values of the limits; when a changed limit takes effect; whether a
-# limit differs by team.
+# Not covered, because undecided: the upper dollar cap's figure (draft relative values set, P-31, P-62 to P-64); when a changed limit takes effect; whether the signature and pricing limits apply to the Business Support and Technical Teams as to Product Teams.
 # See Open questions in capabilities/delegated-limit-setting.md.
 Feature: Delegated limit setting
 
@@ -32,6 +34,7 @@ Feature: Delegated limit setting
     When a limit other than outside buying, delegated contract signature or team pricing is asked for, such as a spending limit
     Then no such limit is set
 
+  @proposed
   Scenario: Governance's record governs the published limits
     Given a delegated limit is in force
     And the limit published in Business Support's service catalog differs from Governance's record

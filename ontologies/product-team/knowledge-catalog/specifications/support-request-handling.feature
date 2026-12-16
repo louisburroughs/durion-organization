@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/support-request-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/support-specialist
 # capability: pt:capability/support-request-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/context-map.md (rows "support requests", "grounded answers",
 #          "questions & complaints", "Approved outside messages in a declared emergency"),
@@ -26,6 +29,7 @@ Feature: Support request handling
     Then the answer rests on the published language of the approved catalog
     And the resolution is recorded
 
+  @proposed
   Scenario: A person takes an escalated, disputed or sensitive case
     Given a support request has been triaged
     And the case is escalated, disputed or sensitive
@@ -35,8 +39,8 @@ Feature: Support request handling
   Scenario: Whether a breach is notified is not decided in Customer support
     Given a support request concerns a security incident that may involve the customer's personal data
     And the Privacy officer has recorded no decision on notification
-    When Customer support handles the request
-    Then it does not decide whether Durion notifies anyone of a breach
+    When the request is handled in Customer support
+    Then whether Durion notifies anyone of a breach is not decided there
     And it gives no breach notice to the customer, which reaches customers through Customer success & accounts
 
   # The Board's answer C-24 (second confirmation cycle, 10 December 2026; open register 2, Q-141):
@@ -71,8 +75,8 @@ Feature: Support request handling
     Then the Support specialist handles it
     And no request is answered by AI alone
 
-  Scenario: Customer success & accounts raises a support case for the customer with its agreement
-    Given the customer has agreed that Customer success & accounts open a support case for it
+  Scenario: A support case is raised for the customer from Customer success & accounts, with its agreement
+    Given the customer has agreed that a support case be opened for it from Customer success & accounts
     When the Customer success partner opens the case
     Then the case is recorded as a support request of the customer, marked as raised by Customer success & accounts
     And it is handled as any other support request
@@ -84,7 +88,7 @@ Feature: Support request handling
     And a report that arrives in hours goes to SRE as a reported incident
 
   Scenario: Customers given a wrong answer are told from the correction notice
-    Given Catalog stewardship & change control has corrected a catalog entry
-    And it has sent the correction notice on grounded answers, naming the answers given from the entry
-    When Customer support receives the notice
+    Given a catalog entry has been corrected in Catalog stewardship & change control
+    And the correction notice has been sent on grounded answers, naming the answers given from the entry
+    When the notice reaches Customer support
     Then the customers given those answers are told that the answer was wrong and what the corrected answer is

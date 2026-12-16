@@ -6,183 +6,183 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Accessibility design](accessibility-design.feature) | 7 scenarios. | draft |
-| [Account expansion](account-expansion.feature) | 8 scenarios. | draft |
-| [Account health monitoring](account-health-monitoring.feature) | 6 scenarios. | draft |
-| [Actor, role and journey modeling](actor-role-and-journey-modeling.feature) | 5 scenarios. | draft |
-| [Agent tool exposure](agent-tool-exposure.feature) | 11 scenarios. | draft |
-| [Analytics data preparation](analytics-data-preparation.feature) | 8 scenarios. | draft |
-| [API documentation](api-documentation.feature) | 6 scenarios. | draft |
-| [Approved knowledge publishing](approved-knowledge-publishing.feature) | 5 scenarios. | draft |
-| [Architecture and framework selection](architecture-and-framework-selection.feature) | 11 scenarios. | draft |
-| [Authorized venture handover](authorized-venture-handover.feature) | 5 scenarios. | draft |
-| [Automated testing](automated-testing.feature) | 9 scenarios. | draft |
-| [Backup and restore operation](backup-and-restore-operation.feature) | 11 scenarios. | draft |
-| [Billing integration operation](billing-integration-operation.feature) | 7 scenarios. | draft |
-| [Agreed price and plan handover](billing-service-configuration.feature) | 11 scenarios. | draft |
-| [Bonus structure design](bonus-structure-design.feature) | 15 scenarios. | draft |
-| [Bounded context mapping](bounded-context-mapping.feature) | 5 scenarios. | draft |
-| [Budget tracking and variance](budget-tracking-and-variance.feature) | 8 scenarios. | draft |
-| [Bundle indexing and competency testing](bundle-indexing-and-competency-testing.feature) | 7 scenarios. | draft |
-| [Campaign management](campaign-management.feature) | 9 scenarios. | draft |
-| [Capability and specification writing](capability-and-specification-writing.feature) | 5 scenarios. | draft |
-| [Capacity and cost planning](capacity-and-cost-planning.feature) | 6 scenarios. | draft |
-| [Catalog change control](catalog-change-control.feature) | 13 scenarios. | draft |
-| [Catalog error correction](catalog-error-correction.feature) | 9 scenarios. | draft |
-| [Catalog version history](catalog-version-history.feature) | 9 scenarios. | draft |
-| [Change impact tracing](change-impact-tracing.feature) | 7 scenarios. | draft |
-| [Channel performance analysis](channel-performance-analysis.feature) | 8 scenarios. | draft |
-| [Commercial results reporting](commercial-results-reporting.feature) | 7 scenarios. | draft |
-| [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | draft |
-| [Conflict of interest handling](conflict-of-interest-handling.feature) | 9 scenarios. | draft |
-| [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | draft |
-| [Contract definition](contract-definition.feature) | 5 scenarios. | draft |
-| [Contract signature routing](contract-signature-routing.feature) | 11 scenarios. | draft |
-| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 7 scenarios. | draft |
-| [Customer account reviews](customer-account-reviews.feature) | 10 scenarios. | draft |
-| [Customer analysis](customer-analysis.feature) | 6 scenarios. | draft |
-| [Customer breach notice delivery](customer-breach-notice-delivery.feature) | 9 scenarios. | draft |
-| [Customer contract register](customer-contract-register.feature) | 7 scenarios. | draft |
-| [Customer data loss handling](customer-data-loss-handling.feature) | 6 scenarios. | draft |
-| [Customer discovery research](customer-discovery-research.feature) | 9 scenarios. | draft |
-| [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | draft |
-| [Customer environment and data migration](customer-environment-and-data-migration.feature) | 9 scenarios. | draft |
-| [Customer environment closure](customer-environment-closure.feature) | 8 scenarios. | draft |
-| [Customer experience design](customer-experience-design.feature) | 6 scenarios. | draft |
-| [Customer integration building](customer-integration-building.feature) | 8 scenarios. | draft |
-| [Customer need synthesis](customer-need-synthesis.feature) | 5 scenarios. | draft |
-| [Customer off-boarding](customer-off-boarding.feature) | 12 scenarios. | draft |
-| [Customer onboarding](customer-onboarding.feature) | 14 scenarios. | draft |
-| [Customer screening referral](customer-screening-referral.feature) | 7 scenarios. | draft |
-| [Customer terms negotiation](customer-terms-negotiation.feature) | 11 scenarios. | draft |
-| [Customer training delivery](customer-training-delivery.feature) | 6 scenarios. | draft |
-| [Deadlock escalation](deadlock-escalation.feature) | 15 scenarios. | draft |
-| [Delivery pipeline operation](delivery-pipeline-operation.feature) | 9 scenarios. | draft |
-| [Domain agent scoping](domain-agent-scoping.feature) | 6 scenarios. | draft |
-| [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
-| [Evidence handoff](evidence-handoff.feature) | 8 scenarios. | draft |
-| [Existing knowledge inventory](existing-knowledge-inventory.feature) | 10 scenarios. | draft |
-| [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 10 scenarios. | draft |
-| [Feature implementation](feature-implementation.feature) | 9 scenarios. | draft |
-| [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 7 scenarios. | draft |
-| [Feedback loop closure](feedback-loop-closure.feature) | 10 scenarios. | draft |
-| [Financial risk reporting](financial-risk-reporting.feature) | 8 scenarios. | draft |
-| [Glossary drafting](glossary-drafting.feature) | 5 scenarios. | draft |
-| [Go-live readiness check](go-live-readiness-check.feature) | 7 scenarios. | draft |
-| [Help content currency](help-content-currency.feature) | 8 scenarios. | draft |
-| [Imposed change assessment](imposed-change-assessment.feature) | 5 scenarios. | draft |
-| [Improvement outcome review](improvement-outcome-review.feature) | 7 scenarios. | draft |
-| [Incident intake and reporting](incident-intake-and-reporting.feature) | 6 scenarios. | draft |
-| [Incident response](incident-response.feature) | 11 scenarios. | draft |
-| [Innovation capture](innovation-capture.feature) | 6 scenarios. | draft |
-| [Innovation sharing](innovation-sharing.feature) | 13 scenarios. | draft |
-| [Key dependency tracking](key-dependency-tracking.feature) | 6 scenarios. | draft |
-| [Knowledge graph authoring](knowledge-graph-authoring.feature) | 7 scenarios. | draft |
-| [Lead generation](lead-generation.feature) | 3 scenarios. | draft |
-| [Live product maintenance](live-product-maintenance.feature) | 5 scenarios. | draft |
-| [Local innovation trials](local-innovation-trials.feature) | 9 scenarios. | draft |
-| [Long-absence cover](long-absence-cover.feature) | 6 scenarios. | draft |
-| [Mandatory change planning](mandatory-change-planning.feature) | 5 scenarios. | draft |
-| [Market and competitor analysis](market-and-competitor-analysis.feature) | 7 scenarios. | draft |
-| [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 7 scenarios. | draft |
-| [Marketing fund allocation](marketing-fund-allocation.feature) | 8 scenarios. | draft |
-| [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | draft |
-| [Marketing material compliance check](marketing-material-compliance-check.feature) | 3 scenarios. | draft |
-| [Marketing materials production](marketing-materials-production.feature) | 5 scenarios. | draft |
-| [MCP catalog generation](mcp-catalog-generation.feature) | 7 scenarios. | draft |
-| [Meaning approval](meaning-approval.feature) | 8 scenarios. | draft |
-| [Member departure handling](member-departure-handling.feature) | 7 scenarios. | draft |
-| [Member exchange](member-exchange.feature) | 7 scenarios. | draft |
-| [Member removal from team](member-removal-from-team.feature) | 7 scenarios. | draft |
-| [Member selection and hiring](member-selection-and-hiring.feature) | 12 scenarios. | draft |
-| [Model decision record](model-decision-record.feature) | 5 scenarios. | draft |
-| [New account handover](new-account-handover.feature) | 4 scenarios. | draft |
-| [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
-| [New product idea referral](new-product-idea-referral.feature) | 7 scenarios. | draft |
-| [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
-| [On-call and operating procedures](on-call-and-operating-procedures.feature) | 5 scenarios. | draft |
-| [Ontology bundle setup](ontology-bundle-setup.feature) | 9 scenarios. | draft |
-| [Ontology-grounded answering](ontology-grounded-answering.feature) | 5 scenarios. | draft |
-| [Operating budget planning](operating-budget-planning.feature) | 15 scenarios. | draft |
-| [Opportunity assessment](opportunity-assessment.feature) | 7 scenarios. | draft |
-| [Opportunity management](opportunity-management.feature) | 9 scenarios. | draft |
-| [Outside service contracting](outside-service-contracting.feature) | 14 scenarios. | draft |
-| [Subscription payment terms](payment-terms-and-service-suspension.feature) | 5 scenarios. | draft |
-| [Permissions catalog maintenance](permissions-catalog-maintenance.feature) | 8 scenarios. | draft |
-| [Plan and subscription design](plan-and-subscription-design.feature) | 6 scenarios. | draft |
-| [Plan service level confirmation](plan-service-level-confirmation.feature) | 7 scenarios. | draft |
-| [Post-incident review](post-incident-review.feature) | 6 scenarios. | draft |
-| [Practitioner interviews and observation](practitioner-interviews-and-observation.feature) | 15 scenarios. | draft |
-| [Price setting](price-setting.feature) | 11 scenarios. | draft |
-| [Product brand management](product-brand-management.feature) | 6 scenarios. | draft |
-| [Product business model outline](product-business-model-outline.feature) | 6 scenarios. | draft |
-| [Product continuity planning](product-continuity-planning.feature) | 7 scenarios. | draft |
-| [Product design system upkeep](product-design-system-upkeep.feature) | 8 scenarios. | draft |
-| [Product handover](product-handover.feature) | 13 scenarios. | draft |
-| [Product health assessment](product-health-assessment.feature) | 3 scenarios. | draft |
-| [Product launch coordination](product-launch-coordination.feature) | 9 scenarios. | draft |
-| [Product P&L review](product-p-l-review.feature) | 4 scenarios. | draft |
-| [Product positioning](product-positioning.feature) | 5 scenarios. | draft |
-| [Product purchasing](product-purchasing.feature) | 13 scenarios. | draft |
-| [Product results reporting](product-results-reporting.feature) | 7 scenarios. | draft |
-| [Product retirement execution](product-retirement-execution.feature) | 13 scenarios. | draft |
-| [Product trade classification](product-trade-classification.feature) | 5 scenarios. | draft |
-| [Production AI agent oversight](production-ai-agent-oversight.feature) | 11 scenarios. | draft |
-| [Production infrastructure operation](production-infrastructure-operation.feature) | 9 scenarios. | draft |
-| [Profit share allocation](profit-share-allocation.feature) | 11 scenarios. | draft |
-| [Progress tracking](progress-tracking.feature) | 6 scenarios. | draft |
-| [Proposed ontology drafting](proposed-ontology-drafting.feature) | 5 scenarios. | draft |
-| [Purchase submission for payment](purchase-submission-for-payment.feature) | 5 scenarios. | draft |
-| [R&D fund allocation](r-d-fund-allocation.feature) | 7 scenarios. | draft |
-| [RAG source curation](rag-source-curation.feature) | 6 scenarios. | draft |
-| [Recovery exercising](recovery-exercising.feature) | 7 scenarios. | draft |
-| [Release deployment](release-deployment.feature) | 10 scenarios. | draft |
-| [Release planning and rollback](release-planning-and-rollback.feature) | 9 scenarios. | draft |
-| [Reliability monitoring](reliability-monitoring.feature) | 9 scenarios. | draft |
-| [Renewal management](renewal-management.feature) | 5 scenarios. | draft |
-| [Research privacy safeguards](research-privacy-safeguards.feature) | 16 scenarios. | draft |
-| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
-| [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 8 scenarios. | draft |
-| [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 8 scenarios. | draft |
-| [Roadmap item handoff](roadmap-item-handoff.feature) | 8 scenarios. | draft |
-| [Roadmap prioritization](roadmap-prioritization.feature) | 8 scenarios. | draft |
-| [Rule classification and state modeling](rule-classification-and-state-modeling.feature) | 8 scenarios. | draft |
-| [Rule correctness review](rule-correctness-review.feature) | 10 scenarios. | draft |
-| [Sales channel selection](sales-channel-selection.feature) | 7 scenarios. | draft |
-| [Sales readiness confirmation](sales-readiness-confirmation.feature) | 6 scenarios. | draft |
-| [Sales target setting](sales-target-setting.feature) | 6 scenarios. | draft |
-| [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 9 scenarios. | draft |
-| [Scope change initiation](scope-change-initiation.feature) | 6 scenarios. | draft |
-| [Scope change modeling](scope-change-modeling.feature) | 5 scenarios. | draft |
-| [Secure coding](secure-coding.feature) | 7 scenarios. | draft |
-| [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 14 scenarios. | draft |
-| [Shared asset dependency tracking](shared-asset-dependency-tracking.feature) | 7 scenarios. | draft |
-| [Shared model registration](shared-model-registration.feature) | 9 scenarios. | draft |
-| [Shipped component inventory](shipped-component-inventory.feature) | 5 scenarios. | draft |
-| [Stopped-service customer handling](stopped-service-customer-handling.feature) | 8 scenarios. | draft |
-| [Strategic domain modeling](strategic-domain-modeling.feature) | 6 scenarios. | draft |
-| [Subscription order handling](subscription-order-handling.feature) | 16 scenarios. | draft |
-| [Succession case preparation](succession-case-preparation.feature) | 6 scenarios. | draft |
-| [Support demand planning](support-demand-planning.feature) | 5 scenarios. | draft |
-| [Support issue pattern capture](support-issue-pattern-capture.feature) | 6 scenarios. | draft |
-| [Support launch readiness confirmation](support-launch-readiness-confirmation.feature) | 7 scenarios. | draft |
-| [Support performance measurement](support-performance-measurement.feature) | 9 scenarios. | draft |
-| [Support request handling](support-request-handling.feature) | 11 scenarios. | draft |
-| [Support service design](support-service-design.feature) | 8 scenarios. | draft |
-| [Team decision record](team-decision-record.feature) | 9 scenarios. | draft |
-| [Team process improvement](team-process-improvement.feature) | 6 scenarios. | draft |
-| [Team rebuild cooperation](team-rebuild-cooperation.feature) | 5 scenarios. | draft |
-| [Team risk reporting](team-risk-reporting.feature) | 11 scenarios. | draft |
-| [Team vendor exit planning](team-vendor-exit-planning.feature) | 9 scenarios. | draft |
-| [Team vendor management](team-vendor-management.feature) | 13 scenarios. | draft |
-| [Technical Team member selection](technical-team-member-selection.feature) | 7 scenarios. | draft |
-| [TMLU negotiation](tmlu-negotiation.feature) | 7 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 8 scenarios. | draft |
-| [TMLU review](tmlu-review.feature) | 9 scenarios. | draft |
-| [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
-| [Usability testing](usability-testing.feature) | 14 scenarios. | draft |
-| [Usage analysis](usage-analysis.feature) | 6 scenarios. | draft |
-| [User experience design](user-experience-design.feature) | 7 scenarios. | draft |
-| [User guide and help content authoring](user-guide-and-help-content-authoring.feature) | 8 scenarios. | draft |
-| [Vendor data recovery](vendor-data-recovery.feature) | 6 scenarios. | draft |
-| [Work planning](work-planning.feature) | 7 scenarios. | draft |
+| [Accessibility design](accessibility-design.feature) | 7 scenarios. | accepted |
+| [Account expansion](account-expansion.feature) | 8 scenarios. | accepted |
+| [Account health monitoring](account-health-monitoring.feature) | 6 scenarios. | accepted |
+| [Actor, role and journey modeling](actor-role-and-journey-modeling.feature) | 5 scenarios. | accepted |
+| [Agent tool exposure](agent-tool-exposure.feature) | 11 scenarios. | accepted |
+| [Analytics data preparation](analytics-data-preparation.feature) | 8 scenarios. | accepted |
+| [API documentation](api-documentation.feature) | 6 scenarios. | accepted |
+| [Approved knowledge publishing](approved-knowledge-publishing.feature) | 5 scenarios. | accepted |
+| [Architecture and framework selection](architecture-and-framework-selection.feature) | 11 scenarios. | accepted |
+| [Authorized venture handover](authorized-venture-handover.feature) | 5 scenarios. | accepted |
+| [Automated testing](automated-testing.feature) | 9 scenarios. | accepted |
+| [Backup and restore operation](backup-and-restore-operation.feature) | 11 scenarios. | accepted |
+| [Billing integration operation](billing-integration-operation.feature) | 7 scenarios. | accepted |
+| [Agreed price and plan handover](billing-service-configuration.feature) | 11 scenarios. | accepted |
+| [Bonus structure design](bonus-structure-design.feature) | 15 scenarios. | accepted |
+| [Bounded context mapping](bounded-context-mapping.feature) | 5 scenarios. | accepted |
+| [Budget tracking and variance](budget-tracking-and-variance.feature) | 8 scenarios. | accepted |
+| [Bundle indexing and competency testing](bundle-indexing-and-competency-testing.feature) | 7 scenarios. | accepted |
+| [Campaign management](campaign-management.feature) | 9 scenarios. | accepted |
+| [Capability and specification writing](capability-and-specification-writing.feature) | 5 scenarios. | accepted |
+| [Capacity and cost planning](capacity-and-cost-planning.feature) | 6 scenarios. | accepted |
+| [Catalog change control](catalog-change-control.feature) | 13 scenarios. | accepted |
+| [Catalog error correction](catalog-error-correction.feature) | 9 scenarios. | accepted |
+| [Catalog version history](catalog-version-history.feature) | 9 scenarios. | accepted |
+| [Change impact tracing](change-impact-tracing.feature) | 7 scenarios. | accepted |
+| [Channel performance analysis](channel-performance-analysis.feature) | 8 scenarios. | accepted |
+| [Commercial results reporting](commercial-results-reporting.feature) | 7 scenarios. | accepted |
+| [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | accepted |
+| [Conflict of interest handling](conflict-of-interest-handling.feature) | 9 scenarios. | accepted |
+| [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | accepted |
+| [Contract definition](contract-definition.feature) | 5 scenarios. | accepted |
+| [Contract signature routing](contract-signature-routing.feature) | 11 scenarios. | accepted |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 7 scenarios. | accepted |
+| [Customer account reviews](customer-account-reviews.feature) | 10 scenarios. | accepted |
+| [Customer analysis](customer-analysis.feature) | 6 scenarios. | accepted |
+| [Customer breach notice delivery](customer-breach-notice-delivery.feature) | 9 scenarios. | accepted |
+| [Customer contract register](customer-contract-register.feature) | 7 scenarios. | accepted |
+| [Customer data loss handling](customer-data-loss-handling.feature) | 6 scenarios. | accepted |
+| [Customer discovery research](customer-discovery-research.feature) | 9 scenarios. | accepted |
+| [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | accepted |
+| [Customer environment and data migration](customer-environment-and-data-migration.feature) | 9 scenarios. | accepted |
+| [Customer environment closure](customer-environment-closure.feature) | 8 scenarios. | accepted |
+| [Customer experience design](customer-experience-design.feature) | 6 scenarios. | accepted |
+| [Customer integration building](customer-integration-building.feature) | 8 scenarios. | accepted |
+| [Customer need synthesis](customer-need-synthesis.feature) | 5 scenarios. | accepted |
+| [Customer off-boarding](customer-off-boarding.feature) | 12 scenarios. | accepted |
+| [Customer onboarding](customer-onboarding.feature) | 14 scenarios. | accepted |
+| [Customer screening referral](customer-screening-referral.feature) | 7 scenarios. | accepted |
+| [Customer terms negotiation](customer-terms-negotiation.feature) | 11 scenarios. | accepted |
+| [Customer training delivery](customer-training-delivery.feature) | 6 scenarios. | accepted |
+| [Deadlock escalation](deadlock-escalation.feature) | 16 scenarios. | accepted |
+| [Delivery pipeline operation](delivery-pipeline-operation.feature) | 9 scenarios. | accepted |
+| [Domain agent scoping](domain-agent-scoping.feature) | 6 scenarios. | accepted |
+| [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | accepted |
+| [Evidence handoff](evidence-handoff.feature) | 8 scenarios. | accepted |
+| [Existing knowledge inventory](existing-knowledge-inventory.feature) | 10 scenarios. | accepted |
+| [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 10 scenarios. | accepted |
+| [Feature implementation](feature-implementation.feature) | 9 scenarios. | accepted |
+| [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 7 scenarios. | accepted |
+| [Feedback loop closure](feedback-loop-closure.feature) | 10 scenarios. | accepted |
+| [Financial risk reporting](financial-risk-reporting.feature) | 8 scenarios. | accepted |
+| [Glossary drafting](glossary-drafting.feature) | 5 scenarios. | accepted |
+| [Go-live readiness check](go-live-readiness-check.feature) | 7 scenarios. | accepted |
+| [Help content currency](help-content-currency.feature) | 8 scenarios. | accepted |
+| [Imposed change assessment](imposed-change-assessment.feature) | 5 scenarios. | accepted |
+| [Improvement outcome review](improvement-outcome-review.feature) | 7 scenarios. | accepted |
+| [Incident intake and reporting](incident-intake-and-reporting.feature) | 6 scenarios. | accepted |
+| [Incident response](incident-response.feature) | 11 scenarios. | accepted |
+| [Innovation capture](innovation-capture.feature) | 6 scenarios. | accepted |
+| [Innovation sharing](innovation-sharing.feature) | 13 scenarios. | accepted |
+| [Key dependency tracking](key-dependency-tracking.feature) | 6 scenarios. | accepted |
+| [Knowledge graph authoring](knowledge-graph-authoring.feature) | 7 scenarios. | accepted |
+| [Lead generation](lead-generation.feature) | 3 scenarios. | accepted |
+| [Live product maintenance](live-product-maintenance.feature) | 5 scenarios. | accepted |
+| [Local innovation trials](local-innovation-trials.feature) | 9 scenarios. | accepted |
+| [Long-absence cover](long-absence-cover.feature) | 6 scenarios. | accepted |
+| [Mandatory change planning](mandatory-change-planning.feature) | 5 scenarios. | accepted |
+| [Market and competitor analysis](market-and-competitor-analysis.feature) | 7 scenarios. | accepted |
+| [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 7 scenarios. | accepted |
+| [Marketing fund allocation](marketing-fund-allocation.feature) | 8 scenarios. | accepted |
+| [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | accepted |
+| [Marketing material compliance check](marketing-material-compliance-check.feature) | 3 scenarios. | accepted |
+| [Marketing materials production](marketing-materials-production.feature) | 5 scenarios. | accepted |
+| [MCP catalog generation](mcp-catalog-generation.feature) | 7 scenarios. | accepted |
+| [Meaning approval](meaning-approval.feature) | 8 scenarios. | accepted |
+| [Member departure handling](member-departure-handling.feature) | 7 scenarios. | accepted |
+| [Member exchange](member-exchange.feature) | 7 scenarios. | accepted |
+| [Member removal from team](member-removal-from-team.feature) | 7 scenarios. | accepted |
+| [Member selection and hiring](member-selection-and-hiring.feature) | 12 scenarios. | accepted |
+| [Model decision record](model-decision-record.feature) | 5 scenarios. | accepted |
+| [New account handover](new-account-handover.feature) | 4 scenarios. | accepted |
+| [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | accepted |
+| [New product idea referral](new-product-idea-referral.feature) | 7 scenarios. | accepted |
+| [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | accepted |
+| [On-call and operating procedures](on-call-and-operating-procedures.feature) | 5 scenarios. | accepted |
+| [Ontology bundle setup](ontology-bundle-setup.feature) | 9 scenarios. | accepted |
+| [Ontology-grounded answering](ontology-grounded-answering.feature) | 5 scenarios. | accepted |
+| [Operating budget planning](operating-budget-planning.feature) | 15 scenarios. | accepted |
+| [Opportunity assessment](opportunity-assessment.feature) | 7 scenarios. | accepted |
+| [Opportunity management](opportunity-management.feature) | 9 scenarios. | accepted |
+| [Outside service contracting](outside-service-contracting.feature) | 14 scenarios. | accepted |
+| [Subscription payment terms](payment-terms-and-service-suspension.feature) | 5 scenarios. | accepted |
+| [Permissions catalog maintenance](permissions-catalog-maintenance.feature) | 8 scenarios. | accepted |
+| [Plan and subscription design](plan-and-subscription-design.feature) | 6 scenarios. | accepted |
+| [Plan service level confirmation](plan-service-level-confirmation.feature) | 7 scenarios. | accepted |
+| [Post-incident review](post-incident-review.feature) | 6 scenarios. | accepted |
+| [Practitioner interviews and observation](practitioner-interviews-and-observation.feature) | 15 scenarios. | accepted |
+| [Price setting](price-setting.feature) | 11 scenarios. | accepted |
+| [Product brand management](product-brand-management.feature) | 6 scenarios. | accepted |
+| [Product business model outline](product-business-model-outline.feature) | 6 scenarios. | accepted |
+| [Product continuity planning](product-continuity-planning.feature) | 7 scenarios. | accepted |
+| [Product design system upkeep](product-design-system-upkeep.feature) | 8 scenarios. | accepted |
+| [Product handover](product-handover.feature) | 13 scenarios. | accepted |
+| [Product health assessment](product-health-assessment.feature) | 3 scenarios. | accepted |
+| [Product launch coordination](product-launch-coordination.feature) | 9 scenarios. | accepted |
+| [Product P&L review](product-p-l-review.feature) | 4 scenarios. | accepted |
+| [Product positioning](product-positioning.feature) | 5 scenarios. | accepted |
+| [Product purchasing](product-purchasing.feature) | 13 scenarios. | accepted |
+| [Product results reporting](product-results-reporting.feature) | 7 scenarios. | accepted |
+| [Product retirement execution](product-retirement-execution.feature) | 13 scenarios. | accepted |
+| [Product trade classification](product-trade-classification.feature) | 5 scenarios. | accepted |
+| [Production AI agent oversight](production-ai-agent-oversight.feature) | 11 scenarios. | accepted |
+| [Production infrastructure operation](production-infrastructure-operation.feature) | 9 scenarios. | accepted |
+| [Profit share allocation](profit-share-allocation.feature) | 11 scenarios. | accepted |
+| [Progress tracking](progress-tracking.feature) | 6 scenarios. | accepted |
+| [Proposed ontology drafting](proposed-ontology-drafting.feature) | 5 scenarios. | accepted |
+| [Purchase submission for payment](purchase-submission-for-payment.feature) | 5 scenarios. | accepted |
+| [R&D fund allocation](r-d-fund-allocation.feature) | 7 scenarios. | accepted |
+| [RAG source curation](rag-source-curation.feature) | 6 scenarios. | accepted |
+| [Recovery exercising](recovery-exercising.feature) | 7 scenarios. | accepted |
+| [Release deployment](release-deployment.feature) | 10 scenarios. | accepted |
+| [Release planning and rollback](release-planning-and-rollback.feature) | 9 scenarios. | accepted |
+| [Reliability monitoring](reliability-monitoring.feature) | 9 scenarios. | accepted |
+| [Renewal management](renewal-management.feature) | 5 scenarios. | accepted |
+| [Research privacy safeguards](research-privacy-safeguards.feature) | 16 scenarios. | accepted |
+| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | accepted |
+| [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 8 scenarios. | accepted |
+| [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 8 scenarios. | accepted |
+| [Roadmap item handoff](roadmap-item-handoff.feature) | 8 scenarios. | accepted |
+| [Roadmap prioritization](roadmap-prioritization.feature) | 8 scenarios. | accepted |
+| [Rule classification and state modeling](rule-classification-and-state-modeling.feature) | 8 scenarios. | accepted |
+| [Rule correctness review](rule-correctness-review.feature) | 10 scenarios. | accepted |
+| [Sales channel selection](sales-channel-selection.feature) | 7 scenarios. | accepted |
+| [Sales readiness confirmation](sales-readiness-confirmation.feature) | 6 scenarios. | accepted |
+| [Sales target setting](sales-target-setting.feature) | 6 scenarios. | accepted |
+| [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 9 scenarios. | accepted |
+| [Scope change initiation](scope-change-initiation.feature) | 6 scenarios. | accepted |
+| [Scope change modeling](scope-change-modeling.feature) | 5 scenarios. | accepted |
+| [Secure coding](secure-coding.feature) | 7 scenarios. | accepted |
+| [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 14 scenarios. | accepted |
+| [Shared asset dependency tracking](shared-asset-dependency-tracking.feature) | 7 scenarios. | accepted |
+| [Shared model registration](shared-model-registration.feature) | 9 scenarios. | accepted |
+| [Shipped component inventory](shipped-component-inventory.feature) | 5 scenarios. | accepted |
+| [Stopped-service customer handling](stopped-service-customer-handling.feature) | 8 scenarios. | accepted |
+| [Strategic domain modeling](strategic-domain-modeling.feature) | 6 scenarios. | accepted |
+| [Subscription order handling](subscription-order-handling.feature) | 16 scenarios. | accepted |
+| [Succession case preparation](succession-case-preparation.feature) | 6 scenarios. | accepted |
+| [Support demand planning](support-demand-planning.feature) | 5 scenarios. | accepted |
+| [Support issue pattern capture](support-issue-pattern-capture.feature) | 6 scenarios. | accepted |
+| [Support launch readiness confirmation](support-launch-readiness-confirmation.feature) | 7 scenarios. | accepted |
+| [Support performance measurement](support-performance-measurement.feature) | 9 scenarios. | accepted |
+| [Support request handling](support-request-handling.feature) | 11 scenarios. | accepted |
+| [Support service design](support-service-design.feature) | 8 scenarios. | accepted |
+| [Team decision record](team-decision-record.feature) | 9 scenarios. | accepted |
+| [Team process improvement](team-process-improvement.feature) | 6 scenarios. | accepted |
+| [Team rebuild cooperation](team-rebuild-cooperation.feature) | 5 scenarios. | accepted |
+| [Team risk reporting](team-risk-reporting.feature) | 11 scenarios. | accepted |
+| [Team vendor exit planning](team-vendor-exit-planning.feature) | 9 scenarios. | accepted |
+| [Team vendor management](team-vendor-management.feature) | 13 scenarios. | accepted |
+| [Technical Team member selection](technical-team-member-selection.feature) | 7 scenarios. | accepted |
+| [TMLU negotiation](tmlu-negotiation.feature) | 7 scenarios. | accepted |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 8 scenarios. | accepted |
+| [TMLU review](tmlu-review.feature) | 9 scenarios. | accepted |
+| [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | accepted |
+| [Usability testing](usability-testing.feature) | 14 scenarios. | accepted |
+| [Usage analysis](usage-analysis.feature) | 6 scenarios. | accepted |
+| [User experience design](user-experience-design.feature) | 7 scenarios. | accepted |
+| [User guide and help content authoring](user-guide-and-help-content-authoring.feature) | 8 scenarios. | accepted |
+| [Vendor data recovery](vendor-data-recovery.feature) | 6 scenarios. | accepted |
+| [Work planning](work-planning.feature) | 7 scenarios. | accepted |

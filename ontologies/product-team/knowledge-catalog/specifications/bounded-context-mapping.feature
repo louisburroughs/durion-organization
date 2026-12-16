@@ -1,17 +1,21 @@
 # id: pt:catalog/specification/bounded-context-mapping
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/bounded-context-mapping
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Ontology; Domain modeling & context mapping);
 #          ontologies/product-team/domain-models/context-map.md ("agreed model"; Technical Team, "ontology methods,
 #          coaching"); ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason; roles;
 #          pt:journey/existing-product-ontology-build stages 7, 8 and 15; pt:journey/scope-change-remodeling stages 2
 #          and 4); pt:catalog/invariant/consensus-not-voting; guidelines/product-ontology/README.md (rules 2, 5 and 7;
 #          "How to read the rules"); guidelines/product-ontology/02-lifecycle.md (step 2; context-mapping guidance)
-# Roles are candidates from the Product Team graph. The mode (AI-assisted) is a candidate.
-# Not specified because undecided: what agreement a product's model needs and who gives it (the scenarios follow the
-#          journeys, which put the team's agreement after the drawing); whether the context map travels as part of the
-#          "agreed model"; how a product's map and the organization's team maps are kept in step.
+# rules: pt:catalog/invariant/consensus-not-voting; tech:catalog/policy/engineering-principles-domain-modelling (EP-DOM-01, EP-DOM-04)
+# The mode (AI-assisted) is a candidate.
+# Decided 7 December 2026 (Product Ontology 1): the context map needs the team's consensus.
+# Not specified because undecided: whether the context map travels as part of the "agreed model"; how a product's
+#          map and the organization's team maps are kept in step.
 # See Open questions in capabilities/bounded-context-mapping.md.
 Feature: Bounded context mapping
   Defining the product's bounded contexts and the relationships and integration patterns between them.
@@ -34,6 +38,7 @@ Feature: Bounded context mapping
     And it is not passed to Catalog stewardship & change control as part of the agreed model
 
   # Basis: guide 2, context-mapping guidance (Proposed); guidelines README, "How to read the rules"
+  @proposed
   Scenario: A link that departs from a design rule stands only with its reason recorded
     Given a drafted link departs from a context-mapping design rule
     And no reason for the departure has been recorded

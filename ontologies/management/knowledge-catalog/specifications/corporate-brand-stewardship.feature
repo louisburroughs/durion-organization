@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/corporate-brand-stewardship
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/corporate-brand-stewardship
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/management-team-method-support, stage 4),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change),

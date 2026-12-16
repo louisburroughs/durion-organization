@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/product-design-system-upkeep
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-designer
 # capability: pt:capability/product-design-system-upkeep
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason; roles; pt:journey/design-system-upkeep),
 #          ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review),
 #          ontologies/product-team/domain-models/context-map.md (rows "designs" and "design methods & systems"),
@@ -55,7 +57,7 @@ Feature: Product design system upkeep
     Given checks find a design system inconsistency in the product's interface
     When the inconsistency is reported
     Then a change may be drafted to correct it
-    And nothing in the product's design system changes until the Product designer approves that change
+    And nothing in the product's design system changes until the Product designer approves that change with the Product engineer
 
   Scenario: The team chooses whether to take in a shared design system release
     Given the Technical Team has released a version of a shared design system

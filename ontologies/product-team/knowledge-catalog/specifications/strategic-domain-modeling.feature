@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/strategic-domain-modeling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/domain-modeler
 # capability: pt:capability/strategic-domain-modeling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Ontology; Domain modeling & context mapping;
 #          New product & ontology proposals); ontologies/product-team/domain-models/context-map.md (Domain modeling &
 #          context mapping to Catalog stewardship & change control, "agreed model"; Technical Team, "ontology methods,
@@ -10,13 +12,15 @@
 #          pt:catalog/invariant/consensus-not-voting; guidelines/product-ontology/README.md (rules 2 and 5);
 #          guidelines/product-ontology/02-lifecycle.md (step 1); pt:catalog/contract/proposed-ontology-drafting;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
-# Roles are candidates from the Product Team graph. The mode (AI-assisted) is a candidate.
+# rules: pt:catalog/invariant/consensus-not-voting; tech:catalog/policy/engineering-principles-domain-modelling (EP-DOM-02, EP-DOM-05)
+# The mode (AI-assisted) is a candidate.
 # Decided 7 December 2026 (Product Evolution 2): this capability drafts a new product idea's ontology outline, kept as
 #          status: draft in the proposing team's product ontology repository and moved to the new product's repository
 #          once the venture is authorized; Scope change modeling stays for changes to an existing product.
-# Not specified because undecided: whether a draft division for a new product idea needs the team's consensus before
-#          it supports the outline; what a model must contain to be agreed; what consensus requires; what becomes of the model when a proposal is
-#          declined; what the other journeys that use the capability ask of it.
+# Decided 10 December 2026 (third open register, pt3-043.1): a draft division for a new product idea needs no team
+#          consensus before it supports the outline; it stays status: draft.
+# Not specified because undecided: what a model must contain to be agreed; what consensus requires; what becomes of
+#          the model when a proposal is declined; what the other journeys that use the capability ask of it.
 # See Open questions in capabilities/strategic-domain-modeling.md.
 Feature: Strategic domain modeling
   Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching.

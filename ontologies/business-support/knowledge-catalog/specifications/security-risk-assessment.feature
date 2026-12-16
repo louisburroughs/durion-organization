@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/security-risk-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-risk-architect
 # capability: bss:capability/security-risk-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Decisions from review,
 #          "Who buys, and who advises?"),
 #          ontologies/business-support/domain-models/context-map.md (section 4, Management Team, "security risk"),
@@ -10,7 +13,6 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11, 12)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the rating scale; the risk appetite; whether a rating stops a purchase or a signature;
 # whether every provider is assessed; how the result reaches a Product Team. See Open questions in
 # capabilities/security-risk-assessment.md.
@@ -23,6 +25,7 @@ Feature: Security risk assessment
     Then the approved assessment is passed to whoever owns the matter assessed
     And the rated security risk is passed to Enterprise risk
 
+  @proposed
   Scenario: An assessment that is not approved is relied on by nobody
     Given security risks have been identified and rated for a matter
     And the Security risk architect has not approved the ratings or the recommended treatment

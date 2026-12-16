@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/responsibility-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/management-responsibilities-steward
 # capability: mgmt:capability/responsibility-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and relations),
 #          ontologies/management/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs; Decisions from review:
 #          long absence, the Management Team's own deadlocks, the hiring decisions of 5 December 2026),
@@ -28,6 +31,7 @@ Feature: Responsibility allocation
     Then no reallocation is recorded
     And the responsibility stays with this capability for the team's consensus
 
+  @proposed
   Scenario: A proposed allocation is not an allocation
     Given a balanced allocation has been proposed with AI help
     When no member has accepted it or the team has not reached consensus on it

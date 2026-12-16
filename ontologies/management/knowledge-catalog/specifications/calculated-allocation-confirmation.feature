@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/calculated-allocation-confirmation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/financial-controller
 # capability: mgmt:capability/calculated-allocation-confirmation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting),
 #          ontologies/management/domain-models/context-map.md (Business Support Team and Accounting & financial reporting),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9),

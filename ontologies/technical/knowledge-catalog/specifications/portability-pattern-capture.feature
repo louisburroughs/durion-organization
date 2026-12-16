@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/portability-pattern-capture
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/portability-method-steward
 # capability: tech:capability/portability-pattern-capture
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 3 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
 #          purpose; Decisions from review "Who approves technical standards?"),
@@ -14,23 +17,26 @@
 #          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-83, tech3-066; last
 #          scenario, added for the fourth open register, tech4-034)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# The first two scenarios rest on the graph's candidate mode (AI-led and human-approved) and its reason,
+# The first three scenarios rest on the graph's candidate mode (AI-led and human-approved) and its reason,
 # not on a recorded decision.
 # Not covered, because undecided: what closes a mandatory change; how ontology check
 # results arrive. See Open questions in capabilities/portability-pattern-capture.md.
 Feature: Portability pattern capture
 
+  @proposed
   Scenario: An approved portability pattern is available to Reference architectures & patterns
     Given the trials and the support given for a mandatory change have been recorded as transfer records
     And an AI agent has drafted a portability pattern from them
     When the Portability method steward approves the pattern
     Then the pattern is available to Reference architectures & patterns with the transfer records it draws on
 
+  @proposed
   Scenario: A drafted pattern is available to nobody until it is approved
     Given an AI agent has drafted a portability pattern from transfer records
     When the Portability method steward has not approved it
     Then the pattern is not available to Reference architectures & patterns
 
+  @proposed
   Scenario: A declined draft does not become a pattern
     Given an AI agent has drafted a portability pattern
     When the Portability method steward declines it
@@ -50,7 +56,7 @@ Feature: Portability pattern capture
   Scenario: A pattern from one team's transfer is not offered for the catalog until generalized and used
     Given the Portability method steward has approved a pattern drawn from one Product Team's transfer
     And the pattern has not been generalized beyond that team or has not been used in any product
-    And use in a product is shown by the adopting team's own record in the innovation adoption register
+    And use in a product is shown by the adopting team's own record of the shipped component, read in the one register in Reusable frameworks & components
     When the pattern is to be offered for the pattern catalog
     Then it is not offered and stays with Technology portability & migration methods
 

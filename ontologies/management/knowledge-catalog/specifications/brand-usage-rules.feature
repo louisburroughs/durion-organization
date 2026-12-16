@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/brand-usage-rules
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/brand-communications-steward
 # capability: mgmt:capability/brand-usage-rules
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/marketing-method-lifecycle, stage 4),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change, stage 3),
@@ -15,6 +18,7 @@
 # See Open questions in capabilities/brand-usage-rules.md.
 Feature: Brand usage rules
 
+  @proposed
   Scenario: A use of the corporate brand is checked against the current usage rules
     Given the corporate brand usage rules are current
     And a drafted marketing method or template uses the corporate brand

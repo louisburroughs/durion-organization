@@ -1,18 +1,19 @@
 # id: tech:catalog/specification/ontology-consistency-checking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-quality-toolsmith
 # capability: tech:capability/ontology-consistency-checking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason; candidate),
 #          ontologies/technical/domain-models/journey-map.md (Supporting a Product Team's technology transfer, stage 5),
 #          ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; scope decision "Production operations";
 #          Decisions from review "Where does the method for checking that an ontology rule is right, not only consistent, come from?"),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; Knowledge Engineering → Product Teams, open host service),
 #          guidelines/product-ontology/06-quality.md (Consistency; "the Product Team runs it"), guidelines rules 3 and 5
-# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
-# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9 and 12)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1); tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 4, 9 and 12; Experimentation & Innovation 4 and 9); open-register/FINAL-SET.md (tech-053); open-register-2/FINAL-SET.md (tech2-010, tech2-041); open-register-3/FINAL-SET.md (P-83)
 # "Consistency report", "finding" and "contradiction flag" are proposed names.
-# Not covered, because undecided: what the quality criteria are; what "with its ontology intact" is measured against
-# after a transfer; whether results reach Technology portability & migration methods; the limits of unattended
+# Not covered, because undecided: what the quality criteria are; whether results reach Technology portability & migration methods; the limits of unattended
 # flagging; the node and edge types of a product graph. See Open questions in capabilities/ontology-consistency-checking.md.
 Feature: Ontology consistency checking
 

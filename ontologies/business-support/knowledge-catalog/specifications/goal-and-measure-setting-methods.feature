@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/goal-and-measure-setting-methods
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/analytics-methods-steward
 # capability: bss:capability/goal-and-measure-setting-methods
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 Feature: Goal and measure-setting methods
   Teams are given the method they use to choose their own goals,
   measures, baselines and targets and to review their own performance.
@@ -29,6 +32,7 @@ Feature: Goal and measure-setting methods
     Then the Management Team chooses the measures, baselines and targets itself
     And Business Support chooses none of them
 
+  @proposed
   Scenario: A method that is not approved is not provided
     Given a new or revised goal and measure-setting method has been drafted
     And the analytics methods steward has not approved it

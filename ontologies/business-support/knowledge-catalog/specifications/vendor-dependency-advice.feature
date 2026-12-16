@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/vendor-dependency-advice
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/vendor-relationship-advisor
 # capability: bss:capability/vendor-dependency-advice
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode, mode reason, relates_to
 #          and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and
@@ -11,13 +14,13 @@
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit, stage 2),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-dependency-preparation),
 #          pt:catalog/contract/team-vendor-exit-planning (guarantees 1, 3 and 4),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, mgmt:catalog/policy/corporate-buying-sits-in-procurement
-# Roles named here are candidates from the knowledge graph. The capability itself is a proposal (basis: proposal).
 # Scenarios cover only what recorded sources settle.
 # The approval in the second scenario rests on the candidate mode in the graph (AI-led and human-approved), not on a decision.
-# No scenario covers what makes a vendor one the product cannot run without, what the advice holds once a vendor has
-# already failed, what the advice is prepared from and how it arrives, what the security and privacy policies expect
+# No scenario covers what makes a vendor one the product cannot run without, what the advice is prepared from and how it arrives, what the security and privacy policies expect
 # on data return, a team that is not a Product Team, or what follows a refused approval: each is an open question in
 # the capability entry.
 Feature: Vendor dependency advice
@@ -33,6 +36,7 @@ Feature: Vendor dependency advice
     Then the team receives advice on a fallback source, the return of its data and a planned way out
     And what the team prepares stays the team's decision
 
+  @proposed
   Scenario: Advice reaches the team only after the Vendor relationship advisor has approved it
     Given advice on the vendor dependency has been prepared
     And the Vendor relationship advisor has not approved it

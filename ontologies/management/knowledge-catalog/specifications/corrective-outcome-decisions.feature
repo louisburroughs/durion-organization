@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corrective-outcome-decisions
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/employment-and-separation-officer
 # capability: mgmt:capability/corrective-outcome-decisions
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
 #          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
 #          from review: employee relations; the outcome of a complaint about a Management Team member),
@@ -29,6 +32,7 @@ Feature: Corrective outcome decisions
     And the CEO and the CTO decide the outcome jointly
     And the board decides it where either the CEO or the CTO is named
 
+  @proposed
   Scenario: The outcome of an investigated complaint is decided by a person and recorded
     Given a complaint has been investigated and its findings are recorded
     When the outcome is decided
@@ -69,20 +73,20 @@ Feature: Corrective outcome decisions
   # open register-2 mgmt2-033 (with mgmt2-022 and mgmt2-032)
   Scenario: Findings of an outside fraud investigation are acted on without re-investigating
     Given an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed
-    And Compliance has passed the findings that concern an employee to Employment & separation
+    And the findings that concern an employee have been passed from Compliance to Employment & separation
     When the conduct outcome is decided
-    Then Employment & separation decides an outcome short of termination on those findings, or refers the case to the Management Team's reserved termination decision
-    And Human Resources does not re-investigate the same facts
-    And Human Resources does not instruct or join the outside investigator
+    Then an outcome short of termination is decided in Employment & separation on those findings, or the case is referred to the Management Team's reserved termination decision
+    And the same facts are not re-investigated in Human Resources
+    And the outside investigator is not instructed or joined from Human Resources
     And the outside investigator decides nothing about employment
 
   # Confirmation 20; Q-025 (second confirmation cycle, 10 December 2026)
   Scenario: Findings of the main-branch fraud investigation are acted on without re-investigating
     Given an investigation of suspected fraud in which nobody in Accounting & financial reporting is implicated has closed
-    And Accounting & financial reporting has passed the findings that concern an employee to Employment & separation
+    And the findings that concern an employee have been passed from Accounting & financial reporting to Employment & separation
     When the conduct outcome is decided
-    Then Employment & separation decides an outcome short of termination on those findings, or refers the case to the Management Team's reserved termination decision
-    And Human Resources does not re-investigate the same facts
+    Then an outcome short of termination is decided in Employment & separation on those findings, or the case is referred to the Management Team's reserved termination decision
+    And the same facts are not re-investigated in Human Resources
 
   # Third open register, R-21 (The Board, 10 December 2026)
   Scenario: The Employment and separation officer decides an outcome it did not investigate and is not named in

@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/approved-knowledge-publishing
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/catalog-steward
 # capability: pt:capability/approved-knowledge-publishing
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: none in a catalog. Rests on the product ontology guidelines, rules 2, 3 and 15 (Established), which are not
 #        catalog entries.
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description and mode reason);
@@ -40,6 +43,7 @@ Feature: Approved knowledge publishing
     Then the published language states the approved meaning unchanged
     And a change to the meaning is made only through Catalog stewardship & change control
 
+  @proposed
   Scenario: The published language follows a change of approved meaning
     Given the approved meaning of a rule has changed in the catalog
     And the new version has been recorded in the catalog version history

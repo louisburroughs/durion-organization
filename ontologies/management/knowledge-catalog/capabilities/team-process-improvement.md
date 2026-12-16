@@ -2,8 +2,8 @@
 id: mgmt:catalog/capability/team-process-improvement
 status: accepted
 steward: mgmt:role/management-work-coordinator
-version: 1.0.0
-decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries)"
+version: 1.0.1
+decision: "mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5b (capability entries); corrected in approval round 5c (B3)"
 graph_nodes: [mgmt:capability/team-process-improvement]
 sources:
   - ontologies/management/knowledge-graph/graph.yaml
@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/team-work-planning
   - mgmt:catalog/capability/own-deadlock-handling
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Team process improvement
@@ -99,7 +100,7 @@ None by design: the capability deals in the team's processes and process changes
 1. **Measures and cadence.** No source says what the Management Team's processes are measured by or how often; nor how often walks happen (`bss:journey/kaizen-gemba-walk`, stage 1 gap).
 2. **Measures that name a member.** Whether a process measure may show an individual member's work, and what an AI agent reading measures may see.
 3. Settled (mgmt-085): a process change fits no subject, so the CEO's or the CTO's answer is direction and the team must reach consensus.
-4. **Which changes are shown.** Whether every adopted change is offered for a walk, or the team chooses what to show, is not recorded.
+4. *Settled (steward survey Team Management 4; corrected in approval round 5c, B3, The Board, 15 December 2026):* the team decides by consensus which of its improvements are shown at a kaizen and gemba walk; a process may be shown, including one touching reserved authority, but confidential content (personnel, investor, legal or deal matters) never is.
 5. **The company-wide decision is in no catalog.** Which team's catalog should hold "each team improves its own processes; there is no central quality function" as a policy is for the steward.
 6. **Whether "no change needed" is a recorded outcome** of a measurement.
 7. **Role question, parked:** who holds the Management Team work coordinator role, and whether it rotates (Management domain map, open question 7).

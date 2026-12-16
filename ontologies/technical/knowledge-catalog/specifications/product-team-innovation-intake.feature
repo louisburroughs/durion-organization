@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/product-team-innovation-intake
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/technology-researcher
 # capability: tech:capability/product-team-innovation-intake
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; "Practices and
 #          tooling, not execution"; "Demonstrate, don't police"; scope decision "Production operations"),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 to 3; Product Teams,
@@ -9,19 +12,18 @@
 #          link "promising results"),
 #          ontologies/technical/domain-models/journey-map.md (Investigating an innovation a Product Team
 #          discovered; Setting the research agenda),
-#          ontologies/product-team/domain-models/journey-map.md (Retiring a product, stage 8),
+#          ontologies/product-team/domain-models/journey-map.md (Retiring a product, stage 6),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3),
 #          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079, pt-075),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044, pt2-054)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
-# The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 8)
+# The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 6)
 # as it covers any other Product Team: nothing recorded makes the harvest a different outcome.
 # Not covered, because undecided: reusable knowledge in a harvest that is not an innovation; how long
 # experiment records are kept (policy content); with whom the
-# conversation is held once a retired product's team no longer exists; data in what is shared and
-# receiving after records are disposed of and the product is switched off; withdrawal by the origin
+# conversation is held once a retired product's team no longer exists; withdrawal by the origin
 # team; innovations from a team that is not a Product Team and post-incident findings; where intake
 # ends and Practical experimentation begins. See Open questions in
 # capabilities/product-team-innovation-intake.md.
@@ -34,6 +36,7 @@ Feature: Product Team innovation intake
     Then the innovation is recorded as received, with its origin team and in that team's own terms
     And the received innovation is available as a candidate topic for the research agenda
 
+  @proposed
   Scenario: An innovation counts as received only when a person has confirmed it
     Given a record of a shared innovation has been prepared with the help of an AI agent
     When a person holding the Technology researcher role has not confirmed the record

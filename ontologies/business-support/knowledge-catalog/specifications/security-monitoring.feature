@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/security-monitoring
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/security-incident-responder
 # capability: bss:capability/security-monitoring
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: graph node bss:capability/security-monitoring (description, mode reason, relates_to edge to
 #          Security policy & risk, candidate); role bss:role/security-incident-responder (description);
 #          Business Support domain map (Security operations & incident response); Business Support context
@@ -32,6 +35,7 @@ Feature: Security monitoring
     Then an alert is raised for the Security incident responder
     And whether the event is a security incident is decided in Security incident response, not here
 
+  @proposed
   Scenario: An event that needs no action raises no alert and stays open to review
     Given AI triage finds that a security event needs no action
     When the event has been triaged

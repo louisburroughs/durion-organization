@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/tmlu-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/tmlu-steward
 # capability: pt:capability/tmlu-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: pt:catalog/policy/team-keeps-its-own-tmlu-records, mgmt:catalog/invariant/only-management-ends-employment
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/tmlu-review);
 #          ontologies/product-team/domain-models/journey-map.md ("Reviewing members' TMLUs"; "Removing a member from
@@ -36,6 +39,7 @@ Feature: TMLU review
     Then the result of the review is that a revision is needed
     And the member's current TMLU stands until an agreed TMLU replaces it in the team's own TMLU records
 
+  @proposed
   Scenario: Evidence that has been gathered is not a review
     Given commitments have been compared with delivered work with the help of AI
     And no review conversation has been held between the member and the team
@@ -73,10 +77,11 @@ Feature: TMLU review
     And Business Support's coaching is offered but is not a condition
 
   # Steward survey, Management 8 (7 December 2026).
-  Scenario: A revision the review finds needed is agreed by the team's consensus with the member as a decider
+  Scenario: A revision the review finds needed is agreed by the team's consensus and by the member as a party
     Given the result of the review is that a revision is needed
     When the revised commitments have been negotiated between the member and the team
-    Then they become the member's TMLU only when the team reaches consensus on them, with the member deciding with the others
+    Then they become the member's TMLU only when the team reaches consensus on them and the member agrees to them as a party
+    And the member does not count when the team consents on its side
     And if the member disagrees, the matter follows the consensus-failure route
 
   # Open register, bss-118 (9 December 2026).

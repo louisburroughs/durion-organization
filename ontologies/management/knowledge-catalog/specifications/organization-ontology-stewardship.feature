@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/organization-ontology-stewardship
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/governance-rules-steward
 # capability: mgmt:capability/organization-ontology-stewardship
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Responsibilities confirmed in
 #          review), CLAUDE.md (layer flow; invention rule; working agreements; checks),
 #          mgmt:rag/organizational-operating-model (Management ontology and corporate constitution),

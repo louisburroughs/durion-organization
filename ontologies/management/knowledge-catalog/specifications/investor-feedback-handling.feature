@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/investor-feedback-handling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/investor-relations-officer
 # capability: mgmt:capability/investor-feedback-handling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Existing investor relations; Strategy),
 #          ontologies/management/domain-models/context-map.md (Existing investor relations to Strategy,
 #          "Investor feedback"; Governance to Existing investor relations, "Disclosure policy"; section 2,
@@ -21,6 +24,7 @@ Feature: Investor feedback handling
     When the feedback is passed on
     Then Strategy has the investor feedback to inform the strategy
 
+  @proposed
   Scenario: A summary is passed on only when the Investor relations officer stands behind it
     Given feedback has been gathered and a summary of it has been prepared
     And the Investor relations officer has not confirmed the summary

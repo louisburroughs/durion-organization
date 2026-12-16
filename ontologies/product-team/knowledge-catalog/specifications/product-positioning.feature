@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/product-positioning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/product-marketer
 # capability: pt:capability/product-positioning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its role edges);
 #          ontologies/product-team/domain-models/domain-map.md (Marketing; authority table);
 #          ontologies/product-team/domain-models/journey-map.md ("Positioning the product", stages 2, 3 and 5);
@@ -9,9 +11,9 @@
 #          pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning;
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # Settled (open-register pt-110): corporate brand rules do not bind a product brand (Go-to-Market 12).
-# Not specified because undecided: whether the
-#          positioning passes the disclosure gate when it leaves the company; what a positioning must state; whether a
-#          market study is a condition; what happens to material in circulation when the positioning changes.
+# Not specified because undecided: what a positioning must state; whether a market study is a condition; what
+#          happens to material in circulation when the positioning changes.
+# Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9).
 #          See Open questions in capabilities/product-positioning.md.
 Feature: Product positioning
   Defining who the product is for and how it is described,

@@ -1,13 +1,15 @@
 # id: tech:catalog/specification/tool-catalog-refresh-in-pipelines
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mcp-generator-maintainer
 # capability: tech:capability/tool-catalog-refresh-in-pipelines
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; Delivery Practices & Tooling;
 #          purpose; scope decisions), ontologies/technical/domain-models/context-map.md ("tool-catalog refresh";
 #          domain coupling), ontologies/technical/domain-models/journey-map.md (Putting the MCP catalog refresh
 #          into a product's pipeline; Setting up the MCP catalog refresh in a team's pipeline),
 #          ontologies/product-team/domain-models/journey-map.md (Changing product behavior through the catalog
-#          first, stage 6), guidelines rule 8 and guide 5 (Established), tech:catalog/contract/mcp-tool-catalog-generation
+#          first, stage 7), guidelines rule 8 and guide 5 (Established), tech:catalog/contract/mcp-tool-catalog-generation
 #          (guarantee 3), graph mode and mode reason (candidate),
 #          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-062, option A)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production

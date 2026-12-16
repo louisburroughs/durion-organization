@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/transfer-candidate-availability
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/talent-pathway-steward
 # capability: tech:capability/transfer-candidate-availability
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Talent Development; Decisions from review,
 #          "Who decides a transfer?"),
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
@@ -32,6 +35,7 @@ Feature: Transfer candidate availability
     Then the member is not made available for selection
     And the member's readiness is left to the readiness review
 
+  @proposed
   Scenario: No profile is listed before the member and the Talent pathway steward have confirmed it
     Given a readiness review has found a member ready to transfer
     And a profile of the member has been prepared from the readiness evidence
@@ -57,11 +61,11 @@ Feature: Transfer candidate availability
     Then the Product Team knows that none is ready
     And no member who has not been found ready is put forward in place of one
 
-  Scenario: Product portfolio management is shown the members available when it forms a new team
-    Given Product portfolio management is forming a new Product Team's first members or rebuilding a team that has lost most of its people
+  Scenario: The members available are shown when a new team is formed in Product portfolio management
+    Given a new Product Team's first members are being formed in Product portfolio management, or a team that has lost most of its people is being rebuilt there
     When the Chief technology officer asks which Technical Team members are available
-    Then it is shown the same view a selecting team is given, only ready members whose profile the member confirmed
-    And a member moves only if Product portfolio management selects the member and the member agrees
+    Then the Chief technology officer, with the Portfolio steward, is shown the same view a selecting team is given, only ready members whose profile the member confirmed
+    And a member moves only if the member is selected in Product portfolio management and the member agrees
 
   Scenario: The view to Product portfolio management does not replace a running team's selection
     Given a Product Team is running and selects its own members
@@ -70,7 +74,7 @@ Feature: Transfer candidate availability
     And that selection stays in Membership & hiring
 
   Scenario: The view is not given for cover or redeployment while that use is undecided
-    Given Product portfolio management asks for the members available to cover a product or to redeploy people in a collective separation
+    Given the members available are asked for in Product portfolio management to cover a product or to redeploy people in a collective separation
     When the request is received
     Then no member is shown for that purpose
     And the open question is raised as tech.undecided.availability-for-cover-or-redeployment-not-defined

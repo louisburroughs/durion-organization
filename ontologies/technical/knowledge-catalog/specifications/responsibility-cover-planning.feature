@@ -1,20 +1,24 @@
 # id: tech:catalog/specification/responsibility-cover-planning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/tmlu-steward
 # capability: tech:capability/responsibility-cover-planning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from review,
 #          key-person dependency and long absence), ontologies/technical/domain-models/journey-map.md
 #          (member-hiring stage 1; single-holder-cover-review; long-absence-cover),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason and relations of the capability),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-024); BOARD-ANSWERS.md (R-32)
 # rules: none in a catalog; the decisions are cited in capabilities/responsibility-cover-planning.md
 # Not covered, because undecided: whether an unsettled refusal to cover is by itself a cover gap; what counts
 # as a long absence; how notice of a leave reaches the team; where the view of tool and sandbox access
 # comes from; what makes a cover gap one that needs a new member; the knowledge handover when a member leaves.
 # See Open questions in capabilities/responsibility-cover-planning.md.
 Feature: Responsibility cover planning
+  Arranging a second member able to cover each responsibility, knowledge or access held by a single member, and reallocating responsibilities and planning cover during a long absence.
 
   Scenario: A single-holder dependency gets a second member able to cover it
     Given a responsibility of the Technical Team is held by a single member

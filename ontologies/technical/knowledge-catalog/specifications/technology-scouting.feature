@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/technology-scouting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/technology-researcher
 # capability: tech:capability/technology-scouting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Technology research & experiments; purpose
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"),
 #          ontologies/technical/domain-models/context-map.md (section 3, anti-corruption layer; "Technology
@@ -16,16 +19,18 @@
 # scope" of the mode reason, which is not yet set.
 # Not covered, because undecided: what the scouting scope is and who sets it; what follows when the
 # review afterwards finds an entry wrong; how a candidate passes to Vendor and licence assessment or the
-# research agenda; signals from AI & Agent Engineering; trial-only licences. See Open questions in
+# research agenda; signals from AI & Agent Engineering. See Open questions in
 # capabilities/technology-scouting.md.
 Feature: Technology scouting
 
+  @proposed
   Scenario: A technology spotted within the scouting scope is put on the watch list
     Given a new technology, tool or method is found in a source within the scouting scope
     When technology scouting records it
     Then it is on the watch list, described in Durion's own terms with where it was found
     And it is available as a candidate topic for the research agenda
 
+  @proposed
   Scenario: Entries an AI agent records unattended are reviewed afterwards by a person
     Given an AI agent has recorded entries on the watch list with no person present
     When the Technology researcher reviews the watch list

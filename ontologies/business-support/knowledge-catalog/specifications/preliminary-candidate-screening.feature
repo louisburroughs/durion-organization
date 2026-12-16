@@ -1,9 +1,12 @@
 # id: bss:catalog/specification/preliminary-candidate-screening
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/candidate-screener
 # capability: bss:capability/preliminary-candidate-screening
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2; Team Management 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
+# rules: bss:catalog/policy/screening-is-advisory, pt:catalog/policy/team-selects-its-own-members, pt:catalog/invariant/consensus-not-voting, mgmt:catalog/policy/hiring-within-corporate-procedures
 Feature: Preliminary candidate screening
   Candidates are filtered at a team's request and the screened shortlist is
   handed back, with the reasons each candidate passed, for the team to decide.

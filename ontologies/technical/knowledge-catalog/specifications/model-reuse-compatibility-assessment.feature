@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/model-reuse-compatibility-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/semantic-registry-curator
 # capability: tech:capability/model-reuse-compatibility-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, relation "assessment of fit for the Product Team's product"; candidate),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 9),
 #          ontologies/technical/domain-models/journey-map.md (Reusing a shared semantic model, stages 2 and 3),

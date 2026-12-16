@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/legal-obligation-tracking
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/legal-obligation-tracking
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges,
 #          bss:journey/legal-obligation-tracking and bss:journey/contract-template-upkeep),
 #          ontologies/business-support/domain-models/context-map.md (section 1, "regulatory terms" and
@@ -15,16 +18,15 @@
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team
-# Roles named here are candidate roles from the graph; none is agreed.
 # Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source; this capability
 # watches the law and passes changes to Compliance, and keeps no view of its own.
 # Not covered, because undecided: which sources are watched and how often; a US state not recorded as involved;
-# the outside service cannot deliver; hand-overs to Security policy & risk, Marketing methods & training and
-# Standards (no context-map row). See Open questions in capabilities/legal-obligation-tracking.md.
+# the outside service cannot deliver. See Open questions in capabilities/legal-obligation-tracking.md.
 Feature: Legal obligation tracking
   The law is watched for changes that bind Durion, and each change is passed to the Management Team's
   Compliance, whose obligations register is the single source.
 
+  @proposed
   Scenario: A change in the law is assessed and passed to Compliance
     Given a law, regulation or binding obligation affecting Durion has been enacted, amended or newly applies
     And the third-party expert service has said whether and how it binds Durion

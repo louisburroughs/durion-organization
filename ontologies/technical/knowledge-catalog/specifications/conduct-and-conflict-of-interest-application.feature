@@ -1,7 +1,9 @@
 # id: tech:catalog/specification/conduct-and-conflict-of-interest-application
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/consensus-facilitator
 # capability: tech:capability/conduct-and-conflict-of-interest-application
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # rules: pt:catalog/invariant/consensus-not-voting (worded for a Product Team; extended to this team by its domain map)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, mode and mode reason;
 #          tech:journey/conflict-of-interest-declaration; tech:journey/team-consensus-decision, stage 2;
@@ -61,8 +63,8 @@ Feature: Conduct and conflict-of-interest application
     Given members who declared an interest in a selection have stood aside
     And too few members remain to reach consensus on the selection
     When the selection cannot be made
-    Then the matter goes to Business Support's consensus facilitation, then to Governance
-    And the outcome returns the matter to the team, which must then agree itself
+    Then the matter goes to Business Support's consensus facilitation, then to the Management Team for a decision
+    And the Management Team's decision is input that returns the matter to the team, which must then agree itself
     And nobody is selected on the outcome of the escalation alone
 
   Scenario: Anyone may raise a member's interest; the member declares it and stands aside

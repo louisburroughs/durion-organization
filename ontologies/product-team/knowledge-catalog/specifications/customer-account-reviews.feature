@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/customer-account-reviews
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/customer-success-partner
 # capability: pt:capability/customer-account-reviews
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
 #          ontologies/product-team/domain-models/journey-map.md (Customer account review cycle, stages 2 to 4;
 #          Recovering an at-risk account, stages 2 and 5),
@@ -13,6 +16,7 @@
 # outcome or signal may name a person. See Open questions in capabilities/customer-account-reviews.md.
 Feature: Customer account reviews
 
+  @proposed
   Scenario: A review is held with the customer by a person and its outcome is recorded
     Given an account is with Customer success & accounts
     And an account review has fallen due or been requested
@@ -65,7 +69,7 @@ Feature: Customer account reviews
     Then it is recorded in Customer account reviews with its reasons
     And the team is told
 
-  Scenario: Customer success & accounts opens a support case for the customer with its agreement
+  Scenario: A support case is opened for the customer from Customer success & accounts, with its agreement
     Given recovery of an at-risk account calls for support
     And the customer agrees that a support case be opened for it
     When the Customer success partner opens the support case

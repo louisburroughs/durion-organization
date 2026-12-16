@@ -1,9 +1,12 @@
 # id: pt:catalog/specification/financial-risk-reporting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/team-finance-steward
 # capability: pt:capability/financial-risk-reporting
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory
-# Roles are candidates from the graph. No threshold or period is stated because none is recorded.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; bss:catalog/policy/financial-advice-is-advisory; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+# Roles are from the graph, accepted in approval round 4a. No threshold or period is stated because none is recorded.
 # Decided 9 December 2026 (L3, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md):
 #          the financial risk reaches Enterprise risk only inside the team's one risk report (pt:capability/team-risk-reporting).
 # Decided 9 December 2026 (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, pt-028): the input stands on the
@@ -15,6 +18,7 @@ Feature: Financial risk reporting
   the team's own vendors, as an input to the team's one risk report for the Management Team's Enterprise risk.
 
   # Journey: mgmt:journey/portfolio-review-cycle, stage 1; pt:journey/financial-risk-reporting, stage 1
+  @proposed
   Scenario: Financial risks found in the budget, forecast and P&L are reported once approved
     Given the Product Team has an operating budget, a forecast or a product P&L to read
     And financial risks have been identified in them and drafted as a report

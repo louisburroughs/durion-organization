@@ -1,8 +1,11 @@
 # id: bss:catalog/specification/team-coaching
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/self-management-coach
 # capability: bss:capability/team-coaching
-# Roles named here are candidate roles from the graph; none is agreed.
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
+# Roles named here are roles from the graph, accepted in approval round 4a.
 # Written for bss:journey/new-member-onboarding, stage 2. The Business Support Team's own
 # coaching and what crosses the wall follow the steward survey, Coaching & Advice 2, 4 and 6;
 # coaching on request and not built into every introduction, Team Management 16.
@@ -44,6 +47,7 @@ Feature: Team coaching
     And no approval from Team & individual coaching is needed
     And coaching is not built into the introduction; it is offered on request
 
+  @proposed
   Scenario: A person coaches and AI only helps to prepare
     Given a team has asked for team coaching
     When the Self-management coach, with the help of AI, prepares sessions and materials

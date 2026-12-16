@@ -1,7 +1,10 @@
 # id: pt:catalog/specification/team-decision-record
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/consensus-facilitator
 # capability: pt:capability/team-decision-record
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # rules: pt:catalog/invariant/consensus-not-voting
 # sources: ontologies/product-team/domain-models/domain-map.md (Management domain: "Consensus decisions & escalation";
 #          Decisions from review: "How far do legal holds and the retention schedule reach?");
@@ -28,6 +31,7 @@ Feature: Team decision record
     Then the team decision record holds the decision
     And the members of the Product Team can find it
 
+  @proposed
   Scenario: A decision entry does not stand until its wording is confirmed
     Given a decision entry has been drafted for a decision of the Product Team
     And its wording has not been confirmed as stating what the members agreed

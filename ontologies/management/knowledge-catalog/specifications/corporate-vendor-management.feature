@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/corporate-vendor-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/corporate-buyer
 # capability: mgmt:capability/corporate-vendor-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Procurement; Decisions from
 #          review, "Who runs workplace technology and buys for the corporation?"; "Who owns disputes and
 #          litigation ...?"),
@@ -30,6 +33,7 @@ Feature: Corporate vendor management
     Then the relationship with the vendor is held in Procurement
     And the Corporate buyer answers for it
 
+  @proposed
   Scenario: A vendor's performance is reviewed from the experience reported and discussed by a person
     Given a vendor of the corporation is managed in Procurement
     And the Workplace technology administrator has reported day-to-day experience of the vendor's service

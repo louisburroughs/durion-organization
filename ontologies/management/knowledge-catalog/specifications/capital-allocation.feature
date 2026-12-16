@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/capital-allocation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/treasurer
 # capability: mgmt:capability/capital-allocation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning;
 #          Decisions from review, "Who plans the corporation's own capital spending?"),
 #          ontologies/management/domain-models/context-map.md (section 1, Strategy, Product portfolio
@@ -11,29 +13,31 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9),
 #          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9),
-#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C39; The Board, C-08)
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (C39; The Board, C-08),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-01)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Not covered, because undecided: what happens when the capital available does not cover the investment
 # cases; how an envelope is changed between planning rounds; how a funding envelope reaches Human
-# Resources; funding of products not yet profitable. See Open questions in capabilities/capital-allocation.md.
+# Resources; how the phased release of a product's envelope is set (the principle is answered: P-01, third
+# open register). See Open questions in capabilities/capital-allocation.md.
 Feature: Capital allocation
 
   Scenario: The portfolio has a funding envelope
-    Given Strategy has set the strategic priorities
-    And Product portfolio management has sent an investment case for each product and team
+    Given the strategic priorities have been set in Strategy
+    And an investment case for each product and team has been sent from Product portfolio management
     When the Management Team has agreed the capital allocation by consensus
     And the board has approved it through Board reporting
     Then the portfolio has a funding envelope: the capital available for ventures and any conditions on its use
     And the portfolio envelope has passed to Product portfolio management
-    And each venture's envelope is set within it by Product portfolio management, not here
+    And each venture's envelope is set within it in Product portfolio management, not here
 
   Scenario: A venture envelope beyond the portfolio envelope comes back to Capital planning first
     Given the portfolio envelope has passed to Product portfolio management
     When a venture's envelope would go beyond the portfolio envelope or its conditions
     Then it comes back to Capital planning first
     And no venture envelope beyond the portfolio envelope is set until Capital planning has dealt with it
-    And Capital planning either widens the portfolio envelope or returns the case with the room left, and records which
-    And Capital planning never resizes the venture's envelope itself
+    And in Capital planning the portfolio envelope is either widened or the case is returned with the room left, and which is recorded
+    And the venture's envelope is never resized in Capital planning
     # Fifth open register, mgmt5-002 (by consent, draft). A widening outside the board-approved
     # budget, or above P-39's line, goes to the board first (P-39).
 
@@ -65,9 +69,9 @@ Feature: Capital allocation
   Scenario: A team's request for further funding is decided with Capital planning
     Given a team's agreed budget does not cover a need
     And the team has made a separate funding request to Product portfolio management
-    When Product portfolio management decides the request
-    Then it decides it together with Capital planning
-    And Capital planning gives its part, whether and how much the funding envelopes allow, to Product portfolio management only
+    When the request is decided in Product portfolio management
+    Then it is decided together with Capital planning
+    And Capital planning's part, whether and how much the funding envelopes allow, goes to Product portfolio management only
     And the decision back goes from Product portfolio management to the requesting team's Team budget & P&L
     And no funding envelope and no team budget is changed by Capital planning's part
 
@@ -83,6 +87,6 @@ Feature: Capital allocation
     Then no funding envelope is set
 
   Scenario: The allocation is drawn up against actuals from the books
-    Given Accounting & financial reporting has supplied the actuals
+    Given the actuals have been supplied from Accounting & financial reporting
     When the capital allocation is drawn up
     Then the allocation is set against those actuals

@@ -1,7 +1,9 @@
 # id: pt:catalog/specification/customer-analysis
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/customer-analysis
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Business analytics),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stage 1),

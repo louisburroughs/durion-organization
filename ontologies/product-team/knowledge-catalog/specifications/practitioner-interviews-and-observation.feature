@@ -1,13 +1,17 @@
 # id: pt:catalog/specification/practitioner-interviews-and-observation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/practitioner-researcher
 # capability: pt:capability/practitioner-interviews-and-observation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/journey-map.md (Running a round of practitioner research;
 #          Building the ontology of an existing product, stage 14); guidelines/product-ontology/04-practitioner-research.md;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4, 5 and 6)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog,
-#        tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+#        tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention,
+#        bss:catalog/policy/privacy-requirements-published-once-for-every-team,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Decided 7 December 2026: attributed evidence names a pseudonymous research record (Product Ontology 4); consent is
 # recorded in Research privacy safeguards before the method choice, and recruitment and any incentive sit here
 # (Product Ontology 5); a person is always present in an AI-run session, only a piloted method version is offered, and
@@ -73,7 +77,7 @@ Feature: Practitioner interviews and observation
     And the safeguards and consent have been recorded in Research privacy safeguards
     When practitioners are found for the pilot
     Then the team recruits them in this capability
-    And the Technical Team's Practitioner research methods recruits nobody
+    And nobody is recruited in the Technical Team's Practitioner research methods
 
   Scenario: Nothing more is recorded from a practitioner who has withdrawn
     Given a practitioner's withdrawal has been recorded in Research privacy safeguards

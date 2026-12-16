@@ -1,14 +1,16 @@
 # id: pt:catalog/specification/proposed-ontology-drafting
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/venture-proposer
 # capability: pt:capability/proposed-ontology-drafting
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/domain-models/domain-map.md (Product Evolution; New product & ontology proposals;
 #          What the team decides, and what is reserved); ontologies/product-team/domain-models/context-map.md
 #          (New product & ontology proposals to Domain modeling & context mapping, "proposed ontology"; Product roadmap
 #          & improvement to Domain modeling & context mapping, "scope changes"); ontologies/product-team/knowledge-graph/graph.yaml
 #          (mode and mode reason; roles); ontologies/management/domain-models/journey-map.md; guidelines/product-ontology/README.md;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 2 and 7)
-# Roles are candidates from the Product Team graph. The mode (AI-led, human-approved) is a candidate.
+# Roles are from the Product Team graph, accepted in approval round 4a. The mode (AI-led, human-approved) is a candidate.
 # Not specified because undecided: what a proposed ontology must contain; an idea whose place inside or outside the
 #          existing product's scope is unclear; what becomes of it when the proposal is declined; drafting when the
 #          Technical Team or the Management Team proposes.

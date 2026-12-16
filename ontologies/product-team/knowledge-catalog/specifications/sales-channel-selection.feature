@@ -1,13 +1,17 @@
 # id: pt:catalog/specification/sales-channel-selection
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/account-executive
 # capability: pt:capability/sales-channel-selection
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Choosing and reviewing sales channels, stages 1 to 4 and the stage 2 gap),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, sales partners),
 #          pt:catalog/invariant/consensus-not-voting,
 #          pt:catalog/contract/channel-performance-analysis (guarantee 4),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 14)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 14),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
 # Not covered, because undecided: what counts as a sales channel; how often channels are reviewed; whether the agreed
 # channels are entered in the team decision record.
 # See Open questions in capabilities/sales-channel-selection.md.
@@ -32,12 +36,14 @@ Feature: Sales channel selection
     Then the proposal stays a proposal
     And no vote or tie-breaker makes it the team's sales channels
 
+  @proposed
   Scenario: Findings and options from AI are not the choice of channels
     Given channel findings and options supplied by AI are available
     When the channel proposal is recorded
     Then only the channels the Account executive has chosen are in the proposal
     And no finding or option is a sales channel of the team until the team has agreed it
 
+  @proposed
   Scenario: A sales-partner channel is not selected while sales partners are out of scope
     Given sales partners are out of scope for now
     When a reseller, referral partner or marketplace is put forward as a sales channel

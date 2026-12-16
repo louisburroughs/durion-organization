@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/learning-effectiveness-review
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/capability-assessor
 # capability: tech:capability/learning-effectiveness-review
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/journey-map.md (Growing a member's skills through mentoring and
 #          experiments, stages 4 and 5 and outcome), tech:catalog/contract/development-planning (guarantee 2),
 #          tech:catalog/contract/experiment-based-learning (guarantee 5),
@@ -28,6 +31,7 @@ Feature: Learning effectiveness review
     Then a progress finding records whether the member is showing the growth set out in the plan
     And the finding is available to the Mentor and to the revision of the development plan
 
+  @proposed
   Scenario: A comparison an AI agent prepares is not a progress finding
     Given an AI agent has compared a member's evidence of growth with the development plan
     And the Capability assessor has not judged the comparison
@@ -70,6 +74,7 @@ Feature: Learning effectiveness review
     And after the review it is summarised without names
     And the raw feedback is deleted within 12 months
 
+  @proposed
   Scenario: Each piece of raw feedback is deleted 12 months after it was collected
     Given a piece of raw member feedback was collected on a known day
     And no legal hold covers it

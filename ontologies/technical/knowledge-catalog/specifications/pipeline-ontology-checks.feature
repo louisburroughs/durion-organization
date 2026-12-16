@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/pipeline-ontology-checks
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/ontology-quality-toolsmith
 # capability: tech:capability/pipeline-ontology-checks
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Delivery Practices & Tooling;
 #          purpose; scope decisions), ontologies/technical/domain-models/context-map.md ("ontology checks";
 #          domain coupling), ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and
@@ -12,7 +15,7 @@
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9;
 #            Experimentation & Innovation 4), ontologies/product-team/domain-models/decisions-steward-survey.md
-#            (Product Development 3 and 8)
+#            (Product Development 3 and 8); Experimentation & Innovation 9; open-register-2/FINAL-SET.md (tech2-022)
 # Not covered, because undecided: the line with Ontology check integration; which capability carries the
 # warning to teams running a faulty check.
 # See Open questions in capabilities/pipeline-ontology-checks.md.
@@ -44,6 +47,7 @@ Feature: Pipeline ontology checks
     And the Technical Team approves or blocks nothing in the team's release
     And the Product Team remains accountable for its ontology
 
+  @proposed
   Scenario: The same checks give the same findings on the same ontology
     Given a release of the pipeline ontology checks
     And an ontology that has not changed
@@ -62,7 +66,7 @@ Feature: Pipeline ontology checks
     Given a release of the pipeline ontology checks exists
     When it is offered to Product Teams
     Then the packaged pipeline steps reach DevOps on "pipeline tooling, CI checks"
-    And the tools reach Catalog stewardship & change control on "ontology validation tooling"
+    And the tools reach Catalog stewardship & change control on "ontology validation tooling" from the coverage, freshness and consistency capabilities, not from this one
 
   Scenario: Findings reach the Technical Team only when the team shares them
     Given a Product Team has ontology check findings

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/component-inventory-tooling
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/component-inventory-tooling
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/knowledge-graph/graph.yaml (description and mode reason; candidate),
 #          ontologies/technical/domain-models/domain-map.md (Scope decisions "DevOps, CI/CD & reliability" and
 #          "Production operations"; Decisions from review, "Who records the third-party and open-source components
@@ -13,10 +16,10 @@
 # rules: pt:catalog/policy/team-records-the-components-its-product-ships,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Not covered, because undecided: which build manifests are read and what an entry holds; what the team is told when a
-# build's manifests cannot be read; whether component records reach Security operations & incident response or the
-# register; whether a team must use this tooling. See Open questions in capabilities/component-inventory-tooling.md.
+# build's manifests cannot be read; whether a team must use this tooling. See Open questions in capabilities/component-inventory-tooling.md.
 Feature: Component inventory tooling
 
+  @proposed
   Scenario: A build lists the components and versions the release ships
     Given a Product Team runs the component inventory tooling in its own pipeline
     When the team builds a release of its product

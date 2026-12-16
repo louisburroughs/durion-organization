@@ -1,7 +1,9 @@
 # id: mgmt:catalog/specification/vision-and-mission-stewardship
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/vision-and-mission-stewardship
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges; basis: proposal),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-strategy-cycle, stage 4),
 #          ontologies/management/domain-models/domain-map.md (Strategy; Brand & corporate communications),
@@ -11,7 +13,6 @@
 # scenarios move to Strategic theme setting when the graph folds the capability.
 # Not covered, because undecided: what follows when the themes and goals do not align; whether they bind a
 # team; a change while themes, goals or communications rest on them.
-# The second scenario rests on the candidate mode (AI-assisted).
 # See Open questions in capabilities/vision-and-mission-stewardship.md.
 Feature: Vision and mission stewardship
 

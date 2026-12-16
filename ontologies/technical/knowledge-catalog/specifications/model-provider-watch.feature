@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/model-provider-watch
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/model-provider-watcher
 # capability: tech:capability/model-provider-watch
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; Decisions from review,
 #          "Who watches the risk from AI agents and from the AI model providers they depend on?"; scope
 #          decision "Production operations"),
@@ -27,6 +30,7 @@ Feature: Model provider watch
     Then the Product Team is given a model change notice, in Product engineering
     And the notice says which model is affected and what the provider announced
 
+  @proposed
   Scenario: Notice is given without waiting for a person, and the Model provider watcher reviews afterwards
     Given an AI model provider has announced a change to a model
     And a Product Team is known to depend on that model

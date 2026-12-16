@@ -1,28 +1,28 @@
 # id: mgmt:catalog/specification/internal-capability-assessment
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/chief-executive-officer
 # capability: mgmt:capability/internal-capability-assessment
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/management/knowledge-graph/graph.yaml (candidate capability: description, mode reason, edges),
 #          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources;
 #          All domains to Risk & Compliance),
 #          ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, "Who owns restructuring,
 #          mergers, acquisitions and exit?")
 # rules: none in the catalog for this capability
-# The first two scenarios rest on the capability's candidate description and mode, not on a recorded decision.
 # Not covered, because undecided: what the assessment must cover; an assessment with a source missing; who may
-# read an assessment made for a transaction in negotiation; whether the approval is the CEO's or the team's
-# consensus; a source that changes after the assessment is relied on.
+# read an assessment made for a transaction in negotiation; a source that changes after the assessment is relied on.
 # See Open questions in capabilities/internal-capability-assessment.md.
 Feature: Internal capability assessment
 
   Scenario: An approved assessment is available as an input to strategy
     Given an assessment of the corporation has been compiled from the financial position, the enterprise risk picture and the state of the products and Product Teams
-    When the Chief executive officer approves the assessment
+    When the Management Team approves the assessment by consensus
     Then the assessment is available as an input to strategy
 
   Scenario: An assessment that is not approved is not relied on
     Given an assessment of the corporation has been compiled
-    And the Chief executive officer has not approved it
+    And the Management Team has not approved it by consensus
     When strategy work asks for the assessment
     Then no assessment is given as approved
     And the compiled draft is not passed on in its place

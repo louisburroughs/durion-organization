@@ -1,7 +1,10 @@
 # id: mgmt:catalog/specification/billing-provider-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: mgmt:role/billing-operations-specialist
 # capability: mgmt:capability/billing-provider-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/management/domain-models/domain-map.md (Revenue collection & billing operations; Decisions
 #          from review, shared vendor decision; billing service separate from the finance system),
 #          ontologies/management/domain-models/context-map.md (Billing service provider),
@@ -17,6 +20,7 @@ Feature: Billing provider management
     When the operational set-up for the provider is carried out
     Then the day-to-day work with the provider is taken up in Revenue collection & billing operations
 
+  @proposed
   Scenario: A matter in the provider's handling of card payments or sales tax is taken up with the provider
     Given a signed contract with the billing provider is held in Procurement
     And a matter has arisen in the provider's handling of card payments or sales tax

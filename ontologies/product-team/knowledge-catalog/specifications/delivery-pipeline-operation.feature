@@ -1,15 +1,19 @@
 # id: pt:catalog/specification/delivery-pipeline-operation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/delivery-engineer
 # capability: pt:capability/delivery-pipeline-operation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/product-team/domain-models/domain-map.md (DevOps; Product Development),
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate mode, secondary mode and reason),
 #          ontologies/technical/domain-models/journey-map.md (Supplying tooling for a mandatory cross-team change, stage 5),
 #          tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks (Permitted interactions),
 #          pt:catalog/contract/release-deployment (precondition 1),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 8)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 8),
+#          ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-056)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
-# Not covered, because undecided: what counts as evidence that the change is done; how the tooling reaches DevOps; how progress reaches
+# Not covered, because undecided: how progress reaches
 # Project management; who besides the Delivery engineer approves a pipeline change.
 # See Open questions in capabilities/delivery-pipeline-operation.md.
 Feature: Delivery pipeline operation
@@ -20,6 +24,7 @@ Feature: Delivery pipeline operation
     Then the change is built and its checks are run as code
     And the result is recorded for the change
 
+  @proposed
   Scenario: A change to a pipeline stands only once the Delivery engineer approves it
     Given a change to the team's pipeline has been drafted with AI help
     When the Delivery engineer has not approved it
@@ -46,6 +51,7 @@ Feature: Delivery pipeline operation
     Then Catalog stewardship & change control can read it
 
   # Fourth open register tech4-056 (R-45): the Technical Team warns adopters; DevOps reads it as advice.
+  @proposed
   Scenario: A warning of faulty delivery tooling is advice and DevOps decides what to do
     Given the team's pipeline uses a version of API contract tooling the team adopted
     When the Technical Team warns the adopters that the version has a fault

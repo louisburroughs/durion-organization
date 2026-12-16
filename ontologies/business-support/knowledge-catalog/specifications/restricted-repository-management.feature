@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/restricted-repository-management
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/records-manager
 # capability: bss:capability/restricted-repository-management
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/domain-models/domain-map.md (Records management & retention;
 #          Decisions from review, how far legal holds and the retention schedule reach),
 #          ontologies/business-support/domain-models/context-map.md (section 1, Identity & access
@@ -16,7 +19,6 @@
 # Scope: written for bss:journey/applicant-record-lifecycle, stage 1. The applicant record is held in
 # Candidate screening support, not here (People Enablement 2); the other scenarios state what holds for
 # any record a restricted repository holds.
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: which records count as sensitive; what the repository rules say; what the
 # Records manager may decide for a case the rules do not cover; how a record arrives from another
 # domain. See Open questions in capabilities/restricted-repository-management.md.
@@ -41,6 +43,7 @@ Feature: Restricted repository management
     Then the record is kept for its published period and while a hold applies
     And nothing is disposed of by the keeping of the restricted repository
 
+  @proposed
   Scenario: A case the repository rules do not cover goes to the Records manager
     Given a record is put forward for a restricted repository
     And the repository rules do not cover it

@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/pipeline-tooling-provision
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/pipeline-tooling-engineer
 # capability: tech:capability/pipeline-tooling-provision
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (purpose, "Practices and tooling, not execution" and
 #          "Demonstrate, don't police"; CI/CD practices & pipeline tooling; Scope decisions, "DevOps, CI/CD &
 #          reliability" and "Production operations"),
@@ -44,6 +47,7 @@ Feature: Pipeline tooling provision
     When it is to be made available
     Then it is available to no Product Team until it is versioned
 
+  @proposed
   Scenario: Tooling drafted with AI help reaches no team until a person approves it
     Given a release of pipeline tooling has been drafted with AI help
     When the Pipeline tooling engineer has not approved it, or has declined it

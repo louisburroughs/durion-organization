@@ -1,7 +1,10 @@
 # id: bss:catalog/specification/legal-awareness-training
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: bss:role/regulatory-advisor
 # capability: bss:capability/legal-awareness-training
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges and mode reason,
 #          bss:journey/legal-awareness-training and bss:journey/legal-obligation-tracking),
 #          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2),
@@ -14,7 +17,6 @@
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
-# Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the outside
 # service cannot deliver; a named record of who completed training a law requires (an employer's record,
 # not kept here; which states require it is evidence still needed); which US
@@ -23,6 +25,7 @@ Feature: Legal awareness training
   Teams are taught the legal constraints that recur in their work, so they recognise them before asking for
   advice.
 
+  @proposed
   Scenario: Approved training on a recurring legal constraint is delivered to teams
     Given recurring questions, a change in the law or a team's request show a training need
     And the third-party expert service has supplied or checked the legal content of the training

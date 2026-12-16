@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/experiment-based-learning
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/mentor
 # capability: tech:capability/experiment-based-learning
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 1 scenario tagged @proposed stays proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/context-map.md (Technology research & experiments to
 #          Mentoring & skill growth, "learning through experiments"), ontologies/technical/domain-models/journey-map.md
 #          (Growing a member's skills through mentoring and experiments, trigger and stages 1, 2 and 4),
@@ -16,7 +19,8 @@
 # the experiment's sandbox is requested in Sandbox provisioning and granted in Identity & access management (no scenario
 # here: this capability grants none).
 # Not covered, because undecided: what happens when no experiment fits the plan or an experiment ends early; what the
-# Mentor's evidence of growth holds; a member a Product Team hired directly.
+# Mentor's evidence of growth holds. Decided (Talent Development 10): a member a Product Team hired directly learns
+# here only with a Technical Team mentor matched on that team's request (no scenario here).
 # See Open questions in capabilities/experiment-based-learning.md.
 Feature: Experiment-based learning
 
@@ -28,6 +32,7 @@ Feature: Experiment-based learning
     Then the member works on the experiment alongside the Mentor
     And the Mentor's evidence of the member's growth from the work is available to the check of progress against the plan
 
+  @proposed
   Scenario: An experiment an AI agent suggests is not a choice
     Given an AI agent has suggested experiments that may fit a member's development plan
     And no Mentor has chosen any of them

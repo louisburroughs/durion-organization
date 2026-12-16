@@ -1,15 +1,18 @@
 # id: pt:catalog/specification/analytics-data-preparation
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: pt:role/business-analyst
 # capability: pt:capability/analytics-data-preparation
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only,
 #          bss:catalog/contract/analytics-method-library (guarantees 1 and 3),
 #          ontologies/product-team/domain-models/journey-map.md (analysis request; commercial results reporting),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11)
-# Not covered, because undecided: which states and provinces apply to identifiable customer data; reporting a data quality
-# problem; data from the team's other domains. (Billing and revenue data from central billing: row settled by the third open
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 11),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 19)
+# Not covered, because undecided: which states and provinces apply to identifiable customer data; how a data quality
+# problem is reported (that the report carries no personal data is settled, Go-to-Market 19); data from the team's other domains. (Billing and revenue data from central billing: row settled by the third open
 # register, pt3-048; its contract and event are not written, so no scenario yet.)
 # See Open questions in capabilities/analytics-data-preparation.md.
 Feature: Analytics data preparation

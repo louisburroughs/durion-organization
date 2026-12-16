@@ -1,7 +1,10 @@
 # id: tech:catalog/specification/adoption-support
-# status: draft
-# steward: TBD
+# status: accepted
+# version: 1.0.0
+# steward: tech:role/innovation-disseminator
 # capability: tech:capability/adoption-support
+# decision: mgmt:model/domain-map, Decisions from review, 15 December 2026: approval round 5c (specifications)
+# proposed: 2 scenarios tagged @proposed stay proposals (approval round 5c)
 # sources: ontologies/technical/domain-models/domain-map.md (Packaging & dissemination; purpose "Practices
 #          and tooling, not execution" and "Demonstrate, don't police"; Decisions from review "How many
 #          registers ...?"),
@@ -21,6 +24,7 @@
 # reasons for not recommending. See Open questions in capabilities/adoption-support.md.
 Feature: Adoption support
 
+  @proposed
   Scenario: A team that wants a recommended framework is shown it working
     Given the Technical Team has recommended an agent framework and the register shows it
     And a Product Team asks to see the framework
@@ -48,6 +52,7 @@ Feature: Adoption support
     Then the team has been asked for no approval and given none
     And the team remains free not to adopt the framework
 
+  @proposed
   Scenario: Help during implementation follows the team's own decision and leaves the work to the team
     Given a Product Team has decided by its own consensus to adopt a recommended framework
     When the Innovation disseminator helps the team during implementation
