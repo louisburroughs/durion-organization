@@ -54,3 +54,33 @@ The Board confirmed the round on 16 December 2026 and chose the recommended opti
 ## Step 4: apply
 
 Each domain agent applies every findings row on its own tool designs, from its own review, the other side's and the flag review, with the changes in [`apply/CHANGES.md`](apply/CHANGES.md); the worklists are in `apply/`. Each part lists the operations and events that are proposed after the apply (`apply/marks/`) and notes changes to other files (`apply/notes/`). A script then sets the fields.
+
+**Done.** All 44 worklists were applied to the tool designs. Three operations were removed (the two approve operations and the hand-over of a team's budget), with the events that named them; a few consumes entries were added where the consent settled them. Sixteen unattended operations now carry `on_behalf_of: required`. A script then set, on every file: `status: accepted`, `version: 1.0.0`, the capability entry's steward, `decision` naming the Management domain map row of 16 December 2026, a header comment saying what the approval covers, and `proposed: true` with a `proposed_note` on each operation and event the home agent listed.
+
+| | All | Proposed | Decided |
+| --- | --- | --- | --- |
+| Operations | 3,007 | 2,783 | 224 |
+| Events | 758 | 239 | 519 |
+
+In 537 of the 695 tool designs every operation is proposed. A script's pre-check of the cited terms and codes found no operation the agents had left decided against the one reading. Ten event entries were marked proposed to match their other side ([`apply/RECONCILE.md`](apply/RECONCILE.md)).
+
+`scripts/tool_models.py` now allows `decision` on a file and `proposed` and `proposed_note` on an operation and an event. `scripts/generate_tools.py` gives the assembled files the status of the team's operations files; the three files of each team were regenerated and are `accepted`.
+
+The changes the apply noted for other files are in `apply/FOLLOW-UP-<team>.md`. Carried out: 23 hand-written permission descriptions and 12 access-bundle descriptions corrected as the notes gave them, the People-practice trainer removed from the satisfaction-result bundle (People Enablement 6), and four error codes retired that no contract, specification or tool design cites any more (the marketing disclosure-gate code; requirements definition at contract drafting; the agent-tooling validation route; observation evidence attribution). Parked: the difference on delegated limit values (Business Support domain map), whether `on_behalf_of` names a role or a person (Technical domain map), and The Board's three open points (Management domain map, open question 18).
+
+All ten checks pass, with `export_rdf.py`, `catalog_models.py` and `tool_models.py`.
+
+## Later work
+
+Approval leaves these open; none blocks it.
+
+- **The proposed operations and events.** Each stays a proposal until a recorded decision settles it and its mark is removed. Most rest on a *Proposed* contract term or a draft error code, so they follow the contracts' later work (round 6).
+- **Mode, provider and realization**, and what follows only from them (approval blocks, `ai_agent` values, callers no decision names), are not approved.
+- **The Board's open points:** the reach of the rule on unattended charges; the reach of the rule on AI agents and TMLU content; where a venture's funding envelope is set (Management domain map, open question 18).
+- **Four personal-data cells of accepted contracts** the flag review doubts: members' commitments (new-member onboarding), the employee's team (payroll processing), role and team (advancement outcome intake), engagement signals (engagement measurement). Each is for its contract's steward. In engagement measurement the tool design keeps the stricter `true` mark, which Data Management & Security held in consent, until the cell is settled.
+- **Changes one team's notes ask of another team's tool design** and the agents' points to confirm (a few judgement calls on whether an open point is the operation's own; wording the agents wrote where no row gave text, mostly the sentence that a rule's reach is open and the flag-review line): listed in each `apply/FOLLOW-UP-<team>.md`.
+- **Stale text in accepted contracts and entries** the agents met (B37): listed in the same files; not changed in this round.
+- **Events with no consuming entry, or no id** (B9, B10, B18, B27, B28), and the vendor-advice events that cite a *Proposed* contract row (B19): open.
+- **Hand-written descriptions** in `permissions.yaml` and `access-capabilities.yaml` were not read in full; some still read TODO, and the tool check warns on them.
+- **The flag review** checked the rows a script or a reviewer marked doubtful against the contracts, not every row.
+- **Realization notes** that name a kind of technology, or say an outside service is instructed through Legal, where no agreed text exists (B15).

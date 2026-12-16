@@ -684,7 +684,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Record that the Business Support Team reached consensus on a matter, or that it stays undecided; touches each member's own position and, in hiring, the identity of the person selected.
+  description: Record that the Business Support Team reached consensus on a matter, that it stays undecided, or that the Management Team decided a matter the team escalated, kept apart from the team's own decision; touches each member's own position and, in hiring, the identity of the person selected.
   described: true
 - id: bss:permission/consensus-decision-making/check-team-decision
   capability: bss:capability/consensus-decision-making
@@ -1624,7 +1624,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Lets the holder record what the Management Team returned on an escalated issue so the team can take it up; on a hiring decision this is input, never the team's decision.
+  description: Lets the holder record what came back on an escalated issue (the Management Team's decision, the board's answer given on the Management Team's referral, or a notice that the matter has stalled) so the team can take it up; on a hiring decision this is input, never the team's decision.
   described: true
 - id: bss:permission/escalation-to-management-team/read-escalation
   capability: bss:capability/escalation-to-management-team
@@ -1864,7 +1864,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: 'See whether the Business Support Team''s own hire is ready to hand over: who the team selected, the open vacancy and its published role, and whether the budget for the hire is confirmed. Shows who the selected person is.'
+  description: 'See whether the Business Support Team''s own hire is ready to hand over: who the team selected, and the open vacancy and its published role. Shows who the selected person is.'
   described: true
 - id: bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire
   capability: bss:capability/hiring-under-corporate-procedures
@@ -2434,7 +2434,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Lets the holder, or an AI agent acting for them, draft a change to the view of Durion's legal obligations and put it before the Regulatory advisor; nothing changes by it.
+  description: Lets the holder, or an AI agent acting for them, state an assessed change in the law for Compliance and put it before the Regulatory advisor; nothing changes by it.
   described: true
 - id: bss:permission/legal-obligation-tracking/approve-obligation-view-change
   capability: bss:capability/legal-obligation-tracking
@@ -2444,7 +2444,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: Lets a person holding the Regulatory advisor role approve a change to the view of Durion's legal obligations, so that it stands and is passed to Compliance, Privacy & data protection and Contract support; never an AI agent.
+  description: Lets a person holding the Regulatory advisor role approve an assessed change in the law, so that it is passed to Compliance and, for a template's regulatory terms, to Contract support; never an AI agent.
   described: true
 - id: bss:permission/licence-clearance-recording/record-licence-clearance
   capability: bss:capability/licence-clearance-recording
@@ -2844,7 +2844,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: Lets the holder ask Candidate screening support for preliminary screening of candidates for the team's own open vacancy; screening never decides and is never a condition of the selection.
+  description: Lets the holder ask, in Candidate screening support, for preliminary screening of candidates for the team's own open vacancy; screening never decides and is never a condition of the selection.
   described: true
 - id: bss:permission/member-selection/request-training
   capability: bss:capability/member-selection
@@ -2854,7 +2854,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Lets the holder ask People-practice training & materials for hiring and interviewing training before the team interviews; the request carries nothing about candidates.
+  description: Lets the holder ask, in People-practice training & materials, for hiring and interviewing training before the team interviews; the request carries nothing about candidates.
   described: true
 - id: bss:permission/member-selection/list-candidates
   capability: bss:capability/member-selection
@@ -4214,7 +4214,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: Lets the holder ask Workplace technology & support to use break-glass access to a registered critical account whose holder is absent or has left; the request authorises nothing and carries no credentials.
+  description: Lets the holder ask, in Workplace technology & support, for the use of break-glass access to a registered critical account whose holder is absent or has left; the request authorises nothing and carries no credentials.
   described: true
 - id: bss:permission/responsibility-allocation/record-emergency-access-use
   capability: bss:capability/responsibility-allocation
@@ -4224,8 +4224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record, with the team's own records, that emergency access the team asked for was used and the account handed to an authorised holder; it authorises nothing and carries no credentials.
+  described: true
 - id: bss:permission/responsibility-cover-planning/list-single-member-dependencies
   capability: bss:capability/responsibility-cover-planning
   kind: query
@@ -4714,7 +4714,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: 'Read the published service catalog: which Business Support services exist and how to ask for each. Holds no personal data.'
+  description: 'Read the published service catalog: which Business Support and Technical Team services are listed and how to ask for each. Holds no personal data.'
   described: true
 - id: bss:permission/service-level-definition/propose-service-level
   capability: bss:capability/service-level-definition
@@ -4864,7 +4864,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: Lets the holder record a team's recorded service request as service usage, by rule; it approves nothing, charges nothing and asks nothing of the team.
+  description: Lets the holder record a team's recorded service request, a delivered screening or a count of deal requests as service usage, by rule; it approves nothing, charges nothing and asks nothing of the team.
   described: true
 - id: bss:permission/service-usage-recording/read-service-usage
   capability: bss:capability/service-usage-recording
@@ -5254,7 +5254,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: 'Allows reading an issued usage report: a team reads its own, and the Service demand analyst reads the reports it has issued.'
+  description: 'Allows reading an issued usage report: a team reads its own or another team''s, and the Service demand analyst reads the reports issued.'
   described: true
 - id: bss:permission/team-work-planning/read-work-plan
   capability: bss:capability/team-work-planning

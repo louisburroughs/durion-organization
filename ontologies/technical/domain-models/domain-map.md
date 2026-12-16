@@ -186,6 +186,7 @@ Open (9 December 2026, from the leftover decisions L1 and L2, `ontologies/manage
 Open (10 December 2026, third open register, `ontologies/management/domain-models/reviews/open-register-3/apply-3/`; not decided):
 
 - Closed on 10 December 2026 (K-04): when a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees; the team may withdraw the need. (This point was open before.)
+- Parked (16 December 2026, approval round 7, A9): every unattended operation of a tool design now carries `on_behalf_of: required`, but the field names a role and rule 8 of the runtime-access policy names a person. Whether the field should name the person the runtime acts for is open, under AI & Agent Engineering with Data Management & Security.
 - Guide 8 (`guidelines/product-ontology/08-how-to-build.md`) still names a person as `human:<id>` in steps 20 and 21 and in the front-matter table. Parked under Knowledge Engineering, Ontology engineering methods (R2-4.3); it needs the Management Team's Standards subdomain.
 - Closed (fourth open register, tech4-041, option a): an escalated matter is received in Governance, whose Escalated deadlock resolution (`mgmt:capability/escalated-deadlock-resolution`) stands for the Management Team's decision; Technical files word it "the Management Team's decision, taken in Escalated deadlock resolution". The Management Team's Consensus facilitator receives and records it (R-12).
 

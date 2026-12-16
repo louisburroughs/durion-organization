@@ -3070,7 +3070,7 @@ access_capabilities:
   - pt:role/roadmap-steward
 - id: pt:access/product-launch-coordination
   label: Coordinating a product launch
-  description: Take in a launch from the roadmap, ask sales, support and education to get ready, track readiness, record the go or no-go judgement and review the launch afterwards.
+  description: Take in a launch from the roadmap, ask sales, support and education to get ready, track readiness, record the team's consensus on the launch and review the launch afterwards.
   described: true
   permissions:
   - pt:permission/product-launch-coordination/record-launch
@@ -3084,7 +3084,7 @@ access_capabilities:
   - pt:role/product-marketer
 - id: pt:access/product-marketing
   label: Product marketing
-  description: Draft and approve the product's positioning, marketing material and campaigns, run approved campaigns and review them; record the positioning the team agreed.
+  description: Draft the product's positioning, draft and approve marketing material and campaigns, run approved campaigns and review them; record the positioning the team agreed.
   described: true
   permissions:
   - pt:permission/product-positioning/propose-positioning
@@ -4367,7 +4367,7 @@ access_capabilities:
   - pt:role/pricing-steward
 - id: pt:access/subscription-order-operation
   label: Take and change subscription orders
-  description: Activate agreed orders, carry out changes and endings, and see subscriptions.
+  description: Take agreed orders and activate them, carry out changes and endings, and see subscriptions.
   described: true
   permissions:
   - pt:permission/subscription-order-handling/record-subscription-order
