@@ -142,7 +142,7 @@ class ErrorCodeRow(Record):
     next_step: StrictStr
     retry: StrictStr
     basis: StrictStr
-    status: Literal["draft", "retired"]
+    status: Literal["draft", "accepted", "retired"]
 
     @classmethod
     def from_line(cls, line: str) -> "ErrorCodeRow":

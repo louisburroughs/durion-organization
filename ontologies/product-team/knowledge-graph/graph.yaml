@@ -32571,3 +32571,23 @@ edges:
     to: tech:policy/ep-dom-16
     type: governed_by
     props: {basis: 'EP-DOM-16, Applies to'}
+  - from: pt:capability/new-venture-proposal
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
+  - from: pt:capability/opportunity-assessment
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
+  - from: pt:capability/product-business-model-outline
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
+  - from: pt:capability/product-business-model-outline
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
+  - from: pt:capability/team-decision-record
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}

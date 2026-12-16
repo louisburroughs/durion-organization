@@ -29049,3 +29049,11 @@ edges:
     props:
       basis: "member-departure-handover contract; Team Management 9 (Business Support steward survey)"
       note: "Decided by The Board, 13 December 2026, contract-table review (G1-018)"
+  - from: bss:capability/records-production
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
+  - from: bss:capability/security-awareness-guidance
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+    props: {basis: 'Approval round 6 (contracts): the contract''s Rules enforced'}
