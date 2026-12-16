@@ -34,3 +34,11 @@ I read only the points Part B names for me. Nothing in B16, B17 or B18 misstates
 ## Objections
 
 None. On A1, A2, A3 and A6 I hold strict; a narrow reading would need a source in the brief or the record that I have not been shown.
+
+## Round 2
+
+- **A3-M: no objection.** It keeps my round 1 reading: `open: true` always means proposed. Moving a point that is not the operation's own to the file's `open_questions` is a correction of the file by its home agent, not a narrower reading of the field. The fix should name the point moved, per operation, as A4 does.
+- **A5-D: no objection; I hold another reading for operations.** In round 1 I read an operation's inputs and outputs as needing "decided rows" (BRIEF.md, "Decided or proposed"). New since then: Data Management & Security, whose flags these are, states that the flag review covers the personal-data cell (CONSENT.md, "Round 1: outcome", A5 and A8). That is its side, and I do not block on it. Retention and "when available" following A6 matches my reading.
+- **A6-S: no objection.** It is my round 1 reading.
+- **A6-N: I object.** Source: BRIEF.md, "Decided or proposed": "An operation that cites one proposed term among decided ones is still proposed; say which term in the note", and an operation's inputs and outputs must be "decided rows". A row that is *Proposed* in part is not a decided row, and the brief does not split a term by the part used. No new evidence has been shown since round 1. What would change my mind: a recorded decision, or a change to the brief by The Board, saying that a row's decided part can be cited on its own. The personal-data cell under A5-D is a different case: a separate review in this round covers it.
+- **B17: I accept that `fault-warning-issued` stays proposed on both sides.** New evidence, checked: the Exposed table of `ontologies/technical/knowledge-catalog/contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md`, last row, marks the event id "*Proposed:* ... a Proposal, fifth open register, pt5-030". By A7 as settled, an event whose id the contract marks *Proposed* is proposed. The consumes entry is still added to delivery-pipeline-operation, as a proposed entry whose note names the event id as the proposed term. Delivery Practices & Tooling consents to the entry, so the agreement I asked for in round 1 is given.

@@ -38,3 +38,13 @@ I read no other findings file beyond what Part B quotes. Nothing quoted there mi
 ## Objections
 
 None to another agent's point. On Part A, I hold strict on A1, A2 and A6 and would change only on a source showing that a `draft` code can sit on a decided row, or that The Board's "decided parts only" was meant to split a term.
+
+## Round 2
+
+No new evidence; my round 1 positions stand. No objection to any of the four readings.
+
+- **A3-M: no objection.** I hold narrow, but the middle reading gives my one row the same result: for `service-level-definition/read-service-levels`, contract open question 6 (further readers) is not the operation's own point, so it moves to the file's `open_questions`, `open` becomes `false`, and the operation is decided on guarantees 1, 4 and 5.
+- **A5-D: no objection.** It is my round 1 reading (narrow for the personal-data cell, Data Management & Security's to review). Retention and "when available" following A6 is consistent with it. None of my rows turns on this.
+- **A6-S: no objection.** It is my round 1 reading (BRIEF: "an operation that cites one proposed term among decided ones is still proposed; say which term in the note").
+- **A6-N: I hold strict but do not object.** No row of mine turns on it: `issue-performance-report`, `record-service-request` and `hand-over-service-request` each rest on other proposed terms and stay proposed under either reading. Round 6 marked "terms or parts of terms" *Proposed* (CLAUDE.md, "Round 6 is done"), so a part can be decided; I have no source that forbids the narrow reading where the finding names that part.
+- **B17:** not addressed to me.

@@ -30,3 +30,13 @@ Eleven of my operations are "proposed in part" on one draft code only. They foll
 ## 4. Other agents' findings on my domain
 
 Only the sentence under B17. The three events proposed on my side (`agent-observability-tooling-offered`, `monitoring-tooling-version-offered`, `observability-practice-offered`) should carry the same mark in `production-ai-agent-oversight.yaml` and `reliability-monitoring.yaml` (home agent `pt-product-development`).
+
+## Round 2
+
+No new evidence reached me, so I hold my round 1 readings.
+
+- **A3-M. No objection.** It is my round 1 reading: the flag is read strictly, and a point that is not the operation's own moves to the file's `open_questions` (a kind 3 fix by the home agent, citing why the point is not the operation's).
+- **A5-D. No objection; I hold strict.** The personal-data cell has its own test, the flag review, settled under A8, so leaving it out of the decided-or-proposed test contradicts no sentence of the brief that I can cite. Retention and "when available" follow A6, which keeps my two SRE-row events proposed in part under A6-S.
+- **A6-S. No objection.** It is my reading.
+- **A6-N. Objection.** Source: BRIEF, "Decided or proposed": "an operation that cites one proposed term among decided ones is still proposed", and the test that the number cited is "not marked *Proposed*". The brief has no test of which part an operation uses, and The Board's method answer is "Decided parts only". What would change my mind: a recorded decision of The Board that a term *Proposed* in part is read part by part.
+- **B17.** Not asked of me. I hold round 1: the consumes entry is added, and the event stays proposed on both sides (contract row marked *Proposed*, pt5-030).

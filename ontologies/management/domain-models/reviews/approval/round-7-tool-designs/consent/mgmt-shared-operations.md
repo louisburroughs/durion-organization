@@ -39,3 +39,12 @@ None found in the rows Part B names. The one correction is in B20 above.
 ## Objections
 
 None. On A1 to A6 I hold strict; I would change only on a source showing a draft code on a decided row.
+
+## Round 2
+
+No new evidence was put to me, so I hold my round 1 positions.
+
+- **A3-M: no objection.** It is my round 1 reading (section 2, A3 and A4). The move cites the settling decision per operation, as A4 settled.
+- **A5-D: no objection.** I hold strict (brief, line 24 area: "its inputs and outputs are decided rows") but can live with it: the brief gives the personal-data marks to Data Management & Security's flag review, and the flag stays a proposal either way. Knock-on in my files if it is adopted: `list-held-critical-accounts` stays proposed (`open: true`, a, line 23); the event `contract-facts-handed-over` (b, line 47) rests only on its personal-data cell and would become decided, with the flag still proposed.
+- **A6-S: no objection.** It is my reading for operations. My round 1 narrow reading for events on timing only (section 1) is not touched by it, since A6-S speaks of operations; if the team reads it to cover events too, I can live with that.
+- **A6-N: I object** to it as the one reading for operations. Source: `BRIEF.md`, "Decided or proposed": "An operation that cites one proposed term among decided ones is still proposed; say which term in the note." That sentence is the method The Board confirmed for this round, and A6-N reads against its words. What would change my mind: a recorded decision of The Board that the sentence covers only the part of a row the operation uses.

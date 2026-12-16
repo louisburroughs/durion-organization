@@ -38,3 +38,13 @@ Read: `findings/mgmt-team-management-a.md` (member departure handover) and the H
 ## Objections
 
 None that blocks. Two conditions: B24 (fact only) and B33 (no tool-design flag that contradicts an accepted contract cell without a recorded decision on the cell).
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It is the reading I put in round 1 (A3). My two rows (`termination-decision/request-original-tmlu`, `offboarding/issue-departure-notice-to-team`) follow it.
+- **A5-D: no objection.** I hold strict, but said in round 1 that I can live with narrow if Data Management & Security takes the flag; it has, for the personal-data cell only. Retention and "when available" following A6 matches my reading. My list b rows that turn on a *Proposed* personal-data cell alone need re-reading at apply.
+- **A6-S: no objection.** It is my round 1 reading for operations.
+- **A6-N: I hold strict but do not object.** The BRIEF sentence I cited ("An operation that cites one proposed term among decided ones is still proposed") speaks of a term the operation cites, not of a part of a row it plainly does not use, so I have no source against narrow. It is also how I already read events (the fact's row only). If A6-N is the one reading, the decided part must be named per operation in the finding; my list b was written strict and names none, so my operations stay proposed unless re-read.
+- **B17:** not asked of me.

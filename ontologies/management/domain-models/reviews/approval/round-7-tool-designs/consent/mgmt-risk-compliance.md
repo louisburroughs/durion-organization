@@ -48,3 +48,15 @@ One difference to settle under A5, not an objection: `tech-team-management` (lin
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence; my round 1 positions stand (A3 strict, A5 narrow, A6 narrow).
+
+- **A3-M: no objection.** It reads the field strictly, as I do. Moving a point changes where it is recorded, not whether it is open; the home agent names each moved point and operation.
+- **A5-D: no objection.** It is my round 1 reading for the personal-data cell, and the flag is Data Management & Security's to review. The difference noted in part 4 (`tech:event/emergency-referral-and-response/emergency-referral`) is then settled: the event is decided on both sides.
+- **A6-S: no objection.** I hold narrow but can live with strict. If it is agreed, my event rows and the three decided operations named in part 1 are read again before the apply.
+- **A6-N: no objection.** It is the reading I hold. Under it `escalated-chargeback-takeover/decline-takeover` stays proposed, because it uses the *Proposed* part of its row.
+- **B17:** not addressed to me; no answer.
+
+Objections: none.

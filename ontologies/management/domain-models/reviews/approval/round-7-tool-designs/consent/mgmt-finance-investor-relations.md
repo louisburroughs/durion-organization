@@ -39,3 +39,15 @@ Read: the rows Part B names (`mgmt-risk-compliance-b`, `pt-finance`, `flags-mgmt
 ## Objections
 
 None. Open, not objections: B3, B13, B14, B29, B32.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** I hold strict, and A3-M keeps it: `open: true` still always means proposed (BRIEF.md, "Decided or proposed"). One condition, already settled under A4: a point that is a figure still to be set or evidence the operation rests on is the operation's own, so it does not move out (the brief names "a figure still to be set" as a ground of its own). The home agent names each moved point per operation.
+- **A5-D: no objection.** It is my round 1 reading (narrow for the personal-data cell, left to Data Management & Security's flag review), and retention and "when available" following A6 fits it.
+- **A6-S: no objection.** It is the reading I hold (the brief tests the number the operation cites).
+- **A6-N: no objection.** I hold strict but said in round 1 that I am open to narrow; no finance outcome turns on it. If narrow is the one reading, the finding must name the decided part, and a doubtful case stays proposed.
+- **B17:** not put to me.
+
+Objections: none.

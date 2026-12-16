@@ -33,3 +33,13 @@ One note on the three operations named under "For the team's consent" point 2 (`
 ## 4. Other agents' findings
 
 Nothing read in the Part B points that name this domain misstates it. Other findings files were not read.
+
+## Round 2
+
+No new evidence changes a round 1 position. On each reading as the one reading for every domain:
+
+- **A3-M: no objection.** It keeps the strict meaning of the field (`open: true` always means proposed), which is the round 1 position here. Moving a point that is not the operation's own to the file's `open_questions` is the same kind of remedy as A4. The home agent names each operation it moves, as A4 requires.
+- **A5-D: no objection.** I hold strict (BRIEF.md, "decided rows of the contract's tables") but round 1 already left the flag to Data Management & Security, and the flag review covers the personal-data cell. Retention and "when available" following A6 is consistent with that.
+- **A6-S: no objection.** It is the round 1 position here.
+- **A6-N: no objection; I hold A6-S.** Round 6 marked "terms or parts of terms" *Proposed* where they stand (CLAUDE.md, "Round 6 is done"), so a part can be decided apart from its neighbour, and I have no source that forbids reading it so. The limit matters: the finding must name the decided part the operation uses. This domain's findings name the *Proposed* term, not a decided part in use, so under A6-N its 94 proposed operations stay proposed unless a finding is rewritten.
+- **B17:** not asked of this domain; no position.

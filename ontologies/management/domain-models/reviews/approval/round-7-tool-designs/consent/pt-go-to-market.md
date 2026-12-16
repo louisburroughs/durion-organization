@@ -37,3 +37,15 @@ One remark, not an objection: `mgmt-finance-investor-relations-b` sets `payment-
 ## Objections
 
 None. My consent to the round rests on one reading holding in every domain. If the team settles A1, A2, A3 or A5 the other way, I will re-count my lists to match and not object, provided the reading is applied to every domain alike.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It keeps my strict reading (`open: true` always means proposed) and adds a fix the home agent makes. For `product-launch-coordination/record-launch` the open point is the operation's own, so it stays proposed.
+- **A5-D: no objection.** It is the reading I hold (round 1, part 1 and A5). My withdrawal of the five kind 1 rows of list b stands; retention and "when available" rows follow whichever A6 reading is settled.
+- **A6-S: no objection.** I hold narrow, but BRIEF's "an operation that cites one proposed term among decided ones is still proposed" supports strict, so I have no source to object with. If strict is settled and reaches events, `pt:event/revenue-expectation-forecasting/revenue-expectations-approved` moves to proposed with a note naming the by-customer part, and list b is re-counted (5 events proposed, not 4).
+- **A6-N: no objection.** It is the reading I hold, with the same condition (the finding names the decided part used and the *Proposed* part is plainly not used).
+- **B17:** not addressed to me.
+
+My one condition is unchanged: whichever reading is settled applies to every domain alike.

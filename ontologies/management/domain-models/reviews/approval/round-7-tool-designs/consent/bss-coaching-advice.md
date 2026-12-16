@@ -40,3 +40,15 @@ Read: the rows on coaching, facilitation and walks in `mgmt-team-management-a.md
 ## Objections
 
 None. Where another domain's reviewer read A1 to A7 otherwise, the difference is one of reading, and the sources above are why I hold mine.
+
+## Round 2
+
+No new evidence against my round 1 positions; I hold them. On each reading as the one reading for every domain:
+
+- **A3-M: no objection.** It keeps the strict reading of the field (`open: true` always means proposed), which is mine. Moving a point that is not the operation's own to the file's `open_questions` keeps the point open and visible. Condition I read into it, not an objection: the home agent names each operation moved, as A4 requires.
+- **A5-D: no objection; I hold strict.** My source (BRIEF, inputs and outputs are "decided rows") gives no exception, but it does not forbid one either, and the flags are Data Management & Security's, whose flag review covers that cell. Procurement Advisory's point that it needs a recorded decision is for The Board's confirmation, not a source against the reading.
+- **A6-S: no objection; I hold narrow.** Strict marks more operations proposed and approves nothing a decision does not settle, so no source stands against it. It reaches operations only: my `help-ended` events stay decided under A7 (settled, literal). If A6-S is the reading, any operation my findings call decided on a decided part of a part-*Proposed* row becomes proposed at apply, with the part named.
+- **A6-N: no objection.** It is my round 1 reading with the same condition (round 6 marked "terms or parts of terms").
+- **B17:** not addressed to me; no position.
+
+Objections in round 2: none.

@@ -37,3 +37,13 @@ None found in the files Part B names (`bss-coaching-advice.md`, `bss-people-enab
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence on my side; my round 1 readings stand.
+
+- **A3-M: no objection.** It keeps my strict reading (`open: true` always means proposed; brief, "Decided or proposed"). Moving a point that is not the operation's own to the file's `open_questions` is a fix the home agent names per operation, as in A4.
+- **A5-D: no objection.** I hold strict in one part but do not object: the brief has no rule for a part of a row, and the personal-data flags are Data Management & Security's to read (brief, flag review). If it is adopted, my rows for `bonus-structure-agreed`, `planned-work` and `roadmap-items-handed-off` are re-read at apply; I do not claim their outcome here.
+- **A6-S: no objection.** It is my round 1 reading.
+- **A6-N: no objection.** I hold strict but have no source against narrow: the brief's sentence covers a proposed term among decided ones, not a term proposed in part. If it is adopted, my rows for `check-tmlu-record`, `read-review-status` and `hand-over-tmlu-original` become decided only where the finding shows the *Proposed* part is plainly not used; otherwise they stay proposed.
+- **B17:** not put to me.

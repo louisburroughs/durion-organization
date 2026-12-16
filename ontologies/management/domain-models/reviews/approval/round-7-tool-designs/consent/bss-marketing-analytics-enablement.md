@@ -38,3 +38,14 @@ I read the rows Part B points to: `findings/bss-legal.md` and `findings/mgmt-ris
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence, so my round 1 readings stand. On each reading becoming the one reading for every domain:
+
+- **A3-M: no objection.** I hold narrow, but the middle reading gives the same result for my files. The twelve operations I took as decided are `open: true` only for a point that is not their own (the archive's retention figure). At apply I move that point to each file's `open_questions`, set `open: false`, and the operations stay decided. If a point turns out to be the operation's own, that operation becomes proposed.
+- **A5-D: no objection.** No case in my files. The flags are Data Management & Security's (brief, "Decided or proposed").
+- **A6-N: no objection.** It is my round 1 reading (round 6 marked "terms or parts of terms" *Proposed*, `round-6-contracts/ROUND-6.md`).
+- **A6-S: no objection.** I hold narrow but can live with strict: it approves nothing a decision does not settle. Its one effect in my files is that `marketing-method-library/propose-review-outcome` becomes proposed, with a note naming the *Proposed* part of G3; my counts then read 44 proposed and 11 decided.
+
+B17 does not name this domain.

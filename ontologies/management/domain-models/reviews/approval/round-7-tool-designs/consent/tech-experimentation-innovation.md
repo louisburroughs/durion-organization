@@ -34,3 +34,15 @@ Nothing misstates it in the files Part B names. `findings/flags-tech-a.md` and `
 ## Objections
 
 None. B28 and B33 stay open.
+
+## Round 2
+
+No new evidence since round 1; I hold my round 1 readings.
+
+- **A3-M: no objection.** It keeps the strict reading of the field (`open: true` always means proposed), which is mine. Moving a point that is not the operation's own to `open_questions` is the same kind of fix as A4, and the operation is decided only if nothing else stands against it.
+- **A5-D: I hold strict but do not object.** The personal-data cell is covered by the flag review and by A8, settled in round 1, so the cell has its own rule. Retention and "when available" follow A6.
+- **A6-S: no objection.** It is my round 1 reading.
+- **A6-N: I hold strict but do not object.** My round 1 worry (reviewers would judge "uses" differently) is met only where the finding itself names the decided part and the *Proposed* part is plainly unused. My findings name no such part, so under either reading no operation in my 23 files changes.
+- **B17:** not asked of me.
+
+Objections: none.

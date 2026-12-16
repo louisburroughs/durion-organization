@@ -42,3 +42,13 @@ None found in the rows Part B names, apart from the B10 point above.
 ## Objection
 
 None in this round. I would object if A1 or A2 were settled narrow for an error row the contract marks *Proposed*: that would make decided an operation resting on a *Proposed* term, against BRIEF line 24. New evidence that would change this: a record that round 6 left a draft code on a decided row.
+
+## Round 2
+
+No new evidence; my round 1 positions stand. I object to none of the four readings.
+
+- **A3-M: no objection.** It keeps `open: true` meaning proposed with no exception (BRIEF line 24), which is my strict reading. Moving a point that is not the operation's own to `open_questions` is a named fix by the home agent, like A4, and not a second meaning for the field. Condition I read into it, not an objection: the fix is named per operation and says why the point is not the operation's own. In my lists it changes nothing beyond the two A4 rows; `tmlu-record-keeping/dispose-tmlu-record` stays proposed, because its open point is its own.
+- **A5-D: no objection.** It is my round 1 reading (narrow for the personal-data cell, which the flag review covers); retention and "when available" following A6 is consistent with it. None of my rows rests on a personal-data cell alone.
+- **A6-S: no objection.** I hold narrow on a condition, but strict breaks no decision, and under either reading no operation of mine changes: each has a second ground (round 1, A6).
+- **A6-N: no objection.** It is my round 1 reading with its condition stated: the finding names the decided part used, and the *Proposed* part is plainly not used; otherwise proposed.
+- **B17:** not addressed to me.

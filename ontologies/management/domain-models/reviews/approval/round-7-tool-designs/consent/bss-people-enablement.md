@@ -39,3 +39,15 @@ Read: `bss-data-management-security-a.md` row 96, `pt-management-a.md` rows 65 a
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It keeps the strict reading of the field that I hold (`open: true` always means proposed). For my row `external-training-programme-sourcing/record-fit-judgment`, whether the open point is the operation's own is for me to judge at apply; until I move it, the operation stays proposed.
+- **A5-D: no objection.** I hold no reading; the flags are Data Management & Security's, and no row of mine turns on it.
+- **A6-S: no objection.** I hold narrow but can live with strict: no decided operation of mine turns on A6, so my count of 13 does not change.
+- **A6-N: no objection.** It is the reading I gave in round 1 (decided only where the *Proposed* part is plainly one the operation does not use).
+- **B17:** not put to me.
+
+Objections: none.

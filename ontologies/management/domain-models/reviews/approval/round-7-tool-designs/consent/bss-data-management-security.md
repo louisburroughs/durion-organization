@@ -57,3 +57,13 @@ Only the rows Part B names were read. None misstates this domain.
 ## Objections
 
 None. Three points need another agent's agreement and are not objections: A9 (`tech-ai-agent-engineering`), the board-reporting rows (`mgmt-strategy-governance`), and B32's reach (`mgmt-shared-operations`, `mgmt-finance-investor-relations`).
+
+## Round 2
+
+No new evidence; the round 1 positions stand.
+
+- **A3-M: no objection.** It keeps the strict reading of the field (`open: true` is always proposed; BRIEF, "Decided or proposed"). Moving a point that is not the operation's own to `open_questions` is a kind 3 fix by the home agent. One condition, from the BRIEF and not new: the moved point stays open, and a flag it concerns stays a proposal.
+- **A5-D: no objection.** It is this domain's round 1 reading (BRIEF, flag review: "the value stays a proposal").
+- **A6-S: no objection.** It is the reading I hold.
+- **A6-N: I hold strict but do not object.** The BRIEF sentence speaks of an operation that *cites* a proposed term. Where the finding names the decided part used and the *Proposed* part is plainly not used, the operation cites no proposed term, so I have no source against it. Retention and "when available" are never "plainly not used" by an operation that keeps or sends the fact: there the operation stays proposed.
+- **B17:** not put to this agent.

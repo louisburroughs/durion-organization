@@ -42,3 +42,13 @@ None found in the files Part B names. Two rows in `findings/bss-financial-adviso
 ## Objections
 
 None to another agent's point. I hold A1, A3 and A5 as above and would change only on a source showing the brief or a recorded decision reads otherwise.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It is my round 1 reading: `open: true` always means proposed, and a point that is not the operation's own moves to the file's `open_questions` as a kind 3 fix (brief, "Decided or proposed"). Each move should be named per operation, as A4 fixes are.
+- **A5-D: no objection.** It is my round 1 reading for the personal-data cell (brief, "Review" and "flag review"). My three operations and five events were counted decided on the personal-data cell alone, so they stand; if any of them proves to turn on retention or "when available", it follows A6.
+- **A6-S: no objection.** It matches my reading for a cited precondition or guarantee number (brief: "every precondition and guarantee number it cites is a decided term").
+- **A6-N: no objection.** I hold strict for a cited number but said in round 1 that I can live with either single reading. No Finance operation turns on A6 alone (each such row also cites a draft code, so A1 makes it proposed), and my counts do not change under either.
+- **B17:** not put to me.

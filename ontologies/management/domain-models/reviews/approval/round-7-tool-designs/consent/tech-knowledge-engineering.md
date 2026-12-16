@@ -34,3 +34,15 @@ Read: the rows Part B names in `pt-product-ontology-a.md` and `pt-customer-exper
 ## Objections
 
 None. Open points: B15, B27 (subdomain id), B35, B38 (list b descriptions).
+
+## Round 2
+
+No new evidence; round 1 positions stand.
+
+- **A3-M: no objection.** It keeps the strict rule I hold (`open: true` always means proposed) and adds only a named fix by the home agent. Condition, as in A4: each move is named per operation in the findings. My two A3 rows (`pipeline-ontology-checks/publish-pipeline-ontology-checks`, `model-adoption-record/list-recorded-adopters`) stay proposed unless I name such a move at the apply; I name none here.
+- **A5-D: no objection.** It matches my round 1 reading for events, and I held no objection either way for operations. Retention and "when available" following A6 is consistent with it.
+- **A6-S: no objection.** I hold another reading (narrow) but do not object: strict marks more operations proposed and approves nothing a decision does not settle.
+- **A6-N: no objection.** It is my round 1 reading, with its condition: the finding names the decided part used, and the *Proposed* part is plainly not used (BRIEF.md: the number "still means what the operation needs").
+- **B17:** not asked of me.
+
+Objections: none.

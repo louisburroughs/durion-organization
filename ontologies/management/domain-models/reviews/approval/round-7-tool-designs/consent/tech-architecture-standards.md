@@ -40,3 +40,15 @@ Nothing in the findings Part B names misstates Architecture & Standards. Each ro
 ## Objections
 
 None. Open after this round: the four technology-naming notes (B15), the line that replaces the flag-review sentence (B35), and how the unread descriptions are recorded (B38).
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M. No objection.** It keeps my strict reading (`open: true` always means proposed) and extends A4, which I consented to. Each move of a point to `open_questions` should be named per operation with its reason, as A4 fixes are.
+- **A5-D. No objection.** It is my narrow reading for the personal-data cell; retention and "when available" following A6 is consistent with my A6 answer.
+- **A6-S. No objection.** I hold narrow, but strict rests on the brief ("an operation that cites one proposed term among decided ones is still proposed", "Decided or proposed", paragraph 2), and no count of mine changes under it.
+- **A6-N. No objection.** It is my round 1 reading (round 6 marked "terms or parts of terms" *Proposed* where they stand), with the finding naming the decided part.
+- **B17.** Not asked of me.
+
+Objections: none. I can live with either A6 reading being the one reading for every domain.

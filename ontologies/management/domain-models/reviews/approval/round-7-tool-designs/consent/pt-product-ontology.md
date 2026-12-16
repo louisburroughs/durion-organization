@@ -36,3 +36,15 @@ Read: the rows of pt-customer-experience-a/b and tech-knowledge-engineering-a/b 
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It keeps the strict reading of the field (BRIEF: `open: true` makes an operation proposed) and adds a named fix per operation, as A4 does. For my files: the home agent names each operation and the point moved to `open_questions`; none is changed in bulk. The operations of my round 1 note (list b rule 3) would be named this way.
+- **A5-D: no objection.** It is my round 1 reading (narrow) for the personal-data cell, and the flags are Data Management & Security's. Retention and "when available" following A6 is consistent with list b rule 2.
+- **A6-S: no objection.** It is my round 1 reading (BRIEF "Decided or proposed"; list b rule 2).
+- **A6-N: I hold strict but do not object.** The BRIEF sentence I cited covers a proposed term an operation *cites*; it does not settle a row whose *Proposed* part the operation plainly does not use, so I have no source against A6-N. If A6-N becomes the one reading, my lists were made strictly: an operation of mine becomes decided only where a finding names the decided part it uses, and I have named none yet.
+- **B17:** not put to me; no position.
+
+Objections in round 2: none.

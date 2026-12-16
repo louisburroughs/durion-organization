@@ -43,3 +43,14 @@ Read only those Part B names (`flags-mgmt-a.md` row 17, `flags-tech-b.md` rows 1
 ## Objections
 
 None. If the team settles A1, A3, A5 or A6 on the narrow reading, the count of my proposed operations would have to be re-read file by file; I would not object, but I would need the round to say so before the script runs.
+
+## Round 2
+
+No new evidence in `CONSENT.md` ("Round 1: outcome", "Round 2") changes my round 1 positions.
+
+- **A3-M: no objection.** It keeps the strict meaning of `open: true` and is the route I named in round 1 under A3 and A4. No operation in my 15 files is moved by it now: every `open_note` I reviewed names a point that is the operation's own.
+- **A5-D: no objection.** I hold strict but have no source against it; the flags are Data Management & Security's. My one case, `advancement-or-transfer-outcome-reported` ("When it is available" cell *Proposed*), is not a personal-data cell, so it follows A6.
+- **A6-S: no objection.** It is my round 1 reading.
+- **A6-N: no objection.** I hold strict. The brief's sentence I cited covers a wholly *Proposed* term among decided ones, not a term *Proposed* in part, so I have no source to object with.
+
+Knock-on if A6-N is the one reading: `advancement-criteria-definition/check-criteria-consistency` (guarantee 1, proposed in part) and the event above must be re-read against it before the script runs. I give no new count here.

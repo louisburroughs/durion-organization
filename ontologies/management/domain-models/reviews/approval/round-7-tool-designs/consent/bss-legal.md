@@ -39,3 +39,15 @@ None found in the files Part B names (`flags-bss-a.md`, `flags-bss-b.md`, `bss-m
 ## Objections
 
 None. Open, not objections: A5 and the A7 addition need one reading across domains; B23's three points wait for the named agents.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It keeps the strict reading of the field (`open: true` always means proposed), which is what I hold. Moving a point that is not the operation's own to `open_questions` is a fix the home agent makes and names per operation, as A4 does. I have not re-read my operations for such points; any move in Legal's files is mine to propose at apply.
+- **A5-D: no objection.** It is my round 1 reading (the flag is reviewed apart from the operation). None of my rows turns on it.
+- **A6-S: no objection.** It is the reading I reviewed by.
+- **A6-N: I hold strict but do not object.** The narrow reading supplies the test I said BRIEF lacks: the finding must name the decided part the operation uses. My three rows (legal-awareness-training guarantee 1, off-boarding guarantee 6, signature-routing guarantee 8) name no such part, so they stay proposed under either reading.
+- **B17:** not put to me.
+
+Objections: none.

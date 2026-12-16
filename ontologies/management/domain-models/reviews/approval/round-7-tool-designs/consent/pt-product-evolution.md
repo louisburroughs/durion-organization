@@ -39,3 +39,13 @@ One addition, which the review missed (kind 3). Sixteen of my files end an `open
 ## Objections
 
 None. The one difference to settle is the `innovation-shared` verdict above, which A6 decides.
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** It keeps my reading (`open: true` means proposed; BRIEF.md, "Decided or proposed"). Moving a point that is not the operation's own is the home agent's act. I move none in this round: every `open: true` operation in my list stays proposed.
+- **A5-D: no objection.** It is my round 1 reading for the personal-data cell; retention and "when available" following A6 is consistent with my rows.
+- **A6-S: no objection.** It is the reading I hold (BRIEF.md, "Decided or proposed", first bullet).
+- **A6-N: I hold strict but do not object.** I have no source that forbids it. Under it none of my verdicts changes: my findings name no decided part an operation uses apart from the *Proposed* part, so each "in part" row falls under "otherwise it is proposed". `pt:event/innovation-sharing/innovation-shared` stays proposed under either reading, because the event carries the write-up whose content is the *Proposed* part (section 4).
+- **B17:** not put to me.

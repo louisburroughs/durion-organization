@@ -36,3 +36,15 @@ Read where Part B names me (Human Resources list a row 55, Business Support Serv
 ## Objections
 
 None.
+
+## Round 2
+
+No new evidence; my round 1 readings stand (A3, A5 and A6 strict).
+
+- **A3-M: no objection.** It keeps the brief's rule (`open: true` means proposed) and only moves a point that is not the operation's own, which is the A4 kind of fix. Each move should name the point and why it is not the operation's.
+- **A5-D: no objection.** I hold strict, but the personal-data cells are Data Management & Security's to read, and the flag review covers them. No recorded decision of my domain says otherwise.
+- **A6-S: no objection.** It is my reading.
+- **A6-N: no objection,** as long as the finding names the decided part and the note still names the *Proposed* part. I hold strict for my own rows and they need not change.
+- **B9: open.** My emitting entry stands: `tmlu-procedure-stewardship.yaml` emits `tmlu-procedures-in-force` to TMLU facilitation on `governance-to-tmlu-facilitation-tmlu-procedures` (Q-051 option B: one event, listed once per consumer). Coaching & Advice's designs take "TMLU procedures" as an input (`tmlu-procedure-guidance.yaml`, `tmlu-needs-identification.yaml`, `tmlu-commitment-negotiation-support.yaml`, `quarterly-tmlu-review-facilitation.yaml`) but none has a consumes entry, and no source names which operation receives the event. The consuming entry is `bss-coaching-advice`'s to write; no fix on my side. For the later-work list (B37).
+
+Objections: none.

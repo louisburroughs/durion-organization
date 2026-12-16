@@ -101,3 +101,15 @@ Add a section "Round 2" to `consent/<your-agent-name>.md`, at most 15 lines. Hol
 - **A6-S (strict):** an operation that cites a term or uses a row that is *Proposed* in part is proposed, and its note names the part.
 - **A6-N (narrow):** such an operation is decided where the finding names the decided part it uses and the *Proposed* part is plainly one it does not use; otherwise it is proposed.
 - **B17 (pt-product-development only):** do you accept that `fault-warning-issued` stays proposed on both sides?
+
+## Round 2: outcome
+
+All 29 agents answered. **No objection is left.**
+
+- **A3-M:** no objection. `open: true` always means proposed. Where the open point is not the operation's own, the home agent moves it to the file's `open_questions`, sets `open: false`, and the operation is decided if nothing else stands against it. A figure still to be set, or evidence the operation rests on, is the operation's own point and does not move (Finance & Investor Relations).
+- **A5-D:** no objection. A row whose only *Proposed* part is its personal-data cell does not make an operation or event proposed; the flag itself stays a proposal. Retention and "when available" follow A6. Procurement Advisory withdrew its conditional objection.
+- **A6-S:** no objection from any agent. An operation that cites a term or uses a row that is *Proposed* in part is proposed, and its note names the part. **A6-N** met five objections resting on the brief ("an operation that cites one proposed term among decided ones is still proposed": Customer Experience, Management Team Management, Shared Operations, Delivery Practices & Tooling, Product Development), so A6-S is the one reading. The agents who read narrowly in step 1a re-read the rows they named before the apply.
+- **B17:** Product Development accepts. `fault-warning-issued` stays proposed on both sides; the consumes entry is added as a proposed entry.
+- **B9:** stays open (Strategy & Governance: its emits entry stands, Q-051; no source names the consuming Coaching & Advice operation). It goes to the later-work list.
+
+The consent closed in two rounds. No facilitation and no escalation was needed.

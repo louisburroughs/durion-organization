@@ -40,3 +40,13 @@ Read: the rows Part B names (`bss-financial-advisory`, `pt-finance`) and the two
 ## Objections
 
 None. On A1, A2, A3 and A5 I hold the strict reading; the narrow reading would change the standing of operations in all nine of my files, and I would object to it unless a recorded decision is shown that makes a draft code, a *Proposed* row or an open point count as decided.
+
+## Round 2
+
+- **A3-M: no objection.** It keeps my round 1 reading: `open: true` always means proposed (brief, "Decided or proposed"). Moving a point that is not the operation's own to `open_questions` is a fix the home agent names per operation, as A4 already allows. I name no such move in my nine files now; any I make will cite the point and where it went.
+- **A5-D: no objection; I hold strict for my own rows.** I withdraw the conditional objection of round 1. New since then: Data Management & Security, whose flags these are, holds this reading, and the settled A8 already sets the flag from the cell (a bare *Proposed* cell gives no flag). So the *Proposed* cell is carried by the flag, not by the operation's standing, and the point is outside my domain (`CONSENT.md`, "Round 1: outcome", A5 and A8). Knock-on in my files: `pt:event/product-purchasing/budget-and-limit-guidance-request` is no longer proposed for its personal-data cell alone. Retention and "when available" follow A6.
+- **A6-S: no objection.** I hold another reading (A6-N) but can live with strict; it would change no row of mine that I marked proposed.
+- **A6-N: no objection.** It is my round 1 reading: decided only where the finding names the decided part used and the *Proposed* part is plainly not used; otherwise proposed, as in `budget-and-limit-guidance/approve-budget-and-limit-guidance`.
+- **B17:** not put to me.
+
+Objections in round 2: none.

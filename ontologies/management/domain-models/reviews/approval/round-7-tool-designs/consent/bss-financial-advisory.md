@@ -36,3 +36,15 @@ I consent to `findings/bss-financial-advisory.md`, with one change.
 ## Objections
 
 None. Two points would change my readings: a recorded decision that accepts the draft codes row by row (A1), and the team's agreed reading of BRIEF paragraph 3 on `open: true` (A3).
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** I held narrow and said I could live with strict. The middle reading keeps BRIEF paragraph 3 (`open: true` means proposed) and still reaches my result where the open point is not the operation's own. For `profit-participation-calculation/issue-profit-participation`, the open point is contract open question 6 (the personal-data cell and who else may read), not the operation's own approver or guarantee. Under A3-M I would move it to the file's `open_questions` and set `open: false`; the operation stays decided, provided A5-D holds.
+- **A5-D: no objection.** It is my round 1 reading (narrow for the personal-data cell). Retention and "when available" following A6 changes none of my 18 own events as far as my findings show.
+- **A6-S: I hold another reading but do not object.** I have no source that forbids strict. If it is the one reading, `expense-advice` guarantee 9 makes the operation that cites it proposed, with a note naming the sentence on the mode, and my decided count falls accordingly.
+- **A6-N: no objection.** It is my round 1 reading (BRIEF paragraph 4: a part a decision names is decided), limited as stated to a finding that names the decided part used.
+- **B17:** not put to me.
+
+Objections: none.

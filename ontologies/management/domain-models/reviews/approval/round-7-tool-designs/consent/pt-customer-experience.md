@@ -39,3 +39,18 @@ No other row is withdrawn or changed.
 ## Objections
 
 None that blocks. Two conditions, both stated above: B35 (the replacement line states the review's limit) and B38 (the record says the descriptions were not read in full).
+
+## Round 2
+
+No new evidence; my round 1 positions stand.
+
+- **A3-M: no objection.** I held narrow. The middle reading gives the same result where the open point is not the operation's own: for `incident-intake-and-reporting/issue-emergency-message` the confirmation back moves to the file's `open_questions`, `open` becomes `false`, and the operation is decided (C-24, pt3-037).
+- **A5-D: no objection.** It is my round 1 reading for the personal-data cell. "When it is available" follows A6.
+- **A6-S: no objection.** It is my round 1 reading.
+- **A6-N: object.** Source: BRIEF.md, "Decided or proposed", line 24: an operation that "cites one proposed term among decided ones is still proposed". An operations file cites a guarantee by number, not a part of it, so the file cannot show which part is used. What would change my mind: a recorded decision that a finding may split a term, or a field in the operations file that names the part.
+- **B17:** not asked of me.
+
+Effect on my rows, if A3-M, A5-D and A6-S hold:
+
+- `feedback-collection-and-consolidation/list-feedback`: the *Proposed* personal-data cell no longer counts. The row is withdrawn only if its open point is not the operation's own and moves to `open_questions`; I have not rechecked that, so it stands until apply.
+- `bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding` stays proposed (A6-S).

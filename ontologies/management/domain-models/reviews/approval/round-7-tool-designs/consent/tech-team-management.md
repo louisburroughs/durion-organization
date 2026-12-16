@@ -40,3 +40,13 @@ I consent to `findings/tech-team-management.md` as written. I withdraw no row. T
 None found in the files Part B names for me (`findings/tech-talent-development.md`, line 77; `findings/flags-tech-a.md`; `findings/flags-tech-c.md`). `findings/mgmt-risk-compliance.md` was searched for the emergency referral only, not read in full.
 
 One point of my own is still open for all teams (my findings, line 118, kind 4): fact names and `when_to_use` text in all 22 files write a subdomain as acting, copied from the accepted contracts' rows. Fix: open. Changing it here alone would break the match with the contracts.
+
+## Round 2
+
+No new evidence; my round 1 positions stand. On each reading as the one reading for every domain:
+
+- **A3-M: no objection.** It keeps the strict reading of the field that I hold (BRIEF.md: `open: true` makes an operation proposed). Moving a point that is not the operation's own to `open_questions` is the home agent's fix, named per operation. In my files, `emergency-referral-and-response/record-emergency-outcome` is covered by A4, not by this.
+- **A5-D: no objection.** I hold strict, and said in round 1 that I can live with narrow if Data Management & Security holds it; it does, for the personal-data cell only. Effect on my findings: the kind 1 row on `tech:event/emergency-referral-and-response/emergency-referral` falls away if the row's only *Proposed* part is its personal-data cell; if retention or "when available" is also *Proposed*, it follows A6.
+- **A6-S: I hold narrow but do not object.** Strict decides nothing that a decision does not settle; it only leaves more operations as proposals. Effect on my findings if it is adopted: the 18 operations "proposed in part" become proposed, each note naming the part (the rows are already named in my findings).
+- **A6-N: no objection.** It is my round 1 reading, with the same test: the finding names the decided part the operation uses.
+- **B17:** not put to me.

@@ -35,3 +35,13 @@ Consent to `findings/mgmt-team-management-a.md` and `-b.md` as written, with thr
 ## 4. Other agents' findings
 
 Nothing found that misstates Team Management in the rows Part B names. B25 and B26 do not name my files.
+
+## Round 2
+
+No new evidence changes my round 1 positions.
+
+- **A3-M: no objection.** It keeps the strict reading of the field (`open: true` always means proposed), which is the brief's ground. Moving a point that is not the operation's own to `open_questions` is the home agent's fix, named per operation, as A4 already works.
+- **A5-D: no objection.** I hold strict for an operation, but the personal-data cell is what the brief's flag review covers, and Data Management & Security holds those flags. My row `cross-team-improvement-sharing/hand-over-improvement-to-walk` follows whichever A6 reading is settled if its *Proposed* part is not the personal-data cell.
+- **A6-S: no objection.** It is my round 1 reading for an operation. It speaks of operations only, so my event reading (A6 and A7: an event is decided by its own contract row) is untouched.
+- **A6-N: I object, for operations.** Source: BRIEF, "Decided or proposed": the operation is proposed when it rests on "a *Proposed* term", and "one proposed term among decided ones is still proposed". "Plainly one it does not use" is a judgement the brief does not provide for, made finding by finding. What would change my mind: a Board answer, or brief text, that lets an operation rest on the decided part of a row *Proposed* in part.
+- **B17: not asked of me.**
