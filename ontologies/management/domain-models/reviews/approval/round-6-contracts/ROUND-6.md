@@ -39,3 +39,13 @@ Named points, all settled without objection:
 - **(d) The dollar cap on pricing advice** is set by rule (open register 4 P-03; K-18), its figure set by the Management Team at the first operating budget and reviewed with each yearly budget. Neither The Board nor the board of directors sets it.
 
 Two agents changed their own findings on new evidence (Business Support Team Management on the accepted conflict-of-interest policy; Legal on Data Management & Security's wording for (c)), and two withdrew a row (Shared Operations on pt-085; Management Team Management its alternative steward).
+
+## Step 2: Governance
+
+The six Management agents agreed for Governance, with no objection. Human Resources listed where (b) must reach (bonus payout guarantees 6 and 7 and its error row, its specification, bonus structure design, and the three teams' allocation contracts, the Technical one included). Finance & Investor Relations asked that (d) read: "an upper dollar cap set by rule (P-03), its figure fixed at the first operating budget and reviewed by the Management Team with each yearly budget (K-18)". Three points were named for The Board:
+
+1. Team Management: that the side an Owner section names is the providing side is the agents' reading, not a recorded decision.
+2. Strategy & Governance: whether the edge from outside-service contracting to purchase requirements definition stays, now that its journey basis is gone.
+3. Strategy & Governance: who passes on a team's budget line (Procurement Advisory's row 162). Financial Advisory reads Financial Advisory 7 as settling it: the team carries the line with its own request.
+
+The consistency reviewer checked the findings: all 9,727 rows' contract ids resolve, every steward role is in a graph, and no decision code a contradiction cites is missing from the record (52 contradiction rows cite a policy, a contract row or a conflict number in words, which the script did not read).

@@ -1,6 +1,6 @@
 # Round 6 consent: working ledger
 
-The agents' answers in the three consent rounds, as logged from their replies (terse; row numbers are table lines in the findings files).
+The agents' answers in the three consent rounds and Governance, as logged from their replies (terse; row numbers are table lines in the findings files).
 
 ## bss-marketing-analytics-enablement
 - OBJ1 mgmt-sg-d row 140 (brand-corporate-communications marketing-methods-training contract, OQ4): BSS row reads "marketing methods, templates, training" (BSS context-map 237, 358; MAE 5). Fix: OQ4 -> "both teams' rows now name templates" (MAE rows 121, 129).
@@ -113,3 +113,11 @@ The agents' answers in the three consent rounds, as logged from their replies (t
 ## ROUND 3
 - bss-team-mgmt: CONSENT rows stand (bss-067).
 - bss-people: CONSENT rows stand (bss-067). Consensus.
+## GOVERNANCE
+- mgmt-shared-ops: AGREE.
+- mgmt-sg: AGREE. Flags for Board: (1) remove edge outside-service-contracting precedes purchase-requirements-definition? (2) who passes on team budget line (bss-proc 162) [NB bss-fin round 1 consented on Financial Advisory 7: team carries it, FA passes nothing].
+- mgmt-risk: AGREE. Work: (c) context-map rows.
+- mgmt-team-mgmt: AGREE. Board: confirm reading 'Owner-named side = providing side' for 9 stewards.
+- mgmt-hr: AGREE. (b) knock-on list: bonus-payout g6,g7,err row; spec; bonus-structure-design; 3 teams' allocation contracts incl tech (P-08).
+- mgmt-fin: AGREE. (d) wording: 'an upper dollar cap set by rule (P-03), its figure fixed at the first operating budget and reviewed by the Management Team with each yearly budget (K-18).'
+- consistency check (sonnet): 9,727 rows; 0 unresolved contract ids; 0 missing steward roles; 0 kind-2 codes not found; 52 kind-2 rows cite plain-text refs (policy id, contract row, 'conflict 13') not machine-checked.
