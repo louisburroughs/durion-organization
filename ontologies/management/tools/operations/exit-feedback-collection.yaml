@@ -210,4 +210,4 @@ open_questions:
   - "The signal of a departure is an input fact from offboarding; offboarding's contract names no such output yet (contract open question 1)."
   - "The Technical Team's journey uses this capability to learn from a departure; no operation serves a team, because no context-map row carries anything from Talent retention to a team (contract open question 4)."
   - "The mode's rule makes every command unattended with review afterwards; the limits the AI agent works within are not recorded, so the review has nothing yet to test against (entry open question 3)."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

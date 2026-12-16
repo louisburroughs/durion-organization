@@ -48,8 +48,8 @@ operations:
         - "mgmt:role/brand-communications-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The vision and mission fold into Strategic theme setting (Strategy & Governance 2); this operation stands until the graph folds the capability, when it becomes part of proposing the themes and goals."
+    open: false
+    open_note: "Settled: the vision and mission fold into Strategic theme setting (Strategy & Governance 2); this operation stands until the graph folds the capability, when it becomes part of proposing the themes and goals."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/record-vision-and-mission-decision"
     purpose: "Record that the people accountable have decided the vision and mission, so that they stand."
@@ -150,7 +150,7 @@ operations:
         - "mgmt:role/brand-communications-steward"
         - "mgmt:role/corporate-secretary"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Whether roles of other teams may read it is open: no context-map row carries the vision and mission out of the domain (contract open question 1)."
 

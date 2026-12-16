@@ -126,11 +126,12 @@ operations:
         - "bss:role/data-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who else may read recorded ownership is open (contract open question 5)."
+    open: false
+    open_note: ""
 
 events: []
 
 open_questions:
   - "No event is defined: in this journey ownership goes only to Data loss recovery support, in the same subdomain, and no context-map row carries recorded ownership to another team."
-  - "Facts are marked as holding no personal data on the reading that an owner is a team, subdomain or role, not a person; to be reviewed with Privacy & data protection (contract open question 2)."
+  - "Facts are marked as holding no personal data on the reading that an owner is a team, subdomain or role, not a person (contract open question 2). No decision settles this flag; the round 7 review left it a proposal."
+  - "Who else may read recorded ownership (read-ownership) is open (contract open question 5)."

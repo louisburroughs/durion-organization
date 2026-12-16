@@ -32,9 +32,9 @@ operations:
         required: always
       - fact: "Evidence of the control's working"
         from: "open"
-        personal_data: true
+        personal_data: false
         required: open
-        note: "From the domain that operates the control; which domain, and the link, are open (contract open question 2). Flagged until it is decided what evidence may hold."
+        note: "From the domain that operates the control; which domain, and the link, are open (contract open question 2). Not personal data: only what identifies no person reaches Compliance (steward survey Risk & Compliance 7)."
     outputs:
       - fact: "The drafted test result"
         to: "mgmt:role/compliance-officer"
@@ -99,7 +99,7 @@ operations:
       approver_role: "mgmt:role/compliance-officer"
       moment: before_effect
       what_is_approved: "Only that the auditor's result is recorded as the auditor gave it; the result itself stands as given and is not approved or reworked here (steward survey Risk & Compliance 8)."
-    open: true
+    open: false
     open_note: "Decided 7 December 2026: the outside auditor's result stands as given, and certification audits stay in Standards (steward survey Risk & Compliance 8 and 9; contract guarantees 7 and 8); Governance passes the outside auditor's findings to Compliance (Strategy & Governance 8). The split is settled (contract open question 4; confirmations of 10 December 2026, point 16)."
 
   - id: "mgmt:operation/control-testing/approve-control-test-result"
@@ -219,4 +219,4 @@ operations:
 open_questions:
   - "No event is defined: control status passes inside the Risk & Compliance domain, and the findings reach Governance over the row Compliance to Governance, for which no cross-domain contract is written yet (contract open question 3)."
   - "No operation asks the operating domain for evidence: no link carries it and who operates a control is not decided (contract open question 2)."
-  - "The personal-data flag on evidence needs review by Data Management & Security (Business Support)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

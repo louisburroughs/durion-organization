@@ -87,7 +87,7 @@ operations:
         from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: conditional
-        note: "When a long absence starts the work. No context-map row carries it; what the team is told is open (contract open question 1)."
+        note: "When a long absence starts the work. On the context-map row \"The fact of a long absence, of the return and of a non-return, from Payroll & benefits\"; what the team is told beyond the fact, by whom and when is open (contract open question 1)."
     outputs:
       - fact: "The proposed cover arrangement"
         to: "bss:role/bss-tmlu-record-keeper"
@@ -209,8 +209,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract or context-map row carries the notice of a long absence from Payroll & benefits, the service levels from Service catalog & service levels, or the view of single-member work (contract open question 1)."
+  - "No event is written: the fact of a long absence has a context-map row from Payroll & benefits but no cross-domain contract; no row carries the service levels from Service catalog & service levels or the view of single-member work (contract open question 1)."
   - "The mode's rule asks that approving be its own approve- operation; record-dependency-without-cover carries its approval in its own block only, as the Technical Team's record-cover-gap does. Whether a propose and approve pair is wanted is for the method and the steward."
   - "No operation ends a cover arrangement on the member's return or revises a TMLU: neither is in the contract (open questions 6 and 7)."
   - "No operation records that the member asked did not agree, or that approval was withheld: the grounds and the consequence are open (contract open questions 3 and 5)."
-  - "That a member is on long absence is personal data that crosses a team boundary with no agreed message; no review of the personal-data flags by Data Management & Security has been done."
+  - "That a member is on long absence is personal data that crosses a team boundary on a context-map row with no cross-domain contract. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

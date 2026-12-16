@@ -212,6 +212,15 @@ operations:
     open: true
     open_note: "Who signs, and whether a signal already given is withdrawn when the move is abandoned, are open (contract open questions 1 and 5). An abandonment before any decision needs precondition 4 relaxed; the contract does not say."
 
+events:
+  - id: "mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over"
+    direction: consumes
+    fact: "Financial diligence findings on the counterparty"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers"
+    counterpart: "mgmt:subdomain/new-investor-relations"
+    operation: "mgmt:operation/corporate-restructuring-and-transactions/propose-corporate-transaction-plan"
+
 open_questions:
   - "No event is defined: no cross-domain contract carries the signal to Employment & separation or any fact to Capital planning or Existing investor relations."
   - "The capability is AI-assisted, so no approval block is set; the decision, any board or shareholder approval and the signature are taken by people outside this tool design."

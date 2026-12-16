@@ -137,6 +137,7 @@ operations:
       - "mgmt.not-found.guideline-proposal-not-found"
       - "mgmt.not-ready.guideline-review-not-done"
       - "mgmt.not-ready.guideline-not-approved-in-standards"
+      - "mgmt.not-ready.cto-agreement-not-given"
       - "mgmt.undecided.guideline-decision-recording-handoff"
     permission: "mgmt:permission/product-ontology-guideline-approval/approve-guideline"
     callers:

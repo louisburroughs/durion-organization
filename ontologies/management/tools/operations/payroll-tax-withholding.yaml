@@ -164,4 +164,4 @@ operations:
 open_questions:
   - "The rules come from Compliance across a domain boundary; the context-map row has no cross-domain contract and Compliance owns what is exposed, so the rules are an input fact and no event is defined."
   - "Payroll tax registration and state new-hire reporting sit here (steward survey Human Resources 7): record-payroll-tax-registration and record-new-hire-report go to external parties that no context-map row yet connects to Payroll & benefits."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

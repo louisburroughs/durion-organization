@@ -281,7 +281,7 @@ events:
     operation: "bss:operation/consensus-facilitation/record-help-ended"
 
 open_questions:
-  - "The receiving sides' consumes entries for bss:event/consensus-facilitation/help-ended are theirs to add (pt-management, tech-team-management, bss-team-management, mgmt-team-management; bss3-042); until then the tool check may warn that no tool design consumes the event."
+  - "The four receiving sides consume bss:event/consensus-facilitation/help-ended in their own tool designs (pt-management, tech-team-management, bss-team-management, mgmt-team-management; bss3-042)."
   - "After a failed facilitation the team's own Consensus facilitator sends the matter to the Management Team for a decision (The Board, E-0 to E-3); no operation here sends, approves or tests an escalation, and Business Support checks only that facilitation took place (P-17, bss3-064)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 6)."
   - "What may be kept of a facilitation beyond that it took place and that help has ended is not decided; no operation stores anything said, an outcome or the team's decision (contract open question 4)."

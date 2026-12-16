@@ -38,7 +38,7 @@ operations:
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "When the Business Support Team hires for itself: its event `bss:event/member-selection/screening-requested`, from `bss:operation/member-selection/request-screening` (id named in bss4-014, a Proposal until bss-team-management emits it)."
+        note: "When the Business Support Team hires for itself: its event `bss:event/member-selection/screening-requested`, from `bss:operation/member-selection/request-screening` (id named in bss4-014; emitted in the Business Support Team's `member-selection.yaml`)."
       - fact: "Screening request"
         from: "mgmt:subdomain/membership-hiring"
         personal_data: false
@@ -48,7 +48,7 @@ operations:
         from: "tech:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "When the Technical Team hires: its own event `tech:event/member-selection/candidate-screening-requested`, from its own selection capability (fifth open register, tech5-044 A and bss5-026; a Proposal id until tech-team-management emits it). Sent by tech:role/membership-coordinator after the team's consensus to ask (The Board, R-04, 11 December 2026)."
+        note: "When the Technical Team hires: its own event `tech:event/member-selection/candidate-screening-requested`, from its own selection capability (fifth open register, tech5-044 A and bss5-026; emitted in the Technical Team's `member-selection.yaml`). Sent by tech:role/membership-coordinator after the team's consensus to ask (The Board, R-04, 11 December 2026)."
       - fact: "Applications"
         from: "external party: candidate"
         personal_data: true
@@ -258,7 +258,7 @@ events:
     operation: "bss:operation/preliminary-candidate-screening/approve-screening-result"
 
 open_questions:
-  - "The team's request arrives as the team's own event, `pt:event/member-selection-and-hiring/screening-requested`, emitted by `pt:operation/member-selection-and-hiring/request-screening` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. It comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1). The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-screening` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/screening-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/screening-requested`, mgmt4-043); each warns 'consumed, not emitted' until its team writes the `emits`. The Technical Team's event is `tech:event/member-selection/candidate-screening-requested` (fifth open register, tech5-044 A, bss5-026), with its `consumes` entry; it warns the same way until tech-team-management emits it."
+  - "The team's request arrives as the team's own event, `pt:event/member-selection-and-hiring/screening-requested`, emitted by `pt:operation/member-selection-and-hiring/request-screening` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. It comes straight to Candidate screening support, not through Service request intake (steward survey People Enablement 1). The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-screening` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/screening-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/screening-requested`, mgmt4-043). The Technical Team's event is `tech:event/member-selection/candidate-screening-requested` (fifth open register, tech5-044 A, bss5-026), with its `consumes` entry."
   - "No cross-domain contract or event carries 'screening delivered' to Service usage recording (People Enablement 1); the context-map row is to be added."
   - "No operation covers a team challenging a result or its reasons, or asking about candidates who did not pass: no rule exists for either (bss.undecided.screening-result-challenge, bss.undecided.candidates-not-passed)."
   - "Screening criteria: the source is open (contract open question 2); the check against the published hiring practices and US federal equal-employment rules before screening is decided (Team Management 2)."

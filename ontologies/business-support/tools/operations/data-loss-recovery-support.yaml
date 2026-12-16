@@ -172,4 +172,4 @@ events: []
 open_questions:
   - "Answered (Procurement Advisory 8): the capability leaves stage 4 of bss:journey/vendor-dependency-preparation, so no operation is designed for it."
   - "No event is defined: no cross-domain contract exists for the row 'Data governance & stewardship | Help when customer data is lost or corrupted without a security breach', and none carries the account to Enterprise risk."
-  - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data; to be reviewed with Privacy & data protection."
+  - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data. No decision settles this flag; the round 7 review left it a proposal."

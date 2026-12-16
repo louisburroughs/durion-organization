@@ -172,11 +172,12 @@ operations:
         - "bss:role/records-manager"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Who may check a person's identity beyond the accountable and the contributing role is not decided; nor is who is told (contract open question 6)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event is defined: the context-map row for the joiner signal and the accounts created has no cross-domain contract, and it is for the Management side to write (contract open question 5); no row yet carries the leaver signal that Data Management & Security 8 has Joiner and leaver setup send (contract open question 2)."
+  - "No event is defined: the context-map row for the joiner signal and the accounts created has no cross-domain contract, and it is for the Management side to write (contract open question 5); the Workplace technology & support row in the Business Support context map now carries the leaver signal that Data Management & Security 8 has Joiner and leaver setup send; which facts it carries has no cross-domain contract (contract open question 2)."
+  - "Who may check a person's identity (check-identity) beyond the accountable and the contributing role is not decided; nor is who is told (contract open question 6)."
   - "No operation maintains an identity when a person's responsibilities change: what 'maintains' covers is not recorded (entry open question 5)."
   - "No operation disposes of the record of a retired identity: what is kept and for how long is not decided (contract open question 4)."
   - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether creation and retirement run by rule with nobody calling them is not expressible here."

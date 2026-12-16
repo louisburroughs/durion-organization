@@ -70,12 +70,12 @@ operations:
         from: "mgmt:role/continuity-and-emergency-coordinator"
         personal_data: false
         required: conditional
-        note: "For an exercise. Workplace technology & support's part crosses no context-map row; whether findings may name people is open (contract open questions 4 and 5)."
+        note: "For an exercise. Workplace technology & support's part crosses no context-map row; findings name responsibilities only (contract guarantee 8; open question 4 for the missing row)."
       - fact: "The record of a declared emergency and its binding decisions"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: conditional
-        note: "In mgmt:journey/cross-team-emergency, stage 7. Whether the review sits here and whether it waits for closure are open (contract open questions 1 and 2)."
+        note: "In mgmt:journey/cross-team-emergency, stage 7. The review of the binding decisions sits in Emergency declaration and coordination; this capability carries the lessons for the plan, recorded only once the emergency is closed (contract open questions 1 and 2, decided; guarantee 9)."
       - fact: "A team's post-incident review findings"
         from: "open"
         personal_data: false
@@ -109,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the corporate review of a declared emergency sits here, and the inputs that still cross no context-map row (a team's post-incident review findings; Workplace technology & support's part in an exercise), are open (contract open questions 1 and 4). The three continuity inputs of mgmt3-046 have rows (fourth open register, mgmt4-056), so continuity-input-link-not-agreed is no longer raised here. Decided 7 December 2026: the review follows closure and findings name responsibilities only (contract guarantees 8 and 9; steward survey Risk & Compliance 1 and 7); their error codes are not yet defined."
+    open_note: "The inputs that still cross no context-map row (a team's post-incident review findings; Workplace technology & support's part in an exercise) are open (contract open question 4). The review of a declared emergency's binding decisions sits in Emergency declaration and coordination (second open register, mgmt2-042). The three continuity inputs of mgmt3-046 have rows (fourth open register, mgmt4-056), so continuity-input-link-not-agreed is no longer raised here. Decided 7 December 2026: the review follows closure and findings name responsibilities only (contract guarantees 8 and 9; steward survey Risk & Compliance 1 and 7); their error codes are not yet defined."
 
   - id: "mgmt:operation/continuity-plan-exercising/read-findings"
     purpose: "Read what exercises of the plan, and declared emergencies, have shown."
@@ -144,5 +144,5 @@ operations:
 
 open_questions:
   - "No events are defined: the findings stay in Enterprise risk and reach Governance only through risk appetite reporting, whose cross-domain contract belongs to that capability."
-  - "Whether the corporate review of a declared emergency sits in this capability is a recorded gap (cross-team-emergency, stage 7)."
-  - "The teams' post-incident findings, a Product Team's recovery results and Workplace technology & support's part in an exercise cross no context-map row."
+  - "Decided 10 December 2026 (second open register, mgmt2-042): the review of a declared emergency's binding decisions sits in Emergency declaration and coordination, at stage 7; this capability carries the lessons for the plan."
+  - "The teams' post-incident findings and Workplace technology & support's part in an exercise cross no context-map row; a Product Team's recovery results come on the row SRE to Enterprise risk (fourth open register, mgmt4-056)."

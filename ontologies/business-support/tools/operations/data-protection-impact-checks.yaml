@@ -43,7 +43,7 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: always
-        note: "None is published yet (contract open question 4)."
+        note: "Requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; whether that text counts as published is open (contract open question 4)."
       - fact: "Data inventory facts"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
@@ -83,7 +83,7 @@ operations:
       moment: before_effect
       what_is_approved: "The result of the check and the compliant path, before they are passed to the team that asked."
     open: true
-    open_note: "No privacy requirement is published (contract open question 4), and how a request and a description arrive is open (open questions 1 and 5)."
+    open_note: "Whether the requirement text in the accepted policy counts as published is open (contract open question 4), and how a request and a description arrive is open (open questions 1 and 5)."
 
   - id: "bss:operation/data-protection-impact-checks/approve-privacy-check-result"
     purpose: "Approve a proposed result of a check so that it, and any compliant path, is passed to the team that asked."
@@ -197,5 +197,5 @@ open_questions:
   - "No context-map row and no cross-domain contract carries a request, a description or a result between Privacy & data protection and a Product Team or Vendor management advice (contract open question 1), so the asking team is 'open'. For Recruiting partner sourcing the result is the event privacy-check-result-approved (fourth open register, bss4-054), read on the existing row."
   - "When a check is required rather than optional is open (contract open question 2); no check operation that a purchase or a signature could depend on is designed."
   - "What follows when no compliant path is found is open (contract open question 3); no exception, decline or withdraw operation is designed."
-  - "The description of a plan is marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
+  - "The description of a plan is marked as holding no personal data on an assumption (contract open question 6). No decision settles this flag; the round 7 review left it a proposal."
   - "The design was written for the recruiting-partner journey; the capability is used by other journeys whose asking roles are not listed here."

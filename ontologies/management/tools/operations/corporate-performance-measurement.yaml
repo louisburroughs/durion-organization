@@ -54,7 +54,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which measures are kept is open (entry, open question 2); they are decided by Management Team consensus (Strategy & Governance 1), and the proposal goes to the graph's accountable role, a candidate, to put to the team."
+    open_note: "Which measures are kept is open (entry, open question 2); they are decided by Management Team consensus (Strategy & Governance 1), and the proposal goes to the accountable role, to put to the team."
 
   - id: "mgmt:operation/corporate-performance-measurement/approve-measure"
     purpose: "Decide a proposed measure's definition and baseline, so that it is monitored."
@@ -96,7 +96,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the measure's definition and baseline are those the Management Team agreed by consensus."
     open: true
-    open_note: "A goal changed while a measure rests on it is open; who decides is settled (Management Team consensus, Strategy & Governance 1). The approver is the graph's accountable role, a candidate, confirming the record only."
+    open_note: "A goal changed while a measure rests on it is open; who decides is settled (Management Team consensus, Strategy & Governance 1). The approver is the accountable role, confirming the record only."
 
   - id: "mgmt:operation/corporate-performance-measurement/record-measure-value"
     purpose: "Compute a defined measure's value from its sources and record it against the baseline."
@@ -136,7 +136,7 @@ operations:
         - "mgmt:role/chief-executive-officer"
         - "mgmt:role/portfolio-steward"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "How often measures are monitored, and whether a period that is not closed may be used, are open (entry, open questions 2 and 5)."
 
@@ -169,7 +169,7 @@ operations:
         - "mgmt:role/portfolio-steward"
         - "mgmt:role/corporate-secretary"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Whether Existing investor relations or Business Support roles may read the measures is open: journeys use them there and no context-map row carries them (contract open question 2)."
 
@@ -182,6 +182,6 @@ events:
     counterpart: "bss:subdomain/business-analytics-methods-training"
     operation: "mgmt:operation/corporate-performance-measurement/propose-measure"
 open_questions:
-  - "No event is defined: the hand-over to Board reporting stays inside the Strategy & Governance domain, and no cross-domain contract carries the measures or the financial actuals."
+  - "No event is emitted: the hand-over to Board reporting stays inside the Strategy & Governance domain, and no cross-domain contract carries the measures or the financial actuals. One event comes in: the goal and measure-setting method, on Business Support's contract (listed above)."
   - "The primary mode is deterministic; choosing and baselining a measure fall under the secondary mode (AI-assisted), so approve-measure carries a human approval although the primary mode asks for none."
   - "Setting a baseline is part of approve-measure; whether a baseline can be reset on its own is not recorded."

@@ -180,6 +180,5 @@ operations:
 events: []
 
 open_questions:
-  - "The four error codes this design uses (bss.not-ready.training-provider-not-engaged, bss.not-found.no-provider-results-held, bss.declined.provider-review-does-not-decide, bss.undecided.provider-performance-measures) are not yet defined; they are listed in the notes file of the open-register apply for the Business Support knowledge steward."
   - "No event is written: no cross-domain contract carries the advice row from Vendor management advice."
   - "The periodic review has no operation of its own; in this mode it shows only as the approval block."

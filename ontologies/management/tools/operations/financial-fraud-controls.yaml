@@ -76,7 +76,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the outcomes of the checks stand."
     open: true
-    open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). The AI's limit is settled with it: it may hold, never reject (Confirmation 16 of open register 2 retires mgmt.undecided.fraud-control-ai-limits-not-set; a control asked to reject returns mgmt.not-permitted.release-by-requester). Open: what the controls are (contract open question 1). The release operation and the codes for a self-release and an uncleared alert are to be added (knock-on notes)."
+    open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). The AI's limit is settled with it: it may hold, never reject (Confirmation 16 of open register 2 retires mgmt.undecided.fraud-control-ai-limits-not-set; a control asked to reject returns mgmt.not-permitted.release-by-requester). Open: what the controls are (contract open question 1). The release is issue-held-transaction-release; the code for an uncleared alert is to be added (knock-on notes)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-fraud-alert"
     purpose: "Raise an alert for an anomaly a control has found."
@@ -207,6 +207,6 @@ events:
 
 open_questions:
   - "No operation changes a control: who may change one, and whether Compliance agrees, is not recorded (mgmt.undecided.fraud-control-change-authority has no operation that raises it). Under the mode's rule such a command would have to be unattended, and nothing says an AI may change a control by itself."
-  - "A held transaction is released by issue-held-transaction-release (Finance & Investor Relations 9: hold, never reject; a role other than the requester releases; open register item mgmt-040). Its permission is added with scripts/generate_tools.py."
-  - "No event is defined: the strategy comes over a context-map row whose cross-domain contract is Compliance's to write, and the control status for Compliance's testing and fraud risk for Enterprise risk have no context-map row."
+  - "A held transaction is released by issue-held-transaction-release (Finance & Investor Relations 9: hold, never reject; a role other than the requester releases; open register item mgmt-040)."
+  - "The strategy is consumed as Compliance's event strategy-published under its contract between domains; no other event is defined: the control status for Compliance's testing and fraud risk for Enterprise risk have no context-map row."
   - "The Compliance officer is not a caller: control testing reaches the controls in mgmt:journey/control-testing-cycle, stage 2, with no context-map row from Accounting & financial reporting to Compliance."

@@ -38,8 +38,8 @@ operations:
       - fact: "Which of the team's responsibilities the member is to carry"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "Whether they are allocated before or after onboarding is open (contract open question 3)."
+        required: always
+        note: "Allocation follows onboarding (mgmt:journey/mgmt-new-member-onboarding, stage 1 before stage 2; contract open question 3, settled by the journey)."
       - fact: "The team's work items and members' commitments"
         from: "mgmt:subdomain/project-management"
         personal_data: false
@@ -53,7 +53,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "Only for a Technical Team member who moves into the Management Team, after the Management Team's consensus selection and the member's consent (K-26, C-29); selection stays in Member selection (fourth open register tech4-069). Proposed event tech:event/member-transfer-handover/hand-over-made-to-receiving-team, emitted by tech:operation/member-transfer-handover/hand-over-skills-and-development-needs, under tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over (fifth open register tech5-045; C51 settled)."
+        note: "Only for a Technical Team member who moves into the Management Team, after the Management Team's consensus selection and the member's consent (K-26, C-29); selection stays in Member selection (fourth open register tech4-069). Event tech:event/member-transfer-handover/hand-over-made-to-receiving-team, emitted by tech:operation/member-transfer-handover/hand-over-skills-and-development-needs, under tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over (fifth open register tech5-045; C51 settled)."
     outputs:
       - fact: "The team's planned work, the responsibilities the member is to carry and the onboarding materials"
         to: "mgmt:role/management-membership-steward"
@@ -107,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the employee from Talent acquisition to the Management Team's Membership & hiring (contract open question 1)."
+    open_note: "Contract open questions 1 and 5: no context-map row carries the joiner's set-up from Workplace technology & support, and whether onboarding waits for it is open. The employee arrives on the row Talent acquisition -> Membership & hiring, under mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes."
 
   - id: "mgmt:operation/new-member-onboarding/record-onboarding-completion"
     purpose: "Record that the new member can carry their responsibilities and onboarding is complete."
@@ -159,7 +159,7 @@ events:
     operation: "mgmt:operation/new-member-onboarding/read-onboarding-context"
 
 open_questions:
-  - "No event is defined: no context-map row or cross-domain contract carries the employee, the joiner's set-up or Business Support's onboarding materials to the Management Team's Membership & hiring."
+  - "The Technical Team's hand-over is consumed under tech:catalog/contract/advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over. No other event is defined here: no context-map row or cross-domain contract carries the joiner's set-up or Business Support's onboarding materials to the Management Team's Membership & hiring (contract open question 1)."
   - "Asking Business Support for onboarding training or materials is not an operation here; the request belongs to Business Support's own design."
   - "No TMLU operation is written here: Management Team members have TMLUs (Coaching & Advice 13; second confirmation cycle, Q-001), agreed in mgmt:capability/member-tmlu-agreement and kept in mgmt:capability/member-tmlu-record-keeping. mgmt.undecided.management-tmlu-not-ratified is no longer raised."
   - "From when the new member takes part in the team's consensus decisions is not recorded; no operation marks it."

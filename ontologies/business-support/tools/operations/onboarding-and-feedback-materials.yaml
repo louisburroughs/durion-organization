@@ -238,9 +238,6 @@ operations:
       - fact: "Release version and 'under revision' mark"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
-      - fact: "Release version and 'under revision' mark"
-        to: "bss:subdomain/candidate-screening-support"
-        personal_data: false
     preconditions: [1]
     guarantees: [7]
     errors: []
@@ -263,6 +260,6 @@ events: []
 open_questions:
   - "No event is written: the cross-domain contract for the row 'people-practice training' (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training) exposes hiring and interviewing only; it is to be extended to onboarding and feedback before an event can refer to it."
   - "The notice of a changed framework or procedure has no agreed message, so no operation receives it (contract open question 1). A changed obligation is read from Compliance's published register (People Enablement 3)."
-  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 7; People Enablement 5; open register bss-090). Its permission waits for generate_tools.py."
-  - "No cross-domain contract carries the published frameworks in from Talent acquisition (the Management Team's to write)."
+  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 7; People Enablement 5; open register bss-090)."
+  - "The published frameworks arrive from Talent acquisition under `mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`; the event is consumed in Role & pay framework alignment (`check-materials-alignment`, Q-051 (3)). This capability reads the published frameworks as a standing input and consumes no event."
   - "The practices pass to Team & individual coaching, another domain, on the context-map row 'people-practice coaching' (both ways); no cross-domain contract exists for that row and no event is defined."

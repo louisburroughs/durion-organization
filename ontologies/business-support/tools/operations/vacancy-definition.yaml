@@ -220,7 +220,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: no context-map row carries the role's requirements to Candidate screening support for the Business Support Team's own hire. Open question 7: a withdrawn or changed vacancy has no rule."
+    open_note: "Contract open question 6 is settled: the row \"Membership & hiring / Candidate screening support / a screening request from the team itself\" carries the role's requirements (open register 3, bss3-028). Still open, open question 7: a withdrawn or changed vacancy has no rule."
 
 events: []
 
@@ -229,4 +229,4 @@ open_questions:
   - "The published role, its base pay and the hiring procedures are published by the Management Team; they are named here as input facts."
   - "There is no budget confirmation (decision of 5 December 2026). The result of the team's own budget check stays inside Team Management, where subdomains may share a model; it is an input fact here. The record-budget-confirmation operation of Hiring under corporate procedures was removed."
   - "No operation withdraws or changes a vacancy: no rule covers it (contract open question 7)."
-  - "The team agrees the role description by consensus (steward survey, Team Management 4); the graph has no role id for the team's members as such, so approver_role names the capability's candidate owner, who confirms that the record matches."
+  - "The team agrees the role description by consensus (steward survey, Team Management 4); the graph has no role id for the team's members as such, so approver_role names the capability's accountable role, who confirms that the record matches."

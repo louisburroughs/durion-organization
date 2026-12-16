@@ -111,7 +111,7 @@ operations:
       - fact: "What to preserve"
         to: "bss:subdomain/records-management-retention"
         personal_data: false
-        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). The Records manager places the hold on this branch, so the instruction goes to Records management & retention, not to Accounting & financial reporting (fourth open register, R-01 and C-06). Sent as the event records-to-preserve-named on the contract compliance-to-records-management-retention-records-to-preserve, which replaces the retired contract to Accounting & financial reporting. The consuming operation in bss:capability/legal-hold-handling is not named (C-06 names the subdomain only)."
+        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). The Records manager places the hold on this branch, so the instruction goes to Records management & retention, not to Accounting & financial reporting (fourth open register, R-01 and C-06). Sent as the event records-to-preserve-named on the contract compliance-to-records-management-retention-records-to-preserve, which replaces the retired contract to Accounting & financial reporting."
     preconditions: [1, 2, 5, 6, 7]
     guarantees: [1, 2, 7, 9, 10, 11, 12, 13, 14, 15]
     errors:
@@ -206,7 +206,7 @@ operations:
         - "mgmt:role/compliance-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "A row for each reader of the findings (Accounting & financial reporting, Disputes & claims, Enterprise risk, Employment & separation) is drawn under The Board's confirmation of 10 December 2026 (point 20); Compliance to Disputes & claims and to Enterprise risk are inside one domain."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/read-investigation"
@@ -236,8 +236,8 @@ operations:
         - "mgmt:role/compliance-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "The readers and what each receives are decided (open register 2, mgmt2-031); which person reads in each subdomain is a role question."
+    open: false
+    open_note: "The readers and what each receives are decided (open register 2, mgmt2-031)."
 
 events:
   - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"
@@ -249,6 +249,7 @@ events:
     operation: "mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction"
 
 open_questions:
-  - "One event is defined, for what to preserve (third open register, mgmt3-016). Since the fourth open register (C-06) it goes to Records management & retention; its consumer in bss:capability/legal-hold-handling is bss-data-management-security's to name, and the consumes entry on record-preservation-instruction in finance-system-configuration no longer applies to this branch (mgmt-finance-investor-relations). No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
+  - "One event is defined, for what to preserve (third open register, mgmt3-016). Since the fourth open register (C-06) it goes to Records management & retention; it is consumed in Business Support's `legal-hold-handling` tool design, and the consumes entry on record-preservation-instruction in finance-system-configuration no longer applies to this branch (mgmt-finance-investor-relations). No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."
+  - "Which person reads an investigation in each subdomain is a role question (moved from read-investigation in approval round 7)."
   - "The permissions for these operations are assembled by `generate_tools.py`; the codes marked new in the contract are listed in the apply notes of the open registers."

@@ -39,7 +39,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: conditional
-        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Its cross-domain contract is not yet written, so no consumed event is named."
+        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Consumed as mgmt:event/financial-fraud-investigation/employee-findings-handed-over, on the cross-domain contract mgmt:catalog/contract/accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee."
       - fact: "Whom the complaint is about"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -187,7 +187,7 @@ events:
 
 open_questions:
   - "No operation makes the decision: it is made by a person. For a complaint not about a Management Team member it is the Employment and separation officer (third open register, R-21); record-corrective-outcome records it."
-  - "No event is defined. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
+  - "One event is consumed: the fraud findings about an employee from Accounting & financial reporting. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
   - "The hand-overs to Payroll & benefits, to Organizational well-being and to the termination decision stay inside Human Resources (one domain, shared model)."
   - "No operation tells the person who complained, the person complained about or a team anything: what they are told is open."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

@@ -125,7 +125,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled by Shared Operations 3: a shortfall leads to an exception request with the risk registered and the standard applying meanwhile; a security-policy exception is for Security policy & risk and a legal obligation cannot be excepted. Codes for those two refusals are to be defined (contract, Error behaviour)."
+    open_note: "Settled by Shared Operations 3: a shortfall leads to an exception request with the risk registered and the standard applying meanwhile; a security-policy exception is for Security policy & risk and a legal obligation cannot be excepted."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
     purpose: "Grant a team's request for an exception, after the Technical Team's advice, and tell the team."
@@ -294,7 +294,7 @@ events:
     operation: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
   - id: "tech:event/standards-exception-advice/exception-advice-given"
     direction: consumes
-    fact: "The Technical Team's advice"
+    fact: "The exception advice"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
     counterpart: "tech:subdomain/technical-standards"
@@ -303,4 +303,4 @@ events:
 open_questions:
   - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
   - "The Technical Team's advice arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "The row Standards to Enterprise risk (Shared Operations 3; C-07) is realized by mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018): exception-risk-reported and exception-lapse-reviewed are consumed by mgmt:operation/enterprise-risk-register/record-risk-report, for mgmt-risk-compliance to add."
+  - "The row Standards to Enterprise risk (Shared Operations 3; C-07) is realized by mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018): exception-risk-reported and exception-lapse-reviewed are consumed by mgmt:operation/enterprise-risk-register/record-risk-report, for Risk & Compliance to add."

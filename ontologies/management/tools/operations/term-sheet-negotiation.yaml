@@ -116,7 +116,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: always
-        note: "Open: no row carries it to New investor relations, and nothing records who may sign financing documents."
+        note: "Open: no row carries it to New investor relations, the Chief executive officer signs financing documents as the board authorises (R-03, K-12), and what the authorisation must state is open."
       - fact: "The Management Team's agreement of the terms"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -169,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "The terms of the raise the Management Team agreed by consensus, put through Board reporting."
     open: true
-    open_note: "Approval, legal support and the compliance gate are settled (Finance & Investor Relations 2 and 14). Still open: who on Governance's list may sign financing documents (contract open question 1) and what follows a board refusal. The callers are the candidate roles of the graph, not a statement of who may sign."
+    open_note: "Approval, legal support and the compliance gate are settled (Finance & Investor Relations 2 and 14). Settled: the Chief executive officer signs financing documents as the board authorises (R-03, K-12). Still open: what the authorisation must state (contract open question 1) and what follows a board refusal. The callers are the candidate roles of the graph, not a statement of who may sign."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-negotiation-ended"
     purpose: "Record that a negotiation ended without a term sheet."

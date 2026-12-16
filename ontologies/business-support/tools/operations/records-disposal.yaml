@@ -36,7 +36,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "None is published yet (contract open question 4)."
+        note: "Published for some kinds of record; none for the rest (contract open question 4)."
       - fact: "The legal holds in force"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -67,7 +67,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Decided (Data Management & Security 14): every holder calls it again when a disposal takes effect, and equipment is wiped only once its records are preserved. No period and no method is written (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
+    open_note: "Decided (Data Management & Security 14): every holder calls it again when a disposal takes effect, and equipment is wiped only once its records are preserved. A period is published for some kinds of record only, and a disposal method is written only for product records (P-53) (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
 
   - id: "bss:operation/records-disposal/approve-disposal-method"
     purpose: "Approve how records of a kind are to be disposed of, so that the method may be used."
@@ -84,7 +84,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "As proposed, before approval. No method is written yet."
+        note: "As proposed, before approval. A method is written only for product records (P-53)."
       - fact: "Privacy requirements for deletion"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -112,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "The disposal method for a kind of record, before it is used."
     open: true
-    open_note: "No disposal method is written, and no context-map row carries an approved method to holders outside Business Support (contract open questions 1 and 4)."
+    open_note: "A disposal method is written only for product records (P-53), and no context-map row carries an approved method to holders outside Business Support (contract open questions 1 and 4)."
 
   - id: "bss:operation/records-disposal/dispose-records-held"
     purpose: "Dispose of records Records management & retention holds itself, by the approved method, and record the evidence."
@@ -234,4 +234,4 @@ open_questions:
   - "Who holds the records in an internal system being retired is open (contract open question 2); the holder's own disposal is not designed here."
   - "Where records that must still be kept go when their system is retired is open (contract open question 3); no hand-over operation is designed."
   - "What an exception is and who may ask for one is open (contract open question 6); no exception operation is designed."
-  - "No retention period and no disposal method is written (contract open question 4), so nothing can be disposed of by rule today."
+  - "Retention periods are published for some kinds of record, and a disposal method is written only for product records (P-53); for the rest, nothing can be disposed of by rule today (contract open question 4)."

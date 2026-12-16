@@ -268,6 +268,6 @@ events: []
 
 open_questions:
   - "No event is defined: no cross-domain contract carries facts and records from Privacy & data protection to Compliance, and none exists for the Data protection authorities row."
-  - "Whether an authority's follow-up questions after a breach notice go through Compliance or are answered under the Data protection authorities row is a cross-team open question (contract open question 1); no operation answers an authority."
+  - "Decided (Data Management & Security 7; contract open question 1, closed): an authority's later inquiries after a breach notice are led from Compliance, with Privacy & data protection supplying the facts; no operation answers an authority."
   - "The secondary mode is deterministic; which steps it covers (for example the legal hold check) is not recorded."
-  - "Facts are marked as personal data where a request, records, a response or a record of what was done concern a person; not reviewed against a privacy requirement, none of which is written."
+  - "Facts are marked as personal data where a request, records, a response or a record of what was done concern a person; not reviewed against the privacy requirements, whose text is in the accepted policy (points 7 to 17) and is not yet published."

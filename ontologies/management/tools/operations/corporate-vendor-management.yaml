@@ -72,7 +72,7 @@ operations:
         from: "mgmt:role/workplace-technology-administrator"
         personal_data: false
         required: always
-        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no row carries them yet."
+        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement on their context-map row (Shared Operations 8)."
     outputs:
       - fact: "That the vendor is managed"
         to: "mgmt:subdomain/procurement"
@@ -228,7 +228,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name, a Proposal (mgmt3-037). Escalation with a vendor every product depends on is decided by Management Team consensus with the CTO taking part (third open register, mgmt3-037; the CTO's part awaits durion-cto's consent). The new code vendor-escalation-not-decided is to be defined in errors.md (apply-3 notes). What performance is measured against stays open (contract open question 3)."
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name, a Proposal (mgmt3-037). Escalation with a vendor every product depends on is decided by Management Team consensus with the CTO taking part (third open register, mgmt3-037; the CTO's part awaits durion-cto's consent). What performance is measured against stays open (contract open question 3)."
 
   - id: "mgmt:operation/corporate-vendor-management/propose-vendor-exit"
     purpose: "Prepare the exit from a vendor of the corporation, and the return of Durion's data, for the decision where it sits."
@@ -308,7 +308,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. The code vendor-exit-not-decided is to be widened to this capability (apply-2 notes). The data return stays open."
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. The data return stays open."
 
   - id: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
     purpose: "Hand the contract, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim."
@@ -356,7 +356,7 @@ events:
     operation: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
 
 open_questions:
-  - "The contract facts for a vendor claim go to Disputes & claims under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record, for mgmt-risk-compliance to add. No event carries experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
+  - "The contract facts for a vendor claim go to Disputes & claims under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record. No event carries experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
   - "Exchanges with a vendor cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so the conversation with a vendor is recorded, not operated."
   - "Escalation and exit (The Board, C-18, 10 December 2026): record-vendor-escalation, propose-vendor-exit and record-vendor-exit. A single-subdomain vendor's exit is decided by the subdomain with the need with the Corporate buyer; a vendor used more widely, by Management Team consensus; no new gate on Product Teams. The data return keeps vendor-exit-data-return."
   - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026)."

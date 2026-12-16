@@ -187,4 +187,4 @@ operations:
 open_questions:
   - "No event is defined: no cross-domain contract carries an obligation to this capability or a provision from it."
   - "No operation releases or uses a provision: how that is done is not recorded (contract open question 6)."
-  - "The personal-data flags are set where a claim may be by or against a person; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set where a claim may be by or against a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -268,4 +268,4 @@ open_questions:
   - "No event is defined: no context-map row carries a quality problem in, or an assessment, follow-up or notice out, and no cross-domain contract exists."
   - "The secondary mode is deterministic: check-data-quality runs by rule against approved expectations; what an expectation consists of is not recorded."
   - "No decline operation is designed: a decline is the Data steward not approving (bss.declined.quality-expectation-not-accepted)."
-  - "Reports and assessments are marked as holding personal data on a cautious reading (contract open question 8); to be reviewed with Privacy & data protection."
+  - "Reports and assessments are marked as holding personal data on a cautious reading (contract open question 8). No decision settles this flag; the round 7 review left it a proposal."

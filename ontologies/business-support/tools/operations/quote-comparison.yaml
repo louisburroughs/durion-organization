@@ -237,11 +237,11 @@ events:
     operation: "bss:operation/quote-comparison/issue-quote-comparison"
 
 open_questions:
-  - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose 'Exposed' table still marks quote comparison as open."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
-  - "The quote-comparison template is published by publish-quote-comparison-template (fifth open register bss5-027), resting on The Board's layout and publisher (one fixed table, published by the Procurement guidance curator; fourth open register P-15, bss4-069; contract guarantee 10). The template itself is not written yet; its permission is added when the permissions are regenerated."
+  - "The quote-comparison template is published by publish-quote-comparison-template (fifth open register bss5-027), resting on The Board's layout and publisher (one fixed table, published by the Procurement guidance curator; fourth open register P-15, bss4-069; contract guarantee 10). The template itself is not written yet."
   - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
-  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091), and its permission is added when the permissions are regenerated."
+  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091)."
   - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
   - "Other journeys use this capability; those uses are outside this design."

@@ -75,6 +75,7 @@ operations:
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
       - "bss.undecided.p-l-view-for-team-without-product"
+      - "bss.not-ready.period-not-closed"
     permission: "bss:permission/product-p-l-reporting/record-product-p-l-view"
     callers:
       roles:
@@ -82,7 +83,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "When the view is built is decided (each closed period) and the view may run on a stated interim method (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods, and the error for a period that is not closed, which needs a new code (`bss.not-ready.period-not-closed`) before it can be listed here."
+    open_note: "When the view is built is decided (each closed period) and the view may run on a stated interim method (survey decisions, Financial Advisory 1 and 2). The agreed cost allocation method's content is decided (fifth open register, P-29 A). Still open: what the interim method is, and the agreed content of the report definitions and the reporting standards (contract open questions 3 and 4)."
 
   - id: "bss:operation/product-p-l-reporting/read-product-p-l-view"
     purpose: "Read a team's product-level P&L view as the product results that advice is grounded in."
@@ -133,7 +134,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Readers outside Financial Advisory are decided (third open register, R-10): the owning team, which receives the view in the message 'team P&L explained' (survey decision, Financial Advisory 3), the Financial controller, and the Portfolio steward only for a portfolio decision on that product; anyone else gets `bss.not-permitted.p-l-view-reader-not-named`. Still open: no context-map row carries the view to the Financial controller's or the Portfolio steward's subdomain, and the Portfolio steward's purpose condition has no recorded check. Unattended reading is listed because Expense advice (ai-autonomous in the graph, candidate) rests on the product results."
+    open_note: "Readers outside Financial Advisory are decided (third open register, R-10): the owning team, which receives the view in the message 'team P&L explained' (survey decision, Financial Advisory 3), the Financial controller, and the Portfolio steward only for a portfolio decision on that product; anyone else gets `bss.not-permitted.p-l-view-reader-not-named`. Still open: no context-map row carries the view to the Financial controller's or the Portfolio steward's subdomain, and the Portfolio steward's purpose condition has no recorded check. Unattended reading is listed because Expense advice (ai-led-human-approved in the graph, a proposal) rests on the product results."
 
 events:
   - id: "bss:event/reporting-standards-definition/reporting-standard-published"
@@ -143,9 +144,16 @@ events:
     cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards"
     counterpart: "bss:subdomain/business-analytics-methods-training"
     operation: "bss:operation/product-p-l-reporting/record-product-p-l-view"
+  - id: "mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals"
+    direction: consumes
+    fact: "Team books and actuals, for a closed period"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "bss:operation/product-p-l-reporting/record-product-p-l-view"
 
 open_questions:
-  - "No event is written: the product results pass inside the Financial Advisory domain, and no cross-domain contract exists for the row 'team books & actuals', which the Management Team would own (contract open question 7)."
+  - "No event carries the product results: they pass inside the Financial Advisory domain. The published reporting standard is consumed as an event. The row 'team books & actuals' has the Management Team's cross-domain contract (contract open question 7, settled)."
   - "Until the report definitions, the cost allocation method and the reporting standards have content, the view runs on an interim method stated in it and is labelled provisional (survey decision, Financial Advisory 2); what the interim method is has not been written down."
   - "The record operation is scheduled once for each closed period, not called on request (survey decision, Financial Advisory 1)."
   - "No operation hands the view to a team: it reaches the team in Product results explanation's message 'team P&L explained', landing in Team budget & P&L (survey decision, Financial Advisory 3)."

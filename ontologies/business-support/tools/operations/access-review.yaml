@@ -184,4 +184,4 @@ open_questions:
   - "Who confirms need, and what happens when nobody does, is open (contract open question 2); no operation for recording an owner's confirmation is designed, and the confirmation is an input fact."
   - "How often a review is due is open (contract open question 3); no scheduling operation is designed."
   - "How an AI agent's access is reviewed is open (contract open question 6)."
-  - "Three of the four operations touch personal data (who holds which access); the flags are to be reviewed with Privacy & data protection."
+  - "Three of the four operations touch personal data (who holds which access). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

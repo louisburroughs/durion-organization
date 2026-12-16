@@ -95,7 +95,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted change is the corporate brand from now on."
     open: true
-    open_note: "The brand role approves a brand refresh and the Management Team a new brand element by consensus (Strategy & Governance 10)."
+    open_note: "Settled: the brand role approves a brand refresh and the Management Team a new brand element by consensus (Strategy & Governance 10). Open: that AI drafts and approves nothing rests on the candidate mode (contract guarantee 2)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/decline-brand-change"
     purpose: "Decide not to make a drafted change to the corporate brand, with reasons."
@@ -130,7 +130,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the change is not made, and the reasons given."
     open: true
-    open_note: "Who decides is open, and the decision goes back to whoever asked, on no row (entry open questions 1 and 3)."
+    open_note: "Who approves a change is settled (Strategy & Governance 10; contract open question 1). Open: 'not made with reasons' has no scenario (contract open question 5), and the decision goes back to whoever asked, on no row (entry open question 3)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/publish-brand"
     purpose: "Publish an approved change as the current corporate logos, design system or style guide."
@@ -197,7 +197,7 @@ operations:
         - "pt:role/product-marketer"
         - "bss:role/marketing-methods-steward"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

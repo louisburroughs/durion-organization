@@ -231,7 +231,7 @@ operations:
 events: []
 
 open_questions:
-  - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, which has no contract yet."
+  - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, whose contract does not yet cover the intake of a support request."
   - "No event is defined: the request for access to Identity & access management and the hand-over of a suspected security incident to Security operations & incident response cross a team boundary with no context-map row and no cross-domain contract."
-  - "The mode's rule makes every command of the primary mode unattended with review afterwards; the before-effect confirmation of an irreversible or outward effect is the secondary-mode operation approve-irreversible-or-outward-effect (mgmt-082). validate_tools.py does not yet read a secondary mode, so it will flag that operation under the ai-autonomous rule (a Technical steward point). The limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
+  - "The mode's rule makes every command of the primary mode unattended with review afterwards; the before-effect confirmation of an irreversible or outward effect is the secondary-mode operation approve-irreversible-or-outward-effect (mgmt-082). The limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
   - "Escalation to a vendor, lost or stolen devices and the measurement of support are not designed."

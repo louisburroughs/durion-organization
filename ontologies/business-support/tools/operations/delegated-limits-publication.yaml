@@ -37,7 +37,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Arrives as the consumed event mgmt:event/delegated-limit-setting/limits-set, on mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits (second confirmation cycle, Q-051 (4), 10 December 2026). Open: no limit has a value (contract open question 5)."
+        note: "Arrives as the consumed event mgmt:event/delegated-limit-setting/limits-set, on mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits (second confirmation cycle, Q-051 (4), 10 December 2026). Open: no limit has a dollar figure (contract open question 5)."
       - fact: "Explanatory wording"
         from: "open"
         personal_data: false
@@ -123,8 +123,8 @@ events:
     operation: "bss:operation/delegated-limits-publication/publish-limits"
 
 open_questions:
-  - "No limit has a value; nothing can be published or checked until the Management Team sets one."
-  - "No event carries the published limits to Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them. Contract support reads the limit by query (read-published-limits) on its existing row (open register bss-016); Sales & customer contracts calls Signature routing (Service Management 7)."
+  - "No limit has a dollar figure yet: the limits stay in relative form and the dollar cap is set at the first operating budget (P-02 and P-05, fifth open register, 11 December 2026; contract open question 5). The rules reach publish-limits as part of the limit as set."
+  - "No event carries the published limits to Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them. The limit is read by query (read-published-limits) in Contract support, on its existing row (open register bss-016); Signature routing is called from Sales & customer contracts (Service Management 7)."
   - "Point 23 (open register 2): closed. pt:tools/operations/product-purchasing (pt-finance) now consumes the event published-limits on check-purchase-fit."
   - "Settled (second confirmation cycle, Q-051 (4), 10 December 2026): the limit as set arrives as the consumed event mgmt:event/delegated-limit-setting/limits-set on mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits, received by publish-limits. Its values stay open."
   - "The check of explanatory wording the graph names has no operation; who checks is not recorded (contract open question 3)."

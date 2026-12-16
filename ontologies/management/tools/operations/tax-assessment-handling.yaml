@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: not_decided
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). answering a tax assessment needs tax-law judgement, so the outside tax firm advises and responds, instructed through Legal where needed; Durion records the notice, the deadline and the result, and the duty stays with Durion."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). Answering a tax assessment needs tax-law judgement, so an outside tax adviser may advise (open: contract open question 4), and the response is led from Compliance (guarantee 3); Durion records the notice, the deadline and the result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/tax-assessment-handling/propose-assessment-supply"
@@ -300,4 +300,4 @@ open_questions:
   - "No operation passes a notice that reached Tax & statutory filings on to Compliance: no context-map row carries it (contract open question 1). Guarantee 4 is upheld by propose-assessment-supply, which answers nothing."
   - "The Compliance officer is not a caller: what Compliance asks for is an input fact, and no row carries it to Tax & statutory filings."
   - "No operation asks for a hold to be lifted; who asks is not recorded."
-  - "The personal-data flags are set to true as a precaution where a record may name a person; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set to true as a precaution where a record may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

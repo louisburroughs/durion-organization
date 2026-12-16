@@ -113,7 +113,7 @@ operations:
       approver_role: "mgmt:role/well-being-and-safety-coordinator"
       moment: before_effect
       what_is_approved: "That the report is aggregate, that no individual can be identified in it, and that it is passed to Enterprise risk."
-    open: true
+    open: false
     open_note: "A group too small to hide a person is merged or withheld, with the reason given to Enterprise risk, under mgmt.not-permitted.fact-identifies-a-person (Risk & Compliance 7; Q-044, second confirmation cycle, 10 December 2026). A group of fewer than 5 is too small (P-15; contract guarantee 8). The Management Team has no exception: while under 5, its figures are merged first into the corporate group, then into a company-wide total; if still under 5, withheld. Role facts may still be reported at role level (contract guarantee 9; fourth open register, mgmt4-048)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/decline-people-risk-report"

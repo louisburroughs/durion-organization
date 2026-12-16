@@ -108,7 +108,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What counts as a stale term and how often a TMLU is reviewed are not recorded (entry open question 7); the procedures input stays open (contract open question 3)."
+    open_note: "What counts as a stale term and how often a TMLU is reviewed are not recorded (entry open question 7); the procedures input stays open (contract open question 3). No AI agent reads the content of a member's TMLU (K-09); how far that rule reaches, to drafting or to flagging a stale term, is open."
 
   - id: "mgmt:operation/member-tmlu-agreement/record-tmlu-agreed"
     purpose: "Record that the member and the rest of the team have agreed the member's TMLU, and keep it in the team's own TMLU records."
@@ -139,7 +139,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Read from mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force (third open register mgmt3-060; contract guarantee 6). Governance still confirms that the event carries a version identifier (FINAL-SET R2-4.15)."
+        note: "Read from mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force (third open register mgmt3-060; contract guarantee 6). Governance confirms that the event carries the identifier of the version in force (mgmt3-060, R2-4.15)."
     outputs:
       - fact: "What the member and the rest of the team have agreed as the member's commitments"
         to: "mgmt:subdomain/responsibilities-tmlus"
@@ -162,7 +162,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4 is settled: a TMLU is agreed by the team's consensus (Coaching & Advice 13; third open register mgmt3-013), and the member does not count in the team's consent on its own TMLU but agrees or declines as a party (P-27; guarantee 7). The version input stays open until Governance confirms the event carries a version identifier. What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
+    open_note: "Contract open question 4 is settled: a TMLU is agreed by the team's consensus (Coaching & Advice 13; third open register mgmt3-013), and the member does not count in the team's consent on its own TMLU but agrees or declines as a party (P-27; guarantee 7). The version input is settled: the event carries the identifier of the version in force (mgmt3-060, R2-4.15). What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
 
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"

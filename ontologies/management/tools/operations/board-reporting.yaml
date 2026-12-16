@@ -26,13 +26,13 @@ operations:
     inputs:
       - fact: "A matter for the board's approval"
         from: "open"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: which subdomains put matters, and by which link (contract open question 3). A matter about a person is personal data, held in Governance."
     outputs:
       - fact: "The board's oversight and approvals, brought back"
         to: "open"
-        personal_data: false
+        personal_data: true
     preconditions: [3]
     guarantees: [3, 4]
     errors:
@@ -91,7 +91,7 @@ operations:
         note: "Open: what it covers."
       - fact: "A matter for the board's approval"
         from: "open"
-        personal_data: false
+        personal_data: true
         required: conditional
         note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Among them: the Management Team's view, given by consensus, and the candidates it proposes for a successor CEO or CTO; the board chooses and appoints (Confirmation 1 of open register 2). Open: by which link. A matter about a person is personal data, held in Governance."
       - fact: "Notice that an outside fraud investigation is open"
@@ -113,11 +113,11 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: true
         required: conditional
-        note: "A team's escalated matter on which the Management Team could not reach consensus, referred and recorded on the Management side (The Board, E-0 and E-3, 10 December 2026). A team never sends one itself; the team-side referral operations (pt hand-over-unresolved-matter, tech record-board-referral, bss record-board-referral) are superseded. The Management Team's Consensus facilitator records the referral (The Board, K-07, 10 December 2026); which Management capability holds the operation is open (escalated-deadlock-resolution contract, open question 7). Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
+        note: "A team's escalated matter on which the Management Team could not reach consensus, referred and recorded on the Management side (The Board, E-0 and E-3, 10 December 2026). A team never sends one itself; the team-side referral operations (pt hand-over-unresolved-matter, tech record-board-referral, bss record-board-referral) are superseded. The Management Team's Consensus facilitator records the referral (The Board, K-07, 10 December 2026); the referral is recorded in own-deadlock-handling's hand-over-matter-to-board (mgmt4-035 A; escalated-deadlock-resolution contract, open question 6, settled). Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
-        personal_data: false
+        personal_data: true
     preconditions: [1, 2, 3]
     guarantees: [2, 6, 7, 9, 10, 11, 12]
     errors:
@@ -152,7 +152,7 @@ operations:
     inputs:
       - fact: "The assembled board pack, for approval"
         from: "mgmt:subdomain/governance"
-        personal_data: false
+        personal_data: true
         required: always
     outputs:
       - fact: "The approval of the board pack"
@@ -193,7 +193,7 @@ operations:
     outputs:
       - fact: "The board pack"
         to: "external party: board of directors & advisors"
-        personal_data: false
+        personal_data: true
     preconditions: [1, 2]
     guarantees: [1, 2, 5]
     errors:
@@ -226,7 +226,7 @@ operations:
     inputs:
       - fact: "What the board decided on the matter"
         from: "external party: board of directors & advisors"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Through an anti-corruption layer. A decision on a matter about a person is personal data, held in Governance."
     outputs:
@@ -241,10 +241,10 @@ operations:
         personal_data: false
       - fact: "The board's oversight and approvals, brought back"
         to: "open"
-        personal_data: false
+        personal_data: true
       - fact: "The board's decisions, for the corporate record"
         to: "mgmt:subdomain/governance"
-        personal_data: false
+        personal_data: true
       - fact: "The board's answer on a team's matter the Management Team could not agree"
         to: "mgmt:subdomain/governance"
         personal_data: true
@@ -340,4 +340,4 @@ open_questions:
   - "The board's reserved set (Strategy & Governance 1) is the list propose-board-pack checks a matter against; it is not closed, and a later recorded decision may add to it."
   - "Open register item mgmt-087 (contract guarantee 8): Governance tells the board at once when a shared emergency decision of the CEO and the CTO goes to the board. The operation issue-shared-emergency-notice carries it (open register 2, mgmt2-043); dealing with the board is done by a person, and the notice's form is not recorded."
   - "Open register 2, mgmt2-031 and mgmt2-042: the notice and result of an outside fraud investigation (from Compliance) and the result of the review of an emergency's binding decisions (from Enterprise risk, over row 42) are inputs of propose-board-pack. No context-map row yet carries the investigation facts from Compliance to Governance."
-  - "Minuting and recording resolutions sit in Corporate records keeping (same subdomain), not written yet; record-board-decision hands the decision to it without an event."
+  - "Minuting and recording resolutions sit in Corporate records keeping (same subdomain); record-board-decision hands the decision to it without an event."

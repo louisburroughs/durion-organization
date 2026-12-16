@@ -229,7 +229,7 @@ events: []
 
 open_questions:
   - "The TMLU procedures are not in a catalog or the RAG, so no explanation can be given today (contract open question 1)."
-  - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write, so no event is defined."
+  - "mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures carries the TMLU procedures in force from Governance, and Governance emits mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force on it; which operation here consumes it is not named by any source."
   - "No context-map row carries a question the procedures do not answer back to Governance (contract open question 3)."
   - "The facilitator's own help with an unusual case is issue-facilitator-help, which names the secondary mode AI-assisted (open register 2, bss2-002; an operation may name a secondary mode, CONFIRMATIONS point 1)."
   - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 5, closed); no cross-domain contract is written for them yet, so no event is defined. The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."

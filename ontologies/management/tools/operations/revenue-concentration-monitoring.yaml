@@ -120,4 +120,4 @@ operations:
 open_questions:
   - "No event is defined: the feed to the enterprise risk register stays inside Enterprise risk, and large clients and key accounts are an external party, not a domain."
   - "No operation takes revenue data in from Finance: no context-map row or cross-domain contract carries revenue by customer to Enterprise risk (contract open question 2)."
-  - "The personal-data flags need review by Data Management & Security (Business Support)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): statutory filings carry duties set by law that may change, so the outside tax and accounting firm prepares and files them, instructed through Legal where needed; Durion keeps the hand-over and the filed result, and the duty stays with Durion."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): statutory filings carry duties set by law that may change, so the outside tax and accounting firm prepares them; how it is engaged is open (contract open question 2); Durion keeps the hand-over and the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/statutory-financial-filing/hand-over-filing-instruction"
@@ -229,4 +229,4 @@ operations:
 open_questions:
   - "No event is defined: the filing goes to an external party, the records come from inside the domain, and no cross-domain contract carries anything to or from this capability."
   - "The outside filing service is written as an external party; no context-map row links it to Tax & statutory filings."
-  - "The personal-data flags on the prepared and submitted filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."
+  - "The personal-data flags on the prepared and submitted filing are set to true as a precaution until it is known whether a filing names persons. No decision settles this flag; the round 7 review left it a proposal."

@@ -244,12 +244,13 @@ operations:
         - "mgmt:role/portfolio-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles may read the documents of a sale negotiated in confidence is open; the roles listed are those the two journeys name."
+    open: false
+    open_note: ""
 
 open_questions:
   - "No context-map row and no cross-domain contract carries the decision in, the lists of affected contracts in or the prepared documents out (contract open question 1), so no event is defined."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Whether the capability serves journeys where no product ends (contract open question 3); the operations are written for a product's retirement, sale or spin-off only."
   - "What follows an abandoned sale is open; no withdraw operation is designed."
-  - "Facts are marked personal data because customer contracts may name a person; to be reviewed by Data Management & Security."
+  - "Which roles may read the documents of a sale negotiated in confidence is open; the roles read-contract-ending-documents lists are those the two journeys name."
+  - "Facts are marked personal data because customer contracts may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

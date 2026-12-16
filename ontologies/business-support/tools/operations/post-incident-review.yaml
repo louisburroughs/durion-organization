@@ -195,4 +195,4 @@ open_questions:
   - "No context-map row carries lessons from Security operations & incident response to Enterprise risk (continuity plan, risk register), so no event or output is defined there (contract open question 2)."
   - "The incident-handling cross-domain contract does not list lessons, so no event to the Product Team's SRE is defined (contract open question 5)."
   - "Whether a corporate review of a declared emergency exists is open (contract open question 1); no operation reviews the Management Team's coordination."
-  - "Personal data is marked true for the incident record, drafts and review record because they may name people or accounts; to be reviewed against a privacy requirement, none of which is written."
+  - "Personal data is marked true for the incident record, drafts and review record because they may name people or accounts; to be reviewed against the privacy requirements, whose text is in the accepted policy (points 7 to 17) and is not yet published."

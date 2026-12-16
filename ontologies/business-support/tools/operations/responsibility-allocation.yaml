@@ -162,7 +162,7 @@ operations:
     open_note: "Proposed shape: the contract's third output (responsibilities no member carries) needs a way to arise; where this ends and Member departure handover starts is open (contract open question 5)."
 
   - id: "bss:operation/responsibility-allocation/request-emergency-access"
-    purpose: "Ask Workplace technology & support to use emergency (break-glass) access to a registered critical account whose holder is absent or has left."
+    purpose: "Ask, in Workplace technology & support, for the use of emergency (break-glass) access to a registered critical account whose holder is absent or has left."
     kind: command
     when_to_use: >-
       Use it when a member who holds a critical account registered for emergency access is absent or has
@@ -176,7 +176,7 @@ operations:
     inputs:
       - fact: "The registered critical account the team depends on"
         from: "bss:subdomain/responsibilities-tmlus"
-        personal_data: false
+        personal_data: true
         required: always
         note: "What makes an account critical is open on the Management side (break-glass access custody contract, open question 3)."
       - fact: "That the member who holds the account is absent or has left, and that the team's cover plan needs it"
@@ -211,8 +211,8 @@ operations:
     purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
     kind: command
     when_to_use: >-
-      Use it when Workplace technology & support sends back the record that emergency access the team asked
-      for was used (fifth open register, mgmt5-008).
+      Use it when the record that emergency access the team asked for was used comes back from Workplace
+      technology & support (fifth open register, mgmt5-008).
     when_not_to_use: >-
       Never by an AI agent. It authorises nothing, recovers nothing, carries no credentials and never the
       reason the holder was unavailable. It reallocates no responsibility: that is a separate allocation
@@ -256,7 +256,7 @@ events:
     operation: "bss:operation/responsibility-allocation/record-emergency-access-use"
 
 open_questions:
-  - "The break-glass request emits bss:event/responsibility-allocation/emergency-access-requested (event id named by bss-team-management, mirroring pt4-039) on the Management contract written for mgmt4-018; Workplace technology & support adds the consumes entry on request-emergency-access-use. The record of the use comes back as mgmt:event/break-glass-access-custody/emergency-access-used, consumed by record-emergency-access-use (fifth open register, mgmt5-008). Every other hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
+  - "The break-glass request emits bss:event/responsibility-allocation/emergency-access-requested (event id named by bss-team-management, mirroring pt4-039) on the Management contract written for mgmt4-018; The consumes entry is in the Management Team's break-glass access custody design, on request-emergency-access-use. The record of the use comes back as mgmt:event/break-glass-access-custody/emergency-access-used, consumed by record-emergency-access-use (fifth open register, mgmt5-008). Every other hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
   - "The member's own agreement is an input fact, not an operation: the graph has no role id for a team member as such."
   - "The team's consensus (Consensus decision-making) comes before record-responsibility-allocation for first responsibilities (steward survey, Team Management 5); for other allocations it is open (contract open question 1)."
   - "Who gives a member access that a newly allocated responsibility needs is not this capability: access is granted in Identity & access management."

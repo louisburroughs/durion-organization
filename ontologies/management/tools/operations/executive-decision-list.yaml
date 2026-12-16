@@ -78,8 +78,8 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "No context-map row carries the list to Consensus decisions & escalation or to Employment & separation (contract open question 3)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/executive-decision-list/propose-list-change"
     purpose: "Draft a change to the executive decision list from a proposal or from the board's decision on a C-level role."
@@ -218,5 +218,6 @@ events: []
 
 open_questions:
   - "No event is defined: no context-map row carries the list from Governance to Consensus decisions & escalation or to Employment & separation, so no cross-domain contract exists."
+  - "No context-map row carries the list to Consensus decisions & escalation or to Employment & separation (contract open question 3). Moved from read-list in approval round 7: the missing row is not the operation's own point."
   - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation) and approved by the board (Team Management 12), each where it is taken."
   - "The secondary mode is deterministic: checking a matter against the list follows the list by rule; publishing a decided change still waits on the corporate secretary's approval under the primary mode."

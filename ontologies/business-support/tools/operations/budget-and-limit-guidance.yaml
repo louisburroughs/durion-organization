@@ -3,7 +3,7 @@
 # Written from bss:catalog/contract/budget-and-limit-guidance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: pt:journey/operating-budget-setting, stage 3, and the capability contract only.
+# Scope: pt:journey/operating-budget-setting, stage 4, and the capability contract only.
 # Kept visible: the guidance is a service to the team and never an approval gate. The team's
 # request is an input fact. The approval blocks below are the Sourcing advisor's review BEFORE
 # the guidance reaches the team (Product Team decision Finance other 16; open register bss-054),
@@ -132,7 +132,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed guidance, before any of it is given to the team; never the team's purchase, order, budget or decision."
     open: true
-    open_note: "Contract open question 3: who gives the guidance in this stage and where it arrives. Settled: question 1 (the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2; the review comes before the team receives the guidance, Finance other 16, open register bss-054) and question 2 (above a limit the guidance points to the above-limit route, D-07 and R-31; fourth open register bss4-020)."
+    open_note: "Contract open question 3: where the guidance arrives in the team. Who gives it is settled: stage 4 names the Sourcing advisor beside the Pricing and budget advisor (round 4b). Settled: question 1 (the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2; the review comes before the team receives the guidance, Finance other 16, open register bss-054) and question 2 (above a limit the guidance points to the above-limit route, D-07 and R-31; fourth open register bss4-020)."
 
   - id: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
     purpose: "A person confirms the proposed guidance, and with that it is given to the team as guidance."
@@ -185,7 +185,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the proposed guidance on fit within the budget and the published limits may be given to the team."
     open: true
-    open_note: "Only the record of the guidance is open (contract Outputs table; entry open question 11), and what follows when the approving role does not confirm the guidance (it is prepared again; no decline operation is designed, as in budget-planning-advice)."
+    open_note: "Only the record of the guidance is open (contract Outputs table; entry open question 10), and what follows when the approving role does not confirm the guidance (it is prepared again; no decline operation is designed, as in budget-planning-advice)."
 
   - id: "bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance"
     purpose: "List the budget and limit guidance given, for the review afterwards."
@@ -239,7 +239,7 @@ events:
     operation: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
 
 open_questions:
-  - "The team makes the request with pt:operation/product-purchasing/request-budget-and-limit-guidance (Purchasing & outside services), which emits pt:event/product-purchasing/budget-and-limit-guidance-request; it is consumed on check-fit-within-budget-and-limits (fourth open register pt4-052, 11 December 2026). Asking stays optional and is never a precondition of the team's check-purchase-fit. The event id is pt-finance's round-1 wording; confirm it against pt-finance's tool design. The context-map row 'sourcing and vendor advice' becomes two-way (cartographer)."
+  - "The team makes the request with pt:operation/product-purchasing/request-budget-and-limit-guidance (Purchasing & outside services), which emits pt:event/product-purchasing/budget-and-limit-guidance-request; it is consumed on check-fit-within-budget-and-limits (fourth open register pt4-052, 11 December 2026). Asking stays optional and is never a precondition of the team's check-purchase-fit. The event id is the one the cross-domain contract names (Required, 'A request for the advice'), and pt-finance's tool design emits it. The context-map row 'sourcing and vendor advice' is two-way in both maps."
   - "Settled (open register bss-054; Product Team decision Finance other 16): a person reviews the guidance before it reaches the team. The propose operation prepares it and the approve operation gives it, both with approval before the effect. The review is of the guidance only, never of the team's purchase, so it is not a gate on the team's buying. What follows when the review finds guidance wrong stays open (contract open question 4)."
   - "The outside-buying limits have no values, so the guidance on limits is recorded as 'not given, values missing' until they do (Procurement Advisory 2)."
   - "No operation sends planned buying above a limit to the Management Team: the guidance only points to the route (Above-limit purchase decision, D-07; the CEO decides and the Corporate secretary records, R-31); the team sends it itself (contract guarantee 10; fourth open register bss4-020)."

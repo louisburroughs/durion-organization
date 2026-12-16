@@ -73,7 +73,7 @@ operations:
         note: "Open: what it must hold."
     outputs:
       - fact: "The options for the product, with analysis and a transition plan"
-        to: "open"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1]
     guarantees: [3]
@@ -89,7 +89,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The options go to the Management Team, which decides by consensus (Strategy & Governance 11)."
+    open_note: "Settled: the options go to the Management Team, which decides by consensus (Strategy & Governance 11). Open: what the analysis and the transition plan must hold, and what the decision is judged on."
 
   - id: "mgmt:operation/product-succession-and-retirement/record-succession-decision"
     purpose: "Record the succession, transfer or retirement the Management Team has decided for a product."
@@ -102,10 +102,10 @@ operations:
       It ends nobody's employment and carries out nothing in the product.
     inputs:
       - fact: "The Management Team's decision"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: Consensus decisions & escalation, the CEO or the CTO, or the board."
+        note: "The Management Team's consensus (Strategy & Governance 11)."
       - fact: "That the Product Team has completed the succession, transfer or retirement"
         from: "pt:subdomain/product-succession-continuity"
         personal_data: false
@@ -131,8 +131,8 @@ operations:
         - "mgmt:role/portfolio-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The decision is reached by the Management Team's consensus (Strategy & Governance 11); no context-map row carries it on (contract open question 2)."
+    open: false
+    open_note: "The decision is reached by the Management Team's consensus (Strategy & Governance 11)."
 
   - id: "mgmt:operation/product-succession-and-retirement/publish-succession-decision"
     purpose: "Return the recorded decision to the product's team, which carries it out."
@@ -217,5 +217,6 @@ events:
 
 open_questions:
   - "One event is consumed: retirement-steps-done (open register 3, pt3-038), and one emitted: retirement-completion-confirmed (open register 4, pt4-030; id named under pt5-028, fifth open register), consumed by pt:operation/product-retirement-execution/record-retirement-complete (pt5-028, mgmt5-070). No event is defined going out for the succession decision to the Product Team, the signal to Employment & separation or the decision to the money side: no cross-domain contract carries them. The terms of a sale or spin-off go to the Product Team on mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms (pt4-066), from product-sale-and-spin-off, with no event id."
-  - "The capability is AI-assisted, so no approval block is set; the human decision is the Management Team's, taken outside this tool design by a route that is not recorded."
+  - "The capability is AI-assisted, so no approval block is set; the human decision is the Management Team's consensus (Strategy & Governance 11), taken outside this tool design."
+  - "No context-map row carries a recorded succession decision on to Employment & separation or to the money side (contract open question 2). Moved here from record-succession-decision in approval round 7: the point is not that operation's own."
   - "Whether the signal may say which roles are affected is open; it never names a person."

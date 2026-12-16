@@ -237,5 +237,5 @@ events: []
 open_questions:
   - "No operation arranges a facility or approves borrowing: borrowing is agreed by Management Team consensus and approved by the board (Finance & Investor Relations 2), outside this capability."
   - "The interface with banks and lenders is external and goes through an anti-corruption layer; no event is defined for it because it is not a link between domains."
-  - "The links from Governance (signing authority) and to the disclosure gate have no cross-domain contract, so their facts are input facts only."
+  - "The link to the disclosure gate has no cross-domain contract. Signing authority has one (mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate), consumed in treasury controls administration; here both stay input facts."
   - "Whether a covenant at risk is reported to Enterprise risk as financial exposure is open; no operation reports it."

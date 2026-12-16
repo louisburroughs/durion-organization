@@ -230,8 +230,8 @@ operations:
       approver_role: "bss:role/vendor-relationship-advisor"
       moment: after_effect
       what_is_approved: "That the warning that the advice is not ready was sent rightly, reviewed after it is sent; never the advice or the team's decision."
-    open: true
-    open_note: "Decided (second open register bss2-052): this operation is the deterministic part (the capability's secondary mode) and has no approval before effect; the Vendor relationship advisor reviews it after it is sent. The approval before release of the advice itself (propose-, approve-, decline-renewal-and-exit-advice) is unchanged. Timing settled: 30 days before the notice date, then 7 days before if still not ready (P-06, third open register, 10 December 2026); at once for a notice date stated fewer than 30 days ahead, a single warning if 7 days or less (fourth open register bss4-040). Open only as the capability's other operations are."
+    open: false
+    open_note: "Decided (second open register bss2-052): this operation is the deterministic part (the capability's secondary mode) and has no approval before effect; the Vendor relationship advisor reviews it after it is sent. The approval before release of the advice itself (propose-, approve-, decline-renewal-and-exit-advice) is unchanged. Timing settled: 30 days before the notice date, then 7 days before if still not ready (P-06, third open register, 10 December 2026); at once for a notice date stated fewer than 30 days ahead, a single warning if 7 days or less (fourth open register bss4-040)."
 
   - id: "bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice"
     purpose: "Read the approved advice on a vendor relationship that came up for decision."
@@ -276,7 +276,7 @@ events:
     operation: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the facts about the vendor relationship arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request and the facts about the vendor relationship arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 3)."
   - "No operation passes the advice or the team's decision to Contract support: no context-map row joins Vendor management advice and Contract support (contract open question 4)."
   - "No operation covers a customer contract: advice on a customer renewal sits in Contract support, by widening contract obligation advice (contract guarantee 11; steward survey, Legal 8)."

@@ -56,7 +56,7 @@ operations:
       roles:
         - "bss:role/security-incident-responder"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). The rotation is held by the Security incident responder, in turn, with the Access administrator contributing (The Board, 10 December 2026, R-08). Still open: working hours and how fast (contract open question 1)."
 
@@ -89,7 +89,7 @@ operations:
       roles:
         - "bss:role/security-incident-responder"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Decided: an on-call rotation of roles answers, and no answer escalates to the Management Team's emergency route (Data Management & Security 5). Still open: how the role on call is reached and how long to wait before escalating (contract open questions 1 and 2)."
 

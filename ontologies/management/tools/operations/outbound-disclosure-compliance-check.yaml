@@ -173,8 +173,8 @@ operations:
         - "mgmt:role/brand-communications-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The callers are the roles the journeys name at the gate; which other roles, in the Management Team or outside it, bring material and read the outcome is not recorded (entry, open question 2)."
+    open: false
+    open_note: "The callers are the roles the journeys name at the gate."
 
 open_questions:
   - "Bringing material to the gate is an input fact, not a command: under this mode a command would carry an approval and read as a second gate on the preparing subdomain."
@@ -182,3 +182,4 @@ open_questions:
   - "The gate's one decision is given in Disclosure policy with this check's outcome as an input, and Governance tells the submitter (steward survey Strategy & Governance 10; contract guarantee 4): no operation here reports the gate as passed or tells the submitter."
   - "mgmt.undecided.material-left-without-passing-gate is in the contract and on no operation: nothing here detects material that has already left."
   - "Material that cannot wait (the emergency journeys use this capability) has no rule; no faster path is designed."
+  - "Which other roles, in the Management Team or outside it, bring material and read the outcome is not recorded (entry, open question 2). Moved here from read-check-outcome in approval round 7 (reading A3): the point is not the operation's own."

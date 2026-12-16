@@ -80,9 +80,9 @@ operations:
       agent may help prepare the question in a session that person drives.
     when_not_to_use: >-
       Do not use it to instruct counsel for the dispute: that is done from Disputes &
-      claims. Do not use it while it is unsettled whose analysis the case rests on once
-      outside counsel is instructed, or where the question would identify a person and
-      nothing says what may go to the service.
+      claims. Do not use it once Disputes & claims has instructed outside counsel: the case
+      then rests on counsel's analysis (Risk & Compliance 15). Do not use it where the
+      question would identify a person and nothing says what may go to the service.
     inputs:
       - fact: "The dispute or claim"
         from: "mgmt:subdomain/disputes-claims"
@@ -248,8 +248,8 @@ events:
 
 open_questions:
   - "The context-map row is one-way: how the opening of a dispute and what the case needs reach the Legal domain is not carried, so both are input facts with no event (contract open question 1)."
-  - "Whose legal analysis a case rests on once Disputes & claims has instructed outside counsel is open; no operation passes anything to that counsel (contract open question 3)."
+  - "Closed by Risk & Compliance 15 (contract open question 3, guarantee 9): once Disputes & claims has instructed outside counsel, the case rests on counsel's analysis, and history and earlier advice are supplied from the Legal domain. No operation passes anything to that counsel."
   - "No capability keeps a record of advice the Legal domain has given, so no operation reads earlier advice from a register (contract open question 2)."
   - "No operation asks for a legal hold: that is the legal hold request, made directly to Records management & retention."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "Facts are marked personal data because a case may identify a person; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a case may identify a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

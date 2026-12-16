@@ -45,7 +45,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "No policy content is written yet (contract precondition 2)."
+        note: "Beyond the accepted security policies in the catalog, no policy content is written yet (contract precondition 2)."
       - fact: "Approved awareness material"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false

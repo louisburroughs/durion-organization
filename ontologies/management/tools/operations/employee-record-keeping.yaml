@@ -141,4 +141,4 @@ open_questions:
   - "The record's users in this journey are in Human Resources (one domain, shared model); no event is defined."
   - "No context-map row carries the retention rules, the privacy requirements or Compliance's location-dependent rules to Employment & separation, so nothing is designed for them."
   - "The record sits in Employment & separation; the HR/payroll system's configuration and data sit in Payroll & benefits. Whether one application holds both is not decided."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

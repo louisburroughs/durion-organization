@@ -21,8 +21,7 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   # record-training-gap was removed: gap identification moved to the materials feedback and
-  # upkeep work (steward survey People Enablement 7). Its permission is dropped when the
-  # assembled files are regenerated.
+  # upkeep work (steward survey People Enablement 7).
   - id: "bss:operation/external-training-programme-sourcing/record-provider-comparison"
     purpose: "Record the training providers and programmes searched and compared against the stated gap."
     kind: command
@@ -39,7 +38,7 @@ operations:
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: always
-        note: "Stated by the new materials feedback and upkeep capability (People Enablement 6 and 7), which has no graph node yet."
+        note: "Stated in `bss:capability/people-practice-materials-feedback` (People Enablement 6 and 7)."
       - fact: "Provider's programmes and materials"
         from: "external party: training provider"
         personal_data: false

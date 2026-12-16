@@ -33,7 +33,7 @@ operations:
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: "An input fact, not something approved. No context-map row carries it from the team's own Team Management (contract open question 1); what intake may record is open (contract open question 4)."
+        note: "An input fact, not something approved. The context-map row from Team & individual coaching to Membership & hiring, \"coaching for a new member, on request\", carries it; no cross-domain contract is written for it (contract open question 1); what intake may record is open (contract open question 4)."
       - fact: "That a new member is being introduced"
         from: "bss:subdomain/membership-hiring"
         personal_data: true
@@ -195,7 +195,7 @@ operations:
 events: []
 
 open_questions:
-  - "No context-map row carries coaching to the Business Support Team's own Team Management, so no cross-domain contract and no event exist (contract open question 1)."
+  - "The context map has the row from Team & individual coaching to Membership & hiring, \"coaching for a new member, on request\"; no cross-domain contract is written for it, so no event exists (contract open question 1)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 4)."
   - "What may be kept of a coaching engagement is not decided; Business Support reports when help ends (steward survey, Coaching & Advice 4), and no operation stores anything said (contract open question 3)."
   - "The Business Support Team's own coaching is given by a Coaching & Advice member not party to the matter, or by an outside coach the team buys (steward survey, Coaching & Advice 6); no operation checks who is party to the matter."

@@ -42,7 +42,7 @@ operations:
       - fact: "The check request, as needed for the check"
         to: "external party: screening provider"
         personal_data: true
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [3]
     errors:
       - "mgmt.not-ready.no-published-condition"
@@ -61,7 +61,7 @@ operations:
       moment: before_effect
       what_is_approved: "That personal data about the selected person goes to the screening provider for a check a published condition calls for."
     open: true
-    open_note: "The person's part in the check is open, as is whether the check comes before or after the offer (contract open question 2); no precondition on the offer is built in."
+    open_note: "The person's part in the check is open. The check starts after the conditional offer is accepted (precondition 4; open register mgmt-094); whether an error code for an offer not yet accepted is added is open (contract open question 2)."
 
   - id: "mgmt:operation/pre-employment-background-check/record-provider-findings"
     purpose: "Record what the screening provider reports back, inside the holding subdomain."
@@ -176,7 +176,7 @@ operations:
 open_questions:
   - "The screening provider is not an external party on the context map and no contract covers the link (contract open question 1), so no event is defined for the hand-over or the hand-back. Its purchase is parked too."
   - "The outcome passes to intake inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
-  - "Whether the check starts before or after the offer is accepted is to be decided (Management domain map, open question 9). If the proposed order is adopted, hand-over-check-request gains a precondition and the error mgmt.not-ready.offer-not-accepted."
+  - "Settled (open register mgmt-094): the check starts after the conditional offer is accepted (contract precondition 4). Whether the error mgmt.not-ready.offer-not-accepted is added is open (contract open question 2)."
   - "What happens to the hire when the provider cannot deliver, when the person does not agree, or when the person disputes the result is open; no operation is designed for a dispute."
   - "What the law requires is evidenced at US federal and Canadian federal level only; the US states where people work are not listed (contract open question 4)."
   - "mgmt.declined.published-condition-not-met is raised by intake on a not-met outcome, not by an operation here."

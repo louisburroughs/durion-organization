@@ -52,8 +52,8 @@ operations:
         - "pt:role/team-governance-liaison"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Whether Business Support reads this to learn that a team is being rebuilt is open: no agreed message tells it (entry open question 5), so no Business Support role is a caller."
+    open: false
+    open_note: "No Business Support role is a caller; whether one reads this is in the file's open questions (A3, approval round 7)."
 
   - id: "mgmt:operation/product-team-rebuilding/record-rebuilding-start"
     purpose: "Record that a Product Team has lost most of its people and is being rebuilt, with what remains and what the product needs."
@@ -71,7 +71,7 @@ operations:
         required: always
         note: "Open: what 'most' means and who reports it (contract Inputs)."
       - fact: "What remains of the team"
-        from: "pt:subdomain/product-succession-continuity"
+        from: "pt:subdomain/membership-hiring"
         personal_data: true
         required: always
       - fact: "The technical skills the product needs"
@@ -113,7 +113,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "When a member is sought by transfer for a team that has lost most of its people: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on a new row from Transfer candidate availability to Product portfolio management (to be drawn); the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
+        note: "When a member is sought by transfer for a team that has lost most of its people: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on the row from Advancement & transfer pathways to Product portfolio management, under tech:catalog/contract/advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding; the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
     outputs:
       - fact: "The member chosen for the team"
         to: "mgmt:subdomain/product-portfolio-management"
@@ -197,6 +197,7 @@ operations:
     open_note: "Whether a decision to rebuild is taken as such is open (contract open question 2)."
 
 open_questions:
-  - "No event is defined: no cross-domain contract and no context-map row carries a person chosen, the return of hiring to the team, or a notice to Business Support that a team is being rebuilt."
+  - "No event is defined: the context-map rows 'Each formed member who has joined the team' and 'Notice that the formation or rebuild has ended' carry a person chosen and the return of hiring to the team (The Board, 13 December 2026), with no contract between domains yet; nothing carries a notice to Business Support that a team is being rebuilt."
+  - "Whether Business Support reads the rebuilding status to learn that a team is being rebuilt is open: no agreed message tells it (entry open question 5). Moved here from read-rebuilding-status in approval round 7: the point is not that operation's own."
   - "The capability's secondary mode is AI-assisted (candidate search). No search operation is designed: where candidates come from other than Technical Team transfers is not recorded, and the primary mode allows no AI agent."
   - "Members available for transfer are an input fact: the counts-and-consent view from Transfer candidate availability, on a new row to Product portfolio management (Q-126; C-29). The member transfer hand-over runs for every agreed move the member consents to, its receiver the team the member joins. No event is defined yet."

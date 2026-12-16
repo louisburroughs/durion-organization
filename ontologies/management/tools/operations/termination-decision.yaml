@@ -86,8 +86,8 @@ operations:
         - "mgmt:role/employment-and-separation-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Whether every case draws on the original TMLU is open (entry, open question 4). The request goes to Governance, which receives the original from the member's own team once the case starts (Confirmation 2, 10 December 2026); the original comes back under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus."
+    open: false
+    open_note: "The request goes to Governance, which receives the original from the member's own team once the case starts (Confirmation 2, 10 December 2026); the original comes back under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus."
 
   - id: "mgmt:operation/termination-decision/record-termination-decision"
     purpose: "Record the Management Team's decision about one employee: employment is to be terminated, or it is not."
@@ -202,8 +202,8 @@ operations:
         - "mgmt:role/employment-and-separation-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. One event, mgmt:event/termination-decision/case-start-notified, is emitted once per receiving team's cross-domain contract (third open register, mgmt3-015, pt3-013, bss3-015, tech3-015). What the team is told of the decision itself stays open (contract open question 6)."
+    open: false
+    open_note: "Added by The Board's answer D-05 (10 December 2026). One event, mgmt:event/termination-decision/case-start-notified, is emitted once per receiving team's cross-domain contract (third open register, mgmt3-015, pt3-013, bss3-015, tech3-015)."
 
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
@@ -246,5 +246,6 @@ open_questions:
   - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
   - "The original TMLU crosses from Governance under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus; the consumed event is Governance's own id (second open register, Confirmation 23, 10 December 2026). Governance receives the original from the member's own team only when a termination case starts, and the person covering the governance role stores it (Confirmation 2)."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
-  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). The operation that sends it, notify-team-of-case-start, was added by The Board's answer D-05 (10 December 2026); its event case-start-notified goes under one cross-domain contract per receiving team (third open register, mgmt3-015). What the team is told of the decision itself stays open."
+  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). The operation that sends it, notify-team-of-case-start, was added by The Board's answer D-05 (10 December 2026); its event case-start-notified goes under one cross-domain contract per receiving team (third open register, mgmt3-015). What the team is told of the decision itself stays open (contract open question 6)."
+  - "Whether every case draws on the original TMLU is open (entry, open question 4); request-original-tmlu is used only when a case rests on the TMLU."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

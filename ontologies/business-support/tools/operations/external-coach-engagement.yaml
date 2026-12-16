@@ -210,4 +210,4 @@ open_questions:
   - "Business Support buys the outside coaching from its own team budget, within its limits; no operation here buys or signs (steward survey, Service Management 1)."
   - "Confidentiality terms in the provider's contract are not written; no operation passes or stores anything said in coaching (contract open question 3)."
   - "When the engagement ends is open; no operation closes it (contract open question 6)."
-  - "Facts about the need are marked personal data because they concern a named team or colleague; to be reviewed by Data Management & Security."
+  - "Facts about the need are marked personal data because they concern a named team or colleague. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

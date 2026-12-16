@@ -66,7 +66,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The values, and whether a limit differs by team or kind of contract or purchase, are not defined (contract open question 2)."
+    open_note: "The limits have draft values only (P-31), none yet decided as in force and published (contract open question 2); whether a limit differs by team or kind of contract or purchase is not defined."
 
   - id: "mgmt:operation/delegated-limit-setting/record-decided-limits"
     purpose: "Record a limit the Management Team has decided, so that it is the limit in force and is passed on for publication as set."
@@ -137,7 +137,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No limit has a value, so there is nothing to return yet (contract open question 2)."
+    open_note: "The limits have draft values only (P-31) and none is in force as published, so there is nothing to return yet (contract open question 2)."
 
 events:
   - id: "mgmt:event/delegated-limit-setting/limits-set"

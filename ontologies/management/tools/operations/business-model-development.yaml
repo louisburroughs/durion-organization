@@ -90,14 +90,20 @@ operations:
         personal_data: false
         required: always
         note: "The Management Team's consensus; the board does not approve the business model (Strategy & Governance 1; contract open question 1, settled)."
+      - fact: "The changed profit participation rule"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the revision needs a rule changed (Strategy & Governance 2)."
     outputs:
       - fact: "The corporate business model in force"
         to: "mgmt:subdomain/strategy"
         personal_data: false
-    preconditions: [2]
-    guarantees: [2, 3, 4]
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.business-model-revision-not-approved"
+      - "mgmt.not-ready.business-model-revision-awaits-profit-rule-change"
     permission: "mgmt:permission/business-model-development/record-approved-business-model"
     callers:
       roles:
@@ -142,5 +148,5 @@ events: []
 
 open_questions:
   - "No event is defined: no cross-domain contract carries the business model, the evidence or a need to change a profit participation rule across a domain boundary."
-  - "No operation records the approval itself: who may change the business model, and whether the board must approve, are not decided."
+  - "No operation records the approval itself: it is the Management Team's consensus, recorded where it is taken, with no board approval of the model itself (Strategy & Governance 1 and 2; contract open question 1, settled)."
   - "Publication of the revised model is done by Internal corporate announcements and Operating procedure documentation; nothing here publishes."

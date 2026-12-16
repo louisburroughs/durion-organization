@@ -73,7 +73,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; confirmed by conflict 15, which names Shared Operations 15: a person confirms any irreversible or outward effect beyond it). Settled (point 3; The Board, P-30, third open register, draft): the approved offering bounds the first fee, a start outside it goes to a person, and the cap is the highest first-period price in the approved offering (no dollar figure), held in billing service configuration, above which a person decides. What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; confirmed by conflict 15, which names Shared Operations 15: a person confirms any irreversible or outward effect beyond it). How far the rule of Shared Operations 15 and conflict 15 reaches beyond that first fee is open. Settled (point 3; The Board, P-30, third open register, draft): the approved offering bounds the first fee, a start outside it goes to a person, and the cap is the highest first-period price in the approved offering (no dollar figure), held in billing service configuration, above which a person decides. What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
 
   - id: "mgmt:operation/billing-operations/record-payment-collection"
     purpose: "Collect an invoiced fee from the card on file or the prepayment and record whether it was collected or failed."
@@ -116,7 +116,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; conflict 15 names Shared Operations 15 for any irreversible or outward effect beyond it). Settled (P-30, third open register, draft): the cap is the highest first-period price in the approved offering, held in billing service configuration, above which a person decides. Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4; conflict 15 names Shared Operations 15 for any irreversible or outward effect beyond it). How far the rule of Shared Operations 15 and conflict 15 reaches beyond that first fee is open. Settled (P-30, third open register, draft): the cap is the highest first-period price in the approved offering, held in billing service configuration, above which a person decides. Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
 
   - id: "mgmt:operation/billing-operations/check-billing-readiness"
     purpose: "Check whether a subscription can be billed: its billing data has arrived, its plan and price are set up and it has a way of paying."
@@ -219,7 +219,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added in the fourth open register apply (W row pt4-028) for the row decided in pt3-048, with P-19 (fourth open register, 11 December 2026) on card data. How often it is made available, and whether as a push or a read, are not decided. The personal_data flag stays true until Data Management & Security reviews it against Business Support's privacy policy (pt4-028; mgmt4-008). Its permission is added with scripts/generate_tools.py."
+    open_note: "Added in the fourth open register apply (W row pt4-028) for the row decided in pt3-048, with P-19 (fourth open register, 11 December 2026) on card data. How often it is made available, and whether as a push or a read, are not decided. The personal_data flag stays true (pt4-028; mgmt4-008). No decision settles this flag; the round 7 review left it a proposal."
 
 events:
   - id: "mgmt:event/billing-operations/billing-and-revenue-data-made-available"
@@ -240,4 +240,4 @@ events:
 open_questions:
   - "Billing data comes as the Product Team's event under its cross-domain contract and is consumed by issue-invoice (open register 2, Confirmation 23); what billing passes on stays inside Revenue collection & billing operations. The invoice goes to an external party, not over a cross-domain contract."
   - "No operation takes a payment method: the customer gives it through the product's embedded billing (the team's payment terms capability). Which capability confirms it can be used is open."
-  - "realization is left not_decided; the Technical Team sources the one standard billing service (context map, Technical Team: billing requirements out, the standard billing service back)."
+  - "The Technical Team sources the one standard billing service (context map, Technical Team: billing requirements out, the standard billing service back); the realization stated above is a proposal."

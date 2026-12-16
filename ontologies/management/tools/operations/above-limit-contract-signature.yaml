@@ -33,7 +33,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the team that brings it or Contract support; the limits have no values yet."
+        note: "From the team that brings it or Contract support; the limits have draft values only (P-31, P-62) and the upper dollar cap has no figure yet."
       - fact: "The review of technical commitments"
         from: "mgmt:role/chief-technology-officer"
         personal_data: false
@@ -64,7 +64,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the review is complete enough to decide on; never the signature itself."
     open: true
-    open_note: "The limits have no values and what the review tests is not recorded (contract open question 3)."
+    open_note: "The limits have draft values only (P-31, P-62), not yet published, and the upper dollar cap has no figure until the first operating budget (P-02, P-03); what the review tests is not recorded (contract open question 3)."
 
   - id: "mgmt:operation/above-limit-contract-signature/approve-signature"
     purpose: "Record that an authorized signatory has decided to sign the contract and has signed it for the corporation."
@@ -144,7 +144,7 @@ operations:
         personal_data: false
       - fact: "The record of the signature decision"
         to: "mgmt:subdomain/governance"
-        personal_data: false
+        personal_data: true
     preconditions: [2]
     guarantees: [1, 4]
     errors:
@@ -207,7 +207,7 @@ events:
     operation: "mgmt:operation/above-limit-contract-signature/propose-contract-review"
 
 open_questions:
-  - "No cross-domain contract exists for either context-map row that brings a contract to Governance, so no event is defined (contract open question 1)."
+  - "The Business Support row has a contract between domains (bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits) and its event is listed above. The Product Team row has none, so no event is defined for it (contract open question 1)."
   - "The arrival of a contract for signature is an input fact, not an operation: a team's request is not a command with an approval."
   - "No operation registers the signed contract: where it is registered is open (entry open question 6)."
   - "The mode's rule puts an approval block on propose-contract-review; the review must not become a second gate before the signatory's decision."

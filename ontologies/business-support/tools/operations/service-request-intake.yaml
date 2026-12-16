@@ -130,7 +130,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the request was routed to the domain that provides the service; never the request itself."
     open: true
-    open_note: "The context-map rows to Coaching & Advice are decided (Coaching & Advice 4) but not yet in the maps, and no cross-domain contract is written (contract open question 1). What the review of a misroute covers is open (3)."
+    open_note: "The context-map rows to Coaching & Advice are decided (Coaching & Advice 4) and are in the maps; no cross-domain contract is written (contract open question 1). What the review of a misroute covers is open (3)."
 
   - id: "bss:operation/service-request-intake/read-service-request"
     purpose: "Read whether a team's request is recorded and to which domain it was routed."

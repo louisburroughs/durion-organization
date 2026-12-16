@@ -109,7 +109,9 @@ operations:
       operation approves.
     when_not_to_use: >-
       Do not use it to assess against a draft, to say whether the team may buy, or to say
-      what a vendor that does not meet a requirement must do, which is not decided. Do not
+      what follows when a vendor does not meet a requirement: the owning team handles that
+      risk by an exception in Security policy & risk, a compensating control, or not buying
+      (Legal 3; contract guarantee 9). Do not
       use it where it cannot be told whether the evidence may be relied on.
     inputs:
       - fact: "A request for an assessment"

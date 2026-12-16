@@ -41,7 +41,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "The check against them is required before a decision (Shared Operations 2); no context-map row yet carries them to Standards (contract, open question 3)."
+        note: "The check against them is required before a decision (Shared Operations 2); they reach Standards on the row 'Published security policies, for the check before a decision' (contract, open question 3)."
       - fact: "Regulatory requirements"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -73,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The review and its recommendation; nothing is approved, returned or published until the Standards steward decides."
     open: true
-    open_note: "Consultation is settled (no separate consultation; Shared Operations 2). How security policies reach Standards, and whether a security standard binds only once approved here, are open (contract open questions 3 and 4)."
+    open_note: "Consultation is settled (no separate consultation; Shared Operations 2). Whether a security standard binds only once approved here is open (contract open question 4)."
 
   - id: "mgmt:operation/technical-standards-approval/approve-standard"
     purpose: "Approve a proposed standard, revision or retirement, so that it passes to Standards publication and versioning."
@@ -134,7 +134,7 @@ operations:
     purpose: "Return a proposed standard or revision to the Technical Team with reasons, or refuse a proposed retirement."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the review of a proposal and does not approve it.
+      Use it to record that the Management Team, by consensus, has not approved a proposal after its review (Shared Operations 1).
     when_not_to_use: >-
       Never called by an AI agent. It changes no standard in force; a refused retirement leaves the standard applying.
     inputs:
@@ -167,7 +167,7 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the proposal is returned with the reasons stated, or the retirement refused."
+      what_is_approved: "That the Management Team, by consensus, returned the proposal with the reasons stated, or refused the retirement."
     open: true
     open_note: "A returned proposal may be redrafted and put forward again as a new version, answering each recorded reason (third open register, tech3-046; guarantee 9). How a refused retirement reaches the Technical Team is open (contract open question 7)."
 

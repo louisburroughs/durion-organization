@@ -3,8 +3,8 @@
 # Written from mgmt:catalog/contract/corporate-capital-spending-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the line between routine and larger items is NOT set. No operation here
-# sorts an item by an assumed limit. A larger item is approved by the board, never here.
+# Kept visible: the line between routine and larger items is set (third open register, P-39;
+# contract guarantee 7). A larger item is approved by the board, never here.
 # No operation places an order or pays.
 
 id: "mgmt:tools/operations/corporate-capital-spending-planning"
@@ -224,5 +224,4 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract links Team budget & profit-share allocation with Procurement, Capital planning or Governance; the one context-map row is with the board, an external party."
-  - "No operation sorts an item into routine or larger: no line is set, and none may be assumed."
   - "The board acts as a group outside these operations; no board member is a caller here."

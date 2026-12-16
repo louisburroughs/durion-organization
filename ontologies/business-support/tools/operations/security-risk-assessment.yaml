@@ -127,8 +127,8 @@ operations:
       provider, needs the approved assessment.
     when_not_to_use: >-
       It never returns an unapproved rating. It is not a statement that a team may buy or
-      sign, and it does not say what a team must do with a recommended treatment, which is
-      not decided.
+      sign, and it does not say what a team must do with a recommended treatment: for a
+      vendor, the team decides which recommended terms it adopts (Data Management & Security 12).
     inputs:
       - fact: "The matter to assess"
         from: "open"
@@ -171,6 +171,6 @@ events:
 open_questions:
   - "No context-map row and no cross-domain contract carries a request, a description or an approved assessment between Security policy & risk and a Product Team, the Technical Team or Procurement Advisory (contract open question 1), so no event is defined for them and the asking team is 'open'."
   - "The rating scale is not defined (contract open question 4), so nothing can be rated today."
-  - "What follows a rating and who accepts a risk left untreated are open (contract open question 3); no accept, decline or exception operation is designed."
-  - "Whether an assessment is required before a provider contract is signed is open (contract open question 2); no check operation that a signature could depend on is designed."
+  - "Whether a rating stops a purchase or a signature, and the risk appetite, are open (contract open question 3). Who accepts a risk left untreated is decided: the owning team, in writing, time-limited and within the risk appetite, recorded in Security policy & risk (Data Management & Security 11; contract guarantee 7). No accept, decline or exception operation is designed here."
+  - "Whether every provider is assessed, or only those the data classification calls for, is open; where an assessment is made, it comes before the team's choice (Data Management & Security 12; contract open question 2); no check operation that a signature could depend on is designed."
   - "The design was written for the outside-service journey; the capability is used by other journeys whose asking roles are not listed here."

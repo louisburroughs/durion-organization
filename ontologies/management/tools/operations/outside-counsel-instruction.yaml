@@ -188,11 +188,12 @@ operations:
         - "mgmt:role/disputes-and-claims-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who besides the coordinator may read an engagement is open (entry, open question 8)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No operation places an order or signs an engagement: whether counsel is bought through Procurement and who signs are open (contract open questions 1 and 2)."
-  - "No event is defined: no context-map row carries anything from Disputes & claims to Procurement or Payables, and External legal counsel is an external party."
+  - "No operation places an order or signs an engagement: counsel is bought through Corporate purchasing (steward survey Risk & Compliance 14); the order of the instruction and the purchase order, and who signs, are open (contract open questions 1 and 2)."
+  - "No event is defined: the rows Disputes & claims to Procurement and Disputes & claims to Payables have no contract between domains yet, and External legal counsel is an external party."
   - "Business Support's briefing material arrives under its own cross-domain contract and is an input fact here."
   - "The capability is AI-assisted: no operation allows an AI agent without a person."
+  - "Who besides the coordinator may read an engagement is open (entry, open question 8). Moved here from read-counsel-engagement in approval round 7 (reading A3): the point is not the operation's own."

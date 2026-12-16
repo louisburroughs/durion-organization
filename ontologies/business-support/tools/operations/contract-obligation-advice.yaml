@@ -248,8 +248,8 @@ operations:
         - "pt:role/retirement-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles may read advice on a contract that is not their team's is open; the roles listed are those the journeys name."
+    open: false
+    open_note: ""
 
 events:
   - id: "bss:event/contract-obligation-advice/approved-obligation-advice"
@@ -268,8 +268,9 @@ events:
     operation: "bss:operation/contract-obligation-advice/hand-over-contract-question"
 
 open_questions:
-  - "No context-map row carries the signed contract or the list of affected contracts in, or the advice out to any subdomain but Customer success & accounts (contract open question 1); the one event is for that row only."
+  - "No context-map row carries the signed contract or the list of affected contracts in, or the advice out to any subdomain but Customer success & accounts and, for an evaluation trial's licence terms, the two Technical subdomains (contract open question 1; tech4-046, bss5-042); the emitted event is for the Customer success & accounts row only."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Which of this capability and contract ending and transfer support analyses the terms when a product ends is open (contract open question 2)."
-  - "What follows when a question turns into a dispute is open; no hand-over to Disputes & claims is designed."
-  - "Facts are marked personal data because a signed contract may name a person; to be reviewed by Data Management & Security."
+  - "Closed by Legal 7: a question that becomes a dispute passes whole to Disputes & claims (contract guarantee 7). No operation or event is designed for that hand-over."
+  - "Which roles may read advice on a contract that is not their team's is open; the roles read-obligation-advice lists are those the journeys name."
+  - "Facts are marked personal data because a signed contract may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,6 +1,6 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/device-provisioning-and-lifecycle.
-# Scope: the issue of a device to a new employee only (journey mgmt:journey/new-hire-employment, stage 8).
+# Scope: the issue of a device to a new employee (journey mgmt:journey/new-hire-employment, stage 8) and the recovery of a leaver's device (The Board, C-20).
 id: "mgmt:tools/operations/device-provisioning-and-lifecycle"
 status: draft
 steward: TBD
@@ -47,7 +47,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries them to the Management Team."
+        note: "On the context-map row 'Security and access policies' into Workplace technology & support."
     outputs:
       - fact: "That the device is on its way to the new employee, set up within the policies"
         to: "mgmt:subdomain/workplace-technology-support"
@@ -205,8 +205,8 @@ operations:
         - "mgmt:role/workplace-support-agent"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. Recovery is now in this capability's contract (guarantees 6 and 7)."
+    open: false
+    open_note: "Settled by The Board, C-20 (10 December 2026), and Shared Operations 14: recovery is in this capability's contract (guarantees 6 and 7)."
 
   - id: "mgmt:operation/device-provisioning-and-lifecycle/record-device-not-returned"
     purpose: "Record that a leaver's device is not returned, and tell Employment & separation, which decides what follows with the person."
@@ -255,8 +255,8 @@ operations:
         - "mgmt:role/workplace-technology-administrator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-20, 10 December 2026); draft name. When a device counts as not returned is set (P-45, third open register); device-not-returned retires. The new code device-return-period-not-passed is to be defined in errors.md (apply-3 notes). Both wipe steps (this one and record-device-recovery) name check-legal-hold (mgmt3-019)."
+    open: false
+    open_note: "Settled by The Board, C-20 (10 December 2026) and P-45 (third open register): when a device counts as not returned is set (contract, precondition 5 and guarantee 8). Both wipe steps (this one and record-device-recovery) name check-legal-hold (mgmt3-019)."
 
 events:
   - id: "mgmt:event/device-provisioning-and-lifecycle/device-not-returned"
@@ -269,8 +269,8 @@ events:
 
 open_questions:
   - "The issue of a device to a new employee and the recovery of a leaver's device are designed (recovery added by the second confirmation cycle, C-20). Maintaining and replacing devices have no contract yet, so no operation is defined for them."
-  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). It counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and at least two reminders went unanswered (The Board, P-45, third open register). The event device-not-returned is consumed by mgmt:operation/offboarding/record-device-not-returned-decision (for mgmt-human-resources to add); Employment & separation's decision comes back to the workplace asset register as the device id and its asset status only (mgmt3-042)."
-  - "No cross-domain contract exists for the work location (Employment & separation) or for the security and access policies (Business Support), because no context-map row carries either; no event is defined."
+  - "A device not returned: Employment & separation decides what follows; a remote lock at once, a remote wipe only after the legal hold check clears (The Board, C-20, 10 December 2026). It counts as not returned 10 business days after the last working day, once a prepaid return kit was sent and at least two reminders went unanswered (The Board, P-45, third open register). The event device-not-returned is consumed by mgmt:operation/offboarding/record-device-not-returned-decision; Employment & separation's decision comes back to the workplace asset register as the device id and its asset status only (mgmt3-042)."
+  - "No cross-domain contract exists for the work location (Employment & separation), which no context-map row carries, or for the security and access policies (Business Support), which arrive on the row 'Security and access policies'; no event is defined."
   - "The request to Procurement stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the issue runs from the joiner checklist with nobody calling it is not expressible here."
   - "The graph's secondary mode (AI handling routine exceptions) is not designed: no exception in this journey is settled by a decision."

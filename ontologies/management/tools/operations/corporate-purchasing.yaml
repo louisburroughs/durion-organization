@@ -32,12 +32,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8), Finance & Investor Relations (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5) and other domains have none (contract open question 1). Never a fact about a person."
+        note: "From the subdomain that has the need. Context-map rows carry the need from Workplace technology & support, Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8) and the three Finance & Investor Relations subdomains (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5). Compliance's need (mgmt-065) has no row (contract open question 1). Never a fact about a person."
       - fact: "The engagement of the outside employee relations investigator"
         from: "mgmt:subdomain/employment-separation"
         personal_data: false
         required: conditional
-        note: "From stage 2 of mgmt:journey/management-member-complaint-investigation, when every holder of mgmt:role/employee-relations-investigator is the subject of the complaint or named in it (R-02; fifth open register, mgmt5-017). Never the complaint, its subject or the findings; the findings go to the deciding role only. On the new row 'Employment & separation | Procurement', for the cartographer to draw."
+        note: "From stage 2 of mgmt:journey/management-member-complaint-investigation, when every holder of mgmt:role/employee-relations-investigator is the subject of the complaint or named in it (R-02; fifth open register, mgmt5-017). Never the complaint, its subject or the findings; the findings go to the deciding role only. On the row 'Employment & separation | Procurement'."
       - fact: "The chosen supplier"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -51,7 +51,7 @@ operations:
         from: "mgmt:subdomain/team-budget"
         personal_data: false
         required: always
-        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending (an item in the board-approved annual budget); the board through Board reporting for anything outside that budget, any single commitment above 5% of the annual operating budget, or any commitment longer than 12 months (The Board, P-39, mgmt3-079). No context-map row carries either."
+        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending (an item in the board-approved annual budget); the board through Board reporting for anything outside that budget, any single commitment above 5% of the annual operating budget, or any commitment longer than 12 months (The Board, P-39, mgmt3-079). Both reach Procurement on their context-map rows (contract, Inputs)."
       - fact: "That a contract with the supplier is in force"
         from: "open"
         personal_data: false
@@ -245,7 +245,7 @@ events:
 open_questions:
   - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to buy is not approved or declined as a requester. From another domain (Employment & separation for outplacement) no context-map row or cross-domain contract carries it, so no event is defined for it."
   - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval. It is also the person's confirmation of an outward effect that Shared Operations 15 requires when the agent works unattended."
-  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables; whether it travels with the purchase for payment is to be agreed with mgmt-finance-investor-relations. The new code `mgmt.not-ready.receipt-not-confirmed` is to be defined in errors.md."
+  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables on its own row, 'Confirmation of receipt before an invoice is payable' (mgmt-074; contract, Inputs)."
   - "Telling Workplace technology & support that an order is placed stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The order to the supplier crosses to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
   - "The graph's secondary mode (deterministic) is not designed: no source says which orders could be placed by rule."

@@ -32,7 +32,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "From a Product Team or the Management Team; the using Management subdomain is open (contract open question 1)."
+        note: "From a Product Team or the Management Team's Strategy (decided, open register mgmt-086)."
       - fact: "Fit with marketing goals and measures"
         from: "bss:role/marketing-methods-steward"
         personal_data: false
@@ -99,7 +99,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised goal and measure-setting method, before any team can pick it up."
     open: true
-    open_note: "Whether the approved method is then published through the Analytics method library is open (contract open question 2), as is the using Management subdomain (open question 1)."
+    open_note: "Whether the approved method is then published through the Analytics method library is open (contract open question 2). Management's use sits in Strategy (decided, open register mgmt-086)."
 
   - id: "bss:operation/goal-and-measure-setting-methods/read-method"
     purpose: "Pick up the approved goal and measure-setting method."

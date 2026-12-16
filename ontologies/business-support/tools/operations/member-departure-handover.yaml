@@ -145,7 +145,7 @@ operations:
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
         required: conditional
-        note: "For a member who leaves or moves (contract guarantee 12; steward survey, Data Management & Security 9). Names only; Identity & access management changes the shared secrets at revocation."
+        note: "For a member who leaves or moves (contract guarantee 12; steward survey, Data Management & Security 9). Names only; the shared secrets are changed in Identity & access management at revocation."
     outputs:
       - fact: "That each piece of the member's open work has been handed to the member who takes it"
         to: "bss:subdomain/project-management"

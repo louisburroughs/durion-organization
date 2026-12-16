@@ -84,7 +84,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides is settled by delegated limits (steward survey Risk & Compliance 13), but the limits are not set and no operation hands an above-limit pursuit to Governance; how the reports that start a claim arrive is open (contract open questions 1 and 3)."
+    open_note: "Who decides is settled by delegated limits (steward survey Risk & Compliance 13), but the limits' dollar figures are fixed only when the first operating budget is approved (fourth open register, P-01), and no operation hands an above-limit pursuit to Governance; how the reports that start a claim arrive is open (contract open questions 1 and 3)."
 
   - id: "mgmt:operation/supplier-claim-pursuit/hand-over-pursuit-direction"
     purpose: "Hand over to outside counsel the direction decided in Disputes & claims for pursuing a claim, and record it with the claim."
@@ -200,6 +200,6 @@ operations:
     open_note: "Who may read a pursuit record, and how privilege is kept, are open (contract open question 7)."
 
 open_questions:
-  - "Who decides whether a claim is worth pursuing is open (contract open question 1); the decision operation names the graph's owner as caller only as a candidate."
+  - "Who decides whether a claim is worth pursuing is settled by delegated limits (steward survey Risk & Compliance 13; contract open question 1); the limits' dollar figures are not set. The decision operation names the graph's owner as caller only as a candidate."
   - "External legal counsel is an external party; no contract covers the link, so no event is defined."
   - "The contract facts for a vendor claim (Procurement, C-19) and a fraud finding (Accounting & financial reporting) arrive on their rows and are input facts; a Product Team's report has no context-map row; Business Support's case support arrives under bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support, which Business Support emits."

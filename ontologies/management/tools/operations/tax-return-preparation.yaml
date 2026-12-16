@@ -267,5 +267,5 @@ operations:
 
 open_questions:
   - "No event is defined: the return goes to an external party, and the records and the hand-on for payment stay inside Finance & Investor Relations; no cross-domain contract carries anything to or from this capability."
-  - "The outside tax firm is written as an external party; no context-map row links it to Tax & statutory filings, and whether one is used is not decided."
-  - "The personal-data flags on the prepared and filed return are set to true as a precaution until it is known whether a return names persons; Data Management & Security has not reviewed them."
+  - "The outside tax firm is written as an external party; no context-map row links it to Tax & statutory filings, that one outside tax firm prepares the returns is settled (Finance & Investor Relations 11); how it is engaged is open (contract open question 2)."
+  - "The personal-data flags on the prepared and filed return are set to true as a precaution until it is known whether a return names persons. No decision settles this flag; the round 7 review left it a proposal."

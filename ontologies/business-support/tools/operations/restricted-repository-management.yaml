@@ -198,5 +198,5 @@ open_questions:
   - "No operation grants, reviews or removes access to a restricted repository: that is access provisioning, access review and access revocation in Identity & access management. How the access held reaches this capability inside the domain is a shared model, not designed here."
   - "No operation takes a record out of a restricted repository: release, production and disposal belong to other capabilities, and this journey does not use them at stage 1."
   - "No operation records the Records manager's decision on a case the rules do not cover as its own step: what may be decided is open (contract open question 3). Today it shows only as a new rule (record-repository-rules)."
-  - "Which system provides a restricted repository is not decided (contract open question 6), so realization stays not_decided."
+  - "Which system provides a restricted repository is not decided (contract open question 6); the realization named above is a proposal."
   - "The personal-data flags follow the contract's Inputs and Outputs and have not been reviewed against a privacy requirement; none is published."

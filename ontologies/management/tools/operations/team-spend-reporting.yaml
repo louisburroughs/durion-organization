@@ -41,7 +41,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: always
-        note: "Supplier, expense and card spend (Finance & Investor Relations 1). Only the minimum personal data needed (Finance & Investor Relations other 17); flagged until Data Management & Security reviews it (contract open question 5)."
+        note: "Supplier, expense and card spend (Finance & Investor Relations 1). Only the minimum personal data needed (Finance & Investor Relations other 17); flagged; no decision settles this flag, and the round 7 review left it a proposal (contract open question 5)."
       - fact: "The team's budget"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -131,7 +131,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Financial Advisory is not a caller: it sees a report only when the team shares it with its request for advice (conflict 5). Each steward reads its own team's report only; anyone else is refused with mgmt.not-permitted.spend-report-to-other-than-the-team (draft name, replacing the retired mgmt.undecided.spend-report-readers; conflict 5; contract open question 4). The period is open (open question 3)."
+    open_note: "Financial Advisory is not a caller: it sees a report only when the team shares it with its request for advice (conflict 5). Each steward reads its own team's report only; anyone else is refused with mgmt.not-permitted.spend-report-to-other-than-the-team (replacing the retired mgmt.undecided.spend-report-readers; conflict 5; contract open question 4). The period is open (open question 3)."
 
 events:
   - id: "mgmt:event/team-spend-reporting/spend-report"
@@ -147,5 +147,5 @@ open_questions:
   - "No event or contract carries the Management Team's own spend report to its Team budget & profit-share allocation subdomain: no context-map row exists."
   - "No event carries the spend report to Financial Advisory: the team shares it with its request for advice and no standing row is drawn (conflict 5)."
   - "Whether issue-spend-report may run on its schedule with no person present is not decided; the mode is deterministic and the design keeps a person in the session."
-  - "The personal-data flags are set to true as a precaution until it is decided whether a report shows which person claimed or spent; Data Management & Security has not reviewed them."
-  - "The team's budget is read from the books, where each team's agreed budget is registered once (Finance 8; conflict 6); what is reported for a team with no registered budget is open."
+  - "The personal-data flags are set to true as a precaution until it is decided whether a report shows which person claimed or spent. No decision settles this flag; the round 7 review left it a proposal."
+  - "The team's budget is read from the books, where each team's agreed budget is registered once (Finance 8; conflict 6); for a team with no registered budget the report goes out with the spend only, as a proposal (contract guarantee 9, Proposed; Q-047)."

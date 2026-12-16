@@ -16,11 +16,11 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/defence-direction/hand-over-case-direction"
-    purpose: "Hand over to outside counsel the direction the Disputes and claims coordinator has decided for a case, and record it with the claim."
+    purpose: "Hand over to outside counsel the direction the Disputes and claims lead has decided for a case, and record it with the claim."
     kind: command
     when_to_use: >-
       Use it when a claim is recorded, outside counsel is instructed for it, and the
-      Disputes and claims coordinator has decided how the case is run.
+      Disputes and claims lead has decided how the case is run.
     when_not_to_use: >-
       It agrees nothing with the other party: a settlement, a judgment or a withdrawal goes to
       dispute settlement and resolution. It gives no legal judgement of its own, and it is not

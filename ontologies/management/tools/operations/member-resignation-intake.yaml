@@ -150,4 +150,4 @@ open_questions:
   - "The graph's secondary mode is deterministic ('only the hand-off to Employment & separation is routine'); no rule for an automatic hand-off is recorded, so the hand-over is designed as a person's act."
   - "No operation tells the rest of the team: when and by whom is open (contract open question 5)."
   - "What goes to Responsibilities & TMLUs is named as a fact only: it stays inside the Team Management domain and needs no cross-domain contract."
-  - "A resignation is personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "A resignation is personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,0 +1,74 @@
+# Round 7 marks: bss-data-management-security-b
+
+Files: 16. Operations: 65 (proposed 64). Events: 18 (proposed 4).
+
+| File | Id | Direction | Note |
+|---|---|---|---|
+| privacy-requirements-publication | bss:operation/privacy-requirements-publication/propose-privacy-requirements | - | Three of its four inputs are Proposed rows, guarantee 2 is Proposed in part and it cites the draft code bss.undecided.privacy-jurisdictions-in-scope. |
+| privacy-requirements-publication | bss:operation/privacy-requirements-publication/approve-privacy-requirements | - | The output row "The record of the approval" is Proposed and it cites three draft codes; destinations and what the approval covers are open (contract open questions 2 and 5). |
+| privacy-requirements-publication | bss:operation/privacy-requirements-publication/propose-requirement-explanation | - | Three of its error rows are Proposed (two draft codes) and no context-map row carries the question (contract open question 2). |
+| privacy-requirements-publication | bss:operation/privacy-requirements-publication/approve-requirement-explanation | - | The output row "The record of the approval" is Proposed and it cites two draft codes; the hand-over of the explanation has no row. |
+| privacy-requirements-publication | bss:operation/privacy-requirements-publication/read-privacy-requirements | - | Both of its error rows are Proposed and guarantee 2 is Proposed in part; which roles read the requirements is open (contract open question 2). |
+| privileged-access-register | bss:operation/privileged-access-register/record-privileged-access | - | Precondition 2 and guarantee 6 are Proposed, two inputs are Proposed rows and it cites two draft codes. |
+| privileged-access-register | bss:operation/privileged-access-register/read-privileged-access | - | It cites the draft code bss.not-found.no-privileged-access-recorded and the holding team's reading roles are not recorded (contract open question 6). |
+| privileged-access-register | bss:operation/privileged-access-register/list-single-holder-access | - | Precondition 2 is Proposed, it cites a draft code and who receives the pointer is open (contract open question 3). |
+| records-disposal | bss:operation/records-disposal/check-disposal-allowed | - | It cites three draft codes; who holds an internal system's records and how the request arrives are open (contract open questions 1 and 2). |
+| records-disposal | bss:operation/records-disposal/approve-disposal-method | - | All three of its error rows are Proposed (draft codes); no row carries an approved method to holders outside Business Support. |
+| records-disposal | bss:operation/records-disposal/dispose-records-held | - | Open: which records Records management & retention holds itself is not named, and the personal-data cell of its output is open in the contract. |
+| records-disposal | bss:operation/records-disposal/record-disposal-evidence | - | The input row "Evidence of disposal from a holder" and both error rows are Proposed (contract open questions 1 and 5). |
+| records-disposal | bss:operation/records-disposal/read-disposal-evidence | - | Both of its error rows are Proposed (draft codes). |
+| records-production | bss:operation/records-production/propose-records-hand-over | - | Guarantees 1 and 6 and two rows it uses are Proposed, and it cites three draft codes. |
+| records-production | bss:operation/records-production/approve-records-hand-over | - | Precondition 3 and guarantee 1 are Proposed, the approval input is a Proposed row and it cites three draft codes. |
+| records-production | bss:operation/records-production/read-hand-over-record | - | The output row is Proposed in part (who may read it) and it cites the draft code bss.not-ready.records-hand-over-not-approved. |
+| restricted-repository-management | bss:operation/restricted-repository-management/check-repository-for-record-kind | - | Guarantee 6 and its output row are Proposed and it cites three draft codes. |
+| restricted-repository-management | bss:operation/restricted-repository-management/record-repository-rules | - | Guarantees 5 and 6 and one input row are Proposed and it cites two draft codes; no repository rule is written. |
+| restricted-repository-management | bss:operation/restricted-repository-management/record-deposit | - | Precondition 2, guarantee 5, the deposit input and two output rows are Proposed, and it cites three draft codes. |
+| restricted-repository-management | bss:operation/restricted-repository-management/read-deposit-record | - | Guarantee 6 and its output row are Proposed and it cites two draft codes; who may read a deposit record is open (contract open question 7). |
+| retention-schedule-management | bss:operation/retention-schedule-management/propose-retention-period | - | Guarantee 6, three inputs and the output row are Proposed and it cites three draft codes. |
+| retention-schedule-management | bss:operation/retention-schedule-management/approve-retention-period | - | Guarantees 1 and 6, the approval input and the approval record are Proposed and it cites two draft codes. |
+| retention-schedule-management | bss:operation/retention-schedule-management/read-retention-period | - | Guarantees 6 and 7 and its input row are Proposed and it cites two draft codes. |
+| security-awareness-guidance | bss:operation/security-awareness-guidance/issue-security-guidance | - | Precondition 3, guarantees 2 and 5 and four rows it uses are Proposed, and it cites four draft codes. |
+| security-awareness-guidance | bss:operation/security-awareness-guidance/read-awareness-material | - | Precondition 3, guarantee 2 and the row "Approved awareness material" are Proposed and it cites a draft code. |
+| security-awareness-guidance | bss:operation/security-awareness-guidance/list-guidance-given | - | Guarantee 6 and its row "The guidance given, for review" are Proposed and it cites a draft code. |
+| security-incident-escalation | bss:operation/security-incident-escalation/check-escalation-criteria | - | Guarantee 2 is Proposed and it cites the draft code bss.undecided.security-incident-escalation-criteria; no escalation criteria are set. |
+| security-incident-escalation | bss:operation/security-incident-escalation/record-emergency-referral | - | Guarantee 2 and the output row "The record of the referral and of what came back" are Proposed and it cites two draft codes. |
+| security-incident-escalation | bss:operation/security-incident-escalation/record-emergency-coordination | - | Precondition 3 and its output row are Proposed and it cites two draft codes; who runs which part under a declared emergency is open. |
+| security-incident-escalation | bss:operation/security-incident-escalation/read-emergency-referral | - | Precondition 5 and its output row are Proposed and it cites a draft code. |
+| security-incident-response | bss:operation/security-incident-response/record-security-incident | - | The input row "The vendor's account of its incident" is Proposed and it cites three draft codes (contract open questions 1 to 4). |
+| security-incident-response | bss:operation/security-incident-response/record-containment-and-recovery | - | It cites the draft code bss.undecided.outside-incident-responder-engagement on a Proposed error row (contract open questions 5 and 7). |
+| security-incident-response | bss:operation/security-incident-response/read-security-incident | - | Precondition 5 is Proposed and who may read which part of the record is open (contract open question 6). |
+| security-incident-response | bss:event/security-incident-response/joint-incident-handling | emits | The contract row's "when it is available" cell is Proposed in part (how fast is open). |
+| security-monitoring | bss:operation/security-monitoring/record-security-alert | - | Precondition 1, guarantee 2, the monitoring limits and the triage outcomes rows are Proposed, and it cites two draft codes. |
+| security-monitoring | bss:operation/security-monitoring/notify-security-alert | - | It cites the draft code bss.not-found.no-security-alert-recorded; working hours and who is reachable out of hours are not recorded. |
+| security-monitoring | bss:operation/security-monitoring/list-triage-outcomes | - | Precondition 3, guarantee 2 and its triage outcomes row are Proposed and it cites a draft code. |
+| security-policy-and-standards | bss:operation/security-policy-and-standards/propose-security-policy | - | The input row "The affected teams' views" is Proposed and it cites the draft code bss.undecided.security-policy-consultation. |
+| security-policy-and-standards | bss:operation/security-policy-and-standards/approve-security-policy | - | The output row "The record of the approval" is Proposed and it cites a draft code on its decline row; the approver is decided (Data Management & Security 10). |
+| security-policy-and-standards | bss:operation/security-policy-and-standards/publish-security-policy | - | Its input, the record of the approval, is a Proposed row and it cites the draft code bss.undecided.security-policy-handover-message. |
+| security-policy-and-standards | bss:operation/security-policy-and-standards/withdraw-security-policy | - | Its only input, the record of the approval, is a Proposed row, and no decided term says a retirement needs the sign-off. |
+| security-policy-and-standards | bss:operation/security-policy-and-standards/read-security-policy | - | Both of its error rows are Proposed (one draft code); no row carries the policies to the Management Team. |
+| security-risk-assessment | bss:operation/security-risk-assessment/propose-security-risk-assessment | - | Precondition 3, guarantee 2 and one input row are Proposed and it cites the draft code bss.undecided.security-risk-rating-scale. |
+| security-risk-assessment | bss:operation/security-risk-assessment/approve-security-risk-assessment | - | Guarantee 2 and part of guarantee 3 and the approval record are Proposed, and it cites three draft codes. |
+| security-risk-assessment | bss:operation/security-risk-assessment/read-security-risk-assessment | - | Guarantee 2 and its error rows are Proposed (three draft codes); no row carries an assessment to a Product Team. |
+| security-testing | bss:operation/security-testing/propose-test-scope | - | Guarantee 1 and two input rows are Proposed and it cites two draft codes. |
+| security-testing | bss:operation/security-testing/approve-test-scope | - | Guarantee 1 and both output rows are Proposed and it cites a draft code. |
+| security-testing | bss:operation/security-testing/hand-over-test-scope | - | Precondition 2, guarantee 1 and the input "That an outside tester is engaged" are Proposed, and it cites four draft codes. |
+| security-testing | bss:operation/security-testing/record-test-findings | - | Preconditions 2 and 3 and guarantee 3 are Proposed and it cites three draft codes; no rating scale is defined. |
+| security-testing | bss:operation/security-testing/approve-rated-findings | - | Precondition 3, guarantee 3 and the record of the approvals are Proposed and it cites two draft codes. |
+| security-testing | bss:operation/security-testing/read-rated-findings | - | Guarantee 3 and its three error rows are Proposed (draft codes); no row carries findings to the roles listed. |
+| subscription-end-data-handling | bss:operation/subscription-end-data-handling/read-data-rules | - | Precondition 3 and guarantees 1, 2 and 7 and the approval record are Proposed, and it cites two draft codes. |
+| subscription-end-data-handling | bss:operation/subscription-end-data-handling/propose-data-rules | - | Precondition 2, guarantees 1 and 6 and two rows it uses are Proposed, and it cites five draft codes. |
+| subscription-end-data-handling | bss:operation/subscription-end-data-handling/approve-data-rules | - | Preconditions 2 and 3, guarantees 1, 2 and 7 and the approval rows are Proposed, and it cites three draft codes. |
+| subscription-end-data-handling | bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding | emits | The contract row's "when it is available" cell is Proposed (once the Records manager has approved them). |
+| vendor-security-requirements | bss:operation/vendor-security-requirements/propose-vendor-security-requirements | - | Precondition 1, part of guarantee 2 and its input row are Proposed, and its error row is Proposed. |
+| vendor-security-requirements | bss:operation/vendor-security-requirements/approve-vendor-security-requirements | - | Precondition 1, guarantee 1, part of guarantee 2 and both output rows are Proposed, and it cites two draft codes. |
+| vendor-security-requirements | bss:operation/vendor-security-requirements/propose-vendor-assessment-result | - | It cites two draft codes; which evidence is acceptable is open (contract open question 4). |
+| vendor-security-requirements | bss:operation/vendor-security-requirements/approve-vendor-assessment-result | - | The output row "The record of the approval" is Proposed and it cites two draft codes; the approver is decided (R-11). |
+| vendor-security-requirements | bss:operation/vendor-security-requirements/read-vendor-security-requirements | - | The output row "The published vendor security requirements" is Proposed and it cites two draft codes. |
+| vendor-security-requirements | bss:event/vendor-security-requirements/vendor-security-requirements-published | emits | The contract between domains carries the published requirements only in a Proposed row. |
+| vendor-security-requirements | pt:event/outside-service-contracting/vendor-check-requested | consumes | The contract marks the event id Proposed (a draft name); the request itself is a decided row. |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/record-advisory | - | Guarantee 1 and the input row "The advisory" are Proposed; where advisories come from is open (contract open question 2). |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/check-affected | - | Guarantees 1, 5 and 6 are Proposed and it cites the draft code bss.not-found.vulnerability-not-tracked. |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/issue-fix-notice | - | Precondition 3 and the input row "The severity rules" are Proposed and it cites the draft code bss.undecided.vulnerability-severity-rules. |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/record-closure | - | It cites two draft codes; the risk appetite is not set and how closure is confirmed is open (contract open questions 5 and 7). |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/hand-over-exploited | - | It cites the draft code bss.not-found.vulnerability-not-tracked on a Proposed error row; what it does is decided (guarantee 4). |
+| vulnerability-tracking | bss:operation/vulnerability-tracking/read-vulnerability | - | Its only error row is Proposed (draft code) and who else may read a tracked vulnerability is open. |

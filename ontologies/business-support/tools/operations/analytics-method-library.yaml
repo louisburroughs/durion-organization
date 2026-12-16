@@ -181,7 +181,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 3)."
+        note: "Counts and summaries only. It crosses on the row 'Service usage & demand reporting to Business analytics methods & training, usage evidence for the review' (Business Support context map, section 1)."
       - fact: "Feedback on how usable the methods are"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -206,7 +206,7 @@ operations:
       approver_role: "bss:role/analytics-methods-steward"
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published analytics method at the scheduled review."
-    open: true
+    open: false
     open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Analytics methods steward proposes and approves the marks for analytics methods, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Settled in the fourth open register: the Analytics methods steward records the review date at publication and brings it forward on six months without use (R-04, bss4-077). Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/analytics-method-library/approve-review-outcome"
@@ -227,10 +227,10 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [3]
@@ -249,7 +249,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published analytics method at the scheduled review."
     open: true
-    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 3), so no event is written."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), on the row 'Business analytics methods & training to Service catalog & service levels, review marks (keep, revise, retire)' (Business Support context map, section 1). No event is written for it."
 
   - id: "bss:operation/analytics-method-library/withdraw-retired-method"
     purpose: "Move a retired analytics method from the shared library to the archive when its 90-day notice period ends."
@@ -263,7 +263,7 @@ operations:
       (approve-review-outcome). It never moves a method before its notice period has ended,
       and it deletes nothing; how long the archive keeps a method is set by the retention schedule.
     inputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: always
@@ -340,6 +340,6 @@ events:
 
 open_questions:
   - "The review marks (keep, revise or retire; Marketing & Analytics Enablement 4) are carried by propose-review-outcome and approve-review-outcome (open register bss-089). The notice period (90 days, then the archive; P-02) and who marks a method to retire (the Analytics methods steward; R-04) are settled in the third open register. Fourth open register: withdraw-retired-method moves a retired method to the archive (bss4-035), read-archived-method reads one for reference (bss4-053), and the Analytics methods steward sets the review date (R-04, bss4-077). The archive keeps a method for one retention period from withdrawal, set by the retention schedule for reference material; the figure is not yet set (fifth open register, bss5-036 A, P-15 A)."
-  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 7); no operation refers a legal question to Regulatory & compliance advisory (Marketing & Analytics Enablement 15; contract open question 4)."
+  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 7); no operation refers a legal question to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); the referral crosses on the row 'legal question referral' (Business Support context map, section 1)."
   - "The row 'analytics methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Business analytics (Product Team) is written."
   - "The method need from Service request intake and the listing of a published method in the service catalog cross to Service Management with no context-map row (contract open question 3)."

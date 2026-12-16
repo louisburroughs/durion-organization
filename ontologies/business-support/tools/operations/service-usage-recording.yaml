@@ -25,9 +25,9 @@ operations:
     purpose: "Record a team's recorded service request as service usage."
     kind: command
     when_to_use: >-
-      Use it when a team's service request has been recorded at intake, when Candidate
-      screening support reports that a screening was delivered (People Enablement 1), or when
-      Contract support reports a team's count of deal requests for the period (bss4-058).
+      Use it when a team's service request has been recorded at intake, when a report that a
+      screening was delivered comes from Candidate screening support (People Enablement 1), or when
+      a team's count of deal requests for the period comes from Contract support (bss4-058).
       The usage record is made by rule, per team and per service, with no judgement on the case.
     when_not_to_use: >-
       Do not use it where no service request has been recorded.

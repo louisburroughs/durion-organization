@@ -179,5 +179,5 @@ events: []
 open_questions:
   - "The investors' board nomination arrives on a context-map row owned on the Existing investor relations side; no cross-domain contract exists for it, so it is an input fact and no event is defined."
   - "Passing the approved change to Corporate records keeping stays inside Governance; no cross-domain contract is needed."
-  - "No operation records the decision itself: how a change to the board is approved is not recorded (contract open question 1)."
+  - "No operation records the decision itself: it is the stockholders' election or the investor agreement, both in Existing investor relations, and Governance records it (contract open question 1, settled)."
   - "Corporate records keeping already drafts and approves register changes; whether the two approvals are one is contract open question 5."

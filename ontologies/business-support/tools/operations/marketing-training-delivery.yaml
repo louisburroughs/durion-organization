@@ -234,7 +234,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Counts and summaries only; nothing about an individual. No context-map row carries it to this subdomain."
+        note: "Counts and summaries only; nothing about an individual. It crosses on the row 'Service usage & demand reporting to Marketing methods & training, usage evidence for the review' (Business Support context map, section 1)."
       - fact: "Delivery evidence for the training offer"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -259,7 +259,7 @@ operations:
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for the marketing training offer at the scheduled review."
-    open: true
+    open: false
     open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for the marketing training offer, and the trainer supplies the delivery evidence (R-04; the trainer is no longer a caller). Settled in the fourth open register: the Marketing methods steward records the offer's review date at publication and brings it forward on six months without use; the trainer contributes the delivery evidence (R-04, bss4-077). Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
 
   - id: "bss:operation/marketing-training-delivery/approve-review-outcome"
@@ -280,10 +280,10 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/marketing-methods-training"
         personal_data: false
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [4]
@@ -302,7 +302,7 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for the marketing training offer at the scheduled review."
     open: true
-    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet, so no event is written."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), on the row 'Marketing methods & training to Service catalog & service levels, review marks (keep, revise, retire)' (contract open question 6, closed). No event is written for it."
 
   - id: "bss:operation/marketing-training-delivery/withdraw-retired-training-offer"
     purpose: "Move a retired marketing training offer from the approved training to the archive when its 90-day notice period ends."
@@ -316,7 +316,7 @@ operations:
       (approve-review-outcome). It never moves an offer before its notice period has ended,
       and it deletes nothing; how long the archive keeps an offer is set by the retention schedule.
     inputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
         required: always

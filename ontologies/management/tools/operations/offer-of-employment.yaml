@@ -140,7 +140,7 @@ operations:
     open_note: "What the team is told about the offer and its answer is open (contract open question 5)."
 
 open_questions:
-  - "Where the offer falls in the order of checks, approval and agreement is to be decided (Management domain map, open question 9; contract open question 1). Guarantee 6 holds only in the proposed order, so no operation claims it."
+  - "Settled (open register mgmt-094; contract open question 1): the offer is conditional and comes first, then eligibility verification and any background check, then the hire approval, then the employment agreement."
   - "No contract is written for the link to the selected person (context-map row Recruiters and candidates, through an anti-corruption layer), so no event is defined for the offer going out or the answer coming in."
   - "The acceptance passes to intake inside Talent acquisition, and from there to eligibility verification inside Human Resources; no cross-domain contract is needed or referenced."
   - "Whether an accepted conditional offer is in law an agreement that would have to be undone depends on the US state or Canadian province and is not in the RAG (contract open question 2)."

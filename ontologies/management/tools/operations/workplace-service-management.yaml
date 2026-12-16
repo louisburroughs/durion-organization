@@ -117,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "The support offering: how workplace technology support is offered, requested and resolved."
     open: true
-    open_note: "What the support offering contains, and whether the limits set for AI are part of it, are open (contract open question 1)."
+    open_note: "What the support offering contains is open (contract open question 1). The limits set for AI are part of it (guarantee 6; Shared Operations 15); what they are is open."
 
   - id: "mgmt:operation/workplace-service-management/approve-support-offering"
     purpose: "Approve a drafted support offering, so that it stands and support is measured against it."

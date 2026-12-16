@@ -42,7 +42,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The content of the rules is policy (pt-051)."
+    open_note: "The content of the rules is policy (pt-051); The Board set draft content (open register 3, P-58 with P-47 and P-59; contract open question 1). The tool supplies none of it."
 
   - id: "mgmt:operation/corporate-bonus-rule-setting/record-decided-bonus-rules"
     purpose: "Record the bonus rules as decided, so that they are the rules in force."
@@ -102,9 +102,8 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No rules exist yet."
+    open_note: "Draft content is set (open register 3, P-58 with P-47 and P-59; contract open question 1); no rules are in force yet."
 
 events: []
 
-open_questions:
-  - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."
+open_questions: []

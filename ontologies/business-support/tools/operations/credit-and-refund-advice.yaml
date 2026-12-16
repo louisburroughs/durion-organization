@@ -190,5 +190,5 @@ open_questions:
   - "No operation corrects advice that the review finds wrong: no source says what follows."
   - "No operation or event sends a credit or refund above the team pricing limit to Governance: the request goes from the team's Service credit and refund decisions to `mgmt:capability/above-limit-price-decision` (Q-093), not from this advice. In bss:journey/credit-refund-financial-effect it is the branch `above-limit-credit-or-refund` at stage 4 (third open register, bss3-031)."
   - "Nothing passes from this advice to the profit participation calculation: an issued credit or refund reaches product results and participation through the books, in the period they record it (third open register, P-20)."
-  - "Facts from the team are marked personal data because a request may name a customer who is a person; to be reviewed by Data Management & Security. If only the amount and the product are needed, the flags change."
+  - "Facts from the team are marked personal data because a request may name a customer who is a person. No decision settles this flag; the round 7 review left it a proposal. If only the amount and the product are needed, the flags change."
   - "Other journeys use this capability (a service credit or refund from request to issue, a contract obligation question, a product's ending); those uses are outside this design."

@@ -20,8 +20,8 @@ operations:
     purpose: "Ask the third-party expert service to supply or check the legal content of a training on a recurring legal constraint."
     kind: command
     when_to_use: >-
-      Use it when recurring questions, a team's request, or a change in the law that
-      Compliance has recorded in the obligations register show a training need and the
+      Use it when recurring questions, a team's request, or a change in the law recorded in
+      Compliance's obligations register show a training need and the
       legal content is to be supplied or checked by the outside service.
     when_not_to_use: >-
       Do not use it for a team's question about its own plan: that is legal constraint
@@ -306,5 +306,5 @@ open_questions:
   - "A legal change becomes a mandatory change for teams only through Compliance's declaration, published by Shared services management (conflict 13, answer B); no operation here hands anything to Shared services management, by design."
   - "The published register version is consumed here (second open register, confirmation 23): a notice of a change in the law rests on the change being in a published version (contract precondition 4). Whether legal-obligation-tracking or legal-constraint-explanation should also consume it is not decided; neither needs it to act."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "Whether any training may be required of a team is open; every operation treats training as offered."
+  - "Closed by Legal 6: training is required only where the law requires it and that is published from Compliance (contract guarantee 3). Every operation here treats training as offered."
   - "Accessibility requirements for training material are not set out (contract open question 7)."

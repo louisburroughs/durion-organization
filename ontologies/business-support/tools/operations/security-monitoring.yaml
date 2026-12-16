@@ -134,6 +134,6 @@ operations:
 events: []
 
 open_questions:
-  - "It is decided that holders forward agreed security events (Data Management & Security 1), but no row carries them yet from Product Teams or Workplace technology & support, so no event is consumed by agreed message (contract open question 1)."
+  - "It is decided that holders forward agreed security events (Data Management & Security 1), and the rows that carry them from each Product Team's SRE and from Workplace technology & support are drawn; which events each holder sends is open, so no event is consumed here (contract open question 1)."
   - "Tuning the limits is a person's work (mode reason); the AI-autonomous mode allows only unattended commands, so no operation for it is designed. The Technical Team should say whether limits are configuration outside the tool design."
-  - "Facts are marked as personal data where events and alerts may tie activity to a person's account; to be reviewed against a privacy requirement, none of which is written."
+  - "Facts are marked as personal data where events and alerts may tie activity to a person's account; to be reviewed against a privacy requirement, none of which is published yet."

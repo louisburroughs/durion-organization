@@ -133,7 +133,7 @@ operations:
         - "tech:role/standards-proposer"
         - "bss:role/analytics-methods-steward"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

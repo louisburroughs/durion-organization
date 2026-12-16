@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): periodic disclosures under securities law need legal judgement that may shift, so securities counsel or a filing agent does the work, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): periodic disclosures under securities law need legal judgement that may shift, so securities counsel or a filing agent prepares the disclosure and Existing investor relations submits it (Finance & Investor Relations 14); how the service is engaged is open (contract open question 3); Durion keeps the hand-over and the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-disclosure-instruction"
@@ -263,12 +263,12 @@ operations:
       approver_role: "mgmt:role/investor-relations-officer"
       moment: before_effect
       what_is_approved: "That the inquiry is passed to Compliance as received, with nothing answered."
-    open: true
-    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 14)."
+    open: false
+    open_note: "Settled (Finance & Investor Relations 14; open register item mgmt-040): the inquiry is passed to Compliance unanswered."
 
 open_questions:
   - "No event is defined: the disclosure goes to an external party, the financial content stays inside Finance & Investor Relations, and the only cross-domain contract touching this capability (the disclosure policy) is emitted on Governance's side."
   - "The outside securities service is written as an external party; no context-map row links an outside expert to Existing investor relations."
   - "No operation takes a regulator's response (Compliance takes over any inquiry: Finance & Investor Relations 14; the operation that passes it on is hand-over-regulator-inquiry, open register item mgmt-040) or records a signature (the undecided code is listed where it can surface)."
   - "No query is defined: the contract names no reader of a disclosure beyond the accountable role holder, who receives it for approval."
-  - "The personal-data flags on the disclosure are set to true as a precaution until it is known whether a disclosure names persons; Data Management & Security has not reviewed them."
+  - "The personal-data flags on the disclosure are set to true as a precaution until it is known whether a disclosure names persons. No decision settles this flag; the round 7 review left it a proposal."

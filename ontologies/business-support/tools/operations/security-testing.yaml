@@ -238,8 +238,9 @@ operations:
       Use it when the owning team, Security operations & incident response, a risk assessment or a
       certification readiness assessment needs the approved findings of a test.
     when_not_to_use: >-
-      It never returns an unapproved rating. It says nothing about who accepts a finding left
-      unfixed, which is not decided.
+      It never returns an unapproved rating. It says nothing about the acceptance of a finding left
+      unfixed: only the owning team accepts one, within the risk appetite, recorded in Security
+      policy & risk (Data Management & Security 11).
     inputs:
       - fact: "The reason for a test"
         from: "open"
@@ -277,4 +278,4 @@ open_questions:
   - "No external-party row connects outside security testers (contract open question 4)."
   - "Who buys and signs for a test is not decided (contract open question 2); no operation buys or signs."
   - "The rating scale is not defined (contract open question 5), so nothing can be rated today."
-  - "Who accepts a finding left unfixed is open (contract open question 7); no accept operation is designed."
+  - "Settled (Data Management & Security 11; contract open question 7): a finding that is not fixed is accepted only by the owning team, within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk; no accept operation is designed here."

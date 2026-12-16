@@ -123,4 +123,4 @@ open_questions:
   - "The benefits provider is an external party (context-map row 'Benefit plans, enrolment'); no contract exists for an external-party row, so no event is defined and the enrolment is an output fact only."
   - "The plans on offer come from Organizational well-being and the deductions go to payroll processing, both inside Human Resources (one domain, shared model); no event is defined."
   - "The capability's secondary mode (AI-assisted: a person handles claim problems and exceptions with the providers) applies to claims, which are not designed here."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

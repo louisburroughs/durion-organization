@@ -81,8 +81,8 @@ operations:
       - fact: "The investment case for the proposed venture"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-        required: open
-        note: "Open: whether it is a condition of the decision."
+        required: always
+        note: "Venture authorization requires an approved investment case (Strategy & Governance 12)."
     outputs:
       - fact: "The evaluation of the proposal"
         to: "mgmt:role/portfolio-steward"
@@ -236,7 +236,7 @@ events:
     operation: "mgmt:operation/new-venture-authorization/record-venture-envelope"
 
 open_questions:
-  - "Whose decision the authorization is (the Management Team's consensus, the CEO or the CTO, or the board) is open; the record operation assumes the team's consensus."
+  - "The authorization is the Management Team's consensus decision (Strategy & Governance 1, 12); the record operation follows it."
   - "The venture proposal is an input fact from the Product Team; no operation here receives or changes it."
-  - "No operation hands team capacity needs to Talent acquisition, or the decision to Finance & Investor Relations or the Technical Team: whether this capability does so is open."
+  - "No operation hands team capacity needs to Talent acquisition, or the decision to Capital planning or the Technical Team: whether this capability does so is open (contract open questions 3 to 5). The venture envelope goes to Accounting & financial reporting by record-venture-envelope."
   - "No operation revisits or withdraws a recorded decision; nothing records whether that can happen."

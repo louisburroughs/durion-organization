@@ -207,7 +207,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that every enquiry that was a complaint reached complaint intake and none was answered as an enquiry."
     open: true
-    open_note: "Complaint intake has no contract yet (contract open question 6). A complaint about a Management Team member is received in Governance; whether an enquiry holding one goes there directly is not stated."
+    open_note: "Complaint intake receives it under its own contract (mgmt:catalog/contract/complaint-intake). A complaint about a Management Team member is received in Governance; whether an enquiry holding one goes there directly is not stated."
 
   - id: "mgmt:operation/employee-hr-enquiries/read-enquiry"
     purpose: "Read an enquiry and how it ended."
@@ -246,4 +246,4 @@ open_questions:
   - "The mode's rule makes every command unattended with review afterwards; the limits the AI agent answers within are not recorded, so the review has nothing yet to test against (contract open question 2)."
   - "A privacy request raised in an enquiry has no operation: no context-map row links Human Resources and Business Support's Privacy & data protection."
   - "The employee asks and is answered but holds no role in a graph; the accountable role is the only caller of the commands, on whose behalf the AI agent acts."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

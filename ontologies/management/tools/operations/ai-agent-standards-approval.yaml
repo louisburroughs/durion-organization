@@ -107,4 +107,4 @@ events:
 open_questions:
   - "No event is emitted: the review passes to Technical standards approval in the same subdomain, and approved requirements reach teams through Standards publication and versioning."
   - "The proposal arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval. permissions.yaml and access-capabilities.yaml need regenerating."
+  - "The approve-requirements and decline-requirements operations were removed (Shared Operations 1): the decision, and the return with reasons, are made in Technical standards approval."

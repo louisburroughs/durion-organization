@@ -162,7 +162,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the reported result rests on the answers teams gave."
     open: true
-    open_note: "Contract open questions 4 and 5: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data until Privacy & data protection has reviewed it."
+    open_note: "Contract open questions 4 and 5: what the review afterwards covers, what counts as a poor result and what the follow-up is are not recorded; the result is written as holding no personal data. No decision settles this flag; the round 7 review left it a proposal."
 
   - id: "bss:operation/service-satisfaction-measurement/read-satisfaction-result"
     purpose: "Read the reported satisfaction result for a service."
@@ -171,7 +171,7 @@ operations:
       Use it to see what the teams that used a service said about it.
     when_not_to_use: >-
       Do not use it as a basis for charging a team, or for feedback on the people-practice
-      materials, which People-practice training & materials collects.
+      materials, which is collected in People-practice training & materials.
       It returns no single team's answer and nothing of the content of a coaching.
     inputs:
       - fact: "The satisfaction result"
@@ -204,7 +204,7 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the question, the answer or the result across a domain boundary (contract open questions 1 and 2)."
   - "The review afterwards has no operation of its own: it is the after-effect approval on each command. What it covers, and what follows a poor result, are not recorded (contract open question 4)."
-  - "The satisfaction answer is flagged as personal data on a cautious reading; Privacy & data protection has not reviewed the flags (contract open question 5)."
+  - "The satisfaction answer is flagged as personal data on a cautious reading. No decision settles this flag; the round 7 review left it a proposal (contract open question 5)."
   - "People Enablement 6: the result no longer goes to People-practice training & materials, and screeners' feedback is not taken in here."
   - "'It returns no single team's answer' in read-satisfaction-result is proposed shape: no source says at what level a result is reported."
   - "Other journeys use this capability at the close of every request and for the Management Team's service performance review; those uses are outside this design."

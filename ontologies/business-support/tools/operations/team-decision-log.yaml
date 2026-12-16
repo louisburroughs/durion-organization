@@ -189,5 +189,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation (contract open question 1). They are named here as input facts."
   - "No operation changes, replaces or gives another status to a recorded decision: how a decision is revisited is open (contract open question 2)."
-  - "A named role confirms the wording (steward survey, Team Management 4); the approver named is the capability's candidate owner, the consensus steward."
-  - "Whether propose-decision-entry and the outcome recorded in Consensus decision-making are one recording or two is not settled (contract open question 5)."
+  - "A named role confirms the wording (steward survey, Team Management 4); the approver named is the capability's accountable role, the consensus steward."
+  - "Settled: recording the outcome in Consensus decision-making and the entry here are one act (contract guarantee 5 and open question 5; steward survey, Team Management 4)."

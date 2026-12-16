@@ -112,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "The advice, before it is given to the team that asked; never the team's vendor exit plan or decision."
     open: true
-    open_note: "Contract open questions 1, 3, 5 and 6: the capability is a proposal, whether it leaves the stages after a vendor has failed (the way out is Renewal and exit advice's), how a vendor every product depends on is known, and what makes a vendor critical. Advice only is settled (guarantee 8; Finance 15)."
+    open_note: "Contract open questions 3, 5 and 6: whether it leaves the stages after a vendor has failed (the way out is Renewal and exit advice's), how a vendor every product depends on is known, and what makes a vendor critical. Advice only is settled (guarantee 8; Finance 15)."
 
   - id: "bss:operation/vendor-dependency-advice/approve-vendor-dependency-advice"
     purpose: "Approve prepared advice so that it is given to the team that asked."
@@ -234,7 +234,7 @@ events:
     operation: "bss:operation/vendor-dependency-advice/approve-vendor-dependency-advice"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the vendor dependency arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request and the vendor dependency arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 4)."
   - "No operation checks with the Management Team's Procurement whether a vendor is one every product depends on, and none passes a matter to it: no context-map row joins the two (contract open question 5)."
   - "No operation passes exit or data-return expectations to Contract support: no context-map row joins Vendor management advice and Contract support (contract open question 8)."

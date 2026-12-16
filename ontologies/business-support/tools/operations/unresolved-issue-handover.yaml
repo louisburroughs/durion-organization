@@ -1,6 +1,6 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/unresolved-issue-handover, for
-# mgmt:journey/escalated-deadlock-resolution, stage 4. The capability is a proposal.
+# mgmt:journey/escalated-deadlock-resolution, stage 4.
 # Kept visible: the capability is human-only, so no AI agent may call any operation. The
 # hand-over is a fixed message with nothing that was said; it is not a request for
 # consensus facilitation and not an escalation, both of which stay the team's own.

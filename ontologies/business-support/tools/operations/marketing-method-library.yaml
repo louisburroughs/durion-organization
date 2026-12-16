@@ -206,7 +206,7 @@ operations:
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
-    open: true
+    open: false
     open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for marketing methods, and the trainer contributes feedback only (R-04; the trainer is no longer a caller). Settled in the fourth open register: the Marketing methods steward records the review date at publication and brings it forward on six months without use (R-04, bss4-077; contract open question 5). Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/marketing-method-library/approve-review-outcome"
@@ -332,7 +332,7 @@ operations:
 open_questions:
   - "Retirement is marked at review (Marketing & Analytics Enablement 4) and the notice period is set (90 days after approval, then the archive; third open register, P-02). withdraw-retired-method moves a retired method to the archive (fourth open register, bss4-035) and read-archived-method answers a team that asks for one (bss4-053). The archive keeps a method for one retention period from withdrawal, set by the retention schedule for reference material; the figure is not yet set (fifth open register, bss5-036 A, P-15 A)."
   - "Teams are told that a method carries a superseded constraint by the flag read through read-published-method, on the row 'marketing methods, templates, training', Out to the team (Marketing & Analytics Enablement 3; contract open question 6, settled); no operation sends a separate notice."
-  - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
+  - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); the referral crosses on the row 'legal question referral' (Business Support context map, section 1; contract open question 7, closed)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
   - "The usage evidence from Service usage & demand reporting and the review marks to Service catalog & service levels now have context-map rows (contract open question 2, settled), but no cross-domain contract, so no event is written for either."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (entry; gap in bss:journey/method-application-help, stage 2)."

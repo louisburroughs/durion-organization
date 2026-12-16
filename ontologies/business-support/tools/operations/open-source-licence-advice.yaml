@@ -202,13 +202,14 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles of the other journeys' teams may read advice is not designed here; only this journey's roles are listed. Whether one team may read advice given to another is not recorded."
+    open: false
+    open_note: ""
 
 open_questions:
   - "No context-map row and no cross-domain contract links Intellectual property support with a Product Team or the Technical Team (contract open question 1), so no event is defined for the request or the advice."
   - "The third-party expert service has no contract for its link (contract open question 4), so no event is defined for the hand-over or the hand-back."
   - "The mode's rule puts a review after the effect on each command. The secondary mode (a role holder's approval before an unusual clearance) has no operation: what makes a clearance unusual, and the limits for a routine one, are not recorded (contract open question 2)."
-  - "No operation hands the advice to licence clearance recording: both sit in one subdomain and that capability has no contract yet."
+  - "No operation hands the advice to licence clearance recording: both sit in one subdomain, where a model may be shared."
   - "No decline or withdraw operation is designed: what happens when the service cannot deliver, or when a review finds advice wrong, is open."
   - "Other journeys use this capability (seven more); their asking teams and uses are outside this design."
+  - "Which roles of the other journeys' teams may read advice is not designed here; only this journey's roles are listed in read-licence-advice. Whether one team may read advice given to another is not recorded."

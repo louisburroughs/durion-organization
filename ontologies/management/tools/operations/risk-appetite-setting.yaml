@@ -49,7 +49,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the appetite states is policy content and is not set here (contract open question 1)."
+    open_note: "What the appetite states is policy content, set in part as a draft: six categories, each with a sentence, a level and tolerance measures (P-22, P-06). The measures' thresholds and how often the appetite is reviewed are open (contract open question 1)."
 
   - id: "mgmt:operation/risk-appetite-setting/request-risk-appetite-approval"
     purpose: "Submit a drafted risk appetite for the board's approval."
@@ -141,4 +141,3 @@ events: []
 
 open_questions:
   - "No event is defined: the approved appetite reaches Delegated limit setting (same domain) by input facts, and Enterprise risk on the new context-map row Governance to Enterprise risk (open register 2, mgmt2-037); row 42 (Enterprise risk to Governance) carries the input. Used at stage 2 of delegated-limit-setting only (mgmt2-038)."
-  - "Permissions, access capabilities and lexicon for the four operations need assembling (generate_tools.py)."

@@ -139,7 +139,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessed change, before it is passed on."
     open: false
-    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is for the generators (survey knock-on notes, bss-legal)."
+    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is open."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
     purpose: "Approve an assessed change so that it is passed to Compliance, which updates the register, and to Contract support where a template carries the regulatory terms it touches."
@@ -182,7 +182,7 @@ operations:
       required: true
       approver_role: "bss:role/regulatory-advisor"
       moment: before_effect
-      what_is_approved: "The change to the view, before it stands or is passed on."
+      what_is_approved: "The assessed change, before it is passed on."
     open: false
     open_note: "Closed (second open register, confirmation 16): a changed obligation goes only to Compliance, and to Contract support for a template's regulatory terms; Security policy & risk, Marketing methods & training, Records management & retention and Standards read Compliance's register (Legal 14; contract guarantee 9)."
 
@@ -196,9 +196,9 @@ events:
     operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
 
 open_questions:
-  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids that still say 'view' are listed for renaming in the survey knock-on notes (bss-legal)."
+  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids still say 'view'; their renaming is open."
   - "No event is defined for Security policy & risk, Marketing methods & training, Records management & retention or Standards: they read Compliance's register (Legal 14; contract guarantee 9)."
-  - "The emitted event new-or-changed-obligation has no consumer yet (second open register, confirmation 23): the consumer is mgmt:capability/obligations-register-publication in Compliance, under the same cross-domain contract; its tool design is mgmt-risk-compliance's to change."
+  - "The emitted event new-or-changed-obligation is consumed by mgmt:capability/obligations-register-publication in Compliance, under the same cross-domain contract (second open register, confirmation 23)."
   - "The regulatory terms pass to Contract support inside the Legal domain (shared model), so no event is defined for them."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Watching the law sits here (Legal 14), but which sources are watched and how often is open; no operation watches for changes."

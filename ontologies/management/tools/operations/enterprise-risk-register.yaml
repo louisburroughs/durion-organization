@@ -67,7 +67,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Open: not defined (contract precondition 2)."
+        note: "Its six categories are set (fourth open register, P-02; contract precondition 2); what goes beyond them is open."
     outputs:
       - fact: "The risk entry"
         to: "mgmt:subdomain/enterprise-risk"
@@ -76,7 +76,7 @@ operations:
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     errors:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
@@ -107,7 +107,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was recorded stands as the reported risk in the right place in the taxonomy."
     open: true
-    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). A second periodic report from the same team for the same quarter is declined with mgmt.declined.team-risk-report-already-received and the first report stands; a correction is recorded as a note on that report; a new risk goes in the next quarterly report under 'changes since the last report', or, if it cannot wait, comes as a referral of a possible emergency (fourth open register, mgmt4-040 B, bss4-060; contract guarantee 14). A team risk is recorded against the shared definition (fourth open register, P-22; guarantee 15). A group of fewer than 5 arrives merged or withheld with its reason (P-15)."
+    open_note: "The taxonomy's six categories are set (fourth open register, P-02); what goes beyond them and where it is published are open (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). A second periodic report from the same team for the same quarter is declined with mgmt.declined.team-risk-report-already-received and the first report stands; a correction is recorded as a note on that report; a new risk goes in the next quarterly report under 'changes since the last report', or, if it cannot wait, comes as a referral of a possible emergency (fourth open register, mgmt4-040 B, bss4-060; contract guarantee 14). A team risk is recorded against the shared definition (fourth open register, P-22; guarantee 15). A group of fewer than 5 arrives merged or withheld with its reason (P-15)."
 
   - id: "mgmt:operation/enterprise-risk-register/record-team-report-overdue"
     purpose: "Remind a team whose quarterly risk report has not arrived by its due date, and mark the team 'not reported' for the quarter when 10 more working days pass with no report."
@@ -146,8 +146,8 @@ operations:
       approver_role: "mgmt:role/enterprise-risk-officer"
       moment: after_effect
       what_is_approved: "Afterwards, that the reminder and the mark were given to the right teams for the right quarter."
-    open: true
-    open_note: "Added by the third open register (P-32, mgmt3-076), a Proposal of mgmt-risk-compliance for carrying the policy through; the permission is assembled by generate_tools.py. Whether the reminder is a cross-domain event on each team's row is not decided."
+    open: false
+    open_note: "Added by the third open register (P-32, mgmt3-076), a Proposal of mgmt-risk-compliance for carrying the policy through; the permission is assembled by generate_tools.py."
 
   - id: "mgmt:operation/enterprise-risk-register/read-risk-register"
     purpose: "Read the risks in the enterprise risk register, in the enterprise risk taxonomy."
@@ -226,7 +226,7 @@ events:
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "tech:event/technical-risk-reporting/technical-risk-reported"
     direction: consumes
-    fact: "The Technical Team's technical risk, reported"
+    fact: "The technical risk, reported"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"
     counterpart: "tech:subdomain/architecture-decision-practice-adrs"
@@ -301,7 +301,15 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report"
     counterpart: "tech:subdomain/project-management"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "pt:event/team-risk-reporting/team-risk-report-handed-over"
+    direction: consumes
+    fact: "The Product Team's agreed risk report for the quarter, or 'no risk', in the team's own terms; key-person risk in aggregate only"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"
+    counterpart: "pt:subdomain/project-management"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
-  - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
+  - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits `team-risk-report-handed-over` for its agreed report, consumed here. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."
-  - "Whether a risk entry may name a customer or a supplier is open; the personal-data flags need review by Data Management & Security (Business Support)."
+  - "Whether a risk entry may name a customer or a supplier is open. No decision settles this flag; the round 7 review left it a proposal."
+  - "Whether the reminder of a team report due is a cross-domain event on each team's row is not decided (moved from record-team-report-overdue in approval round 7)."

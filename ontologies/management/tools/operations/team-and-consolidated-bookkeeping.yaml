@@ -223,7 +223,7 @@ operations:
         - "mgmt:role/payroll-and-benefits-administrator"
         - "mgmt:role/treasurer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

@@ -36,10 +36,10 @@ operations:
         required: conditional
         note: "For a new hire; recorded by Hiring under corporate procedures on the hand-back from New-hire intake."
       - fact: "That a member has moved to the Business Support Team with a handover"
-        from: "open"
+        from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "For a member arriving by transfer. Open: what is handed over and through which link (contract open question 4)."
+        note: "On bss:catalog/contract/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over. Open: what is handed over (contract open question 4)."
       - fact: "That devices, accounts and access are ready"
         from: "open"
         personal_data: true
@@ -78,10 +78,10 @@ operations:
         required: always
         note: ""
       - fact: "People-practice materials on onboarding"
-        from: "open"
+        from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: open
-        note: "Contract open question 2: no context-map row carries onboarding materials or team coaching to Membership & hiring."
+        note: "On the row from Membership & hiring to People-practice training & materials (bss3-028). Whether it is needed is open (entry, open question 5)."
     outputs:
       - fact: "That the new member has been brought into the team's ways of working"
         to: "bss:subdomain/membership-hiring"

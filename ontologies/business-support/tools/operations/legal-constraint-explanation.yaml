@@ -225,12 +225,13 @@ operations:
         - "bss:role/analytics-methods-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles of the other journeys' teams may read an explanation is not designed here; only this journey's roles are listed. Who may read an explanation that holds personal data is open (contract open question 5)."
+    open: false
+    open_note: ""
 
 open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link (contract open question 1), so no event is defined for the hand-over or the hand-back."
   - "No context-map row and no cross-domain contract carries the explanation to People Enablement (contract open question 2), so no event is defined for it."
   - "What happens when the service cannot deliver or the draft is not accepted is open; no decline or withdraw operation is designed."
   - "The inputs and outputs name People-practice training & materials because the design was written for the realignment journey; the capability is used by 16 other journeys whose asking teams are not listed here."
-  - "A question about one person may hold personal data (contract open question 5); every fact here is marked false for the realignment journey only, to be reviewed by Data Management & Security."
+  - "Which roles of the other journeys' teams may read an explanation is not designed here; only this journey's roles are listed in read-legal-explanation. Who may read an explanation that holds personal data is open (contract open question 5)."
+  - "A question about one person may hold personal data (contract open question 5); every fact here is marked false for the realignment journey only. No decision settles this flag; the round 7 review left it a proposal."

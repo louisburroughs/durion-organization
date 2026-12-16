@@ -93,7 +93,7 @@ operations:
     kind: query
     when_to_use: >-
       Use it when a role needs to know how a vendor's evidence stood against the published
-      requirements in the result Security policy & risk has signed off, to explain it to the
+      requirements in the result signed off in Security policy & risk, to explain it to the
       team, for example when the security check is placed in vendor selection or renewal.
     when_not_to_use: >-
       It never returns a result that has not been signed off, and it never produces, changes,
@@ -131,7 +131,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Kept at bss-data-management-security's request (Q-100, folded in). The Security risk architect signs off the result in Security policy & risk, the Privacy officer contributing where personal data is involved (R-11, bss3-079); neither calls this read. Whether, where and for how long a result is recorded is open (contract open question 9); whether the Privacy officer may read it here is not recorded (6). Whether the row 'vendor security requirements' (published requirements) also carries a signed-off result is for bss-data-management-security and the cartographer (contract open question 4)."
+    open_note: "Kept at bss-data-management-security's request (Q-100, folded in). The Security risk architect signs off the result in Security policy & risk, the Privacy officer contributing where personal data is involved (R-11, bss3-079); neither calls this read. Whether, where and for how long a result is recorded is open (contract open question 9); whether the Privacy officer may read it here is not recorded (6)."
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"

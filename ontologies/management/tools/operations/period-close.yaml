@@ -68,6 +68,7 @@ operations:
       - "mgmt.undecided.close-readiness-not-defined"
       - "mgmt.undecided.team-accounts-closing-at-wind-down"
       - "mgmt.undecided.reopening-a-closed-period"
+      - "mgmt.not-ready.fraud-alerts-not-cleared"
     permission: "mgmt:permission/period-close/propose-period-close"
     callers:
       roles:
@@ -80,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the period's books are closed and its actuals final."
     open: true
-    open_note: "Settled: participation to the end date, suspense for late money (Finance & Investor Relations 7), with a 90-day window after the end in which supplier invoices and receipts go to the closing accounts before participation is finalised (P-37, draft), and the fraud-alert condition (Finance & Investor Relations 9; its error code is to be added, see the knock-on notes). Still open: what a period is, what else must be complete before a close, and closing a team's accounts for good (contract open questions 1 to 3)."
+    open_note: "Settled: participation to the end date, suspense for late money (Finance & Investor Relations 7), with a 90-day window after the end in which supplier invoices and receipts go to the closing accounts before participation is finalised (P-37, draft), and the fraud-alert condition (Finance & Investor Relations 9; code mgmt.not-ready.fraud-alerts-not-cleared). Still open: what a period is, what else must be complete before a close, and closing a team's accounts for good (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/period-close/approve-period-close"
     purpose: "Approve a proposed close, so that the period's books are closed and its actuals are final."
@@ -110,6 +111,7 @@ operations:
     guarantees: [1, 4, 5, 8]
     errors:
       - "mgmt.not-found.period-close-not-found"
+      - "mgmt.not-ready.fraud-alerts-not-cleared"
     permission: "mgmt:permission/period-close/approve-period-close"
     callers:
       roles:
@@ -122,7 +124,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the period is closed."
     open: true
-    open_note: "Who may approve, and what announces the close, are open (contract open questions 5 and 6)."
+    open_note: "Settled: the Financial controller approves a close (contract open question 5). What announces the close is open (contract open question 6)."
 
   - id: "mgmt:operation/period-close/decline-period-close"
     purpose: "Decline a proposed close, so that the period stays open and the close can be proposed again."

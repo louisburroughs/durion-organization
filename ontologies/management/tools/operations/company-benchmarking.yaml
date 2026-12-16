@@ -110,8 +110,8 @@ operations:
     purpose: "Approve a compiled comparison so that strategy and the portfolio review may rely on it."
     kind: command
     when_to_use: >-
-      Use it when the person holding the approving role has checked the validity of the
-      compiled comparison and accepts it.
+      Use it when the Management Team has approved the compiled comparison by consensus; the
+      chief executive officer role records the approval.
     when_not_to_use: >-
       Never called by an AI agent. It approves a comparison only: it sets no theme or goal and
       changes no investment case or funding envelope.
@@ -154,7 +154,8 @@ operations:
     purpose: "Return a compiled comparison unapproved, with the reasons."
     kind: command
     when_to_use: >-
-      Use it when the person holding the approving role does not accept the compiled comparison.
+      Use it when the Management Team does not approve the compiled comparison by consensus; the
+      chief executive officer role records the return.
     when_not_to_use: >-
       Never called by an AI agent. It does not withdraw a comparison already approved: what
       happens when its outside information is later found wrong is not decided.
@@ -164,7 +165,7 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval, or the return"
-        from: "mgmt:role/chief-executive-officer"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
     outputs:

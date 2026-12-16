@@ -1,6 +1,6 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/escalation-readiness-guidance, for
-# bss:journey/consensus-facilitation, stage 6. The capability is a proposal in the graph.
+# bss:journey/consensus-facilitation, stage 6.
 # Kept visible: guidance is a service a team asks for and never a gate. The team's request is
 # an input fact. The approval blocks below are the Consensus facilitator's review AFTER the
 # effect, of the guidance only, never of the team's decision to escalate. No operation stores

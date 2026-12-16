@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offering filings need securities-law judgement, so securities counsel prepares and files them, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion as issuer."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offering filings need securities-law judgement, so securities counsel prepares them, engaged through Corporate purchasing and instructed from New investor relations, which submits them (point 5; Finance & Investor Relations 14); Durion keeps the hand-over and the filed result, and the duty stays with Durion as issuer."
 
 operations:
   - id: "mgmt:operation/offering-filings/hand-over-filing-instruction"
@@ -297,4 +297,4 @@ open_questions:
   - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
   - "The outside legal service is written as an external party; the link to External legal counsel is a two-way external-party link through the anti-corruption layer (leftover L5, confirmed 9 December 2026; source: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)). Corporate purchasing engages, New investor relations instructs for a raise from new investors (point 5)."
   - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). The operation that passes it on is hand-over-regulator-inquiry (open register item mgmt-040), with the code mgmt.not-permitted.regulator-inquiry-answered-outside-compliance; its permission is added with scripts/generate_tools.py."
-  - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."
+  - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons. No decision settles this flag; the round 7 review left it a proposal."

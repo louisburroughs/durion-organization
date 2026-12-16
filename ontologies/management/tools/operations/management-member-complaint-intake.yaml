@@ -220,9 +220,9 @@ events:
     operation: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
 
 open_questions:
-  - "Who receives a complaint is a parked role question; the Corporate secretary is the graph's candidate owner and the only caller named."
+  - "The Corporate secretary receives a complaint (Strategy & Governance 14) and is the only caller named."
   - "No operation starts the complainant's protection: no context-map row carries anything from Governance to Organizational well-being."
   - "No operation withdraws a complaint: the handling is open (contract, error mgmt.undecided.management-member-complaint-withdrawn). The withdraw verb is not used."
   - "The graph's secondary mode is deterministic (routing follows fixed rules); the route check is a query a person runs, and no automatic routing is designed."
   - "The board is an external party; no cross-domain contract carries the hand-over to it, so no event is emitted for it."
-  - "A complaint is personal data about at least two people; where it is kept in Governance and for how long is open, and no review of the personal-data flags by Data Management & Security has been done."
+  - "A complaint is personal data about at least two people; where it is kept in Governance and for how long is open. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

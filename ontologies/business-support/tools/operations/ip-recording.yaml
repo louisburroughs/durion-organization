@@ -24,7 +24,7 @@ operations:
     purpose: "Record an asset that may be Durion IP, with its origin and which of its material is of third-party origin."
     kind: command
     when_to_use: >-
-      Use it when Intellectual property support has learned of an asset that may be Durion IP,
+      Use it when notice of an asset that may be Durion IP has reached Intellectual property support,
       such as a product's ontology bundle, and its origin is stated. The entry stands when it
       is recorded; the IP recorder reviews it afterwards.
     when_not_to_use: >-
@@ -39,7 +39,7 @@ operations:
         note: "In this journey, from the Product Team's Catalog steward, on the two-way row with Catalog stewardship & change control (Product Ontology 15; pt-080; widened by Q-129, second confirmation cycle). Open: for assets other than a product's ontology bundle no rule obliges the notice and no row carries it (contract open question 2)."
       - fact: "The asset's origin"
         from: "pt:role/catalog-steward"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: what an origin holds and whether it may name a person (contract open question 4)."
       - fact: "The IP clauses that decide ownership"
@@ -86,7 +86,7 @@ operations:
     inputs:
       - fact: "The asset's origin"
         from: "pt:role/catalog-steward"
-        personal_data: false
+        personal_data: true
         required: always
       - fact: "The IP clauses that decide ownership"
         from: "bss:subdomain/contract-support"
@@ -151,7 +151,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who else may read the record, including Product portfolio management, is open (contract open question 6)."
+    open_note: "Who else may read the record is open (contract open question 6). Product portfolio management reads it where it is kept (Q-107), through read-ip-record-for-product-portfolio-management."
 
   - id: "bss:operation/ip-recording/list-ip-record-entries-for-review"
     purpose: "List the entries recorded since the last review, for the IP recorder's review after the effect."
@@ -214,12 +214,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added from the open register (bss-093) now that the context-map row 'Durion's one IP record, kept for Product portfolio management' is drawn. Which Management role reads it is a candidate (mgmt:role/portfolio-steward); who else may read it is open (contract open question 6). No cross-domain contract is written for the row."
+    open_note: "Added from the open register (bss-093) now that the context-map row 'Durion's one IP record, kept for Product portfolio management' is drawn. The Management role listed is the Portfolio steward (mgmt:role/portfolio-steward); that this role reads it is a proposal; who else may read it is open (contract open question 6). No cross-domain contract is written for the row."
 
 events: []
 
 open_questions:
   - "No event is defined: the record is read where it is kept by Product portfolio management, with no report message (Legal 16; bss.undecided.ip-record-report-to-owner retired, second confirmation cycle, Q-107), and the bundle's notice travels the Catalog stewardship & change control row (Q-129), which no cross-domain contract realizes yet (contract open questions 2 and 6)."
   - "The secondary mode is deterministic; recording is written as unattended with the IP recorder's review after the effect."
-  - "Facts are marked as holding no personal data on the assumption that an origin names a team and material, not people; whether it may name a person is open and the record operation stops on it. To be reviewed by Data Management & Security."
-  - "Decided 7 December 2026 (Legal 16): Durion's IP record is one record, kept in Intellectual property support for Product portfolio management. The Management Team's mgmt.undecided.ip-record-holder and its capability's mode reason are to be brought into line (survey knock-on notes, bss-legal). The reading operation for Product portfolio management, which waited on a context-map row, is added (read-ip-record-for-product-portfolio-management; open register, bss-093). Run generate_tools.py to assemble its permission."
+  - "The asset's origin is marked personal data because the contract's cell reads yes if it names a person; the other facts are marked as holding none. Whether an origin may name a person is open and the record operation stops on it. No decision settles this flag; the round 7 review left it a proposal."
+  - "Decided 7 December 2026 (Legal 16): Durion's IP record is one record, kept in Intellectual property support for Product portfolio management. mgmt.undecided.ip-record-holder is retired. Product portfolio management reads the record through read-ip-record-for-product-portfolio-management (open register, bss-093)."

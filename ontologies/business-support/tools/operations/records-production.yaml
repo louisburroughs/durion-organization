@@ -25,7 +25,7 @@ operations:
     purpose: "Search the retained records and restricted repositories for the records a production request calls for and assemble a proposed hand-over."
     kind: command
     when_to_use: >-
-      Use it when Compliance, leading a government inquiry or audit, has asked for company
+      Use it when the Compliance officer, leading a government inquiry or audit, has asked for company
       records. It puts forward what was found and what was not. Nothing is handed over
       until a person approves the proposal.
     when_not_to_use: >-

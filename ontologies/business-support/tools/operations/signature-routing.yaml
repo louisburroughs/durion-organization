@@ -30,7 +30,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Type: purchase (vendor, or partner where Durion pays), customer, partner with no purchase, or other (NDA, research agreement, settlement). A purchase contract's value is the total payable over the committed term after discounts, 12 months of fees with no fixed term; a customer contract's value is not compared (fourth open register, bss4-050, C-01, C-02). Who states them is open (contract open question 4)."
+        note: "Type: purchase (vendor, or partner where Durion pays), customer, partner with no purchase, or other (NDA, research agreement, settlement). A purchase contract's value is the total payable over the committed term after discounts, 12 months of fees with no fixed term; a customer contract's value is not compared (fourth open register, bss4-050, C-01, C-02). Who states them is open."
       - fact: "Sales & customer contracts' own approval"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
@@ -77,7 +77,7 @@ operations:
     when_not_to_use: >-
       Do not use it to sign, or to record that a contract is signed. For a contract within
       the limit it says only that the contract is signed under the delegated authority;
-      who signs is open.
+      the Delegated contract signatory signs it, in delegated contract signing (R-02, bss3-070).
     inputs:
       - fact: "The final contract"
         from: "bss:role/contract-counsel"
@@ -109,7 +109,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who signs within the limit is decided (Legal 1: a Contract support role on Governance's list of signatories; the signing is the capability bss:capability/delegated-contract-signing, bss-013); the result goes to the team that asked, and for requesters with no context-map row the hand-over is still open (contract open question 3)."
+    open_note: "Who signs within the limit is decided (Legal 1 and R-02: the Delegated contract signatory, on Governance's list of signatories; the signing is the capability bss:capability/delegated-contract-signing, bss-013); the result goes to the team that asked, and for requesters with no context-map row the hand-over is still open (contract open question 3)."
 
   - id: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
     purpose: "Send a final contract found above the delegated signature limit to the Management Team's Governance for signature."
@@ -156,8 +156,8 @@ operations:
     purpose: "Record what came back from Governance for a contract that was sent on, signed or returned with reasons, and tell the team that asked."
     kind: command
     when_to_use: >-
-      Use it when Governance has made its signature decision known for a contract this
-      capability sent on.
+      Use it when the signature decision has come back from Governance for a contract sent
+      on from this capability.
     when_not_to_use: >-
       Do not use it to record who signed: that stays in Governance. Do not use it for a
       contract signed under the delegated authority.
@@ -244,4 +244,4 @@ open_questions:
   - "The delegated signature limit has no dollar value, so the check has nothing to run a purchase contract against; its measure per contract type is set (fourth open register, bss4-050, C-01, C-02)."
   - "A renegotiation or amendment that changes price, term, scope or terms passes the check again; a renewal on unchanged terms does not (fourth open register, pt4-054; The Board, P-32 A; guarantee 17). Notices, and terminations and assignments other than a sale's, follow guarantee 18 (fifth open register, bss5-045)."
   - "The signature decision coming back from Governance is an input fact here; no context-map row or cross-domain contract carries it."
-  - "Facts are marked personal data because a final contract may name a person; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a final contract may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

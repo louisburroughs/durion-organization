@@ -244,7 +244,7 @@ operations:
       moment: before_effect
       what_is_approved: "The decision back on the team's funding request, given with Capital planning, before it is sent."
     open: true
-    open_note: "Confirmation 9 (10 December 2026) names this capability as the Management side and the event and receiver below; the operation id, the event id and the new error code are draft names (Confirmation 17). Who holds the accountable role for the decision is a role question (Management open question 13)."
+    open_note: "Confirmation 9 (10 December 2026) names this capability as the Management side and the event and receiver below; the operation id and the event id are draft names (Confirmation 17). The accountable role is the Portfolio steward (the entry's steward, round 5b)."
 
 events:
   - id: "pt:event/operating-budget-planning/extra-funding-requested"
@@ -277,7 +277,7 @@ events:
     operation: "mgmt:operation/investment-case-management/hand-over-investment-case"
   - id: "mgmt:event/capital-allocation/funding-envelopes-set"
     direction: consumes
-    fact: "The funding envelope for each product and team"
+    fact: "The funding envelope for the portfolio: the capital available for ventures and any conditions on its use (C-08)"
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/capital-planning"
@@ -291,5 +291,5 @@ events:
     operation: "mgmt:operation/investment-case-management/record-funding-request-decision"
 open_questions:
   - "What workforce planning takes from the portfolio (the cases, their capacity element or a separate capacity request) is open; no operation or event hands anything to Talent acquisition."
-  - "Product results come from a Product Team and funding envelopes from Capital planning; both are named as input facts, and no cross-domain contract on those rows exists yet."
+  - "Product results come from a Product Team as an input fact; no contract between domains on that row exists yet (contract open question 4). Funding envelopes come from Capital planning under mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes."
   - "No operation withdraws or retires a case (for example when a product is retired); nothing records what then happens to it."

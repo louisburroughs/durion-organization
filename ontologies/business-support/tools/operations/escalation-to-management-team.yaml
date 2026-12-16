@@ -120,7 +120,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "A hiring decision travels on bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated; any other matter, a first TMLU not agreed included, on bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters (fourth open register, bss4-016; both draft). The Management role that receives it is the Management Team's Consensus facilitator (mgmt:role/management-consensus-facilitator; The Board, R-12, fourth open register). Where the Management Team has not decided, it tells the team at once if it finds it cannot agree, and in any case after 10 working days and every 10 working days after that, saying only that the matter has stalled and at which step (The Board, P-09, fourth open register); the matter stays escalated and undecided in the team. The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
+    open_note: "A hiring decision travels on bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated; any other matter, a first TMLU not agreed included, on bss:catalog/contract/consensus-decisions-escalation-to-governance-escalated-matters (fourth open register, bss4-016). The Management role that receives it is the Management Team's Consensus facilitator (mgmt:role/management-consensus-facilitator; The Board, R-12, fourth open register). Where the Management Team has not decided, it tells the team at once if it finds it cannot agree, and in any case after 10 working days and every 10 working days after that, saying only that the matter has stalled and at which step (The Board, P-09, fourth open register); the matter stays escalated and undecided in the team. The steps that come first are settled (Strategy & Governance 7), and no persistent-deadlock criteria are needed: any member may call for escalation once facilitation has failed (Conflict 4; Coaching & Advice 1; P-17; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."
@@ -188,13 +188,13 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "Sent at once if the Management Team finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register), as mgmt:event/escalated-deadlock-resolution/escalation-stalled from send-stall-notice (fifth open register, mgmt5-006, pt5-042). Recorded as a stall; it is not an outcome."
+        note: "Sent at once if the Management Team finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register), as mgmt:event/escalated-deadlock-resolution/escalation-stalled from issue-stall-notice (fifth open register, mgmt5-006, pt5-042). Recorded as a stall; it is not an outcome."
     outputs:
       - fact: "The Management Team's decision, recorded as the Management Team's, or the board's answer, recorded as 'The board's answer, given on the Management Team's referral': binding on the team on a decision that belongs to the team, except on a hiring decision, where it is input and the matter goes back to the team"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
-    guarantees: [4, 9, 10]
+    guarantees: [4, 9, 10, 11]
     errors:
       - "bss.not-found.own-escalated-issue-not-found"
       - "bss.declined.own-escalation-outcome-not-the-teams-decision"
@@ -308,11 +308,11 @@ events:
     operation: "bss:operation/escalation-to-management-team/record-escalation-outcome"
 
 open_questions:
-  - "The escalation of a matter that is not a hiring decision has its own cross-domain contract and event (fourth open register, bss4-016; event id named by bss-team-management, a Proposal; Governance adds the consumes entry). The Management Team's decision, the board's answer and the stall notice come back as three Management events, consumed by record-escalation-outcome (fifth open register, pt5-042, mgmt5-006); in each id and text, 'board' means Durion's board of directors. The emergency referral has its own contract and event (W row bss5-022); Enterprise risk adds the consumes entry."
+  - "The escalation of a matter that is not a hiring decision has its own cross-domain contract and event (fourth open register, bss4-016; event id named by bss-team-management, a Proposal; Governance adds the consumes entry). The Management Team's decision, the board's answer and the stall notice come back as three Management events, consumed by record-escalation-outcome (fifth open register, pt5-042, mgmt5-006); in each id and text, 'board' means Durion's board of directors. The emergency referral has its own contract and event (W row bss5-022); The consumes entry is in the Management Team's emergency declaration and coordination design."
   - "The Board gave the sending and recording to each team's 'Consensus facilitator' (E-3); here the caller is the Business Support consensus steward (K-02), because bss:role/consensus-facilitator is Coaching & Advice's role and stays outside the team's own debate."
   - "The stall notice (The Board, P-09, fourth open register) is recorded by record-escalation-outcome as a stall, not an outcome (fifth open register, mgmt5-006: the consumer list names this operation for all three events)."
   - "No operation asks for consensus facilitation or for escalation readiness guidance: those are Coaching & Advice capabilities; that facilitation was tried is an input fact. Business Support's own disagreement is facilitated by a Coaching & Advice member not party to it (steward survey, Coaching & Advice 6)."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the candidate Business Support consensus steward role only."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 10)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

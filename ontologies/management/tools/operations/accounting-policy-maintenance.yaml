@@ -181,7 +181,7 @@ operations:
         - "mgmt:role/payables-specialist"
         - "mgmt:role/treasurer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Who outside Finance & Investor Relations may read the policies (Business Support, the teams, the outside auditor) has no context-map row (contract open question 6)."
 

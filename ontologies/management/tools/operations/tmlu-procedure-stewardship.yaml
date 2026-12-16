@@ -43,7 +43,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The content of the procedures is not recorded, and only TMLU facilitation has a context-map row for them; the teams' TMLU stewards are listed as callers from the journeys (contract open question 2)."
+    open_note: "The content of the procedures is not recorded, and no context-map row carries them to the Product Team's Responsibilities & TMLUs, whose TMLU steward is listed as a caller from the journeys; the other teams' rows exist (contract open question 2)."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/propose-procedure-change"
     purpose: "Draft a change to the TMLU procedures for a role holder to approve."
@@ -107,7 +107,7 @@ operations:
       - fact: "The TMLU procedures in force"
         to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
-        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn. Every publication carries the identifier of the version in force, which record-tmlu-agreed stores beside the TMLU (open register 3, mgmt3-060; confirmed by Governance, R2-4.15)."
+        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); on the row Governance to Responsibilities & TMLUs, under mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures. Every publication carries the identifier of the version in force, which record-tmlu-agreed stores beside the TMLU (open register 3, mgmt3-060; confirmed by Governance, R2-4.15)."
     preconditions: [1]
     guarantees: [1, 2, 7]
     errors:
@@ -123,7 +123,7 @@ operations:
       required: true
       approver_role: "mgmt:role/governance-rules-steward"
       moment: before_effect
-      what_is_approved: "That the change is part of the TMLU procedures in force."
+      what_is_approved: "That the change the Management Team has agreed is recorded as part of the TMLU procedures; it is in force once Operating procedure documentation publishes it (Strategy & Governance 3)."
     open: true
     open_note: "Who decides a change is settled (Strategy & Governance 3). What happens to a negotiation under way is open."
 
@@ -145,7 +145,7 @@ operations:
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "For a Management Team member: from member-tmlu-record-keeping when the termination case opens, on the row Responsibilities & TMLUs -> Governance; the team keeps a copy (open register 2, mgmt2-065). A Technical Team member's original comes on the row Technical Team -> Governance; a Product Team or Business Support member's original comes from that team's own TMLU record keeping by the same rule, only when the termination case starts (Confirmation 2, 10 December 2026; the context-map rows are to be drawn). Never collected by the person it concerns; where that person holds the governance role, the person newly covering the role collects it (Board answer 10)."
+        note: "For a Management Team member: from member-tmlu-record-keeping when the termination case opens, on the row Responsibilities & TMLUs -> Governance; the team keeps a copy (open register 2, mgmt2-065). A Technical Team member's original comes on the row Technical Team -> Governance; a Product Team or Business Support member's original comes from that team's own TMLU record keeping by the same rule, only when the termination case starts (Confirmation 2, 10 December 2026), on the rows Product Teams to Governance and Business Support Team to Governance. Never collected by the person it concerns; where that person holds the governance role, the person newly covering the role collects it (Board answer 10)."
     outputs:
       - fact: "That an original is held"
         to: "mgmt:subdomain/employment-separation"
@@ -168,8 +168,8 @@ operations:
       approver_role: "mgmt:role/governance-rules-steward"
       moment: before_effect
       what_is_approved: "That the original is taken into Governance's custody for this case and no other."
-    open: true
-    open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). Open: the context-map rows from a Product Team and Business Support (contract open question 2). Who covers the role keeping originals when its holder is the member concerned is settled (The Board, R-41, 10 December 2026): the Corporate secretary; if one person holds both roles, the team names another member by consensus. A copy is never recorded as the original (open register 3, mgmt3-049: mgmt.declined.copy-not-accepted-as-original-tmlu). The originals are held outside this repository."
+    open: false
+    open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). The Product Team's and the Technical Team's originals arrive under their contracts between domains (events listed below). Who covers the role keeping originals when its holder is the member concerned is settled (The Board, R-41, 10 December 2026): the Corporate secretary; if one person holds both roles, the team names another member by consensus. A copy is never recorded as the original (open register 3, mgmt3-049: mgmt.declined.copy-not-accepted-as-original-tmlu). The originals are held outside this repository."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
     purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."
@@ -260,6 +260,7 @@ events:
 open_questions:
   - "In tech:journey/first-tmlu-agreement, stage 4, only read-procedures is used: recording a first TMLU passes nothing to Governance (contract guarantee 3). What else the stage asks of this capability is open (contract open question 1)."
   - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. A Product Team or Business Support member's original comes the same way, from that team, only when the termination case starts (Confirmation 2): the sending operations are pt:operation/tmlu-record-keeping/hand-over-tmlu-original and bss:operation/tmlu-record-keeping/hand-over-tmlu-original (Q-038), and the Technical Team's tech:operation/tmlu-record-keeping/hand-over-tmlu-original, a draft Proposal (C-05)."
+  - "Business Support's hand-over of an original has no contract between domains and no event yet. Moved here from record-original-custody in approval round 7: the point is not that operation's own."
   - "No operation returns or disposes of an original after a case: what happens then, and for how long it is kept, are open."
   - "Employment & separation's request for an original is an input fact, not a command with an approval; the approval on hand-over-original is Governance's own check that a termination case is open."
   - "No operation sends a routine request for an original (The Board, second confirmation cycle, C-01; Q-036 item 3): Employment & separation's case notice tells the team the original is to be handed to Governance. If it does not arrive, Governance follows up under mgmt.not-found.original-tmlu-not-held, only after the member has been told the case has started, naming no grounds (contract guarantee 11). The team keeps a marked copy; Governance holds the original only (Q-033; guarantee 12)."

@@ -48,7 +48,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What counts as a non-hire record is not defined (contract open question 4), and nothing hands the selected person's applicant record to Human Resources (contract open question 2)."
+    open_note: "What counts as a non-hire record is not defined (contract open question 4)."
 
   - id: "bss:operation/non-hire-record-disposal/check-disposal-due"
     purpose: "Tell whether the non-hire records for a hiring are due for disposal under the retention schedule and free of a legal hold."

@@ -171,4 +171,4 @@ open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Whether the capability covers the negotiation of a product's sale or spin-off (contract open question 1)."
   - "What ends the support is open; no operation closes it."
-  - "Facts are marked personal data because a counterparty may be a person; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a counterparty may be a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

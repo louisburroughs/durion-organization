@@ -94,7 +94,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "Security, privacy, supplier-risk and sanctions checks run during the assessment and are conditions of signature (Shared Operations 6); the result only (Shared Operations other 17). Sanctions screening from Compliance; the security and privacy checks' source subdomain is open. No context-map row carries them."
+        note: "Security, privacy, supplier-risk and sanctions checks run during the assessment and are conditions of signature (Shared Operations 6); the result only (Shared Operations other 17). Sanctions screening from Compliance, on the row 'Proposed supplier for sanctions screening; result back'; the security and privacy results come as advice (mgmt-073)."
     outputs:
       - fact: "The proposed supplier, for screening"
         to: "mgmt:subdomain/compliance"
@@ -120,7 +120,7 @@ operations:
       moment: before_effect
       what_is_approved: "The choice: which supplier is chosen for the need."
     open: true
-    open_note: "What a choice is measured against is open (entry open question 5), and how the proposed supplier reaches Compliance and the check results come back has no context-map row (contract open question 2). The output named 'The chosen supplier' is only proposed until approve-supplier-choice."
+    open_note: "What a choice is measured against is open (entry open question 5). The output named 'The chosen supplier' is only proposed until approve-supplier-choice."
 
   - id: "mgmt:operation/vendor-sourcing-and-selection/approve-supplier-choice"
     purpose: "Approve a proposed choice, so that the supplier stands as chosen for the need."
@@ -234,5 +234,5 @@ operations:
 open_questions:
   - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to source is not approved or declined as a requester. From another Management domain no context-map row or cross-domain contract carries it, so no event is defined."
   - "Requests to suppliers and their quotes cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
-  - "Screening and the other vendor checks are conditions of signature (Shared Operations 6). propose-supplier-choice names Compliance for the proposed supplier, but no context-map row links Procurement and Compliance, so no event is defined; the new code `mgmt.not-ready.vendor-checks-not-passed` is to be defined in errors.md before an operation can list it."
+  - "Screening and the other vendor checks are conditions of signature (Shared Operations 6). propose-supplier-choice names Compliance for the proposed supplier, on the row 'Proposed supplier for sanctions screening; result back'; no contract between domains is written for it, so no event is defined."
   - "The mode's rule puts an approval block on every command; on request-supplier-offers and propose-supplier-choice it is the Corporate buyer's go-ahead for what leaves or is proposed, not a second approval of the choice."

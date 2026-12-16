@@ -161,7 +161,7 @@ operations:
 
 open_questions:
   - "No event of its own: the analysis is used inside the Financial Advisory domain (a shared model) and reaches the team in Product results explanation's event 'team P&L explained' (survey decision, Financial Advisory 3)."
-  - "The team books and actuals arrive over the row 'team books & actuals', which has no cross-domain contract; they are named as an input fact (contract open question 8)."
+  - "The team books and actuals arrive over the row 'team books & actuals', under the Management Team's cross-domain contract mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals (contract open question 8, settled); here they are named as an input fact."
   - "No operation for a request: in this journey the analysis follows from the team's request for pricing advice, taken in at Service request intake."
   - "What a cost driver is and how it is measured is not defined (contract open question 4); until it is, the proposal states the interim method and is labelled provisional (survey decision, Financial Advisory 2)."
   - "If the books can show one person's pay, the inputs and outputs carry personal data and the flags here change (contract open question 6)."

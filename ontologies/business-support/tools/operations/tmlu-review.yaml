@@ -97,7 +97,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2 (the interval and who takes part). Open question 3 is settled: a commitment missed by its agreed date, raised by any member (steward survey, Team Management 7)."
+    open_note: "Contract open question 2 (the interval and who takes part). Open question 3 is settled: a commitment missed by its agreed date, raised by any member (steward survey, Team Management 7). How far the rule that no AI agent reads the content of a TMLU reaches (recorded for the Technical Team, C-04, and for a Management Team member's read, K-09) is open."
 
   - id: "bss:operation/tmlu-review/propose-commitment-flag"
     purpose: "Prepare, for the people who review, a flag of a commitment that appears not to fit the work delivered."
@@ -138,7 +138,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided."
+    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided. How far the rule that no AI agent reads the content of a TMLU reaches (recorded for the Technical Team, C-04, and for a Management Team member's read, K-09) is open."
 
   - id: "bss:operation/tmlu-review/record-review-result"
     purpose: "Record the result the member and the rest of the team reached: the commitments stand, or a commitment is to be renegotiated."
@@ -186,5 +186,5 @@ operations:
     open_note: "Contract open questions 2 (how a result is reached), 4 (conflict coaching inside the team), 5 (how the fact reaches Escalation process history), 7 (where the result is kept), 8 (the member disagrees) and 9 (personal stake)."
 
 open_questions:
-  - "No event is written: no context-map row carries anything from the team's own Responsibilities & TMLUs to Conflict coaching & advice or to Consensus facilitation & escalation support, so no cross-domain contract exists."
+  - "No event is written: no context-map row carries a review or its result from the team's own Responsibilities & TMLUs to Conflict coaching & advice or to Consensus facilitation & escalation support, so no cross-domain contract exists."
   - "Contract open question 7: no operation keeps or disposes of a review's result under the retention schedule; where it is kept is not decided."

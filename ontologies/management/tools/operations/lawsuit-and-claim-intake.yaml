@@ -45,17 +45,17 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the Management context map's row Product Teams to Disputes & claims, 'A customer dispute that has become a claim' (steward survey Risk & Compliance 15)."
       - fact: "A claim by an employee or former employee"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the row Employment & separation to Disputes & claims (steward survey Risk & Compliance 15)."
       - fact: "A fraud finding that caused a loss"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the row Accounting & financial reporting to Disputes & claims (steward survey Risk & Compliance 15)."
       - fact: "A first legal reading of the claim"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
@@ -245,8 +245,8 @@ operations:
         - "mgmt:role/enterprise-risk-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9)."
+    open: false
+    open_note: ""
 
 events:
   - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
@@ -274,6 +274,7 @@ events:
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
   - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."
-  - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open."
-  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19); if Shared Operations gives that command an event, propose-claim-record consumes it. mgmt.undecided.vendor-issue-to-claim-handover is raised again, narrowed to when a vendor issue becomes a claim (third open register, mgmt3-044)."
+  - "No event is defined for the legal hold request: no cross-domain contract exists for that row, and which side writes it is open."
+  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19), whose two events propose-claim-record consumes. mgmt.undecided.vendor-issue-to-claim-handover is raised again, narrowed to when a vendor issue becomes a claim (third open register, mgmt3-044)."
   - "The hand-overs to Enterprise risk stay inside Risk & Compliance; the one to Accounting & financial reporting has no context-map row."
+  - "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9). Moved here from read-claim in approval round 7 (reading A3): the point is not the operation's own."

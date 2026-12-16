@@ -109,7 +109,7 @@ operations:
       - fact: "Supplier-risk findings for the watch"
         to: "tech:capability/recommended-component-watch"
         personal_data: false
-        note: "Architecture & Standards 13; no context-map row carries it yet."
+        note: "Architecture & Standards 13; on the row 'Supplier-risk findings, for the watch in Component sourcing'."
     preconditions: [1, 2, 3]
     guarantees: [3, 4, 5, 6, 9, 10]
     errors:
@@ -150,7 +150,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Risk is accepted only within appetite (Shared Operations 5). No context-map row carries it to Procurement."
+        note: "Risk is accepted only within appetite (Shared Operations 5). It travels on the row Enterprise risk and Procurement (mgmt-071)."
       - fact: "The accepted supplier risk assessment"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -183,8 +183,8 @@ operations:
       approver_role: "mgmt:role/corporate-buyer"
       moment: before_effect
       what_is_approved: "That this assessment or plan stands for the vendor, with the CTO's agreement for a vendor every product depends on and the risk within appetite."
-    open: true
-    open_note: "The CTO's agreement and the appetite are settled (Shared Operations 5). How the accepted assessment reaches Enterprise risk, and the appetite reaches Procurement (no context-map row), are open (contract open question 3)."
+    open: false
+    open_note: "The CTO's agreement and the appetite are settled (Shared Operations 5). The accepted assessment reaches Enterprise risk, and the appetite reaches Procurement, on the row Enterprise risk and Procurement (mgmt-071; contract open questions 2 and 3)."
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/decline-assessment-or-plan"
     purpose: "Decline a prepared supplier risk assessment or exit plan, so that it does not stand."

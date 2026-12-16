@@ -148,4 +148,4 @@ open_questions:
   - "No operation tells the rest of the team: what 'in confidence' covers is open (contract open question 3). The notice to Responsibilities & TMLUs stays inside the Team Management domain, so no event is written for it."
   - "Nothing comes back from Employment & separation by any agreed message (contract open question 7); read-resignation-status shows the team's side only."
   - "Where the team's membership is recorded is open (contract open question 6)."
-  - "A resignation is personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "A resignation is personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

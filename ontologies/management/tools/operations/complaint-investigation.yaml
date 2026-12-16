@@ -49,8 +49,8 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). The engagement starts at journey stage 2 on the row Employment & separation to Procurement, and the findings go to the deciding role only (mgmt5-017); no operation or event id carries the engagement request yet."
+    open: false
+    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). The engagement starts at journey stage 2 on the row Employment & separation to Procurement, and the findings go to the deciding role only (mgmt5-017)."
 
   - id: "mgmt:operation/complaint-investigation/record-investigation-opened"
     purpose: "Record that a complaint passed on for investigation is being investigated in Employment & separation."
@@ -217,6 +217,6 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "mgmt:operation/complaint-investigation/record-findings"
 open_questions:
-  - "No event is defined. The complaint arrives from Governance on a context-map row whose cross-domain contract Governance has not written; the findings for the C-level executives have no row (contract open question 2)."
-  - "No operation chooses another investigator when the investigator is the subject (contract open question 1)."
+  - "Two events are consumed from Governance: the code of conduct in force, and a complaint about a Management Team member below C-level, each on its cross-domain contract. The findings for the C-level executives have no row (contract open question 2)."
+  - "Who steps in when the investigator is the subject is settled (contract guarantee 9; R-02); no operation or event carries the engagement request for the outside investigator yet (mgmt5-017)."
   - "The capability is AI-assisted: every command allows an AI agent only with a person, and no approval block is set; the person who records the findings is the one who makes them."

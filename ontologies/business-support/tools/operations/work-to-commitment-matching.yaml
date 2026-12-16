@@ -162,4 +162,4 @@ open_questions:
   - "The member's acceptance is an input fact, not an operation: the graph has no role id for a team member as such."
   - "The operation id approve-work-match is kept so the permission id stays stable; it now records an accepted match and approves nothing (steward survey, Team Management 8)."
   - "No operation acts on unmatched work: what follows is not decided (contract open question 4)."
-  - "Members' commitments are personal data from the team's own TMLU records; no review of the AI-agent and personal-data flags by Data Management & Security has been done."
+  - "Members' commitments are personal data from the team's own TMLU records. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -134,7 +134,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled (Risk & Compliance 7): incident facts identify nobody (contract guarantee 8). No cross-domain contract exists for the context-map row, so no event is defined."
+    open_note: "Settled (Risk & Compliance 7): incident facts identify nobody (contract guarantee 8). The cross-domain contract compliance-to-organizational-well-being-health-and-safety-obligations names the incident facts going back; no event is written for them yet."
 
   - id: "mgmt:operation/workplace-health-and-safety/read-health-and-safety-record"
     purpose: "Read a recorded report and its follow-up."
@@ -197,7 +197,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The level of aggregation that keeps a person unidentifiable is not decided (entry open question 7). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
+    open_note: "A group of fewer than 5 people is too small: it is merged with another or withheld, with the reason given to Enterprise risk (third open register, P-15; contract error behaviour). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
 
 events:
   - id: "mgmt:event/health-and-safety-obligation-tracking/health-and-safety-obligations-published"
@@ -209,8 +209,8 @@ events:
     operation: "mgmt:operation/workplace-health-and-safety/record-follow-up"
 
 open_questions:
-  - "No event is defined: the context-map rows to Compliance and to Enterprise risk have no cross-domain contract (contract Links)."
+  - "The obligations arrive from Compliance under mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations (event above), which also names the incident facts going back; no event is written for the incident facts. The row to Enterprise risk has no cross-domain contract."
   - "No operation requests a device: no context-map row links Organizational well-being and Workplace technology & support; the need is recorded in the follow-up (contract open question 2)."
   - "No operation decides a workplace accommodation or handles a workers' compensation claim: no capability covers either (journey gaps)."
   - "The law on workplace health and safety, injury and illness records and their confidentiality has no source in the RAG; no operation carries a time limit, a form or a retention period."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

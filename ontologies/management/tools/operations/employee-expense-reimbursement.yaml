@@ -167,4 +167,4 @@ open_questions:
   - "No operation records the role holder's decision on an exception: the validator requires every command of an AI-autonomous capability to be unattended, and a person's decision cannot be. The decision is named as an input fact; how the secondary mode (AI-led and human-approved) is written is for the Technical Team's method."
   - "No event is defined: the reimbursed expense passes inside Finance & Investor Relations, and no cross-domain contract carries a claim in or a reimbursement out."
   - "No operation hands a reimbursement to Payroll & benefits: no context-map row carries it."
-  - "Every fact here is about an employee's own spending and is flagged as personal data; Data Management & Security has not reviewed the flags or the unattended AI access."
+  - "Every fact here is about an employee's own spending and is flagged as personal data. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

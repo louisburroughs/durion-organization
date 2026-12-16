@@ -1,6 +1,6 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
 # Written from bss:catalog/contract/complaint-route-signposting, for
-# mgmt:journey/management-member-complaint, stage 1. The capability is a proposal in the graph.
+# mgmt:journey/management-member-complaint, stage 1.
 # Kept visible: the mode is deterministic (looking up the published route) with human-only as a
 # secondary mode (the coach tells the person in a confidential session). Both operations are
 # queries; nothing is recorded, and nothing is reported to Human Resources or Governance.

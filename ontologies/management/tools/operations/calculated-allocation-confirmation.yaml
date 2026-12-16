@@ -167,4 +167,3 @@ events:
 open_questions:
   - "Settled (second open register, mgmt2-006, bss2-020): calculated-allocation-confirmed carries the confirmed outcome only and is consumed by bss:operation/profit-participation-calculation/issue-profit-participation; calculated-allocation-declined carries the decline and its reason and is consumed by bss:operation/profit-participation-calculation/propose-profit-participation to start the recalculation."
   - "No operation recalculates a figure or takes a team's dispute of an issued figure: the first is Business Support's and the second goes first to Product economics & profit participation (Financial Advisory 9)."
-  - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."

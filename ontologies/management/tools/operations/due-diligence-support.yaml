@@ -260,7 +260,7 @@ operations:
       moment: before_effect
       what_is_approved: "That these financial findings on the counterparty go to Strategy as drafted."
     open: true
-    open_note: "Added by the third open register (mgmt3-055, 10 December 2026; Q-088). Row 167 is realized by mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers (fourth open register, mgmt4-007), which this operation emits on; the request side and its event are Strategy's to name. Where the counterparty is a person, the personal-data flags are to be reviewed by Data Management & Security."
+    open_note: "Added by the third open register (mgmt3-055, 10 December 2026; Q-088). Row 167 is realized by mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers (fourth open register, mgmt4-007), which this operation emits on; the request side and its event are Strategy's to name. Where the counterparty is a person, the personal-data flags are open. No decision settles this flag; the round 7 review left it a proposal."
 
 events:
   - id: "mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over"
@@ -280,6 +280,5 @@ events:
 
 open_questions:
   - "The answer to a prospective investor goes to an external party through an anti-corruption layer, so no event is defined for it. Row 167 with Strategy is realized by a cross-domain contract (fourth open register, mgmt4-007) with two draft event ids emitted here; the requests coming in from Strategy have no event until Strategy names them, and no Strategy operation consumes the two events yet."
-  - "The permission for hand-over-counterparty-financial-findings is added with scripts/generate_tools.py; mgmt.not-permitted.counterparty-contact-outside-strategy is new and needs adding to errors.md."
   - "No operation records a withdrawal of the request; mgmt.withdrawn.due-diligence-request-withdrawn is listed where it can surface."
   - "The mode's rule puts an approval block on propose-due-diligence-answer and issue-due-diligence-answer as well as on the approval itself; whether one person's approval of the release is enough for all three is for the Technical Team's method and the steward."

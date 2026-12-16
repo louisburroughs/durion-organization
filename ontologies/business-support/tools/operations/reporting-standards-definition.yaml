@@ -34,7 +34,7 @@ operations:
         personal_data: false
         required: conditional
         note: "From a team or Product economics & profit participation; no context-map row carries it from Service request intake to this subdomain (contract open question 7)."
-      - fact: "Report of an inconsistency between teams"
+      - fact: "Report of an inconsistency"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: conditional
@@ -102,7 +102,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which standards are needed for company-wide reporting, and the missing context-map row to Standards (contract open question 1); publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
+    open_note: "Which standards are needed for company-wide reporting, and who says so (contract open question 1); the hand-over to Standards crosses on the row 'Reporting standards needed for company-wide reporting, for Standards' approval'; publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
 
   - id: "bss:operation/reporting-standards-definition/read-published-standard"
     purpose: "Pick up the published reporting standards and common metric definitions."
@@ -237,6 +237,6 @@ events:
 
 open_questions:
   - "No reporting standard has content yet; every read fails with not-found until one is published (contract open question 2)."
-  - "Publishing a shared definition needs no approval step (Marketing & Analytics Enablement 10); the Standards approval of a company-wide standard is the Management Team's operation, and no event to Standards is written while no context-map row carries it (contract open question 1)."
+  - "Publishing a shared definition needs no approval step (Marketing & Analytics Enablement 10); the Standards approval of a company-wide standard is the Management Team's operation, and no event to Standards is written: the row 'Reporting standards needed for company-wide reporting, for Standards' approval' has no contract between domains named here (contract open question 1)."
   - "The standard need from Service request intake has no context-map row (contract open question 7)."
   - "Fifth open register: withdraw-retired-standard moves a retired standard to the archive and read-archived-standard reads one for reference (bss5-037, Proposals); the steward confirms each move (bss5-038); a move before the notice period ends is refused (bss5-039). How the retirement of a standard Standards has approved for company-wide reporting works is still open (entry; Marketing & Analytics Enablement 10)."

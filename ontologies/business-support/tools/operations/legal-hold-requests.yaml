@@ -171,7 +171,7 @@ operations:
         from: "mgmt:role/compliance-officer"
         personal_data: false
         required: conditional
-        note: "For a hold on finance records only: the Legal domain first asks the Compliance officer, who judges it and records the judgement in the hold request (The Board, R-01, mgmt4-073, fourth open register). Carried on the two-way line \"Regulatory & compliance advisory | Legal's question whether Accounting may be implicated in a hold on finance records ⇄ the Compliance officer's judgement (R-01)\" beside the Business Support / Compliance legal-hold row, which keeps \"never the matter behind it\" (fifth open register, bss5-047, 11 December 2026; drawn by the context-map cartographer)."
+        note: "For a hold on finance records only: the Legal domain first asks the Compliance officer, who judges it and records the judgement in the hold request (The Board, R-01, mgmt4-073, fourth open register). Carried on the two-way line \"Regulatory & compliance advisory | Legal's question whether Accounting may be implicated in a hold on finance records ⇄ the Compliance officer's judgement (R-01)\" beside the Business Support / Compliance legal-hold row, which keeps \"never the matter behind it\" (fifth open register, bss5-047, 11 December 2026)."
     outputs:
       - fact: "The legal hold request"
         to: "bss:subdomain/records-management-retention"
@@ -224,7 +224,7 @@ operations:
         personal_data: false
       - fact: "The record of requests made"
         to: "bss:subdomain/regulatory-compliance-advisory"
-        personal_data: false
+        personal_data: true
     preconditions: [4]
     guarantees: [1, 6, 7, 8]
     errors:
@@ -232,6 +232,7 @@ operations:
       - "bss.not-found.no-legal-hold-recorded"
       - "bss.declined.hold-request-not-approved"
       - "bss.not-permitted.hold-request-without-requester-approval"
+      - "bss.not-permitted.lifting-hold-placed-by-another-requester"
     permission: "bss:permission/legal-hold-requests/request-hold-lifting"
     callers:
       roles:
@@ -243,8 +244,8 @@ operations:
       approver_role: "bss:role/legal-hold-requester"
       moment: before_effect
       what_is_approved: "That the matter has ended and the request to lift the hold goes to Records management & retention."
-    open: true
-    open_note: "Whether the context-map row carries a request to lift is open (cross-domain contract open question 2). Only the requester that placed a hold may ask to lift it (Data Management & Security 13); the error code for refusing another requester's hold is not yet defined (survey knock-on notes, bss-legal)."
+    open: false
+    open_note: "The row carries a request to lift, by the requester that placed the hold (Data Management & Security 13; open register bss-048)."
 
   - id: "bss:operation/legal-hold-requests/list-hold-requests"
     purpose: "List the Legal domain's legal hold requests and requests to lift, with the view and approval behind each."
@@ -298,6 +299,6 @@ events:
 
 open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "Whether the context-map row carries the request to lift is open; the event is defined on the strength of the capability's graph description."
+  - "Closed (Data Management & Security 13; open register bss-048): the row carries requests to lift a hold, by the requester that placed it, and the event hold-lifting-requested rests on it."
   - "No row carries the data catalog or inventory to Regulatory & compliance advisory, so where records are held is an open input."
-  - "Facts are marked personal data where a matter or request can name people; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data where a matter or request can name people. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

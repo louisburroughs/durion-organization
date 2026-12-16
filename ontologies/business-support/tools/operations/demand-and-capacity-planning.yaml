@@ -36,7 +36,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Open: whether a usage record names the person who asked (contract open question 5)."
+        note: "A usage record names no individual (Q-110; Team Management other 17)."
       - fact: "Unmet and unlisted requests"
         from: "open"
         personal_data: false
@@ -163,5 +163,5 @@ events: []
 open_questions:
   - "No event is written: the only context-map row (demand for capacity planning) is inside the Service Management domain, where subdomains may share a model, and no row or cross-domain contract carries the demand view to Team Management."
   - "No operation declines a proposed demand view: what happens when one is not approved is not recorded (contract open question 3)."
-  - "Whether recorded service usage holds personal data is not defined; every fact is flagged as none until it is (contract open question 5)."
+  - "Settled (Q-110, second confirmation cycle, 10 December 2026): recorded service usage is counted per team and per service only and names no individual, so every fact is flagged as none (bss:catalog/contract/service-usage-recording, guarantee 8)."
   - "Other journeys use this capability for forecasting by planning period, catalog changes and shortfall detection; those uses are outside this design."

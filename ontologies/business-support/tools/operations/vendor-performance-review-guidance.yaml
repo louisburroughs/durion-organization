@@ -133,7 +133,7 @@ events:
     operation: "bss:operation/vendor-performance-review-guidance/issue-vendor-performance-review-guidance"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the vendor under review arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request and the vendor under review arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 3). It covers a Product Team only: in bss:journey/external-training-programme-adoption the guidance goes to People-practice training & materials, and no context-map row or cross-domain contract carries that (contract open questions 1 and 4)."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
   - "No operation tracks a vendor against agreed measures: the graph's secondary mode (deterministic) says tracking 'can be programmed', and whether it is done anywhere but in the team is open (contract open question 5)."

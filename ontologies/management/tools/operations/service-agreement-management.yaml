@@ -44,10 +44,10 @@ operations:
         required: conditional
         note: "When a service performance review found a lasting shortfall; it feeds a change, which the providing team still decides (Shared Operations 11)."
       - fact: "The Technical Team's service levels and agreement"
-        from: "open"
+        from: "tech:subdomain/packaging-dissemination"
         personal_data: false
         required: conditional
-        note: "For a Technical Team service, which is under an agreement as Business Support's are (Shared Operations 10). Which Technical Team subdomain is the party is open (contract open question 5)."
+        note: "For a Technical Team service, which is under an agreement as Business Support's are (Shared Operations 10). The party is Packaging & dissemination, as the single contact point (mgmt-076, tech-081; contract open question 6)."
     outputs:
       - fact: "The drafted changed or withdrawn service agreement"
         to: "mgmt:role/shared-services-agreement-owner"
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Decided (Service Management 6; fourth open register, mgmt4-036 option A): on disagreement the current agreement stays in force; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route applies (E-1): the CEO or the CTO (direction), then the board of directors. E-2 does not apply. A change that moves a responsibility waits for the steward. The two undecided codes listed are to be reworded in errors.md."
+    open_note: "Decided (Service Management 6; fourth open register, mgmt4-036 option A): on disagreement the current agreement stays in force; a Coaching & Advice member with no part in the service helps the two sides agree (K-01); if they still disagree, the Management Team's own route applies (E-1): the CEO or the CTO (direction), then the board of directors. E-2 does not apply. A change that moves a responsibility waits for the steward. The undecided code listed is to be reworded in errors.md."
 
   - id: "mgmt:operation/service-agreement-management/read-agreement-in-force"
     purpose: "Read the service agreement in force for a service, or that it has been withdrawn."
@@ -226,8 +226,8 @@ operations:
         - "mgmt:role/shared-services-agreement-owner"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Added by the second confirmation cycle (Q-111, W-55; The Board, C-21, 10 December 2026); draft name. The term is 12 months (P-46, third open register). service-agreement-made is consumed by Business Support's propose-service-level (bss3-046). The event to the Technical Team is not written: one event id carries one counterpart here, and the Technical side's consumer is not named."
+    open: false
+    open_note: "Added by the second confirmation cycle (Q-111, W-55; The Board, C-21, 10 December 2026). The term is 12 months (P-46, third open register). service-agreement-made is consumed by Business Support's propose-service-level (bss3-046)."
 
   - id: "mgmt:operation/service-agreement-management/record-agreement-renewal"
     purpose: "Record that a service agreement in force has renewed at the end of its fixed term, unchanged or with changes both sides agreed."
@@ -273,8 +273,8 @@ operations:
         - "mgmt:role/shared-services-agreement-owner"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-21, 10 December 2026); draft name. The term is 12 months, renewing after the service performance review (P-46, third open register); a missed review gives a short extension of up to 3 months (P-06, fourth open register). The code mgmt.not-ready.service-performance-review-not-held is new and is to be defined in errors.md. No event: a renewal that changes nothing leaves the agreement in force as it was; a renewal with changes emits through record-agreed-change."
+    open: false
+    open_note: "Added by the second confirmation cycle (The Board, C-21, 10 December 2026). The term is 12 months, renewing after the service performance review (P-46, third open register); a missed review gives a short extension of up to 3 months (P-06, fourth open register). No event: a renewal that changes nothing leaves the agreement in force as it was; a renewal with changes emits through record-agreed-change."
 
   - id: "mgmt:operation/service-agreement-management/record-agreement-realignment"
     purpose: "Record the change to an existing service agreement that a changed service standard makes, at once."
@@ -343,5 +343,5 @@ open_questions:
   - "agreement-realigned (Proposed id, fourth open register, mgmt4-039) stays inside Shared services management (both capabilities are part of it): no cross-domain contract exists or is needed, so the event names this capability's own contract; the Technical Team's proposal for event and contract format does not say how an event inside one domain is written. Confirmed (fifth open register, mgmt5-032 (a)): the event uses the capability contract as its cross_domain_contract; no template extension."
   - "Written first for bss:journey/service-change-or-retirement. First agreements, fixed-term renewals and realignment on a changed service standard (mgmt:journey/service-agreement-lifecycle) were added by the second confirmation cycle (Q-111; The Board, C-21 and C-22, 10 December 2026)."
   - "The decided service change is an input fact from Business Support, not a command Business Support calls here."
-  - "The Technical Team's services are under agreements as Business Support's are (Shared Operations 10), with Packaging & dissemination as the party (mgmt-076, tech-081) under mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements. No event to the Technical Team is written yet: its consuming operation is not named."
+  - "The Technical Team's services are under agreements as Business Support's are (Shared Operations 10), with Packaging & dissemination as the party (mgmt-076, tech-081) under mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements. No event to the Technical Team is written yet: its consuming operation is not named. For record-service-agreement, the event to the Technical Team is not written: one event id carries one counterpart here, and the Technical side's consumer is not named."
   - "service-agreement-changed is consumed by bss:operation/service-level-definition/propose-service-level (Q-051 (5)); service-agreement-made (Q-111) is consumed by the same Business Support operation, propose-service-level, so that a provisional level is proposed against the first agreement and recorded without the provisional mark (third open register, bss3-046)."

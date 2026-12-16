@@ -150,13 +150,13 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
+        note: "The gate gives one decision in Disclosure policy, with Compliance's check as an input to it (contract guarantee 8; Strategy & Governance 10)."
     outputs:
       - fact: "The released communication"
         to: "external party: outside audience"
         personal_data: true
     preconditions: [2, 3, 4]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 8]
     errors:
       - "mgmt.not-ready.communication-not-approved"
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
@@ -212,5 +212,5 @@ events: []
 open_questions:
   - "One emitter only for the approved emergency message (The Board, second confirmation cycle, C-24; Q-141): mgmt:event/emergency-communications-coordination/emergency-message-approved, delivered by pt:capability/incident-intake-and-reporting. This capability no longer emits mgmt:event/corporate-communications/emergency-message-approved and passes no emergency message to a Product Team."
   - "No operation corrects or withdraws a released communication: how that is done is open (mgmt.undecided.communication-correction-or-withdrawal)."
-  - "The disclosure gate's outcome is an input fact from Governance and Compliance, which sit in different domains; no cross-domain contract carries Compliance's half."
+  - "The disclosure gate's outcome is one decision from Disclosure policy (Governance), with Compliance's check as an input to that decision (contract guarantee 8; Strategy & Governance 10); it reaches this capability as an input fact."
   - "The mode's rule puts an approval block on propose-communication and publish-communication; the journey names one approval (stage 3)."

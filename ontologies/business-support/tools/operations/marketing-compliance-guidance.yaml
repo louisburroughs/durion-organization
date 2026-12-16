@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: not_decided
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). the advertising, consent and privacy constraints are legal judgement that may shift, so an outside legal expert instructed through Business Support Legal supplies them; Durion's publishing platform only carries the expert's result with its source and review trigger."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): proposed provider_handover, held as not_decided until its hand-over and return operations are designed (and, where the graph says in-house, its provider changes). The advertising, consent and privacy constraints are legal judgement that may shift, so an outside legal expert instructed through Business Support Legal supplies them; Durion's publishing platform only carries the expert's result with its source and review trigger."
 
 operations:
   - id: "bss:operation/marketing-compliance-guidance/propose-constraints"
@@ -80,8 +80,8 @@ operations:
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed constraints and
       the explanation or published requirement each rests on, and new or changed constraints
-      have been confirmed by Privacy & data protection (privacy) and Regulatory & compliance
-      advisory (advertising and consent). Approving passes the check; declining leaves the
+      have been confirmed by the Privacy officer (privacy) and the Regulatory advisor
+      (advertising and consent). Approving passes the check; declining leaves the
       method or template as last approved.
     when_not_to_use: >-
       An AI agent never calls it. It approves what a method or template carries, never a
@@ -124,8 +124,8 @@ operations:
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
-    open: true
-    open_note: "Teams using a flagged or updated method or template are told on the published-once row 'marketing methods, templates, training', Out to the team (contract open question 4, settled; Marketing & Analytics Enablement 3; bss.undecided.template-update-notice-to-teams retired; reading confirmed by The Board, C-11 item 6). The confirmations now cross on the rows 'confirmation of new or changed constraints' from Regulatory & compliance advisory and from Privacy & data protection, with no cross-domain contract yet. The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
+    open: false
+    open_note: "Teams using a flagged or updated method or template are told on the published-once row 'marketing methods, templates, training', Out to the team (contract open question 4, settled; Marketing & Analytics Enablement 3; bss.undecided.template-update-notice-to-teams retired; reading confirmed by The Board, C-11 item 6). The confirmations now cross on the rows 'confirmation of new or changed constraints' from Regulatory & compliance advisory and from Privacy & data protection. The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
     purpose: "Find which published marketing methods and templates carry a constraint that changed."
@@ -211,3 +211,4 @@ open_questions:
   - "Legal's explained constraints and the published privacy requirements cross on the two widened Business Support rows (third open register, bss3-041), with no separate hand-over message. No consumes entry is written for bss:event/privacy-requirements-publication/privacy-requirements-published: the only contract it is emitted on is the one to Knowledge acquisition & practitioner research (Product Team), and the decision writes no contract for the row to Marketing methods & training. What crosses to teams goes with the methods and templates."
   - "No operation sends teams a separate notice of a flagged or updated method or template: they are told by the flag on the published method, on the published-once row (Marketing & Analytics Enablement 3; contract open question 4, settled; confirmed by The Board, C-11 item 6)."
   - "No operation checks a team's campaign material: a new Product Team capability in Go-to-Market does, using this guidance (Marketing & Analytics Enablement 8; contract open question 7)."
+  - "The confirmations of new or changed constraints cross on the rows 'confirmation of new or changed constraints' from Regulatory & compliance advisory and from Privacy & data protection, with no cross-domain contract yet (contract open question 2)."

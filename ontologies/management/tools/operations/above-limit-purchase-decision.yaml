@@ -135,6 +135,5 @@ operations:
 events: []
 
 open_questions:
-  - "Roles (The Board, R-31, 10 December 2026): the CEO decides and approves; the Corporate secretary records and returns. The graph has no owned_by edge yet (listed for the steward)."
+  - "Roles (The Board, R-31, 10 December 2026): the CEO decides and approves; the Corporate secretary records and returns."
   - "No cross-domain contract carries the team's request to Governance; the row exists in both context maps (row 293) but no contract is written."
-  - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."

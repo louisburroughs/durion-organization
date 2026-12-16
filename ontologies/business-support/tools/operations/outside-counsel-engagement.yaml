@@ -27,8 +27,8 @@ operations:
       Do not use it for counsel on a dispute or litigation, or counsel for a financing.
       Counsel on a dispute is instructed from the Management Team's Disputes & claims.
       Counsel for a financing is instructed from one named Finance & Investor Relations
-      subdomain, through Corporate purchasing (Legal advises that subdomain on request and
-      does not instruct). Do not use it before Business Support has bought the firm's
+      subdomain, through Corporate purchasing (advice to that subdomain is given from the
+      Legal domain on request; no instruction comes from it). Do not use it before Business Support has bought the firm's
       services from its own team budget (Q-105). A matter that becomes a claim passes to
       Disputes & claims. It pays nobody and waives no limit.
     inputs:
@@ -75,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Business Support buys from its own team budget, against the published outside-buying limit, before every engagement for its own legal work, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2; Q-105, second confirmation cycle; bss.undecided.outside-counsel-buying-and-budget retired). The Regulatory advisor decides the need and buys (R-02, bss3-070). What may go to the firm when a brief identifies a person are open (contract open question 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined (survey knock-on notes, bss-legal)."
+    open_note: "Business Support buys from its own team budget, against the published outside-buying limit, before every engagement for its own legal work, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2; Q-105, second confirmation cycle; bss.undecided.outside-counsel-buying-and-budget retired). The Regulatory advisor decides the need and buys (R-02, bss3-070). What may go to the firm when a brief identifies a person are open (contract open question 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined."
 
   - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
     purpose: "Record the advice or drafting an external law firm returns for a brief."
@@ -188,4 +188,4 @@ open_questions:
   - "No operation selects a firm, agrees its engagement or tests its fee, by design: Business Support buys outside counsel from its own team budget through the purchase stage (sourcing advice on request, contract drafting, signature routing), before this capability briefs the firm (Q-105). The Regulatory advisor decides the need and buys (The Board, R-02, bss3-070, third open register)."
   - "The external-party rows for external law firms have no contract, and no cross-domain contract carries the chosen remedy from Team Management, so no event is defined."
   - "Whether an external law firm is the third-party expert service is open; if it is, the hand-over operations of the other Legal capabilities and this one describe the same link."
-  - "Facts are marked personal data because a brief may identify a person; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a brief may identify a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

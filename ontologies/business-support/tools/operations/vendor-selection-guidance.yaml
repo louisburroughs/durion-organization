@@ -59,7 +59,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: conditional
-        note: "When quotes were compared; Quote comparison has no catalog entry yet."
+        note: "When quotes were compared; what passes over the row 'vendors chosen' is open (contract open question 3)."
       - fact: "The published vendor security requirements"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
@@ -150,7 +150,7 @@ events:
     operation: "bss:operation/vendor-selection-guidance/issue-vendor-selection-guidance"
 
 open_questions:
-  - "No operation for the team to make the request: the request, the need and the vendors under consideration arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request, the need and the vendors under consideration arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 2)."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
   - "No operation keeps the standing guidance or the vendor selection checklist: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."

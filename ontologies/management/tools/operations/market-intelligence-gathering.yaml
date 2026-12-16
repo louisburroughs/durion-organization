@@ -144,6 +144,6 @@ events:
     counterpart: "bss:subdomain/business-analytics-methods-training"
     operation: "mgmt:operation/market-intelligence-gathering/record-market-intelligence"
 open_questions:
-  - "No event is defined: the external parties connect through an anti-corruption layer with no cross-domain contract, and the output stays inside Strategy."
+  - "No event is defined for the external parties: they connect through an anti-corruption layer with no contract between domains, and the output stays inside Strategy. The one event consumed is Business Support's published analytics method."
   - "The contract has no precondition, so no operation lists one."
   - "Whether strategic account input is personal data, and where it is held, is open."

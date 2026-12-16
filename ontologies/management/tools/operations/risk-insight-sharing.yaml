@@ -43,7 +43,7 @@ operations:
       - fact: "Risk insight"
         to: "open"
         personal_data: false
-        note: "To the reporting team's Project management on its two-way team-report row (mgmt3-051), as the event mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041). Only the Business Support row has a cross-domain contract so far; the other rows get the event when their contracts are written."
+        note: "To the reporting team's Project management on its two-way team-report row (mgmt3-051), as the event mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register, mgmt4-041). Each of the four team-report rows has a cross-domain contract that carries the event."
       - fact: "Insight awaiting review"
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false

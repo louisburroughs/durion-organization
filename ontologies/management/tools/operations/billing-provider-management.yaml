@@ -167,4 +167,4 @@ operations:
 open_questions:
   - "No event is defined: no cross-domain contract carries a hand-over from this capability; the hand-over to Procurement has no context-map row."
   - "The graph gives AI the monitoring of the provider's service; no operation monitors, because what is monitored and against which service levels is not recorded."
-  - "The personal-data flags are set where a matter may concern an individual customer's payment; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set where a matter may concern an individual customer's payment. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

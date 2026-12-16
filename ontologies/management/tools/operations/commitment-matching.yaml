@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "Nothing beyond each member's own confirmation: the role records that the member concerned has confirmed the proposed match (steward survey decision, Team Management 3); the graph has no role for a member as such."
     open: true
-    open_note: "Contract open questions 1 and 4: where commitments are read from, and the order against plan approval. Unmatched work goes back to Responsibility allocation (steward survey decision, Team Management 5)."
+    open_note: "Contract open question 4: the order against plan approval. Where commitments are read from is settled (third open register mgmt3-061, option B). Unmatched work goes back to Responsibility allocation (steward survey decision, Team Management 5)."
 
   - id: "mgmt:operation/commitment-matching/approve-commitment-match"
     purpose: "Record a member's confirmation of a proposed match, which is the only approval, so that the work is matched to that member in the team's plan."
@@ -167,4 +167,4 @@ open_questions:
   - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain; the notice of leave from Payroll & benefits has no context-map row or cross-domain contract (contract open question 7)."
   - "The member's confirmation has no caller role: the graph has no role for a member as such."
   - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026: Management Team members have TMLUs, Coaching & Advice 13)."
-  - "Matches are personal data about members; no review of the personal-data flags by Data Management & Security has been done."
+  - "Matches are personal data about members. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

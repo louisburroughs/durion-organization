@@ -203,6 +203,6 @@ operations:
     open_note: "An abandoned sale is recorded with its reasons and prepared items are withdrawn (Strategy & Governance 9). Who signs, and how the proceeds and the product's transfer are handed over, are open (contract open question 2)."
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries the signal to Employment & separation, the closing to Capital planning or the transfer of the product to the Product Team."
+  - "No event is defined: no contract between domains carries the signal to Employment & separation or the closing to Capital planning. The terms of a sale or spin-off go to the Product Team under mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms (pt4-066), which names no event id."
   - "The capability is AI-assisted, so no approval block is set; the decision and the signature are taken by people outside this tool design."
   - "Negotiation is in confidence (graph mode reason); who may read a sale before it is decided is not recorded."

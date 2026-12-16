@@ -31,7 +31,7 @@ operations:
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: false
         required: always
-        note: "How the request arrives is open (contract open question 1)."
+        note: "It arrives through Service request intake (steward survey, Coaching & Advice 4); what may be recorded of it at intake is open (contract open question 1)."
       - fact: "The member whose TMLU is negotiated"
         from: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -180,9 +180,9 @@ events:
     operation: "bss:operation/tmlu-commitment-negotiation-support/record-facilitation-ended"
 
 open_questions:
-  - "How a request for TMLU facilitation arrives, and what intake may record of a confidential service, is not decided (contract open question 1)."
+  - "A request for TMLU facilitation arrives through Service request intake (steward survey, Coaching & Advice 4); what intake may record of a confidential service is not decided (contract open question 1)."
   - "The TMLU procedures are not recorded, so precondition 3 can be checked only as received (contract open question 3)."
   - "What an engagement note may hold without being a TMLU record is not stated; no operation stores anything said (contract open question 4)."
   - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 6, closed); no cross-domain contract is written for them yet, so the event goes to Product Teams only. The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
-  - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write."
+  - "mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures carries the TMLU procedures in force from Governance to TMLU facilitation."
   - "What AI may be given of a negotiation, and any law on AI use in employment matters, is not in the repository (contract open question 8)."

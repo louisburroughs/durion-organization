@@ -175,4 +175,4 @@ open_questions:
   - "The context-map row 'Payroll tax and employment rules' (Compliance to Payroll & benefits) has no cross-domain contract; whether it carries wage and hour rules is open."
   - "No operation corrects a time record after it was supplied to payroll: who may, and how the correction reaches pay, is not decided (contract open question 6)."
   - "No operation lets an employee record their own time: who records time worked is not decided, so no caller beyond the accountable role is named."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

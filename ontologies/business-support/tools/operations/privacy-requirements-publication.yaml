@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The privacy requirements, before they are published and bind every team."
     open: true
-    open_note: "The legal requirements are read from Compliance's obligations register (Legal 14); no privacy requirement is written yet (contract open question 3)."
+    open_note: "The legal requirements are read from Compliance's obligations register (Legal 14); requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; for any other matter no requirement is written yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-privacy-requirements"
     purpose: "Approve proposed privacy requirements so that they are published once, for every team."
@@ -159,7 +159,7 @@ operations:
       moment: before_effect
       what_is_approved: "The explanation, before it is passed to the team or role that asked."
     open: true
-    open_note: "Decided (People Enablement 4): the journey's privacy step is this explanation, on request, and the trainer's own check of a release at approval; the confirmation of privacy constraints in a new or changed method follows Marketing & Analytics Enablement 2 (guarantee 8). No privacy requirement is written yet (contract open question 3)."
+    open_note: "Decided (People Enablement 4): the journey's privacy step is this explanation, on request, and the trainer's own check of a release at approval; the confirmation of privacy constraints in a new or changed method follows Marketing & Analytics Enablement 2 (guarantee 8). Requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; for any other matter no requirement is published yet (contract open question 3)."
 
   - id: "bss:operation/privacy-requirements-publication/approve-requirement-explanation"
     purpose: "Approve a proposed explanation so that it is passed to the team or role that asked, with the offer of help to meet the requirements."
@@ -253,8 +253,8 @@ events:
 
 open_questions:
   - "No context-map row and no cross-domain contract carries the requirements or an explanation to People Enablement, the Technical Team or the Management Team (contract open question 2), so no event is defined for them."
-  - "Whether the Privacy officer checks revised people-practice materials is open (contract open question 1); no check, approve-materials or decline-materials operation is designed."
+  - "Decided (People Enablement 4; contract guarantee 7): the Privacy officer gives no result on revised people-practice materials; the trainer checks a release at approval. So no check, approve-materials or decline-materials operation is designed."
   - "Where the requirements are published, how a change is versioned and how teams are told are open (contract open question 7); no notify operation is designed."
-  - "What happens when a draft is declined beyond a new draft, and whether an exception to a requirement can be asked for, are open; no decline or withdraw operation is designed."
+  - "What happens when a draft is declined beyond a new draft, and what happens when a team disagrees with a requirement, are open; no decline or withdraw operation is designed. An exception is decided in Security policy & risk using one exception record (contract open question 6); no code is defined for the request yet."
   - "The inputs and outputs name People-practice training & materials because the design was written for the materials-upkeep journey; the capability is used by 21 other journeys whose asking teams are not listed here."
   - "Every fact is marked as holding no personal data because the requirements are rules, not records; a team's question that describes people (for example research participants) is not covered and is to be reviewed."

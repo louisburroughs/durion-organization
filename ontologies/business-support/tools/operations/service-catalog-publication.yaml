@@ -31,7 +31,7 @@ operations:
       agreed or withdrawn. Nothing teams see changes until a person approves the draft.
     when_not_to_use: >-
       Do not use it for a new release of a domain's materials when the service itself is
-      unchanged; People-practice training & materials publishes its own releases.
+      unchanged; a release of the materials is published in People-practice training & materials.
       It never states a charge to a team and never makes a service a condition of anything.
     inputs:
       - fact: "The change to the service"

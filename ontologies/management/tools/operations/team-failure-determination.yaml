@@ -113,7 +113,7 @@ operations:
       alone. It ends nobody's employment and chooses no response.
     inputs:
       - fact: "The determination made"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
         note: "Reached by the Management Team's consensus (Strategy & Governance 11)."

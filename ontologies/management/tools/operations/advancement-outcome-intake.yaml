@@ -172,4 +172,4 @@ open_questions:
   - "The Technical Team's outcome crosses under its cross-domain contract tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes; record-outcome consumes its event under the Technical Team's own id (second open register, Confirmation 23, 10 December 2026). Moves from other teams' Membership & hiring have no row or contract yet."
   - "The hand-over to Pay and reward decisions stays inside Talent retention (one subdomain); no event is needed."
   - "This capability receives every agreed move between teams (steward survey Human Resources 10); record-outcome takes them all, but only the Technical Team's moves have a context-map row."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

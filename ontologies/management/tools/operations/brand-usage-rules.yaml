@@ -99,7 +99,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the draft goes forward for a decision; never that it becomes current."
     open: true
-    open_note: "The brand role approves a refresh and the Management Team a new brand element by consensus (Strategy & Governance 10)."
+    open_note: "Settled: the brand role approves a refresh and the Management Team a new brand element by consensus (Strategy & Governance 10). Open: that AI drafts the change rests on the candidate mode (contract guarantee 5)."
 
   - id: "mgmt:operation/brand-usage-rules/publish-usage-rules"
     purpose: "Make an approved change to the usage rules current."
@@ -167,7 +167,7 @@ operations:
         - "bss:role/marketing-methods-steward"
         - "pt:role/product-marketer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Readers outside the Management Team are on no context-map row (contract open question 3)."
 

@@ -142,7 +142,7 @@ operations:
     inputs:
       - fact: "Feedback from teams that carried the process out"
         from: "pt:subdomain/customer-success-accounts"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: the context-map row runs out to the team only. Recorded without what identifies a customer or a person."
     outputs:
@@ -222,6 +222,6 @@ events:
 
 open_questions:
   - "No context-map row carries the contract ending terms, the data rules or feedback to Contract support, or the process to DevOps and Pricing & subscriptions (contract open question 1); the two events are for the two rows that exist."
-  - "Whether the published process binds a Product Team, and whether a team may depart from it, is open (contract open question 7); no operation grants or refuses a departure."
+  - "Partly closed by Legal 13 (contract open question 7): the data rules, legal holds and contract obligations inside the process bind; the rest is a service, and a team that departs from it records its reason. Where the reason is kept is open; no operation grants or refuses a departure."
   - "Whether one process serves every product, and how it covers a product's retirement or a subscription stopped for non-payment, is open (contract open questions 2 and 5)."
   - "Publication is designed here as this capability's own operation; the journey also uses service catalog publication at the same stage and no source says which publishes."

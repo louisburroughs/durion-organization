@@ -82,7 +82,7 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Who investigates when the investigator is the subject is settled (fourth open register, R-02; complaint investigation contract, guarantee 9): a holder of the role who is not named; if every holder is named, the outside employee relations investigator. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049)."
 
   - id: "mgmt:operation/governance-report-handling/hand-over-report-for-investigation"

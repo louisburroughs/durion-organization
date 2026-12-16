@@ -118,8 +118,8 @@ operations:
     purpose: "Compare material for an outside audience with the disclosure policy in force and say what the policy allows."
     kind: query
     when_to_use: >-
-      Use it when material is brought to the disclosure gate, to prepare Governance's half of
-      the gate for a person to decide.
+      Use it when material is brought to the disclosure gate, to prepare the check against the
+      disclosure policy for the person who gives the gate's one decision.
     when_not_to_use: >-
       It changes nothing and clears nothing by itself. It is not Compliance's check against
       legal and regulatory obligations.
@@ -150,14 +150,14 @@ operations:
     open_note: "Which material must pass the gate is not defined (contract open question 4)."
 
   - id: "mgmt:operation/disclosure-policy/record-check-outcome"
-    purpose: "Record Governance's half of the gate for a piece of material: cleared under the policy, or held back with the reason."
+    purpose: "Record the disclosure gate's one decision for a piece of material: cleared, or held back with the reason."
     kind: command
     when_to_use: >-
       Use it when a person holding the accountable role has decided whether the material is
       cleared under the disclosure policy in force.
     when_not_to_use: >-
-      Never called by an AI agent with no person present. It does not release the material and it is not the
-      outcome of Compliance's half of the gate.
+      Never called by an AI agent with no person present. It does not release the material; Compliance's check
+      against obligations is an input to the decision, not a second decision.
     inputs:
       - fact: "The material for an outside audience"
         from: "open"

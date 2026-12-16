@@ -101,7 +101,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
+        note: "The gate gives one decision in Disclosure policy, with Compliance's check as an input to it (Strategy & Governance 10)."
     outputs:
       - fact: "The briefing given"
         to: "external party: industry analysts & associations"
@@ -110,7 +110,7 @@ operations:
         to: "mgmt:subdomain/strategy"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
       - "mgmt.undecided.analyst-briefing-link-not-agreed"

@@ -133,7 +133,7 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Settled (third open register, R-25, mgmt3-102, The Board, 10 December 2026): the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complainant"
@@ -205,4 +205,4 @@ open_questions:
   - "No operation withdraws a complaint: the handling is open (mgmt.undecided.complaint-withdrawn). The withdraw verb is not used."
   - "The graph's secondary mode is deterministic (recording and routing are programmable); the route check is a query a person runs, and no automatic routing is designed."
   - "No operation passes a peer disagreement to Business Support's Conflict coaching & advice: no rule and no context-map row."
-  - "A complaint is personal data about at least two people; how long the record is kept is open, and no review of the personal-data flags by Data Management & Security has been done."
+  - "A complaint is personal data about at least two people; how long the record is kept is open. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
