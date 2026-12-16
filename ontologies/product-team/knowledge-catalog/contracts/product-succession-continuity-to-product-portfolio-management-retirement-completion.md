@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/product-succession-continuity-to-product-portfolio-management-retirement-completion
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/retirement-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:

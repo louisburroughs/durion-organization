@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/quarterly-tmlu-review-facilitation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/quarterly-tmlu-review-facilitation

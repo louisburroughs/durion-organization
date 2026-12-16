@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/vendor-performance-review-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/vendor-performance-review-guidance

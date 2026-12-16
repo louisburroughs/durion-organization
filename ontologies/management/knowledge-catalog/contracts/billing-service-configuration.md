@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/billing-service-configuration
-status: draft
-steward: TBD
-version: 0.2.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/billing-service-configuration

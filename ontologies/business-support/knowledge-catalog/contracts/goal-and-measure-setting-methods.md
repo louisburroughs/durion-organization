@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/goal-and-measure-setting-methods
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/goal-and-measure-setting-methods

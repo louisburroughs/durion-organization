@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/customer-off-boarding-automation-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/off-boarding-automation-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/customer-off-boarding-automation-tooling

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/product-portfolio-management-to-new-product-ontology-proposals-venture-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:

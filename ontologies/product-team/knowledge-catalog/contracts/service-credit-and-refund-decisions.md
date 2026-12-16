@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/service-credit-and-refund-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/service-credit-and-refund-decisions

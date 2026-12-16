@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/reference-architectures-patterns-to-product-engineering-reference-architectures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:

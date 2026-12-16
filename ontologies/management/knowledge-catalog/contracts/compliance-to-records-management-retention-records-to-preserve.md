@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/compliance-to-records-management-retention-records-to-preserve
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes: mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve
 contract_kind: cross-domain
 context_map_link:

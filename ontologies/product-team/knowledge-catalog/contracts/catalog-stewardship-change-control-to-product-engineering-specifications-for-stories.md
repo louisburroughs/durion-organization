@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/catalog-stewardship-change-control-to-product-engineering-specifications-for-stories
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:

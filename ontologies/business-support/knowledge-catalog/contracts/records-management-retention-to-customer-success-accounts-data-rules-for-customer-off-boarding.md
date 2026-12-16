@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:

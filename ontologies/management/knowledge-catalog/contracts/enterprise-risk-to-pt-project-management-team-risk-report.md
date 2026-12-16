@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
