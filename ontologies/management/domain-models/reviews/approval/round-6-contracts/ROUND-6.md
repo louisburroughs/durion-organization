@@ -49,3 +49,16 @@ The six Management agents agreed for Governance, with no objection. Human Resour
 3. Strategy & Governance: who passes on a team's budget line (Procurement Advisory's row 162). Financial Advisory reads Financial Advisory 7 as settling it: the team carries the line with its own request.
 
 The consistency reviewer checked the findings: all 9,727 rows' contract ids resolve, every steward role is in a graph, and no decision code a contradiction cites is missing from the record (52 contradiction rows cite a policy, a contract row or a conflict number in words, which the script did not read).
+
+## Step 3: The Board
+
+The Board confirmed the round on 16 December 2026 and chose the recommended option on all four points:
+
+- **Contracts:** all 949 accepted, covering their decided terms only; the 6,506 proposed terms are marked and stay proposals; the agents' other findings are applied with the consent rounds' changes.
+- **Stewards of the nine contracts whose Owner section names the other side:** the side the Owner section names is the providing side, and its role stewards the contract (Enterprise risk officer, Workplace technology administrator, Semantic registry curator, Mentor); the other side still consents to a change.
+- **The edge from outside-service contracting to purchase requirements definition:** left open in the contract, for its steward to settle as a graph change later.
+- **A team's budget line:** the team carries its own budget line with its request to Procurement Advisory; Financial Advisory passes nothing on (Financial Advisory 7).
+
+## Step 4: apply
+
+Each domain agent applies every findings row on the contracts it stewards, from its own review and the other side's, with the changes in [`apply/CHANGES.md`](apply/CHANGES.md); the worklists are in `apply/`, and changes to error vocabularies, graphs, context maps and glossaries are noted in `apply/notes/` and carried out after.
