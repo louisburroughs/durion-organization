@@ -22,6 +22,10 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-056)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-052)
   - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-051)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-078)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - bss:catalog/specification/data-catalog-maintenance
 ---
 
 # Data governance & stewardship to Shared semantic model registry, data catalog and stewardship: cross-domain contract
@@ -37,7 +41,7 @@ The two maps word the row identically. The `from`/`to` in the front matter follo
 
 ## Owner
 
-Ownership is split by what crosses (decided 7 December 2026, Data Management & Security 17; `tech:catalog/capability/registry-and-data-catalog-alignment`, guarantee 8):
+Ownership is split by what crosses (decided 7 December 2026, Data Management & Security 17; `tech:catalog/contract/registry-and-data-catalog-alignment`, guarantee 8):
 
 - **The data catalog** and each business data asset in it is owned by Data governance & stewardship (Business Support).
 - **The registry** and each registered model in it is owned by Shared semantic model registry (Technical Team); each model is governed by the team that built it.
@@ -50,14 +54,13 @@ This contract is written and kept by the Technical Team (decided 9 December 2026
 | --- | --- | --- | --- |
 | The registry entry for a model | A registered model with its governing team and scope of meaning, exposed as identifier, label, meaning, owning side, data asset reference and status (open-register-2 tech2-052; no storage format is set) | no | Once the model is registered |
 | The comparison and any listed difference | Where the registry entry and the data catalog entry agree and every difference, on the fields both share (identifier, label, meaning, owner, status). Event `tech:event/registry-and-data-catalog-alignment/alignment-difference-listed`, emitted by `tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries` | no | After each comparison (`registry-and-data-catalog-alignment`) |
-| The governing team's notice | That a registered model's data asset reference is retired or differs, sent to the model's governing team in its Domain modeling & context mapping, over the existing two-way "shared model registry" row, as an output of `tech:capability/registry-and-data-catalog-alignment` | no | When a difference or a retirement is found |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The data catalog entry | What a business data asset means and where it lives, exposed as asset id, label, meaning, location, owning subdomain, classification, personal-data marking and status; the comparison uses only the fields both sides share (identifier, label, meaning, owner, status). Classification and the personal-data marking stay in the data catalog entry itself (open-register-2 tech2-052; no storage format is set) | no (a marking of personal data names a kind of data, not a person) | For each comparison |
-| Data asset retired | That an asset the data catalog recorded has been retired. Event `bss:event/data-catalog-maintenance/data-asset-retired`, consumed by `tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries`; the emitting operation is Business Support's to name (open-register-2 tech2-051) | no | When an asset is retired; it triggers a comparison for the models registered for it (Knowledge Engineering 5) |
+| Data asset retired | That an asset the data catalog recorded has been retired. Event `bss:event/data-catalog-maintenance/data-asset-retired`, consumed by `tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries`; emitted by `bss:operation/data-catalog-maintenance/record-catalog-entry` (open-register-2 tech2-051) | no | When an asset is retired; it triggers a comparison for the models registered for it (Knowledge Engineering 5) |
 | The Data steward's approval of a catalog-side change | That a change on the catalog side that settles a disagreement between two records, or changes an asset's owner, classification or meaning, is approved; that is the whole of the Data steward's scope here | no | For a catalog-side change (`bss-078`, decided 9 December 2026; open-register-2 tech2-052) |
 
 ## Permitted interactions
@@ -75,8 +78,8 @@ The governing team's notice and the retirement notice land in Domain modeling & 
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Data asset retired | none | Proposed for the Technical glossary: a business data asset the data catalog no longer holds as current |
-| Governing team | none | Proposed in the shared-model contract notes |
+| *Proposed.* Data asset retired | none | Proposed for the Technical glossary: a business data asset the data catalog no longer holds as current |
+| Governing team | Technical | Technical glossary |
 
 ## Error behaviour
 
@@ -95,5 +98,5 @@ The governing team's notice and the retirement notice land in Domain modeling & 
 ## Open questions
 
 1. Needs agreement from `bss-data-management-security` on the Business Support side of the row.
-2. Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-052): the contracts set no storage format; each side exposes the fields listed under Exposed and Required, and the comparison uses the fields both share. The Data steward's scope is that of `bss-078` (Required, third row). Event ids are named on this side (open-register-2 tech2-051); the emitting and consuming operations on Business Support's side are its own to add.
+2. Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-052): the contracts set no storage format; each side exposes the fields listed under Exposed and Required, and the comparison uses the fields both share. The Data steward's scope is that of `bss-078` (Required, third row). Event ids are named on this side (open-register-2 tech2-051); Business Support's side emits it from `record-catalog-entry` and receives a listed difference in `approve-catalog-change`.
 3. How licence and decision records are held is not recorded (needs agreement from `bss-legal` and `tech-architecture-standards`).

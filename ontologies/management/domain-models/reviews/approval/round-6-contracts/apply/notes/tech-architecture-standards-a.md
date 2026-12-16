@@ -32,3 +32,7 @@ done: tech:catalog/contract/design-method-guidance, 14 marked proposed, 2 change
 done: tech:catalog/contract/design-system-maintenance, 12 marked proposed, 3 changes
 done: tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems, 9 marked proposed, 6 changes (Exposed row from tech-architecture-standards-a:248, which covers pt-product-development-b:198; Links from pt-product-development-b:199, which covers a:256)
 done: tech:catalog/contract/licence-clearance-record-keeping, 13 marked proposed (intro term already says *Proposed*), 4 changes
+done: tech:catalog/contract/observability-pattern-design, 12 marked proposed, 5 changes
+done: tech:catalog/contract/pattern-catalog-curation, 14 marked proposed, 2 changes
+
+Totals: 22 contracts, 269 terms marked proposed, 85 changes.

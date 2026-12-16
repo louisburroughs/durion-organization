@@ -6,7 +6,15 @@
 
 - `security-policy-risk-to-enterprise-risk-security-risk`: open (mgmt-risk-compliance-b:220). The Management context map draws the row "Business Support Team / Enterprise risk / Security risk; risk insight back / Two-way", while the contract says the row runs one way, matching mgmt3-051 and mgmt4-041 (insight goes back on the team-report row only). Either the Management map row drops "risk insight back" (context-map-cartographer) or this contract adds it; no text until decided. Contract left as written.
 
+## Other teams' contracts
+
+- `tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship` (tech-knowledge-engineering-b:127): the Exposed row "The governing team's notice" was removed here. The row asks that it be listed in the "shared model registry" contract instead; that contract is not on this worklist and was not edited. For `tech-knowledge-engineering`.
+- Same contract, Owner (tech-knowledge-engineering-b:126): settled by CHANGES.md B2, steward `tech:role/semantic-registry-curator`. The Owner sentence "written and kept by the Technical Team (tech-056)" was left as written; the steward field is the script's.
+
 ## Glossary
+
+- `tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship`, "Data asset retired": in no glossary (bss-data-management-security-b:256; tech-knowledge-engineering-b:129). Marked proposed; a Technical glossary row is needed if it is to be decided.
+- `security-operations-incident-response-to-sre-incident-handling`, "Incident": in no glossary (bss-data-management-security-b:139). Marked proposed.
 
 - `security-policy-risk-to-enterprise-risk-security-risk`, Shared meaning "Security risk": no Business Support glossary row defines "Security risk" (only "Security risk assessment", line 214, uses it). The term is marked proposed; a glossary row is needed if the term is to be decided (bss-data-management-security-b:154, :155).
 
@@ -44,3 +52,4 @@ done: bss:catalog/contract/security-testing, 21 marked proposed, 3 changes
 done: bss:catalog/contract/subscription-end-data-handling, 21 marked proposed, 1 change
 done: bss:catalog/contract/vendor-security-requirements, 12 marked proposed, 5 changes
 done: bss:catalog/contract/vulnerability-tracking, 10 marked proposed, 4 changes
+done: tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship, 1 marked proposed, 6 changes
