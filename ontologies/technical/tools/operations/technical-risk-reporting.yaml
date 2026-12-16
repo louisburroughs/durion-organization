@@ -220,5 +220,4 @@ open_questions:
   - "bss:journey/security-risk-assessment-cycle, stage 2: no operation serves Business Support, because no context-map row carries a technical risk report to Security policy & risk (contract open question 6)."
   - "No operation takes in the Management Team's decision on treatment: the context-map row is one-way (contract open question 7)."
   - "No operation brings a Product Team's decision records into the Technical Team; no context-map row carries them (contract open question 2)."
-  - "The Management side's register (mgmt:capability/enterprise-risk-register), written in the same run, may name the consumed event differently; the two sides' ids are to be aligned by the main session."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

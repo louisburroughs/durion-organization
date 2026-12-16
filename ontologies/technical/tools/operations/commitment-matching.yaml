@@ -110,7 +110,7 @@ operations:
       moment: before_effect
       what_is_approved: "Each proposed match: the member whose commitment it is agrees to it, and that agreement is the approval (Team Management 4); the approver role only records it."
     open: true
-    open_note: "Contract open question 4: what an AI agent may read of a TMLU."
+    open_note: "Contract open question 4: what an AI agent may read of a TMLU. How far the rule that no AI agent reads the content of a TMLU (C-04) reaches for this operation is open (approval round 7)."
 
   - id: "tech:operation/commitment-matching/approve-commitment-match"
     purpose: "Record a proposed match the member whose commitment it is has agreed to; the member's agreement is the approval, so the planned work is matched."

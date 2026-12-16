@@ -166,4 +166,4 @@ events:
 open_questions:
   - "The new account is consumed from New account handover's event (open register 2, confirmation 23): an account is monitored once it has been handed to Customer success & accounts. No event is emitted: account health would cross to Product succession & continuity, and evidence would come from Business analytics, on no context-map row."
   - "The Continuity steward and the Business analyst read account health on the journeys' evidence; the graph gives neither role an edge to this capability."
-  - "The personal-data flags assume account health may name a customer contact; not reviewed by Data Management & Security."
+  - "The personal-data flags assume account health may name a customer contact. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

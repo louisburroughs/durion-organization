@@ -220,8 +220,8 @@ operations:
       approver_role: "pt:role/team-purchasing-coordinator"
       moment: before_effect
       what_is_approved: "That the summary is recorded against the named team vendor."
-    open: true
-    open_note: "Added from FINAL-SET.md (pt-082, pt-088); the context-map row from Business Support is to be drawn, and the permission added when permissions are reassembled."
+    open: false
+    open_note: "Added from FINAL-SET.md (pt-082, pt-088)."
 
   - id: "pt:operation/team-vendor-management/dispose-vendor-records"
     purpose: "Dispose of vendor and purchase records whose retention period has passed and that no legal hold covers."
@@ -358,8 +358,8 @@ operations:
       approver: "The Team purchasing coordinator, for a renewal on unchanged terms within budget and limit; the Product Team by consensus, recorded by the Consensus facilitator, for a renegotiation or an exit (R-37)"
       moment: before_effect
       what_is_approved: "The renewal decision recorded against the named team vendor."
-    open: true
-    open_note: "Added by the third open register (pt3-030, once R-37 was answered, 10 December 2026); draft name. Retires pt.undecided.vendor-renewal-decision-route. A renewal on changed terms or outside budget recorded on the coordinator's decision alone raises pt.not-permitted.renewal-beyond-coordinator-authority (fourth open register, pt4-053). A renegotiated contract or signed amendment that changes price, term, scope or terms is measured against the limits again as a new contract (contract guarantee 11; fourth open register, pt4-054); a renewal on unchanged terms is not. The permission is added when permissions are reassembled."
+    open: false
+    open_note: "Added by the third open register (pt3-030, once R-37 was answered, 10 December 2026); draft name. Retires pt.undecided.vendor-renewal-decision-route. A renewal on changed terms or outside budget recorded on the coordinator's decision alone raises pt.not-permitted.renewal-beyond-coordinator-authority (fourth open register, pt4-053). A renegotiated contract or signed amendment that changes price, term, scope or terms is measured against the limits again as a new contract (contract guarantee 11; fourth open register, pt4-054); a renewal on unchanged terms is not."
 
 events:
   - id: "bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance"
@@ -380,4 +380,5 @@ events:
 open_questions:
   - "The events consumed are the vendor performance review guidance (D-05, 10 December 2026) and the renewal side of renewal and exit advice (pt3-030): this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
   - "Performance review is recorded by record-vendor-review (D-05); the renewal decision by record-vendor-renewal-decision (pt3-030, R-37: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit by the team's consensus)."
-  - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person; Data Management & Security has not reviewed them."
+  - "The summary of a vendor incident's outcome reaches record-vendor-incident-summary on no context-map row yet: the row from Business Support is to be drawn (pt-082)."
+  - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

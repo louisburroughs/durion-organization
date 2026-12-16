@@ -167,8 +167,8 @@ operations:
         - "pt:role/team-governance-liaison"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 5: no cross-domain contract carries the exception row; how the request is handed over is not written."
+    open: false
+    open_note: "The request travels on mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions, Required row 'The request for an exception'."
 
   - id: "pt:operation/architecture-and-framework-selection/request-standard-change"
     purpose: "Pass a team's request for a new standard, a revision or a retirement, with the need and the team's reasons, to the Technical Team's Technical standards intake."
@@ -324,6 +324,5 @@ events:
     operation: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the row 'Requests for an exception to an approved standard; the decision back'; its meaning is Standards', so it is the Management Team's to write."
   - "The hand-over of a chosen hosting or provider to Purchasing & outside services has no context-map row yet (Product Development 16)."
   - "request-standard-change sends on the two-way row Product engineering | Technical standards (tech3-032); it emits no event (fourth open register, pt4-070). No cross-domain contract for that row is written here."

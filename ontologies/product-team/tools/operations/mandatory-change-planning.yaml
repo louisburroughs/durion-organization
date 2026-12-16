@@ -27,7 +27,7 @@ operations:
     purpose: "Draft a plan that fits a declared mandatory change against the team's other commitments, toward its fixed date."
     kind: command
     when_to_use: >-
-      Use it when Shared services management has published a change declared mandatory with its fixed date.
+      Use it when a change declared mandatory has been published from Shared services management with its fixed date.
       An AI agent may fit the change against the work already planned and members' commitments; the draft
       shows any other planned work the change would displace.
     when_not_to_use: >-

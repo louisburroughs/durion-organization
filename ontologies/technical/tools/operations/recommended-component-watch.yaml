@@ -48,7 +48,7 @@ operations:
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: conditional
-        note: "From Supplier risk and exit planning (steward survey, Architecture & Standards 13); no context-map row yet."
+        note: "From Supplier risk and exit planning (steward survey, Architecture & Standards 13), on the context-map row 'Supplier-risk findings for the watch'; no cross-domain contract is written yet."
       - fact: "The limits of unattended watching"
         from: "open"
         personal_data: false
@@ -129,7 +129,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the recommendation put up for review is the one the change affects; never the change to the recommendation itself."
     open: true
-    open_note: "Contract open question 4: licence advice and supplier-risk findings on no context-map row. Who approves a changed recommendation is decided (Build-or-buy evaluation; Architecture & Standards 13)."
+    open_note: "Contract open question 4: advisories and licence advice on no context-map row; supplier-risk findings come on the row 'Supplier-risk findings for the watch', with no cross-domain contract yet. Who approves a changed recommendation is decided (Build-or-buy evaluation; Architecture & Standards 13)."
 
   - id: "tech:operation/recommended-component-watch/hand-over-recommendation-change"
     purpose: "Pass an approved confirmation, change or withdrawal of a recommendation to the register, so adopters can be warned."
@@ -212,6 +212,6 @@ operations:
 
 open_questions:
   - "No operation approves a changed recommendation: Build-or-buy evaluation approves it (steward survey, Architecture & Standards 13), so the secondary mode AI-led and human-approved has no operation here."
-  - "No event takes supplier-risk findings from Procurement or advisories and licence advice from Business Support: no context-map row (contract open question 4)."
+  - "No event takes supplier-risk findings from Procurement (they come on the row 'Supplier-risk findings for the watch'; no cross-domain contract is written yet) or advisories and licence advice from Business Support (no context-map row; contract open question 4)."
   - "The secondary mode deterministic has no operation of its own: which part of the watch is plain code is not recorded."
   - "Other journeys use this capability; those uses are outside this design."

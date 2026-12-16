@@ -37,7 +37,7 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: always
-        note: "Decided (Architecture & Standards 4; AI & Agent Engineering 5). No context-map row carries it yet."
+        note: "Decided (Architecture & Standards 4; AI & Agent Engineering 5). It crosses on the context-map row \"finished AI agent requirements draft, for submission\"."
       - fact: "Security and privacy policies built into the draft"
         from: "tech:subdomain/technical-standards"
         personal_data: false
@@ -203,8 +203,8 @@ events:
     operation: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
 
 open_questions:
-  - "The draft now comes from Agent requirements drafting (steward survey, Architecture & Standards 4); no context-map row or event carries it into Technical standards yet."
+  - "The draft now comes from Agent requirements drafting (steward survey, Architecture & Standards 4); it crosses on the context-map row \"finished AI agent requirements draft, for submission\"; no event carries it."
   - "Whether Domain agent methods feeds this capability directly is not recorded (contract open question 2)."
-  - "The Management side decides in Standards' one approval capability (Architecture & Standards 4); which node that is (mgmt:capability/ai-agent-standards-approval or mgmt:capability/technical-standards-approval) is for mgmt-shared-operations, and the event ids are to be aligned by the main session."
+  - "Settled (Shared Operations 1): the two approval capabilities prepare the review; the decision is made in Technical standards approval by Management Team consensus with the CTO's agreement. The Management side consumes this file's event id."
   - "Other journeys use this capability; those uses are outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

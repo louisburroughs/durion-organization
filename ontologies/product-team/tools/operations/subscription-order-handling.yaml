@@ -162,7 +162,7 @@ operations:
     purpose: "End a customer's subscription when the customer is off-boarded or the product is retired."
     kind: command
     when_to_use: >-
-      Use it when Customer success & accounts carries out an off-boarding, or a retirement ends the product's subscriptions.
+      Use it when a customer is off-boarded in Customer success & accounts, or a retirement ends the product's subscriptions.
     when_not_to_use: >-
       It does not close the customer's environment or return or delete its data: those sit elsewhere in the off-boarding.
       It does not stop service for non-payment, and it does not end a stopped subscription; central billing does both.
@@ -244,6 +244,6 @@ events:
 open_questions:
   - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the activation operation."
   - "That activation failed goes to Customer success & accounts in another domain of the team; no context-map row carries it, so no event is defined."
-  - "The personal-data flags assume a customer can be a person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume a customer can be a person. No decision settles this flag; the round 7 review left it a proposal."
   - "Settled (fifth open register pt5-063, X14 side A, 11 December 2026): record-subscription-end learns that central billing ended a stopped subscription from the off-boarding, which carries billing's end date on the widened row 112; central billing's output 'The end of a long-stopped subscription' goes to Customer success & accounts, not here. Proposal (pt-go-to-market, pt-customer-experience): that output's event id `mgmt:event/non-payment-service-stop/subscription-ended`; whether that id is used is the Management Team's to define."
   - "The legal question behind the 'needs evidence' flag on P-34, P-35 and P-36 is stated in contract open question 8 (fifth open register pt5-090, E-05 A), for the research librarian; US and Canada federal only."

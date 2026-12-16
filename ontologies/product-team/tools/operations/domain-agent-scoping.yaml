@@ -40,7 +40,7 @@ operations:
         from: "tech:subdomain/domain-agent-methods"
         personal_data: false
         required: conditional
-        note: "When the team adopts them; the row lands in Knowledge acquisition & practitioner research (contract open question 2)."
+        note: "When the team adopts them; the row lands in Knowledge acquisition & practitioner research (contract open question 1)."
       - fact: "The existing agents, for an existing product"
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
@@ -75,7 +75,7 @@ operations:
       moment: before_effect
       what_is_approved: "The agent's scope and contract, with its escalation limits, through approve-agent-contract."
     open: true
-    open_note: "Decided 7 December 2026: the approved AI agent standards cover the production agent and drafting agents follow guide 7 (Product Ontology 9); an AI-run research session always has a person present (Product Ontology 6). Still open: whether a drafting agent may conduct practitioner interviews at all (contract open question 3)."
+    open_note: "Decided 7 December 2026: the approved AI agent standards cover the production agent and drafting agents follow guide 7 (Product Ontology 9); an AI-run research session always has a person present (Product Ontology 6). Still open: whether a drafting agent may conduct practitioner interviews at all (contract open question 2)."
 
   - id: "pt:operation/domain-agent-scoping/approve-agent-contract"
     purpose: "Approve one domain agent's scope and contract, with its escalation limits, so the agent may be set to work under it."
@@ -186,5 +186,5 @@ events: []
 
 open_questions:
   - "No event: agents' drafts go to Catalog stewardship & change control inside the Product Ontology domain; no row carries domain agent methods or agent tooling to Domain modeling & context mapping."
-  - "Whether the approved AI agent standards apply to these agents is open (contract open question 1); if they do, a check against them would be needed before approve-agent-contract."
+  - "Decided 7 December 2026 (Product Ontology 9; contract guarantee 6): the approved AI agent standards cover the production agent only; drafting agents follow guide 7, so no check against the standards comes before approve-agent-contract."
   - "The Agent methods engineer (Technical Team) reads across a team boundary; no row carries the agents' contracts to Domain agent methods."

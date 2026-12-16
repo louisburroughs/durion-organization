@@ -55,7 +55,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No capability covers it (contract open question 1)."
+        note: "The binding legal standard is open (contract open question 1); the check is made at approval, against Accessibility design and the Technical Team's accessibility practice guidance (steward survey, Customer Experience 11; Go-to-Market 11)."
     outputs:
       - fact: "The draft content, awaiting the accountable role's check"
         to: "pt:role/education-content-author"
@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft guide or piece of help content, before it is published."
     open: true
-    open_note: "Contract open questions 2, 3, 5 and 7: the launch request, the release notice, publishing catalog content, personal data in content. Content Help content currency found lagging is rewritten here, approved in step with the catalog and published at release (steward survey, Product Ontology 14)."
+    open_note: "Contract open questions 3, 5 and 7: the release notice, publishing catalog content, personal data in content. The launch request is settled (contract open question 2): it arrives on the row from Marketing. Content Help content currency found lagging is rewritten here, approved in step with the catalog and published at release (steward survey, Product Ontology 14)."
 
   - id: "pt:operation/user-guide-and-help-content-authoring/approve-content"
     purpose: "Approve a drafted guide or piece of help content after checking it, so that it can be published; or decline it."
@@ -158,7 +158,7 @@ operations:
       roles:
         - "pt:role/education-content-author"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 
@@ -238,7 +238,7 @@ events:
 
 open_questions:
   - "The published language is consumed from Approved knowledge publishing's event on the approved-knowledge contract (open register 2, confirmation 23)."
-  - "No operation delivers content to customers: no context-map row or channel is recorded (contract open question 4)."
-  - "No operation checks accessibility: no capability covers it (contract open question 1)."
-  - "The personal-data flags assume content names and shows no person and no customer data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 7)."
+  - "The channel is settled (steward survey, Shared Operations other 19): one source, to the help centre and as in-product help. No context-map row runs from Customer onboarding & education to customers (contract open question 4)."
+  - "Accessibility is checked at approval (approve-content), against Accessibility design and the Technical Team's accessibility practice guidance (steward survey, Customer Experience 11; Go-to-Market 11); the binding legal standard is open (contract open question 1)."
+  - "The personal-data flags assume content names and shows no person and no customer data. No decision settles this flag; the round 7 review left it a proposal (contract open question 7)."
   - "The Product marketer calls the readiness check on the strength of journey stages, not a graph edge to this capability."

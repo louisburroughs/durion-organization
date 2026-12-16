@@ -56,7 +56,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "Only when product material is to be placed in the sandbox. Sent by pt:operation/sandbox-environment-provisioning/hand-over-product-material (Proposal): code, configuration and schema only, with the statement that personal data is masked, the method and its version, the date, the confirming role and the masking record id (fifth open register, pt5-059, bss5-041, 11 December 2026, draft). tech.declined.data-not-allowed-in-sandbox stays. The context-map row is not drawn yet."
+        note: "Only when product material is to be placed in the sandbox. Sent by pt:operation/sandbox-environment-provisioning/hand-over-product-material (Proposal): code, configuration and schema only, with the statement that personal data is masked, the method and its version, the date, the confirming role and the masking record id (fifth open register, pt5-059, bss5-041, 11 December 2026, draft). tech.declined.data-not-allowed-in-sandbox stays. On the context-map row 'Masked product material for a sandbox, with its masking statement' (Technical context map, Product Team)."
     outputs:
       - fact: "The ready sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -135,7 +135,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Settled (Talent Development other 14): the person joins an existing sandbox and the access is granted in Identity & access management. Still open: no context-map row carries the lab-access request to Identity & access management and the grant back, or the hand-over to Onboarding & capability assessment (contract open questions 2 and 6). The two error codes the decision needs are tech.declined.person-sandbox-access-not-granted-here and tech.not-ready.lab-access-not-granted (open register 2, tech2-034, Proposals; to be added to errors.md by the Technical steward)."
+    open_note: "Settled (Talent Development other 14): the person joins an existing sandbox and the access is granted in Identity & access management. Still open: no context-map row carries the lab-access request to Identity & access management and the grant back, or the hand-over to Onboarding & capability assessment (contract open questions 2 and 6). The two error codes the decision needs are tech.declined.person-sandbox-access-not-granted-here and tech.not-ready.lab-access-not-granted (open register 2, tech2-034)."
 
   - id: "tech:operation/sandbox-provisioning/check-sandbox-ready"
     purpose: "Tell whether a sandbox, or a lab environment for a person being onboarded, is ready, or what its set-up is waiting for."
@@ -184,4 +184,4 @@ open_questions:
   - "No operation records or changes a sandbox definition: the graph says a role owns the definitions, and no source says whether keeping them is part of this capability (contract open question 5)."
   - "No operation states the need for a sandbox as a command: the journey map records that no capability covers requesting a sandbox, so the need is an input fact (contract open question 1)."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether provisioning runs on a stated need with nobody calling it is not expressible here (contract open question 7)."
-  - "Which data may enter a sandbox is set by Business Support's security and privacy policies and is not stated; no review of the personal-data flags by Data Management & Security has been done."
+  - "Which data may enter a sandbox is decided (P-78, K-21, P-21, C-05; contract guarantee 6). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

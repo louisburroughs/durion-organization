@@ -143,6 +143,7 @@ operations:
       - "tech.not-ready.skills-framework-revision-not-drafted"
       - "tech.declined.skills-framework-revision-not-accepted"
       - "tech.undecided.skills-framework-agreement-not-defined"
+      - "tech.not-ready.skills-framework-does-not-fit-competencies"
     permission: "tech:permission/technical-skills-framework/approve-framework-revision"
     callers:
       roles:

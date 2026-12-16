@@ -113,4 +113,4 @@ operations:
 
 open_questions:
   - "No event is defined: the insights stay inside Go-to-Market, which shares one model."
-  - "The personal-data flags assume insights are about campaigns and audiences, not a named person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume insights are about campaigns and audiences, not a named person. No decision settles this flag; the round 7 review left it a proposal."

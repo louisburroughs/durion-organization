@@ -61,8 +61,8 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the release is made available to the Product Teams; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
-    open: true
-    open_note: "Whether a team must adopt the tooling is open (cross-domain contract open question 2)."
+    open: false
+    open_note: "Adopting the tooling is optional; only a Management-approved standard binds (cross-domain contract open question 2, closed by decisions Product Development 3 and 8)."
 
   - id: "tech:operation/dependency-watch-tooling/check-shipped-components"
     purpose: "Match the components and versions a product's shipped component inventory lists against advisory, licence and support data, by rule."

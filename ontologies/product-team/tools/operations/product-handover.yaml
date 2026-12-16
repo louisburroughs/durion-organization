@@ -54,7 +54,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "When a product is sold or spun off to a buyer outside Durion (third open register pt3-039); they limit what passes. Personal data passes only as those contracts and Business Support's privacy policy allow, and only once a privacy check is on record (guarantee 12, bss4-032). Carried on the row Product portfolio management to Product succession & continuity drawn by the fourth open register (pt4-066), by a cross-domain contract the Management Team writes; no event id yet."
+        note: "When a product is sold or spun off to a buyer outside Durion (third open register pt3-039); they limit what passes. Personal data passes only as those contracts and Business Support's privacy policy allow, and only once a privacy check is on record (guarantee 12, bss4-032). Carried on the row Product portfolio management to Product succession & continuity drawn by the fourth open register (pt4-066), by `mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms`; no event id yet."
       - fact: "That the team is being rebuilt, and the formed members who have joined"
         from: "pt:subdomain/membership-hiring"
         personal_data: true
@@ -89,7 +89,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: conditional
-        note: "When a product is transferred (Product Evolution 14 and 15). No context-map row carries it yet."
+        note: "When a product is transferred (Product Evolution 14 and 15); the context-map row is drawn, and no contract between domains is written for it yet."
     outputs:
       - fact: "The handover material"
         to: "pt:role/continuity-steward"
@@ -109,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 7: whether a rebuild is a case of this capability; no agreed message carries the decision, the formed members or the version history; whether contracts, vendor arrangements, budget and profit participation pass; what personal data may pass. Who speaks for a team with few or no members is settled (Product Evolution 11)."
+    open_note: "Contract open questions 1, 2, 5 and 7: whether a rebuild is a case of this capability; no agreed message carries the decision or the formed members, and the version history has a context-map row but no contract between domains; whether contracts, vendor arrangements, budget and profit participation pass; what personal data may pass. Who speaks for a team with few or no members is settled (Product Evolution 11)."
 
   - id: "pt:operation/product-handover/hand-over-product"
     purpose: "Pass the product's ontology, knowledge and running procedures to the receivers."
@@ -140,7 +140,7 @@ operations:
     outputs:
       - fact: "The product handed over"
         to: "open"
-        personal_data: false
+        personal_data: true
     preconditions: [1, 2]
     guarantees: [1, 2, 4, 5, 6, 7, 8, 9, 11, 12]
     errors:
@@ -159,7 +159,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no context-map row carries the handover, so the receiving subdomain is open. Settled: a sale or spin-off to a buyer uses this operation, limited by the transaction contracts and the IP assignment (pt3-039); the remaining members, or the Product portfolio management role that holds the rebuild, speak for the team (Product Evolution 11); access is granted and revoked by Identity & access management, not here (Product Evolution 15)."
+    open_note: "Contract open question 2: no context-map row carries the handover, so the receiving subdomain is open. Settled: a sale or spin-off to a buyer uses this operation, limited by the transaction contracts and the IP assignment (pt3-039); the remaining members, or the Product portfolio management role that holds the rebuild, speak for the team (Product Evolution 11); access is granted and revoked in Identity & access management, not here (Product Evolution 15)."
 
   - id: "pt:operation/product-handover/record-receivers-ready"
     purpose: "Record a person's confirmation that the receivers are ready, which confirms the handover."
@@ -212,7 +212,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: no context-map row carries the confirmation to Product portfolio management. The Portfolio steward confirms readiness (R-36, The Board's choice); the Continuity steward is no longer a caller. Collision to confirm: pt-059 said Product portfolio management only records the completed transfer. After confirmation the on-call and access overlap runs one full rotation, at most 30 days (P-54, guarantee 7)."
+    open_note: "Contract open question 2: no context-map row carries the confirmation to Product portfolio management. The Portfolio steward confirms readiness (R-36, The Board's choice); the Continuity steward is no longer a caller. After confirmation the on-call and access overlap runs one full rotation, at most 30 days (P-54, guarantee 7)."
 
   - id: "pt:operation/product-handover/record-hand-back-from-cover"
     purpose: "Record that what changed while the product was in cover has been handed back to the team the product returns to."
@@ -315,4 +315,4 @@ open_questions:
   - "No command carries an approval block: the mode is AI-assisted. The person's confirmation of readiness is its own operation (record-receivers-ready), which no AI agent may call."
   - "The hand-back from cover is recorded by record-hand-back-from-cover (third open register pt3-039); the cover's Continuity steward hands back (R-13) the list P-38 sets. The return event is consumed by propose-product-handover-material; record-hand-back-from-cover reads the same return as an input."
   - "The edge product-handover requires on-call-and-operating-procedures holds for a transfer's handover (precondition 3, Product Evolution 14; open register 2, Q-049); it is not widened to the cover handover."
-  - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) have flags not yet reviewed by Data Management & Security."
+  - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) are flagged, and so is the product handed over (contract guarantee 12; what personal data may pass is open, contract open question 7). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

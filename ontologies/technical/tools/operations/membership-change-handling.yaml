@@ -242,4 +242,4 @@ open_questions:
   - "No operation withdraws a resignation or records an arrival in the team: the handling is open (contract open questions 5 and 7)."
   - "The graph's secondary mode is deterministic ('the hand-off to Employment & separation and membership updates can follow rules'); no such rule is recorded, so no command is designed to run without a person."
   - "Where the team's membership is recorded is open (contract open question 6); record-membership-change supposes such a record."
-  - "Resignations and membership are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Resignations and membership are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

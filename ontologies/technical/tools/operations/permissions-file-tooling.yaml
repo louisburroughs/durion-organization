@@ -198,7 +198,7 @@ events:
     operation: "tech:operation/permissions-file-tooling/publish-permissions-file-tooling"
 
 open_questions:
-  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
+  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract lists this tooling in its Exposed table (third open register, tech3-011) and names no event for it. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
   - "No operation checks the permission mapping against Business Support's security policy; no capability does (contract open question 5)."
   - "Access capabilities and a generated lexicon (guide 8, Proposed) are not designed here; no capability covers them (contract open question 5)."
   - "Other journeys use this capability (agent tool exposure, agent and service identity, generator release, catalog refresh set-up); only their shared needs are designed here."

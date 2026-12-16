@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Context-map row 'Code of conduct and conflict-of-interest rule'. Content not in a catalog (contract open question 1); no cross-domain contract carries it (open question 2)."
+        note: "Context-map row 'Code of conduct and conflict-of-interest rule'. Content not in a catalog (contract open question 1); carried on mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule."
     outputs:
       - fact: "The code and the rule the team applies"
         to: "tech:role/consensus-facilitator"
@@ -169,8 +169,8 @@ operations:
         - "tech:role/consensus-facilitator"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who beyond the Consensus facilitator may see the declarations is not recorded (contract open question 4)."
+    open: false
+    open_note: ""
 
 events:
   - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-technical-team"
@@ -193,3 +193,4 @@ open_questions:
   - "No operation passes a conduct complaint to Employment & separation: no context-map row carries it and who decides that a concern has become a complaint is not recorded (contract open question 3; code tech.undecided.conduct-complaint-hand-over-not-defined is in the contract only)."
   - "No operation withdraws or corrects a declaration, or handles an interest that comes to light after the decision: not recorded (contract open question 5)."
   - "Every operation is closed to AI agents because the mode is human-only; whether an agent may remind members of the rule is not recorded (entry, open question 10)."
+  - "Who beyond the Consensus facilitator may see the declarations is not recorded (contract open question 4). Moved here from list-declared-interests in approval round 7: the point is not that operation's own."

@@ -120,7 +120,7 @@ operations:
     when_to_use: >-
       Use it whenever a customer disputes a stop for non-payment or the charge behind it.
     when_not_to_use: >-
-      It decides nothing about the dispute; Revenue collection & billing operations decides it (steward survey, Finance & Investor Relations 6).
+      It decides nothing about the dispute; that is decided in Revenue collection & billing operations (steward survey, Finance & Investor Relations 6).
     inputs:
       - fact: "The customer's enquiry"
         from: "external party: customers"
@@ -198,5 +198,5 @@ events:
 
 open_questions:
   - "The stopped-service status is consumed from the Management Team's two events on its cross-domain contract (open register 2, confirmation 23). No event is written for the notice to Customer success & accounts: it stays inside the Customer Experience domain."
-  - "The personal-data flags assume the status and notice may name a customer who is a person; Account health monitoring marks the same status as not personal data. Not reviewed by Data Management & Security."
+  - "The personal-data flags assume the status and notice may name a customer who is a person; Account health monitoring marks the same status as not personal data. No decision settles this flag; the round 7 review left it a proposal."
   - "The Support specialist as reviewer of AI answers is proposed; the graph's mode reason names no reviewer."

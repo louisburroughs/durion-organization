@@ -319,4 +319,4 @@ open_questions:
   - "A change to an entry (amendment, renewal, ending) goes through the same propose and approve pair; whether an ended contract needs its own operation waits for a state model."
   - "The secondary mode (deterministic) would fit entries taken straight from a standard form; no rule says when an entry needs no confirmation, so every entry is approved."
   - "The reading by Customer success & accounts rests on the graph alone; no cross-domain contract or event is written for it."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

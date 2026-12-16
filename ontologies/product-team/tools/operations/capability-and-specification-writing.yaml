@@ -37,7 +37,7 @@ operations:
         from: "pt:role/product-engineer"
         personal_data: false
         required: always
-        note: "From Product engineering on the two-way row Catalog stewardship & change control and Product engineering, stories back as evidence (decided 10 December 2026, pt3-043.12; contract open question 1). No cross-domain contract or event yet."
+        note: "From Product engineering on the two-way row Catalog stewardship & change control and Product engineering, stories back as evidence (decided 10 December 2026, pt3-043.12). No cross-domain contract or event yet."
       - fact: "Candidate capabilities"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
@@ -71,8 +71,8 @@ operations:
       approver_role: "pt:role/contract-and-tool-curator"
       moment: before_effect
       what_is_approved: "That the capability and its traceability record stand as a draft for approval as meaning."
-    open: true
-    open_note: "Decided 10 December 2026 (pt3-043.12): stories arrive on the two-way row Catalog stewardship & change control and Product engineering. Still open: no cross-domain contract or event id for that row."
+    open: false
+    open_note: "Decided 10 December 2026 (pt3-043.12): stories arrive on the two-way row Catalog stewardship & change control and Product engineering."
 
   - id: "pt:operation/capability-and-specification-writing/propose-specification"
     purpose: "Draft a capability's specification: acceptance criteria in Gherkin, each scenario a business outcome, with the rules it depends on named."
@@ -117,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "The specification's acceptance criteria, through approve-acceptance-criteria."
     open: true
-    open_note: "What a specification records for an existing story whose behaviour is undecided is open (contract open question 5)."
+    open_note: "What a specification records for an existing story whose behaviour is undecided is open (contract open question 4)."
 
   - id: "pt:operation/capability-and-specification-writing/approve-acceptance-criteria"
     purpose: "Approve a specification's acceptance criteria, so it is prepared for Catalog stewardship & change control to approve as meaning."
@@ -154,7 +154,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the acceptance criteria stand and the specification goes forward for approval as meaning."
     open: true
-    open_note: "Whether this approval and the Catalog steward's preparation are one check or two, and who approves meaning, are open (contract open questions 3 and 4)."
+    open_note: "Whether this approval and the Catalog steward's preparation are one check or two, and who approves meaning, are open (contract open questions 2 and 3)."
 
   - id: "pt:operation/capability-and-specification-writing/decline-acceptance-criteria"
     purpose: "Decline a specification's acceptance criteria; it stays a draft."

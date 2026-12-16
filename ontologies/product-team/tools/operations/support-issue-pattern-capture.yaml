@@ -186,9 +186,9 @@ operations:
       moment: after_effect
       what_is_approved: "That the suspected catalog error sent was de-identified and cited an approved entry."
     open: true
-    open_note: "Proposal (open register 5, pt5-055, option B). The settled name is report-suspected-catalog-error; the verb issue is used because the tool check accepts no verb report. No cross-domain contract or event is written for row 134."
+    open_note: "Settled (open register 5, pt5-055, option B; contract guarantee 6). The settled name is report-suspected-catalog-error; the verb issue is used because the tool check accepts no verb report. No cross-domain contract or event is written for row 134."
 
 open_questions:
   - "The mode's rule puts a review after the effect on recording; the graph's mode reason names no reviewing role, so the Customer insight steward is a Proposed reviewer."
   - "The Catalog steward and Domain modeler read unanswered questions on the journey's evidence (stage 5) and the Product Ontology 11 row; the graph gives those roles no edge to this capability."
-  - "The personal-data flags are set to true because recorded resolutions may name a customer contact; not reviewed by Data Management & Security."
+  - "The personal-data flags are set to true because recorded resolutions may name a customer contact. No decision settles this flag; the round 7 review left it a proposal."

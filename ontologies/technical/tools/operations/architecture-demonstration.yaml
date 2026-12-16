@@ -117,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built demonstration may be shown to teams."
     open: true
-    open_note: "Contract open questions 3 and 5: no row carries the sandbox in; which data may enter the sandbox."
+    open_note: "Contract open question 3: no row carries the sandbox in. Which data may enter the sandbox is settled (K-21; P-21)."
 
   - id: "tech:operation/architecture-demonstration/approve-demonstration"
     purpose: "Confirm that a built demonstration honestly shows the value it was set to show, so it may be shown to teams."
@@ -233,6 +233,6 @@ operations:
 
 open_questions:
   - "No event is emitted: no cross-domain contract carries a demonstration out of Reference architectures & patterns (contract open question 3)."
-  - "Whether an item that is not an architecture is demonstrated here is undecided; record-demonstration-aim stops on it (contract open question 1)."
+  - "Decided (Experimentation & Innovation 6): only architectures are demonstrated here; record-demonstration-aim refuses a tool or method with tech.declined.tool-or-method-demonstrated-in-adoption-support (contract open question 1)."
   - "The secondary mode, AI-assisted, has no operation of its own."
   - "Other journeys use this capability; those uses are outside this design."

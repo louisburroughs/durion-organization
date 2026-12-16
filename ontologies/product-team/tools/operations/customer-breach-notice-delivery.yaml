@@ -122,5 +122,5 @@ operations:
 events: []
 
 open_questions:
-  - "The personal-data flags are set to true because customer contacts are named; not reviewed by Data Management & Security."
-  - "No event is declared: the row from Privacy & data protection has no cross-domain contract yet, and the way back (notice delivered, a failed delivery) has no context-map row yet (listed in the open-register-2 notes)."
+  - "The personal-data flags are set to true because customer contacts are named. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
+  - "No event is declared: the two-way row between Privacy & data protection and Customer success & accounts is drawn in both teams' context maps (open register 2, pt2-019), but it has no cross-domain contract yet."

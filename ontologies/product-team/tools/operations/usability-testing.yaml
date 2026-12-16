@@ -155,7 +155,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal name). P-42 is draft and needs evidence (pt5-083). Open: the personal-data flag review by Data Management & Security."
+    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal name). P-42 is draft and needs evidence (pt5-083). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
 
   - id: "pt:operation/usability-testing/dispose-research-material"
     # Name agreed in round 3 (fifth open register, pt5-061, X17).
@@ -241,5 +241,5 @@ events: []
 
 open_questions:
   - "No operation recruits participants or records their first agreement. Session material is disposed of by dispose-research-material (pt5-061) to the schedule entry \"Research records\" (pt5-064); a new use needs record-new-use-consent (pt5-058)."
-  - "The personal-data flags assume findings identify no participant; a proposal not reviewed by Data Management & Security."
+  - "The personal-data flags assume findings identify no participant. No decision settles this flag; the round 7 review left it a proposal."
   - "No event is written: no cross-domain contract carries findings or needs between Product design & UX and Customer feedback & discovery."

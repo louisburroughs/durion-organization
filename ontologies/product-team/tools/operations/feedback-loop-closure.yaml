@@ -196,4 +196,4 @@ events: []
 
 open_questions:
   - "No event is written: the roadmap outcome's row into Customer feedback & discovery is drawn but has no cross-domain contract yet (Product roadmap & improvement owns it), and the reply goes to customers, an external party, or to the Customer success partner in the same domain."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -31,7 +31,7 @@ operations:
       The draft binds no member until it is approved.
     when_not_to_use: >-
       Never use it to allocate a responsibility, to make or change a decision, or to plan work that carries out
-      direction from the CEO or the CTO (on people and hiring, finance or sales) before the team has reached consensus.
+      direction from the CEO or the CTO (on people and hiring other than opening a vacancy, finance or sales) before the team has reached consensus.
       A CEO's answer on strategy and product direction, or a CTO's on technical matters, is planned as it stands.
       Do not use it while the record does not show which subject an executive's outcome falls under (the classification is settled: open register mgmt-085).
     inputs:
@@ -44,7 +44,7 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "In mgmt:journey/mgmt-own-deadlock. Depends on the matter: on strategy and product direction or technical matters the CEO's or the CTO's answer settles it (guarantee 3); on people and hiring, finance and sales it is direction (guarantee 4)."
+        note: "In mgmt:journey/mgmt-own-deadlock. Depends on the matter: on strategy and product direction or technical matters the CEO's or the CTO's answer settles it (guarantee 3); on people and hiring (other than opening a vacancy), finance and sales it is direction (guarantee 4)."
       - fact: "That a member's responsibilities need cover for a time, with no complaint content"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true

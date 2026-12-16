@@ -52,7 +52,7 @@ operations:
         note: "When the team asks for it."
       - fact: "Advice on the financial effect"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
-        personal_data: false
+        personal_data: true
         required: conditional
         note: "When the team asks for it."
       - fact: "The team pricing limit"
@@ -175,7 +175,7 @@ operations:
       - fact: "An above-limit credit or refund, for decision"
         to: "mgmt:subdomain/governance"
         personal_data: true
-        note: "Received by mgmt:operation/above-limit-price-decision/propose-price-review. Governance answers with mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed by approve-credit-or-refund-decision."
+        note: "Received by mgmt:operation/above-limit-price-decision/propose-price-review. The answer comes back from Governance as mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed by approve-credit-or-refund-decision."
     preconditions: [1, 2]
     guarantees: [8]
     errors:
@@ -311,11 +311,11 @@ events:
     operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
 
 open_questions:
-  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
+  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data, and the input above is marked the same way (approval round 7, reading A8). No decision settles this flag; the round 7 review left it a proposal."
   - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees; P-64: the 12-month total for the customer, contractual credits excluded), a draft meaning of one month's fees (open register 4, P-17) and a draft rule for the dollar cap (open register 4, P-03; the Management Team sets it, K-18). Until they are published in the service catalog, and the cap has a dollar amount, no operation can check a credit or refund against them (contract open question 1). pt.undecided.credit-or-refund-against-pricing-limit retires then (open register 4, pt4-056)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
-  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; Governance answers with one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open register 4 (pt4-023, mgmt4-011): the cross-domain contract is written and both events are entered above; Governance must still add the matching consumes and emits entries in above-limit-price-decision.yaml."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; the answer comes back from Governance as one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open register 4 (pt4-023, mgmt4-011): the cross-domain contract is written and both events are entered above; Governance's tool design carries the matching consumes and emits entries."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

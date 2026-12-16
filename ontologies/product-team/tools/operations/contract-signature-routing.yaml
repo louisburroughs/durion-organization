@@ -54,7 +54,7 @@ operations:
       - fact: "The team's own approval, for the one check"
         to: "bss:subdomain/contract-support"
         personal_data: false
-        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). Carried by the draft cross-domain contract pt:catalog/contract/sales-customer-contracts-to-contract-support-customer-contract-approval on the row 'contract drafts for deals' (fifth open register pt5-025); no event is defined."
+        note: "Passed with the contract as the input Signature routing checks for a customer contract (C-01; bss:catalog/contract/signature-routing guarantee 15). Carried by the cross-domain contract pt:catalog/contract/sales-customer-contracts-to-contract-support-customer-contract-approval on the row 'contract drafts for deals' (fifth open register pt5-025); no event is defined."
       - fact: "The route"
         to: "pt:role/account-executive"
         personal_data: false
@@ -158,8 +158,8 @@ operations:
         - "pt:role/team-governance-liaison"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "No cross-domain contract carries the request (contract open question 2). Settled (open register pt-021, bss-017): the row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where P-41 already asks for it. Settled (C-01): non-standard terms go to the Management Team whatever the value."
+    open: false
+    open_note: "Settled (open register pt-021, bss-017): the row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where P-41 already asks for it. Settled (C-01): non-standard terms go to the Management Team whatever the value."
 
   - id: "pt:operation/contract-signature-routing/record-signature-result"
     purpose: "Record that a routed contract was signed, or was returned with reasons, so the team knows the result."
@@ -202,5 +202,4 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract exists for the Governance row (contract open question 2). The request to the Management Team and its result should become events once one is written."
   - "The signature itself (the secondary mode, human-only) has no operation: under delegated authority it is the act of a Contract support signatory on Governance's list (conflict 10), and for non-standard terms the act belongs to the Management Team's Above-limit contract signature."
-  - "Two codes are proposed by the fourth open register and wait for the steward: pt.not-ready.customer-contract-approval-not-recorded and pt.not-permitted.non-standard-terms-signed-under-delegation (which replaces pt.not-permitted.team-signature-above-delegated-limit here)."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

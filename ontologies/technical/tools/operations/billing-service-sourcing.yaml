@@ -194,4 +194,4 @@ open_questions:
   - "The billing requirements are consumed as an input fact on the same cross-domain contract; the Management side has no contract that emits them yet (cross-domain contract open question 3)."
   - "No operation selects the provider or hands it to Procurement: Shared vendor selection does (contract open question 1)."
   - "No operation serves Pricing & subscriptions (Product Team) or takes in vendor security requirements: no context-map row carries either (contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

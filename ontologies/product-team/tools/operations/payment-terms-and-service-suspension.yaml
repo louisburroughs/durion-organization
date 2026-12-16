@@ -98,7 +98,7 @@ operations:
     when_to_use: >-
       Use it when the team needs to see what has happened to its customer.
     when_not_to_use: >-
-      It stops, resumes and sends nothing: Revenue collection & billing operations does all of it.
+      It stops, resumes and sends nothing: all of that sits in Revenue collection & billing operations.
       It does not say why a payment failed.
     inputs:
       - fact: "The status of service for non-payment"
@@ -128,4 +128,4 @@ operations:
 open_questions:
   - "No event is defined: the status row is owned on the Management side and no cross-domain contract for it is written."
   - "No operation changes a payment method later: what happens then is open."
-  - "The personal-data flags assume payment details never pass through these operations; not reviewed by Data Management & Security."
+  - "The personal-data flags assume payment details never pass through these operations. No decision settles this flag; the round 7 review left it a proposal."

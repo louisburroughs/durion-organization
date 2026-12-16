@@ -98,8 +98,8 @@ operations:
         - "pt:role/onboarding-specialist"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Reading by the Onboarding specialist rests on the journey alone; no context-map row carries the handover to Customer onboarding & education."
+    open: false
+    open_note: ""
 
 events:
   - id: "pt:event/new-account-handover/new-account-handed-over"
@@ -113,4 +113,5 @@ events:
 open_questions:
   - "The approver after the effect is the Customer success partner, following the graph's mode reason; the accountable role is the Account executive."
   - "No operation returns a handover found wrong on review: what follows is open."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Reading by the Onboarding specialist rests on the journey alone; no context-map row carries the handover to Customer onboarding & education."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

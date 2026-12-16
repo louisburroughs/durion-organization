@@ -44,7 +44,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "For the retention safeguard; no period is set for research records (contract open question 3)."
+        note: "For the retention safeguard; draft periods are set as policy content (P-12, C-03) but are not yet in the published retention schedule (contract open question 3)."
       - fact: "The practitioner research safeguards"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false

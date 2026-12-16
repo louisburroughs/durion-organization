@@ -324,7 +324,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Whether Shared services management accepts the result as decided needs agreement from mgmt-shared-operations."
+    open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/read-change-tooling"
     purpose: "Read the approved tooling for a declared mandatory change, and which change it is for."
@@ -374,10 +374,8 @@ events:
     operation: "tech:operation/mandatory-change-tooling/publish-change-tooling"
 
 open_questions:
-  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is query-tooling-check-result (open register tech-031); its permission and the permission of issue-late-tooling-notice are to be assembled by scripts/generate_tools.py."
-  - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
+  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is read-tooling-check-result (open register tech-031)."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "The declared change and the method are taken in by propose-change-tooling as input facts, on the tooling row widened to two-way and on the Technical-internal method row (fourth open register, tech4-060 and tech4-073); no event is consumed, because neither row's contract names one."
-  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."
   - "What gives way when the tooling is late (C-16; mgmt-shared-operations' record-what-gives-way) comes back to CI/CD practices & pipeline tooling on the two-way late-notice row (third open register, mgmt3-040 option B, A1, tech3-016) and is taken in by propose-change-tooling as an input fact. The row's cross-domain contract (fourth open register, tech4-059) names no event ids, so none is consumed or emitted."
   - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

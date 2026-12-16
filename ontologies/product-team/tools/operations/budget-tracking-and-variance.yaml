@@ -222,7 +222,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Resolves the last open note below (Finance 9); permission to be added when permissions are reassembled."
+    open_note: "Records a deferral or refusal (Finance 9; contract guarantee 6)."
 
   - id: "pt:operation/budget-tracking-and-variance/request-extra-funding"
     purpose: "Send a running team's funding request for a shortfall to Product portfolio management, which decides with Capital planning."
@@ -298,7 +298,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Added for The Board's confirmation 9 (10 December 2026). The operation id is a draft name (confirmation 17); its permission is added when generate_tools.py is run. Recording only: deterministic, no approval."
+    open_note: "Added for The Board's confirmation 9 (10 December 2026). Recording only (contract guarantee 8)."
 
 events:
   - id: "pt:event/budget-tracking-and-variance/extra-funding-requested"
@@ -333,5 +333,5 @@ events:
 open_questions:
   - "Events (pt2-027; confirmations 9 and 23): the funding request is emitted; the decision back, the spend report and the usage report are consumed under the Management Team's and Business Support's cross-domain contracts."
   - "The mode is deterministic 'against thresholds' and no threshold is recorded (contract open question 1); a builder cannot flag variances until they are set."
-  - "If the spend report shows spend by person, the comparison's personal-data flags stand and Data Management & Security must review them; if not, they become false."
-  - "Added by the open register apply (pt-055 and Finance 9): record-need-deferral and request-extra-funding, with their permissions to be added when permissions are reassembled. This capability sends the funding request for a running team's shortfall; Operating budget planning sends it for a new product's first budget."
+  - "If the spend report shows spend by person, the comparison's personal-data flags stand; if not, they become false. No decision settles this flag; the round 7 review left it a proposal."
+  - "Added by the open register apply (pt-055 and Finance 9): record-need-deferral and request-extra-funding. This capability sends the funding request for a running team's shortfall; Operating budget planning sends it for a new product's first budget."

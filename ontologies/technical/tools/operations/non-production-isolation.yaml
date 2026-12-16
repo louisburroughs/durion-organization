@@ -62,7 +62,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78; public data that relates to no person and Durion's own non-personal artifacts confirmed, K-21). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting' (AI & Agent Engineering 11 and 12)."
 
   - id: "tech:operation/non-production-isolation/record-isolation-breach"
     purpose: "Record that a tools-development sandbox was found to reach a production system or a Product Team's sandbox, or to hold customer or personal data Business Support's policy does not allow, so that the Sandbox steward knows of the breach and the roles that tested tools in it are told to test them again."
@@ -105,7 +105,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How a breach is found, whether work stops, and how it reaches Business Support are open (contract open questions 3, 4 and 5). The retest notice goes to the roles that tested in the sandbox; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "How a breach is found, whether work stops, and how it reaches Business Support are open (contract open questions 3, 4 and 5). The retest notice goes to the roles that tested in the sandbox; to the Off-boarding automation engineer in Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting'; other domains that test in the sandboxes have no row."
 
   - id: "tech:operation/non-production-isolation/check-sandbox-isolation"
     purpose: "Tell whether a tools-development sandbox is recorded as isolated, or has an isolation breach recorded against it."
@@ -147,8 +147,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: the isolated sandbox reaches Automation & agent tooling, and a breach would reach Business Support, with no context-map row and so no cross-domain contract."
+  - "No event is defined: the isolated sandbox and the retest notice reach Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting', for which no cross-domain contract is written; a breach would reach Business Support with no context-map row."
   - "No operation records or changes the isolation rules: the graph says a role owns them, and no source says whether keeping them is part of this capability (contract open question 2)."
-  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1)."
+  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78; K-21)."
   - "The capability is rule-driven; whether isolation is applied on provisioning with nobody calling it is not expressible here (contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

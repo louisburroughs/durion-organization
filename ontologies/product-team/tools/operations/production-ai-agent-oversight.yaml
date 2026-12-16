@@ -182,12 +182,12 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No context-map row carries it to SRE; none is published."
+        note: "Carried on the context-map row to SRE for retention periods for AI agent logs and legal holds (The Board, 14 December 2026); the periods are not yet in the published schedule."
       - fact: "Whether a legal hold covers the trail"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No context-map row carries it to SRE."
+        note: "Carried on the same context-map row (The Board, 14 December 2026)."
     outputs:
       - fact: "The disposal of trail entries"
         to: "pt:subdomain/sre"
@@ -202,7 +202,6 @@ operations:
       - "pt.not-ready.product-records-retention-period-not-passed"
       - "pt.declined.product-records-under-legal-hold"
       - "pt.undecided.product-records-retention-period"
-      - "bss.undecided.retention-schedule-handover-message"
       - "bss.undecided.disposal-evidence-from-holder"
     permission: "pt:permission/production-ai-agent-oversight/dispose-agent-action-trail"
     callers:
@@ -216,7 +215,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the trail entries named by period are disposed of."
     open: true
-    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), the periods are not yet in the published schedule, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal. Decided (Business Support runtime policies, The Board, 14 December 2026): SRE deletes by age, pauses deletion for a legal hold and records each disposal; decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years)."
+    open_note: "Contract open question 5: the periods are not yet in the published schedule and the evidence is not described. Open question 4 is settled (The Board, 14 December 2026): a context-map row carries the schedule and holds to SRE. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal. Decided (Business Support runtime policies, The Board, 14 December 2026): SRE deletes by age, pauses deletion for a legal hold and records each disposal; decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years)."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
     purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."
@@ -357,5 +356,5 @@ events:
 
 open_questions:
   - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."
-  - "No event to or from Records management & retention: no cross-domain contract carries the schedule, holds or evidence of disposal to SRE."
-  - "Settled: the action trail holds record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026); the flags are set to false accordingly and have not been reviewed by Data Management & Security."
+  - "No event to or from Records management & retention: a context-map row carries the schedule and holds to SRE (The Board, 14 December 2026), but no cross-domain contract or event id is written for it or for the evidence of disposal."
+  - "Settled: the action trail holds record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026); the flags are set to false accordingly. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

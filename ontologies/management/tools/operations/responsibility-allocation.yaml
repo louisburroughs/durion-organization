@@ -167,4 +167,4 @@ open_questions:
   - "The member's acceptance has no caller role: the graph has no role for a member as such."
   - "The team's consensus on an allocation is its decision record; there is no second record in Team decision recording (steward survey decision, Team Management 1)."
   - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026)."
-  - "The allocation is personal data about members; no review of the personal-data flags by Data Management & Security has been done."
+  - "The allocation is personal data about members. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

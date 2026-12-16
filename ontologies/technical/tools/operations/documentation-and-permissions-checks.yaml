@@ -225,5 +225,5 @@ events:
 open_questions:
   - "No staleness rule can be built or run until what stale means is set (contract open question 1)."
   - "Settled (open register 2, Q-006, 10 December 2026): a rejection is a finding the team weighs; it blocks only where the team or an approved standard makes the check blocking, and then the Product Team raises pt.declined.blocking-check-failed (contract guarantee 9)."
-  - "The cross-domain contract for the row \"pipeline tooling, CI checks\" lists only the dependency watch tooling in its Exposed table; these checks need a row there."
+  - "The cross-domain contract for the row \"pipeline tooling, CI checks\" lists these checks in its Exposed table (third open register, tech3-011)."
   - "Other journeys use this capability; those uses are outside this design."

@@ -146,7 +146,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided."
+    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided. How far the rule that no AI agent reads the content of a TMLU reaches (C-04; K-09) is open (approval round 7, 16 December 2026)."
 
   - id: "pt:operation/tmlu-review/request-review-facilitation"
     purpose: "Ask the Business Support Team to facilitate a member's open TMLU review, or pass on the member's own request for individual coaching."
@@ -161,7 +161,7 @@ operations:
     inputs:
       - fact: "That the team asks Business Support to facilitate a review"
         from: "pt:role/tmlu-steward"
-        personal_data: false
+        personal_data: true
         required: conditional
         note: "When facilitation is wanted."
       - fact: "That the member concerned asks for individual coaching"
@@ -198,7 +198,7 @@ operations:
       Use it once the review conversation has been held between people and they have reached a result.
     when_not_to_use: >-
       Never use it for a comparison or other evidence that people have not reviewed.
-      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it; a revision is negotiated and agreed by the team's consensus with the member as a decider (steward survey, Management 8).
+      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it; a revision is negotiated and agreed by the team's consensus and by the member as a party (steward survey, Management 8; P-27).
       It removes nobody from the team and ends no employment.
     inputs:
       - fact: "That the member and the team have held the review, and what they found"
@@ -232,9 +232,9 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 (how a result is reached), 4 (commitments not met) and 7 (where the result is kept). Settled by the steward survey (7 December 2026): a revision is agreed by team consensus with the member as a decider, and a member who disagrees follows the consensus-failure route (Management 8); a personal stake is declared and the member stands aside (Management other 18)."
+    open_note: "Contract open questions 2 (how a result is reached), 4 (commitments not met) and 7 (where the result is kept). Settled by the steward survey (7 December 2026): a revision is agreed by the team's consensus and by the member as a party (P-27), and a member who disagrees follows the consensus-failure route (Management 8); a personal stake is declared and the member stands aside (Management other 18)."
 
 open_questions:
   - "No event is written: the cross-domain contract bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews covers negotiation only and leaves the reviews outside its slice; the row 'coaching' has no cross-domain contract. Both are the Business Support Team's to write."
-  - "No operation records an agreed revision: that is TMLU negotiation, the team's consensus with the member as a decider, and TMLU record keeping (steward survey, Management 8)."
+  - "No operation records an agreed revision: that is TMLU negotiation, the team's consensus and the member's agreement as a party, and TMLU record keeping (steward survey, Management 8; P-27)."
   - "Contract open question 8: no output is designed for Profit share and bonus allocation."

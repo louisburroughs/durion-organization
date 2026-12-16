@@ -54,7 +54,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Piloting sits in Research method piloting, which has no contract (contract open question 5)."
+        note: "Research method piloting has a contract; how its result reaches this method is still open (contract open question 5)."
     outputs:
       - fact: "A drafted revision"
         to: "tech:role/practitioner-research-methodologist"
@@ -82,7 +82,7 @@ operations:
     when_to_use: >-
       Use it when a person holding the Practitioner research methodologist role sets a drafted
       revision. The method then comes with the practitioner research methods Product Teams take up,
-      and Domain agent methods can build interview agents on it.
+      and interview agents can be built on it in Domain agent methods.
     when_not_to_use: >-
       Never set a draft no person has reviewed, and never on an AI agent's own initiative. It
       approves or stops no team's research and sends no notice of the change: how teams are told is
@@ -175,6 +175,6 @@ events:
 
 open_questions:
   - "No operation tells Product Teams or Domain agent methods that the method changed: no capability covers it and no record says which teams use which method (contract open question 4)."
-  - "No operation takes in what a pilot showed: Research method piloting has no contract (contract open question 5)."
+  - "No operation takes in what a pilot showed: Research method piloting has a contract, but how its result reaches this method is open (contract open question 5)."
   - "No operation runs interviews, records consent or holds research records: the Product Team does, and how consent is recorded is not decided (contract open question 1)."
   - "Other journeys use this capability; those uses are outside this design."

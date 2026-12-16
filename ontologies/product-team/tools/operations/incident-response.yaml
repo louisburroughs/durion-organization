@@ -180,7 +180,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: the criteria are not set. The row SRE to Consensus decisions & escalation is settled (third open register pt3-047, to be drawn by the cartographer); the receiving operations are hand-over-referral and propose-referral in emergency-referral-and-response. No event id is agreed yet."
+    open_note: "Contract open question 1: the criteria are not set. The row SRE to Consensus decisions & escalation is settled (third open register pt3-047; context-map row 'An incident needing a decision beyond the Incident coordinator'); the receiving operations are hand-over-referral and propose-referral in emergency-referral-and-response. No event id is agreed yet."
 
   - id: "pt:operation/incident-response/read-incidents"
     purpose: "Read the product's incidents, their handling and whether service is restored."
@@ -249,4 +249,4 @@ events:
 open_questions:
   - "No operation passes incident status to Customer support: no context-map row carries it from SRE (contract open question 3)."
   - "No event is written for the hand-over to Consensus decisions & escalation. The row is settled (third open register pt3-047), but the cross-domain contract (SRE to Consensus decisions & escalation, as for customer-support-to-sre-reported-incidents) and its event id are still to be written with pt-management (emergency-referral-and-response)."
-  - "The personal-data flags (reported incidents, the incident record) have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

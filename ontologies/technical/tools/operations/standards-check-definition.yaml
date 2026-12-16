@@ -212,4 +212,4 @@ open_questions:
   - "No event goes to API documentation & contract tooling: no cross-domain contract was written for the row 'API documentation standards', whose ownership is unsettled (contract open question 4)."
   - "No operation reports a shortfall found by a check: the check runs in each team's pipeline and no row carries a report to Standards (contract open question 3)."
   - "No operation removes the definition of a retired standard (mgmt:journey/standard-retirement, stage 7; contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that a definition names a standard and its requirements only."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that a definition names a standard and its requirements only."

@@ -80,8 +80,8 @@ operations:
       approver_role: "pt:role/practitioner-researcher"
       moment: before_effect
       what_is_approved: "That the proposed list of artifacts, with their targets and whether each is generated, is taken into the inventory."
-    open: true
-    open_note: "Artifacts holding personal data (Product Ontology 4) and Technical Team drafts (Product Ontology 17) are decided. Still open: how the artifacts reach this subdomain (contract open questions 1 and 2)."
+    open: false
+    open_note: "Artifacts holding personal data (Product Ontology 4) and Technical Team drafts (Product Ontology 17) are decided."
 
   - id: "pt:operation/existing-knowledge-inventory/record-artifact-judgement"
     purpose: "Record the confirmed authority and currency of an artifact in the inventory."
@@ -246,6 +246,7 @@ events:
 
 open_questions:
   - "No event is emitted: currency judgements pass to Catalog stewardship & change control inside the Product Ontology domain, and no row carries the existing artifacts in from Product engineering. An approved version of the Technical Team's method and tooling for drafting from a running product is consumed by propose-inventory (added 10 December 2026 under point 23 of The Board's confirmations); drafts from it come only at the team's request (Product Ontology 17)."
-  - "The personal-data flags (none) rest on Product Ontology 4: artifacts holding personal data are listed by kind only and passed to Research privacy safeguards. Not yet reviewed by Data Management & Security."
-  - "The approved inventory goes to Intellectual property support for the IP notice (Product Ontology 15) on no context-map row; no event is declared until the row exists."
+  - "The personal-data flags (none) rest on Product Ontology 4: artifacts holding personal data are listed by kind only and passed to Research privacy safeguards. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
+  - "The approved inventory goes to Intellectual property support for the IP notice (Product Ontology 15) on the row \"The approved inventory, for recording the bundle as Durion IP by notice\"; no event is declared yet."
+  - "How the existing artifacts reach this subdomain is open: no context-map row carries them here, and a new venture's proposed ontology arrives on a row that lands in Domain modeling & context mapping (contract open questions 1 and 2)."
   - "Where the inventory is kept and for how long is open (contract open question 4)."

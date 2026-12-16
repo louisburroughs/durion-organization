@@ -48,7 +48,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "May include personal data; the flag is not reviewed by Data Management & Security."
+        note: "May include personal data. No decision settles this flag; the round 7 review left it a proposal."
     outputs:
       - fact: "A drafted recovery result, awaiting approval"
         to: "pt:role/delivery-engineer"
@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted recovery result, before the data is taken as recovered and the team leaves the vendor."
     open: true
-    open_note: "Approver role is a Proposal; the accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026). Running the scripted export is not gated; only the result is."
+    open_note: "The accountable role and the approver role are the Delivery engineer (open register confirmations, point 3, 9 December 2026; contract open question 2). Running the scripted export is not gated; only the result is."
 
   - id: "pt:operation/vendor-data-recovery/approve-vendor-data-recovery"
     purpose: "Approve a drafted recovery result so that the data is taken as recovered."
@@ -109,7 +109,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted recovery result."
     open: true
-    open_note: "Approver role is a Proposal; the accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026)."
+    open_note: "The accountable role and the approver role are the Delivery engineer (open register confirmations, point 3, 9 December 2026; contract open question 2). Whether the approved result goes back to Purchasing & outside services on a row is open (the vendor exit plan contract's open question 2)."
 
   - id: "pt:operation/vendor-data-recovery/decline-vendor-data-recovery"
     purpose: "Decline a drafted recovery result so that it does not stand."
@@ -190,5 +190,5 @@ events:
 open_questions:
   - "The Legal 11 row (what the vendor contract obliges on data return) has no cross-domain contract on the Product Team side yet, so no event is consumed for it."
   - "The approved vendor exit plan is consumed here (fourth open register, pt4-027); the cross-domain contract is pt-finance's (Purchasing & outside services owns the meaning). Whether a recovery result goes back to Purchasing & outside services on a row is open (that contract's open question 2); approve-vendor-data-recovery already names it as an output."
-  - "The accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026); the approving role is still a Proposal."
-  - "The recovered data may include personal data; the flag is not reviewed by Data Management & Security."
+  - "The accountable role and the approving role are the Delivery engineer (open register confirmations, point 3, 9 December 2026; contract open question 2)."
+  - "The recovered data may include personal data. No decision settles this flag; the round 7 review left it a proposal."

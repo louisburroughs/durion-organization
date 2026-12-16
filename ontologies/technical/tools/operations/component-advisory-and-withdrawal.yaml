@@ -46,10 +46,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The rating of the vulnerability"
-        from: "open"
+        from: "bss:subdomain/security-policy-risk"
         personal_data: false
-        required: open
-        note: "Whether the advisory waits for Security risk assessment's rating is open."
+        required: conditional
+        note: "When given. It follows Vulnerability tracking's single notice and is not waited for (Data Management & Security 6)."
     outputs:
       - fact: "The drafted advisory, awaiting approval"
         to: "tech:role/component-maintainer"

@@ -200,7 +200,7 @@ operations:
       not equivalent and the differences go into a report for its authors.
     when_not_to_use: >-
       Never record a finding made before a specification change as holding for the updated reference
-      version while that is undecided. It recommends no generator and tells no adopting team.
+      version: the generator is marked not yet validated (AI & Agent Engineering 4). It recommends no generator and tells no adopting team.
     inputs:
       - fact: "The comparison result"
         from: "tech:subdomain/mcp-tool-generation"
@@ -274,8 +274,8 @@ operations:
     open_note: "Contract open question 4: no context-map row carries the finding to a Product Team. Settled: after a specification change a generator is marked not yet validated (AI & Agent Engineering 4)."
 
 open_questions:
-  - "What the generators for other languages are: MCP generators in another programming language, or also OpenAPI and permissions generation for another technology (contract open question 1)."
-  - "Whether a finding made before a specification change holds after it (contract open question 2)."
+  - "Decided: only MCP generators in other languages (AI & Agent Engineering 4; contract open question 1)."
+  - "Decided: after a specification change a generator is marked not yet validated (AI & Agent Engineering 4). Open: what adopting teams are told of the mark (contract open question 2)."
   - "No agreed reference inputs and no equivalence criterion (contract open question 3)."
   - "No context-map row carries a finding to the Recommendation and adoption register or a difference report to a Product Team (contract open question 4)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

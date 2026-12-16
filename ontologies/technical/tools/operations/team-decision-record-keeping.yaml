@@ -222,5 +222,5 @@ open_questions:
   - "No event: no context-map row or cross-domain contract links Consensus decisions & escalation with Records management & retention or with Technology research & experiments (contract open questions 5 and 6)."
   - "No operation changes, replaces or corrects a recorded decision: revisiting is undecided (contract open questions 2 and 4); record-team-decision stops on tech.undecided.decision-revisiting."
   - "No operation records an outcome the team did not reach itself, or a declared interest: both are open (contract open questions 3 and 7)."
-  - "Entries may hold personal data in other journeys (declarations, TMLU or allocation decisions); the flags are written for the research agenda only, and no review by Data Management & Security has been done."
+  - "Entries may hold personal data in other journeys (declarations, TMLU or allocation decisions); the flags are written for the research agenda only. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "Other journeys use this capability; those uses are outside this design."

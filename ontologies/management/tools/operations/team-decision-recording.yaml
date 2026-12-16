@@ -139,8 +139,8 @@ operations:
       approver_role: "mgmt:role/management-consensus-facilitator"
       moment: before_effect
       what_is_approved: "That the team's consensus to reopen exists."
-    open: true
-    open_note: "The error code is new and not yet in errors.md."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/team-decision-recording/read-team-decision"
     purpose: "Find a decision of the Management Team in its decision record and read it with its reasoning."
@@ -223,5 +223,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, or the recorded decision to the domain whose matter was decided (contract open questions 5 and 6). They are named here as input and output facts."
   - "No operation enters an outcome the CEO or the CTO decided: whether and how it is entered is open (contract open question 1); mgmt.undecided.executive-outcome-recording is raised instead."
-  - "Conflict 8 (A): the operations that drafted and confirmed an own-outcome record (propose-decision-record, approve-decision-record) are removed, since the consensus outcome is the entry. permissions.yaml and access-capabilities.yaml still list them until generate_tools.py is run."
+  - "Conflict 8 (A): the operations that drafted and confirmed an own-outcome record (propose-decision-record, approve-decision-record) are removed, since the consensus outcome is the entry."
   - "The own-outcome entry is made by Consensus decision-making; the graph edge from it to this capability is to be added (contract open question 7)."

@@ -191,4 +191,4 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract carries a renewal to Sales & customer contracts (no context-map row), and renewal signals stay inside the Customer Experience domain."
   - "How far ahead a renewal is prepared and what notice a customer is owed are not recorded (contract open question 2)."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

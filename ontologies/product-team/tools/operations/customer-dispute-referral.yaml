@@ -177,4 +177,4 @@ operations:
 open_questions:
   - "No event is defined: no cross-domain contract carries the referral to Disputes & claims or the outcome back."
   - "No criteria say when a disagreement is a dispute; check-dispute-signals flags, it does not decide."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

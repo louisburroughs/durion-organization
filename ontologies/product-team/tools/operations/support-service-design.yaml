@@ -175,4 +175,4 @@ operations:
 
 open_questions:
   - "The input from Consensus decisions & escalation and the output of a proposal to it have no context-map row; the subdomain id is named for the input as the place the decision is made, not as an agreed link."
-  - "Whether Support request handling's AI limits are set here changes that capability's outcomes; until decided, propose-design sets none."
+  - "Settled (steward survey, Customer Experience 6): the design sets the limits within which AI answers support requests and what makes a case escalated, disputed or sensitive. No approved AI standard is written, and the limits a team agrees are not recorded (contract open question 2)."

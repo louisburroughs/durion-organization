@@ -127,7 +127,7 @@ operations:
       moment: after_effect
       what_is_approved: "The recorded detection, looked at afterwards."
     open: true
-    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its context-map rows are still to be added. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
+    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its two context-map rows are in place. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
 
   - id: "pt:operation/reliability-monitoring/record-reliability-review"
     purpose: "Record that the accountable role has reviewed the recorded reliability measurements against the targets."
@@ -217,7 +217,7 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer"
     counterpart: "pt:subdomain/sales-customer-contracts"
-    operation: "pt:operation/reliability-monitoring/record-reliability-review"
+    operation: "pt:operation/reliability-monitoring/record-reliability-measurement"
   - id: "tech:event/monitoring-tooling-provision/monitoring-tooling-version-offered"
     direction: consumes
     fact: "An offered version of the monitoring tooling"
@@ -234,6 +234,6 @@ events:
     operation: "pt:operation/reliability-monitoring/record-reliability-review"
 
 open_questions:
-  - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels). The vendor failure notice and the published vendor services were decided (Product Development 11), but no context-map row or cross-domain contract carries them yet, so no event is written for them."
+  - "No event is emitted: this capability is the receiving side of the cross-domain contracts it relies on (promised service levels; observability practices and tooling). The vendor failure notice and the published vendor services were decided (Product Development 11) and their two context-map rows are in place, but no cross-domain contract carries them yet, so no event is written for them."
   - "The team's own reliability targets have no recorded source (contract open question 2)."
-  - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person has not been reviewed by Data Management & Security."
+  - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person is open. No decision settles this flag; the round 7 review left it a proposal."

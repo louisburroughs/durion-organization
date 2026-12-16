@@ -235,7 +235,7 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row, and so no cross-domain contract, carries the on-call record to Responsibilities & TMLUs or the runbooks to Product succession & continuity (contract open question 4)."
-  - "Who answers for the product out of hours during a transfer is open (contract open question 1); a builder cannot fix when one team's arrangement ends and the other's begins."
+  - "Who answers for the product out of hours during a transfer is settled (contract guarantee 6; Product Evolution 14 and 15; P-54): both teams hold on-call for an overlap, which ends when the receiving team has carried one full rotation alone and at the latest 30 days after the hand-over is confirmed."
   - "The terms of on-call (hours, response, rotation, compensation) are not recorded (contract open question 3); no operation carries a schedule."
   - "The route to Business Support's security operations given to members on call is not recorded (contract open question 5); no operation reaches it."
   - "The read operation returns who is on call, which is personal data, to the Incident coordinator and others; who in the team may see it has not been reviewed by Data Management & Security."

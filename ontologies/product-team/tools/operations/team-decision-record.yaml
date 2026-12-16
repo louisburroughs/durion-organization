@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The wording of the decision entry, before it stands as the team's record."
     open: true
-    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. That no member's allocation is recorded was settled by Finance 4 (7 December 2026); its code is new and listed once it is in errors.md."
+    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. That no member's allocation is recorded was settled by Finance 4 (7 December 2026)."
 
   - id: "pt:operation/team-decision-record/approve-decision-entry"
     purpose: "Confirm the wording of a drafted entry so that it stands in the record as the team's decision."

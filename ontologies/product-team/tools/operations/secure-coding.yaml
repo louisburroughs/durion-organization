@@ -47,7 +47,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "No context-map row carries either into Product engineering."
+        note: "No context-map row carries rated security-test findings into Product engineering (contract open question 5); vulnerability notices come on the row \"Single vulnerability notice\"."
     outputs:
       - fact: "The drafted security change, awaiting approval"
         to: "pt:role/product-engineer"
@@ -56,7 +56,6 @@ operations:
     guarantees: [1]
     errors:
       - "bss.undecided.security-test-findings-handover-message"
-      - "pt.undecided.vulnerability-notice-handover-not-agreed"
     permission: "pt:permission/secure-coding/propose-security-change"
     callers:
       roles:
@@ -70,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted security change, before it is passed on as a release."
     open: true
-    open_note: "Contract open question 5: how findings and vulnerability notices reach Product engineering."
+    open_note: "Contract open question 5: how rated security-test findings reach Product engineering."
 
   - id: "pt:operation/secure-coding/check-security-change"
     purpose: "Check a drafted security change against the published security policies and the approved standards."
@@ -270,5 +269,5 @@ events:
     operation: "pt:operation/secure-coding/check-security-change"
 
 open_questions:
-  - "No event is written: the capability emits nothing across a domain boundary on a cross-domain contract; a security question back to Security policy & risk has no row."
+  - "No event is emitted: the capability emits nothing across a domain boundary on a cross-domain contract; a security question back to Security policy & risk has no row."
   - "Which changes after a security incident sit here rather than in Live product maintenance is open (contract open question 4)."

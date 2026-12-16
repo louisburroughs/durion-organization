@@ -42,7 +42,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "Only records the Product Team has chosen to share (steward survey, Architecture & Standards 2); the context-map row is not yet added."
+        note: "Only records the Product Team has chosen to share (steward survey, Architecture & Standards 2); the row is in both context maps; how a Product Team shares, and its cross-domain contract, are not recorded."
       - fact: "What makes a decision recurring or significant"
         from: "open"
         personal_data: false
@@ -139,7 +139,7 @@ events: []
 
 open_questions:
   - "No event: the row 'decisions' is inside Architecture & Standards and needs no cross-domain contract."
-  - "A Product Team's shared records arrive over a context-map row not yet added (steward survey, Architecture & Standards 2); no event is designed for it until the row and its cross-domain contract exist."
+  - "A Product Team's shared records arrive over a context-map row that is in both context maps (steward survey, Architecture & Standards 2); no event is designed for it until its cross-domain contract exists."
   - "No operation withdraws input the review finds wrong (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

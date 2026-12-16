@@ -198,4 +198,3 @@ events: []
 open_questions:
   - "The accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026); the Delivery engineer approves the go-live (third open register, R-35). The graph has no edge from the Delivery engineer to this capability yet (for the Product Team steward)."
   - "The approved backup and recovery requirements are not written; until they are, the check runs against the team's own recorded targets, whose place is open."
-  - "Realization is for Component sourcing to propose."

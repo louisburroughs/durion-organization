@@ -214,8 +214,8 @@ operations:
 
 events:
   # Fifth open register, tech5-018: the contract for the decline exists (open register tech-019).
-  # The event id is a Proposal of tech-team-management; Talent acquisition's consuming entry
-  # (record-placement-decline) is for mgmt-human-resources.
+  # The event id is a Proposal of tech-team-management; Talent acquisition consumes it in
+  # technical-team-placement.yaml.
   - id: "tech:event/placed-person-admission/placement-declined"
     direction: emits
     fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
@@ -227,4 +227,4 @@ events:
 open_questions:
   - "Corrected (tech5-018, fifth open register): the decline's crossing to Talent acquisition has its cross-domain contract, tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement (open register tech-019); the event placement-declined is a Proposal."
   - "Settled (tech5-041): Team Management keeps the decline record in this capability, and Talent Development keeps no copy; how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register); record-decline-record-legal-hold and dispose-decline-record are Proposals (tech4-036)."
-  - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Placements and declines are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

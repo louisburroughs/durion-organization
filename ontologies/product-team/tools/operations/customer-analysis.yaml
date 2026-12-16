@@ -120,4 +120,4 @@ operations:
 open_questions:
   - "No event is defined: no cross-domain contract carries customer findings out of Go-to-Market."
   - "No operation delivers findings or keeps a shared record of analyses: no capability covers it (journey gap)."
-  - "The personal-data flags assume findings are about the customer base, not a named person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume findings are about the customer base, not a named person. No decision settles this flag; the round 7 review left it a proposal."

@@ -193,4 +193,4 @@ open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
   - "No operation offers load and usage metrics tooling here: Monitoring tooling provision offers it (fifth open register, tech5-062; tech4-061)."
   - "No operation withdraws a superseded practice (contract open question 5)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the capability offers practices and runs nothing in a product."

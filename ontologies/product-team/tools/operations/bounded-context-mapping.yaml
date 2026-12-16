@@ -146,8 +146,8 @@ operations:
         - "pt:role/domain-modeler"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The map needs the team's consensus (decided 7 December 2026, Product Ontology 1). Still open, contract open questions 2 and 3: whether it travels on the 'agreed model' row, and no row carries the team's agreement in."
+    open: false
+    open_note: "The map needs the team's consensus (decided 7 December 2026, Product Ontology 1)."
 
   - id: "pt:operation/bounded-context-mapping/read-context-map"
     purpose: "Gives the product's context map and says whether it is agreed or a draft."
@@ -190,6 +190,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "What agreement the map needs and who gives it (contract open question 1); if the Domain modeler's confirmation is enough, record-context-map-agreed changes."
+  - "Decided 7 December 2026 (Product Ontology 1; contract precondition 2): the context map needs the team's consensus; a role's confirmation alone is not enough."
+  - "Whether the agreed map travels on the 'agreed model' row is open, and no row carries the team's agreement in (contract open questions 2 and 3)."
   - "The team's consensus is not a role's approval, so record-context-map-agreed carries no approval block: it records a decision made in Consensus decision-making."
   - "No event is declared: the agreed map stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side."

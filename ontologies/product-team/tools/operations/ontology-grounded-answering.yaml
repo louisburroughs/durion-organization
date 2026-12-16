@@ -123,8 +123,8 @@ operations:
       - fact: "The correction notice"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
-        required: open
-        note: "The grounded-answers contract exposes only that the published language has changed (contract open question 2)."
+        required: always
+        note: "It crosses on the row \"grounded answers\", and the contract between domains exposes it (contract open question 2, settled; open register pt-106; steward survey, Product Ontology 13)."
       - fact: "That the published language has changed"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -246,5 +246,5 @@ events:
 open_questions:
   - "The mode reason says a role samples answers afterwards and names none; the Support specialist (owner) is a Proposed reviewer."
   - "No event is emitted: this capability is the receiving side of the grounded-answers contract and owns no cross-domain contract. It consumes Approved knowledge publishing's event on that contract (open register 2, confirmation 23)."
-  - "Personal-data flags on questions and answers are true because a request may name the customer contact; not reviewed by Data Management & Security."
+  - "Personal-data flags on questions and answers are true because a request may name the customer contact. No decision settles this flag; the round 7 review left it a proposal."
   - "Telling customers given a wrong answer sits in Support request handling (steward survey, Product Ontology 13); finding them has no operation and stays open (gap on stage 2 of pt:journey/wrong-answer-correction)."

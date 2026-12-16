@@ -100,7 +100,6 @@ operations:
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
       - "pt.not-permitted.product-brand-assigns-no-intellectual-property"
-      - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/product-brand-management/record-product-brand"
     callers:
       roles:
@@ -109,7 +108,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: notice for IP recording and the disclosure gate."
+    open_note: "Contract open question 2: notice for IP recording. Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9; contract open question 3)."
 
   - id: "pt:operation/product-brand-management/request-corporate-brand-change"
     purpose: "Ask Brand & corporate communications for a change or new element in the corporate brand that the product brand needs."

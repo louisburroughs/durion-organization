@@ -39,7 +39,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "Personal data where the customer is a person or a contact person is named. In a retirement, where the call comes from is open (contract open question 2)."
+        note: "Personal data where the customer is a person or a contact person is named. In a retirement the call comes from that customer's off-boarding case (Customer Experience 9)."
       - fact: "The data rules"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -268,7 +268,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row ends in DevOps for off-boarding, so no cross-domain contract carries the closure call, the data rules or the confirmation (contract open question 1)."
-  - "Who calls for closure in a retirement, and whether closures are approved one by one, is open (contract open question 2)."
+  - "No event is written: the context-map row 'Per-customer environment closure call' has no cross-domain contract yet, and no context-map row carries the data rules or the confirmation to or from DevOps (contract open question 1)."
   - "How deletion reaches backups is settled (contract guarantee 7, fourth open register pt4-059 option A): P-53's method as Backup and restore operation states it; no operation here alters a backup."
-  - "A closure names a customer and returns its data, which may hold personal data; the personal-data flags have not been reviewed by Data Management & Security."
+  - "A closure names a customer and returns its data, which may hold personal data. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

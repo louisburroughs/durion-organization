@@ -147,7 +147,7 @@ operations:
       roles:
         - "pt:role/delivery-engineer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

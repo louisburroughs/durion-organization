@@ -57,7 +57,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built controls, awaiting verification"
         to: "tech:role/agent-tooling-engineer"
@@ -191,4 +191,4 @@ operations:
 open_questions:
   - "No event is emitted: no cross-domain contract carries the controls to a Product Team."
   - "No operation sets, confirms, halts or restores: the owning team operates its controls on its own agent, halting first in an incident and restoring once the Security incident responder agrees; Identity & access management suspends the identity (Data Management & Security 3)."
-  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

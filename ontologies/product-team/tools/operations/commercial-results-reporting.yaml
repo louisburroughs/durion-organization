@@ -43,7 +43,7 @@ operations:
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
         required: conditional
-        note: "For the team's own product only, as collected by the billing service, read-only; not the booked revenue. On the row Revenue collection & billing operations to Business analytics (third open register pt3-048, round 3). Customer personal data only as Business Support's privacy policy allows; flagged true until that policy is applied (fourth open register pt4-028: flag reviewed and kept). No payment card data passes on this row: card numbers, security codes and other card authentication data stay with the billing provider; only a provider's reference token, the last four digits and the card type may pass, and only where a report needs it (fourth open register P-19, draft). No cross-domain contract or event is written yet (pt4-028: the sending side, mgmt-finance-investor-relations, names the event and writes the contract), so nothing is consumed here."
+        note: "For the team's own product only, as collected by the billing service, read-only; not the booked revenue. On the row Revenue collection & billing operations to Business analytics (third open register pt3-048, round 3). Customer personal data only as Business Support's privacy policy allows; flagged true until that policy is applied (fourth open register pt4-028: flag reviewed and kept). No payment card data passes on this row: card numbers, security codes and other card authentication data stay with the billing provider; only a provider's reference token, the last four digits and the card type may pass, and only where a report needs it (fourth open register P-19, draft). The cross-domain contract is mgmt:catalog/contract/revenue-collection-billing-operations-to-business-analytics-billing-and-revenue-data and its event mgmt:event/billing-operations/billing-and-revenue-data-made-available (fourth open register pt4-028; fifth open register pt5-023). That contract names this capability as a receiving capability only as Proposed, so no consumes entry is designed here."
       - fact: "The team's agreed sales targets and marketing goals"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
@@ -81,7 +81,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 4, 5 and 6: what the report holds, the periods, the reporting standard and customer data. Settled (third open register pt3-048): billing and revenue data come from Revenue collection & billing operations on their own row (contract open question 2); its contract and event are still to be written."
+    open_note: "Contract open questions 1, 4, 5 and 6: what the report holds, the periods, the reporting standard and customer data. Settled (third open register pt3-048): billing and revenue data come from Revenue collection & billing operations on their own row (contract open question 2); its contract and event are written; this capability's place as a receiver is Proposed in that contract."
 
   - id: "pt:operation/commercial-results-reporting/read-commercial-results-report"
     purpose: "Read the commercial results report for a period: the figures and, apart from them, the commentary."
@@ -127,7 +127,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the report out of Go-to-Market. Billing and revenue data come in on the row Revenue collection & billing operations to Business analytics (third open register pt3-048), but its cross-domain contract and event are not written yet, so no consumes entry is designed."
+  - "No event is written: no cross-domain contract carries the report out of Go-to-Market. Billing and revenue data come in on the row Revenue collection & billing operations to Business analytics (third open register pt3-048), and its cross-domain contract and event are written, but that contract names this capability as a receiver only as Proposed, so no consumes entry is designed."
   - "A builder cannot compute the figures until what commercial results hold, and by which metric definitions, is recorded (contract open questions 1 and 5)."
   - "The secondary mode (AI-autonomous commentary) has no operation of its own: commentary is an output of recording the report. Whether it needs a review afterwards is open (contract open question 8)."
-  - "The personal-data flags assume the report shows results for the product, not for a named person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume the report shows results for the product, not for a named person. No decision settles this flag; the round 7 review left it a proposal."

@@ -184,7 +184,7 @@ events:
 
 open_questions:
   - "Decided 7 December 2026 (Product Evolution 2): stage 3 of pt:journey/new-product-proposal uses this capability; Scope change modeling stays for changes to an existing product."
-  - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
+  - "Decided 10 December 2026 (third open register, pt3-043.1; contract open question 2): a draft division for a new product idea needs no team consensus before it supports the outline; it needs consensus only when it becomes the first model of an authorized product."
   - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
   - "No event is emitted: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side. Two events are consumed (added 10 December 2026 under point 23 of The Board's confirmations): the approved proposed ontology, where what Domain modeling does with it before a venture is authorized stays open (cross-domain contract, question 1); and the Technical Team's domain modeling and context mapping method, an optional input (Product Development 3)."
   - "No operation covers a model whose proposal is declined or withdrawn: nothing is recorded about it (contract open question 7)."

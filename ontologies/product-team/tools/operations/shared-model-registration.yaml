@@ -217,7 +217,7 @@ operations:
       moment: before_effect
       what_is_approved: "The offer of the model, with this team named as its governing team."
     open: true
-    open_note: "No cross-domain contract carries the offer to the registry, and whether generalization may change the model is not decided (contract open questions 4 and 6)."
+    open_note: "The offer travels on the registry's cross-domain contract, which covers both directions and names no event for it (contract open question 6, settled). Still open: whether generalization may change the model (contract open question 4)."
 
   - id: "pt:operation/shared-model-registration/decline-shared-model-proposal"
     purpose: "Decline a proposed adoption, offer or change; nothing is adopted, offered or changed."
@@ -392,7 +392,7 @@ events:
     operation: "pt:operation/shared-model-registration/propose-model-adoption"
 
 open_questions:
-  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations); a fourth, the proposed-version notice, was added on 11 December 2026 (fourth open register, tech4-063). The team-to-registry direction (offers, change decisions, reuse authorizations, adoption declines) has no cross-domain contract and so emits no event; which side owns one is not recorded (contract open question 6)."
-  - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
-  - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
-  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."
+  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations); a fourth, the proposed-version notice, was added on 11 December 2026 (fourth open register, tech4-063). The team-to-registry direction is covered by the same contract, which the registry governs (contract open question 6, settled); its Required table names no event, so none is emitted, and it has no row for a reuse authorization or an adoption decline."
+  - "Decided (Product Ontology 2; contract open question 7): a model is offered only after its meaning is approved (precondition 2)."
+  - "The personal-data flags (none) assume a registered model names no person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
+  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102)."

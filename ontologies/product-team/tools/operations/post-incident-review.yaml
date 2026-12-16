@@ -145,7 +145,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: no context-map row carries lessons from SRE to Enterprise risk. Question 2 is settled (Delivery Practices & Tooling 3): lessons go directly to Incident practice guidance; its context-map row is still to be confirmed."
+    open_note: "Contract open question 1: no context-map row carries lessons from SRE to Enterprise risk. Question 2 is settled (Delivery Practices & Tooling 3): lessons go directly to Incident practice guidance, on the context-map row from SRE to reliability and observability practices & tooling (\"lessons from incidents back\")."
 
   - id: "pt:operation/post-incident-review/read-reviews"
     purpose: "Read the product's post-incident reviews, their agreed findings and the fixes committed."
@@ -183,4 +183,4 @@ events: []
 
 open_questions:
   - "No event is written: the fixes go to Product engineering inside the same domain (shared model), and no context-map row or cross-domain contract carries lessons from SRE to Enterprise risk; lessons to Incident practice guidance (Delivery Practices & Tooling 3) have no event id agreed on both sides."
-  - "The personal-data flags on the drafted timeline and the incident inputs have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

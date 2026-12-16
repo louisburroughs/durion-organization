@@ -195,8 +195,8 @@ operations:
         - "tech:role/specification-practice-coach"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: whether the template binds a team is not decided."
+    open: false
+    open_note: "Settled: the template binds a team only once Standards approves it (Product Development 3; open register 2, confirmation 16; contract open question 1)."
 
 events:
   - id: "tech:event/capability-and-cross-domain-contract-method/contract-method-approved"
@@ -215,7 +215,7 @@ events:
     operation: "tech:operation/capability-and-cross-domain-contract-method/approve-contract-method"
 
 open_questions:
-  - "Whether the template binds a team is not decided (contract open question 1)."
+  - "Settled: the template binds a team only once Standards approves it (contract open question 1)."
   - "The receiving Product Team subdomain differs between the context maps and the graph (contract open question 2)."
   - "No operation tells teams or contract tooling that the method changed (contract open question 3)."
   - "Other journeys use this capability; those uses are outside this design."

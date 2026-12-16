@@ -64,7 +64,7 @@ operations:
       - fact: "Notice of a late method"
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
-        note: "When the method cannot be ready by the fixed date (steward survey decision, Architecture & Standards 14). No context-map row names it yet."
+        note: "When the method cannot be ready by the fixed date, on the Technology portability & migration methods row (steward survey decision, Architecture & Standards 14; mgmt3-040)."
     preconditions: [1]
     guarantees: [2, 3, 4, 7, 8]
     errors:
@@ -77,7 +77,7 @@ operations:
         - "tech:role/portability-method-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "The declaration reaches the Technical Team on the two-way row with Shared services management (tech3-043); the replacement vendor and the tooling have their own rows (tech4-073 links 2 and 3), and the former undecided code for them is retired (tech5-014). The method does not wait for the replacement (The Board, P-22, fifth open register)."
 
   - id: "tech:operation/cross-team-migration-method/issue-migration-method"
@@ -175,6 +175,6 @@ events:
 
 open_questions:
   - "The method reaches the Product Teams with issue-migration-method's output on the widened technology transfer support row (tech4-073 link 1); no event id is named for that output, for the request to Component sourcing or for the method to CI/CD (the last two are inside the Technical Team)."
-  - "No operation receives the declaration as an event: no context-map row carries it to the Technical Team; it is named as an input fact only."
+  - "No operation receives the declaration as an event: it is carried on the two-way row with Shared services management (tech3-043), no event id exists for it yet, and it is named as an input fact only."
   - "No operation revises a supplied method or withdraws one: nothing recorded covers it."
   - "Other journeys use this capability; those uses are outside this design."

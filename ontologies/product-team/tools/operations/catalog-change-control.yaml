@@ -184,7 +184,7 @@ operations:
         from: "pt:subdomain/project-management"
         personal_data: false
         required: always
-        note: "No context-map row carries it here (contract open question 4)."
+        note: "No context-map row carries it here (contract open question 1)."
     outputs:
       - fact: "Whether the catalog is ready for the planned work"
         to: "pt:role/product-engineer"
@@ -205,8 +205,8 @@ operations:
         - "pt:role/contract-and-tool-curator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "No row carries planned work in or readiness out (contract open question 4). Where the line between a change of meaning and a fix falls was decided 10 December 2026 (pt3-043.5, contract guarantee 10): a disputed case raises pt.not-ready.change-of-meaning-not-approved until the team settles it."
+    open: false
+    open_note: "Where the line between a change of meaning and a fix falls was decided 10 December 2026 (pt3-043.5, contract guarantee 10): a disputed case raises pt.not-ready.change-of-meaning-not-approved until the team settles it."
 
   - id: "pt:operation/catalog-change-control/issue-pre-release-report"
     purpose: "Gather all findings (checks, competency tests, unanswered support questions, missing support input) into one pre-release report for Release planning."
@@ -253,7 +253,7 @@ operations:
     purpose: "Record a rollback of behaviour, and whether its meaning is withdrawn, so the catalog reverts only if the meaning is withdrawn."
     kind: command
     when_to_use: >-
-      Use it when DevOps tells the team a change of behaviour was rolled back (Product Ontology 14).
+      Use it when the team is told, from DevOps, that a change of behaviour was rolled back (Product Ontology 14).
     when_not_to_use: >-
       A rollback of behaviour leaves the catalog unchanged unless the meaning is withdrawn. A withdrawal of meaning
       is changed through the normal approval and version route, not here.
@@ -295,5 +295,6 @@ events:
 
 open_questions:
   - "No event is emitted: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain. A release of the consistency checks is consumed by check-ontology (added 10 December 2026 under point 23 of The Board's confirmations); Knowledge graph authoring runs the same checks inside the domain."
-  - "Whether the team must use the Technical Team's validation tooling is open (contract open question 5)."
-  - "issue-pre-release-report (guarantee 8, Product Ontology 11) and record-rollback (guarantee 9, Product Ontology 14) were added 9 December 2026 (open register pt-102); permissions are to be reassembled."
+  - "Whether the team must use the Technical Team's validation tooling is open (contract open question 2)."
+  - "issue-pre-release-report (guarantee 8, Product Ontology 11) and record-rollback (guarantee 9, Product Ontology 14) were added 9 December 2026 (open register pt-102)."
+  - "No row carries planned work in or readiness out for check-catalog-readiness (contract open question 1)."

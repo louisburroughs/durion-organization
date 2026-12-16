@@ -202,5 +202,5 @@ operations:
 
 open_questions:
   - "No event is emitted: no cross-domain contract carries an approved revision onward; the only row naming the standards runs from Technical standards into this subdomain and its owner is open (contract open question 1)."
-  - "No operation checks a team's documentation against the standards: rejection in the pipeline is not decided and sits in CI/CD practices & pipeline tooling (contract open question 4)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the standards and their revisions name no person."
+  - "No operation checks a team's documentation against the standards: the pipeline rejects an incomplete description (EP-OPS-06, approved 15 December 2026); which check rejects it is still open (contract open question 4)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the standards and their revisions name no person."

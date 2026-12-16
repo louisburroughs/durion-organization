@@ -192,7 +192,7 @@ operations:
 events:
   - id: "tech:event/knowledge-graph-and-catalog-method/method-version-approved"
     direction: emits
-    fact: "The approved method"
+    fact: "The knowledge graph and catalog method"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
     counterpart: "pt:subdomain/domain-modeling-context-mapping"

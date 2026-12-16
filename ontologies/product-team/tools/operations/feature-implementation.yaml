@@ -56,7 +56,7 @@ operations:
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
         required: conditional
-        note: "An optional input the team may use (Product Development 3); no context-map row carries it to a Product Team."
+        note: "An optional input the team may use (Product Development 3); it travels on the row 'technology transfer support; the method for a mandatory change' (fourth open register, tech4-060)."
       - fact: "The tooling for the mandatory change"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
@@ -248,5 +248,4 @@ events:
     operation: "pt:operation/feature-implementation/propose-feature-change"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries progress from Product engineering to Project management, the method into a Product Team, or discoveries to Local innovation."
-  - "Whether the team must follow the Technical Team's method or use its tooling for a mandatory change is undecided (contract open question 1)."
+  - "No event is emitted: no cross-domain contract carries progress from Product engineering to Project management or discoveries to Local innovation."

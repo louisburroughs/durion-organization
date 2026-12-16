@@ -81,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft piece of marketing material, before it is released or used in a campaign."
     open: true
-    open_note: "Contract open questions 3, 5, 6 and 7: corporate brand rules, positioning as a condition, naming a person, publishing catalog content."
+    open_note: "Contract open questions 5, 6 and 7: positioning as a condition, naming a person, publishing catalog content. Settled: corporate brand rules do not bind material that carries the product brand only (pt-110; Go-to-Market 12); the rule for a piece naming both brands stays a Proposal (contract guarantee 7)."
 
   - id: "pt:operation/marketing-materials-production/approve-material"
     purpose: "Approve a drafted piece after checking it, so that it can be released; or decline it."
@@ -91,7 +91,7 @@ operations:
       Declining is recorded here too: a declined piece does not stand.
     when_not_to_use: >-
       Never called by an AI agent.
-      It does not certify that the piece passed an advertising, consent or disclosure check: no such check is defined.
+      It does not certify that the piece passed an advertising or marketing-consent check: that check sits in Marketing material compliance check, and the rules it checks against are not yet stated.
     inputs:
       - fact: "The draft piece"
         from: "pt:subdomain/marketing"
@@ -115,7 +115,6 @@ operations:
     errors:
       - "pt.declined.marketing-material-not-accepted"
       - "pt.undecided.marketing-compliance-check-before-release"
-      - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/marketing-materials-production/approve-material"
     callers:
       roles:
@@ -128,7 +127,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft piece of marketing material, before it is released or used in a campaign."
     open: true
-    open_note: "Contract open questions 1 and 2: who checks against advertising and marketing-consent rules, and whether the disclosure gate applies."
+    open_note: "Contract open question 1: which advertising and marketing-consent rules a piece must meet is open; who checks is settled (Marketing material compliance check; Marketing & Analytics Enablement 8). Settled: product marketing passes no disclosure gate (Marketing & Analytics Enablement 9; contract open question 2)."
 
   - id: "pt:operation/marketing-materials-production/read-material"
     purpose: "Read a piece of marketing material and whether it is approved."
@@ -168,5 +167,5 @@ events: []
 
 open_questions:
   - "No operation lists material in circulation: no capability keeps that inventory (contract open question 4)."
-  - "The personal-data flags assume material names and shows no person; this is a proposal and has not been reviewed by Data Management & Security (contract open question 6)."
+  - "The personal-data flags assume material names and shows no person (contract open question 6). No decision settles this flag; the round 7 review left it a proposal."
   - "The Catalog steward and the Account executive read material on the strength of journey stages, not graph edges to this capability."

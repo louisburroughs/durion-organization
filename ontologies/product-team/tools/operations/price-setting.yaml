@@ -169,7 +169,7 @@ operations:
       Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit, or the limit has no value (the prices are then marked for re-check).
     when_not_to_use: >-
       Never use it for a proposal the team has not agreed, or for a price outside the limit.
-      It sets nothing up in billing: the agreed prices are handed over (Agreed price and plan handover) and Revenue collection & billing operations configures them.
+      It sets nothing up in billing: the agreed prices are handed over (Agreed price and plan handover) and configured in Revenue collection & billing operations.
     inputs:
       - fact: "The price proposal"
         from: "pt:subdomain/pricing-subscriptions"
@@ -251,7 +251,7 @@ events:
     operation: "pt:operation/price-setting/record-price-proposal"
 
 open_questions:
-  - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
+  - "No event carries the prices: they pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
   - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. Settled (fourth open register pt4-051, 11 December 2026): the request is pt:operation/price-setting/request-pricing-advice, emitting pt:event/price-setting/pricing-advice-requested; bss-financial-advisory adds the matching consumes entry in pricing-advice.yaml. Asking is never a gate (bss:catalog/policy/financial-advice-is-advisory)."
   - "Guarantee 12 (P-03): the dollar cap on one discount's value is not set until the first operating budget; check-price-against-limit cannot test it until then."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

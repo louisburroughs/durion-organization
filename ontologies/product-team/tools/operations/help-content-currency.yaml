@@ -159,8 +159,8 @@ operations:
       approver_role: "pt:role/education-content-author"
       moment: before_effect
       what_is_approved: "The drafted update to lagging help content, before it stands."
-    open: true
-    open_note: "Settled (steward survey, Product Ontology 14): this capability finds affected content and User guide and help content authoring rewrites it, so the draft this operation holds is the one authoring supplies. Whether the graph's mode reason (AI can redraft here) is changed is the graph's question."
+    open: false
+    open_note: "Settled (steward survey, Product Ontology 14): this capability finds affected content and User guide and help content authoring rewrites it, so the draft this operation holds is the one authoring supplies."
 
   - id: "pt:operation/help-content-currency/approve-content-update"
     purpose: "Approve a drafted update after checking it, so that the content is in step; or decline it."
@@ -209,10 +209,18 @@ operations:
     open: true
     open_note: "Contract open questions 4, 6 and 7: the legal accessibility standard, disclosure gate, telling customers. Timing is settled: an approved update is published at release and reverts on a rollback (steward survey, Product Ontology 14). The route to customers is settled: one source, help centre and in-product help (steward survey, Shared Operations other 19); the accessibility guidance comes from the Technical Team (Customer Experience 11)."
 
-events: []
+events:
+  - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    direction: consumes
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "pt:operation/help-content-currency/check-content-currency"
 
 open_questions:
   - "The approved update is handed to User guide and help content authoring for publication inside the subdomain; whether that hand-over or this capability's own operation governs is open (contract open question 1)."
   - "No operation tells customers who relied on content later found wrong (contract open question 7)."
-  - "The personal-data flags assume support reports and content name no person and show no customer data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 10)."
+  - "The personal-data flags assume support reports and content name no person and show no customer data (contract open question 10). No decision settles this flag; the round 7 review left it a proposal."
+  - "Whether the graph's mode reason for this capability (AI can redraft here) is changed is the graph's question: the capability finds affected content and User guide and help content authoring rewrites it (steward survey, Product Ontology 14). Moved here from propose-content-update's open note in approval round 7."
   - "The Product marketer, named at stage 8 for positioning, has no operation here."

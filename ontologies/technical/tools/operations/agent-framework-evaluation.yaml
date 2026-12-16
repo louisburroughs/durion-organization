@@ -46,7 +46,7 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
-        note: "Open: no context-map row from the sandboxes to Automation & agent tooling."
+        note: "On the context-map row 'a ready sandbox; notice of a breach that requires retesting' (AI & Agent Engineering 11 and 12)."
       - fact: "The practical experiments behind an evaluation"
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false
@@ -142,7 +142,7 @@ operations:
       record in a session a person is driving.
     when_not_to_use: >-
       Never before the stage 2 checks are done. It enters nothing in the register itself, demonstrates
-      nothing to teams (Adoption support does), runs no build-or-buy for a candidate that is neither
+      nothing to teams (that sits in Adoption support), runs no build-or-buy for a candidate that is neither
       bought nor built, and requires no team to adopt.
     inputs:
       - fact: "The framework evaluation"
@@ -206,7 +206,7 @@ operations:
     open_note: "Contract open question 5: no context-map row carries an evaluation to Component sourcing, the register or Packaging & dissemination, so their roles are not callers."
 
 open_questions:
-  - "No operation demonstrates a framework to teams: Adoption support does (decisions-steward-survey, AI & Agent Engineering 9)."
+  - "No operation demonstrates a framework to teams: that sits in Adoption support (decisions-steward-survey, AI & Agent Engineering 9)."
   - "No operation publishes the reasons for not recommending: where and by which capability is open (contract open question 4)."
   - "The Sourcing analyst (stage 4), the Component maintainer (stage 5) and the Innovation disseminator (stage 6) are not callers: no context-map row carries an evaluation across the domain boundary (contract open question 5)."
   - "No events: no cross-domain contract carries anything out of Automation & agent tooling for this capability."

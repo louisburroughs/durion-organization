@@ -226,5 +226,5 @@ events:
 open_questions:
   - "What stage 4 registers for a business data asset declared with no model offered (contract open question 1)."
   - "Registration criteria, the versioning convention and entry statuses are not defined (contract open questions 2 and 4)."
-  - "The Data steward's read of registry entries has a context-map row (data catalog, stewardship) but no cross-domain contract."
+  - "The Data steward's read of registry entries is carried by the contract between the two domains for the row data catalog, stewardship (tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship)."
   - "Other journeys use this capability (status updates, new versions, re-homing); those uses are outside this design."

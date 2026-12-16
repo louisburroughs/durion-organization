@@ -255,5 +255,5 @@ events:
 
 open_questions:
   - "Settled (Product Ontology 17; Q-126, second confirmation cycle): at the team's request the Technical Team may draft from all four artifact kinds, as labelled proposals the team reviews; propose-ontology-drafts covers it, with the Technical Team's Ontology methodologist among its callers (contract guarantees 6 and 7)."
-  - "No review of the personal-data flags by Data Management & Security has been done; the artifacts may hold personal data."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The artifacts may hold personal data."
   - "The approver of drafts is a Product Team role; this is the team's own review of its drafts, not a Technical Team gate."

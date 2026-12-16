@@ -49,7 +49,7 @@ operations:
         from: "tech:subdomain/specification-contract-methods"
         personal_data: false
         required: conditional
-        note: "When aligning with the DDR practice, over the agreed link (Knowledge Engineering 10). What the link carries is not defined (contract open question 1)."
+        note: "When aligning with the DDR practice, over the agreed link (Knowledge Engineering 10). The link carries identifiers only, in both directions (tech-057, 9 December 2026)."
     outputs:
       - fact: "A drafted revision"
         to: "tech:role/reference-architect"
@@ -176,7 +176,6 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the method to a Product Team, so the Product engineer's access is open."
 
 open_questions:
-  - "ADR practice sits here and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10); what the link carries is not defined (contract open question 1)."
   - "No context-map row carries the ADR method to Product Teams (contract open question 2)."
   - "No operation tells teams that the method changed (contract open question 3)."
   - "Other journeys use this capability (tech:journey/architecture-decision-recording, stage 1); those uses are outside this design."

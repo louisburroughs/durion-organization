@@ -196,5 +196,5 @@ events:
     operation: "pt:operation/customer-need-synthesis/approve-stated-need"
 
 open_questions:
-  - "The personal-data flags are false on the Proposed shape that a stated need names no person; whether it may is open (contract open question 2). Not reviewed by Data Management & Security."
+  - "The personal-data flags are false on the Proposed shape that a stated need names no person; whether it may is open (contract open question 2). No decision settles this flag; the round 7 review left it a proposal."
   - "The Customer success partner reads stated needs for Customer experience design on the journey's evidence (Designing the customer experience, stage 1); the graph gives that role no edge to this capability."

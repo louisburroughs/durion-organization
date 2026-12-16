@@ -67,7 +67,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the step is offered to the Product Teams as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
+    open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, whether the 'MCP generators' row also carries the step, and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
 
   - id: "tech:operation/mcp-catalog-refresh/list-refresh-steps"
     purpose: "List the catalog refresh steps offered as pipeline tooling and the released generator version each runs, or that none is offered yet."
@@ -168,6 +168,6 @@ events:
 
 open_questions:
   - "No operation runs the step: running it and refreshing the catalog are the team's, in its own pipeline."
-  - "The event uses the row 'pipeline tooling, CI checks', a Proposed route; that contract's Exposed table does not yet list the step (contract open question 2)."
+  - "The event uses the row 'pipeline tooling, CI checks' (decision, Delivery Practices & Tooling 4; open register tech-033), whose contract lists the step in its Exposed table; whether the 'MCP generators' row also carries it is open (contract open question 2)."
   - "The withdraw operation is wholly open until a rule on faulty or withdrawn generator versions exists (contract open question 4)."
   - "Other journeys use this capability (two Technical journeys on adopting and setting up the refresh, and generator fault correction); only their shared needs are designed here."

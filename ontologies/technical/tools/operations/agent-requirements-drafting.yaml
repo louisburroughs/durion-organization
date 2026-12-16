@@ -116,8 +116,8 @@ operations:
       Use it when the Agent tooling engineer has confirmed the draft and it is to go forward on the
       standards path.
     when_not_to_use: >-
-      It submits nothing to Standards and makes nothing binding: AI agent standards proposal hands the
-      finished draft to Technical standards, which submits it, and Standards decides. The draft crosses
+      It submits nothing to Standards and makes nothing binding: the finished draft is handed on in AI agent
+      standards proposal, submitted from Technical standards and decided in Standards. The draft crosses
       only on the row "finished AI agent requirements draft, for submission".
     inputs:
       - fact: "The confirmed draft of the AI agent requirements"
@@ -184,4 +184,4 @@ events: []
 
 open_questions:
   - "No event is emitted: no cross-domain contract carries the draft to Technical standards."
-  - "No operation submits to Standards or approves requirements: that is Technical standards' and Standards'."
+  - "No operation submits to Standards or approves requirements: that sits in Technical standards and in Standards."

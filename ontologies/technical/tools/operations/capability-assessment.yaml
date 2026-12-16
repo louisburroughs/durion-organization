@@ -135,6 +135,7 @@ operations:
       - "tech.not-ready.assessment-not-judged-by-assessor"
       - "tech.undecided.assessment-disputed-by-person"
       - "tech.withdrawn.person-left-during-development"
+      - "tech.not-ready.assessment-consent-not-recorded"
     permission: "tech:permission/capability-assessment/record-assessment"
     callers:
       roles:
@@ -181,4 +182,4 @@ open_questions:
   - "No event is defined: every pass stays inside Talent Development (onboarding to assessment to development planning in one subdomain; the Mentor's observations from Mentoring & skill growth), whose subdomains may share a model."
   - "Nothing is reported to the Management Team or read by Team Management: no context-map row carries either (contract open question 5)."
   - "No role exists in a graph for the person assessed, so the person is no caller of any operation; whether the person reads or confirms the assessment is open."
-  - "No review of the personal-data flags by Data Management & Security has been done. Decided (Data Management & Security 18): consent is recorded by the team, the personal data sits in the team's own restricted store under the retention schedule, and a privacy referral runs alongside without stopping the work; where the store sits is not agreed."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. Decided (Data Management & Security 18): consent is recorded by the team, the personal data sits in the team's own restricted store under the retention schedule, and a privacy referral runs alongside without stopping the work; where the store sits is not agreed."

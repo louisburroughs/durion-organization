@@ -51,17 +51,17 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: conditional
-        note: "Once one is approved; no row carries them to this subdomain (contract open question 4)."
+        note: "Once one is approved; no row carries them to this subdomain (contract open question 1)."
       - fact: "Business Support's security and privacy policies"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "While no AI agent standard is approved (Product Ontology 9); no row carries them to this subdomain (contract open question 4)."
+        note: "While no AI agent standard is approved (Product Ontology 9); no row carries them to this subdomain (contract open question 1)."
       - fact: "What a wrong action was traced to"
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When the capability starts from a wrong action; no row (contract open question 6)."
+        note: "When the capability starts from a wrong action; no row (contract open question 3)."
     outputs:
       - fact: "The candidate list"
         to: "pt:role/contract-and-tool-curator"
@@ -79,8 +79,8 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What to check against before a standard exists is decided (Product Ontology 9). Still open, contract open question 4: neither the standards nor the security policies reach this subdomain on a context-map row."
+    open: false
+    open_note: "What to check against before a standard exists is decided (Product Ontology 9)."
 
   - id: "pt:operation/agent-tool-exposure/record-exposure-decision"
     purpose: "Records that the team has decided by consensus to expose a capability to the product's AI agent, with the permissions its tool requires, and whether the exposure is provisional."
@@ -108,7 +108,7 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: conditional
-        note: "When an exception was asked; no row (contract open question 4)."
+        note: "When an exception was asked; no row (contract open question 1)."
       - fact: "The team's consensus decision"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -138,8 +138,8 @@ operations:
         - "pt:role/contract-and-tool-curator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who decides (the team by consensus, Product Ontology 1) and what to check against before a standard exists (Product Ontology 9) are decided. Which actions need a person's confirmation was decided 10 December 2026 (third open register, pt3-043.13; contract guarantee 9). Still open, contract open question 5: the cross-domain contract does not yet list the decision. The error code for a provisional exposure outside the security policies is `pt.declined.provisional-exposure-outside-security-policies`, defined in errors.md."
+    open: false
+    open_note: "Who decides (the team by consensus, Product Ontology 1) and what to check against before a standard exists (Product Ontology 9) are decided. Which actions need a person's confirmation was decided 10 December 2026 (third open register, pt3-043.13; contract guarantee 9). The error code for a provisional exposure outside the security policies is `pt.declined.provisional-exposure-outside-security-policies`, defined in errors.md."
 
   - id: "pt:operation/agent-tool-exposure/decline-exposure-request"
     purpose: "Records that a request for a tool is declined, with its reasons."
@@ -204,8 +204,8 @@ operations:
         - "pt:role/contract-and-tool-curator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 4: no context-map row runs from Contracts & MCP tool catalog to Standards; the exception row runs from Product engineering."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/agent-tool-exposure/read-exposure-decision"
     purpose: "Gives whether a capability is exposed to the product's AI agent and the permissions its tool requires."
@@ -239,10 +239,13 @@ operations:
         - "pt:role/site-reliability-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 6: the Site reliability engineer reads it across a domain boundary no context-map row carries."
+    open: false
+    open_note: ""
 
 open_questions:
   - "No AI agent standard is approved or written; until one is, exposures are provisional after a check against Business Support's security and privacy policies (Product Ontology 9)."
   - "The team decides an exposure by consensus (Product Ontology 1); no approval block is set because the mode is AI-assisted."
-  - "No event is declared: the cross-domain contract to Product engineering does not list the exposure decision among what it exposes (contract open question 5)."
+  - "No event is declared: the cross-domain contract to Product engineering does not list the exposure decision among what it exposes (contract open question 2)."
+  - "Neither the approved AI standards nor Business Support's security and privacy policies reach this subdomain on a context-map row (contract open question 1)."
+  - "No context-map row runs from Contracts & MCP tool catalog to Standards; the exception row runs from Product engineering (contract open question 1)."
+  - "The Site reliability engineer reads the exposure decision across a domain boundary no context-map row carries (contract open question 3)."

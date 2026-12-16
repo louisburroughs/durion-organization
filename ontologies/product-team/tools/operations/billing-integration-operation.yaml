@@ -58,8 +58,8 @@ operations:
         - "pt:role/delivery-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: false
-    open_note: ""
+    open: true
+    open_note: "Contract open question 4: whether the stop-or-resumption facts carry personal data, and which other facts on a customer's means of payment pass."
 
   - id: "pt:operation/billing-integration-operation/check-integration-status"
     purpose: "Check whether the standard billing service is embedded in the product and the integration is running."

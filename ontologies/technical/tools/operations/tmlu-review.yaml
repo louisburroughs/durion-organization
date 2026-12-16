@@ -67,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who in the team reads the content of a member's TMLU is decided (Talent Development other 12: the member, the affected colleagues and whoever holds the TMLU record; role parked); an AI agent or any other reader gets tech.not-permitted.tmlu-content-stays-in-the-team, and tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16). Still open: whether a review needs the evidence of delivered work outside a shortfall."
+    open_note: "Who in the team reads the content of a member's TMLU is decided (Talent Development other 12: the member, the affected colleagues and whoever holds the TMLU record; role parked); an AI agent or any other reader gets tech.not-permitted.tmlu-content-stays-in-the-team, and tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16). Still open: whether a review needs the evidence of delivered work outside a shortfall. How far the rule that no AI agent reads the content of a TMLU (C-04) reaches for this operation is open (approval round 7)."
 
   - id: "tech:operation/tmlu-review/record-review-result"
     purpose: "Record that people have reviewed a member's TMLU and which result they reached: confirmed, or a revision needed."

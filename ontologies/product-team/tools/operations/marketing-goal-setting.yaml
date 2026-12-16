@@ -149,4 +149,4 @@ events: []
 
 open_questions:
   - "No event is written: the goals stay inside Go-to-Market, and no context-map row carries the draft to Consensus decisions & escalation (contract open question 6)."
-  - "The personal-data flags assume goals are set per segment and channel and name no person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume goals are set per segment and channel and name no person. No decision settles this flag; the round 7 review left it a proposal."

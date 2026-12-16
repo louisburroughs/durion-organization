@@ -1,4 +1,4 @@
-# Tool design for the capability "Learning effectiveness review". Draft.
+# Tool design for the capability "Learning effectiveness review".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/learning-effectiveness-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -274,7 +274,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months; each piece is recorded with the day it was collected, from which its 12 months run (P-27, fourth open register). The summary and the deletion are written by write-feedback-summary and delete-raw-feedback (tech4-036). The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
+    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months; each piece is recorded with the day it was collected, from which its 12 months run (P-27, fourth open register). The summary and the deletion are written by record-feedback-summary and dispose-raw-feedback (tech4-036). The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
 
   - id: "tech:operation/learning-effectiveness-review/record-feedback-summary"
     purpose: "Write, after the review of the team's talent practices, a summary of the collected member feedback that names no member."
@@ -284,7 +284,7 @@ operations:
       used the collected member feedback. An AI agent may draft the summary in a session a person is driving.
     when_not_to_use: >-
       Never write a member's name, or anything from which a member is named, into the summary. It does not
-      delete the raw feedback (delete-raw-feedback does that), records no progress finding and hands nothing
+      delete the raw feedback (dispose-raw-feedback does that), records no progress finding and hands nothing
       to Business Support (hand-over-materials-feedback does that, aggregated).
     inputs:
       - fact: "The collected member feedback"
@@ -314,8 +314,9 @@ operations:
     purpose: "Record that a legal hold placed through Records management & retention covers raw member feedback, or has been lifted."
     kind: command
     when_to_use: >-
-      Use it when Records management & retention tells the team that a legal hold covers raw member
-      feedback it keeps, or that the hold is lifted, so that deletion is paused or goes ahead again (P-28).
+      Use it when the team is told, by the hold notice from Records management & retention, that a legal
+      hold covers raw member feedback it keeps, or that the hold is lifted, so that deletion is paused or
+      goes ahead again (P-28).
     when_not_to_use: >-
       The team places no hold of its own and lifts none by itself. It shows the feedback to nobody beyond the
       Talent pathway steward and the Capability assessor, and produces nothing for whoever placed the hold.
@@ -424,8 +425,8 @@ events:
     operation: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
 
 open_questions:
-  - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model. The Business Support side does not yet name a consumed event."
+  - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model."
   - "The review across members (talent practice review and other journeys) has no operation."
   - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
-  - "Member feedback on talent practices (P-72, third open register; P-27 and P-28, fourth open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; each piece of raw feedback deleted 12 months after it was collected; a legal hold pauses deletion. write-feedback-summary, record-feedback-legal-hold and delete-raw-feedback are Proposals (tech4-036); all three rules are marked as needing evidence. No event: the hold comes from Records management & retention with no context-map row (contract open question 10)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Member feedback on talent practices (P-72, third open register; P-27 and P-28, fourth open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; each piece of raw feedback deleted 12 months after it was collected; a legal hold pauses deletion. record-feedback-summary, record-feedback-legal-hold and dispose-raw-feedback are Proposals (tech4-036); all three rules are marked as needing evidence. No event: the hold reaches the team on Business Support's Technical hold-notice row (bss5-056; contract open question 10)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

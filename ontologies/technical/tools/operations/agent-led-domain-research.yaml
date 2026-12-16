@@ -113,8 +113,8 @@ operations:
       approver_role: "tech:role/agent-methods-engineer"
       moment: before_effect
       what_is_approved: "That the drafted version may be made available to Product Teams."
-    open: true
-    open_note: "Contract open question 3: whether the Agent methods engineer approves alone is not recorded. Settled: the sandbox trial is the check and no version is approved before it has run (open-register tech-041; second confirmation cycle, Q-120; contract precondition 5)."
+    open: false
+    open_note: "Settled: the Agent methods engineer approves a version once its trial has run (AI & Agent Engineering 10; contract open question 3); the sandbox trial is the check and no version is approved before it has run (open-register tech-041; second confirmation cycle, Q-120; contract precondition 5)."
 
   - id: "tech:operation/agent-led-domain-research/decline-domain-research-method"
     purpose: "Decline a drafted version that does not keep findings cited, allowed or apart from policy, so that it does not stand."
@@ -205,4 +205,4 @@ events:
 open_questions:
   - "No operation of its own receives a revised ontology engineering method: the \"method revised\" message on the row \"knowledge-engineering method\" is an input of the propose operation (Knowledge Engineering 11)."
   - "No operation records the sandbox trial (stage 4 of tech:journey/domain-agent-method-release), and nothing records on whose domain a version may be tried (contract open questions 2 and 4)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

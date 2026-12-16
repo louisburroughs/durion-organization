@@ -149,4 +149,4 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row carries the channel proposal from Go-to-Market to Consensus decisions & escalation (contract open question 5)."
-  - "The personal-data flags assume channels and proposals name no customer; not reviewed by Data Management & Security."
+  - "The personal-data flags assume channels and proposals name no customer. No decision settles this flag; the round 7 review left it a proposal."

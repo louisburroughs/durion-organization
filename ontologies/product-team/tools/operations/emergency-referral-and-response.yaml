@@ -116,12 +116,12 @@ operations:
     purpose: "Record what the Management Team returned on the team's referral: not declared, declared, or a binding decision that binds the team."
     kind: command
     when_to_use: >-
-      Use it when Enterprise risk has answered the team's referral or has made a binding decision that binds
-      the team. A binding decision is recorded as received and passed to the Work coordinator to fit into the
+      Use it when the team's referral has been answered from Enterprise risk, or a decision that binds the team
+      has been made there. A binding decision is recorded as received and passed to the Work coordinator to fit into the
       team's planned work.
     when_not_to_use: >-
       Never to record a binding decision as a decision the team reached by consensus: that is not the team's
-      decision. It does not close the emergency: Enterprise risk closes it, and the team records the closure
+      decision. It does not close the emergency: it is closed in Enterprise risk, and the team records the closure
       it receives. It approves no outside message.
     inputs:
       - fact: "That the referral is declared an emergency, or is not declared"

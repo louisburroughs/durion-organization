@@ -187,5 +187,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row leaves Product succession & continuity for the Management Team, and whether the health judgement is part of the product results the existing cross-domain contract carries is open (contract open question 1). The Portfolio steward is therefore not a caller of any operation."
   - "No command carries an approval block: the mode is AI-assisted. The person's judgement is its own operation (record-health-judgement), which no AI agent may call."
-  - "The judgement is flagged as personal data as a precaution, because it is a judgement about people; the flags have not been reviewed by Data Management & Security."
+  - "The judgement is flagged as personal data as a precaution, because it is a judgement about people. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "check-result-indicators is the deterministic part (the graph's secondary mode); which indicators and rules it applies are not defined."

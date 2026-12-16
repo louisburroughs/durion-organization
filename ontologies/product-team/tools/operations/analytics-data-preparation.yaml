@@ -62,7 +62,7 @@ operations:
       Use it once the question is recorded, to make the data ready for the analysis capabilities.
     when_not_to_use: >-
       Never use it for a question no person has framed.
-      It records no finding and prepares nothing that names a person while the rule on that is open.
+      It records no finding. It prepares data de-identified by default, and identifiable customer data only where the customer contract and the applicable state or provincial law allow (contract guarantee 7).
     inputs:
       - fact: "The analysis question"
         from: "pt:subdomain/business-analytics"
@@ -93,7 +93,7 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analysis-question-not-framed"
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: what customer data may be prepared (contract open question 1)."
+    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Settled in part (Marketing & Analytics Enablement 11; contract guarantee 7): data is prepared de-identified by default, and identifiable customer data only where the customer contract and the applicable state or provincial law allow. Still open: which US states and Canadian provinces apply (contract open question 1)."
 
   - id: "pt:operation/analytics-data-preparation/check-prepared-data"
     purpose: "Tell whether data has been prepared for a question, and what it includes and leaves out."
@@ -182,5 +182,5 @@ events:
     operation: "pt:operation/analytics-data-preparation/record-prepared-data"
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries prepared data, a data quality report or a method need out of Business analytics."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "No event is emitted: no cross-domain contract carries prepared data, a data quality report or a method need out of Business analytics. Billing and revenue data are consumed on the event listed above."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

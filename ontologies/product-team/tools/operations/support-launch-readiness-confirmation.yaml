@@ -4,7 +4,7 @@
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
 #
-# Kept visible: readiness is confirmed only by a person, once the three checks hold;
+# Kept visible: readiness is confirmed only by a person, once the checks of the minimum list hold;
 # the capability does not decide whether the launch waits.
 
 id: "pt:tools/operations/support-launch-readiness-confirmation"
@@ -68,7 +68,7 @@ operations:
       required: true
       approver_role: "pt:role/support-specialist"
       moment: before_effect
-      what_is_approved: "The recorded result of the three checks, before it is used to confirm readiness."
+      what_is_approved: "The recorded result of the checks of the minimum list, before it is used to confirm readiness."
     open: false
     open_note: ""
 

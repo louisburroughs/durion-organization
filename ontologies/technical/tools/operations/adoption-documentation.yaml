@@ -202,8 +202,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: no cross-domain contract exists for 'Packaging & dissemination | packaged reusable assets', and no row carries documentation to Customer success & accounts."
+  - "No event is defined: the cross-domain contract for 'Packaging & dissemination | packaged reusable assets' exposes a packaged asset once its adoption documentation is approved and names no event for the documentation; no row carries documentation to Customer success & accounts."
   - "No operation takes in the approved off-boarding tools from Automation & agent tooling as a command: they are an input fact, and no row carries them here (contract open question 2)."
   - "No operation revises or withdraws approved documentation: how documentation follows a revised version of the tools is open (contract open question 5)."
   - "No operation records an adoption: that is the recommendation and adoption register, in Reusable frameworks & components."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

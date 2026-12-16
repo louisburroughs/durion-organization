@@ -2,9 +2,10 @@
 #
 # Proposed method (Technical Team); a specification-first design. NOTHING HERE
 # IS IMPLEMENTED OR DEPLOYED. Written from the capability contract for
-# pt:journey/member-hiring, stage 2 only ("Check of the hire against the team
-# budget"). The capability's other eight journeys, including setting the
-# budget itself, are not designed here.
+# pt:journey/member-hiring, stage 2 ("Check of the hire against the team
+# budget"), with the hand-over of the agreed budget and the funding request
+# for a new product's first budget (Finance 8 and 9). Drafting the budget
+# itself is not designed here.
 
 id: "pt:tools/operations/operating-budget-planning"
 status: draft
@@ -31,9 +32,10 @@ operations:
       binds: the vacancy can be opened only on a result of fits. Whether and
       when it may be asked again is Open (contract open question 8).
     when_not_to_use: >-
-      Do not use it to ask whether the hire fits the corporate personnel and
-      budget procedures: they are not defined, and only the result against the
-      team's own budget is given. It changes nothing. It is the team's own
+      Do not use it to ask whether the hire fits the corporate personnel
+      procedures: they are not written, and only the result against the
+      team's own budget, at full cost for the rest of the budget period, is
+      given (P-19). It changes nothing. It is the team's own
       check: never an approval, a confirmation or a refusal of the hire by any
       role or any other team.
 
@@ -52,7 +54,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Whether it must be the agreed budget for the current period is Open (contract open question 6)."
+        note: "The agreed budget in force at the time of the check (contract precondition 3; pt2-024); before a first operating budget, the product's funding envelope (bss4-046)."
     outputs:
       - fact: "The result of the check: whether the planned hire fits the team's operating budget (fits / does not fit)"
         to: "pt:subdomain/membership-hiring"
@@ -257,7 +259,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Recorded through approve-budget-decision. Whether the budget must be the agreed one for the current period is Open (contract open question 6)."
+        note: "Recorded through approve-budget-decision. The agreed budget in force at the time of the check (contract precondition 3; pt2-024); before a first operating budget, the product's funding envelope (bss4-046)."
     outputs:
       - fact: "The agreed budget, as an agreed message"
         to: "mgmt:subdomain/accounting-financial-reporting"
@@ -283,8 +285,8 @@ operations:
       moment: before_effect
       what_is_approved: "That the budget handed over is the one the team agreed by consensus."
 
-    open: true
-    open_note: "Added from FINAL-SET.md (pt-089, a W row). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/agreed-budget-handed-over, consumed by mgmt:capability/team-and-consolidated-bookkeeping, under pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget. Open: the Management operation that consumes it is not designed."
+    open: false
+    open_note: "Added from FINAL-SET.md (pt-089, a W row). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/agreed-budget-handed-over, consumed by mgmt:capability/team-and-consolidated-bookkeeping, under pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget. The Management Team's Team and consolidated bookkeeping consumes it."
 
   - id: "pt:operation/operating-budget-planning/request-extra-funding"
     purpose: "Sends a funding request for a new product's first budget to Product portfolio management, which decides with Capital planning."

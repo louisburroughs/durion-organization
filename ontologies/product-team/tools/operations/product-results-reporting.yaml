@@ -40,7 +40,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "The team's P&L arrives as an agreed message from Team budget & P&L (Product Evolution 19); the context-map row is not yet written. Which results and which period are not recorded (contract open questions 2 and 3)."
+        note: "The team's P&L arrives as an agreed message from Team budget & P&L (Product Evolution 19); the context-map row is drawn. Which results and which period are not recorded (contract open questions 2 and 3)."
       - fact: "Usage and results analysis for the report"
         from: "pt:role/business-analyst"
         personal_data: false
@@ -293,4 +293,4 @@ open_questions:
   - "The Team governance liaison is a caller because journey stages name the role for submission; the graph gives it no edge to this capability."
   - "The approval on record-portfolio-decisions-received follows the capability's mode; it covers the faithfulness of the record, never the Management Team's decision."
   - "What a report must contain and the period it covers are not recorded (contract open question 2); a builder cannot fix the report's shape until they are."
-  - "The personal-data flags assume the analysis and the capacity received name no customer or person (contract open question 7); not reviewed by Data Management & Security."
+  - "The personal-data flags assume the analysis and the capacity received name no customer or person (contract open question 7). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

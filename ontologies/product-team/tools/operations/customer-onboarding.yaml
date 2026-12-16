@@ -66,6 +66,7 @@ operations:
       - "pt.not-ready.agreed-terms-not-received"
       - "pt.not-permitted.onboarding-agrees-no-terms"
       - "pt.undecided.handover-to-onboarding-not-agreed"
+      - "pt.not-ready.expansion-setup-not-requested"
     permission: "pt:permission/customer-onboarding/record-onboarding-plan"
     callers:
       roles:
@@ -165,7 +166,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "When the setup called for integrations; whether approved before hand-back is open (contract open question 7)."
+        note: "When the setup called for integrations; handed back only after the Product engineer role has approved them and DevOps has deployed them through Release deployment (steward survey, Product Development 9; contract guarantee 12)."
       - fact: "The customer's answer"
         from: "external party: customers"
         personal_data: true
@@ -185,11 +186,14 @@ operations:
         to: "pt:role/education-content-author"
         personal_data: false
     preconditions: [2, 3, 4]
-    guarantees: [3, 5, 7, 8]
+    guarantees: [3, 5, 7, 8, 12]
     errors:
       - "pt.not-ready.onboarding-plan-not-recorded"
       - "pt.not-ready.setup-not-handed-back"
       - "pt.not-ready.migration-result-not-approved"
+      - "pt.not-ready.acceptance-criteria-not-agreed"
+      - "pt.declined.setup-not-accepted"
+      - "pt.declined.setup-refused-twice"
     permission: "pt:permission/customer-onboarding/record-customer-acceptance"
     callers:
       roles:
@@ -197,7 +201,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled by the steward survey (Customer Experience 1). Proposed codes `pt.not-ready.acceptance-criteria-not-agreed`, `pt.declined.setup-not-accepted` and `pt.declined.setup-refused-twice` are defined in errors.md."
+    open_note: "Settled by the steward survey (Customer Experience 1). Codes `pt.not-ready.acceptance-criteria-not-agreed`, `pt.declined.setup-not-accepted` and `pt.declined.setup-refused-twice` are defined in errors.md."
 
   - id: "pt:operation/customer-onboarding/hand-over-to-customer-success"
     purpose: "Record that onboarding has ended and pass the customer's ongoing relationship to Customer success & accounts."
@@ -221,6 +225,7 @@ operations:
     guarantees: [9]
     errors:
       - "pt.not-found.customer-onboarding-not-found"
+      - "pt.not-ready.setup-not-accepted"
     permission: "pt:permission/customer-onboarding/hand-over-to-customer-success"
     callers:
       roles:
@@ -282,4 +287,4 @@ events:
 open_questions:
   - "No operation hands the customer's data to DevOps: how it arrives and which rules govern it are open (contract open question 5)."
   - "The training need is passed to Customer training delivery inside the same subdomain; no event is written for it."
-  - "The personal-data flags assume the customer may be a person or name a contact; they have not been reviewed by Data Management & Security."
+  - "The personal-data flags assume the customer may be a person or name a contact. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

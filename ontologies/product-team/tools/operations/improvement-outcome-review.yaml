@@ -218,4 +218,4 @@ events:
 open_questions:
   - "Every roadmap item states a measurable intended result (Product Evolution 18) in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (P-55, pt3-060, 10 December 2026); the comparison reads that measure against baseline and target."
   - "No context-map row carries the release from DevOps; the input is named, but no event or agreed message can be designed for it."
-  - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7); not reviewed by Data Management & Security."
+  - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

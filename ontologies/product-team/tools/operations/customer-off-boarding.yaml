@@ -71,6 +71,7 @@ operations:
       - "pt.not-ready.off-boarding-data-rules-not-available"
       - "pt.undecided.customer-data-return-terms"
       - "pt.not-permitted.off-boarding-step-done-where-it-sits"
+      - "bss.not-permitted.departure-from-binding-off-boarding-part"
     permission: "pt:permission/customer-off-boarding/propose-off-boarding-case"
     callers:
       roles:
@@ -84,7 +85,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the case states the ending, what the contract obliges and how the process and the data rules apply to this customer."
     open: true
-    open_note: "The process and the data rules are not in the repository; data-return terms and where a departure's reason is recorded are open (contract open questions 1, 4 and 11). The split with Product retirement execution is settled (contract open question 5; Product Evolution 13, Customer Experience 9): a retirement step other than the per-customer case gives pt.not-permitted.off-boarding-step-done-where-it-sits. Proposed code bss.not-permitted.departure-from-binding-off-boarding-part is not yet in errors.md."
+    open_note: "The process and the data rules are not in the repository; data-return terms and where a departure's reason is recorded are open (contract open questions 1, 4 and 11). The split with Product retirement execution is settled (contract open question 5; Product Evolution 13, Customer Experience 9): a retirement step other than the per-customer case gives pt.not-permitted.off-boarding-step-done-where-it-sits. Code `bss.not-permitted.departure-from-binding-off-boarding-part` is defined in Business Support's errors.md (steward survey, Legal 13)."
 
   - id: "pt:operation/customer-off-boarding/approve-off-boarding-case"
     purpose: "Approve a prepared off-boarding case, so that the ending of the subscription, the closure of the environment and the return or deletion of data are called for where each sits."
@@ -124,6 +125,7 @@ operations:
       - "pt.not-permitted.off-boarding-step-done-where-it-sits"
       - "pt.undecided.off-boarding-handover-not-agreed"
       - "pt.withdrawn.customer-withdrew-cancellation"
+      - "pt.not-permitted.retirement-closures-approved-as-a-set"
     permission: "pt:permission/customer-off-boarding/approve-off-boarding-case"
     callers:
       roles:
@@ -324,4 +326,4 @@ open_questions:
   - "The process, the data rules and the tools are consumed from Business Support's and the Technical Team's events on their cross-domain contracts (open register 2, confirmation 23); whether the tools are a condition of off-boarding stays open (contract open question 1). The rows to DevOps and (once widened) to Pricing & subscriptions run inside the Product Team; no cross-domain contract is written for them, and no row carries the call to stop billing, so no event is emitted."
   - "The off-boarding process and the data rules are not in the repository, so the steps of a case cannot be designed further (contract open question 1)."
   - "The Pricing steward and the Delivery engineer read an off-boarding on the journeys' evidence; the graph gives those roles no edge to this capability."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

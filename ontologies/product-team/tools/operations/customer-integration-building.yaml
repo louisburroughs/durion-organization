@@ -34,7 +34,7 @@ operations:
       Do not use it without a stated integration or an environment, to set up
       an environment, migrate data, deploy to production or grant access. Do
       not use it to deal with the customer's technical people directly: that
-      route is undecided.
+      contact is led and arranged by Customer onboarding & education (Product Development 10).
     inputs:
       - fact: "The integration request"
         from: "pt:subdomain/customer-onboarding-education"
@@ -144,7 +144,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built integration."
     open: true
-    open_note: "Contract open questions 3 and 7: no cross-domain contract carries the hand-back, and what exactly is approved. Release before hand-back was settled 7 December 2026 (Product Development 9)."
+    open_note: "Contract open question 7: what exactly is approved. The hand-back travels on pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work, Required row 'The integrations built'. Release before hand-back was settled 7 December 2026 (Product Development 9)."
 
   - id: "pt:operation/customer-integration-building/decline-customer-integration"
     purpose: "Decline a built integration, so that it does not stand and nothing is handed back."
@@ -236,6 +236,5 @@ events:
     operation: "pt:operation/customer-integration-building/propose-customer-integration"
 
 open_questions:
-  - "No event is written: the row 'Customer onboarding & education | Product engineering | Integration work for a new customer's setup' has no cross-domain contract (contract open question 3)."
-  - "How the customer's technical people and systems are reached is undecided (contract open question 1); no operation covers it."
-  - "Customer data an integration carries may hold personal data of any kind; the data handling rules are not linked, and the personal-data flags have not been reviewed by Data Management & Security."
+  - "The integration request is consumed from Customer onboarding's event on the row 'Customer onboarding & education | Product engineering | Integration work for a new customer's setup'. What the request must hold stays open (contract open question 3)."
+  - "Customer data an integration carries may hold personal data of any kind; the data handling rules are not linked. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

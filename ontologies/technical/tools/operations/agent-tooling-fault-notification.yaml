@@ -101,7 +101,7 @@ operations:
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: always
-        note: "No context-map row between the domains; whether agent tooling is in the register is open (contract open questions 4 and 6)."
+        note: "On the context-map row 'released versions for the one register; adopting teams back'; agent tooling is in the register (AI & Agent Engineering 1); adopters the register does not show are open (contract open question 6)."
     outputs:
       - fact: "The agent tooling fault notice"
         to: "open"
@@ -135,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "The confirmation of the fault and the warning and corrected version sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 3, 4, 5 and 6: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2); a security-relevant finding goes once to Business Support's Vulnerability tracking (Experimentation & Innovation 5), as an emitted event on a proposed cross-domain contract (tech3-039), when it meets a test of P-14 (third open register: data or secrets exposed, action beyond permissions, a control bypassed, a published CVE; when in doubt, sent)."
+    open_note: "Contract open questions 3, 4, 5 and 6: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; when a withdrawal comes instead; adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1); the warning goes at once and the corrected version follows (AI & Agent Engineering 2); a security-relevant finding goes once to Business Support's Vulnerability tracking (Experimentation & Innovation 5), as an emitted event on the cross-domain contract tech:catalog/contract/automation-agent-tooling-to-security-operations-incident-response-security-relevant-finding (tech3-039), when it meets a test of P-14 (third open register: data or secrets exposed, action beyond permissions, a control bypassed, a published CVE; when in doubt, sent)."
 
   - id: "tech:operation/agent-tooling-fault-notification/decline-agent-tooling-fault-notice"
     purpose: "Record that the fault is not confirmed, or that the drafted warning or corrected version is not accepted, so that nothing is sent."
@@ -208,7 +208,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 6: no row from Reusable frameworks & components yet, and adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1)."
+    open_note: "Contract open questions 4 and 6: adopters the register does not show. Settled: agent tooling is in the register (AI & Agent Engineering 1)."
 
   - id: "tech:operation/agent-tooling-fault-notification/read-agent-tooling-fault-notice"
     purpose: "Read a drafted or issued fault notice, its standing and the teams it went to."
@@ -254,5 +254,5 @@ events:
 open_questions:
   - "Only the security-relevant finding is an event (tech3-039): no cross-domain contract carries the fault notice to a Product Team or the corrected version to Packaging & dissemination."
   - "No operation applies a correction: each adopting team applies it in its own product."
-  - "Whether stage 4 hands the fault to tech:journey/agent-tooling-fault-correction is open (contract open question 2)."
-  - "No review of the personal-data flags by Data Management & Security has been done; data in the sandbox is synthetic only (P-78)."
+  - "Stage 4 hands a confirmed fault to tech:journey/agent-tooling-fault-correction (AI & Agent Engineering 2; contract open question 2, decided)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. Data in the sandbox is only what P-78 allows (synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts)."

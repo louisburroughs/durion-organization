@@ -25,7 +25,7 @@ operations:
     purpose: "Record the Account executive's decision that a lead is, or is not, a sales opportunity to pursue."
     kind: command
     when_to_use: >-
-      Use it when Marketing has handed a lead over and the Account executive has decided whether it is worth pursuing.
+      Use it when a lead has been handed over from Marketing and the Account executive has decided whether it is worth pursuing.
       An AI agent may prepare the case in a session the person is driving.
     when_not_to_use: >-
       Never use it with no person present: the rules for qualification by an AI agent alone are not recorded.
@@ -189,4 +189,4 @@ events:
 open_questions:
   - "The secondary mode (AI-autonomous, for self-service opportunities) has no operation: the rules it would run within are not recorded."
   - "Leads arrive from Marketing inside the Go-to-Market domain, which shares one model; no event is defined for them."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

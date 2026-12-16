@@ -96,7 +96,7 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "Drafted backup and recovery requirements"
+      - fact: "Drafted backup and recovery requirements, declined"
         to: "tech:subdomain/reliability-observability-practices"
         personal_data: false
         note: "Returned, not submitted, to the drafter in Reliability & observability practices (open register 2, tech2-030)."
@@ -168,6 +168,6 @@ events:
 open_questions:
   - "What a form each Product Team can test against requires is not recorded (contract open question 1)."
   - "No row carries the corporate continuity plan into the drafting (contract open question 2); the input now sits on propose-backup-recovery-requirements in Backup and recovery practice. Contract open question 3 is decided (tech-042; tech2-030): Reliability & observability practices drafts, this capability only submits."
-  - "The Management side (mgmt:capability/backup-and-recovery-requirements-approval) has no contract or event id yet; the two sides' ids are to be aligned by the main session."
+  - "The Management side (mgmt:capability/backup-and-recovery-requirements-approval) consumes this file's event id; the decision is made in Technical standards approval (Shared Operations 1)."
   - "Other journeys use this capability; those uses are outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

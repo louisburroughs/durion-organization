@@ -140,8 +140,8 @@ operations:
       approver: "The Product Team, by consensus, recorded by the Consensus facilitator (R-37, R-34)"
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
-    open: true
-    open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. R-37 governs over Finance 15 and Finance 7 (confirmed by The Board, K-14, 10 December 2026). The specification's scenarios are reworded; the graph's journey-stage roles are not yet changed. Once approved, the plan goes to DevOps as pt:event/team-vendor-exit-planning/vendor-exit-plan-approved on the row 'The decision to leave the vendor (the approved vendor exit plan)' (pt3-032), under pt:catalog/contract/purchasing-outside-services-to-devops-vendor-exit-plan (fourth open register, pt4-027; event id and contract are draft names). Which DevOps operation consumes it is for pt-product-development."
+    open: false
+    open_note: "Changed by the third open register (R-37, 10 December 2026): the team approves by consensus, not the Team purchasing coordinator. R-37 governs over Finance 15 and Finance 7 (confirmed by The Board, K-14, 10 December 2026). The specification's scenarios are reworded; the graph's journey-stage roles are not yet changed. Once approved, the plan goes to DevOps as pt:event/team-vendor-exit-planning/vendor-exit-plan-approved on the row 'The decision to leave the vendor (the approved vendor exit plan)' (pt3-032), under pt:catalog/contract/purchasing-outside-services-to-devops-vendor-exit-plan (fourth open register, pt4-027). Vendor data recovery (DevOps) consumes it."
 
   - id: "pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan"
     purpose: "Decline the drafted plan so that it does not stand."
@@ -251,4 +251,4 @@ open_questions:
   - "Consumed (Q-052 and Q-053, 10 December 2026): vendor dependency advice and the exit side of renewal and exit advice, both on the conditional input \"Business Support's advice on the vendor\"."
   - "One event is emitted: the approved exit plan, to DevOps (pt4-027). Otherwise supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
   - "No operation carries out an exit: who gives notice, ends the contract and sees data returned is for the steward (contract open question 3)."
-  - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

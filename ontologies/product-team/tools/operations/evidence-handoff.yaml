@@ -157,5 +157,5 @@ events:
 
 open_questions:
   - "No event is emitted: the row 'evidence' runs inside the Product Ontology domain (shared kernel), so no cross-domain contract carries it. One method release is consumed on the row 'domain agent methods' (second confirmation cycle, 10 December 2026, Q-055): taking a method version stays the team's choice and is never a precondition of record-evidence-package."
-  - "The personal-data flags (none) assume provenance does not name a practitioner; that is open (contract open question 1) and not reviewed by Data Management & Security."
+  - "The personal-data flags (none) rest on Product Ontology 4 (contract guarantee 7): provenance names a pseudonymous research record, never the practitioner. Whether a pseudonymous reference is personal data under the applicable US state law is not in the RAG (contract open question 1). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "No operation records the outcome of the Catalog steward's review beyond the approval block; what the review decides is open (contract open question 3)."

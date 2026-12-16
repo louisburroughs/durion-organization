@@ -6,9 +6,10 @@
 # The mode is AI-led and human-approved: AI drafts the correction and the
 # notice; nothing stands and nobody is told until the Catalog steward approves.
 # No operation regenerates a contract or tool, corrects an answer, help content
-# or code, or halts or restores the product's AI agent. No event is emitted: the
-# cross-domain contracts on the published-language rows do not expose the
-# correction notice (contract open question 4).
+# or code, or halts or restores the product's AI agent. No event is emitted yet
+# for the correction notice: the cross-domain contract on the grounded answers
+# row exposes it (Product Ontology 13; pt-106), and no event id is written on
+# either side.
 
 id: "pt:tools/operations/catalog-error-correction"
 status: draft
@@ -44,7 +45,7 @@ operations:
         from: "pt:role/catalog-steward"
         personal_data: true
         required: always
-        note: "An agent's action trail or a customer's question may hold personal data; flagged until decided (contract open question 6). No row carries it in from SRE, Incident response or Customer support (open question 5)."
+        note: "An agent's action trail or a customer's question may hold personal data; flagged until decided (contract open question 4). No row carries it in from SRE, Incident response or Customer support (open question 3)."
       - fact: "What relies on the entry"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -59,7 +60,7 @@ operations:
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
         required: conditional
-        note: "Optional: used only if the team chooses (Product Ontology 12; guarantee 8). On the row decided in the third open register (tech3-036), not yet drawn."
+        note: "Optional: used only if the team chooses (Product Ontology 12; guarantee 8). On the row \"The method for correcting a wrong catalog entry\" (third open register, tech3-036)."
     outputs:
       - fact: "The drafted correction"
         to: "pt:role/catalog-steward"
@@ -70,6 +71,7 @@ operations:
       - "pt.not-permitted.correction-only-of-approved-entries"
       - "pt.not-ready.catalog-error-not-confirmed"
       - "pt.not-permitted.correction-changes-nothing-relying"
+      - "pt.not-ready.data-governance-assessment-not-approved"
     permission: "pt:permission/catalog-error-correction/propose-entry-correction"
     callers:
       roles:
@@ -82,7 +84,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted correction and notice may be put for approval as the correction of the entry."
     open: true
-    open_note: "What counts as the finding that the rule, not the tool exposure or the model, is the cause is not recorded (contract open question 7)."
+    open_note: "What counts as the finding that the rule, not the tool exposure or the model, is the cause is not recorded (contract open question 5)."
 
   - id: "pt:operation/catalog-error-correction/approve-entry-correction"
     purpose: "Approve a drafted correction and its notice, so the corrected entry stands as a new version."
@@ -184,7 +186,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: always
-        note: "From Catalog version history; which moment counts as in force is not decided (contract open question 2)."
+        note: "From Catalog version history; a version is in force from release (Product Evolution 16)."
       - fact: "What relies on the entry"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -221,8 +223,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "That the notice, as approved with the correction, goes to what relies on the entry."
-    open: true
-    open_note: "No row carries the notice to SRE or Product engineering, and the published-language contracts do not expose it (contract open questions 4 and 5)."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/catalog-error-correction/read-correction-notice"
     purpose: "Read what was wrong in a corrected entry and since when."
@@ -305,7 +307,8 @@ events:
     operation: "pt:operation/catalog-error-correction/propose-entry-correction"
 
 open_questions:
-  - "No event: no cross-domain contract exposes the correction notice; the rows to Customer support, Customer onboarding & education and Marketing carry only that the published language has changed (contract open question 4)."
-  - "Decided 7 December 2026 (Product Ontology 13): the notice crosses on 'grounded answers'; an event for it waits for the cross-domain contract on that row to expose it. The operation hand-over-scope-change hands a rule needing remodeling to Product roadmap & improvement as a scope change (added 9 December 2026, open register pt-102)."
-  - "The evidence is flagged as personal data until decided; the approver no longer is (R-44). The flags have not been reviewed by Data Management & Security."
+  - "No event for the correction notice yet: the cross-domain contract on 'grounded answers' exposes it (Product Ontology 13; pt-106), but no event id is written on either side."
+  - "Decided 7 December 2026 (Product Ontology 13): the notice crosses on 'grounded answers'. The operation hand-over-scope-change hands a rule needing remodeling to Product roadmap & improvement as a scope change (added 9 December 2026, open register pt-102)."
+  - "The evidence is flagged as personal data until decided; the approver no longer is (R-44). No decision settles this flag; the round 7 review left it a proposal."
+  - "No row carries the correction notice to SRE or Product engineering (contract open question 3)."
   - "Consumes the Technical Team's method-version event (third open register, tech3-036); the notice binds no team (Q-126) and using the method stays optional."

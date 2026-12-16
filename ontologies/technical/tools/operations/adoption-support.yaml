@@ -206,5 +206,5 @@ open_questions:
   - "No operation announces a published asset or recommendation to the teams: no capability names how (contract open question 2)."
   - "No operation publishes the reasons for not recommending a framework: no capability in stage 6 is recorded as doing it (entry, open question 6)."
   - "No operation serves a team that is not a Product Team: no context-map row (contract open question 4)."
-  - "The Product Team side does not yet mirror the event; no Product Team capability is named as receiver (cross-domain contract, open question 3)."
+  - "The Product Team side consumes the event in Feature implementation (pt:operation/feature-implementation/propose-feature-change)."
   - "Other journeys use this capability; those uses are outside this design."

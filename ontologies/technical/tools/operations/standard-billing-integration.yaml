@@ -170,4 +170,4 @@ open_questions:
   - "The Product Team's Billing integration operation sits in DevOps; the row, and the release event emitted in Component maintenance and release (billing-integration-released), end in Product engineering (cross-domain contract open question 2)."
   - "No operation withdraws or corrects a faulty release: Component advisory and withdrawal has no entry yet (contract open question 6)."
   - "No operation takes in the billing requirements: no context-map row brings them to Reusable frameworks & components (contract open question 5)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs the integration nowhere."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the Technical Team runs the integration nowhere."

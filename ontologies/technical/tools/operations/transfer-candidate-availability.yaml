@@ -1,4 +1,4 @@
-# Tool design for the capability "Transfer candidate availability". Draft.
+# Tool design for the capability "Transfer candidate availability".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/transfer-candidate-availability, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -130,7 +130,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "Only when Product portfolio management forms a new Product Team's first members or rebuilds a team that has lost most of its people (C-29, 10 December 2026), on the row from Advancement & transfer pathways to Product portfolio management (drawn). Asked by the Chief technology officer, with the Portfolio steward contributing (R-54). Never for a running team, which selects its own members in Membership & hiring (guarantee 7)."
+        note: "Only when a new Product Team's first members are formed, or a team that has lost most of its people is rebuilt, in Product portfolio management (C-29, 10 December 2026), on the row from Advancement & transfer pathways to Product portfolio management (drawn). Asked by the Chief technology officer, with the Portfolio steward contributing (R-54). Never for a running team, which selects its own members in Membership & hiring (guarantee 7)."
     outputs:
       - fact: "Members available for selection"
         to: "pt:subdomain/membership-hiring"
@@ -228,5 +228,4 @@ open_questions:
   - "No operation records the member's own confirmation: no role in the graph stands for a member, and whether a member may decline to be put forward is open (contract open question 4). It is named as an input fact of approve-listing."
   - "tech.not-ready.listing-not-approved is in the contract and no operation raises it: listing is the effect of approve-listing itself."
   - "A receiving team's selection is named as an input fact of withdraw-listing only; how it is told is open."
-  - "The Product Team's side (pt:capability/technical-team-member-selection, contract and tool design written) consumes no event yet, so members-available-for-selection has no other side (CONFIRMATIONS.md point 23): the consuming event, with this id and the cross-domain contract advancement-transfer-pathways-to-membership-hiring-members-available-for-selection, is for pt-management to add to technical-team-member-selection.yaml (its list-members-available operation reads the list)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

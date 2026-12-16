@@ -101,6 +101,7 @@ operations:
       - "pt.not-permitted.non-member-in-bonus-structure"
       - "pt.declined.bonus-structure-outside-corporate-rules"
       - "pt.undecided.corporate-bonus-rules-undefined"
+      - "pt.not-permitted.member-with-stake-stands-aside"
     permission: "pt:permission/bonus-structure-design/propose-bonus-structure"
     callers:
       roles:
@@ -110,7 +111,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 5: the content of the corporate rules and what a structure may be based on are not recorded. Settled (Finance 2; Management other 18): a shared stake does not stop the decision; a member with a particular stake declares it and stands aside (code `pt.not-permitted.member-with-stake-stands-aside` defined in errors.md; not yet listed here)."
+    open_note: "Contract open questions 1 and 5: the content of the corporate rules and what a structure may be based on are not recorded. Settled (Finance 2; Management other 18): a shared stake does not stop the decision; a member with a particular stake declares it and stands aside (code `pt.not-permitted.member-with-stake-stands-aside`)."
 
   - id: "pt:operation/bonus-structure-design/record-bonus-structure"
     purpose: "Records as the team's standing bonus structure the draft the team reached consensus on, and makes it available to Responsibilities & TMLUs."
@@ -145,6 +146,7 @@ operations:
       - "pt.declined.vote-or-tie-breaker"
       - "pt.declined.bonus-structure-outside-corporate-rules"
       - "pt.undecided.corporate-bonus-rules-undefined"
+      - "pt.not-permitted.member-with-stake-stands-aside"
     permission: "pt:permission/bonus-structure-design/record-bonus-structure"
     callers:
       roles:
@@ -270,7 +272,7 @@ events:
 open_questions:
   - "The content of the corporate bonus rules is not recorded and no context-map row brings them from Governance into Profit participation allocation (contract open question 1)."
   - "No operation carries an approval block: the mode is AI-assisted and the decision is the team's consensus on the structure; the allocations follow by rule (Finance 1)."
-  - "A member's bonus is personal data in three operations and one event; the flags have not been reviewed by Data Management & Security, and privacy requirements for the hand-over to Payroll & benefits are not written."
+  - "A member's bonus is personal data in three operations and one event. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. Privacy requirements for the hand-over to Payroll & benefits are not written."
   - "Whether a bonus structure names members is Open (contract open question 5); it is marked as not personal data here and must be reviewed once that is answered."
   - "Guarantees 3, 7 and 10 (never changes a TMLU; the team pays no bonus itself; promises nothing about payment) have no error code for an attempt to do otherwise."
   - "The failing item returned by Payroll & benefits (Finance 3) has no cross-domain contract and no context-map row back yet, so no operation records it (a record-returned-bonus-item operation would follow once the link exists; guarantee 9)."

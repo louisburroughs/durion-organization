@@ -44,7 +44,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: conditional
-        note: "Sent by Catalog error correction or Rule correctness review (Product Ontology 13); the context-map row is still to be added."
+        note: "Sent by Catalog error correction or Rule correctness review (Product Ontology 13); the context-map row is drawn."
       - fact: "The domain model"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
@@ -253,4 +253,4 @@ open_questions:
   - "No context-map row carries the domain model or the Domain modeler's input to Product roadmap & improvement (contract open question 3); a builder cannot fix what the comparison may read until it is answered."
   - "Where the existing product scope ends and how it is stated is not recorded (contract open question 1); the flag has no test to check against."
   - "Whether scope changes are pushed when confirmed or read when modelling starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."
-  - "The personal-data flags assume needs are stated by kind (contract open question 6); not reviewed by Data Management & Security."
+  - "The personal-data flags assume needs are stated by kind (contract open question 6). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

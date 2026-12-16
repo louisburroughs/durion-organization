@@ -46,7 +46,7 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: conditional
-        note: "When automation is packaged; row 'automation', no cross-domain contract (contract open question 4)."
+        note: "When automation is packaged; row 'automation'; what makes it ready to package is open (contract open question 4)."
     outputs:
       - fact: "Packaged pipeline steps, awaiting approval"
         to: "tech:role/pipeline-tooling-engineer"
@@ -109,8 +109,8 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the packaged pipeline steps stand as approved."
-    open: true
-    open_note: "Contract open question 6: the graph does not name the approving role; the owner is taken as Proposed."
+    open: false
+    open_note: "A Pipeline tooling engineer other than the builder approves a release (contract open question 6, closed by decision Delivery Practices & Tooling 4; contract guarantee 8)."
 
   - id: "tech:operation/ontology-check-integration/decline-pipeline-steps"
     purpose: "Decline packaged pipeline steps, so that they stand for nothing."
@@ -293,6 +293,5 @@ events:
 
 open_questions:
   - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."
-  - "Automation from Automation & agent tooling has no cross-domain contract (contract open question 4)."
+  - "Automation from Automation & agent tooling comes in under tech:catalog/contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation; what makes automation ready to package is open (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
-  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."

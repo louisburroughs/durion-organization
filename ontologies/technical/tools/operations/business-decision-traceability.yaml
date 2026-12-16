@@ -156,4 +156,4 @@ open_questions:
   - "No event: no context-map row carries decision records or links across a domain boundary; Technical standards reads links inside the domain's shared kernel."
   - "No operation reads a Product Team's architecture decision records: decided that this capability links only the Technical Team's own (steward survey, Architecture & Standards 2)."
   - "No operation withdraws or corrects a link the review finds wrong (contract open question 2)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

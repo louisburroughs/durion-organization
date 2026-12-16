@@ -137,4 +137,4 @@ operations:
 open_questions:
   - "No event is defined: Marketing and Sales & customer contracts are in one domain and no cross-domain contract carries the lead."
   - "The secondary mode (deterministic) would fit capture from a fixed form; no rule says when capture needs no review."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

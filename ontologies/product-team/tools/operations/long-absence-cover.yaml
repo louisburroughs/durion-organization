@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-        note: "Payroll & benefits tells the team the fact only, at the start (Management steward survey, Human Resources 16). No context-map row carries it yet (contract open question 1)."
+        note: "The team is told the fact only, from Payroll & benefits, at the start (Management steward survey, Human Resources 16). No context-map row carries it yet (contract open question 1)."
     outputs:
       - fact: "Which colleague is proposed for which of the absent member's responsibilities; not yet agreed"
         to: "pt:role/tmlu-steward"
@@ -106,7 +106,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 7: the context-map row for the notice, what makes an absence long, and what an AI agent may read. That Payroll & benefits tells the team the fact only was settled by Human Resources 16 (7 December 2026)."
+    open_note: "Contract open questions 1, 2 and 7: the context-map row for the notice, what makes an absence long, and what an AI agent may read. That the team is told the fact only, from Payroll & benefits, was settled by Human Resources 16 (7 December 2026)."
 
   - id: "pt:operation/long-absence-cover/record-cover-arrangement"
     purpose: "Record that a colleague covers one of the absent member's responsibilities, on the colleague's own agreement."

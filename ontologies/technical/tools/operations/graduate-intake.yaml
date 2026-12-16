@@ -1,4 +1,4 @@
-# Tool design for the capability "Graduate intake". Draft.
+# Tool design for the capability "Graduate intake".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/graduate-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -56,6 +56,7 @@ operations:
       - "tech.undecided.graduate-hire-not-defined"
       - "tech.undecided.graduate-source-exchange-not-defined"
       - "tech.declined.outside-graduate-intake"
+      - "tech.not-ready.person-not-admitted-by-team"
     permission: "tech:permission/graduate-intake/record-graduate-received"
     callers:
       roles:
@@ -184,4 +185,4 @@ open_questions:
   - "No operation takes anything about a named person from, or tells it to, a university or research partner: what may be shared about a named graduate is open (contract open question 4); a university is a separate kind of party handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation covers stage 1 of mgmt:journey/technical-team-placement: decided that intake takes no part in identifying whom to place (Talent Development 7)."
   - "The passes to New-hire onboarding and Capability assessment stay inside one subdomain; no cross-domain contract is needed."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

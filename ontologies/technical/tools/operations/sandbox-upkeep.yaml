@@ -47,7 +47,7 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: conditional
-        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). The team sets the amount by consensus at its first operating budget, and no figure is set now (The Board, P-19, fifth open register); no context-map row carries it to Tools-development sandboxes (contract open question 2)."
+        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). The team sets the amount by consensus at its first operating budget, and no figure is set now (The Board, P-19, fifth open register); on the subdomain link from Team budget & profit-share allocation (tech5-048)."
     outputs:
       - fact: "The kept sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -108,7 +108,7 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: conditional
-        note: "For a retirement that costs money (tech4-067); no amount is set until the team agrees its operating budget; no context-map row (contract open question 2)."
+        note: "For a retirement that costs money (tech4-067); no amount is set until the team agrees its operating budget; on the subdomain link from Team budget & profit-share allocation (tech5-048)."
     outputs:
       - fact: "The retired sandbox"
         to: "tech:role/sandbox-steward"
@@ -164,7 +164,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "When one covers the record; no context-map row carries it (contract open question 4)."
+        note: "When one covers the record; on the row 'Notice to suspend disposal and the hold check at disposal' (Technical context map, Business Support Team)."
       - fact: "The limits of unattended upkeep"
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -230,8 +230,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: the notice that agent tooling is retired, and the retention schedule and legal holds, cross a domain boundary on no context-map row, so no cross-domain contract exists; they are named as input facts only."
-  - "The limits of unattended upkeep are set by The Board (P-76, tech3-059, 10 December 2026): patches, minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap. The cap is 10% of the sandbox line (P-23, 11 December 2026), and the line is part of the Technical Team's operating budget, agreed by consensus with it (tech4-067); the sandbox line is a separate input from Team budget & profit-share allocation. Until a line is agreed, upkeep that costs money raises tech.undecided.sandbox-upkeep-limits-not-set (contract open question 2). No context-map row carries the line to Tools-development sandboxes."
+  - "No event is defined: the notice that agent tooling is retired and the retention schedule cross a domain boundary on no context-map row; a legal hold comes on the row 'Notice to suspend disposal and the hold check at disposal'; no event is named for any of them, and they are input facts only."
+  - "The limits of unattended upkeep are set by The Board (P-76, tech3-059, 10 December 2026): patches, minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap. The cap is 10% of the sandbox line (P-23, 11 December 2026), and the line is part of the Technical Team's operating budget, agreed by consensus with it (tech4-067); the sandbox line is a separate input from Team budget & profit-share allocation. Until a line is agreed, upkeep that costs money raises tech.undecided.sandbox-upkeep-limits-not-set (contract open question 2). The line comes on the subdomain link from Team budget & profit-share allocation (tech5-048)."
   - "The deterministic secondary mode has no operation of its own: which part of upkeep is plain code is not recorded."
   - "Moving records still to be kept to the record store in Tools-development sandboxes is part of withdraw-sandbox (open register, tech-047); no separate operation is added."
   - "Other journeys use this capability (tech:journey/sandbox-lifecycle, tech:journey/sandbox-isolation-breach, tech:journey/documentation-and-permissions-check-rollout); those uses are outside this design."

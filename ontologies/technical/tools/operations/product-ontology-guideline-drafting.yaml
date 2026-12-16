@@ -40,7 +40,7 @@ operations:
         from: "tech:role/ontology-methodologist"
         personal_data: false
         required: always
-        note: "A team's request has no intake or context-map row (contract open question 1)."
+        note: "A team's request has no intake or context-map row (contract input 'The case for change'; entry, open question 1)."
       - fact: "The sources of the wording"
         from: "tech:role/ontology-methodologist"
         personal_data: false
@@ -80,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted guideline change goes forward for approval as a standard."
     open: true
-    open_note: "Contract open question 3 settled 10 December 2026 (third open register, tech3-046): a returned change is redrafted as a new version through the same route, answering each of Standards' recorded reasons (precondition 7); tech.undecided.standard-proposal-resubmission-after-decline replaced by tech.declined.resubmission-without-response-to-reasons. Open question 4 settled 10 December 2026 (open-register-2 confirm-apply ROUND-2-OUTCOME.md Q-126, confirmed by The Board): a guideline's retirement is drafted here; tech.undecided.guideline-retirement-drafting-not-defined removed."
+    open_note: "Still open: a team's request has no intake or context-map row (entry, open question 1). Contract open question 3 settled 10 December 2026 (third open register, tech3-046): a returned change is redrafted as a new version through the same route, answering each of Standards' recorded reasons (precondition 7); tech.undecided.standard-proposal-resubmission-after-decline replaced by tech.declined.resubmission-without-response-to-reasons. Open question 4 settled 10 December 2026 (open-register-2 confirm-apply ROUND-2-OUTCOME.md Q-126, confirmed by The Board): a guideline's retirement is drafted here; tech.undecided.guideline-retirement-drafting-not-defined removed."
 
   - id: "tech:operation/product-ontology-guideline-drafting/approve-guideline-change"
     purpose: "Approve a drafted guideline change so that it can go forward for approval as a standard."

@@ -20,7 +20,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: build
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small piece (a contact and referral record with prompts) on the team's shared records platform; adapting a platform costs more than building it with AI-assisted tools, and the referral itself goes to outside emergency services, not to Durion's systems."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): a small piece (a contact and referral record with prompts) on the team's shared records platform; adapting a platform costs more than building it with AI-assisted tools, and the referral itself goes to Enterprise risk (Management Team), not to Durion's systems."
 
 operations:
   - id: "tech:operation/emergency-referral-and-response/propose-emergency-referral"
@@ -107,8 +107,8 @@ operations:
       Use it when Enterprise risk has declared the referred matter an emergency or decided not to, so the
       team knows whether the matter stays with it. An AI agent may record it in a session a person is driving.
     when_not_to_use: >-
-      It does not decide whether to declare and does not close an emergency. Recording a closure and the
-      team's return to consensus decision-making waits until how an emergency is closed is defined.
+      It does not decide whether to declare and does not close an emergency. Enterprise risk closes the
+      emergency; until it does the emergency stays declared for the team (open register 2, mgmt2-046).
     inputs:
       - fact: "That the referred matter is, or is not, a declared emergency"
         from: "mgmt:subdomain/enterprise-risk"
@@ -134,8 +134,8 @@ operations:
         - "tech:role/consensus-facilitator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The closure is an input from Enterprise risk (contract open question 4, closed by open register 2, mgmt2-046); what else remains open in this operation is in the contract's open questions."
+    open: false
+    open_note: "Settled (open register 2, mgmt2-046): the closure is an input from Enterprise risk (contract open question 4, closed)."
 
   - id: "tech:operation/emergency-referral-and-response/record-binding-decision-action"
     purpose: "Record a binding emergency decision that binds the Technical Team and what the team did to carry it out."
@@ -232,4 +232,4 @@ open_questions:
   - "No operation withdraws a referral; whether one can be withdrawn is open (contract open question 6)."
   - "No operation records the team's return to consensus decision-making: the closure is Enterprise risk's input (record-emergency-closure, contract open question 4, closed by open register 2, mgmt2-046)."
   - "The event carries personal data only if a referral may hold facts about people, which is open; flagged true until decided."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

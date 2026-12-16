@@ -108,7 +108,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "What is checked before acceptance is open (contract open question 5). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
+    open_note: "What is checked before acceptance is open (contract open question 5). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE (open register tech-074)."
 
   - id: "tech:operation/reliability-practice-guidance/decline-reliability-practice"
     purpose: "Decline a drafted reliability practice, so that no team is offered it."
@@ -192,4 +192,4 @@ open_questions:
   - "A lesson from a team's post-incident review reaches propose-reliability-practice through Incident practice guidance (decision, Delivery Practices & Tooling 3)."
   - "No operation hands a practice to Adoption documentation: no context-map row carries it (contract open question 6)."
   - "No operation withdraws a superseded practice (contract open question 7)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the capability offers practices and runs nothing in a product."

@@ -31,7 +31,7 @@ operations:
       Nothing reaches a customer and nothing is deleted by this operation.
     when_not_to_use: >-
       Never use it before the Management Team's decision.
-      It plans and records the steps; Customer success & accounts, DevOps and Pricing & subscriptions carry them out (Legal 12).
+      It plans and records the steps; they are carried out in Customer success & accounts, DevOps and Pricing & subscriptions (Legal 12).
       It plans no sale, spin-off or transfer; use Product handover for those.
     inputs:
       - fact: "The Management Team's decision to retire the product"
@@ -41,7 +41,7 @@ operations:
         note: "The row that carries succession decisions ends in New product & ontology proposals (contract open question 1)."
       - fact: "The customer contracts to be ended"
         from: "pt:subdomain/sales-customer-contracts"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: whether a register entry names a person at the customer."
       - fact: "The prepared notices and terminations"
@@ -92,7 +92,7 @@ operations:
     inputs:
       - fact: "The customer contracts to be ended"
         from: "pt:subdomain/sales-customer-contracts"
-        personal_data: false
+        personal_data: true
         required: always
         note: ""
       - fact: "The prepared notices and terminations"
@@ -222,7 +222,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-        note: "Given by the Portfolio steward (R-43, pt3-083) in mgmt:operation/product-succession-and-retirement/record-succession-decision, which consumes retirement-steps-done (open register 2, Q-139; pt3-038). Carried by mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; Proposed id; consumed here under fifth open register pt5-028)."
+        note: "Given by the Portfolio steward (R-43, pt3-083) in mgmt:operation/product-succession-and-retirement/record-succession-decision, which consumes retirement-steps-done (open register 2, Q-139; pt3-038). Carried by mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; confirmed and consumed here under fifth open register pt5-028)."
     outputs:
       - fact: "That the retirement is complete"
         to: "pt:subdomain/product-succession-continuity"
@@ -239,7 +239,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Settled (Legal 12; open register 2, Q-139; third open register pt3-038 and R-43): the Portfolio steward in Product portfolio management confirms completion on the Retirement coordinator's report, before it is recorded here; no separate team consensus. The confirmation arrives as mgmt:event/product-succession-and-retirement/retirement-completion-confirmed (Management's Proposed id, pt4-030; pt5-028)."
+    open_note: "Settled (Legal 12; open register 2, Q-139; third open register pt3-038 and R-43): the Portfolio steward in Product portfolio management confirms completion on the Retirement coordinator's report, before it is recorded here; no separate team consensus. The confirmation arrives as mgmt:event/product-succession-and-retirement/retirement-completion-confirmed (the id Management named, pt4-030; confirmed under pt5-028)."
 
   - id: "pt:operation/product-retirement-execution/read-product-retirement"
     purpose: "Read where a retirement stands: whether it is decided, which parts are done and whether it is complete."
@@ -293,8 +293,8 @@ events:
     operation: "pt:operation/product-retirement-execution/record-retirement-complete"
 
 open_questions:
-  - "One event is written: retirement-steps-done to Product portfolio management (pt3-038), consumed by mgmt:operation/product-succession-and-retirement/record-succession-decision. No context-map row and no cross-domain contract yet carries the retirement decision in, or the notice to the registry out (contract open question 1); the end of billing travels from Pricing & subscriptions, not from here (pt4-043). The confirmation back is mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; still marked Proposed in Management's design); record-retirement-complete consumes it (fifth open register pt5-028)."
+  - "One event is written: retirement-steps-done to Product portfolio management (pt3-038), consumed by mgmt:operation/product-succession-and-retirement/record-succession-decision. No context-map row and no cross-domain contract yet carries the retirement decision in, or the notice to the registry out (contract open question 1); the end of billing travels from Pricing & subscriptions, not from here (pt4-043). The confirmation back is mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; confirmed under pt5-028); record-retirement-complete consumes it (fifth open register pt5-028)."
   - "The retirement decision, the prepared notices and terminations and the data rules are named as input facts only; their cross-domain contracts are the Management Team's and Business Support's to write once rows exist."
   - "No command carries an approval block: the mode is AI-assisted. The accountable person's confirmation is an input of issue-customer-retirement-notice, and record-retirement-complete may not be called by an AI agent."
   - "No operation deletes or returns data, ends a subscription or switches the product off: those steps are carried out in Customer success & accounts, DevOps and Pricing & subscriptions, and this capability plans and records them (Legal 12; contract open question 2, settled 10 December 2026)."
-  - "One output is personal data (the customer's contact in a notice); the flags have not been reviewed by Data Management & Security."
+  - "Facts marked personal data: the customer contracts to be ended, the notice of the retirement (the customer's contact in a notice), the off-boarding case per customer and the paying company cards. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

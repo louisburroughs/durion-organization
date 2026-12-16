@@ -68,9 +68,9 @@ operations:
     purpose: "Make the plans the team has agreed stand as the product's plans, for pricing, sales and billing setup."
     kind: command
     when_to_use: >-
-      Use it when SRE has confirmed the drafted plans' service levels and the team has agreed them by consensus.
+      Use it when the drafted plans' service levels have been confirmed in SRE and the team has agreed them by consensus.
     when_not_to_use: >-
-      Never use it for a draft the team has not agreed, or whose service levels SRE has not confirmed.
+      Never use it for a draft the team has not agreed, or whose service levels have not been confirmed in SRE.
       It sets nothing up in billing and moves no subscriber between plans: existing customers move at renewal.
     inputs:
       - fact: "The drafted plan definitions"

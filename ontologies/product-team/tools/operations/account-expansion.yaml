@@ -186,4 +186,4 @@ events: []
 open_questions:
   - "No event is written: no cross-domain contract carries an expansion to Sales & customer contracts (no context-map row), and expansion signals stay inside the Customer Experience domain."
   - "The Business analyst records opportunities on the journey's evidence (Expanding an existing customer account, stage 1); the graph gives that role no edge to this capability."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

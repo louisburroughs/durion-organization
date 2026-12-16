@@ -114,7 +114,7 @@ operations:
         - "tech:role/technology-researcher"
       ai_agent: none
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Management agreement and a research agreement are needed before anything is shared (Talent Development 11); what the agreement must settle is The Board's P-14, and what may be shared is what the signed agreement lets each side share. Feedback about graduates is not this capability's (Experimentation & Innovation 11): it is declined with tech.declined.not-a-research-partner and handled in Talent Development."
 
   - id: "tech:operation/research-partnership-coordination/record-shared-results"
@@ -222,7 +222,7 @@ operations:
     outputs:
       - fact: "Request for a research agreement with a named partner"
         to: "bss:subdomain/contract-support"
-        personal_data: false
+        personal_data: true
         note: "The partner organisation, the research question and what would be shared. A signatory at the partner, if Contract support needs one, passes only under Business Support's privacy policy."
     preconditions: [5]
     guarantees: [2, 7]
@@ -290,7 +290,7 @@ events:
   - id: "tech:event/research-partnership-coordination/research-agreement-requested"
     direction: emits
     fact: "Request for a research agreement with a named partner"
-    personal_data: false
+    personal_data: true
     cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"
     counterpart: "bss:subdomain/contract-support"
     operation: "tech:operation/research-partnership-coordination/request-research-agreement"
@@ -301,4 +301,4 @@ open_questions:
   - "request-partnership-agreement and request-research-agreement carry the two Q-084 rows (fourth open register, tech4-019). Both run before anything is shared and decide nothing themselves."
   - "No operation tells a university anything about graduates: a university graduates are hired from is a separate kind of party, handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

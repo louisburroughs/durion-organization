@@ -199,7 +199,6 @@ operations:
       - "pt.not-ready.launch-decision-not-agreed"
       - "pt.undecided.launch-before-deployment"
       - "pt.not-permitted.deployment-sits-in-devops"
-      - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/product-launch-coordination/record-launch-decision"
     callers:
       roles:
@@ -207,13 +206,13 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled: the team decides by consensus, and decides to wait or go without an area (Go-to-Market 10). Still open, contract open questions 5 and 6: order with deployment, disclosure gate."
+    open_note: "Settled: the team decides by consensus, and decides to wait or go without an area (Go-to-Market 10). Still open, contract open question 5: order with deployment. Settled: launch messages pass no disclosure gate (Marketing & Analytics Enablement 9; contract open question 6)."
 
   - id: "pt:operation/product-launch-coordination/record-launch-review"
     purpose: "Record the launch review, from a draft AI prepared and the post-launch results."
     kind: command
     when_to_use: >-
-      Use it after the launch has run and Business analytics has passed its post-launch results.
+      Use it after the launch has run and the post-launch results have arrived from Business analytics.
     when_not_to_use: >-
       Never called by an AI agent: a drafted review is not the review until a person records it.
       It changes no agreed roadmap.

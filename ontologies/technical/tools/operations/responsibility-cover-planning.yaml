@@ -57,7 +57,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The source of the view of tool and sandbox access is open (contract open question 2)."
+    open_note: "The source of the view of tool and sandbox access is open (contract open question 2). How far the rule that no AI agent reads the content of a TMLU (C-04) reaches for this operation is open (approval round 7)."
 
   - id: "tech:operation/responsibility-cover-planning/propose-cover-arrangement"
     purpose: "Propose which member could cover a single-holder dependency, or an absent member's responsibilities."
@@ -195,7 +195,7 @@ operations:
     when_to_use: >-
       Use it when the member who holds a critical account is absent or has left and the cover plan needs the
       account. The team's responsibilities role asks; the team's consensus, recorded by its Consensus
-      facilitator, authorises (R-32); the Access administrator carries it out in Workplace technology & support.
+      facilitator, authorises (R-32); the Workplace technology administrator carries it out in Workplace technology & support.
     when_not_to_use: >-
       Never by an AI agent, and never authorised by the role that asks. It recovers nothing, carries no
       credentials and reallocates no responsibility; the account stays held in Workplace technology & support.
@@ -236,7 +236,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the team's consensus authorises the request (R-32), recorded by its Consensus facilitator, who is not the role that asks."
     open: true
-    open_note: "Added for tech4-024. Which role asks follows R-32 ('the team's responsibilities role'); tech:role/tmlu-steward is the candidate role of Responsibilities & TMLUs, as R-06 named the TMLU record role for Business Support and the Product Team. The cross-domain contract exists (mgmt4-018) and Workplace technology & support holds the request through request-emergency-access-use (mgmt5-007). Open: the request event id is a Proposal (mgmt5-071), and Workplace technology & support's consumes entry follows it."
+    open_note: "Added for tech4-024. Which role asks follows R-32 ('the team's responsibilities role'); tech:role/tmlu-steward is the candidate role of Responsibilities & TMLUs, as R-06 named the TMLU record role for Business Support and the Product Team. The cross-domain contract exists (mgmt4-018) and Workplace technology & support holds the request through request-emergency-access-use (mgmt5-007). Open: the request event id is a Proposal (mgmt5-071), and break-glass-access-custody.yaml consumes it."
 
   # Fifth open register, mgmt5-008 and mgmt5-071: the record of a use comes back. Operation named by
   # tech-team-management (a Proposal), mirroring Business Support's and the Product Team's.

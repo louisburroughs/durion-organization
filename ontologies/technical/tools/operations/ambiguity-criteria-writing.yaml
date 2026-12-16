@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: open_source
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): published with the other methods on an open-source documentation publishing platform; Durion writes the criteria themselves. Role and mode stay Proposals as tech-040 set them (CONFIRMATIONS.md point 28)."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): published with the other methods on an open-source documentation publishing platform; Durion writes the criteria themselves. The mode stays a Proposal as tech-040 set it (CONFIRMATIONS.md point 28); the role was accepted in round 4a."
 
 operations:
   - id: "tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria"
@@ -170,6 +170,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "Kinds of ambiguity beyond the three named are not recorded (contract open question 1)."
+  - "Kinds of ambiguity beyond the six set by P-84, and whether \"two maps that disagree\" is one of them, are not recorded (contract open question 1)."
   - "Whether a revision re-checks questions raised under an earlier version is not recorded (contract open question 2)."
-  - "The permissions and error codes are new: the steward adds them with generate_tools.py and errors.md (notes of 9 December 2026)."

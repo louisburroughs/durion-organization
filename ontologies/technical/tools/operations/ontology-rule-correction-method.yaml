@@ -204,5 +204,5 @@ events:
     operation: "tech:operation/ontology-rule-correction-method/approve-method-revision"
 
 open_questions:
-  - "Receiving subdomain settled 10 December 2026 (third open register, tech3-036): a new row and cross-domain contract carry the method to Catalog stewardship & change control; the rows are still to be drawn and the Product Team side does not yet consume the event (pt-product-ontology)."
+  - "Receiving subdomain settled 10 December 2026 (third open register, tech3-036): a new row and cross-domain contract carry the method to Catalog stewardship & change control; the contract between the two domains is accepted (round 6) and the Product Team side consumes the event (pt:tools/operations/catalog-error-correction)."
   - "No operation takes in a team's shared case: no route is defined (contract open question 4)."

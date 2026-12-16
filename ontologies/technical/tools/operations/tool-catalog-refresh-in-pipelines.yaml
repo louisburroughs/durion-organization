@@ -78,7 +78,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it once a catalog refresh step has been packaged from a released generator version, so
-      that CI/CD practices & pipeline tooling can offer it to Product Teams for their own pipelines.
+      that it can be offered to Product Teams for their own pipelines from CI/CD practices & pipeline tooling.
     when_not_to_use: >-
       It requires no team to use the step and installs it in no team's pipeline. It reaches no
       Product Team directly while the onward route is open, and it is not a test or an approval.
@@ -111,7 +111,7 @@ operations:
     purpose: "List the catalog refresh steps made available and the released generator version each runs, or that none is available yet."
     kind: query
     when_to_use: >-
-      Use it when CI/CD practices & pipeline tooling, or a Product Team, wants to know which catalog
+      Use it when the Pipeline tooling engineer, or a Product Team, wants to know which catalog
       refresh steps are available and which generator version each runs.
     when_not_to_use: >-
       It changes nothing and shows no team's catalog, files or which teams use a step.

@@ -40,12 +40,12 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "No row carries it here (contract open question 5)."
+        note: "No row carries it here (contract open question 3)."
       - fact: "The documentation tooling"
         from: "tech:subdomain/api-documentation-contract-tooling"
         personal_data: false
         required: always
-        note: "No row carries it here (contract open question 3)."
+        note: "No row carries it here (contract open question 1)."
     outputs:
       - fact: "The API documentation"
         to: "pt:role/contract-and-tool-curator"
@@ -66,8 +66,8 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Decided 10 December 2026 (third open register, pt3-043.4): generated from the implementation metadata and checked against the contracts; a difference is a finding, not a stop (contract guarantee 8). Still open: no row carries the implementation metadata or the tooling here (contract open questions 3 and 5)."
+    open: false
+    open_note: "Decided 10 December 2026 (third open register, pt3-043.4): generated from the implementation metadata and checked against the contracts; a difference is a finding, not a stop (contract guarantee 8)."
 
   - id: "pt:operation/api-documentation/check-api-documentation"
     purpose: "Check that every operation is documented completely and in step with its approved contract."
@@ -143,8 +143,8 @@ operations:
       moment: after_effect
       what_is_approved: "That the AI-written text is accurate and within its limits, reviewed after publication."
     open: true
-    open_note: "The limits on AI-written text and when the review happens are open (contract open question 4)."
+    open_note: "The limits on AI-written text and when the review happens are open (contract open question 2)."
 
 open_questions:
   - "No event: whether the documentation travels on the row 'contracts, MCP catalog' to Product engineering is open (cross-domain contract open question 3)."
-  - "The implementation metadata comes from Product engineering, and the documentation tooling from the Technical Team, by no recorded row (contract open questions 3 and 5)."
+  - "The implementation metadata comes from Product engineering, and the documentation tooling from the Technical Team, by no recorded row (contract open questions 1 and 3)."

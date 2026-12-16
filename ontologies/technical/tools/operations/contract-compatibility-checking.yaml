@@ -222,4 +222,3 @@ open_questions:
   - "The check is a query because it changes nothing; if a rule were adopted that a finding stops a team's pipeline, that stop is the team's pipeline's, not an operation here."
   - "No operation records a team's report of a missed or false finding: no context-map row carries findings back (contract open question 5)."
   - "A fault in a released version is warned about by the API contract steward through issue-fault-warning, at stage 3 of tech:journey/delivery-tooling-fault-response (third open register, R-45; fourth open register, tech4-055 and tech4-056). No approval step: the capability is deterministic and the steward's own call is the act. No operation withdraws a release."
-  - "The permission of issue-fault-warning is to be assembled by scripts/generate_tools.py."

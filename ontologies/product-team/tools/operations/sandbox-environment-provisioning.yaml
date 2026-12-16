@@ -250,5 +250,5 @@ events: []
 
 open_questions:
   - "hand-over-product-material (pt5-059) is a Proposal name; its two error codes are new and wait for the steward; the rows to Tools-development sandboxes and Ontology engineering methods are for the cartographer."
-  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged true and stays true until Privacy & data protection records a review of the data set (open register, pt-014; contract open question 1)."
+  - "Settled (Product Development 15; contract open question 1): only synthetic or masked data enters a sandbox, and anything else needs an exception in Security policy & risk. The data input is flagged true and stays true until Privacy & data protection records a review of the data set (open register, pt-014)."
   - "Retirement of sandboxes nobody asks to remove, and their cost, has no operation (contract open question 2)."

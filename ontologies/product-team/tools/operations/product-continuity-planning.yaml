@@ -58,7 +58,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5). What the plan does with a failure notice is settled: contract guarantee 8 (open register, pt-111)."
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is drawn (Product Development 11); no contract between domains is written for it yet. What the plan does with a failure notice is settled: contract guarantee 8 (open register, pt-111)."
       - fact: "Members' own intentions and circumstances"
         from: "open"
         personal_data: true
@@ -149,11 +149,11 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: always
-        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5)."
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is drawn (Product Development 11); no contract between domains is written for it yet."
     outputs:
       - fact: "The plan marked as needing review, with the notice recorded against the vendor dependency"
         to: "pt:role/continuity-steward"
-        personal_data: false
+        personal_data: true
     preconditions: []
     guarantees: [8]
     errors:
@@ -242,5 +242,5 @@ events: []
 open_questions:
   - "No event is written: the only rows that touch the subdomain are 'product health' (inside the domain) and the Management Team's cover; no cross-domain contract carries the plan out or its inputs in (contract open question 5)."
   - "No command carries an approval block: the mode is AI-assisted. The members' agreement is its own operation (record-continuity-plan-agreed), which no AI agent may call."
-  - "Personal-data flags on the plan are set to true as a precaution: it may hold what members have said of their own intentions and the key dependency findings. What may be recorded is open (contract open question 3); the flags have not been reviewed by Data Management & Security."
+  - "Personal-data flags on the plan are set to true as a precaution: it may hold what members have said of their own intentions and the key dependency findings. What may be recorded is open (contract open question 3). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "No operation reports to the Management Team that the team cannot run its product: no context-map row carries it and the journey stage has a gap (contract open questions 5 and 6)."

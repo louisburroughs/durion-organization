@@ -185,6 +185,6 @@ operations:
     open_note: "Analysis from Business analytics has no context-map row (contract open question 4)."
 
 open_questions:
-  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; open register 5, P-27 sets the rule for each (draft). pt.undecided.support-measures-undefined is no longer cited here and is for the steward to retire."
+  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; open register 5, P-27 sets the rule for each (draft). pt.undecided.support-measures-undefined is retired (P-39)."
   - "Proposing improvements follows the graph's secondary mode (ai-assisted); the validator checks the primary mode only."
-  - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. Not reviewed by Data Management & Security."
+  - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. No decision settles this flag; the round 7 review left it a proposal."

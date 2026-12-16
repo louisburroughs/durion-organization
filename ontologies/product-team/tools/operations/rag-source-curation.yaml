@@ -259,4 +259,4 @@ events:
 open_questions:
   - "No event is emitted: evidence passes to Catalog stewardship & change control inside the Product Ontology domain, and no row carries agent tooling, licence advice or a purchase request to or from this subdomain. One method release is consumed on the row 'domain agent methods' (second confirmation cycle, 10 December 2026, Q-055): taking a method version stays the team's choice and is never a precondition of propose-source."
   - "Whether the domain agents run by adopted agent tooling read sources through read-source unattended, and with which scope, is open (contract open question 1)."
-  - "The personal-data flags (none) assume no source holds personal data; not reviewed by Data Management & Security (contract open question 6)."
+  - "The personal-data flags (none) assume no source holds personal data (contract open question 6). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

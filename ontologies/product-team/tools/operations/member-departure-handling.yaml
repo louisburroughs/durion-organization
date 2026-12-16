@@ -65,7 +65,7 @@ operations:
     purpose: "Take in Employment & separation's notice of a departure that is not a resignation, and tell the roles who handle the team's side."
     kind: command
     when_to_use: >-
-      Use it when Employment & separation tells the team that a member is leaving by termination, retirement,
+      Use it when the team is told from Employment & separation that a member is leaving by termination, retirement,
       death or another departure that is not a resignation. In a termination the notice comes when the member
       is told, never before (steward survey, Management 15).
     when_not_to_use: >-
@@ -201,4 +201,4 @@ open_questions:
   - "No operation withdraws a resignation: the handling is open (contract open question 5)."
   - "No operation records that the person is no longer a member of the team: where the team's membership is recorded, and whether this capability records it, are open (contract open question 6)."
   - "The graph's secondary mode is deterministic ('Passing the resignation on is a fixed step'); no such rule is recorded, so no command is designed to run without a person."
-  - "Resignations are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Resignations are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

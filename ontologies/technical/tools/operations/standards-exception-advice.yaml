@@ -181,5 +181,4 @@ open_questions:
   - "No operation gives advice to a team before it asks Standards, as pt:journey/standards-exception stages it (contract open question 2)."
   - "No operation advises on a shortfall, though the Management graph uses this capability for one (contract open question 3)."
   - "No operation keeps a register of advice or of granted exceptions; the kept advice is read through read-exception-advice only (contract open question 7)."
-  - "The Management side (mgmt:capability/standards-exception-and-non-conformance-handling) has no event id for receiving the advice; the two sides' ids are to be aligned by the main session."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

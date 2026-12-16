@@ -94,7 +94,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Recording each practitioner's consent here needs an operation of its own, not yet designed (contract open question 1)."
+    open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Each practitioner's consent is recorded by record-practitioner-consent (open register pt-102)."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-consent"
     purpose: "Record, per practitioner, that consent was obtained before the research method is chosen and before any session."
@@ -127,7 +127,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 9 December 2026 (open register pt-102). The form of consent was decided 10 December 2026 (third open register, P-60, draft; contract guarantee 14). The separate yes for recording and what the consent must say rest on pt:rag/research-note-research-participants-consent-and-payments, findings 2 and 4; the written-or-electronic form and the separate yes for an AI agent still need evidence. Open: the law behind it (states not known) and the personal-data flag review by Data Management & Security."
+    open_note: "Added 9 December 2026 (open register pt-102). The form of consent was decided 10 December 2026 (third open register, P-60, draft; contract guarantee 14). The separate yes for recording and what the consent must say rest on pt:rag/research-note-research-participants-consent-and-payments, findings 2 and 4; the written-or-electronic form and the separate yes for an AI agent still need evidence. Open: the law behind it (states not known)."
 
   - id: "pt:operation/research-privacy-safeguards/record-practitioner-withdrawal"
     purpose: "Record that a practitioner has withdrawn from the research, so that nothing more is recorded from them."
@@ -159,7 +159,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 10 December 2026 (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner. Open: what happens to records already made (Business Support's privacy policy, policy content) and the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
+    open_note: "Added 10 December 2026 (open register 2, tech2-049): a withdrawal is recorded here and nothing more is recorded from the practitioner. Open: what happens to records already made (Business Support's privacy policy, policy content)."
 
   - id: "pt:operation/research-privacy-safeguards/record-new-use-consent"
     purpose: "Record a practitioner's fresh, separate consent to a new use of research material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
@@ -198,7 +198,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal): the capability that recorded the first consent records the fresh, separate consent for a new use and references the Consensus facilitator's record of the team's consensus (P-42, draft, needs evidence: pt5-083). Open: the personal-data flag review by Data Management & Security."
+    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal): the capability that recorded the first consent records the fresh, separate consent for a new use and references the Consensus facilitator's record of the team's consensus (P-42, draft, needs evidence: pt5-083)."
 
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
@@ -326,5 +326,5 @@ open_questions:
   - "Consent is recorded in this capability, before the method choice (Product Ontology 5), by record-practitioner-consent; its form was decided 10 December 2026 (P-60: written or electronic, a separate yes for recording and for an AI agent; contract guarantee 14)."
   - "The retention schedule and legal holds reach the team on a two-way row with Records management & retention, settled in the fifth open register (pt5-065) and drawn by the cartographer; the report that research records were kept or disposed of goes back on it. No cross-domain contract or event is named for it yet (contract open question 5)."
   - "A use of research material beyond the safeguards needs fresh, separate consent and the team's consensus, recorded by the Consensus facilitator (contract guarantee 15, P-42). record-new-use-consent records the practitioner's fresh consent and references the consensus record (fifth open register, pt5-058, Proposal); without them it stops on pt.not-permitted.research-use-beyond-safeguards."
-  - "The personal-data flags on research records, consent and withdrawal have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "Research personal data is kept in the team's restricted research store, held in Knowledge acquisition & practitioner research, at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Usability and research session material is kept in the product research repository, held by Product design & UX, not here (open register 2, bss2-014; contract guarantee 12)."

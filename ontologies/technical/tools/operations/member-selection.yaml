@@ -116,4 +116,4 @@ events:
 open_questions:
   - "The slot's contract governs the selection itself; this design holds no operation for listing candidates or recording the selection, which stay with the slot's files."
   - "Screened candidates coming back from Candidate screening support are not consumed here: no decision names a Technical receiving operation (the Product Team's list-candidates consumes its own)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -377,5 +377,5 @@ events: []
 
 open_questions:
   - "No event is written: notice of a release to Customer support crosses a domain boundary with no context-map row and no cross-domain contract."
-  - "Who approves a roll-back during a product incident is open (contract open question 1); the Delivery engineer is named as approver only as the owning role."
+  - "Who decides a roll-back during a product incident is settled (Product Development 1; contract open question 1): the Incident coordinator decides and the Delivery engineer carries it out. Outside an incident the Delivery engineer is named as approver only as the owning role."
   - "Whether accepting the deployment risk is the approval for deployment that Release deployment needs is open (contract open question 2)."

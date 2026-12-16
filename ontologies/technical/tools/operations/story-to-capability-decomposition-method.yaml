@@ -193,5 +193,5 @@ events:
 open_questions:
   - "No operation tells teams that the method changed: no capability covers the notice (entry, open question 5)."
   - "Whether Reverse engineer existing product's drafts must follow this method is open (entry, open question 3)."
-  - "The Product Team side does not yet mirror the event."
+  - "The Product Team side mirrors the event in pt:tools/operations/capability-and-specification-writing."
   - "Other journeys use this capability; those uses are outside this design."

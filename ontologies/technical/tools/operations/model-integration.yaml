@@ -169,7 +169,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted integration is built and released, and entered in the one register."
     open: true
-    open_note: "Contract open question 6: the hand-over to Reusable frameworks & components has no context-map row. Settled: this capability approves build and release, and an integration goes through Component maintenance and release only once the team agrees it is a shared component products embed, being released as tooling until then (AI & Agent Engineering 8; contract guarantee 7); released versions go in the one register (AI & Agent Engineering 1)."
+    open_note: "Contract open question 6: the hand-over to Component maintenance and release stays open; the register row exists ('released versions for the one register; adopting teams back', AI & Agent Engineering 1). Settled: this capability approves build and release, and an integration goes through Component maintenance and release only once the team agrees it is a shared component products embed, being released as tooling until then (AI & Agent Engineering 8; contract guarantee 7); released versions go in the one register (AI & Agent Engineering 1)."
 
   - id: "tech:operation/model-integration/withdraw-model-integration-approval"
     purpose: "Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released."
@@ -280,7 +280,7 @@ operations:
 
 open_questions:
   - "No operation selects a provider and model: the criteria and the deciding role are open (contract open question 3)."
-  - "No event is emitted: no cross-domain contract exists for the access requests row with Identity & access management, nor any row to Reusable frameworks & components."
+  - "No event is emitted: no cross-domain contract exists for the access requests row with Identity & access management."
   - "No operation records which teams depend on a model: no capability keeps that record (journey stage 6 gap)."
   - "No operation takes the watch's provider change and end-of-support input: that belongs to tech:journey/model-change-notice, outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done; data a product sends through the integration may hold personal data once data classes are stated."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. Data a product sends through the integration may hold personal data once data classes are stated."

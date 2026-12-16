@@ -97,6 +97,7 @@ operations:
       - "tech.not-ready.mentor-capacity-facts-not-noted"
       - "tech.not-found.no-mentor-available"
       - "tech.withdrawn.person-left-during-development"
+      - "tech.declined.mentoring-not-requested-by-product-team"
     permission: "tech:permission/mentor-matching/propose-pairing"
     callers:
       roles:
@@ -212,4 +213,4 @@ open_questions:
   - "No operation ends or changes a pairing or releases a mentor: only the first match is specified (contract open question 6)."
   - "A Product Team's request for a mentor is an input fact (Talent Development 10); no context-map row or cross-domain contract carries it yet, and the code for a match not requested (`tech.declined.mentoring-not-requested-by-product-team`) is in the error vocabulary (contract open question 4)."
   - "No role exists in a graph for the person in development, so the person's acceptance is an input fact with no caller."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

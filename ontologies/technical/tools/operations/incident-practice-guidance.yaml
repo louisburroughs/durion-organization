@@ -49,7 +49,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "Taken in directly, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3). Whether a lesson can carry personal data is open; the flag stays false until Data Management & Security reviews it."
+        note: "Taken in directly, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3). Whether a lesson can carry personal data is open. No decision settles this flag; the round 7 review left it a proposal."
     outputs:
       - fact: "The drafted practice, awaiting acceptance"
         to: "tech:role/reliability-practice-engineer"
@@ -112,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "What is checked before acceptance is open (contract open question 7). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
+    open_note: "What is checked before acceptance is open (contract open question 7). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE (open register tech-074)."
 
   - id: "tech:operation/incident-practice-guidance/decline-incident-practice"
     purpose: "Decline a drafted incident practice, so that no team is offered it."
@@ -195,6 +195,6 @@ operations:
 
 open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
-  - "A lesson from a team's post-incident review is taken in by propose-incident-practice (decision, Delivery Practices & Tooling 3); the context-map row and the Product Team's side of the message are still to be added."
+  - "A lesson from a team's post-incident review is taken in by propose-incident-practice (decision, Delivery Practices & Tooling 3); it comes in on the row 'reliability and observability practices & tooling', made two-way (open register tech-074). No event carries it: the cross-domain contract names none."
   - "No operation withdraws a superseded practice (contract open question 8)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the capability offers practices and runs nothing in a product."

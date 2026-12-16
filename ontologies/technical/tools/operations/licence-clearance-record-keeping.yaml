@@ -47,7 +47,7 @@ operations:
         from: "bss:subdomain/intellectual-property-support"
         personal_data: false
         required: conditional
-        note: "When advice was given; Business Support records it on receipt. No context-map row carries it (contract open question 4)."
+        note: "When advice was given; Business Support records it on receipt. It comes in on the context-map row 'Licence advice, and a pointer to the licence clearance record'; no cross-domain contract is written for it."
     outputs:
       - fact: "The licence record"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -172,7 +172,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract carries licence advice into the record, the record out to Business Support, or the retention rules and legal holds to it (contract open question 4)."
+  - "No event is written: licence advice comes in on the context-map row 'Licence advice, and a pointer to the licence clearance record', with no cross-domain contract written for it; no row carries the record out to Business Support, or the retention rules and legal holds to it (contract open question 4)."
   - "The mode is deterministic ('a system can do when the assessment is approved'); the record operation is still called by a role until the approval of an assessment is agreed to drive it by rule."
   - "Two records were decided (steward survey, Architecture & Standards 7): this one holds the sourcing decision and points to Business Support's, which is authoritative on the licence."
-  - "No review of the personal-data flags by Data Management & Security has been done; a sole trader or a named maintainer would make the first input's flag true."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. A sole trader or a named maintainer would make the first input's flag true."

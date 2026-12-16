@@ -40,8 +40,8 @@ operations:
       - fact: "The product-level P&L view"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
-        required: open
-        note: "Who may read the view outside Financial Advisory is undecided on Business Support's side."
+        required: always
+        note: "Readers are decided (third open register, R-10): the owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product."
       - fact: "That the period is closed"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -160,4 +160,4 @@ events:
 open_questions:
   - "The reading reaches Product results reporting as the agreed message \"The team's P&L\" (Product Evolution 19), inside one team between two domains; no event or cross-domain contract carries it yet. The Product Team side to write is for pt-finance and pt-product-evolution together."
   - "The explained P&L is consumed as the event bss:event/product-results-explanation/team-p-l-explained (confirmation 23); it lands in Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3)."
-  - "Whether the P&L can show one person's pay is not reviewed by Data Management & Security (contract open question 6); every fact is marked not personal on that open condition."
+  - "Whether the P&L can show one person's pay is open (contract open question 6); every fact is marked not personal on that open condition. No decision settles this flag; the round 7 review left it a proposal."

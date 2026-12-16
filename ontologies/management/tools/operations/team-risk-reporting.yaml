@@ -154,8 +154,8 @@ operations:
       approver: "The Management Team, by consensus, before the draft is treated as the report (the work coordinator owns the capability and the consensus facilitator contributes, R-30)"
       moment: before_effect
       what_is_approved: "The drafted report, before anything in it is sent to Enterprise risk."
-    open: true
-    open_note: "The cycle and the report's content are set (P-32; contract guarantee 9) and mgmt.undecided.team-risk-reporting-cycle-not-defined is no longer raised; a group under 5 is merged or withheld (P-15; guarantee 10). What a team risk is is set (P-22; guarantee 11), so mgmt.undecided.team-risk-not-defined is no longer raised. The accountable role is the work coordinator (R-30), not yet in the graph."
+    open: false
+    open_note: "The cycle and the report's content are set (P-32; contract guarantee 9) and mgmt.undecided.team-risk-reporting-cycle-not-defined is no longer raised; a group under 5 is merged or withheld (P-15; guarantee 10). What a team risk is is set (P-22; guarantee 11), so mgmt.undecided.team-risk-not-defined is no longer raised. The accountable role is the work coordinator (R-30)."
 
   - id: "mgmt:operation/team-risk-reporting/record-team-agreement"
     purpose: "Record that the Management Team has agreed the drafted report by consensus, so that it may be sent."
@@ -241,7 +241,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the agreed report is sent to Enterprise risk."
     open: true
-    open_note: "The row Project management to Enterprise risk (Q-083) is for the cartographer to draw; the operation stays open until the map shows it. No event is written: no cross-domain contract carries the row."
+    open_note: "The context map shows the row Project management to Enterprise risk (Q-083). No event is written: no cross-domain contract carries the row."
 
   - id: "mgmt:operation/team-risk-reporting/read-team-risk-report"
     purpose: "Read the Management Team's agreed risk report for a cycle."
@@ -318,5 +318,5 @@ open_questions:
   - "Risk insight comes back as mgmt:event/risk-insight-sharing/risk-insight-issued (fourth open register mgmt4-041) and is taken in by record-risk-insight (fifth open register mgmt5-035). No contract carries the Management row yet, so no consumes entry is written (contract open question 5; mgmt5-081)."
   - "A second report in a quarter is declined with mgmt.declined.team-risk-report-already-received; the first report stands, a correction goes as a note on it, and a new risk waits for the next report or goes as a referral of a possible emergency (mgmt4-040 B; contract guarantee 12)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
-  - "The accountable role is the work coordinator (R-30, mgmt3-107); the graph has no owned_by edge for it yet. The approvals name the team's consensus in words, with no role id."
-  - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true."
+  - "The accountable role is the work coordinator (R-30, mgmt3-107). The approvals name the team's consensus in words, with no role id."
+  - "The key-person input is flagged true. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -157,7 +157,7 @@ operations:
 events:
   - id: "pt:event/purchase-submission-for-payment/purchase-for-payment"
     direction: emits
-    fact: "The purchase for payment: that the team made a purchase within its limits and received it, with the supplier, the amount and the team"
+    fact: "The purchase for payment: that the team made a purchase within its limits, or above them with the Management Team's recorded decision, and received it, with the supplier, the amount and the team"
     personal_data: true
     cross_domain_contract: "pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment"
     counterpart: "mgmt:subdomain/payables"
@@ -166,4 +166,4 @@ events:
 open_questions:
   - "No operation receives what became of the purchase: both context maps show the link to Payables one-way (contract open question 3)."
   - "The secondary mode (AI-led and human-approved, for receipt of services) is not designed: no source says when a person's confirmation is needed (contract open question 4)."
-  - "The event is flagged as personal data because a supplier may be an individual; Data Management & Security has not reviewed the flag."
+  - "The event is flagged as personal data because a supplier may be an individual. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

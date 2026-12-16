@@ -94,8 +94,8 @@ operations:
         - "pt:role/practitioner-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Added 9 December 2026 (open register pt-102). Also used for a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). The incentive rule was decided 10 December 2026 (P-60, draft; contract guarantee 12). Open: the personal-data flag review by Data Management & Security (open register 2, pt2-060)."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102). Also used for a pilot of a Technical Team research method the team hosts (open register 2, tech2-049). The incentive rule was decided 10 December 2026 (P-60, draft; contract guarantee 12). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-session"
     purpose: "Record what was said and observed in an interview or observation session, as a research record held in Knowledge acquisition & practitioner research."
@@ -241,5 +241,5 @@ events:
 
 open_questions:
   - "Findings pass to Catalog stewardship & change control inside the Product Ontology domain, so no event is emitted. Three method releases from the Technical Team are consumed (added 10 December 2026 under point 23 of The Board's confirmations); taking a method version stays the team's choice, and only a piloted version is used (Product Ontology 6, contract guarantee 9)."
-  - "Recruitment is recorded by record-practitioner-recruitment (Product Ontology 5; also for a hosted pilot, open register 2, tech2-049); consent is recorded in Research privacy safeguards, whose form is not defined (contract open questions 1 and 2)."
-  - "The personal-data flags on research records, recruitment and practitioners' accounts have not been reviewed by Data Management & Security (open register 2, pt2-060: a review for bss-data-management-security)."
+  - "Recruitment is recorded by record-practitioner-recruitment (Product Ontology 5; also for a hosted pilot, open register 2, tech2-049); consent is recorded in Research privacy safeguards, written or electronic, with a separate yes for recording and for an AI agent taking part (P-60; contract open questions 1 and 2, decided)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
