@@ -376,7 +376,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Business Support Team | Enterprise risk | The reason a confidential-service line is withheld, from Service usage & demand reporting (the periods and "withheld under P-15", no count, no team); none on a merge (The Board, P-16) | Into the Management Team |
 | Business Support Team | Talent acquisition | Role and pay frameworks out; people-practice training, candidate screening and recruiting-partner support back. Hiring decisions stay with the team that hires. | Two-way |
 | Business Support Team | Compliance | Legal obligations: changes in the law in, for the obligations register; the obligations register, the single source, read back | Two-way |
-| Business Support Team | Compliance | Privacy obligations | Two-way |
+| Business Support Team | Compliance | The published obligations register (privacy obligations), read directly for Privacy & data protection (Legal 14) | Out to the team |
 | Business Support Team | Disputes & claims | Legal advice and case support on disputes and litigation | Into the Management Team |
 | Business Support Team | New investor relations | Legal constraint explanation for a financing, on request, when this is the named instructing subdomain; Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Into the Management Team |
 | Business Support Team | Capital planning | Legal constraint explanation for a financing, on request, when this is the named instructing subdomain; Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Into the Management Team |

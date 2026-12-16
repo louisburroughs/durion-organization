@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-16
+
+- Approval round 6: this catalog's 297 contracts accepted (`status: accepted`, `version: 1.0.0`, a steward role and a `decision` field naming the Management domain map row of 16 December 2026), covering only the terms a decision settles; 2,277 terms or parts of terms are marked *Proposed* and stay proposals. 591 error codes in `contracts/errors.md` accepted (Status column); `undecided` codes and codes used only by proposed rows stay draft. Ledger: `ontologies/management/domain-models/reviews/approval/round-6-contracts/ROUND-6.md`.
+
 ## 2026-12-15
 
 - Approval round 5b: this catalog's 211 capability entries, 5 binding entries and 6 slots accepted (`status: accepted`, `version: 1.0.0`, the capability's accountable role as steward and a `decision` field naming the Management domain map row of 15 December 2026); "How it is done" stays a proposal until the tool designs, and open questions stay open. Ledger: `ontologies/management/domain-models/reviews/approval/round-5b-entries/ROUND-5B.md`.

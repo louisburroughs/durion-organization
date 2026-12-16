@@ -23467,16 +23467,10 @@ edges:
     to: bss:policy/usage-is-not-a-basis-for-charging
     type: governed_by
   - from: bss:capability/service-catalog-publication
-    to: bss:policy/people-practice-materials-follow-management-frameworks
-    type: governed_by
-  - from: bss:capability/service-catalog-publication
     to: bss:specification/service-catalog-publication
     type: documented_by
   - from: bss:capability/service-request-intake
     to: bss:policy/usage-is-not-a-basis-for-charging
-    type: governed_by
-  - from: bss:capability/service-request-intake
-    to: bss:policy/screening-is-advisory
     type: governed_by
   - from: bss:capability/service-request-intake
     to: bss:specification/service-request-intake
@@ -24350,12 +24344,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Same stage 3. The guidance points to the alternatives; asking for them is the team's choice, so not triggers."
-  - from: bss:capability/budget-and-limit-guidance
-    to: pt:capability/operating-budget-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 comes before stage 4; no source names the guidance as an input the draft needs."
   - from: bss:capability/team-usage-reporting
     to: bss:capability/budget-and-limit-guidance
     type: precedes
@@ -26241,18 +26229,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
       note: "Same stage 6, titled 'Review of the provider's results and renewal or exit'; bss:journey/vendor-renewal-or-exit-advice puts the gathering of performance (stage 1) before the advice (stage 3). Not requires: the team states how the vendor performed itself."
-  - from: bss:capability/credit-and-refund-advice
-    to: pt:capability/service-credit-and-refund-decisions
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges, stage 2); bss:catalog/policy/financial-advice-is-advisory"
-      note: "Same stage 2 of pt:journey/budget-tracking-and-variance; the journey gives no order, and the decision does not wait on the advice"
-  - from: bss:capability/credit-and-refund-advice
-    to: mgmt:capability/refund-and-credit-issuance
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges, stage 2)"
-      note: "Same stage 2; neither is named as the other's input"
   - from: bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
     to: bss:term/team-pricing-limit
     type: relates_to

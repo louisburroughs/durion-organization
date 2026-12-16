@@ -223,9 +223,9 @@ digraph G {
   m50 [label="Quality expectations (advice)\nand assessment of financial\nrecords, to Accounting &\nfinancial reporting, to fix at\nsource in the owning subdomain", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_data_governance_stewardship -> m50 [color="#a06a1a", penwidth=2.2, dir=none];
   m50 -> o_data_governance_stewardship [color="#a06a1a", penwidth=2.2, dir=forward];
-  m51 [label="privacy obligations", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
+  m51 [label="The published obligations\nregister (privacy\nobligations), read directly\nfrom Compliance (Legal 14)", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_privacy_data_protection -> m51 [color="#a06a1a", penwidth=2.2, dir=back];
-  m51 -> o_privacy_data_protection [color="#a06a1a", penwidth=2.2, dir=forward];
+  m51 -> o_privacy_data_protection [color="#a06a1a", penwidth=2.2, dir=none];
   m52 [label="Privacy referral of research\nor assessment work", shape=box, style="rounded", color="#a06a1a", penwidth=1, fontcolor="#80540f", fontsize=15, margin="0.12,0.06"];
   s_privacy_data_protection -> m52 [color="#a06a1a", penwidth=2.2, dir=back];
   m52 -> o_privacy_data_protection [color="#a06a1a", penwidth=2.2, dir=none];

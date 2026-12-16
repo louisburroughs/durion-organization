@@ -62,3 +62,27 @@ The Board confirmed the round on 16 December 2026 and chose the recommended opti
 ## Step 4: apply
 
 Each domain agent applies every findings row on the contracts it stewards, from its own review and the other side's, with the changes in [`apply/CHANGES.md`](apply/CHANGES.md); the worklists are in `apply/`, and changes to error vocabularies, graphs, context maps and glossaries are noted in `apply/notes/` and carried out after.
+
+**Done.** All 56 worklists were applied: 947 of the 949 contracts changed (two had no row to apply), 7,382 terms or parts of terms are marked *Proposed*, and 931 contracts carry at least one mark (18 have none). The overrides in `apply/CHANGES.md` were applied where the worklists named them; a check afterwards found every one in place, and found one decided guarantee deleted by mistake (Vendor sourcing and selection, guarantee 9, Human Resources 18 and Strategy & Governance 8), which was restored. A script then set the front matter of every contract: `status: accepted`, `version: 1.0.0`, the steward (the capability entry's, or the providing side's, with The Board's nine), and `decision` naming the Management domain map row of 16 December 2026. Error codes: 2,024 are `accepted` because an unmarked error row of an accepted contract uses them and their class is not `undecided`; 2,375 stay `draft` (undecided codes, and codes only proposed rows use); 618 are retired. `scripts/catalog_models.py` now allows `accepted` in an error row's Status.
+
+The changes the apply noted for other files are gathered in [`apply/FOLLOW-UP.md`](apply/FOLLOW-UP.md) and were carried out where the fix was plain and rested on a recorded decision:
+
+- **Graph:** seven `governed_by` edges added for policies a contract now lists under "Rules enforced" (the catalog check, E7, required them); six edges removed, one replaced and one added as the findings settled ([`apply/FOLLOW-UP-STEWARD.md`](apply/FOLLOW-UP-STEWARD.md)). The edge from Outside service contracting to Purchase requirements definition stays (The Board, B3).
+- **Error vocabularies and glossaries:** codes retired or reworded, glossary terms reworded or added, as listed in [`apply/FOLLOW-UP-STEWARD.md`](apply/FOLLOW-UP-STEWARD.md). No new code was created.
+- **Context maps:** the privacy rows (named point (c)) in the Business Support and Management maps, and the diagrams regenerated ([`apply/FOLLOW-UP-CARTOGRAPHER.md`](apply/FOLLOW-UP-CARTOGRAPHER.md)).
+
+All ten checks pass, with `export_rdf.py` and `catalog_models.py`.
+
+## Later work
+
+Approval leaves these open; none blocks it.
+
+- **The proposed terms.** Each stays a proposal until a recorded decision settles it and its mark is removed.
+- **Error codes a decided term needs.** Several decided rows still use an `undecided` code, and some fixes need a new decided code (among them the personal-stake member case, the profit-share pay-run row, a privacy exception request, the responsibility move and the tax registration); the codes are for the owning domain agents to propose. Undecided codes that tool designs still cite stay live until the tool designs change.
+- **Items left open in the follow-up:** the left-open lists in `apply/FOLLOW-UP-STEWARD.md` (17) and `apply/FOLLOW-UP-CARTOGRAPHER.md` (4, among them the compliant-path routing row, for Legal and Service Management), and the "Left open or unclear" section of `apply/FOLLOW-UP.md` (71 notes), each with its reason.
+- **Open questions renumbered** in some contracts: citations of "<contract>, open question N" in other files are to be checked against the new numbers.
+- **Three phrases "any member may escalate"** in Product Team Management contracts that no finding named.
+- **The product and delivery risk contract:** Strategy & Governance applied its row over Risk & Compliance's, following context-map line 63; Risk & Compliance to confirm.
+- **A journey change** (corporate strategy cycle, stages 6 and 7) found in the review: it changes a journey, not a contract.
+- **B4's knock-on** to the expense-advice contract and to the context map.
+- **Tool designs** are the next level, and they will meet the event ids, error codes and guarantee numbers this round changed.

@@ -64,125 +64,126 @@
 <!-- s_contract_support&#45;&gt;m6 -->
 <g id="edge13" class="edge">
 <title>s_contract_support&#45;&gt;m6</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1760.19,-526.97C1788.23,-577.38 1849.7,-676.8 1927.03,-735.64 1944.7,-749.09 1966.48,-759.46 1986.85,-767.18"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1763.11,-525.75 1756.03,-519.37 1757.59,-528.78 1763.11,-525.75"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1760.11,-527.16C1788.04,-577.88 1849.35,-677.83 1927.03,-736.64 1944.23,-749.66 1965.33,-759.68 1985.23,-767.17"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1763.02,-525.92 1755.96,-519.51 1757.48,-528.93 1763.02,-525.92"/>
 </g>
 <!-- m7 -->
 <g id="node29" class="node">
 <title>m7</title>
-<path fill="none" stroke="#2b4c78" d="M2148.31,-729.96C2148.31,-729.96 1956.28,-729.96 1956.28,-729.96 1950.28,-729.96 1944.28,-723.96 1944.28,-717.96 1944.28,-717.96 1944.28,-697.32 1944.28,-697.32 1944.28,-691.32 1950.28,-685.32 1956.28,-685.32 1956.28,-685.32 2148.31,-685.32 2148.31,-685.32 2154.31,-685.32 2160.31,-691.32 2160.31,-697.32 2160.31,-697.32 2160.31,-717.96 2160.31,-717.96 2160.31,-723.96 2154.31,-729.96 2148.31,-729.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-711.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">exit and data&#45;return terms</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-693.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">with a team&#39;s vendor</text>
+<path fill="none" stroke="#2b4c78" d="M2148.31,-730.96C2148.31,-730.96 1956.28,-730.96 1956.28,-730.96 1950.28,-730.96 1944.28,-724.96 1944.28,-718.96 1944.28,-718.96 1944.28,-698.32 1944.28,-698.32 1944.28,-692.32 1950.28,-686.32 1956.28,-686.32 1956.28,-686.32 2148.31,-686.32 2148.31,-686.32 2154.31,-686.32 2160.31,-692.32 2160.31,-698.32 2160.31,-698.32 2160.31,-718.96 2160.31,-718.96 2160.31,-724.96 2154.31,-730.96 2148.31,-730.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-712.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">exit and data&#45;return terms</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-694.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">with a team&#39;s vendor</text>
 </g>
 <!-- s_contract_support&#45;&gt;m7 -->
 <g id="edge15" class="edge">
 <title>s_contract_support&#45;&gt;m7</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1770.04,-525.36C1803.49,-561.53 1864.39,-622.48 1927.03,-660.64 1942.59,-670.12 1960.38,-678.22 1977.54,-684.9"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1772.77,-523.68 1764.37,-519.17 1768.13,-527.94 1772.77,-523.68"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1769.3,-525.48C1802.43,-562.41 1863.44,-625.12 1927.03,-663.64 1941.36,-672.32 1957.62,-679.7 1973.54,-685.83"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1772.02,-523.8 1763.69,-519.16 1767.31,-527.98 1772.02,-523.8"/>
 </g>
 <!-- m9 -->
 <g id="node31" class="node">
 <title>m9</title>
-<path fill="none" stroke="#2b4c78" d="M2165.56,-654.96C2165.56,-654.96 1939.03,-654.96 1939.03,-654.96 1933.03,-654.96 1927.03,-648.96 1927.03,-642.96 1927.03,-642.96 1927.03,-586.32 1927.03,-586.32 1927.03,-580.32 1933.03,-574.32 1939.03,-574.32 1939.03,-574.32 2165.56,-574.32 2165.56,-574.32 2171.56,-574.32 2177.56,-580.32 2177.56,-586.32 2177.56,-586.32 2177.56,-642.96 2177.56,-642.96 2177.56,-648.96 2171.56,-654.96 2165.56,-654.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-636.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">count of deal requests per</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-618.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">team per period; never deal</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-600.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms, customer names, values</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-582.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">or the request&#39;s wording</text>
+<path fill="none" stroke="#2b4c78" d="M2165.56,-657.96C2165.56,-657.96 1939.03,-657.96 1939.03,-657.96 1933.03,-657.96 1927.03,-651.96 1927.03,-645.96 1927.03,-645.96 1927.03,-589.32 1927.03,-589.32 1927.03,-583.32 1933.03,-577.32 1939.03,-577.32 1939.03,-577.32 2165.56,-577.32 2165.56,-577.32 2171.56,-577.32 2177.56,-583.32 2177.56,-589.32 2177.56,-589.32 2177.56,-645.96 2177.56,-645.96 2177.56,-651.96 2171.56,-657.96 2165.56,-657.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-639.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">count of deal requests per</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-621.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">team per period; never deal</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-603.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms, customer names, values</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-585.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">or the request&#39;s wording</text>
 </g>
 <!-- s_contract_support&#45;&gt;m9 -->
 <g id="edge19" class="edge">
 <title>s_contract_support&#45;&gt;m9</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1799.37,-517.19C1840.14,-532.96 1896.71,-554.84 1945.91,-573.88"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1797.95,-517.17C1839.52,-533.66 1898.09,-556.88 1948.44,-576.85"/>
 </g>
 <!-- m10 -->
 <g id="node32" class="node">
 <title>m10</title>
-<path fill="none" stroke="#2b4c78" d="M2119.81,-539.64C2119.81,-539.64 1984.78,-539.64 1984.78,-539.64 1978.78,-539.64 1972.78,-533.64 1972.78,-527.64 1972.78,-527.64 1972.78,-515.64 1972.78,-515.64 1972.78,-509.64 1978.78,-503.64 1984.78,-503.64 1984.78,-503.64 2119.81,-503.64 2119.81,-503.64 2125.81,-503.64 2131.81,-509.64 2131.81,-515.64 2131.81,-515.64 2131.81,-527.64 2131.81,-527.64 2131.81,-533.64 2125.81,-539.64 2119.81,-539.64"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-516.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">legal requirements</text>
+<path fill="none" stroke="#2b4c78" d="M2159.56,-545.96C2159.56,-545.96 1945.03,-545.96 1945.03,-545.96 1939.03,-545.96 1933.03,-539.96 1933.03,-533.96 1933.03,-533.96 1933.03,-513.32 1933.03,-513.32 1933.03,-507.32 1939.03,-501.32 1945.03,-501.32 1945.03,-501.32 2159.56,-501.32 2159.56,-501.32 2165.56,-501.32 2171.56,-507.32 2171.56,-513.32 2171.56,-513.32 2171.56,-533.96 2171.56,-533.96 2171.56,-539.96 2165.56,-545.96 2159.56,-545.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-527.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">explanation of privacy law on</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-509.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">request</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m10 -->
 <g id="edge21" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m10</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1837.84,-447.18C1866.46,-457.33 1898.02,-468.48 1927.03,-478.64 1950.19,-486.75 1975.81,-495.63 1997.74,-503.21"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1837.63,-447.24C1886.22,-464.62 1944.26,-485.37 1987.57,-500.85"/>
 </g>
 <!-- m11 -->
 <g id="node33" class="node">
 <title>m11</title>
-<path fill="none" stroke="#2b4c78" d="M2155.06,-472.96C2155.06,-472.96 1949.53,-472.96 1949.53,-472.96 1943.53,-472.96 1937.53,-466.96 1937.53,-460.96 1937.53,-460.96 1937.53,-422.32 1937.53,-422.32 1937.53,-416.32 1943.53,-410.32 1949.53,-410.32 1949.53,-410.32 2155.06,-410.32 2155.06,-410.32 2161.06,-410.32 2167.06,-416.32 2167.06,-422.32 2167.06,-422.32 2167.06,-460.96 2167.06,-460.96 2167.06,-466.96 2161.06,-472.96 2155.06,-472.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-454.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">Legal hold requests, and</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-436.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests to lift a hold (by</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-418.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the requester that placed it)</text>
+<path fill="none" stroke="#2b4c78" d="M2155.06,-471.96C2155.06,-471.96 1949.53,-471.96 1949.53,-471.96 1943.53,-471.96 1937.53,-465.96 1937.53,-459.96 1937.53,-459.96 1937.53,-421.32 1937.53,-421.32 1937.53,-415.32 1943.53,-409.32 1949.53,-409.32 1949.53,-409.32 2155.06,-409.32 2155.06,-409.32 2161.06,-409.32 2167.06,-415.32 2167.06,-421.32 2167.06,-421.32 2167.06,-459.96 2167.06,-459.96 2167.06,-465.96 2161.06,-471.96 2155.06,-471.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-453.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">Legal hold requests, and</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-435.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requests to lift a hold (by</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-417.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the requester that placed it)</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m11 -->
 <g id="edge23" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m11</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.92,-424.59C1888.02,-426.78 1913.27,-429.08 1937.16,-431.25"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.92,-424.19C1888.02,-426.31 1913.27,-428.53 1937.16,-430.62"/>
 </g>
 <!-- m13 -->
 <g id="node35" class="node">
 <title>m13</title>
-<path fill="none" stroke="#2b4c78" d="M2156.19,-398.96C2156.19,-398.96 1948.41,-398.96 1948.41,-398.96 1942.41,-398.96 1936.41,-392.96 1936.41,-386.96 1936.41,-386.96 1936.41,-348.32 1936.41,-348.32 1936.41,-342.32 1942.41,-336.32 1948.41,-336.32 1948.41,-336.32 2156.19,-336.32 2156.19,-336.32 2162.19,-336.32 2168.19,-342.32 2168.19,-348.32 2168.19,-348.32 2168.19,-386.96 2168.19,-386.96 2168.19,-392.96 2162.19,-398.96 2156.19,-398.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-380.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">explained constraints (on</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-362.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">request) and confirmation of</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-344.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">new or changed constraints</text>
+<path fill="none" stroke="#2b4c78" d="M2156.19,-397.96C2156.19,-397.96 1948.41,-397.96 1948.41,-397.96 1942.41,-397.96 1936.41,-391.96 1936.41,-385.96 1936.41,-385.96 1936.41,-347.32 1936.41,-347.32 1936.41,-341.32 1942.41,-335.32 1948.41,-335.32 1948.41,-335.32 2156.19,-335.32 2156.19,-335.32 2162.19,-335.32 2168.19,-341.32 2168.19,-347.32 2168.19,-347.32 2168.19,-385.96 2168.19,-385.96 2168.19,-391.96 2162.19,-397.96 2156.19,-397.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-379.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">explained constraints (on</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-361.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">request) and confirmation of</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-343.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">new or changed constraints</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m13 -->
 <g id="edge27" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m13</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.92,-395.66C1887.68,-392.1 1912.57,-388.38 1936.15,-384.86"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.92,-395.27C1887.68,-391.64 1912.57,-387.83 1936.15,-384.23"/>
 </g>
 <!-- m14 -->
 <g id="node36" class="node">
 <title>m14</title>
-<path fill="none" stroke="#2b4c78" d="M2131.81,-325.64C2131.81,-325.64 1972.78,-325.64 1972.78,-325.64 1966.78,-325.64 1960.78,-319.64 1960.78,-313.64 1960.78,-313.64 1960.78,-301.64 1960.78,-301.64 1960.78,-295.64 1966.78,-289.64 1972.78,-289.64 1972.78,-289.64 2131.81,-289.64 2131.81,-289.64 2137.81,-289.64 2143.81,-295.64 2143.81,-301.64 2143.81,-301.64 2143.81,-313.64 2143.81,-313.64 2143.81,-319.64 2137.81,-325.64 2131.81,-325.64"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-302.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">legal question referral</text>
+<path fill="none" stroke="#2b4c78" d="M2131.81,-324.64C2131.81,-324.64 1972.78,-324.64 1972.78,-324.64 1966.78,-324.64 1960.78,-318.64 1960.78,-312.64 1960.78,-312.64 1960.78,-300.64 1960.78,-300.64 1960.78,-294.64 1966.78,-288.64 1972.78,-288.64 1972.78,-288.64 2131.81,-288.64 2131.81,-288.64 2137.81,-288.64 2143.81,-294.64 2143.81,-300.64 2143.81,-300.64 2143.81,-312.64 2143.81,-312.64 2143.81,-318.64 2137.81,-324.64 2131.81,-324.64"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-301.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">legal question referral</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m14 -->
 <g id="edge29" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m14</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1874.49,-383.78C1879.51,-381.28 1884.38,-378.57 1889.03,-375.64 1911.17,-361.68 1904.4,-343.79 1927.03,-330.64 1937.27,-324.69 1948.73,-320.22 1960.42,-316.89"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1873.31,-380.85 1866.46,-387.48 1875.95,-386.57 1873.31,-380.85"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1873.91,-384.15C1879.14,-381.55 1884.21,-378.72 1889.03,-375.64 1911.38,-361.37 1904.17,-343.08 1927.03,-329.64 1937.24,-323.63 1948.68,-319.14 1960.36,-315.78"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1873,-381.1 1866.15,-387.73 1875.64,-386.82 1873,-381.1"/>
 </g>
 <!-- m15 -->
 <g id="node37" class="node">
 <title>m15</title>
-<path fill="none" stroke="#2b4c78" d="M2161.81,-273.96C2161.81,-273.96 1942.78,-273.96 1942.78,-273.96 1936.78,-273.96 1930.78,-267.96 1930.78,-261.96 1930.78,-261.96 1930.78,-205.32 1930.78,-205.32 1930.78,-199.32 1936.78,-193.32 1942.78,-193.32 1942.78,-193.32 2161.81,-193.32 2161.81,-193.32 2167.81,-193.32 2173.81,-199.32 2173.81,-205.32 2173.81,-205.32 2173.81,-261.96 2173.81,-261.96 2173.81,-267.96 2167.81,-273.96 2161.81,-273.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-255.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">request for an explanation of</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-237.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">a changed obligation, and the</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-219.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">explanation back, on request</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-201.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">only</text>
+<path fill="none" stroke="#2b4c78" d="M2161.81,-272.96C2161.81,-272.96 1942.78,-272.96 1942.78,-272.96 1936.78,-272.96 1930.78,-266.96 1930.78,-260.96 1930.78,-260.96 1930.78,-204.32 1930.78,-204.32 1930.78,-198.32 1936.78,-192.32 1942.78,-192.32 1942.78,-192.32 2161.81,-192.32 2161.81,-192.32 2167.81,-192.32 2173.81,-198.32 2173.81,-204.32 2173.81,-204.32 2173.81,-260.96 2173.81,-260.96 2173.81,-266.96 2167.81,-272.96 2161.81,-272.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-254.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">request for an explanation of</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-236.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">a changed obligation, and the</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-218.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">explanation back, on request</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-200.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">only</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m15 -->
 <g id="edge31" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m15</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1873.75,-386.72C1879.16,-383.44 1884.29,-379.76 1889.03,-375.64 1905.57,-361.27 1911.49,-300.09 1927.03,-284.64 1930.75,-280.94 1934.78,-277.5 1939.03,-274.3"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1872.5,-383.82 1866.13,-390.91 1875.53,-389.34 1872.5,-383.82"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1873.77,-386.75C1879.17,-383.45 1884.3,-379.77 1889.03,-375.64 1905.7,-361.1 1911.37,-299.26 1927.03,-283.64 1930.74,-279.93 1934.77,-276.49 1939.01,-273.28"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="1872.52,-383.84 1866.15,-390.94 1875.56,-389.36 1872.52,-383.84"/>
 </g>
 <!-- m16 -->
 <g id="node38" class="node">
 <title>m16</title>
-<path fill="none" stroke="#2b4c78" d="M2153.94,-179.96C2153.94,-179.96 1950.66,-179.96 1950.66,-179.96 1944.66,-179.96 1938.66,-173.96 1938.66,-167.96 1938.66,-167.96 1938.66,-129.32 1938.66,-129.32 1938.66,-123.32 1944.66,-117.32 1950.66,-117.32 1950.66,-117.32 2153.94,-117.32 2153.94,-117.32 2159.94,-117.32 2165.94,-123.32 2165.94,-129.32 2165.94,-129.32 2165.94,-167.96 2165.94,-167.96 2165.94,-173.96 2159.94,-179.96 2153.94,-179.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-161.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the choice of an outside law</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-143.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">firm, for Business Support&#39;s</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-125.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">own capacity</text>
+<path fill="none" stroke="#2b4c78" d="M2153.94,-178.96C2153.94,-178.96 1950.66,-178.96 1950.66,-178.96 1944.66,-178.96 1938.66,-172.96 1938.66,-166.96 1938.66,-166.96 1938.66,-128.32 1938.66,-128.32 1938.66,-122.32 1944.66,-116.32 1950.66,-116.32 1950.66,-116.32 2153.94,-116.32 2153.94,-116.32 2159.94,-116.32 2165.94,-122.32 2165.94,-128.32 2165.94,-128.32 2165.94,-166.96 2165.94,-166.96 2165.94,-172.96 2159.94,-178.96 2153.94,-178.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-160.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">the choice of an outside law</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-142.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">firm, for Business Support&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-124.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">own capacity</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m16 -->
 <g id="edge33" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m16</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.84,-394.51C1873.17,-389.52 1881.77,-383.32 1889.03,-375.64 1903.67,-360.15 1912.77,-203.48 1927.03,-187.64 1930.43,-183.86 1934.2,-180.44 1938.24,-177.35"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.85,-394.52C1873.18,-389.52 1881.78,-383.32 1889.03,-375.64 1903.74,-360.07 1912.7,-202.57 1927.03,-186.64 1930.43,-182.86 1934.2,-179.44 1938.23,-176.35"/>
 </g>
 <!-- m18 -->
 <g id="node40" class="node">
 <title>m18</title>
-<path fill="none" stroke="#2b4c78" d="M2153.94,-97.96C2153.94,-97.96 1950.66,-97.96 1950.66,-97.96 1944.66,-97.96 1938.66,-91.96 1938.66,-85.96 1938.66,-85.96 1938.66,-47.32 1938.66,-47.32 1938.66,-41.32 1944.66,-35.32 1950.66,-35.32 1950.66,-35.32 2153.94,-35.32 2153.94,-35.32 2159.94,-35.32 2165.94,-41.32 2165.94,-47.32 2165.94,-47.32 2165.94,-85.96 2165.94,-85.96 2165.94,-91.96 2159.94,-97.96 2153.94,-97.96"/>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-79.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">an outside provider that did</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-61.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">not deliver, returned to the</text>
-<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-43.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">choice of remedy</text>
+<path fill="none" stroke="#2b4c78" d="M2153.94,-96.96C2153.94,-96.96 1950.66,-96.96 1950.66,-96.96 1944.66,-96.96 1938.66,-90.96 1938.66,-84.96 1938.66,-84.96 1938.66,-46.32 1938.66,-46.32 1938.66,-40.32 1944.66,-34.32 1950.66,-34.32 1950.66,-34.32 2153.94,-34.32 2153.94,-34.32 2159.94,-34.32 2165.94,-40.32 2165.94,-46.32 2165.94,-46.32 2165.94,-84.96 2165.94,-84.96 2165.94,-90.96 2159.94,-96.96 2153.94,-96.96"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-78.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">an outside provider that did</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-60.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">not deliver, returned to the</text>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-42.39" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">choice of remedy</text>
 </g>
 <!-- s_regulatory_compliance_advisory&#45;&gt;m18 -->
 <g id="edge37" class="edge">
 <title>s_regulatory_compliance_advisory&#45;&gt;m18</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.96,-395.13C1873.33,-390.01 1881.91,-383.62 1889.03,-375.64 1898.9,-364.59 1917.68,-123.13 1927.03,-111.64 1931.09,-106.66 1935.74,-102.23 1940.82,-98.29"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1863.97,-395.14C1873.34,-390.02 1881.91,-383.62 1889.03,-375.64 1898.93,-364.55 1917.64,-122.18 1927.03,-110.64 1931.08,-105.66 1935.74,-101.22 1940.81,-97.28"/>
 </g>
 <!-- x_team_individual_coaching__contract_support -->
 <g id="node4" class="node">
@@ -293,18 +294,18 @@
 <!-- x_sourcing_purchasing__contract_support -->
 <g id="node9" class="node">
 <title>x_sourcing_purchasing__contract_support</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-848.53C2457.06,-848.53 2256.06,-848.53 2256.06,-848.53 2250.06,-848.53 2244.06,-842.53 2244.06,-836.53 2244.06,-836.53 2244.06,-784.75 2244.06,-784.75 2244.06,-778.75 2250.06,-772.75 2256.06,-772.75 2256.06,-772.75 2457.06,-772.75 2457.06,-772.75 2463.06,-772.75 2469.06,-778.75 2469.06,-784.75 2469.06,-784.75 2469.06,-836.53 2469.06,-836.53 2469.06,-842.53 2463.06,-848.53 2457.06,-848.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-824.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Sourcing &amp; purchasing</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-805.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-785.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-847.53C2457.06,-847.53 2256.06,-847.53 2256.06,-847.53 2250.06,-847.53 2244.06,-841.53 2244.06,-835.53 2244.06,-835.53 2244.06,-783.75 2244.06,-783.75 2244.06,-777.75 2250.06,-771.75 2256.06,-771.75 2256.06,-771.75 2457.06,-771.75 2457.06,-771.75 2463.06,-771.75 2469.06,-777.75 2469.06,-783.75 2469.06,-783.75 2469.06,-835.53 2469.06,-835.53 2469.06,-841.53 2463.06,-847.53 2457.06,-847.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-823.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Sourcing &amp; purchasing</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-804.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-784.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
 </g>
 <!-- x_vendor_management__contract_support -->
 <g id="node10" class="node">
 <title>x_vendor_management__contract_support</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-761.53C2457.06,-761.53 2256.06,-761.53 2256.06,-761.53 2250.06,-761.53 2244.06,-755.53 2244.06,-749.53 2244.06,-749.53 2244.06,-697.75 2244.06,-697.75 2244.06,-691.75 2250.06,-685.75 2256.06,-685.75 2256.06,-685.75 2457.06,-685.75 2457.06,-685.75 2463.06,-685.75 2469.06,-691.75 2469.06,-697.75 2469.06,-697.75 2469.06,-749.53 2469.06,-749.53 2469.06,-755.53 2463.06,-761.53 2457.06,-761.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-737.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Vendor management</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-718.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-698.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-760.53C2457.06,-760.53 2256.06,-760.53 2256.06,-760.53 2250.06,-760.53 2244.06,-754.53 2244.06,-748.53 2244.06,-748.53 2244.06,-696.75 2244.06,-696.75 2244.06,-690.75 2250.06,-684.75 2256.06,-684.75 2256.06,-684.75 2457.06,-684.75 2457.06,-684.75 2463.06,-684.75 2469.06,-690.75 2469.06,-696.75 2469.06,-696.75 2469.06,-748.53 2469.06,-748.53 2469.06,-754.53 2463.06,-760.53 2457.06,-760.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-736.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Vendor management</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-717.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-697.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
 </g>
 <!-- x_service_catalog_service_levels__contract_support -->
 <g id="node11" class="node">
@@ -329,28 +330,28 @@
 <!-- x_service_usage_demand_reporting__contract_support -->
 <g id="node12" class="node">
 <title>x_service_usage_demand_reporting__contract_support</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2464.56,-674.53C2464.56,-674.53 2248.56,-674.53 2248.56,-674.53 2242.56,-674.53 2236.56,-668.53 2236.56,-662.53 2236.56,-662.53 2236.56,-610.75 2236.56,-610.75 2236.56,-604.75 2242.56,-598.75 2248.56,-598.75 2248.56,-598.75 2464.56,-598.75 2464.56,-598.75 2470.56,-598.75 2476.56,-604.75 2476.56,-610.75 2476.56,-610.75 2476.56,-662.53 2476.56,-662.53 2476.56,-668.53 2470.56,-674.53 2464.56,-674.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-650.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Service usage &amp; demand</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-631.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">reporting</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-611.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Service Management)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2464.56,-673.53C2464.56,-673.53 2248.56,-673.53 2248.56,-673.53 2242.56,-673.53 2236.56,-667.53 2236.56,-661.53 2236.56,-661.53 2236.56,-609.75 2236.56,-609.75 2236.56,-603.75 2242.56,-597.75 2248.56,-597.75 2248.56,-597.75 2464.56,-597.75 2464.56,-597.75 2470.56,-597.75 2476.56,-603.75 2476.56,-609.75 2476.56,-609.75 2476.56,-661.53 2476.56,-661.53 2476.56,-667.53 2470.56,-673.53 2464.56,-673.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-649.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Service usage &amp; demand</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-630.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">reporting</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-610.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Service Management)</text>
 </g>
 <!-- x_privacy_data_protection__regulatory_compliance_advisory -->
 <g id="node13" class="node">
 <title>x_privacy_data_protection__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2448.81,-587.28C2448.81,-587.28 2264.31,-587.28 2264.31,-587.28 2258.31,-587.28 2252.31,-581.28 2252.31,-575.28 2252.31,-575.28 2252.31,-504 2252.31,-504 2252.31,-498 2258.31,-492 2264.31,-492 2264.31,-492 2448.81,-492 2448.81,-492 2454.81,-492 2460.81,-498 2460.81,-504 2460.81,-504 2460.81,-575.28 2460.81,-575.28 2460.81,-581.28 2454.81,-587.28 2448.81,-587.28"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-563.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Privacy &amp; data</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-543.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">protection</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-524.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Data Management &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-504.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Security)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2448.81,-586.28C2448.81,-586.28 2264.31,-586.28 2264.31,-586.28 2258.31,-586.28 2252.31,-580.28 2252.31,-574.28 2252.31,-574.28 2252.31,-503 2252.31,-503 2252.31,-497 2258.31,-491 2264.31,-491 2264.31,-491 2448.81,-491 2448.81,-491 2454.81,-491 2460.81,-497 2460.81,-503 2460.81,-503 2460.81,-574.28 2460.81,-574.28 2460.81,-580.28 2454.81,-586.28 2448.81,-586.28"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-562.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Privacy &amp; data</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-542.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">protection</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-523.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Data Management &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-503.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Security)</text>
 </g>
 <!-- x_records_management_retention__regulatory_compliance_advisory -->
 <g id="node14" class="node">
 <title>x_records_management_retention__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2460.06,-481.28C2460.06,-481.28 2253.06,-481.28 2253.06,-481.28 2247.06,-481.28 2241.06,-475.28 2241.06,-469.28 2241.06,-469.28 2241.06,-398 2241.06,-398 2241.06,-392 2247.06,-386 2253.06,-386 2253.06,-386 2460.06,-386 2460.06,-386 2466.06,-386 2472.06,-392 2472.06,-398 2472.06,-398 2472.06,-469.28 2472.06,-469.28 2472.06,-475.28 2466.06,-481.28 2460.06,-481.28"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-457.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Records management &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-437.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">retention</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-418.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Data Management &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-398.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Security)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2460.06,-480.28C2460.06,-480.28 2253.06,-480.28 2253.06,-480.28 2247.06,-480.28 2241.06,-474.28 2241.06,-468.28 2241.06,-468.28 2241.06,-397 2241.06,-397 2241.06,-391 2247.06,-385 2253.06,-385 2253.06,-385 2460.06,-385 2460.06,-385 2466.06,-385 2472.06,-391 2472.06,-397 2472.06,-397 2472.06,-468.28 2472.06,-468.28 2472.06,-474.28 2466.06,-480.28 2460.06,-480.28"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-456.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Records management &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-436.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">retention</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-417.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Data Management &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-397.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Security)</text>
 </g>
 <!-- x_business_analytics_methods_training__regulatory_compliance_advisory -->
 <g id="node15" class="node">
@@ -375,27 +376,27 @@
 <!-- x_marketing_methods_training__regulatory_compliance_advisory -->
 <g id="node16" class="node">
 <title>x_marketing_methods_training__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2454.06,-375.28C2454.06,-375.28 2259.06,-375.28 2259.06,-375.28 2253.06,-375.28 2247.06,-369.28 2247.06,-363.28 2247.06,-363.28 2247.06,-292 2247.06,-292 2247.06,-286 2253.06,-280 2259.06,-280 2259.06,-280 2454.06,-280 2454.06,-280 2460.06,-280 2466.06,-286 2466.06,-292 2466.06,-292 2466.06,-363.28 2466.06,-363.28 2466.06,-369.28 2460.06,-375.28 2454.06,-375.28"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-351.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Marketing methods &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-331.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">training</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-312.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Marketing &amp; Analytics</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-292.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Enablement)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2454.06,-374.28C2454.06,-374.28 2259.06,-374.28 2259.06,-374.28 2253.06,-374.28 2247.06,-368.28 2247.06,-362.28 2247.06,-362.28 2247.06,-291 2247.06,-291 2247.06,-285 2253.06,-279 2259.06,-279 2259.06,-279 2454.06,-279 2454.06,-279 2460.06,-279 2466.06,-285 2466.06,-291 2466.06,-291 2466.06,-362.28 2466.06,-362.28 2466.06,-368.28 2460.06,-374.28 2454.06,-374.28"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-350.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Marketing methods &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-330.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">training</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-311.44" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Marketing &amp; Analytics</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-291.94" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Enablement)</text>
 </g>
 <!-- x_people_practice_training_materials__regulatory_compliance_advisory -->
 <g id="node17" class="node">
 <title>x_people_practice_training_materials__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2446.19,-268.53C2446.19,-268.53 2266.94,-268.53 2266.94,-268.53 2260.94,-268.53 2254.94,-262.53 2254.94,-256.53 2254.94,-256.53 2254.94,-204.75 2254.94,-204.75 2254.94,-198.75 2260.94,-192.75 2266.94,-192.75 2266.94,-192.75 2446.19,-192.75 2446.19,-192.75 2452.19,-192.75 2458.19,-198.75 2458.19,-204.75 2458.19,-204.75 2458.19,-256.53 2458.19,-256.53 2458.19,-262.53 2452.19,-268.53 2446.19,-268.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-244.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">People&#45;practice</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-225.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">training &amp; materials</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-205.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(People Enablement)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2446.19,-267.53C2446.19,-267.53 2266.94,-267.53 2266.94,-267.53 2260.94,-267.53 2254.94,-261.53 2254.94,-255.53 2254.94,-255.53 2254.94,-203.75 2254.94,-203.75 2254.94,-197.75 2260.94,-191.75 2266.94,-191.75 2266.94,-191.75 2446.19,-191.75 2446.19,-191.75 2452.19,-191.75 2458.19,-197.75 2458.19,-203.75 2458.19,-203.75 2458.19,-255.53 2458.19,-255.53 2458.19,-261.53 2452.19,-267.53 2446.19,-267.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-243.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">People&#45;practice</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-224.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">training &amp; materials</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-204.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(People Enablement)</text>
 </g>
 <!-- x_sourcing_purchasing__regulatory_compliance_advisory -->
 <g id="node18" class="node">
 <title>x_sourcing_purchasing__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-181.53C2457.06,-181.53 2256.06,-181.53 2256.06,-181.53 2250.06,-181.53 2244.06,-175.53 2244.06,-169.53 2244.06,-169.53 2244.06,-117.75 2244.06,-117.75 2244.06,-111.75 2250.06,-105.75 2256.06,-105.75 2256.06,-105.75 2457.06,-105.75 2457.06,-105.75 2463.06,-105.75 2469.06,-111.75 2469.06,-117.75 2469.06,-117.75 2469.06,-169.53 2469.06,-169.53 2469.06,-175.53 2463.06,-181.53 2457.06,-181.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-157.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Sourcing &amp; purchasing</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-138.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-118.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2457.06,-180.53C2457.06,-180.53 2256.06,-180.53 2256.06,-180.53 2250.06,-180.53 2244.06,-174.53 2244.06,-168.53 2244.06,-168.53 2244.06,-116.75 2244.06,-116.75 2244.06,-110.75 2250.06,-104.75 2256.06,-104.75 2256.06,-104.75 2457.06,-104.75 2457.06,-104.75 2463.06,-104.75 2469.06,-110.75 2469.06,-116.75 2469.06,-116.75 2469.06,-168.53 2469.06,-168.53 2469.06,-174.53 2463.06,-180.53 2457.06,-180.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-156.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Sourcing &amp; purchasing</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-137.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">advice</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-117.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Procurement Advisory)</text>
 </g>
 <!-- x_service_catalog_service_levels__regulatory_compliance_advisory -->
 <g id="node19" class="node">
@@ -420,10 +421,10 @@
 <!-- x_consensus_decisions_escalation__regulatory_compliance_advisory -->
 <g id="node20" class="node">
 <title>x_consensus_decisions_escalation__regulatory_compliance_advisory</title>
-<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2455.19,-94.53C2455.19,-94.53 2257.94,-94.53 2257.94,-94.53 2251.94,-94.53 2245.94,-88.53 2245.94,-82.53 2245.94,-82.53 2245.94,-30.75 2245.94,-30.75 2245.94,-24.75 2251.94,-18.75 2257.94,-18.75 2257.94,-18.75 2455.19,-18.75 2455.19,-18.75 2461.19,-18.75 2467.19,-24.75 2467.19,-30.75 2467.19,-30.75 2467.19,-82.53 2467.19,-82.53 2467.19,-88.53 2461.19,-94.53 2455.19,-94.53"/>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-70.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Consensus decisions &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-51.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">escalation</text>
-<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-31.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Team Management)</text>
+<path fill="#f2f3f5" stroke="#b4b8c0" stroke-width="2" stroke-dasharray="5,2" d="M2455.19,-93.53C2455.19,-93.53 2257.94,-93.53 2257.94,-93.53 2251.94,-93.53 2245.94,-87.53 2245.94,-81.53 2245.94,-81.53 2245.94,-29.75 2245.94,-29.75 2245.94,-23.75 2251.94,-17.75 2257.94,-17.75 2257.94,-17.75 2455.19,-17.75 2455.19,-17.75 2461.19,-17.75 2467.19,-23.75 2467.19,-29.75 2467.19,-29.75 2467.19,-81.53 2467.19,-81.53 2467.19,-87.53 2461.19,-93.53 2455.19,-93.53"/>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-69.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">Consensus decisions &amp;</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-50.19" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">escalation</text>
+<text xml:space="preserve" text-anchor="middle" x="2356.56" y="-30.69" font-family="Helvetica,sans-Serif" font-size="16.00" fill="#4a4f59">(Team Management)</text>
 </g>
 <!-- x_team_budget_profit_share_allocation__regulatory_compliance_advisory -->
 <g id="node21" class="node">
@@ -502,14 +503,14 @@
 <!-- m6&#45;&gt;x_sourcing_purchasing__contract_support -->
 <g id="edge14" class="edge">
 <title>m6&#45;&gt;x_sourcing_purchasing__contract_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2124.54,-791.53C2156.58,-794.18 2195.32,-797.39 2231.86,-800.41"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.17,-803.51 2240.4,-801.12 2231.69,-797.23 2231.17,-803.51"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2124.54,-791.3C2156.58,-793.84 2195.32,-796.92 2231.86,-799.82"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.18,-802.92 2240.4,-800.5 2231.68,-796.64 2231.18,-802.92"/>
 </g>
 <!-- m7&#45;&gt;x_vendor_management__contract_support -->
 <g id="edge16" class="edge">
 <title>m7&#45;&gt;x_vendor_management__contract_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2160.71,-713.33C2183.68,-714.54 2208.12,-715.84 2231.65,-717.08"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.25,-720.21 2240.4,-717.54 2231.58,-713.92 2231.25,-720.21"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2160.71,-713.62C2183.68,-714.68 2208.12,-715.81 2231.65,-716.9"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.26,-720.04 2240.4,-717.31 2231.55,-713.74 2231.26,-720.04"/>
 </g>
 <!-- m8&#45;&gt;s_contract_support -->
 <g id="edge18" class="edge">
@@ -520,20 +521,20 @@
 <!-- m9&#45;&gt;x_service_usage_demand_reporting__contract_support -->
 <g id="edge20" class="edge">
 <title>m9&#45;&gt;x_service_usage_demand_reporting__contract_support</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2177.98,-623.72C2193.42,-624.84 2209.25,-625.99 2224.78,-627.12"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2224.1,-630.23 2233.31,-627.74 2224.56,-623.95 2224.1,-630.23"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2177.98,-625.07C2193.27,-625.98 2208.94,-626.91 2224.32,-627.82"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2224.13,-630.97 2233.3,-628.36 2224.51,-624.68 2224.13,-630.97"/>
 </g>
 <!-- m10&#45;&gt;x_privacy_data_protection__regulatory_compliance_advisory -->
 <g id="edge22" class="edge">
 <title>m10&#45;&gt;x_privacy_data_protection__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2131.92,-526.32C2164.83,-528.28 2203.75,-530.6 2239.82,-532.75"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2239.53,-535.89 2248.7,-533.28 2239.91,-529.6 2239.53,-535.89"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2171.89,-529.53C2194.28,-530.64 2217.68,-531.8 2239.98,-532.9"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2239.66,-536.04 2248.81,-533.34 2239.98,-529.75 2239.66,-536.04"/>
 </g>
 <!-- m11&#45;&gt;x_records_management_retention__regulatory_compliance_advisory -->
 <g id="edge24" class="edge">
 <title>m11&#45;&gt;x_records_management_retention__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2167.14,-438.63C2187.17,-438.1 2208.13,-437.54 2228.49,-437"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2228.42,-440.16 2237.34,-436.77 2228.26,-433.86 2228.42,-440.16"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2167.14,-437.63C2187.17,-437.1 2208.13,-436.54 2228.49,-436"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2228.42,-439.16 2237.34,-435.77 2228.26,-432.86 2228.42,-439.16"/>
 </g>
 <!-- m12&#45;&gt;s_regulatory_compliance_advisory -->
 <g id="edge26" class="edge">
@@ -544,25 +545,25 @@
 <!-- m13&#45;&gt;x_marketing_methods_training__regulatory_compliance_advisory -->
 <g id="edge28" class="edge">
 <title>m13&#45;&gt;x_marketing_methods_training__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2168.43,-352.4C2190.17,-349.53 2212.96,-346.51 2234.86,-343.61"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2235.01,-346.77 2243.52,-342.47 2234.19,-340.52 2235.01,-346.77"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2168.43,-351.4C2190.17,-348.53 2212.96,-345.51 2234.86,-342.61"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2235.01,-345.77 2243.52,-341.47 2234.19,-339.52 2235.01,-345.77"/>
 </g>
 <!-- m14&#45;&gt;x_marketing_methods_training__regulatory_compliance_advisory -->
 <g id="edge30" class="edge">
 <title>m14&#45;&gt;x_marketing_methods_training__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2143.98,-313.64C2176.15,-315.77 2212.7,-318.19 2246.26,-320.41"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2143.98,-312.64C2176.15,-314.77 2212.7,-317.19 2246.26,-319.41"/>
 </g>
 <!-- m15&#45;&gt;x_people_practice_training_materials__regulatory_compliance_advisory -->
 <g id="edge32" class="edge">
 <title>m15&#45;&gt;x_people_practice_training_materials__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2174.06,-232.44C2196.61,-232.22 2220.09,-231.98 2242.4,-231.76"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2242.25,-234.91 2251.22,-231.68 2242.19,-228.62 2242.25,-234.91"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2174.06,-231.44C2196.61,-231.22 2220.09,-230.98 2242.4,-230.76"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2242.25,-233.91 2251.22,-230.68 2242.19,-227.62 2242.25,-233.91"/>
 </g>
 <!-- m16&#45;&gt;x_sourcing_purchasing__regulatory_compliance_advisory -->
 <g id="edge34" class="edge">
 <title>m16&#45;&gt;x_sourcing_purchasing__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2166.28,-146.77C2187.6,-146.42 2210,-146.05 2231.64,-145.69"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.55,-148.84 2240.49,-145.54 2231.44,-142.54 2231.55,-148.84"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2166.28,-145.77C2187.6,-145.42 2210,-145.05 2231.64,-144.69"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2231.55,-147.84 2240.49,-144.54 2231.44,-141.54 2231.55,-147.84"/>
 </g>
 <!-- m17&#45;&gt;s_regulatory_compliance_advisory -->
 <g id="edge36" class="edge">
@@ -573,8 +574,8 @@
 <!-- m18&#45;&gt;x_consensus_decisions_escalation__regulatory_compliance_advisory -->
 <g id="edge38" class="edge">
 <title>m18&#45;&gt;x_consensus_decisions_escalation__regulatory_compliance_advisory</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2166.28,-62.9C2188.2,-62.18 2211.26,-61.41 2233.46,-60.68"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2233.36,-63.83 2242.25,-60.39 2233.15,-57.54 2233.36,-63.83"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2166.28,-61.9C2188.2,-61.18 2211.26,-60.41 2233.46,-59.68"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2233.36,-62.83 2242.25,-59.39 2233.15,-56.54 2233.36,-62.83"/>
 </g>
 <!-- m19&#45;&gt;s_regulatory_compliance_advisory -->
 <g id="edge40" class="edge">

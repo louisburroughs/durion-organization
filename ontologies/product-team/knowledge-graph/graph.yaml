@@ -25708,12 +25708,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md, 'Proposing a new product or ontology'"
       note: "Journey stage 1 before stage 2; mere order."
-  - from: pt:capability/strategic-domain-modeling
-    to: pt:capability/proposed-ontology-drafting
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/new-product-proposal, stage 3); pt:catalog/contract/proposed-ontology-drafting (Inputs)"
-      note: "Both are used at stage 3 with no order given; the drafting takes the Domain modeler's modelling as an input whose need is Open, so not requires."
   - from: pt:capability/opportunity-assessment
     to: pt:capability/strategic-domain-modeling
     type: precedes

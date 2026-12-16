@@ -181,8 +181,8 @@ digraph G {
   m38 [label="Legal obligations: changes in\nthe law in, for the\nobligations register; the\nobligations register, the\nsingle source, read back", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_compliance -> m38 [color="#6a4fa0", penwidth=2.2, dir=back];
   m38 -> o_compliance [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m39 [label="Privacy obligations", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
-  s_compliance -> m39 [color="#6a4fa0", penwidth=2.2, dir=back];
+  m39 [label="The published obligations\nregister (privacy\nobligations), read directly\nfor Privacy & data protection\n(Legal 14)", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  s_compliance -> m39 [color="#6a4fa0", penwidth=2.2, dir=none];
   m39 -> o_compliance [color="#6a4fa0", penwidth=2.2, dir=forward];
   m40 [label="Legal hold requests and\nrequests to widen or release\nthem, also on behalf of Tax &\nstatutory filings; which\nrecords to preserve under a\nhold on …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_compliance -> m40 [color="#6a4fa0", penwidth=2.2, dir=back];
