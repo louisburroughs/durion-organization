@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/demand-and-capacity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/demand-and-capacity-planning
@@ -11,6 +12,7 @@ sources:
   - bss:catalog/capability/demand-and-capacity-planning
   - bss:catalog/specification/demand-and-capacity-planning
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - pt:catalog/invariant/consensus-not-voting
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
@@ -26,26 +28,26 @@ Promises the Business Support Team an approved demand view, drawn from recorded 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Recorded service usage | What each team has requested and used of Business Support's services (context map: "Requests are recorded as usage") | Service usage & demand reporting (Service usage recording); the requests come from Service catalog & service levels | no. Open: whether a usage record names the person who asked (entry, Personal data) | always |
-| Unmet and unlisted requests | Requests Business Support could not meet or does not list | Open | no | Open (entry, open question 5) |
-| Demand that does not show in usage | New ventures, retiring products, new obligations | Open: no defined route | no | Open (entry, open question 5) |
-| The approval of the demand view | That the Service demand analyst has approved a proposed demand view | Service demand analyst (`bss:role/service-demand-analyst`) | no | before the view is relied on |
+| *Proposed.* Unmet and unlisted requests | Requests Business Support could not meet or does not list | Open | no | Open (entry, open question 5) |
+| *Proposed.* Demand that does not show in usage | New ventures, retiring products, new obligations | Open: no defined route | no | Open (entry, open question 5) |
+| *Proposed.* The approval of the demand view | That the Service demand analyst has approved a proposed demand view | Service demand analyst (`bss:role/service-demand-analyst`) | no | before the view is relied on |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed demand view | A view of demand made from recorded service usage, awaiting approval | Service demand analyst | no |
+| *Proposed.* The proposed demand view | A view of demand made from recorded service usage, awaiting approval | Service demand analyst | no |
 | The approved demand view | Where Business Support's capacity is needed (context map: "Usage shows where capacity is needed") | Service catalog & service levels (context-map row "demand for capacity planning"); Project management and Membership & hiring in Team Management (graph and journey only: no context-map row, see open question 1) | no |
 
 ## Preconditions
 
 1. Requests for Business Support services have been recorded as service usage (`bss:capability/service-usage-recording`; context map, "Requests are recorded as usage"; specification, first scenario).
-2. A demand view has been proposed before one is approved (specification, second scenario).
+2. *Proposed.* A demand view has been proposed before one is approved (specification, second scenario).
 
 ## Guarantees
 
 1. The demand view rests on recorded service usage and shows where Business Support's capacity is needed ("A demand view is drawn from recorded usage").
-2. A demand view is relied on for planning only once the Service demand analyst has approved it; one that has not been approved is not relied on ("A demand view is relied on only once the Service demand analyst has approved it"; graph, mode).
+2. *Proposed.* A demand view is relied on for planning only once the Service demand analyst has approved it; one that has not been approved is not relied on ("A demand view is relied on only once the Service demand analyst has approved it"; graph, mode).
 3. The approved demand view is available to the Business Support Team's own capacity planning and to the identification of its staffing need ("The demand view informs the staffing need and leaves the decision with the team"; journey stage 1).
 4. The demand view never decides that a vacancy is opened or that anyone is hired; that remains the team's decision by consensus ("The demand view informs the staffing need and leaves the decision with the team"; journey stage 2).
 5. The demand view is never provided as a basis for charging a team ("The demand view is never a basis for charging a team").
@@ -55,12 +57,12 @@ Promises the Business Support Team an approved demand view, drawn from recorded 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No service usage has been recorded to draw a demand view from | `bss.not-ready.service-usage-not-recorded` | No demand view is proposed from nothing. Open: what stands in for usage for a new service | Have the requests recorded as usage (Service usage recording), then ask again |
-| A demand view is read or relied on and none has been approved | `bss.not-ready.demand-view-not-approved` | No unapproved view is relied on (guarantee 2) | Ask the Service demand analyst for the approval. Open: what happens when a view is not approved |
+| *Proposed.* No service usage has been recorded to draw a demand view from | `bss.not-ready.service-usage-not-recorded` | No demand view is proposed from nothing. Open: what stands in for usage for a new service | Have the requests recorded as usage (Service usage recording), then ask again |
+| *Proposed.* A demand view is read or relied on and none has been approved | `bss.not-ready.demand-view-not-approved` | No unapproved view is relied on (guarantee 2) | Ask the Service demand analyst for the approval. Open: what happens when a view is not approved |
 | The demand view is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The view is not provided for that purpose; no team is charged (guarantee 5) | Nothing; teams are not charged for Business Support's services |
-| Unmet or unlisted requests are to be counted in the demand view | `bss.undecided.unmet-requests-in-demand-view` | The view rests on recorded usage only (guarantee 1) | Stops and raises the open question (entry, open question 5) |
-| Demand that does not show in usage is to be counted in the demand view | `bss.undecided.demand-from-outside-usage` | The view rests on recorded usage only (guarantee 1) | Stops and raises the open question (entry, open question 5) |
-| The demand view is to be handed to Team Management as an agreed message | `bss.undecided.demand-view-handover-message` | Open: no context-map row and no cross-domain contract carries it | Stops and raises the open question (open question 1) |
+| *Proposed.* Unmet or unlisted requests are to be counted in the demand view | `bss.undecided.unmet-requests-in-demand-view` | The view rests on recorded usage only (guarantee 1) | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Demand that does not show in usage is to be counted in the demand view | `bss.undecided.demand-from-outside-usage` | The view rests on recorded usage only (guarantee 1) | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The demand view is to be handed to Team Management as an agreed message | `bss.undecided.demand-view-handover-message` | Open: no context-map row and no cross-domain contract carries it | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
 

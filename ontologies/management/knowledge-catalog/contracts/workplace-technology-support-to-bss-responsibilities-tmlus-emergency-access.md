@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -48,7 +49,6 @@ Source capability: on the team's side, the sending operation is `bss:operation/r
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The record of the use | That emergency access was used for the team's critical account, that the account was handed to the authorised holder, and that the access was reset afterwards | yes (who used it, who holds the account) | Once the use is recorded and, for the reset, once the access is reset |
 | That emergency access was used | The account id, the date of the use and that the account was handed to an authorised holder; never credentials, never the reason the holder was unavailable (fifth open register, mgmt5-008) | yes (the account id may point to its holder) | Once the use is recorded |
 
 Event back: `mgmt:event/break-glass-access-custody/emergency-access-used`, emitted by `mgmt:operation/break-glass-access-custody/record-emergency-access-use` (fifth open register, mgmt5-008). The full record of the use stays in Workplace technology & support. The team's consuming operation is `bss:operation/responsibility-allocation/record-emergency-access-use` (`bss-team-management`'s Proposal, now written; fifth open register, mgmt5-008).
@@ -68,29 +68,29 @@ Kind of interface: a service to a team, as a customer; not an approval gate. The
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Business Support Team (Responsibilities & TMLUs) | Ask for a use of emergency access to a registered critical account it depends on; authorise it by its own consensus, recorded by its consensus steward; name the authorised holder | Authorise a request by the same person who made it; use emergency access itself |
-| Workplace technology & support | Carry out an authorised use, hand the account to the authorised holder, record the use and reset the access | Use emergency access without a request and an authorisation by two different people; authorise its own request; let an AI agent use it; reallocate the team's responsibilities or arrange cover |
+| Business Support Team (Responsibilities & TMLUs) | Ask for a use of emergency access to a registered critical account it depends on; authorise it by its own consensus, recorded by its consensus steward; *Proposed:* name the authorised holder | Authorise a request by the same person who made it; use emergency access itself |
+| Workplace technology & support | Carry out an authorised use, hand the account to the authorised holder, record the use and *Proposed:* reset the access | Use emergency access without a request and an authorisation by two different people; authorise its own request; *Proposed:* let an AI agent use it; reallocate the team's responsibilities or arrange cover |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Break-glass access | Management (draft) | Emergency access to a critical account held by one person or one team |
+| *Proposed.* Break-glass access | Management (draft) | Emergency access to a critical account held by one person or one team |
 | Single-holder flag | Business Support | The team's own mark of an account or responsibility one person holds |
-| Emergency access reset | Management (draft) | What a reset consists of is not decided |
+| *Proposed.* Emergency access reset | Management (draft) | What a reset consists of is not decided |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The account is not registered for emergency access | `mgmt.not-found.critical-account-not-registered` | Registers the account; registration itself has no row yet |
+| *Proposed.* The account is not registered for emergency access | `mgmt.not-found.critical-account-not-registered` | Registers the account; registration itself has no row yet |
 | No authorisation by a holder of a different role is recorded | `mgmt.not-ready.emergency-access-not-authorised` | Has the team's consensus recorded by its consensus steward, then asks again |
 | The person authorising is the requester | `mgmt.not-permitted.emergency-access-self-authorisation` | A holder of a different role authorises |
-| The recovered account has nobody named to hold it | `mgmt.not-ready.authorised-holder-not-named` | Names the authorised holder |
+| *Proposed.* The recovered account has nobody named to hold it | `mgmt.not-ready.authorised-holder-not-named` | Names the authorised holder |
 
 ## Links
 
-- Capability contracts on each side: Workplace technology & support: [`break-glass-access-custody`](break-glass-access-custody.md) (preconditions 1, 2 and 5; guarantees 2 to 4, 6 and 9). Business Support: the responsibility-allocation side is `bss-team-management`'s.
+- Capability contracts on each side: Workplace technology & support: [`break-glass-access-custody`](break-glass-access-custody.md) (preconditions 1, 2 and 5; guarantees 2 to 4, 6 and 9). Business Support: [`responsibility-allocation`](../../../business-support/knowledge-catalog/contracts/responsibility-allocation.md) (precondition 4; guarantee 10).
 - Decisions: The Board, C-17; R-32 and mgmt3-041 (third open register); pt4-039 and R-06 (fourth open register).
 
 ## Open questions

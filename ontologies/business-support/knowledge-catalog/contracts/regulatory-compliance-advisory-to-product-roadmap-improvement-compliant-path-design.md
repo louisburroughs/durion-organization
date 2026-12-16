@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -30,7 +31,7 @@ sources:
 
 # Compliant-path design (Product Teams): cross-domain contract
 
-Regulatory & compliance advisory (Business Support Team) designs compliant alternatives with a Product Team whose preferred path is blocked by a legal constraint; the team brings its plan and chooses its path. A service the team requests, never an approval gate.
+Compliant alternatives are designed, in Regulatory & compliance advisory (Business Support Team), with a Product Team whose preferred path is blocked by a legal constraint; the team brings its plan and chooses its path. A service the team requests, never an approval gate.
 
 ## Context-map link realized
 
@@ -62,7 +63,7 @@ Source capability: `bss:capability/compliant-path-design`. On the Product Team's
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The team's plan and what blocks it | What the team wants to do and the legal constraint that blocks it | no. Open as above | To start (compliant-path design contract, precondition 1) |
-| The jurisdictions involved | Which US states, and whether Canada, the plan touches | no | When known; where not, it stays an open point (guarantee 4) |
+| *Proposed.* The jurisdictions involved | Which US states, and whether Canada, the plan touches | no | When known; where not, it stays an open point (guarantee 4) |
 
 ## Permitted interactions
 
@@ -78,7 +79,7 @@ Kind of interface: a service the team requests (context map, design principle 2)
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Compliant-path design | Business Support | The service this row carries |
-| Compliant path | Business Support | Defined for a data protection impact check (privacy side). Whether it also names a legal alternative is open (open question 3) |
+| *Proposed.* Compliant path | Business Support | Defined for a data protection impact check (privacy side). Whether it also names a legal alternative is open (open question 3) |
 | Explanation (of legal constraints) | Business Support | Where the blocking constraint usually comes from |
 
 ## Error behaviour
@@ -88,8 +89,8 @@ Kind of interface: a service the team requests (context map, design principle 2)
 | The team has not said what it wants to do or what blocks it | `bss.not-ready.blocked-path-not-stated` | States the plan and the constraint, or asks for a legal constraint explanation first |
 | The team asks for its plan to be approved or refused, or a path to be chosen for it | `bss.declined.path-choice-stays-with-team` | Chooses its path itself |
 | The team asks for its work to be carried out | `bss.declined.compliant-path-carried-out-by-team` | Does the work itself |
-| No compliant alternative is found | `bss.undecided.no-compliant-path-found` | Both sides stop and raise the open question |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Waits; what follows is open |
+| No compliant alternative is found | Code needed (the same code as `bss:catalog/contract/compliant-path-design`, error row "No compliant alternative is found"; not yet in errors.md) | Decides its path itself, with Legal's advice on record; legal obligations still bind (Marketing & Analytics Enablement 15) |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Waits; what follows is open |
 
 ## Links
 
@@ -103,5 +104,5 @@ Kind of interface: a service the team requests (context map, design principle 2)
 1. **Counterpart subdomain.** The rows name Product roadmap & improvement; the graph names Go-to-market as the typical requester; journeys (for example `bss:journey/method-application-help`) bring the question from Marketing or Business analytics. Whether this row serves every Product Team subdomain that asks, or others need their own rows, is not recorded. Needs agreement from `pt-product-development` and `pt-go-to-market`.
 2. Whether the row also carries the explanation of legal constraints (legal constraint explanation contract, open question 2).
 3. Whether "Compliant path" (privacy) and the legal alternatives are one thing for the team, and who brings them together.
-4. What follows when no compliant alternative is found, or the team keeps to its blocked path.
+4. *Closed for no compliant path found by Marketing & Analytics Enablement 15:* the team decides with Legal's advice on record. What follows when the team keeps to its blocked path stays open.
 5. The Management Team also asks (journey trigger; `mgmt:journey/obligation-adoption`, stage 7): no row carries compliant-path design to it; the only row reads "obligations", two-way.

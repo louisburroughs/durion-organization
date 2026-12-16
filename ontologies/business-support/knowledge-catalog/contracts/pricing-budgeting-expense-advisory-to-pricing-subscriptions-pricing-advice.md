@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/pricing-and-budget-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -38,7 +39,7 @@ Promises a Product Team that asks about the prices of an existing product pricin
 ## Context-map link realized
 
 - Business Support context map, section 4, Product Teams: "Pricing, budgeting & expense advisory | Pricing advice to Pricing & subscriptions: the request from Price setting (and Revenue expectation forecasting); the advice back (Q-089) | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
-- Product Team context map, Business Support Team: the mirror row in Pricing & subscriptions (`ontologies/product-team/domain-models/context-map.md`; drawn by the cartographer under Q-089, wording not checked here).
+- Product Team context map, Business Support Team: "Pricing & subscriptions | Pricing advice: the request from Price setting (and Revenue expectation forecasting); the advice back (Q-089) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
 Not this link: advice for a proposed product travels on its own row to New product & ontology proposals ([`pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice.md`](pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice.md)); expense, budget and funding advice travels on the row to Team budget & P&L ([`pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md`](pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md)), which no longer carries pricing advice (Q-089).
 
@@ -50,7 +51,7 @@ Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Pricing options and the effect of each, as advice | Options within the published team pricing limit, grounded in the reviewed cost driver analysis (capability contract, guarantees 1, 2 and 9), on the event `bss:event/pricing-advice/pricing-options-given` | no | When the team asks and the accountable role has approved the options (capability contract, guarantee 7). Service level: Open |
+| Pricing options and the effect of each, as advice | Options within the published team pricing limit, grounded in the reviewed cost driver analysis (capability contract, guarantees 1, 2 and 9), on the event `bss:event/pricing-advice/pricing-options-given` | no | When the team asks; *Proposed:* and the accountable role has approved the options (capability contract, guarantee 7). *Proposed:* Service level: Open |
 | The effect of a pricing option | The effect of an option the team has not agreed, labelled "effect of a pricing option", never "revenue expectations"; it states that it rests on an option not yet agreed (capability contract, guarantee 11; pt3-027). It travels inside `bss:event/pricing-advice/pricing-options-given`, which Price setting consumes, not Revenue expectation forecasting; no separate query (fourth open register, pt4-050 b) | no | When the effect of an option is asked for, as part of the advice request |
 
 ## Required
@@ -75,11 +76,11 @@ Kind of interface: a **service the team requests**. It is never a routine approv
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Team pricing limit | Business Support | Values decided by The Board (P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees (measured as P-17 says); an upper dollar cap the Management Team sets, a rule under P-03 with no dollar amount until the first operating budget. Not yet published in the service catalog |
+| Team pricing limit | Business Support | Values decided (P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees (measured as P-17 says); an upper dollar cap set by rule (P-03), its figure fixed at the first operating budget and reviewed by the Management Team with each yearly budget (K-18). Not yet published in the service catalog |
 | Advice (as opposed to approval) | Business Support | Governs the whole link |
-| Pricing option | Business Support | `bss:term/pricing-option`; what an option contains is Open (capability entry, open question 9) |
+| *Proposed.* Pricing option | Business Support | `bss:term/pricing-option`; what an option contains is Open (capability entry, open question 9) |
 | Pricing question | Business Support | `bss:term/pricing-question`; the Required input of this contract |
-| Effect of a pricing option | none | In no glossary; what it is measured in is Open (capability entry, open question 9) |
+| *Proposed.* Effect of a pricing option | none | In no glossary; what it is measured in is Open (capability entry, open question 9) |
 
 ## Error behaviour
 
@@ -87,21 +88,21 @@ Codes are raised by the capability contract ([`pricing-advice.md`](pricing-advic
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| No pricing question has been stated | `bss.not-ready.pricing-question-not-stated` | States what is to be priced, then asks again |
-| The team pricing limit is not yet published with its values | `bss.undecided.delegated-limit-values` | Waits for publication; its own decision on prices stays its own |
-| The product has no reviewed cost driver analysis | `bss.not-found.no-cost-driver-analysis-made` | Waits for the analysis |
-| The accountable role does not accept the prepared options | `bss.declined.pricing-options-not-accepted` | Nothing is given yet; the options are prepared again |
+| *Proposed.* No pricing question has been stated | `bss.not-ready.pricing-question-not-stated` | States what is to be priced, then asks again |
+| *Proposed.* The team pricing limit is not yet published with its values | `bss.undecided.delegated-limit-values` | Waits for publication; its own decision on prices stays its own |
+| *Proposed.* The product has no reviewed cost driver analysis | `bss.not-found.no-cost-driver-analysis-made` | Waits for the analysis |
+| *Proposed.* The accountable role does not accept the prepared options | `bss.declined.pricing-options-not-accepted` | Nothing is given yet; the options are prepared again |
 | A preferred price falls above the limit | None: not an error. No option above the limit is offered (capability contract, guarantee 10) | Sends the price to Governance as a request, if it still wants it |
 
 ## Links
 
-- Capability contracts on each side: [`pricing-advice.md`](pricing-advice.md); Product Team side: [`price-setting`](../../../product-team/knowledge-catalog/contracts/price-setting.md) (its consumer `pt:operation/price-setting/record-price-proposal` still names the Team budget & P&L contract and is to take this contract's id) and [`revenue-expectation-forecasting`](../../../product-team/knowledge-catalog/contracts/revenue-expectation-forecasting.md) (its new guarantee and replacement code under pt3-027 are `pt-go-to-market`'s).
+- Capability contracts on each side: [`pricing-advice.md`](pricing-advice.md); Product Team side: [`price-setting`](../../../product-team/knowledge-catalog/contracts/price-setting.md) (its consumer `pt:operation/price-setting/record-price-proposal` names this contract) and [`revenue-expectation-forecasting`](../../../product-team/knowledge-catalog/contracts/revenue-expectation-forecasting.md) (guarantee 5 and `pt.declined.option-effect-not-revenue-expectations`, pt3-027).
 - Specification: [`../specifications/pricing-advice.feature`](../specifications/pricing-advice.feature)
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
 
 ## Open questions
 
 1. *Decided 11 December 2026 (fourth open register, pt4-051 a, pt4-050 b):* one request event, `pt:event/price-setting/pricing-advice-requested`; an effect wanted by Revenue expectation forecasting travels inside that request and comes back inside `pricing-options-given`.
-2. The Product Team mirror row's wording was not checked here (cartographer).
-3. What a pricing option contains and what its effect is measured in (capability entry, open question 9).
-4. Whether the advice is recorded, where and for how long (Records management & retention).
+2. *Settled:* the Product Team mirror row words it the same.
+3. *Proposed.* What a pricing option contains and what its effect is measured in (capability entry, open question 9).
+4. *Proposed.* Whether the advice is recorded, where and for how long (Records management & retention).

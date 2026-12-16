@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/marketing-template-provision
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/marketing-template-provision
@@ -18,9 +19,9 @@ Promises Product Teams and the Management Team that reusable marketing templates
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Method need | That a team lacks a marketing template, or that one in use no longer fits | Marketing (Product Team); Brand & corporate communications (Management Team). Through Service request intake: Open, no context-map row carries it to this subdomain (entry, open question 8) | no | when a template is drafted or revised on a team's need |
+| Method need | That a team lacks a marketing template, or that one in use no longer fits | Marketing (Product Team); Brand & corporate communications (Management Team). *Proposed:* Through Service request intake: Open, no context-map row carries it to this subdomain (entry, open question 8) | no | when a template is drafted or revised on a team's need |
 | Marketing constraints to build in | The advertising, consent and privacy constraints a template must carry, with the result of the check | Marketing compliance guidance (same subdomain, `bss:capability/marketing-compliance-guidance`) | no | for every new or changed template: publication waits for the check to pass (Marketing & Analytics Enablement 1) |
-| Usage and satisfaction evidence | How much the templates are used and how satisfied teams are; counts and summaries | Service usage & demand reporting (`bss:journey/method-library-review`, stage 1). No context-map row carries it yet | no | at the scheduled review (Marketing & Analytics Enablement 5) |
+| Usage and satisfaction evidence | How much the templates are used and how satisfied teams are; counts and summaries | Service usage & demand reporting (`bss:journey/method-library-review`, stage 1), on the row "usage evidence for the review" (Business Support context map, section 1) | no | at the scheduled review (Marketing & Analytics Enablement 5) |
 | Feedback on adapting the templates | What training showed about adapting a template; about the template, nothing about an individual | Marketing methods & training (candidate role `bss:role/marketing-analytics-trainer`, same subdomain) | no | when there is any (entry, open question 9) |
 | Changed constraints after a change in marketing rules | That the constraints a template carries have changed | Marketing compliance guidance (`bss:journey/marketing-rule-change-update`, stages 2 and 3) | no | when a template is updated after a change in marketing rules |
 
@@ -28,9 +29,9 @@ Promises Product Teams and the Management Team that reusable marketing templates
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Template release awaiting approval | A drafted new or revised marketing template | Marketing methods steward | no |
-| Published marketing template | A reusable marketing template, each release approved by the candidate role `bss:role/marketing-methods-steward`, published by this capability | Marketing (Product Team); Brand & corporate communications (Management Team), on the rows "marketing methods, training" (Marketing & Analytics Enablement 5) | no |
-| Review marks | Each published template marked to keep, to revise or to retire, once approved | Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4); no context-map row carries them yet | no |
+| *Proposed.* Template release awaiting approval | A drafted new or revised marketing template | Marketing methods steward | no |
+| Published marketing template | A reusable marketing template, each release approved by the candidate role `bss:role/marketing-methods-steward`, published by this capability | Marketing (Product Team); Brand & corporate communications (Management Team), on the rows "marketing methods, templates, training" (Marketing & Analytics Enablement 5) | no |
+| Review marks | Each published template marked to keep, to revise or to retire, once approved | Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4); on the row "review marks (keep, revise, retire)" (Business Support context map, section 1) | no |
 | Retired template | A template marked retired, still readable for a notice period | Marketing (Product Team); Brand & corporate communications (Management Team) | no |
 | Archived template | A retired template after its notice period, kept in the archive and readable for reference only, marked "archived: for reference, not for new work" (fourth open register, bss4-035 and bss4-053) | Marketing methods & training (the archive); read by Marketing (Product Team) and Brand & corporate communications (Management Team) | no |
 | Superseded-constraint flag | That a published template carries a constraint that has changed, with notice to teams | Marketing (Product Team); Brand & corporate communications (Management Team) | no |
@@ -38,13 +39,13 @@ Promises Product Teams and the Management Team that reusable marketing templates
 ## Preconditions
 
 1. One of the entry's starting events has occurred (entry, "Starts when"). Picking up a published template needs no request and no approval (scenario "An approved marketing template is published for teams to adapt"; Business Support context map, design principles 1 and 2).
-2. For publication: the Marketing methods steward has approved the drafted template and its advertising, consent and privacy check has passed (scenarios "An approved marketing template is published for teams to adapt" and "A template whose check has not passed is not published"; graph mode, candidate; Marketing & Analytics Enablement 1).
+2. For publication: its advertising, consent and privacy check has passed and, *Proposed:* the Marketing methods steward has approved the drafted template (scenarios "An approved marketing template is published for teams to adapt" and "A template whose check has not passed is not published"; graph mode, candidate; Marketing & Analytics Enablement 1).
 3. For a review: the scheduled review point is reached, once a year from the template's publication, or earlier if usage reports show no use for six months (third open register, P-03, draft); the Marketing methods steward records the review date at publication and brings it forward when usage reports show six months without use (fourth open register, R-04, bss4-077, draft; scenario "The marketing methods steward sets a template's review date") (scenario "At the scheduled review each template is marked to keep, revise or retire"; `bss:journey/method-library-review`, stage 2; Marketing & Analytics Enablement 5).
 
 ## Guarantees
 
 1. A published marketing template is available to Product Teams and the Management Team for their own marketing, and no team needs an approval to use it (scenario "An approved marketing template is published for teams to adapt").
-2. A draft that is not approved, or whose check has not passed, is never among the published templates; the last approved release stays the published one (scenarios "A template that is not approved is not published" and "A template whose check has not passed is not published").
+2. A draft whose check has not passed, or, *Proposed:* that is not approved, is never among the published templates; the last approved release stays the published one (scenarios "A template that is not approved is not published" and "A template whose check has not passed is not published").
 3. A team's adaptation of a template to its product is the team's own work: Business Support neither makes nor approves it, and the product brand stays with the team (scenario "The team adapts the template to its own product").
 4. Business Support produces no team's campaign or marketing material; the team still holds the template (scenario "Business Support does not produce the team's marketing").
 5. At a scheduled review, once the Marketing methods steward, who proposes and approves the marks for templates (third open register, R-04), approves it, each published template is marked to keep, to revise or to retire; Service catalog & service levels receives all three marks; a retired template stays readable, marked retired, for 90 days after the retirement is approved, then goes to the archive (third open register, P-02, draft) (scenario "At the scheduled review each template is marked to keep, revise or retire"; Marketing & Analytics Enablement 4 and 5).
@@ -56,12 +57,12 @@ Promises Product Teams and the Management Team that reusable marketing templates
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A drafted template is to be relied on and the Marketing methods steward has not approved it | `bss.not-ready.marketing-template-not-approved` | Only approved templates are published | Takes the draft to approval, or uses a published template |
-| The Marketing methods steward declines a drafted template | `bss.declined.marketing-template-draft-not-accepted` | The draft does not stand; what was published stays | Changes the draft and proposes it again |
+| *Proposed.* A drafted template is to be relied on and the Marketing methods steward has not approved it | `bss.not-ready.marketing-template-not-approved` | Only approved templates are published | Takes the draft to approval, or uses a published template |
+| *Proposed.* The Marketing methods steward declines a drafted template | `bss.declined.marketing-template-draft-not-accepted` | The draft does not stand; what was published stays | Changes the draft and proposes it again |
 | A template is looked for and none is published for the need | `bss.not-found.no-marketing-template-published` | Nothing is presented as a shared template | Raises the method need; the team's own marketing does not wait on a template |
 | Business Support is asked to adapt a template for a team or produce its marketing | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the template | Adapts it and produces its own marketing; may ask for training or for help applying a method |
 | A template is to be published and its advertising, consent and privacy check has not passed (Marketing & Analytics Enablement 1) | `bss.not-ready.marketing-constraints-not-approved` | The template is not published; the last approved release stays | Takes the template through Marketing compliance guidance, then proposes it again |
-| The Marketing methods steward declines the proposed marks of a scheduled review | `bss.declined.marketing-template-review-not-accepted` | The marks do not stand; what was published stays | Changes the marks and proposes them again |
+| *Proposed.* The Marketing methods steward declines the proposed marks of a scheduled review | `bss.declined.marketing-template-review-not-accepted` | The marks do not stand; what was published stays | Changes the marks and proposes them again |
 | The review marks are to be proposed and the usage and satisfaction evidence has not been gathered | `bss.not-ready.method-review-evidence-not-gathered` | No mark is proposed | Gathers the evidence, then proposes the marks |
 | A retired template is looked for among the published templates after its notice period has ended | `bss.not-found.no-marketing-template-published` | Nothing is presented as a shared template | Reads it in the archive for reference, or raises the method need if one is still wanted |
 | An archived template is asked for and the archive does not hold it (fourth open register, bss4-053) | `bss.not-found.no-marketing-template-published` | Nothing is presented, archived or current | Raises the method need if one is still wanted |

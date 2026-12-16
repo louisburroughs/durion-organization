@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/enterprise-risk-to-project-management-team-risk-report
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -35,7 +36,7 @@ sources:
 
 # Management Team risk report: cross-domain contract
 
-The Management Team sends Enterprise risk one approved risk report a quarter from its Project management, and Enterprise risk sends back the risk insight that concerns the team. Both ends sit in the Management Team, in two different domains (Team Management and Risk & Compliance), so only agreed messages cross between them. Written by `mgmt-risk-compliance` for the fifth open register (W row mgmt5-081), in the same form as the other teams' report contracts ([`enterprise-risk-to-bss-project-management-team-risk-report.md`](enterprise-risk-to-bss-project-management-team-risk-report.md)). The Management Team reports its own risk as the other three teams do (C-14; Q-083), on the cycle and content The Board set (P-32).
+The Management Team's one approved risk report a quarter goes from its Project management to Enterprise risk, and the risk insight that concerns the team comes back. Both ends sit in the Management Team, in two different domains (Team Management and Risk & Compliance), so only agreed messages cross between them. Written by `mgmt-risk-compliance` for the fifth open register (W row mgmt5-081), in the same form as the other teams' report contracts ([`enterprise-risk-to-bss-project-management-team-risk-report.md`](enterprise-risk-to-bss-project-management-team-risk-report.md)). The Management Team reports its own risk as the other three teams do (C-14; Q-083), on the cycle and content The Board set (P-32).
 
 ## Context-map link realized
 
@@ -62,7 +63,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the rec
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The team risk report | The Management Team's approved report for the quarter, in its own terms: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Sent by `mgmt:operation/team-risk-reporting/hand-over-team-risk-report` and taken in by `mgmt:operation/enterprise-risk-register/record-risk-report`; the event id is Team Management's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32) |
+| The team risk report | The Management Team's approved report for the quarter, in its own terms: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Sent by `mgmt:operation/team-risk-reporting/hand-over-team-risk-report` and taken in by `mgmt:operation/enterprise-risk-register/record-risk-report`; *Proposed:* the event id is Team Management's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32) |
 
 ## Permitted interactions
 

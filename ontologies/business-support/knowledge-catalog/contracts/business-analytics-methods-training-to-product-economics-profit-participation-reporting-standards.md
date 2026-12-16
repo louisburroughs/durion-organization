@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/analytics-methods-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -26,7 +27,7 @@ Both ends are in the Business Support Team, in two domains (Marketing & Analytic
 
 ## Owner
 
-Business analytics methods & training (Marketing & Analytics Enablement) owns the meaning of the reporting standards that are exposed. Product economics & profit participation (Financial Advisory) is its customer and owns the product-level P&L views, the cost allocation and the profit participation it builds with them. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Business analytics methods & training (Marketing & Analytics Enablement) owns the meaning of the reporting standards that are exposed. Product economics & profit participation (Financial Advisory) is its customer: it builds the product-level P&L views and applies the cost allocation method (an accounting policy set in Accounting & financial reporting, Finance & Investor Relations 10) and the profit participation rules (set in Accounting & financial reporting). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
@@ -38,7 +39,7 @@ Business analytics methods & training (Marketing & Analytics Enablement) owns th
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| A standard need or a report of an inconsistency | That a common metric is needed, a standard should change, or two teams report a measure differently | no | Open: the row is one-way; the journeys raise these from Product economics (`bss:journey/reporting-standard-lifecycle`, trigger; `bss:journey/reporting-inconsistency-resolution`, trigger) and no row carries them back (open question 3). Using a published standard requires nothing |
+| A standard need or a report of an inconsistency | That a common metric is needed, a standard should change, or two teams report a measure differently | no | *Proposed:* Open: the row is one-way; the journeys raise these from Product economics (`bss:journey/reporting-standard-lifecycle`, trigger; `bss:journey/reporting-inconsistency-resolution`, trigger) and no row carries them back (open question 3). Using a published standard requires nothing |
 
 ## Permitted interactions
 
@@ -47,14 +48,14 @@ This is a **service** between two domains of the same team: an agreed message, p
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Business analytics methods & training | Define, publish, clarify and explain the reporting standards | Build a product-level P&L, allocate a cost, calculate profit participation, or judge or correct a team's figures |
-| Product economics & profit participation | Use any published standard to build product results; raise a standard need or an inconsistency | Treat a draft standard as published; change a standard itself |
+| Product economics & profit participation | Use any published standard to build product results; raise a standard need or an inconsistency | Change a standard itself; *Proposed:* treat a draft standard as published |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Reporting standards | Business Support | In the glossary; "No content yet" |
-| Common metric definition | Business Support | Proposed term; reported for the glossary |
+| Common metric definition | Business Support | In the glossary |
 | Product-level P&L view | Business Support | Built by Product economics with the standards; not carried by this link |
 | Cost allocation method | Business Support | Drafted "in line with reporting standards" (`bss:journey/cost-allocation-method-upkeep`, stage 2); not carried by this link |
 
@@ -63,7 +64,7 @@ This is a **service** between two domains of the same team: an agreed message, p
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A standard is looked for and none is published for the measure | `bss.not-found.no-reporting-standard-published` | Raises the standard need; meanwhile builds its P&L view on the interim method stated in the view, labelled provisional (Financial Advisory 2) |
-| A drafted standard is to be relied on and has not been settled | `bss.not-ready.reporting-standard-not-published` | Uses what is published, or waits |
+| *Proposed.* A drafted standard is to be relied on and has not been settled | `bss.not-ready.reporting-standard-not-published` | Uses what is published, or waits |
 | A standard needed for company-wide reporting is relied on as binding before Standards has approved it | `bss.not-ready.reporting-standard-awaiting-standards-approval` | Uses it as a shared definition meanwhile (Marketing & Analytics Enablement 10) |
 | Business analytics methods & training is asked to judge or correct a team's figures | `bss.declined.team-figures-not-judged-or-corrected` | Takes the figures up with the team; asks for the standard to be clarified if it is unclear |
 
@@ -79,4 +80,4 @@ This is a **service** between two domains of the same team: an agreed message, p
 1. No reporting standard has content; the Product P&L reporting and Cost allocation contracts wait on it.
 2. Settled (Marketing & Analytics Enablement 10): Business Support publishes standards as shared definitions teams adopt by choice; only those needed for company-wide reporting go to Standards and then bind. Which those are is not recorded (Reporting standards definition entry, open question 1).
 3. The row is one-way: how a standard need or an inconsistency from Product economics reaches this subdomain is not carried by any row.
-4. Whether Product economics must build product results by the standards, or only may (Product P&L reporting contract, open question 3).
+4. Settled in part (Marketing & Analytics Enablement 10; Financial Advisory other 12): a standard binds only once Standards approves it for company-wide reporting; until then it is a shared definition adopted by choice. Whether Product economics builds product results by a shared definition it has not been bound to stays open (Product P&L reporting contract, open question 3).

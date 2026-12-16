@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/offboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/offboarding
@@ -36,11 +37,11 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A team member's resignation or retirement, passed on for the employment side | That the member has resigned or is retiring (a retirement follows the resignation route; a C-suite member's resignation too). Open: which further facts | Membership & hiring of the member's own team (Product Team, Business Support Team, Technical Team, Management Team; context-map rows) | yes | when the person leaves by resignation or retirement |
+| A team member's resignation or retirement, passed on for the employment side | That the member has resigned or is retiring (a retirement follows the resignation route; a C-suite member's resignation too). *Proposed:* Open: which further facts | Membership & hiring of the member's own team (Product Team, Business Support Team, Technical Team, Management Team; context-map rows) | yes | when the person leaves by resignation or retirement |
 | The person, passed on from termination execution | That the termination has been carried out | Termination execution (Employment & separation) | yes | when the person leaves by termination |
-| That the person has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person has died |
+| *Proposed.* That the person has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person has died |
 | The employment record | That a record is open for the person | Employee record keeping (Employment & separation); held there | yes | always |
-| That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
+| *Proposed.* That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
 | That a leaver's device is not returned | A fact about the device and the person, so that Employment & separation decides any step with the person (guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a leaver's device is not returned: 10 business days after the last working day, if a prepaid return kit was sent and at least two reminders went unanswered; the device is locked remotely at once (third open register, P-45, mgmt3-086, The Board, 10 December 2026; set in Workplace technology & support) |
 | The renewed request for a decision on an overdue device | The device id and the overdue flag only (guarantee 14) | Workplace technology & support (workplace asset register, `request-overdue-device-decision`) | no | when a device has stayed "still pending" for more than 30 calendar days after it was recorded as not returned (The Board, P-05, mgmt4-065) |
 
@@ -49,10 +50,10 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The final pay hand-over, with the ending of the person's benefits | That the employment ends, for settlement of final pay; given by offboarding for every leaver (steward survey Human Resources 2). Open: the date | Payroll & benefits | yes |
-| The leaver signal | That the person is leaving; it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management; offboarding sends nothing to Identity & access management directly (steward survey Human Resources 2; conflict 1). It carries only the person reference and the leaving date, never the reason; where the leaver holds the Workplace technology administrator role, it starts the reassignment of emergency access custody in Workplace technology & support (fifth open register, mgmt5-009, settled by consent). *Proposed term.* Open: when it is given | Workplace technology & support (joiner and leaver setup) | yes |
+| The leaver signal | That the person is leaving; it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management; offboarding sends nothing to Identity & access management directly (steward survey Human Resources 2; conflict 1). It carries only the person reference and the leaving date, never the reason; where the leaver holds the Workplace technology administrator role, it starts the reassignment of emergency access custody in Workplace technology & support (fifth open register, mgmt5-009, settled by consent). *Proposed term.* *Proposed:* Open: when it is given | Workplace technology & support (joiner and leaver setup) | yes |
 | The approved close-out | That the person's employment is closed out | Employment & separation (the employment record) | yes |
-| The leaver signal, to Governance | That the person is leaving, so that any signing authority is removed at once (Strategy & Governance 8). No context-map row yet | Governance | yes |
-| Signals to others that act on a departure | Open: the company-card journey starts from a signal of offboarding; no context-map row | Open (Payables) | Open |
+| The leaver signal, to Governance | That the person is leaving, so that any signing authority is removed at once (Strategy & Governance 8). Context-map row Employment & separation to Governance (Strategy & Governance 8) | Governance | yes |
+| *Proposed.* Signals to others that act on a departure | Open: the company-card journey starts from a signal of offboarding; no context-map row | Open (Payables) | Open |
 | The decision on a device not returned, as an asset status | Only the device id and its asset status (written off, recovered or still pending): no reason, no deduction, no fact about the person (guarantee 14; third open register, mgmt3-042 option B, on the C-20 row made two-way) | Workplace technology & support (device provisioning and lifecycle) | no |
 | Notice of the departure, to the person's team | The fact of the departure only, never the reason, for every way of leaving; the team learns of it from Employment & separation and sends no leaver signal itself. In a termination the notice goes when the member is told, never before, and comes from termination execution (Product Team Management 15) | Membership & hiring of the member's own team | yes |
 
@@ -64,7 +65,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 ## Guarantees
 
-1. A person's employment is recorded as closed out only when the accountable role has approved the close-out ("A close-out that has not been approved does not stand"; graph mode reason, candidate).
+1. *Proposed.* A person's employment is recorded as closed out only when the accountable role has approved the close-out ("A close-out that has not been approved does not stand"; graph mode reason, candidate).
 2. The ending of pay and benefits is passed to Payroll & benefits; offboarding pays and settles nothing itself ("Pay, benefits and equipment are ended and recovered where they sit").
 3. The recovery of devices and the closing of accounts are asked of Workplace technology & support; offboarding recovers and closes nothing itself (same scenario).
 4. Offboarding starts on no team's removal of a member alone, and ends nobody's employment by decision ("A team's removal of a member starts no offboarding").
@@ -86,11 +87,11 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | Offboarding is asked for a person whose departure is not established | `mgmt.not-ready.departure-not-established` | No offboarding starts | Has the resignation passed on by the team, or waits for the termination to be carried out |
 | Offboarding is asked for on a team's removal of a member alone | `mgmt.not-permitted.team-removal-not-a-departure` | No offboarding starts and the person remains an employee (guarantee 4) | Takes the case to the termination decision, if a termination is sought |
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` (existing) | Nothing is closed out | Asks employee record keeping |
-| The close-out is to take effect and has not been approved | `mgmt.not-ready.close-out-not-approved` | The employment is not recorded as closed out (guarantee 1) | Takes the close-out to approval |
-| The approver declines the proposed close-out | `mgmt.declined.close-out-not-approved` | The close-out does not stand | Completes what is missing and proposes again |
-| A close-out is asked for while pay, benefits or equipment are outstanding, or equipment is not returned | `mgmt.undecided.close-out-with-items-outstanding` | Nothing is assumed | Stops and raises the open question (entry, open question 8) |
-| When the leaver signal is given is asked (what it carries to Workplace technology & support is settled, mgmt5-009) | `mgmt.undecided.leaver-signal-not-defined` | Nothing beyond the fact that the person is leaving is passed | Stops and raises the open question (entry, open question 2) |
-| What is owed to the person, or to a deceased person's estate or beneficiaries, for the place where the person works is asked | `mgmt.undecided.separation-obligations-by-work-location` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The close-out is to take effect and has not been approved | `mgmt.not-ready.close-out-not-approved` | The employment is not recorded as closed out (guarantee 1) | Takes the close-out to approval |
+| *Proposed.* The approver declines the proposed close-out | `mgmt.declined.close-out-not-approved` | The close-out does not stand | Completes what is missing and proposes again |
+| *Proposed.* A close-out is asked for while pay, benefits or equipment are outstanding, or equipment is not returned | `mgmt.undecided.close-out-with-items-outstanding` | Nothing is assumed | Stops and raises the open question (entry, open question 8) |
+| *Proposed.* When the leaver signal is given is asked (what it carries to Workplace technology & support is settled, mgmt5-009) | `mgmt.undecided.leaver-signal-not-defined` | Nothing beyond the fact that the person is leaving is passed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* What is owed to the person, or to a deceased person's estate or beneficiaries, for the place where the person works is asked | `mgmt.undecided.separation-obligations-by-work-location` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -116,13 +117,13 @@ The edges from termination execution and from outplacement support to this capab
 - Specification: [`../specifications/offboarding.feature`](../specifications/offboarding.feature)
 - Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md), [`../policies/employment-and-payroll-records-kept.md`](../policies/employment-and-payroll-records-kept.md), [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md)
 - Decisions: Management domain map, Decisions from review: "Who owns employment termination?", "Where is a team member's resignation handled?", the split of accounts and access (4 December 2026)
-- Cross-domain contracts it relies on: none written. The four context-map rows that carry a resignation into Employment & separation have no cross-domain contract; the member's team owns what is exposed, so they are not written here. No row carries the leaver signal.
+- Cross-domain contracts it relies on: none written. The four context-map rows that carry a resignation into Employment & separation have no cross-domain contract; the member's team owns what is exposed, so they are not written here. The leaver signal is carried on the rows Employment & separation to Workplace technology & support (Human Resources 2) and Employment & separation to Governance (Strategy & Governance 8); neither has a cross-domain contract yet.
 
 ## Open questions
 
 1. Settled by steward survey Human Resources 2 (guarantee 8): offboarding hands over final pay. The journey's stage order and the two `precedes` edges still show the old order until the graph is changed.
-2. Hand-overs cross a domain or team boundary with no context-map row: the leaver signal to Workplace technology & support and to Governance (settled by Human Resources 2 and Strategy & Governance 8; rows listed in the knock-on notes), the departure notice to the member's team (Product Team Management 15), and the signal to Payables (company card, still open). Reported, not invented.
-6. Settled (guarantee 13; Product Team Management 15): what the team is told and when. `mgmt.undecided.team-notification-of-departure` is no longer used here.
+2. Hand-overs cross a domain or team boundary with no context-map row: the departure notice to the member's team (Product Team Management 15), and the signal to Payables (company card, still open). Reported, not invented.
 3. Guarantee 6 rests on a draft external constraint that covers US federal and Canada federal law only; how long the record is kept is in that policy, not here.
 4. Whether the close-out waits for pay, benefits and equipment (Inputs; entry, open question 8). Who decides what follows a device not returned is settled (guarantee 14; Board answer C-20); whether the close-out may be approved while the device is still out is not, and `mgmt.undecided.close-out-with-items-outstanding` stays. The operation `record-device-not-returned-decision` records Employment & separation's decision (D-05) and sends the asset status back (mgmt3-042); the cross-domain contract and the event for the two-way row are to be written with `mgmt-shared-operations` (mgmt3-018).
 5. Whether the employment record is "closed" and by which capability (entry, open question 4).
+6. Settled (guarantee 13; Product Team Management 15): what the team is told and when. `mgmt.undecided.team-notification-of-departure` is no longer used here.

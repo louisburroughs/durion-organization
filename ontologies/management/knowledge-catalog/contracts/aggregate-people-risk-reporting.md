@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/aggregate-people-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/aggregate-people-risk-reporting
@@ -34,10 +35,10 @@ Promises Enterprise risk that what it receives as people risk is an aggregate re
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What calls for a report | That Enterprise risk's reporting cycle has opened, or that a people-risk signal cannot wait. Open: what makes a signal one that cannot wait (entry, open question 6) | Enterprise risk (the cycle); Organizational well-being (a signal) | no | always |
-| Retention-risk trends | Trends in attrition and retention risk, in aggregate | Talent retention (Reward and retention specialist; graph role edge) | no: supplied as aggregates; this capability reads no individual records (Procurement Advisory other 12) | Open: which signals a report must contain (entry, open question 2) |
-| Complaint trends | Trends in complaints, in aggregate; never an individual case | Employment & separation (Employee relations investigator; graph role edge) | no: supplied as aggregates, as above | Open |
-| Health and safety trends | Health and safety trends (Management glossary) | Organizational well-being (workplace health and safety contract, Outputs) | no | Open |
-| Engagement signals | Engagement signals in aggregate. Open: whether this capability draws on them is not recorded (engagement measurement contract, open question 6) | Organizational well-being | no | Open |
+| Retention-risk trends | Trends in attrition and retention risk, in aggregate | Talent retention (Reward and retention specialist; graph role edge) | no: supplied as aggregates; this capability reads no individual records (Procurement Advisory other 12) | *Proposed:* Open: which signals a report must contain (entry, open question 2) |
+| Complaint trends | Trends in complaints, in aggregate; never an individual case | Employment & separation (Employee relations investigator; graph role edge) | no: supplied as aggregates, as above | *Proposed:* Open |
+| Health and safety trends | Health and safety trends (Management glossary) | Organizational well-being (workplace health and safety contract, Outputs) | no | *Proposed:* Open |
+| *Proposed.* Engagement signals | Engagement signals in aggregate. Open: whether this capability draws on them is not recorded (engagement measurement contract, open question 6) | Organizational well-being | no | Open |
 
 ## Outputs
 
@@ -45,18 +46,18 @@ Promises Enterprise risk that what it receives as people risk is an aggregate re
 | --- | --- | --- | --- |
 | The compiled people-risk report, awaiting approval | Aggregate people-risk signals for the period, in Human Resources' own terms | Well-being and safety coordinator; held in Organizational well-being | no |
 | The approved people-risk report | Aggregate people risk (no individual data), as the context-map row names it; a risk report (Management glossary) in the reporter's own terms | Enterprise risk (enterprise risk register) | no |
-| That a compiled report was not approved, and why | The outcome of the review. *Proposed shape* | Organizational well-being; the contributing roles | no |
+| *Proposed.* That a compiled report was not approved, and why | The outcome of the review. *Proposed shape* | Organizational well-being; the contributing roles | no |
 
 ## Preconditions
 
 1. A report is called for: Enterprise risk's reporting cycle has opened, or a people-risk signal cannot wait (scenario "An approved aggregate people-risk report reaches Enterprise risk"; `mgmt:journey/people-risk-reporting`, trigger).
 2. People-risk signals are available in aggregate from at least one source (same scenario). Open: which sources a report must draw on.
-3. For anything to reach Enterprise risk: the Well-being and safety coordinator has approved the compiled report ("Nothing is reported until a person has approved the report").
+3. *Proposed.* For anything to reach Enterprise risk: the Well-being and safety coordinator has approved the compiled report ("Nothing is reported until a person has approved the report").
 
 ## Guarantees
 
 1. An approved people-risk report is passed to Enterprise risk, so that Enterprise risk holds a current aggregate people-risk picture ("An approved aggregate people-risk report reaches Enterprise risk").
-2. Nothing reaches Enterprise risk from a compiled report until a person holding the Well-being and safety coordinator role has approved it; an AI agent may compile and never approves ("Nothing is reported until a person has approved the report"; graph, mode reason).
+2. *Proposed.* Nothing reaches Enterprise risk from a compiled report until a person holding the Well-being and safety coordinator role has approved it; an AI agent may compile and never approves ("Nothing is reported until a person has approved the report"; graph, mode reason).
 3. A report that holds a fact about one person is not approved, and nothing about the person leaves Human Resources ("A report that holds a fact about one person does not leave Human Resources"; policy, points 1 and 2).
 4. The report is passed in Human Resources' own terms; Human Resources never has to adopt the risk taxonomy ("People risk is reported in Human Resources' own terms"; policy, point 3).
 5. Nothing about one person is returned by this capability to anyone outside Human Resources, whoever asks ("A fact about one person is not given to anyone outside Human Resources"; policy, point 2).
@@ -72,20 +73,20 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A compiled report, or a request, holds or asks for a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (existing) | Nothing about the person is reported or returned (guarantees 3 and 5) | Supplies, or asks for, the aggregate |
-| A report is to be passed on, or is asked for, and the Well-being and safety coordinator has not approved it | `mgmt.not-ready.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it (guarantee 2) | Waits for the approval |
-| The Well-being and safety coordinator does not approve a compiled report | `mgmt.declined.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it; the reason is recorded. Open: on which grounds beyond a person being identifiable (entry, Exceptions) | Has the report compiled again without what was objected to |
-| No people-risk signal is available in aggregate for the report | `mgmt.not-ready.people-risk-signals-not-available` | No report is compiled; the absence is not a finding that there is no people risk | Asks the contributing roles for their trends |
+| *Proposed.* A report is to be passed on, or is asked for, and the Well-being and safety coordinator has not approved it | `mgmt.not-ready.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it (guarantee 2) | Waits for the approval |
+| *Proposed.* The Well-being and safety coordinator does not approve a compiled report | `mgmt.declined.people-risk-report-not-approved` | Nothing has reached Enterprise risk from it; the reason is recorded. Open: on which grounds beyond a person being identifiable (entry, Exceptions) | Has the report compiled again without what was objected to |
+| *Proposed.* No people-risk signal is available in aggregate for the report | `mgmt.not-ready.people-risk-signals-not-available` | No report is compiled; the absence is not a finding that there is no people risk | Asks the contributing roles for their trends |
 | The group is so small that an aggregate could show one person | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.people-risk-aggregation-level`, second confirmation cycle, Q-044, 10 December 2026) | No aggregate for that group is put into a report as it stands: the group is merged with another or withheld, and the reason is given to Enterprise risk (guarantee 8; Risk & Compliance 7) | Merges or withholds the group. A group of fewer than 5 people is too small (guarantee 8; P-15); for the Management Team while it is under 5, merges into the corporate group, then a company-wide total, else withholds (guarantee 9; mgmt4-048) |
-| It must be known which signals a report contains, how often it is made, or whether a signal cannot wait | `mgmt.undecided.people-risk-report-content-and-timing` | Nothing is assumed; a report is compiled from the signals supplied | Stops and raises the open question (entry, open questions 2 and 6) |
+| *Proposed.* It must be known which signals a report contains, how often it is made, or whether a signal cannot wait | `mgmt.undecided.people-risk-report-content-and-timing` | Nothing is assumed; a report is compiled from the signals supplied | Stops and raises the open question (entry, open questions 2 and 6) |
 | A team's own people-risk signal is offered to this capability, or a Technical Team outcome report is | `mgmt.not-permitted.people-risk-signal-outside-its-route` (new; second open register, Confirmation 16) | Nothing is taken in here | Sends it by its own route: a team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle, from its Team Management (Risk & Compliance 5 and 7); a Technical Team outcome report goes to advancement outcome intake in Talent retention and reaches this capability only inside Talent retention's aggregate trends (Human Resources 9; Talent Development 5) |
-| A people-risk report is asked for and none is held for what is asked | `mgmt.not-found.people-risk-report-not-found` | Nothing is returned; the absence is not a finding that there is no people risk | Checks what is asked for |
+| *Proposed.* A people-risk report is asked for and none is held for what is asked | `mgmt.not-found.people-risk-report-not-found` | Nothing is returned; the absence is not a finding that there is no people risk | Checks what is asked for |
 
 Failures after the hand-over (the risk taxonomy is not defined, for example) are the enterprise risk register's own and are in its contract.
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 3, 4, 5, 7, 8 and 9.
-- Graph mode (AI-led and human-approved; candidate): precondition 3 and guarantee 2.
+- *Proposed.* Graph mode (AI-led and human-approved; candidate): precondition 3 and guarantee 2.
 - Management context map, section 2, "All domains → Risk & Compliance: ACL in Risk & Compliance" (no catalog entry of its own): guarantees 4 and 6.
 
 ## Related capabilities
@@ -103,7 +104,7 @@ No edge is reported to the other reporting capabilities of stage 1 (team risk re
 - Capability entry: [`../capabilities/aggregate-people-risk-reporting.md`](../capabilities/aggregate-people-risk-reporting.md)
 - Specification: [`../specifications/aggregate-people-risk-reporting.feature`](../specifications/aggregate-people-risk-reporting.feature)
 - Rules: [`../policies/people-risk-reported-in-aggregate-only.md`](../policies/people-risk-reported-in-aggregate-only.md)
-- Decisions: none recorded for this capability.
+- Decisions: steward survey Risk & Compliance 5 and 7 (Management), Procurement Advisory other 12 and Financial Advisory other 16 (Business Support); open register mgmt-080; second confirmation cycle Q-044; second open register, Confirmation 16; third open register P-15 and mgmt3-025; fourth open register mgmt4-048.
 - Cross-domain contracts it relies on: [`organizational-well-being-to-enterprise-risk-aggregate-people-risk`](organizational-well-being-to-enterprise-risk-aggregate-people-risk.md) (draft; written in this run). The receiving side is [`enterprise-risk-register`](enterprise-risk-register.md).
 
 ## Open questions

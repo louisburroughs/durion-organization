@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/standard-billing-integration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/standard-billing-integration
@@ -23,6 +24,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-029)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (P-19, bss4-073)
+  - tech:catalog/policy/engineering-principles-architecture
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
 ---
 
 # Standard billing integration: capability contract
@@ -34,8 +38,8 @@ Promises every Product Team, and Revenue collection & billing operations which c
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The selected vendor's service, for integration | Which billing service the integration is to reach | Component sourcing (build or buy), same domain (context-map row "sourced or built components"; `tech:catalog/contract/shared-vendor-selection`, guarantee 7) | no | always |
-| Integration design for the selected billing service | How the integration is to reach the service | Sourcing analyst (`tech:role/sourcing-analyst`; graph, contributing role) | no | Open: when it is given is not recorded |
-| The billing requirements | What the integration must make possible for revenue collection | Open: they arrive in Component sourcing from Revenue collection & billing operations; no row brings them to Reusable frameworks & components (entry, open question 5) | no | Open |
+| Integration design for the selected billing service | How the integration is to reach the service | Sourcing analyst (`tech:role/sourcing-analyst`; graph, contributing role) | no | *Proposed:* Open: when it is given is not recorded |
+| *Proposed.* The billing requirements | What the integration must make possible for revenue collection | Open: they arrive in Component sourcing from Revenue collection & billing operations; no row brings them to Reusable frameworks & components (entry, open question 5) | no | Open |
 | A drafted change to the integration | What is to change in the integration, drafted with AI | Reusable frameworks & components, same subdomain | no | always |
 | The release approval | The Component maintainer's release approval, given in Component maintenance and release; the one approval of the integration (guarantee 1; tech-048) | Component maintainer (`tech:role/component-maintainer`), in Component maintenance and release | no | always, before a change is in a release |
 | The decline of the change | The Component maintainer's decline of a drafted change, here; a decline only, since this capability gives no approval of its own (guarantee 3; open register 2, tech2-029) | Component maintainer (`tech:role/component-maintainer`) | no | when a drafted change is not accepted |
@@ -80,18 +84,19 @@ The first two codes exist in the team's `errors.md` or are proposed by Billing s
 | An integration to a billing service other than the standard one is asked for | `tech.declined.one-standard-billing-service-only` | No such integration is provided (guarantee 7) | The product embeds the standard billing integration |
 | The Component maintainer declines a drafted change | `tech.declined.billing-integration-release-change-not-accepted` | The change is in no release; the released integration is unchanged (guarantee 3) | Changes the draft and proposes it again |
 | A drafted change is asked about, approved or declined and none exists | `tech.not-found.billing-integration-draft-not-found` | Nothing is changed | Has the change drafted |
-| A release is asked for and none has been published | `tech.not-found.no-billing-integration-released` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
+| *Proposed.* A release is asked for and none has been published | `tech.not-found.no-billing-integration-released` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
 | The capability is asked to embed, deploy or run the integration in a product, to configure the billing service, to give access to the provider's console, or to collect revenue | `tech.declined.integration-is-provided-not-run` | None of it is done here (guarantee 5) | The Product Team's DevOps embeds and runs; Revenue collection & billing operations configures and collects; Workplace technology & support for console access |
-| A change is to be released and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 1) |
-| It is needed whether, or by when, a Product Team must take a release, or how teams are told | `tech.undecided.billing-integration-release-uptake` | The release stays available; no product is changed (guarantee 6) | Stops and raises the open question (entry, open question 2) |
-| It is needed whether work on the integration may start before the provider's contract is signed | `tech.undecided.integration-before-contract-signed` | Nothing is released on an assumption | Stops and raises the open question (entry, open question 3) |
-| It is needed what billing and payment data the integration handles, other than payment card data (settled by P-19, guarantee 9), or which security and privacy policy it must meet | `tech.undecided.billing-integration-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A change is to be released and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* It is needed whether, or by when, a Product Team must take a release, or how teams are told | `tech.undecided.billing-integration-release-uptake` | The release stays available; no product is changed (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* It is needed whether work on the integration may start before the provider's contract is signed | `tech.undecided.integration-before-contract-signed` | Nothing is released on an assumption | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* It is needed what billing and payment data the integration handles, other than payment card data (settled by P-19, guarantee 9), or which security and privacy policy it must meet | `tech.undecided.billing-integration-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
 - `tech:catalog/policy/one-standard-billing-service-for-every-product`: guarantees 5 and 7, and the first two declined errors.
 - [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 5.
-- The capability's candidate mode (graph: "a role approves each change because it touches revenue collection in every product"): precondition 3, guarantees 1 to 3. A candidate, not a rule.
+- Open register tech-048 and open register 2 tech2-029: precondition 3, guarantees 1 to 3.
+- [`tech:catalog/policy/engineering-principles-architecture`](../policies/engineering-principles-architecture.md) (EP-ARC-09, -10, -11), named by the accepted specification. Which term each enforces is open.
 
 ## Related capabilities
 

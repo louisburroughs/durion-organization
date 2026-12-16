@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/transfer-candidate-availability
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/transfer-candidate-availability
@@ -35,17 +36,17 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The readiness finding | That a readiness review has found the member ready to transfer | Readiness review (`tech:capability/readiness-review`), same subdomain; Capability assessor (`tech:role/capability-assessor`) | yes; held in Advancement & transfer pathways | always |
-| Readiness evidence for the selecting team | What the readiness review rests on, as far as it is to be shown. Open: what a profile holds (entry, open question 3) | Capability assessor ("Readiness evidence for the selecting team", graph) | yes; held in Advancement & transfer pathways | always |
+| Readiness evidence for the selecting team | What the readiness review rests on, as far as it is to be shown. *Proposed:* Open: what a profile holds (entry, open question 3) | Capability assessor ("Readiness evidence for the selecting team", graph) | yes; held in Advancement & transfer pathways | always |
 | The member's confirmation | That the member concerned has confirmed the profile (graph mode reason). Open: whether the member may decline to be put forward (entry, open question 4) | The member concerned; no role in the graph stands for a member | yes; held in Advancement & transfer pathways | always |
-| A receiving team's need | That a Product Team or the Business Support Team asks which members are available for a need it has. An input fact, not a request to approve | Membership & hiring (Product Team), Membership coordinator (`pt:role/membership-coordinator`); for Business Support: open, its context map has no row (open question 3) | no | when a team asks |
+| A receiving team's need | That a Product Team or the Business Support Team asks which members are available for a need it has. An input fact, not a request to approve | Membership & hiring (Product Team), Membership coordinator (`pt:role/membership-coordinator`); for Business Support, Membership & hiring (Business Support membership coordinator, `bss:role/bss-membership-coordinator`), on the row both maps carry (C50) | no | when a team asks |
 | That first members are being formed, or a team is being rebuilt | That Product portfolio management is forming a new Product Team's first members (`mgmt:journey/new-venture-to-running-team`, stage 5) or rebuilding a team that has lost most of its people (C-29, 10 December 2026). An input fact, not a request to approve | Product portfolio management (Management Team), on the row from Advancement & transfer pathways to Product portfolio management (C-29; drawn). The Chief technology officer (`mgmt:role/chief-technology-officer`) is accountable for asking and reading, with the Portfolio steward (`mgmt:role/portfolio-steward`) contributing (R-54, The Board, 10 December 2026) | no | when Product portfolio management forms or rebuilds a team |
-| That a listing has ended | That the readiness finding has lapsed (Talent Development 3), or that the member was selected, withdrew or left. Open for all but the lapse (entry, open question 5) | Readiness review, same subdomain, for the lapse; otherwise open | yes | open |
+| That a listing has ended | That the readiness finding has lapsed (Talent Development 3), *Proposed:* or that the member was selected, withdrew or left. Open for all but the lapse (entry, open question 5) | Readiness review, same subdomain, for the lapse; *Proposed:* otherwise open | yes | open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Members available for selection | Which ready members are available, each with the profile the member and the Talent pathway steward confirmed | Membership & hiring (Product Team), by the context-map row "members available for selection"; the Business Support Team, by the Technical context map's row (open question 3) | yes; held in Advancement & transfer pathways, and by a receiving team once shown |
+| Members available for selection | Which ready members are available, each with the profile the member and the Talent pathway steward confirmed | Membership & hiring (Product Team), by the context-map row "members available for selection"; the Business Support Team, on the row both maps carry (C50) | yes; held in Advancement & transfer pathways, and by a receiving team once shown |
 | That none is ready | That no member available for selection matches the need asked about | The team that asked | no |
 | Members available, for forming or rebuilding a team | The same counts-and-consent view a selecting team is given: only ready members whose profile the member confirmed, or that none is ready (C-29) | Product portfolio management (Management Team): the Chief technology officer, with the Portfolio steward (R-54), on the row from Advancement & transfer pathways to Product portfolio management (C-29), by the cross-domain contract `advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding` (draft, tech3-014) | yes; held in Advancement & transfer pathways, and by Product portfolio management once shown |
 | Ready members still available | Which members remain available and unselected | Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`), same subdomain | yes |
@@ -53,18 +54,18 @@ Promises a Product Team and the Business Support Team that the members shown as 
 ## Preconditions
 
 1. A readiness review has found the member ready to transfer, and the finding has not lapsed (Readiness review, `tech:capability/readiness-review`, guarantee 6; the transfer journeys start at the finding, Talent Development 3; specification, "No member is listed whom no readiness review has found ready" and "A listing ends when its readiness finding lapses").
-2. A profile has been prepared from the readiness evidence and the member concerned has confirmed it (graph mode reason; specification, "No profile is listed before the member and the Talent pathway steward have confirmed it").
-3. The Talent pathway steward has approved the listing (graph mode and mode reason; same scenario).
+2. *Proposed.* A profile has been prepared from the readiness evidence and the member concerned has confirmed it (graph mode reason; specification, "No profile is listed before the member and the Talent pathway steward have confirmed it").
+3. *Proposed.* The Talent pathway steward has approved the listing (graph mode and mode reason; same scenario).
 
 ## Guarantees
 
-1. Only a member found ready, whose profile the member and the Talent pathway steward have both confirmed, is available for selection ("A ready member is made available for selection"; "No member is listed whom no readiness review has found ready"; "No profile is listed before the member and the Talent pathway steward have confirmed it").
+1. Only a member found ready, *Proposed:* whose profile the member and the Talent pathway steward have both confirmed, is available for selection ("A ready member is made available for selection"; "No member is listed whom no readiness review has found ready"; "No profile is listed before the member and the Talent pathway steward have confirmed it").
 2. A member made available can be seen among the members available for selection by a receiving team: a Product Team's Membership & hiring, and the Business Support Team ("A ready member is made available for selection"; context-map row "members available for selection").
 3. Availability decides nothing: the member remains a member of the Technical Team, and nobody is selected, assigned, placed or moved by this capability ("Being available moves nobody"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`).
 4. A team that asks learns which available members match its need, or that none is ready; a member not found ready is never put forward in place of one ("A team that asks learns that no ready member matches its need").
-5. A receiving team is shown nothing about a member that the member has not confirmed ("No profile is listed before the member and the Talent pathway steward have confirmed it"; entry, Personal data).
+5. *Proposed.* A receiving team is shown nothing about a member that the member has not confirmed ("No profile is listed before the member and the Talent pathway steward have confirmed it"; entry, Personal data).
 6. A listing ends when the readiness finding it rests on lapses; the member is listed again only on a new finding ("A listing ends when its readiness finding lapses"; Talent Development 3). A finding lapses 12 months after it is made, and a listed ready member still unselected after the same period counts as "unselected for long" (P-80, third open register, 10 December 2026; `status: draft`).
-7. Product portfolio management is given the same view as a selecting team, and only when it forms a new Product Team's first members or rebuilds a team that has lost most of its people; it then selects, and the member must agree (Human Resources 10). The view never replaces a running Product Team's own selection of members from the Technical Team, which sits in Membership & hiring (C-29, with `pt-management`'s condition; "Product portfolio management is shown the members available when it forms a new team"; "The view to Product portfolio management does not replace a running team's selection").
+7. Product portfolio management is given the same view as a selecting team, and only when it forms a new Product Team's first members or rebuilds a team that has lost most of its people; it then selects, and the member must agree (Human Resources 10). The view never replaces a running Product Team's own selection of members from the Technical Team, which sits in Membership & hiring (C-29, with `pt-management`'s condition; "The members available are shown when a new team is formed in Product portfolio management"; "The view to Product portfolio management does not replace a running team's selection").
 
 ## Error behaviour
 
@@ -72,12 +73,12 @@ Promises a Product Team and the Business Support Team that the members shown as 
 | --- | --- | --- | --- |
 | A member is put forward whom no readiness review has found ready to transfer | `tech.not-ready.member-not-found-ready` | The member is not listed (guarantee 1) | Leaves readiness to the readiness review |
 | A member is put forward, or stays listed, on a readiness finding that has lapsed | `tech.not-ready.readiness-finding-lapsed` | The member is not listed, or the listing ends (guarantee 6) | Asks for a new readiness review |
-| The member concerned has not confirmed the profile | `tech.not-ready.profile-not-confirmed-by-member` | The member is not listed and no team sees the profile (guarantees 1 and 5). Open: what follows when the member will not confirm (entry, open question 4) | Puts the profile to the member |
-| The Talent pathway steward has not approved the listing | `tech.not-ready.listing-not-approved` | The member is not listed (guarantee 1) | Puts the listing to the Talent pathway steward |
+| *Proposed.* The member concerned has not confirmed the profile | `tech.not-ready.profile-not-confirmed-by-member` | The member is not listed and no team sees the profile (guarantees 1 and 5). Open: what follows when the member will not confirm (entry, open question 4) | Puts the profile to the member |
+| *Proposed.* The Talent pathway steward has not approved the listing | `tech.not-ready.listing-not-approved` | The member is not listed (guarantee 1) | Puts the listing to the Talent pathway steward |
 | The capability is asked to assign, place or move a member, or to decide a transfer | `tech.declined.transfer-decided-by-receiving-team` | Nothing changes (guarantee 3) | The receiving team selects the member itself |
-| A team asks and no available member matches its need | `tech.not-found.no-ready-member-available` | The team knows that none is ready (guarantee 4) | Its own choice: hire within corporate procedures, or ask again later |
-| A listed member has been selected, has withdrawn or has left the team. Open: the handling (entry, open question 5) | `tech.withdrawn.member-no-longer-available` | The member is no longer shown as available | Chooses among the members still available |
-| The view of members available is asked for cover of a product (`mgmt:journey/product-cover-arrangement`) or for redeployment in a collective separation (`mgmt:journey/collective-separation`), which C-29 does not cover | `tech.undecided.availability-for-cover-or-redeployment-not-defined` | Nothing is shown for that purpose (guarantee 7) | Stops and raises the open question (open question 8) |
+| A team asks and no available member matches its need | `tech.not-found.no-ready-member-available` | The team knows that none is ready (guarantee 4) | *Proposed:* Its own choice: hire within corporate procedures, or ask again later |
+| *Proposed.* A listed member has been selected, has withdrawn or has left the team. Open: the handling (entry, open question 5) | `tech.withdrawn.member-no-longer-available` | The member is no longer shown as available | Chooses among the members still available |
+| *Proposed.* The view of members available is asked for cover of a product (`mgmt:journey/product-cover-arrangement`) or for redeployment in a collective separation (`mgmt:journey/collective-separation`), which C-29 does not cover | `tech.undecided.availability-for-cover-or-redeployment-not-defined` | Nothing is shown for that purpose (guarantee 7) | Stops and raises the open question (open question 8) |
 
 `tech.undecided.availability-outside-receiving-teams` is no longer raised here: Product portfolio management's forming and rebuilding are decided (C-29, guarantee 7). Cover and redeployment raise `tech.undecided.availability-for-cover-or-redeployment-not-defined` (third open register, tech3-038). No code is named for a request from Product portfolio management for a team that is already running (open question 1).
 
@@ -110,7 +111,7 @@ No edge to New-hire intake, Workforce planning or Member selection and hiring (P
 
 1. *Closed (C-29, 10 December 2026):* when Product portfolio management forms a new Product Team's first members or rebuilds a team that has lost most of its people, it is given the same counts-and-consent view as a selecting team, on a new row from Transfer candidate availability to Product portfolio management, and it selects; the member must agree (Human Resources 10); the view never replaces a running Product Team's own selection (guarantee 7). `tech.undecided.availability-outside-receiving-teams` is no longer raised. *Settled in the third open register (10 December 2026):* the Chief technology officer is accountable for asking for and reading the view, with the Portfolio steward contributing (R-54, The Board's own choice); the row is drawn and the cross-domain contract and event are written as drafts (tech3-014). Still open: no code is named for a request for a team that is already running; the Management side's consuming operation is for `mgmt-strategy-governance`.
 2. What a profile holds, who may see it and for how long (entry, open question 3). No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
-3. The Business Support side: the Technical context map has the row, the Business Support context map does not, so no cross-domain contract was written for it (entry, open question 6).
+3. The Business Support side: both maps carry the row (C50); no cross-domain contract for availability to Business Support is written yet (entry, open question 6).
 4. Whether a member may decline to be put forward, and what follows (entry, open question 4).
 5. When a listing ends and which role ends it (entry, open question 5); `tech.withdrawn.member-no-longer-available` is named with no rule behind it. A lapsed finding ends a listing (guarantee 6; Talent Development 3); its code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 6. Whether preconditions 2 and 3 are one confirmation or two, and in which order; the graph says only "the member and a role confirm it".

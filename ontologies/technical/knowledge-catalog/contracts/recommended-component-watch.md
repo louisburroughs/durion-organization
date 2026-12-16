@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/recommended-component-watch
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/recommended-component-watch
@@ -30,10 +31,10 @@ Promises the Technical Team, and the teams that adopted what it recommended, tha
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The recommended components | Which components the Technical Team has recommended, and the teams recorded as adopting each | Reusable frameworks & components (the one register; register contract, Outputs) | no | always |
-| An outside change | That a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affects a component (`tech:journey/recommended-component-watch`, trigger; steward survey, Architecture & Standards 13) | External party: Technology vendors & open-source communities, through an anti-corruption layer. Open: advisories from Business Support's Security operations & incident response (graph edge; no context-map row; entry, open question 4) | no | always |
-| A supplier-risk finding | A finding about a vendor from Supplier risk and exit planning (steward survey, Architecture & Standards 13) | Procurement, Management Team (`mgmt:capability/supplier-risk-and-exit-planning`). No context-map row yet (entry, open question 4) | no | when Procurement has one |
-| The limits of unattended watching | Which sources are read; what counts as a change worth a review | Open (entry, open question 2) | no | Open |
-| Advice on changed licence terms | Business Support's advice where a licence changed | Open: Business Support's Intellectual property support (graph edge; no context-map row; entry, open question 4) | no | when a licence changed |
+| An outside change | That a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affects a component (`tech:journey/recommended-component-watch`, trigger; steward survey, Architecture & Standards 13) | External party: Technology vendors & open-source communities, through an anti-corruption layer. *Proposed:* Open: advisories from Business Support's Security operations & incident response (graph edge; no context-map row; entry, open question 4) | no | always |
+| A supplier-risk finding | A finding about a vendor from Supplier risk and exit planning (steward survey, Architecture & Standards 13) | Procurement, Management Team (`mgmt:capability/supplier-risk-and-exit-planning`). On the row "Supplier-risk findings for the watch" (Technical context map, Other teams; Management context map, "Supplier-risk findings, for the watch in Component sourcing"); no cross-domain contract is written yet | no | when Procurement has one |
+| *Proposed.* The limits of unattended watching | Which sources are read; what counts as a change worth a review | Open (entry, open question 2) | no | Open |
+| *Proposed.* Advice on changed licence terms | Business Support's advice where a licence changed | Open: Business Support's Intellectual property support (graph edge; no context-map row; entry, open question 4) | no | when a licence changed |
 | The approval of a changed recommendation | That confirming, changing or withdrawing the recommendation is approved | Build-or-buy evaluation, same subdomain (Sourcing analyst; steward survey, Architecture & Standards 13) | no | when a change is proposed |
 
 ## Outputs
@@ -43,7 +44,7 @@ Promises the Technical Team, and the teams that adopted what it recommended, tha
 | The record of outside changes | Which component was affected, by what kind of change, from which source, and when it was recorded | Component sourcing (build or buy); Sourcing analyst | no |
 | A recommendation put up for review | That a recommendation is to be reviewed because of a recorded outside change, with the watch's proposal (confirm, change or withdraw); it triggers Build-or-buy evaluation | Build-or-buy evaluation, same subdomain; Sourcing analyst (`tech:role/sourcing-analyst`) | no |
 | A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why, once approved | Reusable frameworks & components (register contract, Inputs, "A change to a recommendation"); Component maintainer, for warning adopters | no |
-| A finding about a shared component's vendor | That the vendor of a component every product depends on fails, ends support, changes terms or no longer meets requirements | Build-or-buy evaluation, which approves any changed recommendation before Shared vendor selection (same subdomain). Open: Procurement (no context-map row; entry, open question 4) | no |
+| A finding about a shared component's vendor | That the vendor of a component every product depends on fails, ends support, changes terms or no longer meets requirements | Build-or-buy evaluation, which approves any changed recommendation before Shared vendor selection (same subdomain). *Proposed:* Open: Procurement (no context-map row; entry, open question 4) | no |
 
 ## Preconditions
 
@@ -53,12 +54,12 @@ Promises the Technical Team, and the teams that adopted what it recommended, tha
 
 ## Guarantees
 
-1. A detected outside change to a recommended component is recorded in Component sourcing without waiting for a person, and the Sourcing analyst reviews afterwards what was recorded ("An outside change to a recommended component is recorded and triggers Build-or-buy evaluation"; graph mode).
+1. *Proposed.* A detected outside change to a recommended component is recorded in Component sourcing without waiting for a person, and the Sourcing analyst reviews afterwards what was recorded ("An outside change to a recommended component is recorded and triggers Build-or-buy evaluation"; graph mode).
 2. The finding triggers Build-or-buy evaluation to review the recommendation it affects (same scenario; steward survey, Architecture & Standards 13).
 3. A recommendation is never confirmed, changed or withdrawn by the watch: until Build-or-buy evaluation approves, it stands in the register as it was and no change is passed on for the adopting teams ("A changed recommendation does not stand on the watch alone"; steward survey, Architecture & Standards 13).
 4. For a component whose vendor every product depends on, the finding triggers Build-or-buy evaluation; the watch selects no replacement vendor, ends no contract and decides no exit ("A finding about a shared component's vendor triggers a review and selects nothing"; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`).
 5. The watch changes nothing in any product and requires nothing of any team; the components a product ships stay recorded and watched by its own team with the tooling the Technical Team provides ("Watching a recommendation changes nothing in a product and requires nothing of a team"; Technical domain map, scope decision "Production operations" and Decisions from review).
-6. Nothing is recorded or proposed on an assumed outside change: when the sources cannot be read, the watch says so and records nothing in their place (entry, Exceptions; no scenario states it).
+6. *Proposed.* Nothing is recorded or proposed on an assumed outside change: when the sources cannot be read, the watch says so and records nothing in their place (entry, Exceptions; no scenario states it).
 7. A finding passed from Supplier risk and exit planning is recorded as an outside change and triggers Build-or-buy evaluation ("A finding from Supplier risk and exit planning is taken into the watch"; steward survey, Architecture & Standards 13).
 
 ## Error behaviour
@@ -66,18 +67,18 @@ Promises the Technical Team, and the teams that adopted what it recommended, tha
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change is to be recorded or reviewed for a component the register does not show | `tech.not-found.recommendation-not-in-register` (existing) | Nothing is recorded or put up for review (precondition 1) | Has the recommendation entered first, if the Technical Team recommends the component |
-| It is needed whether something is a recommended component the watch covers | `tech.undecided.what-counts-as-a-recommendation` (existing) | Nothing is watched or recorded on an assumption | Stops and raises the open question (entry, open question 1) |
-| A finding or a review is asked for and none has been recorded for the component | `tech.not-found.no-outside-change-recorded` | Nothing is returned in its place | Waits for the watch, or reports the change so it can be recorded |
-| The outside sources cannot be read | `tech.provider-unavailable.outside-change-sources-not-readable` | Nothing is recorded on an assumption (guarantee 6) | Tries again later; Open: who is told (entry, open question 6) |
-| The watch is to run and it is needed which sources it reads or what counts as a change worth a review | `tech.undecided.component-watch-limits-not-set` | Nothing is put up for review on an assumed limit | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* It is needed whether something is a recommended component the watch covers | `tech.undecided.what-counts-as-a-recommendation` (existing) | Nothing is watched or recorded on an assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A finding or a review is asked for and none has been recorded for the component | `tech.not-found.no-outside-change-recorded` | Nothing is returned in its place | Waits for the watch, or reports the change so it can be recorded |
+| *Proposed.* The outside sources cannot be read | `tech.provider-unavailable.outside-change-sources-not-readable` | Nothing is recorded on an assumption (guarantee 6) | Tries again later; Open: who is told (entry, open question 6) |
+| *Proposed.* The watch is to run and it is needed which sources it reads or what counts as a change worth a review | `tech.undecided.component-watch-limits-not-set` | Nothing is put up for review on an assumed limit | Stops and raises the open question (entry, open question 2) |
 | A change to a recommendation is to be passed on and Build-or-buy evaluation has not approved it | `tech.not-ready.recommendation-change-not-approved` | The recommendation stands as it was (guarantee 3) | Takes the proposal to Build-or-buy evaluation |
 | The finding is to be taken as the decision that a shared vendor must be replaced | `tech.not-ready.recommendation-change-not-approved` | Nothing is selected or exited (guarantee 4) | Build-or-buy evaluation approves any changed recommendation first (steward survey, Architecture & Standards 13) |
 | The watch is asked to select a vendor, end a contract, assess supplier risk or run a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` (existing) | Nothing of it is done here (guarantee 4) | Shared vendor selection for a replacement; Procurement for the contract and supplier risk; Shared services management for a mandatory change |
 | The watch is asked to change, patch or upgrade a component in a product | `tech.declined.components-are-provided-not-run` (existing) | Nothing is changed in any product (guarantee 5) | The adopting team acts in its own product |
 | The watch is asked to require a team to act on a finding | `tech.declined.recommendation-is-not-a-requirement` (existing) | Nothing is required of any team (guarantee 5) | A requirement on every team comes only from a standard approved in Standards |
 | The watch is asked to watch, or answer for, what a product ships | `tech.declined.register-is-not-the-shipped-component-record` (existing) | Nothing is watched for the product here (guarantee 5) | The Product Team's own record, with dependency watch tooling |
-| A finding is to be passed to another team's domain (Procurement) or an advisory or licence advice taken from Business Support | `tech.undecided.component-watch-handover-not-agreed` | Nothing is passed or taken on an assumed link | Stops and raises the open question (entry, open question 4) |
-| A finding is found missed or false at the review afterwards | `tech.undecided.component-watch-finding-found-wrong-at-review` | The record stays as it was; nothing is corrected on an assumption | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* A finding is to be passed to another team's domain (Procurement) or an advisory or licence advice taken from Business Support | `tech.undecided.component-watch-handover-not-agreed` | Nothing is passed or taken on an assumed link | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A finding is found missed or false at the review afterwards | `tech.undecided.component-watch-finding-found-wrong-at-review` | The record stays as it was; nothing is corrected on an assumption | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -103,14 +104,14 @@ No edge to Vendor and licence assessment, Contract drafting, Shared vendor contr
 - Specification: [`../specifications/recommended-component-watch.feature`](../specifications/recommended-component-watch.feature)
 - Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
 - Decisions: Technical domain map, Decisions from review, "Who records the third-party and open-source components products ship?", "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?", "How many registers does the Technical Team keep of what it has recommended and who adopted it?"
-- Cross-domain contracts it relies on: none yet; the supplier-risk findings from Procurement need a context-map row and a cross-domain contract (survey knock-on notes). Inside the domain it hands a finding to [Build-or-buy evaluation](build-or-buy-evaluation.md) and an approved change to a recommendation to [the register](recommendation-and-adoption-register.md).
+- Cross-domain contracts it relies on: none yet; the supplier-risk findings from Procurement arrive on the row "Supplier-risk findings for the watch" (Technical context map), and no cross-domain contract is written for it yet. Inside the domain it hands a finding to [Build-or-buy evaluation](build-or-buy-evaluation.md) and an approved change to a recommendation to [the register](recommendation-and-adoption-register.md).
 
 ## Open questions
 
 1. What counts as a recommended component (entry, open question 1): precondition 1 rests on it.
 2. The limits of unattended watching (entry, open question 2).
 3. Decided: Build-or-buy evaluation approves a changed recommendation (Architecture & Standards 13); precondition 3.
-4. Advisories and licence advice reach Component sourcing, and supplier-risk findings reach the watch, on no context-map row yet (entry, open question 4).
+4. Advisories and licence advice reach Component sourcing on no context-map row yet; supplier-risk findings reach the watch on the row "Supplier-risk findings for the watch" (entry, open question 4).
 5. Decided: vendor failure and unmet requirements are watched here (Architecture & Standards 13); precondition 2.
 6. Through whom outside notices are received and what follows when they cannot be read (entry, open question 6).
 7. What the review afterwards covers, and what follows a missed or false finding (entry, open question 7).

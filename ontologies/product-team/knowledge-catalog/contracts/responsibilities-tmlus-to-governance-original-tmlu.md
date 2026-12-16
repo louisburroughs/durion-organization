@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -48,7 +49,7 @@ Responsibilities & TMLUs (Product Team, Management domain) owns what is exposed:
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The original of the member's TMLU | The original TMLU of the member a termination case concerns, as the team recorded it. Event `pt:event/tmlu-record-keeping/tmlu-original-handed-over` (*Proposed* id, named by the emitter; see Open questions) | yes; held in the team's own TMLU records until handed over, then in Governance | Once Employment & separation's case-start notice has reached the team, after the member has been told; never before (CONFIRMATIONS point 2; C-01; Q-036) |
+| The original of the member's TMLU | The original TMLU of the member a termination case concerns, as the team recorded it. Event `pt:event/tmlu-record-keeping/tmlu-original-handed-over` (id named by the emitter and agreed, fifth open register, pt5-029; see Open questions) | yes; held in the team's own TMLU records until handed over, then in Governance | Once Employment & separation's case-start notice has reached the team, after the member has been told; never before (CONFIRMATIONS point 2; C-01; Q-036) |
 | The fact and date of the hand-over | That the original was handed over, and when | yes | With the original |
 
 ## Required
@@ -66,7 +67,7 @@ This is an **agreed message** from the team to the Management Team, sent only wh
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Responsibilities & TMLUs (Product Team); `pt:operation/tmlu-record-keeping/hand-over-tmlu-original`, called by the TMLU steward (`pt:role/tmlu-steward`, a candidate role) | Hand over the original once the case-start notice has arrived; keep a copy marked as a copy, with the fact and date, kept and disposed of with the record it belongs to (Q-033; P-44) | Hand over anything before a termination case has started, or any other TMLU; send the copy elsewhere or offer it in place of the original; hand the original to the person it concerns. Where the holder of the role keeping TMLU originals is the member concerned, the Corporate secretary covers; if one person holds both roles, the team names another member by consensus (R-41; tech4-043, every team) |
+| Responsibilities & TMLUs (Product Team); `pt:operation/tmlu-record-keeping/hand-over-tmlu-original`, called by the TMLU steward (`pt:role/tmlu-steward`) | Hand over the original once the case-start notice has arrived; keep a copy marked as a copy, with the fact and date, kept and disposed of with the record it belongs to (Q-033; P-44) | Hand over anything before a termination case has started, or any other TMLU; send the copy elsewhere or offer it in place of the original; hand the original to the person it concerns. Where the holder of the role keeping TMLU originals is the member concerned, the Corporate secretary covers; if one person holds both roles, the team names another member by consensus (R-41; tech4-043, every team) |
 | Governance (Management Team); `mgmt:operation/tmlu-procedure-stewardship/record-original-custody` | Record custody of the original for the case; follow up if it does not arrive | Ask for an original when no termination case has started; take the copy as the original (`mgmt.declined.copy-not-accepted-as-original-tmlu`) |
 
 ## Shared meaning
@@ -81,7 +82,7 @@ This is an **agreed message** from the team to the Management Team, sent only wh
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The original is asked for and no termination case has started | `pt.not-permitted.tmlu-content-stays-in-team` | Nothing; nothing passes |
-| The team keeps no TMLU record for the member | `pt.not-found.tmlu-record-not-found` | Governance records that no original is held (`mgmt.not-found.original-tmlu-not-held`) |
+| The team keeps no TMLU record for the member | `pt.not-found.tmlu-record-not-found` | *Proposed:* Governance records that no original is held (`mgmt.not-found.original-tmlu-not-held`) |
 
 ## Links
 
@@ -92,6 +93,6 @@ This is an **agreed message** from the team to the Management Team, sent only wh
 
 ## Open questions
 
-1. The event id `pt:event/tmlu-record-keeping/tmlu-original-handed-over` is the emitter's Proposal; the W row pt4-029 asks `pt-management` and `mgmt-human-resources` to agree it, and the receiving `consumes` entry on `record-original-custody` is for `mgmt-strategy-governance` to add.
+1. The event id `pt:event/tmlu-record-keeping/tmlu-original-handed-over`: Settled (fifth open register, pt5-029): the id is agreed and Governance's `record-original-custody` consumes it.
 2. How long the team keeps its TMLU record, and so the copy: no period is set for the Product Team (P-20 answered for Business Support only).
 3. What happens to the original after the case (Governance's open question).

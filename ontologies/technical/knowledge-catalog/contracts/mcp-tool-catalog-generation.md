@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/mcp-tool-catalog-generation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/mcp-tool-catalog-generation
@@ -29,6 +30,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-79, tech3-062; mgmt3-035, A2; tech3-025)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-052)
+  - tech:catalog/contract/mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault
 ---
 
 # MCP tool catalog generation: capability contract
@@ -41,8 +44,8 @@ Promises every Product Team that uses it that a released generator version turns
 | --- | --- | --- | --- | --- |
 | The input formats | What an `OpenAPI.yaml` and a `permissions.yaml` hold, as the generator reads them | API documentation & contract tooling (context-map row "OpenAPI.yaml, permissions.yaml"; `tech:journey/mcp-generator-release`, stage 1) | no | always |
 | The need for a version | A new generator, a new feature, a revision of the input formats, or a generator update proposed from a change to the MCP specification | `tech:journey/mcp-generator-release` trigger; MCP specification tracking (same subdomain, `tech:catalog/contract/mcp-specification-tracking`) | no | to write a version |
-| A ready sandbox | That a tools-development sandbox is set up for testing the version | Tools-development sandboxes (Sandbox provisioning; `tech:journey/mcp-generator-release`, stage 4). Open: no context-map row from that subdomain to this one | no | to test |
-| The permission-mapping rules | The rules an approved standard sets for how a generator maps `permissions.yaml` to tools | Technical standards, once Standards has approved them (decisions-steward-survey, AI & Agent Engineering 3). The content to propose is set by P-79 (third open register, tech3-062; draft): six rules (a tool exists only for an operation with a permission entry; it carries exactly that permission; an approval the operation needs stays; no agent-callable tool where the entry says "no agent"; the personal-data flag is carried; any widening is a failed test). Open: Standards has not approved the standard (entry, open question 2) | no | to release |
+| A ready sandbox | That a tools-development sandbox is set up for testing the version | Tools-development sandboxes (Sandbox provisioning; `tech:journey/mcp-generator-release`, stage 4). *Proposed:* Open: no context-map row from that subdomain to this one | no | to test |
+| The permission-mapping rules | The rules an approved standard sets for how a generator maps `permissions.yaml` to tools | Technical standards, once Standards has approved them (decisions-steward-survey, AI & Agent Engineering 3). The content to propose is set by P-79 (third open register, tech3-062): six rules (a tool exists only for an operation with a permission entry; it carries exactly that permission; an approval the operation needs stays; no agent-callable tool where the entry says "no agent"; the personal-data flag is carried; any widening is a failed test). Open: Standards has not approved the standard (entry, open question 2) | no | to release |
 | The approval or the decline | The MCP generator maintainer's finding that a tested version may be released, or may not | MCP generator maintainer (`tech:role/mcp-generator-maintainer`) | no | always, before release |
 
 ## Outputs
@@ -52,8 +55,8 @@ Promises every Product Team that uses it that a released generator version turns
 | A generator version awaiting release | A version written with AI and tested in a sandbox; it goes nowhere yet | MCP generator maintainer | no |
 | The released generator version | The version Product Teams may run to generate their own MCP tool catalog | Contracts & MCP tool catalog (Product Team), by the "MCP generators" row; CI/CD practices & pipeline tooling, by the "tool-catalog refresh" row | no |
 | That no version is released | That the release was declined, the permission-mapping test failed, or the approval was withdrawn after a failed validation or packaging | MCP generator maintainer | no |
-| The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
-| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Security operations & incident response (decisions-steward-survey, AI & Agent Engineering 3; row decided, open-register tech-052, message "Referral of a mapping that grants more than permissions.yaml allows", customer-supplier; to be drawn in both maps). A second hand-over carries `permissions.yaml` and the access capabilities to Identity & access management (same decision; row to be drawn) | no |
+| The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1), on the context-map row "released versions for the one register; adopting teams back" | no |
+| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Security operations & incident response (decisions-steward-survey, AI & Agent Engineering 3; open-register tech-052, widened by tech4-052; context-map row "Referral of a security-relevant generator fault (P-14), an over-granting mapping among them"; cross-domain contract `mcp-tool-generation-to-security-operations-incident-response-security-relevant-generator-fault`). A second hand-over carries `permissions.yaml` and the access capabilities to Identity & access management (same decision; context-map row "`permissions.yaml` and the access capabilities, to Identity & access management") | no |
 | The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry, each named, with the catalog marked incomplete | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8) | no |
 
 ## Preconditions
@@ -85,7 +88,7 @@ Promises every Product Team that uses it that a released generator version turns
 | A version is to be released before it has been tested in a sandbox | `tech.not-ready.generator-version-not-tested` | It is not released (precondition 3) | Tests it first |
 | A version is to be released, or relied on, before the MCP generator maintainer has approved it | `tech.not-ready.generator-release-not-approved` | It goes nowhere (guarantee 3) | Puts the version to the MCP generator maintainer |
 | The MCP generator maintainer declines a version | `tech.declined.generator-release-not-accepted` | It is not released; a version released earlier is unchanged (guarantee 3) | Changes the version and proposes it again |
-| A version is to be released, declined or read and none exists | `tech.not-found.generator-version-not-found` | Nothing is changed or returned | Checks which version is meant |
+| *Proposed.* A version is to be released, declined or read and none exists | `tech.not-found.generator-version-not-found` | Nothing is changed or returned | Checks which version is meant |
 | A version is to be released and no standard setting the permission-mapping rules has been approved | `tech.not-ready.permission-mapping-standard-not-approved` | It is not released; nothing is described as tested on an assumed rule (precondition 4) | Raises the need for the standard with Technical standards; waits |
 | A version's permission mapping fails the test against the approved standard | `tech.declined.permission-mapping-test-failed` | It is not released (guarantee 6) | Corrects the generator and tests it again |
 | The test finds that a version's mapping grants more than `permissions.yaml` allows | `tech.declined.permission-mapping-grants-beyond-permissions-file` | It is not released, and it is referred to Business Support's Data Management & Security (guarantee 6) | Corrects the generator; Business Support decides whether it is a security incident |
@@ -124,6 +127,6 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build`, and
 
 1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
 2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Decided (second confirmation cycle, Q-119 option B; The Board, C-30): no edge to Security policy incorporation states this dependency; precondition 4 and `tech.not-ready.permission-mapping-standard-not-approved` state it, and the test runs at stage 3 of `tech:journey/mcp-generator-release`. Decided (P-79, third open register, tech3-062): the six rules the Technical Team proposes for the standard (second input). Open: Standards has not approved it, so the test still cannot run; Decided (mgmt3-035, A2; The Board, K-27, 10 December 2026): this capability `requires` `mgmt:capability/standards-publication-and-versioning` (option B; see Related capabilities) (entry, open question 2).
-3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
+3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). The rows for the register entry and the referral are drawn. Open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

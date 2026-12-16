@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -38,14 +39,14 @@ The link is inside the Technical Team, so one map shows it. The graph has Innova
 
 Packaging & dissemination (Technical Team, Experimentation & Innovation) owns the meaning of a packaged innovation. Reusable frameworks & components (Technical Team, Architecture & Standards) is its customer and owns what it does with it: intake into the maintained set and the one register. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/innovation-packaging` (guarantee 1). Receiving capabilities: `tech:capability/component-intake` (input "A packaged reusable component", row "reusable components") and, for a recommendation, `tech:capability/recommendation-and-adoption-register` (input "A recommendation … Packaging & dissemination, for packaged innovations"); which of them applies in `tech:journey/domain-agent-tooling-release` is open (open questions 1 and 2).
+Source capability: `tech:capability/innovation-packaging` (guarantee 1). Receiving capabilities: `tech:capability/component-intake` (input "A packaged reusable component", row "reusable components") and, for a recommendation, `tech:capability/recommendation-and-adoption-register` (input "A recommendation … Packaging & dissemination, for packaged innovations"); agent tooling built from a domain agent method or another team's process goes through Component intake (AI & Agent Engineering 11); for other packaged innovations which applies is open (open questions 1 and 2).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| A packaged innovation | A reusable asset made from a validated innovation, approved by the Innovation disseminator. What a package holds is not recorded (Technical glossary, "Packaged innovation") | no | Once the Innovation disseminator has approved the package (`tech:catalog/contract/innovation-packaging`, guarantee 1) |
-| Where it was shown to work | The approved validation result the package rests on | no | With the packaged innovation (`tech:catalog/contract/cross-context-validation`, guarantee 1) |
+| A packaged innovation | A reusable asset made from a validated innovation, approved by the Innovation disseminator. *Proposed:* What a package holds is not recorded (Technical glossary, "Packaged innovation") | no | Once the Innovation disseminator has approved the package (`tech:catalog/contract/innovation-packaging`, guarantee 1) |
+| *Proposed.* Where it was shown to work | The approved validation result the package rests on | no | With the packaged innovation (`tech:catalog/contract/cross-context-validation`, guarantee 1) |
 
 ## Required
 
@@ -61,7 +62,7 @@ Kind of interface: an **agreed message** between two domains of the Technical Te
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Packaging & dissemination | Hand over a packaged innovation it has approved | Hand over an assembled package not yet approved; take the asset into the maintained set or record it in the register itself (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1); run it in a product (`tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1) |
+| Packaging & dissemination | Hand over a packaged innovation it has approved | *Proposed:* Hand over an assembled package not yet approved; take the asset into the maintained set or record it in the register itself (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1); run it in a product (`tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1) |
 | Reusable frameworks & components | Take the asset in, or decline it, by its own intake; record a recommendation in the one register | Treat the hand-over as an intake already accepted (`tech:catalog/contract/component-intake`, guarantee 1) or as a recommendation already decided |
 
 ## Shared meaning
@@ -69,17 +70,17 @@ Kind of interface: an **agreed message** between two domains of the Technical Te
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Packaged innovation | Technical Team | In the glossary (draft) |
-| Reusable component | none | The row's wording; proposed in this run's notes. Whether it means the same as "packaged reusable component" in `tech:catalog/contract/component-intake` is taken to be so here, not decided |
+| Reusable component | Technical Team | In the glossary (draft); whether every packaged innovation is taken in is open |
 | Recommendation (Technical Team) | Technical Team | In the glossary (draft); whether the Technical Team's own tooling is one is undecided |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A packaged innovation is asked for and none has been approved | `tech.not-found.packaged-innovation-not-found` (proposed in this run) | Waits for the package to be approved |
-| Packaging & dissemination is asked to record the item in the register | `tech.declined.packaging-is-not-registering` (proposed in this run) | Records it through Recommendation and adoption register |
-| It is needed whether the packaged tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` (existing) | Stops and raises the open question |
-| The receiving side declines the candidate at intake | `tech.declined.component-intake-not-accepted` (existing, raised by Component intake) | Open: what Packaging & dissemination does next (open question 3) |
+| *Proposed.* A packaged innovation is asked for and none has been approved | `tech.not-found.packaged-innovation-not-found` (proposed in this run) | Waits for the package to be approved |
+| Packaging & dissemination is asked to record the item in the register | `tech.declined.packaging-is-not-registering` (existing) | Records it through Recommendation and adoption register |
+| *Proposed.* It is needed whether the packaged tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` (existing) | Stops and raises the open question |
+| *Proposed.* The receiving side declines the candidate at intake | `tech.declined.component-intake-not-accepted` (existing, raised by Component intake) | Open: what Packaging & dissemination does next (open question 3) |
 
 ## Links
 
@@ -90,7 +91,7 @@ Kind of interface: an **agreed message** between two domains of the Technical Te
 
 ## Open questions
 
-1. Whether every packaged innovation goes to Component intake. The row's "why" says packaged assets become maintained components; `tech:journey/domain-agent-tooling-release` has the register at stage 5 and no take-on stage. Needs agreement from `tech-architecture-standards`.
+1. *Settled for agent tooling* (AI & Agent Engineering 11): it goes through Component intake. Whether every other packaged innovation does is open. Needs agreement from `tech-architecture-standards`.
 2. Whether a recommendation for the register crosses on this row. The register's contract names Packaging & dissemination as a source of recommendations for packaged innovations and cites no row for it.
 3. What follows a declined intake (`tech:catalog/contract/component-intake`, open question 3).
 4. Needs agreement from `tech-architecture-standards`: the receiving side is stated only as its own contracts state it.

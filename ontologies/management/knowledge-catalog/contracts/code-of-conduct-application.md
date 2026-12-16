@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/code-of-conduct-application
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/code-of-conduct-application
@@ -38,7 +39,7 @@ Promises the Management Team's members that a conduct concern in the team's own 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The concern recognized against the code | That the concern has been measured against the code Governance sets | Management Team consensus facilitator; Consensus decisions & escalation | yes; held as above |
+| The concern recognized against the code | That the concern has been measured against the code Governance sets | Management Team consensus facilitator; Consensus decisions & escalation | yes; *Proposed:* held as above |
 | A complaint about a Management Team member, or a concern not settled, referred | The complaint or concern and the member it concerns | Governance (Management member complaint intake). No context-map row (open question 3) | yes; held in Governance once received |
 | A complaint or concern about someone working in Governance, or about the whole Management Team, referred | The complaint or concern and whom it concerns | Employment & separation (complaint intake), Human Resources (steward survey decisions, Team Management 8 and 9, as amended in review). No context-map row (open question 3) | yes; held in Employment & separation once received |
 | That the concern is for complaint intake in Employment & separation | The concern is about someone who is not a Management Team member | The person who raised it | no |
@@ -56,7 +57,7 @@ Promises the Management Team's members that a conduct concern in the team's own 
 2. A complaint about a Management Team member who does not work in Governance, at any level, or such a concern not settled, is referred to Governance's intake and nowhere else in the Management Team ("A complaint about a Management Team member is referred to Governance"; "A concern the members have not settled is referred like a complaint"; policy on complaints received in Governance; steward survey decision, Team Management 8).
 3. The team does not investigate a complaint about one of its members and does not decide its outcome by consensus ("The team neither investigates the complaint nor decides its outcome"; Decisions from review; executive decision list policy).
 4. A concern about someone who is not a Management Team member is not referred to Governance; complaint intake in Employment & separation is where it is received ("A concern about someone outside the Management Team is not referred to Governance").
-5. A person applies the code; no AI agent judges a concern or refers a complaint ("A person applies the code to a colleague"). Rests on the capability's candidate mode, which is not agreed.
+5. *Proposed.* A person applies the code; no AI agent judges a concern or refers a complaint ("A person applies the code to a colleague"). Rests on the capability's candidate mode, which is not agreed.
 6. It sets and changes no code: a change the team wants goes to Governance as a change need (entry, Exceptions; no scenario).
 7. A concern that is not a complaint may be settled by the members concerned in conversation, with Business Support coaching if they ask; only the fact that it is closed is recorded, and nothing is referred ("A concern that is not a complaint is settled in conversation"; steward survey decision, Team Management 8).
 8. A complaint, or a concern not settled, about someone working in Governance, and a concern about the whole Management Team, go to complaint intake in Employment & separation, not to Governance's intake ("A complaint or concern about someone working in Governance goes to Employment & separation"; "A concern about the whole Management Team goes to Employment & separation"; Team Management 8 and 9, as amended in review). A disputed personal stake of someone working in Governance goes there too. A C-level subject, or a mixed complaint, goes to the board; investigation sits in Employment & separation (journey hand-over text, open register mgmt2-013). What makes a complaint mixed, and whether it reaches the board directly or through Governance's intake, is open (open question 8).
@@ -67,10 +68,10 @@ Promises the Management Team's members that a conduct concern in the team's own 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A concern is to be measured against the code and no code of conduct is in force | `mgmt.not-found.code-of-conduct-not-in-force` | Nothing is applied; no draft is used in its place | Stop; what the team does meanwhile is open (open question 6) |
+| *Proposed.* A concern is to be measured against the code and no code of conduct is in force | `mgmt.not-found.code-of-conduct-not-in-force` | Nothing is applied; no draft is used in its place | Stop; what the team does meanwhile is open (open question 6) |
 | The concern is about someone who is not a Management Team member | `mgmt.not-permitted.complaint-not-about-management-member` | Nothing is referred to Governance | Bring it to complaint intake in Employment & separation |
 | The team would investigate a complaint about one of its members, or decide its outcome | `mgmt.not-permitted.complaint-investigated-in-team` | Nothing is investigated or decided in the team | Refer the complaint to Governance |
-| A complaint is to be referred to Governance or to Employment & separation and no agreed message carries it from Consensus decisions & escalation | `mgmt.undecided.conduct-complaint-referral-link-not-agreed` | Open: the referral is kept as given, not treated as received over an agreed link | Stop and raise the open question (open question 3) |
+| *Proposed.* A complaint is to be referred to Governance or to Employment & separation and no agreed message carries it from Consensus decisions & escalation | `mgmt.undecided.conduct-complaint-referral-link-not-agreed` | Open: the referral is kept as given, not treated as received over an agreed link | Stop and raise the open question (open question 3) |
 | A complaint or an unsettled concern about someone working in Governance, or about the whole team, is to be referred to Governance's intake | `mgmt.not-permitted.complaint-about-governance-person-to-governance-intake` (new; open register mgmt-037) | Nothing is referred to Governance's intake (guarantee 8) | Refer it to complaint intake in Employment & separation |
 
 ## Rules enforced

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/budget-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/budget-tracking
@@ -36,9 +37,9 @@ Promises the Technical Team's members that the team's reported spending is compa
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The Technical Team's operating budget | The budget the team agreed by consensus | Team budget & profit-share allocation (`tech:capability/operating-budget-planning`), same subdomain | no | always |
-| The Technical Team's spend report | The team's expense and company-card spend for the period, against its budget | Payables, Management Team (`mgmt:capability/team-spend-reporting`; Technical context-map row "Expense and company-card spend reported against the team's budget", Into the Technical Team) | Open; flagged yes until decided (Team spend reporting contract, open question 5) | always |
-| The period the report covers | Open (Team spend reporting contract, open question 3) | Payables | no | always |
-| What counts as a variance | The measure by which spending departs from the budget | Open: not set | no | Open |
+| The Technical Team's spend report | The team's expense and company-card spend for the period, against its budget | Payables, Management Team (`mgmt:capability/team-spend-reporting`; Technical context-map row "Expense and company-card spend reported against the team's budget", Into the Technical Team) | *Proposed:* Open; flagged yes until decided (Team spend reporting contract, open question 5) | always |
+| *Proposed.* The period the report covers | Open (Team spend reporting contract, open question 3) | Payables | no | always |
+| *Proposed.* What counts as a variance | The measure by which spending departs from the budget | Open: not set | no | Open |
 | The team's planned work | What the team plans to do, against which an adjustment is prepared | Project management (`tech:capability/team-work-planning`), same domain; Work coordinator | no | when an adjustment is prepared |
 | A paid training arrangement to check | The cost of a member's paid training, to be checked against the team's agreed budget | Mentoring & skill growth (`tech:capability/external-training-and-certification`). No context-map row inside the team carries it yet | no | when a paid training is proposed (Talent Development 8) |
 
@@ -57,7 +58,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 
 1. The Technical Team has an operating budget ("The Technical Team's spending is followed against its operating budget", first Given; made true by `tech:capability/operating-budget-planning`).
 2. The team's spend for the period has been reported to it by Payables (same scenario, second Given; `mgmt:journey/team-spend-and-results-reporting`, stage 3 before stage 4; made true by `mgmt:capability/team-spend-reporting`).
-3. For an adjustment of plans: the comparison shows a variance ("An adjustment of plans is put to the team, not made by the tracking", Given). Open: what counts as a variance is not set (open question 1).
+3. *Proposed.* For an adjustment of plans: the comparison shows a variance ("An adjustment of plans is put to the team, not made by the tracking", Given). Open: what counts as a variance is not set (open question 1).
 
 ## Guarantees
 
@@ -68,7 +69,7 @@ Promises the Technical Team's members that the team's reported spending is compa
 5. The comparison approves or refuses none of the team's spending; what to do about the spend remains the team's decision ("The spend report and the comparison decide nothing for the team"; `mgmt:catalog/policy/spend-reported-back-to-each-team`, point 4).
 6. Another team's spend is never tracked here ("Another team's spend is not tracked here"; graph description).
 7. Spending within an agreed budget line needs no new decision: checking a proposed spend against the budget is a check, not a confirmation or an approval ("Spending within an agreed budget line is checked, not confirmed"; Team Management 2).
-8. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) ("An overspend the team cannot cover goes to facilitation, then Governance"; Team Management 3; The Board's escalation answers E-0 and E-2, 10 December 2026, `open-register-3/REVISIT.md`).
+8. An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) ("An overspend the team cannot cover goes to facilitation, then the Management Team"; Team Management 3; The Board's escalation answers E-0 and E-2, 10 December 2026, `open-register-3/REVISIT.md`).
 9. The cost of a member's paid training is checked against the team's agreed budget: within an agreed line no new decision is needed and the team makes the purchase without further approval, with Business Support's procurement advice available as advice and not a gate; outside every line, nothing is committed and a change to the budget goes to the team's consensus (Talent Development 8; open register tech-061).
 
 ## Error behaviour
@@ -78,11 +79,11 @@ Codes marked (exists) are in a team's `errors.md` (Management's: [`../../../mana
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The Technical Team has no operating budget for the period | `tech.not-ready.operating-budget-missing` | Nothing is compared (guarantee 2) | Sets the budget first, in the team's own budget journey (`tech:journey/operating-budget-cycle`) |
-| No spend report has been issued to the team for the period | `mgmt.not-found.spend-report-not-issued` (exists) | Nothing is compared | Asks again once Payables has issued the report |
-| The period to track is not closed, or no period is defined | `mgmt.undecided.spend-reporting-period` (exists) | Open | Stops and raises the open question (open question 2) |
+| *Proposed.* No spend report has been issued to the team for the period | `mgmt.not-found.spend-report-not-issued` (exists) | Nothing is compared | Asks again once Payables has issued the report |
+| *Proposed.* The period to track is not closed, or no period is defined | `mgmt.undecided.spend-reporting-period` (exists) | Open | Stops and raises the open question (open question 2) |
 | The spend is another team's | `tech.not-permitted.not-technical-team-spend` | Guarantee 6 | That team follows it in its own budget tracking |
 | The tracking is asked to change the budget, a plan or the books | `tech.not-permitted.tracking-changes-no-budget` | Guarantees 3 and 4 | Takes a budget change or an adjustment of plans to the team's consensus; a correction of the books to Accounting & financial reporting (Management Team) |
-| It must be known whether spending shows a variance, or what follows one | `tech.undecided.budget-variance-not-defined` | Open; the budget position is still given | Stops and raises the open question (open question 1) |
+| *Proposed.* It must be known whether spending shows a variance, or what follows one | `tech.undecided.budget-variance-not-defined` | Open; the budget position is still given | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
 
@@ -93,15 +94,15 @@ Guarantees 1 and 6 rest on the graph's description, mode and mode reason, which 
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/team-spend-and-results-reporting` only.
+Edges to other capabilities; the last two rows lie outside `mgmt:journey/team-spend-and-results-reporting`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Budget tracking | requires | Team spend reporting (`mgmt:capability/team-spend-reporting`) | Precondition 2 holds only because the spend report was issued and delivered (stages 1 and 3) |
 | Budget tracking | parallel_with | Budget spend tracking (`mgmt:capability/budget-spend-tracking`) | Same stage 4; each team tracks its own spend and none waits for another (guarantee 6) |
 | Budget tracking | parallel_with | Budget-to-actuals tracking (`bss:capability/budget-to-actuals-tracking`) | Same reason |
-| External training and certification (`tech:capability/external-training-and-certification`) | requires (proposed) | Budget tracking | Guarantee 9: paid training is checked against the agreed budget (Talent Development 8; the edge is listed in Talent Development's pass 1 notes for the graph). Outside this journey |
 | Budget tracking | parallel_with | Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) | Same reason |
+| External training and certification (`tech:capability/external-training-and-certification`) | requires | Budget tracking | Guarantee 9: paid training is checked against the agreed budget (Talent Development 8). Outside this journey |
 | Budget tracking | triggers | Escalation to management (`tech:capability/escalation-to-management`) | An overspend the team cannot cover goes on the consensus route, through facilitation, to escalation (Technical steward survey, Team Management 3). Outside this journey |
 
 No edge is reported with Funding envelope accounting (stage 2) or Product P&L reporting (stage 3): no input of this contract names an envelope or a product result (open question 4).

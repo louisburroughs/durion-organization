@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/permissions-catalog-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/permissions-catalog-maintenance
@@ -20,6 +21,9 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - tech:catalog/policy/engineering-principles-security
+  - tech:catalog/policy/engineering-principles-delivery
+  - tech:catalog/policy/engineering-principles-ai
 ---
 
 # Permissions catalog maintenance: capability contract
@@ -31,9 +35,9 @@ Promises the team, Product engineering and the generation of the MCP tool catalo
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The approved contracts | Capability and cross-domain contracts that stand, with their operations | Contracts & MCP tool catalog (Contract definition, `pt:capability/contract-definition`) | no | always |
-| The operations the product exposes | Each API operation, as documented | Product engineering and API documentation (`pt:capability/api-documentation`). Open: no row carries operations back from Product engineering (open question 2) | no | for an existing product, always |
+| The operations the product exposes | Each API operation, as documented | *Proposed:* Product engineering and API documentation (`pt:capability/api-documentation`). Open: no row carries operations back from Product engineering (open question 2) | no | for an existing product, always |
 | The approval | That the Contract and tool curator approves a derived permission or change | Contract and tool curator (`pt:role/contract-and-tool-curator`) | no | always, before a change stands |
-| The permissions file tooling | The Technical Team's tooling for the permissions file | Technical Team (`tech:capability/permissions-file-tooling`). Open: which row carries it (open question 6) | no | open |
+| *Proposed.* The permissions file tooling | The Technical Team's tooling for the permissions file | Technical Team (`tech:capability/permissions-file-tooling`). Open: which row carries it (open question 6) | no | open |
 
 ## Outputs
 
@@ -68,7 +72,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Permissions are to be recorded for a contract that has not been approved | `pt.not-ready.contract-not-approved` | Nothing is recorded for it (precondition 1) | Take the contract to the Contract and tool curator |
-| An operation is looked for and is not documented | `pt.not-found.api-operation-not-found` | Nothing is recorded for it | Check which operation is meant |
+| *Proposed.* An operation is looked for and is not documented | `pt.not-found.api-operation-not-found` | Nothing is recorded for it | Check which operation is meant |
 | A derived permission or change is to stand and has not been approved | `pt.not-ready.permissions-change-not-approved` (*new*) | The record is unchanged (guarantee 2) | Take it to the Contract and tool curator |
 | The Contract and tool curator declines a proposed change | `pt.declined.permissions-change-not-accepted` (*new*) | The record is unchanged | Correct the proposal and propose it again |
 | An operation has no entry in the record | `pt.not-ready.operation-permission-entry-missing` (*new*) | The operation is reported, not treated as needing no permission (guarantee 3) | Derive and propose its entry |
@@ -79,12 +83,13 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 
 - `pt:catalog/policy/catalog-updated-before-behavior-changes`: precondition 1 (permissions follow approved contracts, which follow the catalog).
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 5 (the record grants nothing; grants rest on access policy).
+- Engineering principles EP-SEC-05, EP-SEC-06, EP-OPS-06, EP-AI-03 and EP-AI-12 (approved standards, 15 December 2026; `tech:catalog/policy/engineering-principles-security`, `tech:catalog/policy/engineering-principles-delivery`, `tech:catalog/policy/engineering-principles-ai`).
 
 Recorded statements the contract shows, without adding a rule: guidelines rules 8 and 9 and guide 5 (*Established*), guarantees 3 to 5; graph mode reason, guarantee 2.
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only. All five are typed edges in the graphs.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -92,7 +97,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | `pt:capability/permissions-catalog-maintenance` | parallel_with | `pt:capability/api-documentation` | Both at stage 19 with no order given |
 | `pt:capability/permissions-catalog-maintenance` | parallel_with | `tech:capability/permissions-file-tooling` | Both at stage 19 with no order given; the tooling's row is open (open question 6) |
 | `pt:capability/mcp-catalog-generation` | requires | `pt:capability/permissions-catalog-maintenance` | The MCP catalog is generated from `OpenAPI.yaml` and `permissions.yaml` (guide 5, *Established*; Product Ontology 7); stage 19 before 20 |
-| `pt:capability/agent-tool-exposure` | requires | `pt:capability/permissions-catalog-maintenance` | Guarantee 6: permissions come first (Product Ontology 7). Proposed; graph not yet changed |
+| `pt:capability/agent-tool-exposure` | requires | `pt:capability/permissions-catalog-maintenance` | Guarantee 6: permissions come first (Product Ontology 7) |
 
 ## Links
 

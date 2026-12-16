@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -29,21 +30,21 @@ The two maps word what crosses differently and mean the same two flows; the fron
 
 The link is two-way and each side owns the meaning of what it exposes. Component sourcing (build or buy) (Technical Team, Architecture & Standards) owns the meaning of "the standard billing service, as sourced", and this contract is written from that side. Revenue collection & billing operations (Management Team, Finance & Investor Relations) owns the meaning of the billing requirements; they appear here only under Required. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/billing-service-sourcing`. On the Management side the journey maps name Billing operations and Central revenue collection for setting the requirements (`tech:journey/billing-service-sourcing-and-integration`, stage 1) and Billing service configuration and Billing provider management for what follows (`mgmt:journey/shared-vendor-contracting`, stage 6). Open: which Management capability receives the service (open question 3).
+Source capability: `tech:capability/billing-service-sourcing`. On the Management side the journey maps name Billing operations and Central revenue collection for setting the requirements (`tech:journey/billing-service-sourcing-and-integration`, stage 1) and Billing service configuration and Billing provider management for what follows (`mgmt:journey/shared-vendor-contracting`, stage 6). Receiving capability: `mgmt:capability/billing-service-configuration` (open register 2, Confirmation 23).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The standard billing service, made known as sourced | Which service is the one standard billing service for every product. Open: what else is handed back (open question 2) | no | Once the Sourcing analyst has decided the billing sourcing result and the provider has been selected in Shared vendor selection (sourcing contract, preconditions 3 and 4). Open: whether it waits for the signed contract (open question 2) |
-| That no billing service is sourced yet | That no sourcing result stands | no | On asking |
+| The standard billing service, made known as sourced | Which service is the one standard billing service for every product. *Proposed:* Open: what else is handed back (open question 2) | no | Once the Sourcing analyst has decided the billing sourcing result *Proposed:* and the provider has been selected in Shared vendor selection (sourcing contract, preconditions 3 and 4). *Proposed:* Open: whether it waits for the signed contract (open question 2) |
+| *Proposed.* That no billing service is sourced yet | That no sourcing result stands | no | On asking |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The billing requirements | What the standard billing service must do for the Management Team's revenue collection. Open: what they hold (open question 2) | no | Before any billing service is sourced (sourcing contract, precondition 1) |
-| A change to the billing requirements | That the requirements have changed. Open: whether a change reopens the sourcing or a reselection (open question 4) | no | Open |
+| The billing requirements | What the standard billing service must do for the Management Team's revenue collection. *Proposed:* Open: what they hold (open question 2) | no | Before any billing service is sourced (sourcing contract, precondition 1) |
+| *Proposed.* A change to the billing requirements | That the requirements have changed. Open: whether a change reopens the sourcing or a reselection (open question 4) | no | Open |
 
 ## Permitted interactions
 
@@ -51,26 +52,26 @@ Kind of interface: **agreed messages**, one each way, between the Technical Team
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Revenue collection & billing operations (Management Team) | State and change the billing requirements; ask which service is the standard billing service; configure the service, hold its data, run billing and collect revenue | Source a second billing service for one product (`tech:catalog/policy/one-standard-billing-service-for-every-product`, point 1). Open: whether it may decline a sourced service (open question 5) |
+| Revenue collection & billing operations (Management Team) | State and change the billing requirements; *Proposed:* ask which service is the standard billing service; configure the service, hold its data, run billing and collect revenue | Source a second billing service for one product (`tech:catalog/policy/one-standard-billing-service-for-every-product`, point 1). *Proposed:* Open: whether it may decline a sourced service (open question 5) |
 | Component sourcing (build or buy) | Source the one standard billing service against the stated requirements; make it known once sourced | Source without stated requirements; configure the service, hold its data, run billing, collect revenue or hold the contract (sourcing contract, guarantees 4 and 5) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Standard billing service | Management Team | In the Management glossary (draft); the Product Team glossary also defines it, in its own words. Whether one glossary should hold it is open |
-| Billing requirements | Management Team | Owned by Revenue collection & billing operations. Proposed in this run's notes for the Management glossary; what the requirements hold is open |
-| Billing sourcing result | Technical Team | Proposed term; in this run's notes |
+| Standard billing service | Management Team | In the Management glossary (draft); the Product Team glossary also defines it, in its own words. *Proposed:* Whether one glossary should hold it is open |
+| *Proposed.* Billing requirements | Management Team | Owned by Revenue collection & billing operations. Proposed in this run's notes for the Management glossary; what the requirements hold is open |
+| *Proposed.* Billing sourcing result | Technical Team | Proposed term; in this run's notes |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A billing service is to be sourced and the billing requirements are not stated | `tech.not-ready.billing-requirements-not-stated` | Revenue collection & billing operations states the requirements |
-| The standard billing service is asked about and none is sourced | `tech.not-found.no-billing-service-sourced` | Waits for, or asks for, the sourcing |
+| *Proposed.* The standard billing service is asked about and none is sourced | `tech.not-found.no-billing-service-sourced` | Waits for, or asks for, the sourcing |
 | The Technical Team is asked through this link to configure the service, run billing, collect revenue or hold the contract | `tech.declined.sourcing-holds-no-contract-and-runs-no-billing` | Revenue collection & billing operations configures and collects; Procurement holds the contract |
 | A second billing service is asked for one product | `tech.declined.one-standard-billing-service-only` | The product uses the one standard billing service |
-| It is needed what is handed back, or when | `tech.undecided.standard-billing-service-hand-back-not-defined` | Either side stops and raises the open question |
+| *Proposed.* It is needed what is handed back, or when | `tech.undecided.standard-billing-service-hand-back-not-defined` | Either side stops and raises the open question |
 
 ## Links
 
@@ -83,7 +84,7 @@ Kind of interface: **agreed messages**, one each way, between the Technical Team
 
 1. The two maps word the link differently: "billing requirements ⇄ standard billing service" (Technical) and "Billing requirements out; the standard billing service back" (Management). They are read here as the same two flows; neither wording is preferred.
 2. What the billing requirements hold; what is handed back besides which service it is (a contracted service, a service ready to configure, the integration); and whether the hand-back waits for the signed contract held in Procurement.
-3. Which Management capability states the requirements and which receives the service. The journey maps name several; no contract on the Management side takes "the standard billing service" as an input yet.
+3. Which Management capability states the billing requirements is open; the service is received in Billing service configuration (Confirmation 23).
 4. Whether a change to the billing requirements reopens the sourcing, or leads to a reselection of the provider.
 5. Whether Revenue collection & billing operations may decline a sourced service that does not meet its requirements, and what follows.
-6. Needs agreement from `mgmt-finance-investor-relations`: the Management side is stated only as its context map and domain map state it.
+6. Reviewed by `mgmt-finance-investor-relations` in round 6: it named the receiving capability (open question 3) and agrees with the rest as written.

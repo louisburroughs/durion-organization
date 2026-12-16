@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/product-business-model-outline
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/product-business-model-outline
@@ -17,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - bss:catalog/policy/financial-advice-is-advisory
+  - mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-051; P-36; C-08)
 ---
 
@@ -30,11 +32,11 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 | --- | --- | --- | --- | --- |
 | The proposed product | The new product idea the proposal is for | New product & ontology proposals | no | always |
 | The assumptions | What the earnings and funding needs are modelled from | Venture proposer (candidate role), who must own them (graph, mode reason) | no | always |
-| Commercial analysis from the existing product | Analysis drawn from the existing product | Business analyst (candidate role) | no | Open |
-| Experience of plans, prices and subscriptions | What the existing product has shown | Pricing & subscriptions (graph edge). Open: no context-map row carries it | no | Open |
-| Explanation of product economics | How product economics work, for the outline | Product economics & profit participation (Business Support Team; graph edge). Open: no context-map row carries it into this subdomain | no | Open |
+| Commercial analysis from the existing product | Analysis drawn from the existing product | Business analyst (candidate role) | no | *Proposed:* Open |
+| Experience of plans, prices and subscriptions | What the existing product has shown | Pricing & subscriptions (graph edge). *Proposed:* Open: no context-map row carries it | no | *Proposed:* Open |
+| Explanation of product economics | How product economics work, for the outline | Product economics & profit participation (Business Support Team; graph edge). *Proposed:* Open: no context-map row carries it into this subdomain | no | *Proposed:* Open |
 | Pricing advice for the proposed product | Pricing options and the effect of each, as advice, given on the team's request | Pricing, budgeting & expense advisory (Business Support Team), on the two-way row "pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back" (open register 2, Q-089 (a), second confirmation cycle, 10 December 2026). Event `bss:event/pricing-advice/proposed-product-pricing-options-given` on `bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice` (third open register bss3-032) | no | when the team has asked for it; never a precondition of the outline or of the venture proposal (`bss:catalog/policy/financial-advice-is-advisory`) |
-| The approval of the outline | That the accountable role approves or declines the drafted outline | Venture proposer (candidate role) | no | always, before the outline is part of a proposal |
+| The approval of the outline | That the accountable role approves the drafted outline, *Proposed:* or declines it | Venture proposer (candidate role) | no | always, before the outline is part of a proposal |
 
 ## Outputs
 
@@ -48,18 +50,18 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 ## Preconditions
 
 1. A venture proposal is being prepared for a new product idea (scenario "An approved outline becomes part of the venture proposal", Given).
-2. The accountable role has stated the assumptions the outline rests on (same scenario; "An outline without owned assumptions is not approved"; graph, mode reason).
-3. Before the outline is part of a proposal: the accountable role has approved it ("An outline that is not approved is not part of a proposal"; rests on the candidate mode).
+2. *Proposed.* The accountable role has stated the assumptions the outline rests on (same scenario; "An outline without owned assumptions is not approved"; graph, mode reason).
+3. *Proposed.* Before the outline is part of a proposal: the accountable role has approved it ("An outline that is not approved is not part of a proposal"; rests on the candidate mode).
 
 ## Guarantees
 
 1. An approved outline states how the proposed product would earn and what it would need before it pays for itself, with its assumptions ("An approved outline becomes part of the venture proposal"; graph description).
-2. An outline is never approved on assumptions the accountable role has not stated ("An outline without owned assumptions is not approved").
-3. An outline that is not approved is never part of a venture proposal ("An outline that is not approved is not part of a proposal").
+2. *Proposed.* An outline is never approved on assumptions the accountable role has not stated ("An outline without owned assumptions is not approved").
+3. *Proposed.* An outline that is not approved is never part of a venture proposal ("An outline that is not approved is not part of a proposal").
 4. The outline requests no funding and is not an investment case: it reaches Product portfolio management only as part of the proposal and nothing is sent to Capital planning ("The outline asks for no funding"; Management context map, section 2).
-5. The outline names no person and holds no personal data (Inputs and Outputs; no scenario).
+5. *Proposed.* The outline names no person and holds no personal data (Inputs and Outputs; no scenario).
 6. What the outline says the product would need before it pays for itself is the costed business model from which the Management Team, at the investment decision, sets the product's own funding envelope and period, released in phases and reviewed at each one (third open register P-01, bss3-049, 10 December 2026; draft). The outline sets no envelope (scenario "The outline gives the costed model and sets no envelope").
-7. The outline is read against incubation criteria set per venture: Product portfolio management sets the envelope, time box and milestones when it authorizes the venture, within the portfolio envelope Capital planning sets; there are no company-wide figures. Unless the authorization says otherwise, a review (never automatic closure) opens when losses exceed the envelope for two consecutive quarters, or a milestone is missed by more than one quarter (fourth open register P-36, pt4-077, and C-08, The Board, 11 December 2026; draft; the agents' note stands: figures are Proposals, none checked against a Durion number; the default kept by fifth open register P-25, pt5-070, The Board, 11 December 2026, and rechecked after the first venture's results). The outline sets none of these (same scenario).
+7. The outline is read against incubation criteria set per venture: the envelope, time box and milestones are set in Product portfolio management when the venture is authorized, within the portfolio envelope set in Capital planning; there are no company-wide figures. Unless the authorization says otherwise, a review (never automatic closure) opens when losses exceed the envelope for two consecutive quarters, or a milestone is missed by more than one quarter (fourth open register P-36, pt4-077, and C-08, The Board, 11 December 2026; draft; the agents' note stands: figures are Proposals, none checked against a Durion number; the default kept by fifth open register P-25, pt5-070, The Board, 11 December 2026, and rechecked after the first venture's results). The outline sets none of these (same scenario).
 
 It promises nothing about whether the product will be funded, or whether its pricing fits any limit (open question 5).
 
@@ -67,14 +69,14 @@ It promises nothing about whether the product will be funded, or whether its pri
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Approval is asked for and the assumptions have not been stated | `pt.not-ready.business-model-assumptions-not-stated` | The outline is not approved (guarantee 2) | Have the accountable role state the assumptions |
-| The outline is asked for as part of a proposal and has not been approved | `pt.not-ready.business-model-outline-not-approved` | It is not part of the proposal (guarantee 3) | Take the draft to approval |
-| The drafted outline is declined at approval | `pt.declined.business-model-outline-not-accepted` | The draft does not stand | Change the draft and propose it again |
-| An outline is looked for and none exists for the proposed product | `pt.not-found.business-model-outline-not-found` | Nothing is returned as an outline | Have one prepared |
+| *Proposed.* Approval is asked for and the assumptions have not been stated | `pt.not-ready.business-model-assumptions-not-stated` | The outline is not approved (guarantee 2) | Have the accountable role state the assumptions |
+| *Proposed.* The outline is asked for as part of a proposal and has not been approved | `pt.not-ready.business-model-outline-not-approved` | It is not part of the proposal (guarantee 3) | Take the draft to approval |
+| *Proposed.* The drafted outline is declined at approval | `pt.declined.business-model-outline-not-accepted` | The draft does not stand | Change the draft and propose it again |
+| *Proposed.* An outline is looked for and none exists for the proposed product | `pt.not-found.business-model-outline-not-found` | Nothing is returned as an outline | Have one prepared |
 
 ## Rules enforced
 
-No catalog policy or invariant exists for this capability. It upholds two statements that have no catalog entry: the Management Team decides whether to authorize a new venture (Product Team domain map; guarantee 4), and the investment case is the one published message to Capital planning (Management context map, section 2; guarantee 4).
+`mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team`: guarantee 4. `bss:catalog/policy/financial-advice-is-advisory`: the pricing advice input is never a precondition. It also upholds a statement with no catalog entry: the investment case is the one published message to Capital planning (Management context map, section 2; guarantee 4).
 
 ## Related capabilities
 
@@ -91,8 +93,8 @@ Not reported: an edge from Opportunity assessment (reported in that contract as 
 
 - Capability entry: [`../capabilities/product-business-model-outline.md`](../capabilities/product-business-model-outline.md)
 - Specification: [`../specifications/product-business-model-outline.feature`](../specifications/product-business-model-outline.feature)
-- Rules: none in the catalog
-- Decisions: none recorded for this capability.
+- Rules: [`venture-authorization-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/venture-authorization-reserved-to-the-management-team.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
+- Decisions: third open register P-01 (bss3-049), P-56 (pt3-061) and bss3-032; fourth open register pt4-051, P-36 and C-08; fifth open register P-25 (pt5-070); open register 2, Q-089 (a).
 - Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md) carries the outline as part of the proposal; [`bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice`](../../../business-support/knowledge-catalog/contracts/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice.md) carries the pricing advice request and the advice back (bss3-032).
 
 ## Open questions

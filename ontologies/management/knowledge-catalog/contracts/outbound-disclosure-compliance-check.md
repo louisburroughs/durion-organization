@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/outbound-disclosure-compliance-check
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/outbound-disclosure-compliance-check
@@ -30,9 +31,9 @@ Promises every subdomain that prepares material for an outside audience one answ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The material for an outside audience | What is to leave the company, and for which audience | The subdomain that prepared it. In `mgmt:journey/capital-raise`: New investor relations (the pitch and its materials). Every outward raise document comes, including offering filings from New investor relations and periodic disclosures from Existing investor relations, after outside counsel has prepared them (steward survey Finance & Investor Relations 14). Open: which other material must come (entry, open question 2) | Open: depends on the material (entry, open question 7) | always |
+| The material for an outside audience | What is to leave the company, and for which audience | The subdomain that prepared it. In `mgmt:journey/capital-raise`: New investor relations (the pitch and its materials). Every outward raise document comes, including offering filings from New investor relations and periodic disclosures from Existing investor relations, after outside counsel has prepared them (steward survey Finance & Investor Relations 14). *Proposed:* Open: which other material must come (entry, open question 2) | *Proposed:* Open: depends on the material (entry, open question 7) | always |
 | The published obligations that apply | The published version of the obligations register, for the subject and place of the material | Compliance (`mgmt:capability/obligations-register-publication`) | no | always |
-| Where the audience is | Which US states, and Canadian provinces, are involved | Open: not listed anywhere | no | when an obligation depends on the place |
+| *Proposed.* Where the audience is | Which US states, and Canadian provinces, are involved | Open: not listed anywhere | no | when an obligation depends on the place |
 | The approval of the result | That the accountable role holder has approved the result of the check | Compliance officer | no | always, before a result is given out |
 
 ## Outputs
@@ -51,7 +52,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 
 1. Material is shown as cleared against obligations only when it was checked against the published version of the obligations register and found to meet it ("Material that meets the published obligations passes Compliance's half of the gate"; "The check uses the obligations as published").
 2. Material that does not meet a published obligation is returned for change or stopped, and the one who brought it is told which obligation the result rests on ("Material that does not meet an obligation is not cleared").
-3. No result is given out until the accountable role holder has approved it; a prepared result clears nothing ("A result is not given out until a role holder has approved it"; rests on the capability's candidate mode).
+3. No result is given out until the accountable role holder has approved it; a prepared result clears nothing ("A result is not given out until a role holder has approved it").
 4. The outcome is an input to the one decision the disclosure gate gives in Disclosure policy (Governance), which tells the one who brought the material: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2; steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16).
 5. The check changes nothing in the material and releases nothing: the material stays with the subdomain that prepared it, which releases it. No scenario; it mirrors guarantee 6 of the disclosure policy contract.
 6. The outcome names an obligation and gives no advice on how to meet it: explanation and help sit in Business Support (obligations policy, point 4). No scenario.
@@ -64,20 +65,20 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The material does not meet a published obligation | `mgmt.declined.material-not-cleared-against-obligations` (*new*) | The material is returned for change or stopped, with the obligation (guarantee 2), and does not pass the gate | Changes the material and brings it again, or does not release it. Open: when stopped material may be brought again |
+| The material does not meet a published obligation | `mgmt.declined.material-not-cleared-against-obligations` (*new*) | The material is returned for change or stopped, with the obligation (guarantee 2), and does not pass the gate | Changes the material and brings it again, or does not release it. *Proposed:* Open: when stopped material may be brought again |
 | The outcome is asked for, or relied on, and the role holder has not approved the result | `mgmt.not-ready.compliance-check-result-not-approved` (*new*) | Nothing is shown as cleared (guarantee 3) | Takes the prepared result to approval |
 | A result is asked for and no check is recorded for the material | `mgmt.not-found.compliance-check-not-found` (*new*) | Nothing is shown as cleared | Brings the material to the gate |
-| No obligation is published for the subject and place of the material | `mgmt.undecided.compliance-check-without-published-obligations` (*new*) | Nothing is cleared, and the absence is not a statement that no obligation exists (see `mgmt.not-found.obligation-not-in-register`) | Stops and raises the open question (entry, open question 3) |
-| An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
-| It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| The material was changed after it was cleared against obligations | `mgmt.undecided.material-changed-after-compliance-clearance` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
-| Material is found to have left the company without passing the gate | `mgmt.undecided.material-left-without-passing-gate` | Open | Stops and raises the open question |
+| *Proposed.* No obligation is published for the subject and place of the material | `mgmt.undecided.compliance-check-without-published-obligations` (*new*) | Nothing is cleared, and the absence is not a statement that no obligation exists (see `mgmt.not-found.obligation-not-in-register`) | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
+| *Proposed.* It cannot be told whether this kind of material must pass the gate | `mgmt.undecided.disclosure-gate-scope` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The material was changed after it was cleared against obligations | `mgmt.undecided.material-changed-after-compliance-clearance` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Material is found to have left the company without passing the gate | `mgmt.undecided.material-left-without-passing-gate` | Open | Stops and raises the open question |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: precondition 1, guarantees 2 and 4, and the `declined` error (points 2 and 3).
 - `mgmt:catalog/policy/obligations-published-once-for-every-domain`: precondition 2 and guarantee 1 (points 1 and 2); guarantee 6 (point 4).
-- Guarantee 3 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 3 rests on the accepted entry, Exceptions, not on a catalog rule.
 - No external constraint is enforced: no law on what may or must be said to an outside audience is in the RAG.
 
 ## Related capabilities
@@ -102,8 +103,8 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 
 ## Open questions
 
-1. No context-map row carries material to Compliance for the check, or the outcome back, for any subdomain, and none links Governance and Compliance for the shared gate (entry, open question 8). The same gap is recorded on Governance's side (disclosure policy contract, open question 1).
+1. Only New and Existing investor relations have a context-map row carrying material to the check and the result back (Finance & Investor Relations 14); no row does for any other subdomain, and none links Governance and Compliance for the shared gate (entry, open question 8). The same gap is recorded on Governance's side (disclosure policy contract, open question 1).
 2. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy gives one decision with Compliance's check as an input and tells the submitter (guarantee 4); `mgmt.undecided.disclosure-gate-two-halves` is no longer raised here. The capability entry's open question 1 is closed with it.
 3. Precondition 2 cannot be met today for a capital raise: nothing on securities and offering rules is published in the register (entry, open question 3).
-4. Guarantees 5 and 6 have no scenario; guarantee 3 rests on a candidate mode.
+4. Guarantees 5 and 6 have no scenario.
 5. The Management glossary's "Disclosure gate" and "Cleared for release" are marked to be confirmed by this domain and by Strategy & Governance. As used here they are consistent with the glossary; "cleared against obligations" (this half only) is narrower than "cleared for release" (both halves) and is a new term in this run's notes.

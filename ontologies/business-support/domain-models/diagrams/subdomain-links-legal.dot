@@ -57,7 +57,7 @@ digraph G {
   m9 [label="count of deal requests per\nteam per period; never deal\nterms, customer names, values\nor the request's wording", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_contract_support -> m9 [color="#2b4c78", penwidth=1.8, dir=none];
   m9 -> x_service_usage_demand_reporting__contract_support [color="#2b4c78", penwidth=1.8, dir=forward];
-  m10 [label="legal requirements", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m10 [label="explanation of privacy law on\nrequest", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_regulatory_compliance_advisory -> m10 [color="#2b4c78", penwidth=1.8, dir=none];
   m10 -> x_privacy_data_protection__regulatory_compliance_advisory [color="#2b4c78", penwidth=1.8, dir=forward];
   m11 [label="Legal hold requests, and\nrequests to lift a hold (by\nthe requester that placed it)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

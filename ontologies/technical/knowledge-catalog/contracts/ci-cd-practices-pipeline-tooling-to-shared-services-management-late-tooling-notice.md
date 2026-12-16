@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-late-tooling-notice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -50,7 +51,7 @@ Source capability: `tech:capability/mandatory-change-tooling` (operation `issue-
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Notice that the tooling cannot be ready by the fixed date | An output fact: which tooling is late, for which declared change, and by how much | no | As soon as a Pipeline tooling engineer has approved the notice (capability contract, guarantee 9; open register, tech-078) |
+| Notice that the tooling cannot be ready by the fixed date | An output fact: which tooling is late, for which declared change, and by how much | no | *Proposed:* As soon as a Pipeline tooling engineer has approved the notice (capability contract, guarantee 9; open register, tech-078) |
 
 ## Required
 
@@ -73,9 +74,9 @@ This is a **service** between two teams, not an approval gate in either directio
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Mandatory cross-team change | Technical (draft) | The meaning is the Management Team's to define |
-| Fixed date (of a mandatory change) | Technical (draft) | |
-| What gives way | none | The three outcomes of C-16; not yet in a glossary |
+| Mandatory cross-team change | Management (draft); Technical (draft) | The meaning is the Management Team's to define |
+| Fixed date (of a mandatory change) | Management (draft); Technical (draft) | |
+| *Proposed.* What gives way | none | The three outcomes of C-16; not yet in a glossary |
 
 ## Error behaviour
 
@@ -93,5 +94,5 @@ This is a **service** between two teams, not an approval gate in either directio
 
 ## Open questions
 
-1. Needs agreement from `mgmt-shared-operations` on the Management side as written here: the mirror entry in the Management capability contract and tool design (`record-what-gives-way` names this contract) is that agent's.
+1. *Closed*: the Management tool design (`mandatory-cross-team-change-coordination`, `record-what-gives-way`) names this contract and the Management context map carries the mirror row.
 2. "What gives way" is not a glossary term yet.

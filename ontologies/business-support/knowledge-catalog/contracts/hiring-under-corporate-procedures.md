@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/hiring-under-corporate-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/hiring-under-corporate-procedures
@@ -39,7 +40,7 @@ Promises the Business Support Team that the person it selected for itself, and n
 | --- | --- | --- | --- | --- |
 | The team's selection | The selected person's identity, as the team's consensus decision | Membership & hiring (Member selection); the decision is made in Consensus decisions & escalation. Held in Membership & hiring, the team's own records | yes | always |
 | The vacancy and its published role | A vacancy opened within corporate hiring procedures, for a published role | Membership & hiring (Vacancy definition); the role is published in Talent acquisition, Management Team | no | always |
-| The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition, Management Team | no | always; Open while none is published |
+| The hiring procedures | The corporate procedures a team hires within; *Proposed:* content Open | Talent acquisition, Management Team | no | always; *Proposed:* Open while none is published |
 | The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary); never the findings of a check | Talent acquisition, Management Team (New-hire intake: `approve-hire`, `decline-hire`), on the row "Talent acquisition \| The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, to Membership & hiring" (open register 2 confirm-apply, Q-104) | yes; held in Talent acquisition | after the hand-over |
 | The selected person's withdrawal | Only that the selected person withdrew; no reason and no other personal data | Talent acquisition, Management Team (New-hire intake: `record-withdrawal`, confirmed by The Board, C-06 A), on the same row | yes | when the person withdraws after the hand-over |
 | The employee, handed back to the team | That the person is employed by Durion | Talent acquisition, Management Team (New-hire intake) | yes; held in Human Resources | when intake is complete |
@@ -48,7 +49,7 @@ Promises the Business Support Team that the person it selected for itself, and n
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The selected hire, handed over for employment | The selected person's identity and the published role the person was selected for. Open: what else is handed over | Talent acquisition, Management Team (New-hire intake); held in Membership & hiring until hand-over, then in Human Resources | yes |
+| The selected hire, handed over for employment | The selected person's identity and the published role the person was selected for. *Proposed:* Open: what else is handed over | Talent acquisition, Management Team (New-hire intake); held in Membership & hiring until hand-over, then in Human Resources | yes |
 | The new member, placed in the team | That the person is employed by Durion and placed in the Business Support Team | Membership & hiring (New member onboarding) | yes; held in Membership & hiring |
 | The hire ended without a new member | That the hire was declined on a published condition, or that the person withdrew | The team (Membership & hiring) | yes; held in Membership & hiring |
 
@@ -74,9 +75,9 @@ Promises the Business Support Team that the person it selected for itself, and n
 | A hand-over is asked for and the team has not selected a candidate by consensus | `bss.not-ready.own-member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Where a selection the team cannot reach by consensus then goes is in the Consensus decision-making contract, guarantee 8 (decision of 5 December 2026: Business Support's consensus facilitation first, then escalation to the Management Team). Settled; no longer open: an outcome reached that way cannot be handed over as the team's selection. The Management Team's decision on a hiring decision is input (K-03), and nobody is handed over for employment on it alone: the team must first reach consensus on a candidate itself (guarantee 2; The Board, E-2, 10 December 2026). If the team still cannot reach consensus, nobody is handed over until it agrees, and the team may withdraw the need (K-04) |
 | No vacancy has been opened within corporate hiring procedures | `bss.not-ready.own-vacancy-not-opened` | Nobody is handed over | Define the vacancy (`bss:capability/vacancy-definition`) and have it opened within the hiring procedures |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the Management Team's role and pay frameworks contract |
-| No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
-| After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | The team decides what to do with its vacancy; Open |
-| After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | The person is not placed in the team; the team is told only that the person withdrew | What the team does next (reopen selection or close the vacancy) sits in Membership & hiring and is Open (open question 5) |
+| *Proposed.* No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
+| After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | *Proposed:* The team decides what to do with its vacancy; Open |
+| After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | The person is not placed in the team; the team is told only that the person withdrew | *Proposed:* What the team does next (reopen selection or close the vacancy) sits in Membership & hiring and is Open (open question 5) |
 
 `bss.undecided.own-hire-handover-message` is no longer used here: the approval, a decline and a withdrawal come back on their own row, each with an emitting operation (open register 2 confirm-apply, Q-104; The Board, C-06 A, 10 December 2026).
 

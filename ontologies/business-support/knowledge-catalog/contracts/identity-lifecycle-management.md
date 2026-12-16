@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/identity-lifecycle-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/identity-lifecycle-management
@@ -20,6 +21,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
 ---
 
 # Identity lifecycle management: capability contract
@@ -36,7 +40,7 @@ Accounts are created in the Management Team's Workplace technology & support, an
 | That the person has left, and that their access is revoked | That a person who held an identity has left Durion and that access revocation has removed their access. Revocation for a leaver is triggered by Joiner and leaver setup (Data Management & Security 8), which sends the one signal (Conflict 1) on the Workplace technology & support row that carries its leaver, move and hire-not-going-ahead signal (Business Support context map) | Identity & access management (Access revocation), triggered from Workplace technology & support (Management Team) | yes | when an identity is retired |
 | That triage confirms a security incident involving an AI agent | That the agent, already stopped by its owning team's halt control, is involved in a confirmed incident | Security operations & incident response (Security incident response, same domain) | no | when an agent's identity is suspended |
 | The Security incident responder's agreement to restore | That the owning team may restore the agent | Security incident responder (`bss:role/security-incident-responder`) | no | when a suspension ends |
-| Identity requirements for access to restricted records | What an identity must meet before it is given access to restricted records. Open: not written | Records management & retention (Records manager, contributing role in the graph) | no | Open |
+| *Proposed.* Identity requirements for access to restricted records | What an identity must meet before it is given access to restricted records. Open: not written | Records management & retention (Records manager, contributing role in the graph) | no | Open |
 
 ## Outputs
 
@@ -44,7 +48,7 @@ Accounts are created in the Management Team's Workplace technology & support, an
 | --- | --- | --- | --- |
 | The identity created | That the person has an identity to which access can be granted | Identity & access management (Access provisioning); held in Identity & access management | yes |
 | The identity retired | That the identity of the person who left is retired and is granted no access | Held in Identity & access management. Open: who is told (entry, open question 8) | yes |
-| The record of the retired identity | What is kept of a retired identity. Open: what, and for how long (entry, open question 4) | Held in Identity & access management; the retention schedule reaches it | yes |
+| *Proposed.* The record of the retired identity | What is kept of a retired identity. Open: what, and for how long (entry, open question 4) | Held in Identity & access management; the retention schedule reaches it | yes |
 | The agent's identity suspended | That the AI agent's identity acts nowhere until the owning team restores it with the Security incident responder's agreement | The owning team; Security incident response; held in Identity & access management | no |
 
 ## Preconditions
@@ -61,9 +65,9 @@ Accounts are created in the Management Team's Workplace technology & support, an
 2. Creating an identity grants no access ("Creating an identity grants no access").
 3. The identity of a person who has left is retired ("The identity of a person who has left is retired").
 4. No access is granted to a retired identity (same scenario).
-5. Creation and retirement follow the rule and wait for no role's approval ("Creation and retirement by rule wait for no approval"; graph mode, candidate).
+5. *Proposed.* Creation and retirement follow the rule and wait for no role's approval ("Creation and retirement by rule wait for no approval"; graph mode, candidate).
 6. No account is created or closed here ("No account is created or closed by identity lifecycle management").
-7. Whether a person has an identity, and whether it is retired, can be read afterwards in Identity & access management (Outputs; *Proposed* shape, no scenario covers it).
+7. *Proposed.* Whether a person has an identity, and whether it is retired, can be read afterwards in Identity & access management (Outputs; *Proposed* shape, no scenario covers it).
 8. The identity exists at or before the new-hire account stage, and the accounts Workplace technology & support creates are linked to it ("The identity comes before the accounts linked to it"; Data Management & Security 2).
 9. Persons, AI agents and services have identities under the same rules ("Persons, AI agents and services have identities under one specification").
 10. An identity that still holds access is not retired ("An identity that still holds access is not retired"; Data Management & Security 8).
@@ -78,8 +82,8 @@ Accounts are created in the Management Team's Workplace technology & support, an
 | Retirement is asked for while the identity still holds access | `bss.not-ready.identity-still-holds-access` (new) | The identity is not retired | Waits for access revocation, then asks again |
 | Suspension is asked for before triage confirms an incident | `bss.not-ready.incident-not-confirmed` (new) | The agent's identity is not suspended; the owning team's halt stays in force | Waits for triage |
 | Restoration is asked for without the Security incident responder's agreement | `bss.not-ready.restoration-not-agreed` (new) | The suspension stays in force | Asks the Security incident responder |
-| Identity & access management holds no identity for the person named | `bss.not-found.no-identity-held-for-person` | Nothing is retired | Checks the person named; if no identity is held, nothing is to be done |
-| What is kept of a retired identity, and for how long, is asked for | `bss.undecided.retired-identity-record` | Nothing is disposed of on an assumed period | Stops and raises the open question with Records management & retention (entry, open question 4) |
+| *Proposed.* Identity & access management holds no identity for the person named | `bss.not-found.no-identity-held-for-person` | Nothing is retired | Checks the person named; if no identity is held, nothing is to be done |
+| *Proposed.* What is kept of a retired identity, and for how long, is asked for | `bss.undecided.retired-identity-record` | Nothing is disposed of on an assumed period | Stops and raises the open question with Records management & retention (entry, open question 4) |
 
 `bss.not-ready.identity-not-created` (existing) is raised by access provisioning when it finds no identity; this capability is what clears it.
 
@@ -115,7 +119,7 @@ Not reported, because the sources do not show it: an edge from New-hire intake (
 
 ## Open questions
 
-1. Decided (Data Management & Security 2): an identity is something other than an account. Still open: the agreement of `mgmt-shared-operations`, and the context-map row's wording, which has the accounts arrive with the joiner signal.
+1. Decided (Data Management & Security 2): an identity is something other than an account. Settled by Conflict 1 (The Board, 9 December 2026): the identity-before-accounts order is kept, and the context-map row is reworded.
 2. Decided (Data Management & Security 8) that Joiner and leaver setup triggers revocation for a leaver and that retirement requires it; Human Resources publishes the fact to joiner-and-leaver-setup, which sends the one signal (Conflict 1), and the Workplace technology & support row in the Business Support context map now carries the leaver signal. `bss.undecided.leaver-signal-not-defined` is no longer raised (confirmed 10 December 2026 under The Board's point 16). Still open: which facts the leaver signal carries (no cross-domain contract; Management side).
 3. Decided (Data Management & Security 8): retirement waits for access revocation (guarantee 10).
 4. What is kept of a retired identity and for how long (entry, open question 4).

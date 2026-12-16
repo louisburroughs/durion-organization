@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -71,8 +72,8 @@ The request is an **agreed message**, and the decision back is the answer on the
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The team has no operating budget to measure the request against | `pt.not-ready.operating-budget-missing` | Nothing: nothing is sent |
-| A running team's request is to be sent and the cost of the need is not stated | `pt.not-ready.unplanned-need-cost-not-stated` | Nothing: nothing is sent |
+| *Proposed.* The team has no operating budget to measure the request against | `pt.not-ready.operating-budget-missing` | Nothing: nothing is sent |
+| *Proposed.* A running team's request is to be sent and the cost of the need is not stated | `pt.not-ready.unplanned-need-cost-not-stated` | Nothing: nothing is sent |
 
 ## Links
 

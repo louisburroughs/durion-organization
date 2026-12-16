@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/technical-standards-to-product-engineering-technical-standards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,10 +21,10 @@ Promises each Product Team help to meet the approved standards, and proposals sh
 
 ## Context-map link realized
 
-- Technical Team context map, Product Teams: "Technical standards | technical standards | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
-- Product Team context map, Technical Team: "Product engineering | technical standards | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Technical Team context map, Product Teams: "Technical standards | technical standards; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "Product engineering | technical standards; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps agree on the wording and the direction. What the row carries is read differently (Open questions 1): the graph has the Technical Team "publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice" (`tech:capability/standards-publication-and-guidance`); the Product Team reads the row as "technical standards proposed", offered as advice (`pt:catalog/contract/architecture-and-framework-selection`, Inputs). The approved standard reaches the team on a separate row, from Standards ("approved standards"; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`).
+The two maps agree on the wording and the direction. The row carries guidance to meet approved standards and proposals shown as advice (Architecture & Standards 5; tech3-047). The approved standard reaches the team on a separate row, from Standards ("approved standards"; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`).
 
 ## Owner
 
@@ -46,7 +47,7 @@ Nothing for guidance or advice: the team does not need to ask to receive them. A
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| A request for a standard, a revision or a retirement | That the Product Team asks for one, and why, into the one intake in Technical standards (`tech:operation/standards-proposal-drafting/record-standard-request`). Sent by `pt:operation/architecture-and-framework-selection/request-standard-change` (a command; not `request-standards-exception`, which goes to the Management Team's exception handling); nothing is approved first, and no event is sent or consumed (fourth open register, pt4-070). A request channel, never an approval gate | no | When the team asks (third open register, tech3-032: this row is widened to two-way to carry it; the cartographer draws the wording on both maps) |
+| A request for a standard, a revision or a retirement | That the Product Team asks for one, and why, into the one intake in Technical standards (`tech:operation/standards-proposal-drafting/record-standard-request`). Sent by `pt:operation/architecture-and-framework-selection/request-standard-change` (a command; not `request-standards-exception`, which goes to the Management Team's exception handling); nothing is approved first, and no event is sent or consumed (fourth open register, pt4-070). A request channel, never an approval gate | no | When the team asks (third open register, tech3-032: this row is widened to two-way to carry it) |
 
 ## Permitted interactions
 
@@ -63,8 +64,8 @@ Kind of interface: help with a published constraint, open to every Product Team 
 | --- | --- | --- |
 | Approved standard | Management and Product Team glossaries | Used as defined there |
 | Proposed standard | Technical Team glossary | Used as defined there |
-| Advice (as opposed to approval) | Business Support glossary | Defined for Business Support's advice; used here in the same sense. Whether the Technical Team's advice should have its own entry is reported in the run notes |
-| Standards guidance | Not in a glossary | Proposed term, reported in the run notes |
+| *Proposed.* Advice (as opposed to approval) | Business Support glossary | Defined for Business Support's advice; used here in the same sense. Whether the Technical Team's advice should have its own entry is reported in the run notes |
+| *Proposed.* Standards guidance | Not in a glossary | Proposed term, reported in the run notes |
 
 ## Error behaviour
 
@@ -73,8 +74,8 @@ Kind of interface: help with a published constraint, open to every Product Team 
 | Guidance is asked for a standard Standards has not approved | `mgmt.not-ready.standard-not-approved` | Treats what it has as advice until Standards approves it |
 | A proposal is presented as binding | `tech.declined.standard-proposal-binds-no-team` | Treats it as advice |
 | Guidance is taken as adding a requirement or as approving a choice | `tech.declined.standard-guidance-adds-no-requirement` | Decides within the approved standard; asks Standards for an exception if needed |
-| Guidance is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Checks which standard is meant, or works from the approved standard |
-| A team's question is to be sent and no row carries it | `tech.undecided.standards-question-route-not-defined` | Either side stops and raises the open question |
+| *Proposed.* Guidance is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Checks which standard is meant, or works from the approved standard |
+| *Proposed.* A team's question is to be sent and no row carries it | `tech.undecided.standards-question-route-not-defined` | Either side stops and raises the open question |
 
 ## Links
 
@@ -85,7 +86,7 @@ Kind of interface: help with a published constraint, open to every Product Team 
 
 ## Open questions
 
-1. **What the row carries.** Approved standards with help to meet them (graph description), or proposed standards offered as advice (Product Team contract), or both. Needs agreement from `pt-product-development`.
+1. **What the row carries.** Settled (Architecture & Standards 5; tech3-047): both guidance to meet an approved standard and proposals marked as advice; the approved text comes from Standards on its own row.
 2. **The boundary with Standards' row.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text on its own row; this row carries guidance naming the testable checks, and advice. `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`, open question 3, is for `mgmt-shared-operations` to close.
 3. **Questions from teams.** The row is one-way; the graph's mode reason has AI answering teams' questions. No row carries a question into Technical standards.
 4. **New versions.** How long a team has to move to a new version (`mgmt.undecided.standard-version-and-transition-rules`).

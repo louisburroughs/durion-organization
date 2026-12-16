@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/reference-architectures-patterns-to-product-engineering-reference-architectures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -26,6 +27,9 @@ sources:
   - tech:catalog/specification/reference-architecture-publication
   - tech:catalog/contract/reference-architecture-publication
   - pt:catalog/contract/architecture-and-framework-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11, 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-074)
 ---
 
 # Reference architectures: cross-domain contract
@@ -34,20 +38,21 @@ Reference architectures & patterns publishes proven reference architectures, eac
 
 ## Context-map link realized
 
-- Technical context map, Other Durion teams, Product Teams: "Reference architectures & patterns | reference architectures | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
-- Product Team context map, Other Durion teams, Technical Team: "Product engineering | reference architectures | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Technical context map, Other Durion teams, Product Teams: "Reference architectures & patterns | reference architectures; notice to adopting teams that one is withdrawn | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Other Durion teams, Technical Team: "Product engineering | reference architectures, and notice when one is withdrawn | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps word what crosses the same way, and both show it one way, into the Product Team.
+The two maps word what crosses slightly differently but mean the same, and both show it one way, into the Product Team.
 
 ## Owner
 
-Reference architectures & patterns subdomain, Architecture & Standards domain, Technical Team. It owns the meaning of a published reference architecture. Product engineering is its customer and chooses its own product's architectures and frameworks within the approved standards (`pt:catalog/contract/architecture-and-framework-selection`). A subdomain says where the responsibility lives; the accountable role is a separate question. The coupling pattern for Architecture & Standards to Product Teams is not recorded in the Technical context map (open question 2).
+Reference architectures & patterns subdomain, Architecture & Standards domain, Technical Team. It owns the meaning of a published reference architecture. Product engineering is its customer and chooses its own product's architectures and frameworks within the approved standards (`pt:catalog/contract/architecture-and-framework-selection`). A subdomain says where the responsibility lives; the accountable role is a separate question. The coupling pattern for Architecture & Standards to Product Teams is an open host service (Technical context map, Domain coupling; fourth open register, tech4-074).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | A published reference architecture | An architecture the Reference architect has vouched for as proven, with its observability pattern | no | Once published (capability contract, preconditions 2 to 4 and guarantee 1) |
+| That a reference architecture is withdrawn | Which architecture is no longer published, and why | no | When a retired architecture is withdrawn (capability contract, guarantee 6; Architecture & Standards 12) |
 
 A drafted, declined or unvouched architecture is not exposed (capability contract, guarantee 2).
 
@@ -55,7 +60,7 @@ A drafted, declined or unvouched architecture is not exposed (capability contrac
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing from Product engineering to publish | A team takes up an architecture by its own choice | no | Open: whether a team reports that it adopted one, and on which row (open question 3) |
+| *Proposed.* Nothing from Product engineering to publish | A team takes up an architecture by its own choice | no | Open: whether a team reports that it adopted one, and on which row (open question 2) |
 
 ## Permitted interactions
 
@@ -70,16 +75,16 @@ This is a **service** from the Technical Team to the Product Teams (published on
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Reference architecture | none | No glossary defines it; proposed in this run's notes for the Technical glossary |
-| Observability pattern | tech | Proposed term; what a pattern contains is not defined |
-| Adoption | tech | The team's own choice; whether adopting a reference architecture is recorded is undecided |
+| *Proposed.* Reference architecture | tech | Proposed term; what it contains is not defined |
+| *Proposed.* Observability pattern | tech | Proposed term; what a pattern contains is not defined |
+| *Proposed.* Adoption | tech | The team's own choice; whether adopting a reference architecture is recorded is undecided |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Published architectures are asked for and none has been published | `tech.not-found.no-reference-architecture-published` | Carries on with its own architecture choice |
-| A drafted architecture is read as published | `tech.not-ready.reference-architecture-not-vouched` | Waits for publication |
+| *Proposed.* Published architectures are asked for and none has been published | `tech.not-found.no-reference-architecture-published` | Carries on with its own architecture choice |
+| *Proposed.* A drafted architecture is read as published | `tech.not-ready.reference-architecture-not-vouched` | Waits for publication |
 | An architecture is treated as binding, or an exception is sought for departing from it | `tech.declined.reference-architecture-is-not-a-requirement` | Looks to approved standards for requirements; departing needs no exception |
 | The Technical Team is asked to choose, build or run the product's architecture | `tech.declined.product-architecture-is-chosen-by-the-product-team` | Chooses in Architecture and framework selection |
 
@@ -93,6 +98,5 @@ This is a **service** from the Technical Team to the Product Teams (published on
 ## Open questions
 
 1. What a published architecture contains (capability entry, open question 4).
-2. The Technical context map's domain coupling table records no pattern for Architecture & Standards to Product Teams.
-3. Whether a team's adoption of a reference architecture comes back, and on which row; the row runs one way, and whether the one register holds reference architectures is undecided (`tech.undecided.what-counts-as-a-recommendation`). Needs agreement from `pt-product-development`.
-4. Withdrawal of a superseded architecture and notice to adopting teams (capability entry, open question 3): no Exposed row covers it until it is decided.
+2. Whether a team's adoption of a reference architecture comes back, and on which row; the row runs one way, and whether the one register holds reference architectures is undecided (`tech.undecided.what-counts-as-a-recommendation`). Needs agreement from `pt-product-development`.
+3. Decided (Architecture & Standards 12; tech-049): a retired architecture is withdrawn and its adopting teams are told; telling them requires nothing of them.

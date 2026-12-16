@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/budget-and-limit-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/budget-and-limit-guidance
@@ -29,7 +30,7 @@ sources:
 
 # Budget and limit guidance: capability contract
 
-Promises a team that asks for it guidance on how what it plans to buy fits within its budget and within the outside-buying limits the Management Team sets, handed back as advice. It never promises, and never returns, an approval, a refusal, an order, a payment or a change to a limit. Written for `pt:journey/operating-budget-setting`, stage 3; the capability's other journeys were not examined (capability entry, "Used by").
+Promises a team that asks for it guidance on how what it plans to buy fits within its budget and within the outside-buying limits the Management Team sets, handed back as advice. It never promises, and never returns, an approval, a refusal, an order, a payment or a change to a limit. Written for `pt:journey/operating-budget-setting`, stage 4; the capability's other journeys were not examined (capability entry, "Used by").
 
 ## Inputs
 
@@ -49,7 +50,7 @@ Promises a team that asks for it guidance on how what it plans to buy fits withi
 | Pointer to alternatives | When the buying does not fit the budget: that funding, phasing or cost alternatives are available from Financial Advisory. The alternatives themselves come from Funding and phasing options (`bss:capability/funding-and-phasing-options`) | Purchasing & outside services (Product Team) | no |
 | Above a limit, with the route | When the planned buying is above a published outside-buying limit: that it is above that limit, and that a purchase above the limit is decided as one recorded exception by the Management Team's Above-limit purchase decision (`mgmt:capability/above-limit-purchase-decision`), where the CEO decides and the Corporate secretary records the exception and returns it to the team (D-07; R-31) | Purchasing & outside services (Product Team) | no |
 | Guidance not given, values missing | That the guidance on the limits, the budget or both was not given because the values are missing; the journey goes on (decisions-steward-survey.md, Procurement Advisory 2) | Purchasing & outside services (Product Team) | no |
-| Record of the guidance | Open (entry, open question 11), except that a "not given, values missing" result is recorded (Procurement Advisory 2) | Open | Open |
+| *Proposed.* Record of the guidance | Open (entry, open question 10), except that a "not given, values missing" result is recorded (Procurement Advisory 2) | Open | Open |
 
 ## Preconditions
 
@@ -79,10 +80,10 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not stated what it plans to buy (precondition 2) | `bss.not-ready.planned-buying-not-stated` | No guidance is given; nothing is decided for the team | States the planned buying, then asks again |
-| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 9 |
-| The review afterwards finds guidance already given to be wrong | `bss.undecided.guidance-found-wrong-at-review` | Open; the team's decision stays its own | Open: Open question 4 |
-| Guidance is looked for and none has been given | `bss.not-found.no-budget-and-limit-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
+| *Proposed.* The team has not stated what it plans to buy (precondition 2) | `bss.not-ready.planned-buying-not-stated` | No guidance is given; nothing is decided for the team | States the planned buying, then asks again |
+| *Proposed.* The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 8 |
+| *Proposed.* The review afterwards finds guidance already given to be wrong | `bss.undecided.guidance-found-wrong-at-review` | Open; the team's decision stays its own | Open: Open question 4 |
+| *Proposed.* Guidance is looked for and none has been given | `bss.not-found.no-budget-and-limit-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
 
 A budget the team has not shared is not an error either: `bss.undecided.team-budget-handover-to-sourcing` is retired (bss3-034); the team shares the budget line and amount with its request, or the budget part is "not given, values missing". Limits with no values and a missing budget are no longer errors: they give the output "not given, values missing" (guarantees 6 and 7). Which budget to guide within while the budget is being set is no longer an error either: it is the team's draft (guarantee 8; Finance 5). Planned buying above a published limit is no longer an error: the route is recorded (D-07, R-31) and the guidance points to it (guarantee 10), so `bss.undecided.purchase-above-outside-buying-limit` is no longer cited here (fourth open register bss4-020).
 
@@ -98,16 +99,17 @@ Edges within `pt:journey/operating-budget-setting`, and the two rows marked for 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Budget advice from Business Support"; neither is named as the other's input |
-| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 3. Nothing of a team's budget passes from Expense advice automatically; the team shares the budget line and amount with its request (bss3-034), so not `requires` |
-| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/funding-and-phasing-options` | Same stage 3. Guarantee 5 points to it; not `triggers`, because asking for alternatives is the team's choice |
-| `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/operating-budget-planning` | As the graph has it: stage 3 before stage 4, "Drafting of the operating budget". Finance 5 puts the guidance on the draft, so the edge is to be reversed with the journey's stages (a Product Team graph change, not made here) |
-| `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
-| `bss:capability/team-usage-reporting` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 3; no output of it is named as a precondition |
+| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 4, "Budget advice from Business Support"; neither is named as the other's input |
+| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/expense-advice` | Same stage 4. Nothing of a team's budget passes from Expense advice automatically; the team shares the budget line and amount with its request (bss3-034), so not `requires` |
+| `bss:capability/budget-and-limit-guidance` | parallel_with | `bss:capability/funding-and-phasing-options` | Same stage 4. Guarantee 5 points to it; not `triggers`, because asking for alternatives is the team's choice |
+| `pt:capability/operating-budget-planning` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 3, drafting of the operating budget, before stage 4: the guidance is given on the draft (Finance 5) |
+| `pt:capability/commitment-and-capacity-matching` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 4; no output of it is named as a precondition |
+| `bss:capability/team-usage-reporting` | precedes | `bss:capability/budget-and-limit-guidance` | Stage 2 comes before stage 4; no output of it is named as a precondition |
 | `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/product-purchasing` | `bss:journey/purchase-advice`: guidance on limits (stage 6) before the team places its order (stage 7). Basis: decisions-steward-survey.md, Procurement Advisory 2 (guidance is its own stage after the comparison; if values are missing it is recorded as "not given, values missing" and the journey goes on), so not `requires` |
 | `bss:capability/budget-and-limit-guidance` | precedes | `pt:capability/consensus-decision-making` | `bss:journey/purchase-advice`: guidance on limits (stage 6) before the team decides (stage 7). Basis: decisions-steward-survey.md, Procurement Advisory 2; the decision stays the team's, so not `requires` |
+| `bss:capability/quote-comparison` | precedes | `bss:capability/budget-and-limit-guidance` | `bss:journey/purchase-advice`: the guidance is its own stage after the comparison (Procurement Advisory 2) |
 
-In `bss:journey/purchase-advice` the guidance is its own stage after the comparison of vendor quotes (Procurement Advisory 2): `bss:capability/quote-comparison` precedes this capability there. The graph still has the opposite edge; the change is listed for the graph.
+In `bss:journey/purchase-advice` the guidance is its own stage after the comparison of vendor quotes (Procurement Advisory 2): `bss:capability/quote-comparison` precedes this capability there.
 
 Stage 2 collects "purchasing costs", which is where the planned buying (precondition 2) would come from, but no capability at stage 2 produces them, so no `requires` edge is reported.
 
@@ -125,12 +127,12 @@ For the steward (the answer would change a stage or a specification outcome):
 
 1. Settled: the budget to guide within while the next is being set is the team's draft (guarantee 8; Finance 5). Where no budget exists, Procurement Advisory 2 settles it: "not given, values missing" and the journey goes on.
 2. Settled: what follows when planned buying is above an outside-buying limit. The team may send it to the Management Team's Above-limit purchase decision (D-07; the CEO decides, the Corporate secretary records and returns it, R-31); guarantee 10 and one scenario state it (fourth open register bss4-020; entry, open question 4). Stage 3 of `bss:journey/over-limit-purchase-advice` is settled (fifth open register): the `uses` edge to `mgmt:capability/team-spending-decisions` goes, `above-limit-purchase-decision` stays as the decision with `above-limit-contract-signature` beside it as the step that follows (bss5-049), and `mgmt:role/financial-controller` leaves the stage, the CEO deciding the exception and the Corporate secretary recording it and returning it to the team (The Board, R-05, bss5-072). The graph change is the steward's.
-3. Who gives the guidance in stage 3 and where it arrives: the stage names the Pricing and budget advisor and the Team finance steward; the capability's accountable role is the Sourcing advisor and the row lands in Purchasing & outside services (entry, open questions 2 and 3).
-4. Settled in part: the guidance reaches the team after a person has reviewed it (guarantee 9; open register bss-054). What follows when the review finds guidance wrong stays open (entry, open question 6).
+3. Where the guidance arrives in the team: the row lands in Purchasing & outside services, while the budget is drafted in Team budget & P&L (entry, open question 2). Who gives it is settled: stage 4 names the Sourcing advisor beside the Pricing and budget advisor (round 4b).
+4. Settled in part: the guidance reaches the team after a person has reviewed it (guarantee 9; open register bss-054). What follows when the review finds guidance wrong stays open (entry, open question 5).
 
 Parked:
 
-5. No context-map row carries the published limits from Service catalog & service levels to Sourcing & purchasing advice (entry, open question 5).
-6. Whether this capability also guides on pricing limits, and which teams may ask (entry, open questions 8 and 9).
-7. Whether a planned purchase can name an individual; if so, the input is personal data (entry, open question 10).
-8. The record of the guidance and the service level (entry, open question 11).
+5. No context-map row carries the published limits from Service catalog & service levels to Sourcing & purchasing advice (entry, open question 4).
+6. Whether this capability also guides on pricing limits, and which teams may ask (entry, open questions 7 and 8).
+7. Whether a planned purchase can name an individual; if so, the input is personal data (entry, open question 9).
+8. The record of the guidance and the service level (entry, open question 10).

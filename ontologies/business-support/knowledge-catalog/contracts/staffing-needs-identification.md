@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/staffing-needs-identification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/staffing-needs-identification
@@ -58,9 +59,9 @@ Promises the Business Support Team that a stated staffing need states the skills
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The demand view or the view of work against commitments is missing | `bss.not-ready.staffing-need-inputs-missing` | No staffing need is drafted | Obtain the missing view (Service usage & demand reporting; Project management), then start again |
+| *Proposed.* The demand view or the view of work against commitments is missing | `bss.not-ready.staffing-need-inputs-missing` | No staffing need is drafted | Obtain the missing view (Service usage & demand reporting; Project management), then start again |
 | A drafted staffing need is to be passed on to the budget check and the accountable role has not confirmed its wording | `bss.not-ready.staffing-need-not-approved` | The need is not passed on (guarantee 2) | Ask the Business Support membership coordinator to confirm or decline the draft's wording |
-| Whether a shortfall counts as a staffing need cannot be told, because no measure is defined | `bss.undecided.staffing-need-measure` | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Whether a shortfall counts as a staffing need cannot be told, because no measure is defined | `bss.undecided.staffing-need-measure` | Open | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 

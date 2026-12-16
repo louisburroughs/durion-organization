@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/support-service-design
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/support-service-design
@@ -41,19 +42,19 @@ Promises the Support specialist, the team and Support request handling that the 
 | Support effort needed | The support effort forecast demand points to | Customer support (`pt:catalog/contract/support-demand-planning`, guarantee 1) | no | at a review (journey stage 2) |
 | The support service design already agreed | The channels, hours, priorities, escalation procedures and tools in force | Customer support | no | at a review |
 | Help content | The guides and help content used as the self-service channel, published from one source to the support desk's help centre and as in-product help | Customer onboarding & education; Education content author (graph relation; same domain, shared model; steward survey, Shared Operations other 19, answered by Customer Experience) | no | when self-service is a channel |
-| Incident handling | How SRE handles incidents, for aligning escalation procedures | SRE; Incident coordinator (graph relation). Reported incidents have a row; alignment does not (open question 4) | no | Open |
+| *Proposed.* Incident handling | How SRE handles incidents, for aligning escalation procedures | SRE; Incident coordinator (graph relation). Reported incidents have a row; alignment does not (open question 4) | no | Open |
 | The agreed customer experience design | The experience support is to deliver | Customer success & accounts (`pt:journey/customer-experience-design`, stage 5; same domain) | no | when carrying a customer experience design into support |
 | What a release changes | What a launch or major release changes for customers | Support specialist (`pt:journey/release-education-readiness`, stage 1) | no | when preparing for a release |
-| The team's decision on the support service | Whether the team agreed the proposed design | Consensus decisions & escalation (journey stage 5). Open: no context-map row (open question 3) | no | to record an agreed design |
+| The team's decision on the support service | Whether the team agreed the proposed design | Consensus decisions & escalation (journey stage 5). *Proposed:* Open: no context-map row (open question 3) | no | to record an agreed design |
 | Promised service levels | The service levels promised to each customer, which the design is designed against | Sales & customer contracts (contract register), read on the context-map row Sales & customer contracts to Customer support, "Service levels promised to each customer, read from the contract register" (steward survey, Customer Experience 6; open register pt-092; kept with `pt-go-to-market`'s agreement, open register 2, pt2-023) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Proposed support service design | Channels, hours, priorities, escalation procedures and tools, proposed | The team's consensus decision (journey stage 5). Open: no row (open question 3) | no |
+| Proposed support service design | Channels, hours, priorities, escalation procedures and tools, proposed | The team's consensus decision (journey stage 5). *Proposed:* Open: no row (open question 3) | no |
 | Agreed support service design | The same, as the team agreed it, with the AI answering limits and what makes a case escalated, disputed or sensitive | Customer support: Support specialist, and Support request handling, which takes it as an input (steward survey, Customer Experience 6) | no |
-| Need for a support tool | A tool the agreed design names and the team does not have | Purchasing & outside services. Open: no context-map row from Customer support (open question 9) | no |
+| Need for a support tool | A tool the agreed design names and the team does not have | Purchasing & outside services. *Proposed:* Open: no context-map row from Customer support (open question 9) | no |
 
 ## Preconditions
 
@@ -79,13 +80,13 @@ It promises nothing about the content of the limits a team agrees, support hours
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A support service design is looked for and none is proposed or agreed | `pt.not-found.support-service-design-not-found` | Nothing is returned | Has a design proposed |
+| *Proposed.* A support service design is looked for and none is proposed or agreed | `pt.not-found.support-service-design-not-found` | Nothing is returned | Has a design proposed |
 | A proposed design is to take effect and the team has not agreed it | `pt.not-ready.support-service-design-not-agreed` | It does not take effect; the agreed design stands (guarantee 3) | Takes the proposal to the team's consensus decision |
-| A design is to be recorded as agreed and the team's decision is not found | `pt.not-found.team-decision-not-recorded` | Nothing is recorded as agreed | Checks with Consensus decision-making whether the team has decided |
+| *Proposed.* A design is to be recorded as agreed and the team's decision is not found | `pt.not-found.team-decision-not-recorded` | Nothing is recorded as agreed | Checks with Consensus decision-making whether the team has decided |
 | A tool is to be bought from Customer support | `pt.not-permitted.support-tool-bought-outside-purchasing` | Nothing is bought (guarantee 4) | Takes the need to Purchasing & outside services |
-| A proposed design is to pass to Consensus decisions & escalation, or the decision to come back | `pt.undecided.support-design-to-team-decision-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 3) |
-| Escalation procedures are to be aligned with SRE's incident handling beyond reported incidents | `pt.undecided.support-escalation-alignment-with-sre-not-agreed` | Nothing crosses on an unrecorded link; reported incidents still pass by their contract | Stops and raises the open question (open question 4) |
-| It must be known what a design contains, or how often it is reviewed | `pt.undecided.support-service-design-content-undefined` | Nothing is required of a design on an assumption | Stops and raises the open question (open question 7) |
+| *Proposed.* A proposed design is to pass to Consensus decisions & escalation, or the decision to come back | `pt.undecided.support-design-to-team-decision-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 3) |
+| *Proposed.* Escalation procedures are to be aligned with SRE's incident handling beyond reported incidents | `pt.undecided.support-escalation-alignment-with-sre-not-agreed` | Nothing crosses on an unrecorded link; reported incidents still pass by their contract | Stops and raises the open question (open question 4) |
+| *Proposed.* It must be known what a design contains, or how often it is reviewed | `pt.undecided.support-service-design-content-undefined` | Nothing is required of a design on an assumption | Stops and raises the open question (open question 7) |
 | Results or a forecast are given as the team's decision on support | `pt.declined.support-measures-are-not-a-decision` | Nothing is decided | Takes the change to the team's consensus decision |
 
 ## Rules enforced

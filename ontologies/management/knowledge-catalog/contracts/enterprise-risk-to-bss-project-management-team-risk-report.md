@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -44,7 +45,7 @@ Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 ## Owner
 
-Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the receiving end that sets what a team report holds and when it is due (P-32), and for the risk insight it sends back. The report itself, and the team's consensus on it, are the Business Support Team's (`bss:capability/team-risk-reporting`, Project management; owned by `bss-team-management`). A subdomain says where the responsibility lives; the accountable role is a separate question.
+Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the receiving end that sets what a team report holds and when it is due (P-32), and for the risk insight it sends back. The report itself, and its approval by the Business Support work coordinator (`bss:role/bss-work-coordinator`), are the Business Support Team's (`bss:capability/team-risk-reporting`, Project management; owned by `bss-team-management`). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
 ## Exposed
 
@@ -52,14 +53,14 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, as the rec
 | --- | --- | --- | --- |
 | A reminder that the report is due | That the team's report for the quarter has not arrived by its due date (`mgmt:operation/enterprise-risk-register/record-team-report-overdue`) | no | On the due date, 15 working days after quarter end, when no report has arrived (P-32) |
 | The mark "not reported" | That the team has not reported for the quarter, 10 working days after the due date; not "no risk" | no | Held in the register; readable by the team (P-32) |
-| Risk insight | What the enterprise risk picture shows that concerns the team: risks reaching it from elsewhere (`mgmt:capability/risk-insight-sharing`) | no | When there is insight that concerns the team. "Risk insight back" travels on the team-report rows only (mgmt3-051). Sent as the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `mgmt:operation/risk-insight-sharing/issue-risk-insight`; the consuming operation is Business Support's to name in `team-risk-reporting.yaml` (fourth open register, mgmt4-041, bss4-061) |
+| Risk insight | What the enterprise risk picture shows that concerns the team: risks reaching it from elsewhere (`mgmt:capability/risk-insight-sharing`) | no | When there is insight that concerns the team. "Risk insight back" travels on the team-report rows only (mgmt3-051). Sent as the event `mgmt:event/risk-insight-sharing/risk-insight-issued`, emitted by `mgmt:operation/risk-insight-sharing/issue-risk-insight`; consumed by `bss:operation/team-risk-reporting/record-risk-insight` (bss4-061; fourth open register, mgmt4-041) |
 | A second report for the same quarter declined | That the team's report for the quarter is already recorded, so a second periodic report is declined and the first stands; a correction is a note on the first report (fourth open register, mgmt4-040, bss4-060) | no | When a second periodic report for the same quarter arrives |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The team risk report | The team's approved report for the quarter, in its own terms, saying it comes from the Business Support Team: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Emitted on approval by `bss:operation/team-risk-reporting/approve-team-risk-report`; the event id is Business Support's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32) |
+| The team risk report | The team's approved report for the quarter, in its own terms, saying it comes from the Business Support Team: top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (P-32), "no risk" when there is none, with its residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 5 and 7). Emitted on approval by `bss:operation/team-risk-reporting/approve-team-risk-report`; *Proposed:* the event id is Business Support's to name (proposed below) | no; key-person risk in aggregate only, and no group of fewer than 5 (P-15) | Once a quarter, within 15 working days of quarter end (P-32) |
 
 ## Permitted interactions
 
@@ -67,7 +68,7 @@ Kind of interface: a service with a published constraint (the report's cycle and
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Business Support Team (Project management) | Agree its report by its own consensus and send it in its own terms; say "no risk" | Be asked to adopt the enterprise risk taxonomy (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 2) |
+| Business Support Team (Project management) | Send its report, approved by the Business Support work coordinator, in its own terms; say "no risk". Whether the report also needs the team's consensus: open (`bss:catalog/contract/team-risk-reporting`, open question 4) | Be asked to adopt the enterprise risk taxonomy (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 2) |
 | Enterprise risk | Record the report, translate it, remind the team and mark "not reported"; send risk insight back | Approve, change or reject the team's report; hold up the team's work because a report is missing (P-32); record a fact about one person (`mgmt.not-permitted.individual-data-in-risk-reporting`) |
 
 ## Shared meaning
@@ -75,7 +76,7 @@ Kind of interface: a service with a published constraint (the report's cycle and
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Team risk report | Management, Business Support | Draft |
-| Not reported | none | Proposed here: a register state, not "no risk" |
+| *Proposed.* Not reported | none | Proposed here: a register state, not "no risk" |
 | Risk insight | Management | Draft |
 
 ## Error behaviour
@@ -97,6 +98,6 @@ Kind of interface: a service with a published constraint (the report's cycle and
 
 ## Open questions
 
-1. The event id for the report (Proposals). Until it is named, `enterprise-risk-register.yaml` does not list it among the consumed events.
-2. *Decided 11 December 2026 (fourth open register, mgmt4-041; bss4-061):* the risk insight goes as the event `mgmt:event/risk-insight-sharing/risk-insight-issued` on this row's back direction. Still open: the consuming operation on the Business Support side (`bss-team-management`).
+1. The event id for the report (Proposals). Both sides' tool designs (`team-risk-reporting.yaml`, `enterprise-risk-register.yaml`) now use `bss:event/team-risk-reporting/team-risk-report-approved`, pending a decision.
+2. *Decided 11 December 2026 (fourth open register, mgmt4-041; bss4-061):* the risk insight goes as the event `mgmt:event/risk-insight-sharing/risk-insight-issued` on this row's back direction. Settled: Business Support takes it in with `record-risk-insight` (bss4-061).
 3. Whether a service-level risk is reported in this report or from Service Management (Business Support `team-risk-reporting`, open question 7; for `bss-team-management` and `bss-service-management`).

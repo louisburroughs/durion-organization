@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -10,7 +11,7 @@ context_map_link:
   to: mgmt:subdomain/talent-acquisition
   carries: A declined placement, returned as an uncompleted placement with a team-level reason
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
-graph_nodes: [tech:subdomain/membership-hiring, mgmt:subdomain/talent-acquisition]
+graph_nodes: [tech:subdomain/membership-hiring, mgmt:subdomain/talent-acquisition, tech:capability/placed-person-admission, mgmt:capability/technical-team-placement]
 sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
@@ -22,6 +23,10 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
   - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-73, P-74)
+  - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-29)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-068)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (tech5-041, tech5-018)
 ---
 
 # Membership & hiring to Talent acquisition, a declined placement: cross-domain contract
@@ -30,8 +35,8 @@ Promises Talent acquisition (Management Team) that when the Technical Team decli
 
 ## Context-map link realized
 
-- Technical Team context map, section 4, Management Team: "Membership & hiring | A declined placement (recorded by Placed person admission), returned to Talent acquisition as an uncompleted placement with a team-level reason, whether another ask would be considered and what would have to change, and no comparison of people | Out to the team" (`ontologies/technical/domain-models/context-map.md`, line 224).
-- Management Team context map, Technical Team: "Technical Team | Talent acquisition | A declined placement ... | Into the Management Team" (`ontologies/management/domain-models/context-map.md`, line 355).
+- Technical Team context map, section 4, Management Team: "Membership & hiring | A declined placement (recorded by Placed person admission), returned to Talent acquisition as an uncompleted placement with a team-level reason, whether another ask would be considered and what would have to change, and no comparison of people | Out to the team" (`ontologies/technical/domain-models/context-map.md`, Management Team table, Membership & hiring).
+- Management Team context map, Technical Team: "Technical Team | Talent acquisition | A declined placement ... | Into the Management Team" (`ontologies/management/domain-models/context-map.md`, Technical Team table, Talent acquisition).
 
 ## Owner
 
@@ -66,8 +71,8 @@ An **agreed message** from the team to the Management Team. It is not an approva
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Uncompleted placement | Management Team | Proposed term; the placement stays uncompleted until the role holder decides again |
-| Team-level reason | Technical Team | Proposed term; a reason about the team's capacity or fit, not about the person |
+| *Proposed.* Uncompleted placement | Management Team | Proposed term; the placement stays uncompleted until the role holder decides again |
+| *Proposed.* Team-level reason | Technical Team | Proposed term; a reason about the team's capacity or fit, not about the person |
 
 ## Error behaviour
 
@@ -91,4 +96,4 @@ An **agreed message** from the team to the Management Team. It is not an approva
 3. *Closed (tech5-041, fifth open register, 11 December 2026):* the decline record is kept in Placed person admission (Team Management); Talent Development keeps no copy. The realization is build (open register tech-070).
 4. Whether this contract and the Management capability contract should be one document; the Management side may carry the crossing instead, with a cross-reference here.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
-6. The event for the decline: *Proposal (`tech-team-management`, tech5-018), needs agreement from `mgmt-human-resources`:* `tech:event/placed-person-admission/placement-declined`, emitted by `tech:operation/placed-person-admission/record-decline` and consumed by `mgmt:operation/technical-team-placement/record-placement-decline`.
+6. *Proposed.* The event for the decline: *Proposal (`tech-team-management`, tech5-018), agreed from the Human Resources side (its `consumes` entry is written):* `tech:event/placed-person-admission/placement-declined`, emitted by `tech:operation/placed-person-admission/record-decline` and consumed by `mgmt:operation/technical-team-placement/record-placement-decline`.

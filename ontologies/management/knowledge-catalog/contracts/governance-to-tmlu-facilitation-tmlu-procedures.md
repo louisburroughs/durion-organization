@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -25,11 +26,13 @@ sources:
   - mgmt:catalog/contract/tmlu-procedure-stewardship
   - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
   - bss:catalog/contract/tmlu-commitment-negotiation-support
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, Strategy & Governance 4)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-050, Q-051)
 ---
 
 # TMLU procedures: cross-domain contract
 
-Governance makes the TMLU procedures in force known to Business Support's TMLU facilitation, so that TMLUs are facilitated under them. It carries procedures only: no TMLU, no TMLU record and nothing about a member crosses this link.
+The TMLU procedures in force are made known from Governance to Business Support's TMLU facilitation, so that TMLUs are facilitated under them. It carries procedures only: no TMLU, no TMLU record and nothing about a member crosses this link.
 
 ## Context-map link realized
 
@@ -49,8 +52,8 @@ Source capability: `mgmt:capability/tmlu-procedure-stewardship` (graph edge to T
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow; content not recorded | no | When procedures are in force (stewardship contract, guarantee 1). Open: none is recorded yet |
-| That the procedures have changed | A fact about the procedures | no | When a change is approved |
+| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow; content recorded only as far as Strategy & Governance 4 sets the interim procedures | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7; Strategy & Governance 4) |
+| That the procedures have changed | A fact about the procedures | no | When a change is agreed and published (Strategy & Governance 3) |
 
 A drafted change is never exposed as the procedures (stewardship contract, guarantee 2).
 
@@ -58,7 +61,7 @@ A drafted change is never exposed as the procedures (stewardship contract, guara
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from TMLU facilitation on this link | Open: whether facilitation reports back what in the procedures does not work for teams (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from TMLU facilitation on this link | Open: whether facilitation reports back what in the procedures does not work for teams (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -80,12 +83,12 @@ Kind of interface: a published constraint with help to meet it. Business Support
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | TMLU facilitation raises its own `bss.not-ready.tmlu-procedures-not-received`; what a team does meanwhile is open |
-| The procedures change while a facilitated negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Stop and raise the open question |
+| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | Governance's interim TMLU procedures apply until the full ones are published (Strategy & Governance 4). The team may go on without facilitation, which is never a condition of a TMLU (`bss:catalog/contract/tmlu-commitment-negotiation-support`, guarantee 5) |
+| *Proposed.* The procedures change while a facilitated negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Stop and raise the open question |
 
 ## Links
 
-- Capability contracts on each side: Governance: [`tmlu-procedure-stewardship`](tmlu-procedure-stewardship.md). TMLU facilitation: `bss:catalog/contract/tmlu-commitment-negotiation-support` (its precondition 3), and Business Support's contracts for TMLU procedure guidance and TMLU needs identification, written in the same run.
+- Capability contracts on each side: Governance: [`tmlu-procedure-stewardship`](tmlu-procedure-stewardship.md). TMLU facilitation: `bss:catalog/contract/tmlu-commitment-negotiation-support` (its precondition 3), `bss:catalog/contract/tmlu-procedure-guidance` (its precondition 1), `bss:catalog/contract/tmlu-needs-identification` (its precondition 2) and `bss:catalog/contract/quarterly-tmlu-review-facilitation` (its precondition 2).
 - Specifications: [`../specifications/tmlu-procedure-stewardship.feature`](../specifications/tmlu-procedure-stewardship.feature)
 - Rules: [`../policies/tmlu-procedures-and-originals-sit-in-governance.md`](../policies/tmlu-procedures-and-originals-sit-in-governance.md)
 - Decisions: Management domain map, Decisions from review, "Who owns the TMLU procedures?".
@@ -94,4 +97,4 @@ Kind of interface: a published constraint with help to meet it. Business Support
 
 1. The content of the TMLU procedures is not recorded, so nothing can yet be exposed.
 2. Whether anything flows back to Governance (what teams find unworkable in the procedures). The row is one-way.
-3. The Product, Technical and Management Teams' Responsibilities & TMLUs have no row for the procedures; whether they receive them only through Business Support's facilitation and guidance, or directly, is not recorded. Needs agreement from the domain agents for Business Support's TMLU facilitation, `pt-management` and `tech-team-management`.
+3. The Product Teams' Responsibilities & TMLUs have no row for the procedures; whether they receive them only through Business Support's facilitation and guidance, or directly, is not recorded (the Business Support and Management Teams' Responsibilities & TMLUs receive the one event, Q-050 and Q-051 option B; the Technical Team has its own row). Needs agreement from `pt-management`.

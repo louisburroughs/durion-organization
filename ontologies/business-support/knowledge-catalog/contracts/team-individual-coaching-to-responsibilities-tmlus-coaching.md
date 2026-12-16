@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-individual-coaching-to-responsibilities-tmlus-coaching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -34,7 +35,7 @@ Team & individual coaching (Business Support Team, Coaching & Advice) owns the c
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Individual management coaching | Coaching of a member on self-management | no | When the member asks |
-| That the coaching was given | A fact about the engagement, never anything said. Not told to the team; the member may tell it (steward survey, Coaching & Advice 2) | yes: it is about a named member; held in Team & individual coaching | Open: when an engagement has ended is not recorded |
+| *Proposed.* That the coaching was given | A fact about the engagement, never anything said. Not told to the team; the member may tell it (steward survey, Coaching & Advice 2) | yes: it is about a named member; held in Team & individual coaching | Open: when an engagement has ended is not recorded |
 | That the help has ended | That Business Support's help has ended, so the record of the member's request closes; nothing of the content (steward survey, Coaching & Advice 4) | yes: it is about a named member; to the member who asked | When the help ends |
 
 ## Required
@@ -53,7 +54,7 @@ This is a **service the member requests**. It is never a routine approval gate: 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Responsibilities & TMLUs (Product Team) and its members | Ask for coaching, or not; take or leave anything from it; build their own solutions | Make coaching a condition of a review or of a TMLU through Business Support; ask what a member said in coaching; hand the review or the TMLU to the coach through Business Support |
-| Team & individual coaching | Coach the member; prepare sessions and practice material with the help of AI | Decide a solution for the member; pass on what was said, to the team or to TMLU facilitation; hold a TMLU record; give an approval or an opinion on a review |
+| Team & individual coaching | Coach the member; *Proposed:* prepare sessions and practice material with the help of AI | Decide a solution for the member; pass on what was said, to the team or to TMLU facilitation; hold a TMLU record; give an approval or an opinion on a review |
 
 ## Shared meaning
 
@@ -61,7 +62,7 @@ This is a **service the member requests**. It is never a routine approval gate: 
 | --- | --- | --- |
 | Team Member Letter of Understanding (TMLU) | Business Support; Product Team | Both glossaries hold it |
 | Confidentiality wall | Business Support | |
-| Coaching engagement | Business Support | *Proposed* term there |
+| *Proposed.* Coaching engagement | Business Support | *Proposed* term there |
 | Individual management coaching | none yet | Reported for the glossary |
 | Self-management need | none yet | The journey's wording (stage 4); reported for the glossary |
 
@@ -85,7 +86,7 @@ This is a **service the member requests**. It is never a routine approval gate: 
 ## Open questions
 
 1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4).
-2. Closed: only the member starts individual coaching; the team or its TMLU steward may only suggest it (steward survey, Coaching & Advice 3). The Product Team's TMLU review contract, which names "the team or a member" as asking, needs the same change (its owner's).
+2. Closed: only the member starts individual coaching; the team or its TMLU steward may only suggest it (steward survey, Coaching & Advice 3). The Product Team's TMLU review contract says the same (its guarantee 11).
 3. Closed: the fact that a member was coached is not told to the team; the member may tell it (steward survey, Coaching & Advice 2).
 4. Team coaching crosses the same link; its contract (`bss:catalog/contract/team-coaching`) was written for the Business Support Team's own onboarding and does not use this row.
 5. No event is defined: nothing about an individual's coaching is announced across the boundary.

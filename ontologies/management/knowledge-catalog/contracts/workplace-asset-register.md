@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/workplace-asset-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/workplace-asset-register
@@ -31,9 +32,10 @@ Promises whoever recovers a departing employee's technology that the register te
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The leaver signal | That a person is leaving, so that devices are recovered and accounts closed. *Proposed term.* Open: its content and timing; no context-map row carries it | Employment & separation (Offboarding); the employment record stays in Human Resources | yes | always |
-| That a device is recovered | Which workplace device has come back from the departing employee, and the state it is now in. Open: which states exist (entry, open question 2) | Workplace technology & support (Joiner and leaver setup, leaver side). Open: who reports it in this journey (entry, open question 3) | yes; held in Workplace technology & support | when a device is recovered |
-| That company software is released | Which company software the departing employee no longer holds | Workplace technology & support; Procurement where a licence is released (same domain). Open: who reports it in this journey | yes; held in Workplace technology & support | when software is released |
+| *Proposed.* The leaver signal | That a person is leaving, so that devices are recovered and accounts closed. *Proposed term.* Open: its content and timing | Employment & separation (Offboarding), on the row Employment & separation to Workplace technology & support, "Leaver signal (device and account recovery)" (Human Resources 2); the employment record stays in Human Resources | yes | always |
+| That a device is recovered | Which workplace device has come back from the departing employee, and the state it is now in. *Proposed:* Open: which states exist (entry, open question 2) | Workplace technology & support (Joiner and leaver setup, leaver side). *Proposed:* Open: who reports it in this journey (entry, open question 3) | yes; held in Workplace technology & support | when a device is recovered |
+| That company software is released | Which company software the departing employee no longer holds | Workplace technology & support; Procurement where a licence is released (same domain). *Proposed:* Open: who reports it in this journey | yes; held in Workplace technology & support | when software is released |
+| That the legal hold check has cleared for the leaver | That no legal hold stops the release of the leaver's company software | Business Support Team, on the row "Notice to suspend disposal and a hold check at disposal; the legal hold check cleared for a leaver". Open: which Business Support subdomain sends it | no | before company software is shown as released |
 | That a leaver's device is not returned | That the device counts as not returned (The Board, P-45) | Workplace technology & support (device provisioning and lifecycle, `record-device-not-returned`) | yes | when a device is not returned |
 | The asset status of a device not returned | Employment & separation's decision, as the device id and its asset status only: written off, recovered or still pending; no reason, no deduction, no fact about the person (third open register, mgmt3-042) | Employment & separation, on the two-way row with Workplace technology & support (C-20), under `mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned` | no | after Employment & separation decides |
 
@@ -42,7 +44,7 @@ Promises whoever recovers a departing employee's technology that the register te
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | What the departing employee holds | Which workplace devices and company software the register shows as held by the person | Workplace technology & support (Joiner and leaver setup; Workplace technology administrator) | yes; held in Workplace technology & support |
-| The register brought up to date | That each recovered device and each released piece of company software is no longer held by the person, with the device's state | Workplace technology & support. Open: who else is told (entry, open question 6) | yes |
+| The register brought up to date | That each recovered device and each released piece of company software is no longer held by the person, with the device's state | Workplace technology & support. *Proposed:* Open: who else is told (entry, open question 6) | yes |
 | The renewed request for a decision on an overdue device | That a device has stayed still pending for more than 30 calendar days: the device id and the overdue flag only (P-05, guarantee 9) | Employment & separation, on the two-way row with Workplace technology & support (C-20) | no |
 
 ## Preconditions
@@ -68,11 +70,11 @@ Promises whoever recovers a departing employee's technology that the register te
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The register is to be changed for a departure, or read for one, and no leaver signal has been given for the person | `mgmt.not-ready.no-leaver-signal` | Nothing is changed and nothing about the person is shown | Waits for the signal from Employment & separation |
-| When the leaver signal is given, or what it carries, is needed and no rule states it | `mgmt.undecided.leaver-signal-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* When the leaver signal is given, or what it carries, is needed and no rule states it | `mgmt.undecided.leaver-signal-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 4) |
 | A recovery or release is reported for a device or software the register does not hold, or does not show as held by the person | `mgmt.not-found.asset-not-in-register` | Nothing is changed | Checks what was reported; registration is outside this draft |
 | The register is asked to show a device as recovered, or software as released, with no report of it | `mgmt.not-ready.asset-change-not-reported` | The register still shows the asset as held by the person (guarantee 4) | Has the recovery or release reported where it sits |
 | The asset status that comes back for a device not returned is not one of written off, recovered or still pending, or carries a reason or a fact about the person | `mgmt.not-permitted.asset-status-carries-personal-detail` (new; mgmt3-042) | Nothing is recorded from it; the device stays shown as still pending | Employment & separation sends the device id and one of the three statuses only |
-| The state to record for a recovered device is one no rule names | `mgmt.undecided.asset-states-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The state to record for a recovered device is one no rule names | `mgmt.undecided.asset-states-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -101,6 +103,6 @@ Access revocation (`bss:capability/access-revocation`) is in the same stage; no 
 1. A device that is not returned (entry, open question 1). Decided: who decides what follows (Employment & separation) and when a remote wipe may follow (The Board, C-20); when it counts as not returned (P-45); what the register shows: the asset status that comes back, written off, recovered or still pending (third open register, mgmt3-042; guarantee 8). How long a status may stay "still pending" is decided (The Board, P-05, mgmt4-065, fourth open register: at most 30 calendar days, then flagged overdue and asked again; guarantee 9). Whether money may be deducted from final pay for a device is Employment & separation's question and depends on US state wage law (evidence row mgmt4-077, still open; The Board, E-03: its hosts are kept listed to be read later).
 2. Which states an asset may be in (entry, open question 2).
 3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 6 (entry, open question 3).
-4. The leaver signal has no context-map row, and precondition 1 rests on it (entry, open question 4).
+4. When the leaver signal is given and what it carries; precondition 1 rests on it (entry, open question 4). Its row is Employment & separation to Workplace technology & support, "Leaver signal (device and account recovery)" (Human Resources 2).
 5. Who is told that the register is up to date, and whether Offboarding's close-out waits for it (entry, open question 6).
 6. How long the register keeps a past holder recorded against an asset (entry, open question 5).

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-capacity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/team-capacity-planning
@@ -29,7 +30,7 @@ Promises the Business Support Team a balance, agreed by its consensus, of its av
 | --- | --- | --- | --- | --- |
 | The view of expected demand | Expected demand for the team's services, drawn from usage. Never a basis for charging a team (domain map) | Service usage & demand reporting, Service Management (Demand and capacity planning). Open: no context-map row carries it to Project management | no | always |
 | The team's available capacity | What the team can carry. Open: what it is measured from (entry, open question 1) | Project management; members' commitments are held in Responsibilities & TMLUs, the team's own records | yes, where it rests on a member's commitments; no TMLU content is handed over | always |
-| The team's agreement of the balance | That the team has agreed the drafted capacity balance by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support work coordinator (candidate) confirms that the record matches what the team agreed | no | always, before the balance stands |
+| The team's agreement of the balance | That the team has agreed the drafted capacity balance by consensus (steward survey, Team Management 4) | Consensus decisions & escalation (Consensus decision-making); the Business Support work coordinator confirms that the record matches what the team agreed | no | always, before the balance stands |
 
 ## Outputs
 
@@ -55,11 +56,11 @@ Promises the Business Support Team a balance, agreed by its consensus, of its av
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No view of expected demand exists | `bss.not-ready.demand-view-missing` | No balance is drafted | Ask for the view of demand (Demand and capacity planning), then ask again |
-| The team's available capacity is not set out | `bss.not-ready.team-capacity-not-set-out` | No balance is drafted | Set it out in Project management, then ask again |
+| *Proposed.* No view of expected demand exists | `bss.not-ready.demand-view-missing` | No balance is drafted | Ask for the view of demand (Demand and capacity planning), then ask again |
+| *Proposed.* The team's available capacity is not set out | `bss.not-ready.team-capacity-not-set-out` | No balance is drafted | Set it out in Project management, then ask again |
 | A balance is asked for and the drafted one has not been agreed by the team | `bss.not-ready.capacity-balance-not-approved` | The draft does not stand (guarantee 3) | Take the draft to the team's consensus decision |
 | The team does not agree the draft | `bss.declined.capacity-balance-not-accepted` | The draft does not stand; any earlier agreed balance still does | Change the draft and propose it again |
-| No rule says how capacity and demand are measured, or when a difference is a shortfall | `bss.undecided.capacity-shortfall-measure` | Open | Stops and raises the open question (entry, open questions 1 and 2) |
+| *Proposed.* No rule says how capacity and demand are measured, or when a difference is a shortfall | `bss.undecided.capacity-shortfall-measure` | Open | Stops and raises the open question (entry, open questions 1 and 2) |
 
 ## Rules enforced
 

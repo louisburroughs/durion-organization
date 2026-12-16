@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/revenue-expectation-forecasting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/revenue-expectation-forecasting
@@ -27,14 +28,14 @@ sources:
 
 # Revenue expectation forecasting: capability contract
 
-Promises a Product Team, and Team budget & P&L in particular, that the revenue expectations it uses for its forecast and its budget are calculated from the prices and plans the team has set and from subscription numbers, with assumptions the accountable role has approved, and that revenue expectations decide nothing by themselves. Written for `pt:journey/operating-budget-setting`, stage 1 ("Gathering of revenue expectations and planned spend"); the capability's other five journeys were read for inputs and triggers only. The capability sits in **Pricing & subscriptions** (`pt:subdomain/pricing-subscriptions`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+Promises a Product Team, and Team budget & P&L in particular, that the revenue expectations it uses for its forecast and its budget are calculated from the prices and plans the team has set and from subscription numbers, with assumptions the accountable role has approved, and that revenue expectations decide nothing by themselves. Written for `pt:journey/operating-budget-setting`, stage 1 ("Gathering of revenue expectations and planned spend"); the capability's other five journeys were read for inputs and triggers only. The capability sits in **Pricing & subscriptions** (`pt:subdomain/pricing-subscriptions`). The roles named are accepted (approval round 4a), and the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Prices and plans | The prices and plans the team has set for the product | Pricing & subscriptions; Pricing steward (same subdomain; set by Price setting and Plan and subscription design) | no | always (spec scenario 1; graph description) |
-| Subscription numbers and trends | How many subscriptions the product has on each plan and how that is changing | Business analyst (graph edge "Subscription numbers and trends"; Business analytics, same domain). Open: where the numbers are read from (open question 5) | no, as counts. Open: whether they are broken down by customer (open question 3) | always (spec scenario 1; graph description) |
+| Subscription numbers and trends | How many subscriptions the product has on each plan and how that is changing | Business analyst (graph edge "Subscription numbers and trends"; Business analytics, same domain). *Proposed:* Open: where the numbers are read from (open question 5) | no, as counts. *Proposed:* Open: whether they are broken down by customer (open question 3) | always (spec scenario 1; graph description) |
 | Sales targets | The sales targets the team has agreed | Sales & customer contracts (same domain; `pt:journey/commercial-goal-setting`, stage 5; description of `pt:journey/revenue-expectation`) | no | when agreed: the single revenue expectation is the only way agreed targets reach Team budget & P&L, and stage 5 of commercial goal setting hands over the forecast, not the targets (steward survey, Marketing & Analytics Enablement other 18). The graph description does not yet name them |
 | The approval of the revenue expectations | That the accountable role approves or declines the draft and its assumptions | Pricing steward | no | always, before a draft is the revenue expectations |
 | Pricing advice | Business Support's advice on prices, as its own capability gives it | Pricing, budgeting & expense advisory (Business Support Team), on its own two-way row to Pricing & subscriptions, the request out from Price setting and Revenue expectation forecasting and the advice back (second open register, Q-089 b) | no | when the team asks for it |
@@ -43,7 +44,7 @@ Promises a Product Team, and Team budget & P&L in particular, that the revenue e
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The revenue expectations | What the product is expected to earn, with the assumptions it rests on | Team budget & P&L; Team finance steward (context-map row "revenue expectations"; cross-domain contract `pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations`) | no. Open if broken down by customer (open question 3) |
+| The revenue expectations | What the product is expected to earn, with the assumptions it rests on | Team budget & P&L; Team finance steward (context-map row "revenue expectations"; cross-domain contract `pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations`) | no. *Proposed:* Open if broken down by customer (open question 3) |
 | The revenue expectations, kept where they were made | The same fact | Pricing & subscriptions; Pricing steward | no |
 | The effect of a pricing option | A calculation on a pricing option the team has not agreed, labelled "effect of a pricing option", never "revenue expectations"; it states that it rests on an unagreed option | The advice request only: Pricing, budgeting & expense advisory (Business Support Team), on the two-way row to Pricing & subscriptions (Q-089 b), and Price setting (same subdomain). Never Team budget & P&L (third open register pt3-027, 10 December 2026) | no |
 
@@ -53,7 +54,7 @@ Business Support's journey "Advising a team on pricing" also uses the capability
 
 1. The team has set prices and plans for the product (spec scenario "Revenue expectations are calculated from prices, plans and subscription numbers and approved"; graph description; made true in the same subdomain by Price setting and Plan and subscription design, which are not capabilities of this journey).
 2. Subscription numbers and trends have been supplied (same scenario; graph edge from the Business analyst).
-3. Before a draft is the revenue expectations: the Pricing steward has approved it and its assumptions (scenario "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them"; rests on the candidate mode and its reason in the graph).
+3. Before a draft is the revenue expectations: the Pricing steward has approved it and its assumptions (scenario "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them"; steward survey, Finance 7).
 
 ## Guarantees
 
@@ -61,13 +62,13 @@ Business Support's journey "Advising a team on pricing" also uses the capability
 2. A draft is never given as the revenue expectations before the Pricing steward has approved it, and a declined draft does not stand; earlier approved revenue expectations are unchanged by a declined draft (scenarios "Drafted revenue expectations do not enter the budget until the Pricing steward has approved them" and "A draft the Pricing steward declines does not stand").
 3. Revenue expectations decide nothing: they change no price or plan; they do not change the team's operating budget, which only the team's consensus agrees; and they are not a record of revenue in the books the Management Team keeps (scenario "Approved revenue expectations change neither the prices nor the budget"; `pt:catalog/invariant/consensus-not-voting`; Product Team domain map, Pricing & subscriptions and Team budget & P&L).
 4. Pricing advice never approves or refuses the revenue expectations; a draft becomes the revenue expectations only by the Pricing steward's approval (scenario "Pricing advice leaves the revenue expectations with the team"; `bss:catalog/policy/financial-advice-is-advisory`).
-5. A calculation on a pricing option the team has not agreed is part of the pricing advice request and needs no approval, from Business Support or from the Pricing steward. It is labelled "effect of a pricing option", never "revenue expectations"; it goes only to the advice request (Pricing, budgeting & expense advisory and Price setting), never to Operating budget planning, Revenue and cost forecasting or the forecast; and the advice given on it states that it rests on an unagreed option. Once the team agrees a price, the normal revenue expectations and their approval apply (third open register pt3-027, settled by consent in round 2, 10 December 2026). No scenario yet.
+5. A calculation on a pricing option the team has not agreed is part of the pricing advice request and needs no approval, from Business Support or from the Pricing steward. It is labelled "effect of a pricing option", never "revenue expectations"; it goes only to the advice request (Pricing, budgeting & expense advisory and Price setting), never to Operating budget planning, Revenue and cost forecasting or the forecast; and the advice given on it states that it rests on an unagreed option. Once the team agrees a price, the normal revenue expectations and their approval apply (third open register pt3-027, settled by consent in round 2, 10 December 2026). Scenarios "The effect of a pricing option stays with the advice request" and "The effect of a pricing option is not taken as revenue expectations".
 
-It promises nothing about which periods the revenue expectations cover, what else they allow for, how close they come to the revenue collected, whether the team must also agree them by consensus, or whether the prices they rest on are within the Management Team's pricing limits (open questions 1 to 3; the limits are not defined).
+It promises nothing about which periods the revenue expectations cover, what else they allow for, how close they come to the revenue collected, or whether the prices they rest on are within the Management Team's pricing limits (open questions 2 and 3; the limits' values are not set).
 
 ## Error behaviour
 
-Codes are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows; they stop and raise the open question.
+Codes are defined in the team's `contracts/errors.md`. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,8 +76,8 @@ Codes are proposed in the notes for the team's `contracts/errors.md`. No scenari
 | Revenue expectations are to be drafted and no subscription numbers have been supplied (precondition 2) | `pt.not-ready.subscription-numbers-not-available` | Nothing is drafted; earlier approved revenue expectations are unchanged | Have the subscription numbers and trends supplied (Business analyst), then start again |
 | The revenue expectations are asked for and only a draft exists that the Pricing steward has not approved (precondition 3) | `pt.not-ready.revenue-expectations-not-approved` | The draft is not given as the revenue expectations (guarantee 2) | Take the draft to the Pricing steward |
 | The Pricing steward declines the draft | `pt.declined.revenue-expectations-not-accepted` | The draft does not stand; earlier approved revenue expectations are unchanged (guarantee 2) | Change the draft or its assumptions and propose it again |
-| Revenue expectations, or a draft of them, are looked for and none exists for the product | `pt.not-found.revenue-expectations-not-found` | Nothing is returned as revenue expectations | Have them prepared |
-| The caller asks for revenue expectations for a stated period or budget period | `pt.undecided.revenue-expectation-periods-undefined` | Open: no rule says which periods revenue expectations cover | Stop and raise the open question (open question 2) |
+| *Proposed.* Revenue expectations, or a draft of them, are looked for and none exists for the product | `pt.not-found.revenue-expectations-not-found` | Nothing is returned as revenue expectations | Have them prepared |
+| *Proposed.* The caller asks for revenue expectations for a stated period or budget period | `pt.undecided.revenue-expectation-periods-undefined` | Open: no rule says which periods revenue expectations cover | Stop and raise the open question (open question 2) |
 | The effect of a pricing option the team has not agreed is offered to the budget or the forecast as revenue expectations | `pt.declined.option-effect-not-revenue-expectations` (replaces `pt.undecided.revenue-expectations-for-unagreed-prices`, third open register pt3-027) | Nothing is given to Team budget & P&L; the calculation stays with the advice request (guarantee 5) | Use it only in the advice request; draft revenue expectations once the team has agreed the price |
 
 Failures of the pricing advice itself are Business Support's to define, not this contract's. On its own side, Revenue and cost forecasting raises `pt.not-ready.revenue-expectations-not-available` when it finds none.
@@ -85,7 +86,7 @@ Failures of the pricing advice itself are Business Support's to define, not this
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (revenue expectations are not an agreed budget).
 - `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 4.
-- Precondition 3 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
+- Precondition 3 and guarantee 2 rest on the steward-survey decision Finance 7 and decided scenarios, not on a catalog rule.
 
 ## Related capabilities
 
@@ -106,7 +107,7 @@ Not reported: edges to the capabilities of stages 2, 3, 5 and 6. Nothing but sta
 - Capability entry: [`../capabilities/revenue-expectation-forecasting.md`](../capabilities/revenue-expectation-forecasting.md)
 - Specification: [`../specifications/revenue-expectation-forecasting.feature`](../specifications/revenue-expectation-forecasting.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none recorded for this capability.
+- Decisions: Product Team `decisions-steward-survey.md` (Finance 6 and 7); Business Support `decisions-steward-survey.md` (Marketing & Analytics Enablement other 18); second open register Q-053 and Q-089; third open register pt3-027; fourth open register pt4-050
 - Cross-domain contracts it relies on: [`pricing-subscriptions-to-team-budget-pl-revenue-expectations`](pricing-subscriptions-to-team-budget-pl-revenue-expectations.md) (written with this contract; carries the revenue expectations to Team budget & P&L).
 
 ## Open questions

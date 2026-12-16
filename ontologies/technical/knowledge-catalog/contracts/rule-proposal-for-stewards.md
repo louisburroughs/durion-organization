@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/rule-proposal-for-stewards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/rule-proposal-for-stewards
@@ -35,7 +36,7 @@ Promises every Product Team that applies it, and the stewards who decide its pro
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The knowledge-engineering method | The domain-first lifecycle, including the four kinds of rule a proposal is classified into | Ontology engineering methods (context-map row "knowledge-engineering method"; `tech:journey/domain-agent-method-release`, stage 2) | no | always |
-| The need for a new or revised method | That domain agents need a new or revised way to propose rules | A Product Team, Knowledge Engineering or the Technical Team's own experiments (`tech:journey/domain-agent-method-release`, trigger and stage 1). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version |
+| The need for a new or revised method | That domain agents need a new or revised way to propose rules | A Product Team, Knowledge Engineering or the Technical Team's own experiments (`tech:journey/domain-agent-method-release`, trigger and stage 1). *Proposed:* Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version |
 | The approval or the decline | The Agent methods engineer's finding that a drafted version keeps proposals labelled and leaves meaning to stewards, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`); Ontology methodologist contributing on fit with the lifecycle | no | always, before a version is available |
 
 ## Outputs
@@ -70,7 +71,7 @@ Promises every Product Team that applies it, and the stewards who decide its pro
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A version is to be drafted and the knowledge-engineering method it follows is not available | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is drafted on an assumed lifecycle (precondition 1) | Has Ontology engineering methods supply the method, then tries again |
-| A version is to be approved, declined or read and none exists | `tech.not-found.rule-proposal-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
+| *Proposed.* A version is to be approved, declined or read and none exists | `tech.not-found.rule-proposal-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
 | A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.rule-proposal-method-not-approved` | It goes nowhere (guarantee 4) | Puts the drafted version to the Agent methods engineer |
 | A version is to be approved before its trial in a tools-development sandbox has run | `tech.not-ready.method-version-not-trialled` (new, second confirmation cycle, Q-120) | It is not approved; a version approved earlier is unchanged (precondition 4; guarantee 7) | Has the version trialled in a tools-development sandbox, then puts it to the Agent methods engineer |
 | The Agent methods engineer finds a drafted version does not keep proposals labelled or leave meaning to stewards | `tech.declined.rule-proposal-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 4) | Changes the draft and proposes it again |
@@ -105,9 +106,9 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. Decided: no separate test; the sandbox trial and the Agent methods engineer's approval are the check (open-register tech-041; guarantee 7). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). A version approved before its trial has run raises `tech.not-ready.method-version-not-trialled` (second confirmation cycle, Q-120; precondition 4) (entry, open question 1).
-2. Whether a proposal names where the decision behind a rule is recorded (Model decision record or not; entry, open question 2).
-3. Decided: the method goes to Knowledge acquisition & practitioner research on the "domain agent methods" row; no row to Catalog stewardship & change control (second confirmation cycle, Q-055; entry, open question 3).
+1. Decided: no separate test; the sandbox trial and the Agent methods engineer's approval are the check (open-register tech-041; guarantee 7). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). A version approved before its trial has run raises `tech.not-ready.method-version-not-trialled` (second confirmation cycle, Q-120; precondition 4) (entry, Trial and test).
+2. Whether a proposal names where the decision behind a rule is recorded (Model decision record or not; entry, open question 1).
+3. Decided: the method goes to Knowledge acquisition & practitioner research on the "domain agent methods" row; no row to Catalog stewardship & change control (second confirmation cycle, Q-055; entry, Where it sits).
 4. Whether the Agent methods engineer alone approves (entry, open question 4).
 5. No context-map row carries a Product Team's need for a method into Domain agent methods; the second input is open.
-6. What happens to proposals drafted under a revised version (entry, open question 6).
+6. What happens to proposals drafted under a revised version (entry, open question 2).

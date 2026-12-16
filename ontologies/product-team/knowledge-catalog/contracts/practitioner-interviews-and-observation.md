@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/practitioner-interviews-and-observation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/practitioner-interviews-and-observation
@@ -86,11 +87,11 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | An AI-run session is to be held with no person from the team present | `pt.not-permitted.ai-session-without-person` | The session is not held (guarantee 8) | Have a person join the session |
 | A method version that has not been piloted is to be used | `pt.not-ready.research-method-version-not-piloted` | It is not used (guarantee 9) | Use a piloted version |
 | A session is to be recorded with a practitioner whose withdrawal has been recorded | `pt.not-permitted.practitioner-withdrawn` (*new*) | Nothing more is recorded from the practitioner (guarantee 10) | Stop; records already made are handled under Business Support's privacy policy |
-| Too few practitioners take part in a round that is not a pilot | `pt.undecided.practitioner-participation-shortfall-or-withdrawal` (id kept; now covers only the shortfall outside a pilot, open register 2, tech2-049) | What has been gathered stays a research record; nothing more is assumed | Stop and raise the open question (open question 4) |
+| *Proposed.* Too few practitioners take part in a round that is not a pilot | `pt.undecided.practitioner-participation-shortfall-or-withdrawal` (id kept; now covers only the shortfall outside a pilot, open register 2, tech2-049) | What has been gathered stays a research record; nothing more is assumed | Stop and raise the open question (open question 4) |
 | A finding or interpretation is to be used as a rule of the product | `pt.not-permitted.research-finding-is-not-a-rule` (*new*) | Nothing is treated as a rule (guarantees 1 and 3) | Take it to the catalog through Evidence handoff and Meaning approval |
 | Findings are to be passed on with a practitioner's personal details | `pt.not-permitted.practitioner-details-in-findings` (*new*) | The details stay in the research records (guarantee 5) | Remove them and pass the findings on |
-| Research records asked for are not held | `pt.not-found.research-records-not-found` | Nothing is returned | Check which records are meant |
-| A requirement depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (passed on) | Nothing is assumed about the jurisdiction | Stop and raise the open question (open question 3) |
+| *Proposed.* Research records asked for are not held | `pt.not-found.research-records-not-found` | Nothing is returned | Check which records are meant |
+| *Proposed.* A requirement depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (passed on) | Nothing is assumed about the jurisdiction | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
@@ -101,7 +102,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only. All three are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -115,7 +116,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Specification: [`../specifications/practitioner-interviews-and-observation.feature`](../specifications/practitioner-interviews-and-observation.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); [`practitioner-research-safeguards-consent-minimal-data-access-retention`](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md)
 - Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?" (through Research privacy safeguards); steward survey, Product Ontology 4, 5 and 6 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none directly. Privacy requirements arrive through Research privacy safeguards ([`privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements`](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md)). No cross-domain contract exists for the Technical Team's rows "practitioner research methods" and "domain agent methods"; they would be owned by the Technical Team. The external party, domain practitioners, is met through an anti-corruption layer no document describes.
+- Cross-domain contracts it relies on: none directly. Privacy requirements arrive through Research privacy safeguards ([`privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements`](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md)). The Technical Team's rows are carried by `tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods` and `tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods`. The external party, domain practitioners, is met through an anti-corruption layer no document describes.
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/common-need-identification
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/common-need-identification
@@ -27,7 +28,7 @@ Promises the team that a stated membership need says what the team lacks and wha
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's views of its work, responsibilities and members' commitments | Where the team's work or responsibilities exceed what its members have committed to. Which views is bound per team (entry, difference 2) | The team's own Team Management subdomains (bound per team) | yes, where a view shows one member's commitments; held in the team's own records | always |
-| Workforce planning for the company | People strategy and workforce planning. Open: how it bears on the team's need | Talent acquisition, Management Team | no | Open |
+| *Proposed.* Workforce planning for the company | People strategy and workforce planning. Open: how it bears on the team's need | Talent acquisition, Management Team | no | Open |
 
 ## Outputs
 
@@ -45,15 +46,15 @@ Promises the team that a stated membership need says what the team lacks and wha
 1. A stated membership need says what the team lacks and what a new member is needed for, and goes to the check of the planned hire against the team budget ("A membership need is stated").
 2. Stating a membership need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a membership need does not open a vacancy").
 3. A membership need names skills, roles or responsibilities, never a member or a candidate ("A membership need names no person").
-4. No role approves a stated membership need: it goes straight to the team's own budget check ("No role approves a stated membership need"; steward survey decision, Team Management 15).
+4. In the Management, Business Support and Technical Teams no role approves a stated membership need: it goes straight to the team's own budget check. In a Product Team the Membership coordinator approves the drafted need, a recorded deviation of its hiring journey from the shape (The Board, round 5b, 15 December 2026; "No role approves a stated membership need"; steward survey decision, Team Management 15).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A view the need is worked out from is missing | `mgmt.not-ready.membership-need-inputs-missing` | No membership need is stated | Obtain the missing view, then start again |
-| Whether a gap counts as a membership need cannot be told, because no measure is defined | `mgmt.undecided.membership-need-measure` | Open | Stop and raise the open question (entry, open question 1) |
-| The need appears to conflict with the company's workforce planning | `mgmt.undecided.membership-need-and-workforce-planning` | Open: no source says how the two relate | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* A view the need is worked out from is missing | `mgmt.not-ready.membership-need-inputs-missing` | No membership need is stated | Obtain the missing view, then start again |
+| *Proposed.* Whether a gap counts as a membership need cannot be told, because no measure is defined | `mgmt.undecided.membership-need-measure` | Open | Stop and raise the open question (entry, open question 1) |
+| *Proposed.* The need appears to conflict with the company's workforce planning | `mgmt.undecided.membership-need-and-workforce-planning` | Open: no source says how the two relate | Stop and raise the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -81,6 +82,6 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge belo
 
 1. What makes a gap a membership need is not defined.
 2. How the company's workforce planning bears on the team's need; the input is marked Open.
-3. *Settled (steward survey decision, Team Management 15):* no role approves the drafted need; guarantee 4.
+3. *Settled (Team Management 15; The Board, round 5b, 15 December 2026):* in the Management, Business Support and Technical Teams no role approves the drafted need; in a Product Team the Membership coordinator approves it, a recorded deviation; guarantee 4.
 4. Which views the need is worked out from differs per team and is bound there (entry, difference 2).
 5. What is recorded when no need is stated, and for how long.

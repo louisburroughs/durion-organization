@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/vendor-performance-review-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/vendor-performance-review-guidance
@@ -31,23 +32,23 @@ Promises a team that asks for it guidance on how to track and review a vendor's 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for guidance | That a team asks for guidance on tracking and reviewing a vendor's performance (entry, "Starts when") | Purchasing & outside services (Product Team); the only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 3). In this journey: People-practice training & materials, the People-practice trainer, on request (People Enablement 8 and 9); no context-map row yet (Open question 4) | no | always |
+| Request for guidance | That a team asks for guidance on tracking and reviewing a vendor's performance (entry, "Starts when") | Purchasing & outside services (Product Team); the row "sourcing and vendor advice" is one-way, out to the team, and names Sourcing & purchasing advice; the subdomain's own row "Vendor management advice" carries supplier-risk guidance and the checklist only (Open question 3). In this journey: People-practice training & materials, the People-practice trainer, on request (People Enablement 8 and 9); no context-map row yet (Open question 4) | no | always |
 | The vendor under review | Which vendor the team is reviewing (specification, Background) | The asking team | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 9) | always |
-| The standing review method and checklist | The method, checklist and vendor review template the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution; `bss:journey/vendor-performance-review`, stage 1) | Vendor management advice. None is in the repository (Open question 2) | no | always |
-| What was agreed with the vendor | The measures or service levels the team agreed with the vendor, as the team states them | Open: the team states them itself; no context-map row carries them, and this capability gives no reading of the contract (guarantee 5) | no (subject to Open question 9) | Open |
+| *Proposed.* The standing review method and checklist | The method, checklist and vendor review template the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution; `bss:journey/vendor-performance-review`, stage 1) | Vendor management advice. None is in the repository (Open question 2) | no | always |
+| What was agreed with the vendor | The measures or service levels the team agreed with the vendor, as the team states them | *Proposed:* Open: the team states them itself; no context-map row carries them, and this capability gives no reading of the contract (guarantee 5) | no (subject to Open question 9) | *Proposed:* Open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Vendor performance review guidance | How to track and review the vendor's performance, tailored to the team's case; guidance the team applies or sets aside | Purchasing & outside services (Product Team). In this journey: the People-practice trainer, for Training provider review in People-practice training & materials (People Enablement 8); no context-map row yet (Open question 4) | no (subject to Open question 9) |
-| Record of the guidance | Open (entry, open question 9) | Open | Open |
+| *Proposed.* Record of the guidance | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
 
 1. The team has asked for the guidance. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
 2. The team has stated which vendor it is reviewing (specification, Background; `bss:journey/vendor-performance-review`, trigger).
-3. A standing review method and checklist exist to tailor from (graph, mode reason). *Proposed shape:* no scenario covers their absence, and none is written yet (Open question 2).
+3. *Proposed.* A standing review method and checklist exist to tailor from (graph, mode reason). *Proposed shape:* no scenario covers their absence, and none is written yet (Open question 2).
 
 ## Guarantees
 
@@ -67,11 +68,11 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The team has not stated which vendor it is reviewing (precondition 2) | `bss.not-ready.vendor-under-review-not-stated` | Nothing is tailored; nothing is decided for the team | States the vendor, then asks again |
 | The capability is asked to review, rate or judge the vendor, to agree actions with it, or to approve or refuse the team's review | `bss.declined.vendor-review-stays-with-team` | No vendor is reviewed, rated or judged, and nothing is approved or refused (guarantees 2 and 3) | The team reviews its own vendor, within its limits |
 | The capability is asked to say what the signed contract obliges the vendor to do | `bss.declined.review-guidance-gives-no-contract-reading` | No reading of the contract is given here (guarantee 5) | Asks Contract support for contract obligation advice |
-| No standing review method, checklist or template is published to tailor from (precondition 3) | `bss.not-found.no-vendor-review-template-published` | No measure or cadence is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 2) |
-| The request comes neither from a Product Team nor from the People-practice trainer for a training provider (People Enablement 8 and 9 settle this journey's case) | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 1 |
-| What was agreed with the vendor, or the result of the team's review, is to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.vendor-performance-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself; the open question stays raised (Open questions 4, 5 and 7) |
-| The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-performance-review-guidance-found-wrong-at-review` | Open; the team's review stays its own | Open: Open question 6 |
-| Guidance is looked for and none has been given | `bss.not-found.no-vendor-performance-review-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
+| *Proposed.* No standing review method, checklist or template is published to tailor from (precondition 3) | `bss.not-found.no-vendor-review-template-published` | No measure or cadence is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 2) |
+| *Proposed.* The request comes neither from a Product Team nor from the People-practice trainer for a training provider (People Enablement 8 and 9 settle this journey's case) | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 1 |
+| *Proposed.* What was agreed with the vendor, or the result of the team's review, is to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.vendor-performance-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself; the open question stays raised (Open questions 4, 5 and 7) |
+| *Proposed.* The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-performance-review-guidance-found-wrong-at-review` | Open; the team's review stays its own | Open: Open question 6 |
+| *Proposed.* Guidance is looked for and none has been given | `bss.not-found.no-vendor-performance-review-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
 
 ## Rules enforced
 

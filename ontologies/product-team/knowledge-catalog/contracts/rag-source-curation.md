@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/rag-source-curation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/rag-source-curation
@@ -30,15 +31,15 @@ Promises the team, and the domain agents and tooling it runs, that every source 
 | --- | --- | --- | --- | --- |
 | A reference source | The material and where it comes from | External party: industry reference sources (standards, manuals, regulations), through an anti-corruption layer; or a member | no | always |
 | Where evidence is short | The modeling areas the existing evidence cannot settle | Domain modeler (graph contributing role) | no | when curation starts from a modeling gap |
-| The licence | What the source's licence allows, and that it has been confirmed | Practitioner researcher. Open: whether Business Support's licence advice is needed for non-software material (open question 2) | no | before a source is accepted |
+| The licence | What the source's licence allows, and that it has been confirmed | Practitioner researcher. *Proposed:* Open: whether Business Support's licence advice is needed for non-software material (open question 2) | no | before a source is accepted |
 | The acceptance or decline | That the Practitioner researcher accepts the source as evidence, or declines it | Practitioner researcher | no | always, before a source is held |
-| The released agent tooling, in this journey | Tooling a team adopts, which runs domain agents that draw on the RAG | Packaging & dissemination (Technical Team). Open: no context-map row carries it to this subdomain (open question 1) | no | in `tech:journey/domain-agent-tooling-release` only; open |
+| *Proposed.* The released agent tooling, in this journey | Tooling a team adopts, which runs domain agents that draw on the RAG | Packaging & dissemination (Technical Team). Open: no context-map row carries it to this subdomain (open question 1) | no | in `tech:journey/domain-agent-tooling-release` only; open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The RAG source, held as evidence | The source, with its provenance, licence, owner and the date it was last reviewed, recorded in the RAG manifest | Knowledge acquisition & practitioner research; read by the team's members and domain agents | no |
+| The RAG source, held as evidence | The source, with its provenance, licence, owner and *Proposed:* the date it was last reviewed, recorded in the RAG manifest | Knowledge acquisition & practitioner research; read by the team's members and domain agents | no |
 | Evidence for the catalog | The source as evidence the catalog may consider | Catalog stewardship & change control (row "evidence"), through Evidence handoff (`pt:capability/evidence-handoff`) | no |
 | A withdrawn source | That a source has been removed, and why (superseded or no longer licensed) | Knowledge acquisition & practitioner research; Catalog steward (journey stage 6) | no |
 
@@ -46,16 +47,16 @@ Promises the team, and the domain agents and tooling it runs, that every source 
 
 1. A source is identified with where it comes from (scenario "A source is held as evidence only once a person confirms its licence and accepts it"; journey stage 1).
 2. Before a source is held: its licence has been confirmed and the Practitioner researcher has accepted it (same scenario and "A source whose right to be held is not established is not held"; graph mode reason; `pt:catalog/policy/reference-material-rights-not-assumed`).
-3. Before a review or a withdrawal: the source is held in the product's RAG (scenarios "Each review of a source's currency is recorded" and "A superseded or unlicensed source is withdrawn").
+3. Before a withdrawal, or *Proposed:* a review: the source is held in the product's RAG (scenarios "Each review of a source's currency is recorded" and "A superseded or unlicensed source is withdrawn").
 
 ## Guarantees
 
 1. Every source held is recorded in the RAG manifest with its provenance and its licence (scenario "A source is held as evidence only once a person confirms its licence and accepts it").
 2. No source is held whose licence has not been confirmed (scenario "A source whose right to be held is not established is not held").
 3. A source is evidence only: curation makes no rule and approves no meaning (scenario "A source in the RAG is evidence, not a rule"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
-4. The date of each review of a source's currency is recorded with it (scenario "Each review of a source's currency is recorded").
+4. *Proposed.* The date of each review of a source's currency is recorded with it (scenario "Each review of a source's currency is recorded").
 5. A source found superseded or no longer licensed is removed once its withdrawal is approved (scenario "A superseded or unlicensed source is withdrawn").
-6. Nothing is added to, reviewed in or removed from the RAG before the Practitioner researcher approves it (graph mode and mode reason; candidate).
+6. Nothing is added to or removed from the RAG, and *Proposed:* no review is recorded in it, before the Practitioner researcher approves it (graph mode and mode reason; candidate).
 7. A withdrawal never changes evidence already handed over from the source; it is noted in Catalog version history as "source withdrawn on <date>" and the Catalog steward is told (scenario "A withdrawal leaves handed-over evidence as it was"; open register pt-006).
 
 ## Error behaviour
@@ -64,15 +65,15 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A source is looked for and is not held | `pt.not-found.rag-source-not-found` | Nothing is changed | Check which source is meant, or propose it |
+| *Proposed.* A source is looked for and is not held | `pt.not-found.rag-source-not-found` | Nothing is changed | Check which source is meant, or propose it |
 | A source is to be held and its licence has not been confirmed | `pt.not-ready.rag-source-licence-not-confirmed` | It is not held (guarantee 2) | Confirm the licence, or do not use the source |
-| A proposed source, review or withdrawal is to take effect and has not been approved | `pt.not-ready.rag-source-change-not-approved` | Nothing changes in the RAG (guarantee 6) | Take it to the Practitioner researcher |
+| A proposed source or withdrawal, or *Proposed:* a review, is to take effect and has not been approved | `pt.not-ready.rag-source-change-not-approved` | Nothing changes in the RAG (guarantee 6) | Take it to the Practitioner researcher |
 | The Practitioner researcher declines a proposed source | `pt.declined.rag-source-not-accepted` | It is not held | Find another source, or change the proposal and propose it again |
 | A source is to be used as a rule of the product | `pt.not-permitted.rag-source-is-not-a-rule` | Nothing is treated as a rule (guarantee 3) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
-| A licence for non-software reference material is to be cleared and who clears it is not recorded | `pt.undecided.reference-material-licence-clearance` | The source is not held on an assumed clearance | Stop and raise the open question (open question 2) |
-| A review is due and no review period is set | `pt.undecided.rag-review-period` | Nothing is assumed about currency | Stop and raise the open question (open question 3) |
+| *Proposed.* A licence for non-software reference material is to be cleared and who clears it is not recorded | `pt.undecided.reference-material-licence-clearance` | The source is not held on an assumed clearance | Stop and raise the open question (open question 2) |
+| *Proposed.* A review is due and no review period is set | `pt.undecided.rag-review-period` | Nothing is assumed about currency | Stop and raise the open question (open question 3) |
 | A source is withdrawn and approved catalog entries rest on it | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 7; id kept unchanged, decided 10 December 2026, open register 2, pt2-057) | The source is removed; evidence handed over and entries are unchanged here (guarantee 7) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
-| Curation is asked for adopted agent tooling and what it must do is not recorded | `pt.undecided.rag-curation-for-adopted-agent-tooling` | Nothing is held or scoped on an assumption | Stop and raise the open question (open question 1) |
+| *Proposed.* Curation is asked for adopted agent tooling and what it must do is not recorded | `pt.undecided.rag-curation-for-adopted-agent-tooling` | Nothing is held or scoped on an assumption | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -81,7 +82,7 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 
 ## Related capabilities
 
-Edges within `tech:journey/domain-agent-tooling-release` only. Proposed; not in a graph.
+Edges within `tech:journey/domain-agent-tooling-release` only. Both are typed edges in the graphs.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -93,7 +94,7 @@ Edges within `tech:journey/domain-agent-tooling-release` only. Proposed; not in 
 - Capability entry: [`../capabilities/rag-source-curation.md`](../capabilities/rag-source-curation.md)
 - Specification: [`../specifications/rag-source-curation.feature`](../specifications/rag-source-curation.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); [`../policies/reference-material-rights-not-assumed.md`](../policies/reference-material-rights-not-assumed.md)
-- Decisions: none recorded.
+- Decisions: open register pt-006 (9 December 2026) and open register 2, pt2-057 (10 December 2026).
 - Cross-domain contracts it relies on: none. Evidence passes inside the Product Ontology domain (shared kernel). No row carries agent tooling, licence advice or a purchase request to or from this subdomain.
 
 ## Open questions

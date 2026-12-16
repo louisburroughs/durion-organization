@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/new-member-onboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/new-member-onboarding
@@ -30,10 +31,10 @@ Promises the new member and the Business Support Team that a person handed to th
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The new member, placed in the team | That the person is employed by Durion and placed in the Business Support Team | Membership & hiring (Hiring under corporate procedures), on the hand-back from Talent acquisition, Management Team (New-hire intake). Held in Membership & hiring | yes | always, for a new hire |
-| A member arriving by transfer | That a member has moved to the Business Support Team with a handover. Open: what is handed over | Open (the Technical Team's transfer journey; no context-map row) | yes | when the member arrives by transfer |
-| Onboarding training and materials | People-practice materials on onboarding | People-practice training & materials (Business Support Team). Open: no context-map row to Membership & hiring | no | Open (entry, open question 5) |
-| That devices, accounts and access are ready | A fact about the new member's working set-up | Open: Workplace technology & support (Management Team) and Identity & access management; no context-map row | yes | Open (entry, open question 4) |
+| The new member, placed in the team | That the person is employed by Durion and placed in the Business Support Team | Membership & hiring (Hiring under corporate procedures), on the hand-back from Talent acquisition, Management Team (New-hire intake), on the context-map row "The hire handed over on the first day, from Talent acquisition". Held in Membership & hiring | yes | always, for a new hire |
+| A member arriving by transfer | That a member has moved to the Business Support Team with a handover. *Proposed:* Open: what is handed over | Advancement & transfer pathways, Technical Team, on the context-map row "Membership & hiring" (C50) and [`advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over`](advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over.md) | yes | when the member arrives by transfer |
+| Onboarding training and materials | People-practice materials on onboarding | People-practice training & materials (Business Support Team), on the row from Membership & hiring to People-practice training & materials (bss3-028; [`people-practice-training-materials-to-bss-membership-hiring-training`](people-practice-training-materials-to-bss-membership-hiring-training.md)) | no | *Proposed:* Open (entry, open question 5) |
+| *Proposed.* That devices, accounts and access are ready | A fact about the new member's working set-up | Open: Workplace technology & support (Management Team) and Identity & access management; no context-map row | yes | Open (entry, open question 4) |
 
 ## Outputs
 
@@ -60,9 +61,9 @@ Readiness of devices, accounts and access is not a precondition any source state
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Onboarding is asked for a person who has not been handed to the team as its new member | `bss.not-ready.new-member-not-handed-over` | Onboarding does not start | Wait for the hand-back from New-hire intake (or the transfer handover) |
-| It is asked whether onboarding is complete, or what it must cover | `bss.undecided.onboarding-coverage-and-completion` | Open: no source defines either | Stops and raises the open question (entry, open question 3) |
-| Devices, accounts or access are not ready when the new member is handed over | `bss.undecided.onboarding-without-working-setup` | Open | Stops and raises the open question (entry, open question 4) |
-| The person leaves, or the employment does not hold, after onboarding has started | `bss.undecided.new-member-left-during-onboarding` | Open | Stops and raises the open question |
+| *Proposed.* It is asked whether onboarding is complete, or what it must cover | `bss.undecided.onboarding-coverage-and-completion` | Open: no source defines either | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* Devices, accounts or access are not ready when the new member is handed over | `bss.undecided.onboarding-without-working-setup` | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The person leaves, or the employment does not hold, after onboarding has started | `bss.undecided.new-member-left-during-onboarding` | Open | Stops and raises the open question |
 
 ## Rules enforced
 
@@ -93,10 +94,10 @@ Hand-overs to Responsibility allocation, TMLU negotiation and TMLU record keepin
 
 ## Open questions
 
-1. No context-map row carries the employee handed back from Talent acquisition to the Business Support Team's Membership & hiring, so no cross-domain contract was written and the tool design has no event.
-2. No context-map row carries onboarding training and materials, or team coaching, to Membership & hiring (the Team Management subdomains have no recorded links inside Business Support). That coaching is on request, by a member not party to the matter, is settled (guarantee 4; steward survey, Team Management 16).
+1. The context-map row "The hire handed over on the first day, from Talent acquisition" carries the employee handed back; no cross-domain contract is written for it yet, and the tool design has no event.
+2. No context-map row inside Business Support carries team coaching of the team's own members to Membership & hiring (the Team Management subdomains have no recorded links inside Business Support). That coaching is on request, by a member not party to the matter, is settled (guarantee 4; steward survey, Team Management 16).
 3. No context-map row carries "devices, accounts and access are ready" to Membership & hiring.
-4. What is handed over with a member who arrives by transfer from the Technical Team, and through which link.
+4. What is handed over with a member who arrives by transfer beyond the member's skills and remaining development needs (C50).
 5. What onboarding must cover, who judges that it has ended, and whether any record of it is kept beyond the two outputs.
 6. When a person counts as a member of the team (New-hire intake entry, open question 7).
 7. The hand-over to Responsibilities & TMLUs stays inside Team Management, where a model may be shared; whether it needs an agreed message is not decided.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/meaning-approval
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/meaning-approval
@@ -29,8 +30,8 @@ Promises the team, and everything that relies on the approved catalog (version h
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The proposed entry | A term, policy, invariant, state model or specification, put forward as a proposal, with its kind of rule where it is one | Domain modeling & context mapping (for example Glossary drafting, `pt:capability/glossary-drafting`; row "agreed model"); Catalog stewardship & change control; Knowledge acquisition & practitioner research (Evidence handoff, `pt:capability/evidence-handoff`; row "evidence") | no | always |
-| The evidence behind it | The sources and findings it rests on, with provenance | Knowledge acquisition & practitioner research (Practitioner researcher; row "evidence") | no | always for an external constraint or invariant; open for other kinds (open question 3) |
-| The team's agreement of the model | That the team has agreed, by consensus, the model the entry belongs to | Consensus decisions & escalation (Management domain). No context-map row carries it (open question 2) | no | for the first model (Product Ontology 1) |
+| The evidence behind it | The sources and findings it rests on, with provenance | Knowledge acquisition & practitioner research (Practitioner researcher; row "evidence") | no | always for an external constraint or invariant; *Proposed:* open for other kinds (open question 3) |
+| The team's agreement of the model | That the team has agreed, by consensus, the model the entry belongs to | Consensus decisions & escalation (Management domain), on the row "The team's decision rights, and its consensus on the first model" (Product Ontology 1); no cross-domain contract is written for it | no | for the first model (Product Ontology 1) |
 | The team's decision rights | The rights the team agreed once by consensus, saying how ordinary entries are approved | Catalog stewardship & change control (Ontology bundle setup, `pt:capability/ontology-bundle-setup`) | no | always for an ordinary entry (Product Ontology 1) |
 | Consistency checks and evidence summary | AI-prepared checks of the entry against the catalog and a summary of its evidence | Catalog stewardship & change control, with the Technical Team's validation tooling (row "ontology validation tooling") | no | always, before the decision |
 | The approval or decline | A person's decision on the proposed entry | The team by consensus for the first model; for an ordinary entry, as the team's decision rights provide (Product Ontology 1) | no | always |
@@ -40,7 +41,7 @@ Promises the team, and everything that relies on the approved catalog (version h
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The approved entry | The entry, now part of the approved catalog, with who approved it | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`; Catalog change control; Approved knowledge publishing); Contracts & MCP tool catalog (row "rules to enforce") | no: the approver is recorded as "the team" with the decision record id, or as a role id, never a person (R-39, 10 December 2026; `pt:catalog/contract/catalog-version-history`, guarantee 10) |
-| That an entry is declined | The decision not to approve, with the reason | The proposer (Domain modeler or Practitioner researcher) | no |
+| That an entry is declined | The decision not to approve, *Proposed:* with the reason | The proposer (Domain modeler or Practitioner researcher) | no |
 
 ## Preconditions
 
@@ -64,7 +65,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A proposed entry is looked for and none exists | `pt.not-found.proposed-entry-not-found` (*new*) | Nothing is approved | Check which entry is meant, or have it drafted |
+| *Proposed.* A proposed entry is looked for and none exists | `pt.not-found.proposed-entry-not-found` (*new*) | Nothing is approved | Check which entry is meant, or have it drafted |
 | A proposed entry is to be used as approved meaning and has not been approved | `pt.not-ready.proposed-entry-not-approved` (*new*) | It is not treated as approved (guarantee 1) | Put it for approval |
 | The proposed entry is declined | `pt.declined.proposed-entry-not-accepted` (*new*) | It is not part of the approved catalog (guarantee 4) | Change it and propose it again, or leave it as a proposal |
 | An external constraint or invariant cites no source the RAG holds | `pt.not-ready.rule-source-not-cited` (*new*) | It is not approved (guarantee 3) | Find and add the source through RAG source curation, then put it again |
@@ -73,7 +74,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | Evidence is to be used as approved meaning without approval | `pt.not-permitted.rag-source-is-not-a-rule` (existing) | Nothing is treated as a rule | Put the meaning for approval |
 | An ordinary entry is put for approval and the team has not agreed its decision rights | `pt.not-ready.decision-rights-not-agreed` | Nothing is approved on an assumed authority (precondition 3) | Agree the decision rights in Ontology bundle setup |
 | The first model is put for approval without the team's consensus on it | `pt.not-ready.first-model-not-agreed-by-team` | It is not approved (precondition 3, guarantee 6) | Take the model to the team's consensus decision |
-| The consistency checks cannot be prepared | `pt.provider-unavailable.consistency-checks-unavailable` (*new*) | The entry is not put for approval as checked | Restore the tooling and check again |
+| *Proposed.* The consistency checks cannot be prepared | `pt.provider-unavailable.consistency-checks-unavailable` (*new*) | The entry is not put for approval as checked | Restore the tooling and check again |
 
 ## Rules enforced
 
@@ -83,12 +84,12 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build`. All four are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/meaning-approval` | requires | `pt:capability/consensus-decision-making` | Stage 15 before stage 16; the first model is approved only on the team's consensus (Product Ontology 1). Proposed change from `precedes`; graph edge not yet changed |
-| `pt:capability/meaning-approval` | requires | `pt:capability/ontology-bundle-setup` | Ordinary entries are approved under the decision rights agreed in setup (Product Ontology 1). Proposed; graph edge not yet added |
+| `pt:capability/meaning-approval` | requires | `pt:capability/consensus-decision-making` | Stage 15 before stage 16; the first model is approved only on the team's consensus (Product Ontology 1) |
+| `pt:capability/meaning-approval` | requires | `pt:capability/ontology-bundle-setup` | Ordinary entries are approved under the decision rights agreed in setup (Product Ontology 1) |
 | `pt:capability/evidence-handoff` | precedes | `pt:capability/meaning-approval` | Stage 14 before stage 16; evidence reaches approval through the catalog (row "evidence"). Not `requires`: entries may be proposed without new evidence |
 | `pt:capability/catalog-version-history` | requires | `pt:capability/meaning-approval` | Catalog version history records a version only of approved meaning (`pt:catalog/contract/catalog-version-history`, error `pt.not-ready.meaning-not-approved-for-version`); same stage 16 |
 
@@ -98,12 +99,12 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 - Specification: [`../specifications/meaning-approval.feature`](../specifications/meaning-approval.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); guide 3 (`guidelines/product-ontology/03-knowledge-authority.md`)
 - Decisions (domain map "Decisions from review", ADR or DDR): steward survey, Product Ontology 1 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
-- Cross-domain contracts it relies on: none. The hand-overs it takes and gives are inside the Product Ontology domain; the team's agreement of the model would cross from the Management domain by no recorded row.
+- Cross-domain contracts it relies on: none. The hand-overs it takes and gives are inside the Product Ontology domain; the team's agreement of the model crosses from the Management domain on the row "The team's decision rights, and its consensus on the first model" (Product Ontology 1), for which no cross-domain contract is written yet.
 
 ## Open questions
 
 1. *Decided* (Product Ontology 1): see precondition 3 and guarantee 6.
-2. The team's agreement is a condition for the first model (Product Ontology 1); how it reaches this subdomain is still open (no context-map row).
+2. *Decided* (Product Ontology 1): the row is drawn. Still open: its cross-domain contract, which `pt-management` provides.
 3. Whether application and configurable policies need a cited source (entry, open question 3).
 4. Whether passing the consistency check is a condition, or its result is only put before the approver (entry, open question 4).
 5. Whether a DDR is needed for material behavioural choices (entry, open question 5).

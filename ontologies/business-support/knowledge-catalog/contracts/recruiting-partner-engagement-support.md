@@ -1,13 +1,14 @@
 ---
 id: bss:catalog/contract/recruiting-partner-engagement-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/recruiting-partner-engagement-support
 graph_nodes: [bss:capability/recruiting-partner-engagement-support]
-sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-074), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-054)]
+sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-074), ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (bss5-054), ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-025)]
 ---
 
 # Recruiting partner engagement support: capability contract
@@ -18,11 +19,11 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for help engaging a partner | That the team has chosen a partner and wants help engaging it | Membership & hiring (Product Team); *Proposed:* the sources name the team, not the subdomain | no | always |
+| Request for help engaging a partner | That the team has chosen a partner and wants help engaging it | Membership & hiring (Product Team), as `pt:event/member-selection-and-hiring/partner-engagement-help-requested` (bss3-025; bss5-054) | no | always |
 | The chosen partner | Which recruiting partner the team chose (a business, not a person) | The requesting team | no | always |
 | The partner's terms | What the partner offers and asks | Recruiting partners & agencies (external party, through an anti-corruption layer) | no | always |
 | Partner contract draft | The drafted contract | Contract support (Legal), provided by a third-party expert service | no | always |
-| Delegated signature and outside-buying limits | The limits a contract and an order must fit; set relative to the team's approved yearly budget (P-31; no separate Business Support limit, P-05), the upper dollar cap not yet set | Governance (Management Team), published in Service catalog & service levels | no | always |
+| Delegated signature and outside-buying limits | The limits a contract and an order must fit; set relative to the team's approved yearly budget (P-31; no separate Business Support limit, P-05); *Proposed:* the upper dollar cap, not yet set (K-18) | Governance (Management Team), published in Service catalog & service levels | no | always |
 | Privacy impact check result | Whether the partner's handling of personal data passed | Privacy & data protection (`bss:capability/data-protection-impact-checks`; People Enablement 10); read from `bss:event/data-protection-impact-checks/privacy-check-result-approved`, emitted by `approve-privacy-check-result`, with the partner (for a sole trader, the firm's trading name only), the result and the date, never the assessment's detail (fourth open register, bss4-054) | no | when the partner will handle personal data |
 | Vendor security check result | Whether the partner meets the vendor security requirements | Security policy & risk (`bss:capability/vendor-security-requirements`; People Enablement 10; open register bss-041); read from `bss:event/vendor-security-requirements/vendor-assessment-result-approved` (third open register, bss3-024) | no | when the partner will handle personal data |
 | Risk acceptance or exception | The owning team's written, time-limited acceptance of the risk within appetite where the policy allows it, or an exception recorded in Security policy & risk | The owning team; Security policy & risk | no | only when a check has failed |
@@ -31,8 +32,8 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Agreed terms | The terms agreed with the partner | The requesting team | no |
-| Signed partner contract | A contract in place with the partner | The requesting team; the partner | no |
+| Agreed terms | The terms agreed with the partner | The requesting team, sent to the team as one notice, `bss:event/recruiting-partner-engagement-support/partner-contract-signed` (bss5-054) | no |
+| Signed partner contract | A contract in place with the partner | The requesting team, sent to the team as one notice, `bss:event/recruiting-partner-engagement-support/partner-contract-signed` (bss5-054); the partner | no |
 | Contract for Management Team signature | A contract above the delegated limits | Governance (Management Team), by way of Contract support | no |
 
 ## Preconditions
@@ -56,12 +57,12 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not chosen a partner | `bss.not-ready.recruiting-partner-not-chosen` | No engagement starts | Chooses a partner (with `bss:capability/recruiting-partner-search` if it wants), then asks again |
-| It cannot be told whether the contract is within or above the delegated limits, because the limits have no values | `bss.undecided.delegated-limit-values` | No contract is signed on an assumed limit | Raises the open question (known gap in `CLAUDE.md`) |
+| *Proposed.* It cannot be told whether the contract is within or above the delegated limits, because the limits have no values | `bss.undecided.delegated-limit-values` | No contract is signed on an assumed limit | Raises the open question (known gap in `CLAUDE.md`) |
 | No approved privacy impact check result is recorded for a partner who will handle personal data | `bss.not-found.no-privacy-check-recorded` | The partner is not engaged | Asks Privacy & data protection for the check, then goes on |
 | No vendor security check result exists for a partner who will handle personal data | `bss.not-found.no-vendor-check-result` | The partner is not engaged | Asks for the check, then goes on |
 | The partner failed a check and no risk acceptance or recorded exception covers it | `bss.declined.recruiting-partner-failed-checks` | The partner is not engaged | Seeks another partner, or the owning team accepts the risk where the policy allows it |
-| The partner stops before terms are agreed | Open | Open: no source covers it | Open |
-| Contract support's third-party expert service cannot deliver the draft | Open: a code for Legal to define | Open | Open |
+| *Proposed.* The partner stops before terms are agreed | Open | Open: no source covers it | Open |
+| *Proposed.* Contract support's third-party expert service cannot deliver the draft | Open: a code for Legal to define | Open | Open |
 
 ## Rules enforced
 
@@ -76,7 +77,8 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/recruiting-partner-engagement-support` | Search ends with the team's choice; engagement starts from a chosen partner |
 | `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/data-protection-impact-checks` | Precondition 3 (People Enablement 10); a graph edge |
-| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/vendor-security-requirements` | Precondition 3; the capability that holds the vendor security check is named (open register bss-041). Edge to add to the graph |
+| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/vendor-security-requirements` | Precondition 3; the capability that holds the vendor security check is named (open register bss-041) |
+| `bss:capability/recruiting-partner-engagement-support` | precedes | `bss:capability/application-intake` | Shortlists come from engaged partners |
 
 The specification of `bss:capability/preliminary-candidate-screening` has "a recruiting partner the team has engaged" sending a shortlist. That is the partner's output, not this capability's, so no edge to screening is reported.
 

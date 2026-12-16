@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -29,7 +30,7 @@ sources:
 
 # TMLU procedures to the Management Team's Responsibilities & TMLUs: cross-domain contract
 
-Governance makes the TMLU procedures in force, and each approved change, known to the Management Team's own Responsibilities & TMLUs, so that a Management Team member's TMLU is drafted and agreed under them. It carries procedures only: no TMLU, no TMLU record and nothing about a member crosses this link. It is the same event Governance sends to Business Support (`mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force`), published once and sent to each consumer (Strategy & Governance other 18; Q-051 option B).
+The TMLU procedures in force, and each approved change, are made known from Governance to the Management Team's own Responsibilities & TMLUs, so that a Management Team member's TMLU is drafted and agreed under them. It carries procedures only: no TMLU, no TMLU record and nothing about a member crosses this link. It is the same event sent from Governance to Business Support (`mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force`), published once and sent to each consumer (Strategy & Governance other 18; Q-051 option B).
 
 ## Context-map link realized
 
@@ -37,19 +38,19 @@ Governance makes the TMLU procedures in force, and each approved change, known t
 | --- | --- | --- | --- |
 | Governance | Responsibilities & TMLUs | The TMLU procedures in force and their changes | Governance to Responsibilities & TMLUs |
 
-The row is not yet in [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md): the consumer named in Q-050 needs it, and Governance agrees it (second confirmation cycle, 10 December 2026). The cartographer draws it. Both ends are in the Management Team, so it appears in one map only.
+Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md), section 1 (Q-050, agreed in the second confirmation cycle, 10 December 2026). Both ends are in the Management Team, so it appears in one map only.
 
 ## Owner
 
 Governance subdomain, Strategy & Governance domain, Management Team. It owns the meaning of the TMLU procedures. Responsibilities & TMLUs (Team Management domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/tmlu-procedure-stewardship` (operation `approve-procedure-change`). Receiving capability: `mgmt:capability/member-tmlu-agreement` (operation `propose-tmlu-draft`, input "The TMLU procedures", named by `mgmt-team-management` in Q-050).
+Source capability: `mgmt:capability/tmlu-procedure-stewardship` (operation `approve-procedure-change`). Receiving capability: `mgmt:capability/member-tmlu-agreement` (operations `propose-tmlu-draft`, and `record-tmlu-agreed` for the version in force, mgmt3-060, input "The TMLU procedures", named by `mgmt-team-management` in Q-050).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow, with the identifier of the version in force (confirmed by Governance for open register 3, mgmt3-060 and R2-4.15); content not recorded | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7) |
+| The TMLU procedures in force | The procedures a TMLU negotiation, agreement, review and record follow, with the identifier of the version in force (confirmed by Governance for open register 3, mgmt3-060 and R2-4.15); content recorded only as far as Strategy & Governance 4 sets the interim procedures | no | When procedures are in force: the interim procedures until the full ones are published (stewardship contract, guarantees 1 and 7) |
 | That the procedures have changed | A fact about the procedures, with the version now in force | no | When a change is agreed and published (Strategy & Governance 3) |
 
 A drafted change is never exposed as the procedures (stewardship contract, guarantee 2).
@@ -80,8 +81,8 @@ Kind of interface: published language. Responsibilities & TMLUs takes the proced
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | Governance issues the interim procedures; drafting is not held back (Strategy & Governance 4) |
-| The procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Stop and raise the open question |
+| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | The interim procedures are issued in Governance; drafting is not held back (Strategy & Governance 4) |
+| *Proposed.* The procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Stop and raise the open question |
 
 ## Links
 

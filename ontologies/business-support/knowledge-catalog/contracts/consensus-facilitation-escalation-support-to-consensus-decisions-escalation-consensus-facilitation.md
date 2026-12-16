@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/consensus-facilitation-escalation-support-to-consensus-decisions-escalation-consensus-facilitation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -11,7 +12,7 @@ context_map_link:
   carries: "Consensus facilitation on every matter, with a check of the remaining steps; \"help has ended\" back"
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, pt:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, bss:catalog/specification/consensus-facilitation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-042, P-17), ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3), ontologies/business-support/domain-models/decisions-steward-survey.md (bss4-064), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)]
 ---
 
 # Consensus facilitation & escalation support to a Product Team's Consensus decisions & escalation, consensus facilitation: cross-domain contract
@@ -34,7 +35,8 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The facilitated discussion | The facilitation itself, by a person | no | When the team asks |
-| That the help has ended | Event `bss:event/consensus-facilitation/help-ended`, emitted by `bss:operation/consensus-facilitation/record-help-ended`: the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When Business Support's help with the request has ended |
+| That the help has ended | Event `bss:event/consensus-facilitation/help-ended` (*Proposed:* emitted by `bss:operation/consensus-facilitation/record-help-ended`): the request reference and the fact that help has ended; never what was said, and never whether the team reached consensus | no | When Business Support's help with the request has ended |
+| The check of the remaining steps | Guidance on which steps remain before escalation (`bss:capability/escalation-readiness-guidance`), offered after a failed facilitation or given when any member asks; guidance, never a condition of escalation (Product Team steward survey, Management 11) | no | After a facilitation has ended without consensus, or when a member asks |
 
 ## Required
 
@@ -42,6 +44,7 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 | --- | --- | --- | --- |
 | Request for consensus facilitation | That the team, or any one member, wants help reaching consensus; made by a person through the team's own request operation and Service request intake (steward survey, Coaching & Advice 3 and 4) | no | To start |
 | The matter to decide | The question as the team words it; it stays the team's | depends on the matter | To start |
+| Request for the check of the remaining steps | That the team, or any one member, asks for it | no | To give the check |
 
 ## Permitted interactions
 
@@ -58,14 +61,14 @@ This is a **service the team requests**. It is never an approval gate: a team ma
 | --- | --- | --- |
 | Consensus facilitation | Business Support | `bss:term/consensus-facilitation`; the entry is to be widened from hiring to every matter a team cannot settle by consensus (Coaching & Advice 1; fourth open register, bss4-064) |
 | Facilitated discussion | Business Support | `bss:term/facilitated-discussion` (bss4-064) |
-| Help has ended | none yet | *Proposed* term: Business Support's help with one request has ended; says nothing about the outcome; reported for the glossary (bss4-064) |
+| Help has ended | Business Support | `bss:term/help-has-ended`: Business Support's help with one request has ended; says nothing about the outcome (bss4-064; bss5-019) |
 | Confidentiality wall | Business Support | `bss:term/confidentiality-wall` (bss4-064) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| "Help has ended" or a facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without facilitation |
+| *Proposed.* "Help has ended" or a facilitation is asked for when no request was made | `bss.not-ready.consensus-facilitation-not-requested` | Asks, or decides without facilitation |
 | The facilitator is asked to decide the matter | `bss.declined.facilitator-does-not-decide` | Goes on seeking consensus |
 | The team, or anyone, asks what was said or whether consensus was reached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
 
@@ -77,5 +80,5 @@ This is a **service the team requests**. It is never an approval gate: a team ma
 
 ## Open questions
 
-1. The consuming operation on the Product Team side is `pt-management`'s to name and add (bss3-042).
+1. Settled: the Product Team consumes it in `pt:operation/facilitation-and-mediation-requests/record-help-request-closed` (bss3-042).
 2. What intake may record of a request for a confidential service (consensus facilitation contract, open question 6).

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/collective-separation-measures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/collective-separation-measures
@@ -12,6 +13,8 @@ sources:
   - mgmt:catalog/specification/collective-separation-measures
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/policy/advance-notice-of-a-collective-separation
+  - mgmt:catalog/policy/employment-and-payroll-records-kept
   - mgmt:catalog/contract/employee-record-keeping
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
@@ -23,7 +26,7 @@ sources:
 
 # Collective separation measures: capability contract
 
-Promises the Management Team that, when many people leave at once, the measure is planned from a recorded cause and the notices and consultation that apply are taken from Compliance for each place an affected person works and done before anyone is separated. It promises the people affected and their teams that the measure itself ends nobody's employment. It states no law: the RAG holds no source on collective notice or consultation.
+Promises the Management Team that, when many people leave at once, the measure is planned from a recorded cause and the notices and consultation that apply are taken from Compliance for each place an affected person works and done before anyone is separated. It promises the people affected and their teams that the measure itself ends nobody's employment. It states no law; the RAG holds US federal and Canada federal sources only (open question 1).
 
 ## Inputs
 
@@ -33,15 +36,15 @@ Promises the Management Team that, when many people leave at once, the measure i
 | Who is affected | The identity of each affected person, named here after teams may offer places (steward survey Human Resources 3). Open: the criteria (entry, open question 3) | Named in Employment & separation; held there | yes | always |
 | Where each affected person works | Work location (Management glossary) | Employee record keeping (Employment & separation); held there | yes | always |
 | The notice and reporting obligations for each place people work | Obligations and required controls, as published | Compliance. Open: which capability, and by what message (entry, open question 7) | no | always |
-| Places offered by teams | That a team offers an affected person a place; the team's own membership decision (steward survey Human Resources 3). Open: by what message and within what time | Membership & hiring of the offering team | yes | before the people are named |
+| Places offered by teams | That a team offers an affected person a place; the team's own membership decision (steward survey Human Resources 3). On the context-map row "Places offered to people affected by a collective measure". Open: within what time | Membership & hiring of the offering team | yes | before the people are named |
 | Headcount | The number of employees | Employee record keeping (Employment & separation; steward survey Human Resources 3) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The plan of the measure | The cause, the roles and teams affected and the timing; no named person | Open: whoever must agree it (entry, open question 5) | no |
-| That the notices and consultation that apply are done | A fact about the measure, for each place an affected person works. Open: who gives a notice that goes outside the company (entry, open question 8) | Employment & separation (termination decision); Compliance, for reporting back. Open: no context-map row | no |
+| *Proposed.* The plan of the measure | The cause, the roles and teams affected and the timing; no named person | Open: whoever must agree it (entry, open question 5) | no |
+| That the notices and consultation that apply are done | A fact about the measure, for each place an affected person works. Open: who gives a notice that goes outside the company (entry, open question 8) | Employment & separation (termination decision); *Proposed:* Compliance, for reporting back. Open: no context-map row | no |
 | The people affected, passed on for the termination decision | The identity of each affected person | Termination decision (Employment & separation) | yes |
 | What the company is told | A communication with no individual data. Open: its content | Brand & corporate communications. Open: no context-map row | no |
 
@@ -71,13 +74,13 @@ Promises the Management Team that, when many people leave at once, the measure i
 | --- | --- | --- | --- |
 | A measure is asked for and no cause is recorded | `mgmt.not-ready.no-separation-cause-recorded` | No measure is planned (guarantee 1) | Has the workforce plan agreed, or the decision that causes the departures signalled |
 | The employment record does not state where an affected person works | `mgmt.not-ready.work-location-not-recorded` | No place is assumed; the obligations for that person are not determined (guarantee 3) | Has the work location recorded in the employment record |
-| Compliance has not published the notice and reporting obligations for a place where an affected person works | `mgmt.not-ready.notice-obligations-not-published-for-work-location` | The notices and consultation are not reported as done for that place, and nobody working there is passed on (guarantee 4) | Asks Compliance for the obligations for that place |
+| *Proposed.* Compliance has not published the notice and reporting obligations for a place where an affected person works | `mgmt.not-ready.notice-obligations-not-published-for-work-location` | The notices and consultation are not reported as done for that place, and nobody working there is passed on (guarantee 4) | Asks Compliance for the obligations for that place |
 | The people affected are to be passed on for the termination decision and the notices and consultation that apply are not done | `mgmt.not-ready.notices-and-consultation-not-done` | Nobody is passed on (guarantee 4) | Completes the notices and consultation |
 | A termination is asked of the measure itself, or of a team | `mgmt.not-permitted.termination-not-decided-in-measure` | Nobody's employment is ended by the measure (guarantee 5) | Takes each case to the termination decision |
-| Whether the number of people leaving counts as "many at once" is asked | `mgmt.undecided.collective-measure-threshold` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| How who is affected is determined, or by which criteria, is asked | `mgmt.undecided.affected-people-criteria` | Nobody is recorded as affected on an assumed criterion | Stops and raises the open question (entry, open question 3) |
-| A transfer of people to a buyer is asked for, or how long teams have to offer places | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure (guarantee 8) | Stops and raises the open question (entry, Exceptions) |
-| With whom consultation is held, or who gives a notice outside the company, is asked | `mgmt.undecided.consultation-and-notice-parties` | Nothing is assumed | Stops and raises the open question (entry, open questions 6 and 8) |
+| *Proposed.* Whether the number of people leaving counts as "many at once" is asked | `mgmt.undecided.collective-measure-threshold` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* How who is affected is determined, or by which criteria, is asked | `mgmt.undecided.affected-people-criteria` | Nobody is recorded as affected on an assumed criterion | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A transfer of people to a buyer is asked for, or how long teams have to offer places | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure (guarantee 8) | Stops and raises the open question (entry, Exceptions) |
+| *Proposed.* With whom consultation is held, or who gives a notice outside the company, is asked | `mgmt.undecided.consultation-and-notice-parties` | Nothing is assumed | Stops and raises the open question (entry, open questions 6 and 8) |
 
 ## Rules enforced
 
@@ -85,7 +88,7 @@ Promises the Management Team that, when many people leave at once, the measure i
 - `mgmt:catalog/policy/published-roles-and-base-pay` (point 3) and the decision that the work-location record sits in Employment & separation: precondition 2 and guarantee 3.
 - Obligations are published once by Risk & Compliance for every domain (Management context map; no catalog rule): precondition 3 and guarantee 2.
 - "Personal data stays inside this domain" (Management domain map; no catalog entry): guarantee 7.
-- No external constraint is enforced: the law on collective notice and consultation is not in the RAG, so no catalog entry states it (open question 1).
+- `mgmt:catalog/policy/advance-notice-of-a-collective-separation` (external constraint; US federal and Canada federal only, no state or provincial law): precondition 4 and guarantee 4, where it applies; whether it applies to Durion is open (open question 1).
 
 ## Related capabilities
 
@@ -101,14 +104,14 @@ Outside this journey (`mgmt:journey/collective-separation`): employee record kee
 
 - Capability entry: [`../capabilities/collective-separation-measures.md`](../capabilities/collective-separation-measures.md)
 - Specification: [`../specifications/collective-separation-measures.feature`](../specifications/collective-separation-measures.feature)
-- Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
-- Decisions: Management domain map, Decisions from review: "Who owns people strategy, workforce planning, collective redundancy and outplacement?", "Who owns employment termination?", "Who owns time worked, leave and the record of where people work?"
-- Cross-domain contracts it relies on: none. No context-map row carries the obligations from Compliance to Employment & separation, the signals from Product portfolio management or Strategy, or the communication to Brand & corporate communications, so none could be written (open question 2).
+- Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/advance-notice-of-a-collective-separation.md`](../policies/advance-notice-of-a-collective-separation.md), [`../policies/employment-and-payroll-records-kept.md`](../policies/employment-and-payroll-records-kept.md)
+- Decisions: steward survey Human Resources 2, 3 and 4. Management domain map, Decisions from review: "Who owns people strategy, workforce planning, collective redundancy and outplacement?", "Who owns employment termination?", "Who owns time worked, leave and the record of where people work?"
+- Cross-domain contracts it relies on: none. No context-map row carries the obligations from Compliance to Employment & separation, the signal from Strategy, or the communication to Brand & corporate communications, so none could be written (open question 2).
 
 ## Open questions
 
-1. No law is stated. Which notices, consultation and reporting apply, to whom and how long before, in the US (federal and each state where an affected person works) and in Canada (federal and provincial), has no source in the RAG. Guarantees 2 and 4 say only that what Compliance has published is followed and done first.
-2. Four hand-overs cross a domain boundary with no context-map row: obligations from Compliance, with reporting back; the signal from Product portfolio management; the signal from Strategy; the communication to Brand & corporate communications. Reported, not invented.
+1. No law is stated. Which notices, consultation and reporting apply, to whom and how long before, in the US (federal and each state where an affected person works) and in Canada (federal and provincial), has a source in the RAG at US federal and Canada federal level only; state and provincial law has none. Guarantees 2 and 4 say only that what Compliance has published is followed and done first.
+2. Three hand-overs cross a domain boundary with no context-map row: obligations from Compliance, with reporting back; the signal from Strategy to workforce planning; the communication to Brand & corporate communications. Reported, not invented.
 3. Precondition 4 and guarantee 4 rest on steward survey Human Resources 3 (advance notice is a precondition); which notice applies still has no legal source.
 4. Who is affected is named here after teams may offer places (steward survey Human Resources 3); the criteria are open. No error code yet covers naming people before teams have had the chance to offer places (listed in the knock-on notes).
 5. Whether the plan of the measure needs the Management Team's consensus decision (entry, open question 5): the Outputs table leaves the recipient open.

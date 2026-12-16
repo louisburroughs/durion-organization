@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/trade-compliance-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/trade-compliance-advice
@@ -30,7 +31,7 @@ Promises a Product Team, or the Management Team's Compliance, that asks which sa
 | The question as put to the outside service | The trade question, as needed for the advice | External party: the third-party expert service | Open, as the question |
 | The approved trade-compliance advice | Which sanctions and export-control constraints apply, why, the jurisdiction of each, and any point left open | The one who asked. Open: no context-map row carries it (open question 1) | no |
 | The trade-compliance terms for a contract | The terms a contract must carry | Contract support (context map, section 1, "regulatory terms") | no |
-| The record of the approval | That the Regulatory advisor approved the advice before it was passed on | Regulatory & compliance advisory | no |
+| *Proposed.* The record of the approval | That the Regulatory advisor approved the advice before it was passed on | Regulatory & compliance advisory | no |
 
 ## Preconditions
 
@@ -55,14 +56,14 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The question does not say what it is about clearly enough to put to the outside service | `bss.not-ready.trade-question-not-stated` (*new*) | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the product, customer or deal and what is asked, then asks again |
+| *Proposed.* The question does not say what it is about clearly enough to put to the outside service | `bss.not-ready.trade-question-not-stated` (*new*) | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the product, customer or deal and what is asked, then asks again |
 | Advice is asked for and the Regulatory advisor has approved none | `bss.not-ready.trade-advice-not-approved` (*new*) | Nothing has been passed on (guarantee 3) | Waits; asks the Regulatory advisor |
-| The Regulatory advisor does not accept what was prepared from the service's advice | `bss.declined.trade-advice-not-accepted` (*new*) | The advice does not stand and is not passed on. Open: what happens next | The Regulatory advisor has it prepared again or goes back to the service |
+| *Proposed.* The Regulatory advisor does not accept what was prepared from the service's advice | `bss.declined.trade-advice-not-accepted` (*new*) | The advice does not stand and is not passed on. Open: what happens next | The Regulatory advisor has it prepared again or goes back to the service |
 | This capability is asked to classify a product, to screen a customer or decide a screening result, or to approve or refuse a deal | `bss.declined.trade-advice-decides-nothing` (*new*) | Nothing is classified, screened, approved or refused here (guarantees 4 to 6) | Classification: the Product Team. Screening: the Management Team's Compliance. The deal: the team |
-| The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is passed on, and none is given in its place (guarantee 3). Open: what happens next | Open (entry, open question 9) |
-| The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 5) |
-| The advice is to pass to Compliance or a Product Team and no context-map row or cross-domain contract carries it | `bss.undecided.trade-advice-handover-message` (*new*) | Open | Stops and raises the open question (open question 1) |
-| The advice says a deal or a customer cannot go ahead, and it must be known what follows | `bss.undecided.trade-advice-against-a-deal` (*new*) | Nothing is assumed; the advice stands as advice | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is passed on, and none is given in its place (guarantee 3). Open: what happens next | Open (entry, open question 9) |
+| *Proposed.* The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The advice is to pass to Compliance or a Product Team and no context-map row or cross-domain contract carries it | `bss.undecided.trade-advice-handover-message` (*new*) | Open | Stops and raises the open question (open question 1) |
+| *Proposed.* The advice says a deal or a customer cannot go ahead, and it must be known what follows | `bss.undecided.trade-advice-against-a-deal` (*new*) | Nothing is assumed; the advice stands as advice | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 

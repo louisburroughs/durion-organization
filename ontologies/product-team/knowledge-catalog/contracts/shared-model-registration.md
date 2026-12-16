@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/shared-model-registration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/shared-model-registration
@@ -49,7 +50,7 @@ Promises the team that a registered model is adopted into its product only once 
 | A model offered for registration | The model, with this team named as its governing team | Shared semantic model registry, Technical Team (`tech:capability/semantic-model-registration`) | no |
 | The governing team's decision on a change | Whether a model the team governs changes, and the new version if it does | Shared semantic model registry, Technical Team | no |
 | A decision not to adopt, with its reason | That the team decided not to adopt a registered model, and why; only when the team chooses to share it (Knowledge Engineering 6) | Shared semantic model registry, Technical Team (`tech:capability/model-adoption-record`) | no |
-| The governing team's authorization of reuse | Whether another Durion product may reuse a model this team governs (Product Ontology 15) | The asking team; Shared semantic model registry, Technical Team. Open: no row names it; Intellectual property support (Business Support) advises, on no recorded row | no |
+| The governing team's authorization of reuse | Whether another Durion product may reuse a model this team governs (Product Ontology 15) | The asking team; Shared semantic model registry, Technical Team. *Proposed:* Open: no row names it. Intellectual property support (Business Support) advises, on the two-way row "Advice on authorizing reuse of a registered model" | no |
 
 ## Preconditions
 
@@ -82,12 +83,12 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A model judged not compatible is proposed for adoption | `pt.declined.shared-model-not-compatible` (new) | Nothing is adopted (guarantee 2) | Model that part of the domain within the product |
 | An offer, adoption or change is relied on before the Domain modeler has approved it | `pt.not-ready.shared-model-proposal-not-approved` (new) | Nothing is offered, adopted or changed (guarantee 5) | Put it to the Domain modeler |
 | The Domain modeler does not approve an offer, adoption or change | `pt.declined.shared-model-proposal-not-approved` (new) | Nothing is offered, adopted or changed | Change the proposal, or leave it |
-| A registered model is asked for and the registry holds none | `pt.not-found.registered-model-not-found` (new) | Nothing is adopted | Check which model is meant, or model it within the product |
+| *Proposed.* A registered model is asked for and the registry holds none | `pt.not-found.registered-model-not-found` (new) | Nothing is adopted | Check which model is meant, or model it within the product |
 | The team is to change a shared model another team governs | `pt.not-permitted.shared-model-changed-only-by-governing-team` (new) | The model is unchanged (guarantee 6) | Put the change to the governing team |
 | A model is to be offered before its meaning is approved | `pt.not-ready.offered-model-not-in-approved-catalog` | Nothing is offered (precondition 2) | Put the meaning for approval first |
-| Whether a model is registrable must be said and no criteria exist | `pt.undecided.shared-model-registrability-not-defined` (new) | The offer stands as made; nothing is assumed registered | Stop and raise the open question (open question 3) |
-| The Technical Team's generalization would change an offered model's terms | `pt.undecided.shared-model-generalization` (new) | The model is unchanged | Stop and raise the open question (open question 4) |
-| A version of a model must be named and no convention exists | `pt.undecided.shared-model-versioning-convention` (new) | No version is named on an assumption | Stop and raise the open question (open question 5) |
+| *Proposed.* Whether a model is registrable must be said and no criteria exist | `pt.undecided.shared-model-registrability-not-defined` (new) | The offer stands as made; nothing is assumed registered | Stop and raise the open question (open question 3) |
+| *Proposed.* The Technical Team's generalization would change an offered model's terms | `pt.undecided.shared-model-generalization` (new) | The model is unchanged | Stop and raise the open question (open question 4) |
+| *Proposed.* A version of a model must be named and no convention exists | `pt.undecided.shared-model-versioning-convention` (new) | No version is named on an assumption | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
 
@@ -98,29 +99,29 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 
 ## Related capabilities
 
-Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
+Both are typed edges in the Product Team graph. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/shared-model-registration` | requires | `tech:capability/model-reuse-compatibility-assessment` | Adoption holds only on a compatibility judgement made with its method (precondition 3); in `tech:journey/shared-model-reuse` compatibility assessment (stage 2) comes before adoption (stage 3) |
 | `pt:capability/shared-model-registration` | parallel_with | `tech:capability/shared-model-adoption-support` | Both at stage 9, "Reuse of shared semantic models" |
 
-The edge `pt:capability/shared-asset-dependency-tracking` requires this capability is reported in the [shared asset dependency tracking contract](shared-asset-dependency-tracking.md).
+The edge `pt:capability/shared-model-registration` precedes `pt:capability/shared-asset-dependency-tracking` (order only, Product Ontology 16) is reported in the [shared asset dependency tracking contract](shared-asset-dependency-tracking.md).
 
 ## Links
 
 - Capability entry: [`../capabilities/shared-model-registration.md`](../capabilities/shared-model-registration.md)
 - Specification: [`../specifications/shared-model-registration.feature`](../specifications/shared-model-registration.feature)
 - Rules: [`one-register-of-recommendations-and-adoptions`](../../../technical/knowledge-catalog/policies/one-register-of-recommendations-and-adoptions.md), [`product-teams-stay-accountable-for-their-ontologies`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
-- Decisions: Technical Team domain map, Decisions from review, "Who governs shared semantic models?"
-- Cross-domain contracts it relies on: [`shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry`](../../../technical/knowledge-catalog/contracts/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md) (Technical Team, draft) carries the registry-to-team direction of the row "shared model registry; originating team governs", including the notice of a proposed version (tech4-063). The team-to-registry direction has none, and which side owns one is not recorded (open question 6).
+- Decisions: Technical Team domain map, Decisions from review, "Who governs shared semantic models?"; steward survey, Product Ontology 2 and 15 (`ontologies/product-team/domain-models/decisions-steward-survey.md`); Knowledge Engineering 6 (Technical Team); third open register pt3-043.9; fourth open register tech4-063 and P-33.
+- Cross-domain contracts it relies on: [`shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry`](../../../technical/knowledge-catalog/contracts/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry.md) (Technical Team, draft) carries the registry-to-team direction of the row "shared model registry; originating team governs", including the notice of a proposed version (tech4-063). That contract covers both directions of the two-way row (its Required section) and is governed by the Shared semantic model registry.
 
 ## Open questions
 
-1. *Decided* (Product Ontology 15): the governing team authorizes reuse inside Durion, with Intellectual property support advising (guarantee 7). Which row carries the authorization and the advice is open.
+1. *Decided* (Product Ontology 15): the governing team authorizes reuse inside Durion, with Intellectual property support advising (guarantee 7). Which row carries the authorization is open; Intellectual property support advises on the two-way row "Advice on authorizing reuse of a registered model".
 2. *Decided* (third open register, pt3-043.9, 10 December 2026): by notice through the registry to every recorded adopter before a new version is published; comments are advice and nothing waits for approval (guarantee 9). `pt.undecided.reusers-consultation-before-change` retires with no replacement; the gap on stage 5 of `pt:journey/shared-model-contribution` can be removed. *Decided (fourth open register, tech4-063, 11 December 2026):* the Technical Team's `shared-model-fault-notification` sends the notice by its operation `issue-proposed-version-notice`; this capability receives it as an input when the team is an adopter (Inputs, "The notice of a proposed version").
 3. What makes a model registrable (gap on stage 3 of `tech:journey/shared-model-registration`).
 4. Whether generalization of a model's terms by the Technical Team changes the model (gap on stage 2 of the same journey).
 5. The versioning convention for registered models (gap on stage 2 of `tech:journey/shared-model-version-update`). Kept open by the third open register (pt3-043.11): it waits on a convention the Technical Team proposes and Standards approves; `pt.undecided.shared-model-versioning-convention` stays until then. *In part (fourth open register, P-33, The Board, 11 December 2026; draft):* a minor version adds meaning existing adopters can ignore (a new concept, relationship or optional property); a patch changes no meaning (wording, a typo, an example, a source, formatting); a major step is any change of meaning. The convention as a whole still waits on Standards.
-6. Which side owns the cross-domain contract for the two-way row "shared model registry; originating team governs".
+6. *Settled:* the registry's contract covers both directions and the registry governs it (that contract, Owner).
 7. *Decided* (Product Ontology 2): a model is offered only after its meaning is approved (precondition 2).

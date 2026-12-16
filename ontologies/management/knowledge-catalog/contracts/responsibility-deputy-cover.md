@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/responsibility-deputy-cover
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/responsibility-deputy-cover
@@ -32,7 +33,7 @@ Promises the Management Team that each responsibility one of its members holds h
 | The allocation of responsibilities | Which member holds which responsibility | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs | always |
 | The proposed deputy | Which member is proposed to step in for a responsibility | Management Team responsibilities steward | yes | when a deputy is named |
 | The deputy's agreement | That the proposed member agrees to deputise | The member proposed; the graph has no role for a member as such | yes | always, before a deputy is recorded (rests on the candidate mode reason) |
-| That a member is suddenly unavailable | That a Management Team member is unavailable without notice; never the reason. Open: who says so and on what evidence (entry, open question 6) | Open | yes | when deputies step in for a sudden unavailability |
+| *Proposed.* That a member is suddenly unavailable | That a Management Team member is unavailable without notice; never the reason. Open: who says so and on what evidence (entry, open question 6) | Open | yes | when deputies step in for a sudden unavailability |
 | That a member is or will be absent for a long period | The fact of the long absence, and of the return; never the reason. Open: what makes an absence long (entry, open question 7) | Payroll & benefits (Leave administration), at the start of the absence and at return, on the row "Payroll & benefits -> Responsibilities & TMLUs" (steward survey decision, Human Resources 16) | yes; the leave record stays in Payroll & benefits | when cover is planned for a long absence |
 
 ## Outputs
@@ -40,9 +41,9 @@ Promises the Management Team that each responsibility one of its members holds h
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The deputy cover | For each responsibility a member holds: the named deputy | Responsibilities & TMLUs; Management Team responsibilities steward | yes; held in Responsibilities & TMLUs |
-| A responsibility with no deputy | Which responsibility has no named deputy; it names no person (*Proposed*, following the coverage finding) | Responsibilities & TMLUs; Management Team responsibilities steward. Open: whether it also goes to Membership & hiring (entry, open question 4) | no |
+| A responsibility with no deputy | Which responsibility has no named deputy; it names no person (*Proposed*, following the coverage finding) | Responsibilities & TMLUs; Management Team responsibilities steward. *Proposed:* Open: whether it also goes to Membership & hiring (entry, open question 4) | no |
 | The deputy activation | That the named deputy has stepped in for a responsibility of an unavailable or absent member | Responsibilities & TMLUs; Project management (Management Team work coordinator, "replanning of the absent member's work") | yes; held in Responsibilities & TMLUs |
-| Critical accounts the deputy may need | Open: what is passed, if anything; no context-map row (entry, open question 1) | Open (Workplace technology & support; graph, "emergency access to critical accounts the deputy may need") | Open |
+| *Proposed.* Critical accounts the deputy may need | Open: what is passed, if anything; no context-map row (entry, open question 1) | Open (Workplace technology & support; graph, "emergency access to critical accounts the deputy may need") | Open |
 
 ## Preconditions
 
@@ -67,16 +68,16 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). New codes a
 | No allocation of responsibilities exists to work from | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | No deputy is recorded and no cover is reported | Has the responsibilities allocated (Responsibility allocation), then starts again |
 | A deputy is to be recorded and the member proposed has not agreed | `mgmt.not-ready.deputy-not-agreed` (new) | No deputy is recorded; the responsibility stays reported as having no deputy (guarantee 2) | Asks the member, or proposes another. What happens when nobody agrees is Open |
 | Deputies are to step in, or cover is asked for an absence, and no sudden unavailability or long absence of the member is known to the team | `mgmt.not-ready.member-unavailability-not-known` (new) | No deputy activation is recorded | Waits until the unavailability or absence is known to the team |
-| A deputy is asked for, or is to step in, for a responsibility that has no named deputy | `mgmt.not-found.deputy-not-named` (new) | Nothing is returned as a deputy; no activation is recorded for that responsibility | Names a deputy with that member's agreement, or takes the responsibility to Responsibility allocation |
+| *Proposed.* A deputy is asked for, or is to step in, for a responsibility that has no named deputy | `mgmt.not-found.deputy-not-named` (new) | Nothing is returned as a deputy; no activation is recorded for that responsibility | Names a deputy with that member's agreement, or takes the responsibility to Responsibility allocation |
 | Deputy cover is asked to reallocate a responsibility, administer a leave or grant access | `mgmt.not-permitted.reallocation-leave-or-access-outside-deputy-cover` (new) | Nothing of the allocation, the leave or access changes (guarantees 5 and 6) | Takes it to Responsibility allocation, Payroll & benefits or Workplace technology & support |
-| Whether cover is stale is asked | `mgmt.undecided.stale-deputy-cover` (new) | No cover is reported as stale | Stops and raises the open question (entry, open question 3) |
-| No member agrees or is able to deputise, or the named deputy is unavailable too | `mgmt.undecided.no-deputy-available` (new) | No deputy is recorded or activated; nothing is passed to Membership & hiring on this capability's word | Stops and raises the open question (entry, open questions 4 and 5) |
-| Whether, in a long absence, the deputy holds the responsibility for the whole absence or only until the team reallocates is asked | `mgmt.undecided.deputy-cover-and-reallocation-in-long-absence` (new) | The deputies are given for planning only (guarantee 4); no activation for the length of the absence is recorded | Stops and raises the open question (entry, open question 2) |
-| Whether an absence counts as long is asked | `mgmt.undecided.long-absence-not-defined` (existing) | No cover is planned on an assumed length | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* Whether cover is stale is asked | `mgmt.undecided.stale-deputy-cover` (new) | No cover is reported as stale | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* No member agrees or is able to deputise, or the named deputy is unavailable too | `mgmt.undecided.no-deputy-available` (new) | No deputy is recorded or activated; nothing is passed to Membership & hiring on this capability's word | Stops and raises the open question (entry, open questions 4 and 5) |
+| *Proposed.* Whether, in a long absence, the deputy holds the responsibility for the whole absence or only until the team reallocates is asked | `mgmt.undecided.deputy-cover-and-reallocation-in-long-absence` (new) | The deputies are given for planning only (guarantee 4); no activation for the length of the absence is recorded | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Whether an absence counts as long is asked | `mgmt.undecided.long-absence-not-defined` (existing) | No cover is planned on an assumed length | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
 
-- No policy or invariant about deputies exists. Guarantees 1, 2, 3 and 4 rest on the graph's description, mode reason and relations and on the journey map, which are candidates.
+- No policy or invariant about deputies exists. Guarantees 1, 2, 3 and 4 rest on the accepted specification.
 - Management domain map, Decisions from review, "Where does a team member's long absence sit?" (no catalog policy states it yet): guarantee 5.
 - Management domain map, Decisions from review, "Who holds emergency (break-glass) access to critical accounts held by one person or one team?", and `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`: guarantee 6.
 
@@ -97,7 +98,7 @@ No edge to the other three teams' capabilities of stage 3 (`bss:capability/respo
 - Rules: none of its own; [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md) for the access a deputy may need.
 - Decisions: Management domain map, Decisions from review: "Where does a team member's long absence sit?"; "Who holds emergency (break-glass) access to critical accounts held by one person or one team?"; "Who holds the company-wide view of key-person dependency?"
 - Neighbouring contracts: [`member-departure-handover`](member-departure-handover.md) (guarantee 4, cover planned for a long absence); [`leave-administration`](leave-administration.md) (guarantees 4 and 5).
-- Cross-domain contracts it relies on: none exists, and none was written. What passes to Project management stays inside the Team Management domain, where subdomains may share a model. No context-map row links Responsibilities & TMLUs with Payroll & benefits or with Workplace technology & support.
+- Cross-domain contracts it relies on: none exists, and none was written. What passes to Project management stays inside the Team Management domain, where subdomains may share a model. The row Payroll & benefits -> Responsibilities & TMLUs (Human Resources 16) carries the fact of a long absence and of the return; no cross-domain contract is written for it. No context-map row links Responsibilities & TMLUs with Workplace technology & support for a deputy's access.
 
 ## Open questions
 

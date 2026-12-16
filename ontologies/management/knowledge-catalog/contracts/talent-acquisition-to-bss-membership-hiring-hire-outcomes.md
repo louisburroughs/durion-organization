@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -44,7 +45,7 @@ Mirrored in the Business Support map (Management Team: Membership & hiring, "The
 
 Talent acquisition (Human Resources, Management Team) owns the meaning of the hire approval, the decline and the withdrawal notice. Membership & hiring (Team Management, Business Support Team) is its customer and owns what the team does next. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving operation, named by `bss-team-management`: `bss:operation/hiring-under-corporate-procedures/record-hire-outcome` (its `consumes` entries are Business Support's to add, bss3-013).
+Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving operation, named by `bss-team-management`: `bss:operation/hiring-under-corporate-procedures/record-hire-outcome` (its three `consumes` entries are written, bss3-013).
 
 ## Exposed
 
@@ -87,7 +88,7 @@ Kind of interface: a service (the outcome of taking on the person the team selec
 
 ## Links
 
-- Capability contract on the Management side: [new-hire-intake](new-hire-intake.md). Business Support: its hiring under corporate procedures contract (`bss-team-management`).
+- Capability contract on the Management side: [new-hire-intake](new-hire-intake.md). Business Support: [`hiring-under-corporate-procedures`](../../../business-support/knowledge-catalog/contracts/hiring-under-corporate-procedures.md).
 - Same pattern: [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md) (Product Teams), [`talent-acquisition-to-tech-membership-hiring-hire-outcomes`](talent-acquisition-to-tech-membership-hiring-hire-outcomes.md) (Technical Team).
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md)
 

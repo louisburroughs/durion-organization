@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/team-rebuild-cooperation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/team-rebuild-cooperation
@@ -12,6 +13,8 @@ sources:
   - pt:catalog/specification/team-rebuild-cooperation
   - pt:catalog/policy/team-selects-its-own-members
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - pt:catalog/invariant/consensus-not-voting
+  - mgmt:catalog/invariant/only-management-ends-employment
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -66,8 +69,8 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 | Cooperation is asked for and Product portfolio management is not forming or rebuilding the team | `pt.not-ready.team-formation-or-rebuild-not-under-way` | Nothing is recorded or passed on; the team's membership stays its own | Use the team's own Member selection and hiring or Technical Team member selection |
 | The capability is asked to choose a member during a formation or a rebuild | `pt.not-permitted.member-choice-in-portfolio-management` | No member is selected here (guarantee 1) | Take the matter to Product portfolio management (Management Team) |
 | A formed member is to be passed on and the person's joining the team is not recorded | `pt.not-ready.member-arrival-not-recorded` | Nobody is passed on (precondition 2) | Record that the member has joined, then start again |
-| Membership is to be recorded as back in the team's hands, and no rule says what shows that it is | `pt.undecided.membership-return-point` | Open: the point of return is not defined | Stop and raise the open question (open question 3) |
-| The team's side is needed and the team has no members yet, or too few to hold its roles or reach consensus | `pt.undecided.team-side-without-members` | Open: no source says who holds the team's side | Stop and raise the open question (open question 4) |
+| *Proposed.* Membership is to be recorded as back in the team's hands, and no rule says what shows that it is | `pt.undecided.membership-return-point` | Open: the point of return is not defined | Stop and raise the open question (open question 3) |
+| *Proposed.* The team's side is needed and the team has no members yet, or too few to hold its roles or reach consensus | `pt.undecided.team-side-without-members` | Open: no source says who holds the team's side | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
@@ -80,7 +83,7 @@ Promises Product portfolio management (Management Team) that, while it forms a t
 
 ## Related capabilities
 
-Report only; proposed, not in a graph.
+All in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -89,6 +92,7 @@ Report only; proposed, not in a graph.
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/member-selection-and-hiring` | Guarantee 4: the team's own selection and hiring resume after the return (`mgmt:journey/product-team-rebuild`, stage 7). Whether it also runs during the rebuild is open (open question 5), so not `requires` |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/technical-team-member-selection` | Stage 1 before stage 5 of `bss:journey/new-team-hiring-readiness`; mere order |
 | `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/new-member-onboarding` | Guarantee 3: formed members are passed on to onboarding (`pt:journey/team-rebuild`, stages 1 and 2) |
+| `pt:capability/team-rebuild-cooperation` | precedes | `pt:capability/tmlu-negotiation` | Guarantee 3: formed members negotiate their TMLU in Responsibilities & TMLUs (scenario "Formed members negotiate their commitments with the team") |
 
 ## Links
 

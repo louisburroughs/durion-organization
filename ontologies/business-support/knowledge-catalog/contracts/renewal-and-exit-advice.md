@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/renewal-and-exit-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/vendor-relationship-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/renewal-and-exit-advice
@@ -43,14 +44,14 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for advice | That a team asks for advice on a vendor relationship that has come up for decision (entry, "Starts when") | Purchasing & outside services (Product Team). The only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 3) | no | always |
+| Request for advice | That a team asks for advice on a vendor relationship that has come up for decision (entry, "Starts when") | Purchasing & outside services (Product Team). The row "sourcing and vendor advice" is one-way, out to the team, and names Sourcing & purchasing advice; the subdomain's own row "Vendor management advice" carries supplier-risk guidance and the checklist only (Open question 3) | no | always |
 | The vendor relationship and what brings it up | Which vendor relationship it is, and whether its term, a renewal date or the team's changed need brings it up for decision (specification, Background) | Purchasing & outside services (Product Team); the Team purchasing coordinator | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 9) | always |
 | The notice date | The date by which the team must give notice under the vendor contract, as the team states it (decisions-steward-survey.md, Procurement Advisory 3) | Purchasing & outside services (Product Team) | no | conditional: when the relationship has a notice date |
-| Performance, spend and contract terms of the relationship | What the team holds about how the vendor has performed, what has been spent and what the contract's terms are (graph, mode reason: "terms, spend and options") | Open: the team states them itself; no context-map row carries them to Vendor management advice (Open question 2) | no (subject to Open question 9) | Open |
-| Alternative sources | A comparison with alternative sources at renewal (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain) | no | Open: when alternatives were reviewed |
-| The vendor's standing against current security requirements | The result of a re-check of the vendor (graph, Vendor security liaison's contribution) | Security policy & risk (`bss:capability/vendor-security-requirements`), which signs off the result; Vendor management advice only explains it (`vendor-security-requirements-guidance`; second confirmation cycle, Q-100 option (a)) | no | Open (Open question 5) |
-| Contract obligation advice | What the signed contract obliges, as approved by the Contract counsel | Contract support, through the team that received it. Open: no row to Vendor management advice (Open question 4) | Open (that contract, open question 3) | Open (Open question 6) |
-| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record does not cross | conditional: in `bss:journey/vendor-failure-advice` (stage 4), when the failure was such an incident |
+| Performance, spend and contract terms of the relationship | What the team holds about how the vendor has performed, what has been spent and what the contract's terms are (graph, mode reason: "terms, spend and options") | *Proposed:* Open: the team states them itself; no context-map row carries them to Vendor management advice (Open question 2) | no (subject to Open question 9) | *Proposed:* Open |
+| Alternative sources | A comparison with alternative sources at renewal (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain) | no | *Proposed:* Open: when alternatives were reviewed |
+| The vendor's standing against current security requirements | The result of a re-check of the vendor (graph, Vendor security liaison's contribution) | Security policy & risk (`bss:capability/vendor-security-requirements`), which signs off the result; Vendor management advice only explains it (`vendor-security-requirements-guidance`; second confirmation cycle, Q-100 option (a)) | no | *Proposed:* Open (Open question 5) |
+| Contract obligation advice | What the signed contract obliges, as approved by the Contract counsel | *Proposed:* Contract support, through the team that received it. Open: no row to Vendor management advice (Open question 4) | *Proposed:* Open (that contract, open question 3) | *Proposed:* Open (Open question 6) |
+| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support), over the row "summary of a vendor incident's outcome and the notification decision, without the incident record" | no: the record does not cross | conditional: in `bss:journey/vendor-failure-advice` (stage 4), when the failure was such an incident |
 
 ## Outputs
 
@@ -58,15 +59,15 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 | --- | --- | --- | --- |
 | The proposed advice | Advice prepared and awaiting approval | Vendor relationship advisor | no (subject to Open question 9) |
 | The approved advice | Advice on whether and how to renew, renegotiate or end the vendor relationship; advice the team may follow or not | Purchasing & outside services (Product Team) | no (subject to Open question 9) |
-| The record of the approval | That the Vendor relationship advisor approved, or did not accept, the advice | Vendor management advice | no |
+| *Proposed.* The record of the approval | That the Vendor relationship advisor approved, or did not accept, the advice | Vendor management advice | no |
 | Advice-not-ready warning | Before the notice date passes, that the advice is not ready; it carries no unapproved advice (Procurement Advisory 3) | Purchasing & outside services (Product Team) | no |
-| Record of the advice | Open (entry, open question 10) | Open | Open |
+| *Proposed.* Record of the advice | Open (entry, open question 10) | Open | Open |
 
 ## Preconditions
 
 1. The team has asked for the advice. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
 2. The team has stated which vendor relationship it is and what brings it up for decision (specification, Background; journey trigger).
-3. Before advice is given to the team: the Vendor relationship advisor has approved it (scenario "Advice reaches the team only after the Vendor relationship advisor has approved it"; rests on the candidate mode in the graph).
+3. Before advice is given to the team: the Vendor relationship advisor has approved it (scenario "Advice reaches the team only after the Vendor relationship advisor has approved it"; decisions-steward-survey.md, Procurement Advisory 3: unapproved advice is not released).
 
 ## Guarantees
 
@@ -95,13 +96,13 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | The team has not stated which vendor relationship it is or what brings it up for decision (precondition 2) | `bss.not-ready.vendor-relationship-up-for-decision-not-stated` | Nothing is prepared; nothing is decided for the team | States both, then asks again |
 | Advice is looked for and the Vendor relationship advisor has approved none (precondition 3) | `bss.not-ready.renewal-and-exit-advice-not-approved` | Nothing has been given to the team (guarantee 2); before a stated notice date the team is warned that the advice is not ready (guarantee 7) | Waits, or decides without the advice before its notice date; asks the Vendor relationship advisor |
-| The Vendor relationship advisor does not accept the prepared advice | `bss.declined.renewal-and-exit-advice-not-accepted` | The advice does not stand and is not given. Open: what happens beyond preparing it again (Open question 7) | The advice is prepared again |
+| *Proposed.* The Vendor relationship advisor does not accept the prepared advice | `bss.declined.renewal-and-exit-advice-not-accepted` | The advice does not stand and is not given. Open: what happens beyond preparing it again (Open question 7) | The advice is prepared again |
 | The capability is asked to decide, or to approve or refuse the team's decision | `bss.declined.renewal-decision-stays-with-team` | Nothing is decided, approved or refused (guarantees 3 and 5) | The team decides, within its limits |
 | The capability is asked to give notice, or to draft, negotiate or sign renewal or termination terms | `bss.not-permitted.renewal-terms-and-notice-handled-elsewhere` | No notice is given and nothing is drafted, negotiated or signed (guarantee 4) | The team takes its decision to Contract support with its own contract request |
 | The capability is asked to say what the signed contract obliges | `bss.declined.renewal-advice-gives-no-contract-reading` | No reading of the contract is given here (guarantee 6) | Asks Contract support for contract obligation advice |
-| Performance, spend, contract terms or the team's decision are to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.renewal-advice-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself, and takes its decision to Contract support itself; the open question stays raised (Open questions 2 and 4) |
-| The request comes neither from a Product Team nor from the People-practice trainer for a training provider | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 8 |
-| Advice is looked for and none has been asked for or prepared | `bss.not-found.no-renewal-and-exit-advice-given` | Nothing is returned as advice | Asks for the advice |
+| *Proposed.* Performance, spend, contract terms or the team's decision are to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.renewal-advice-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself, and takes its decision to Contract support itself; the open question stays raised (Open questions 2 and 4) |
+| *Proposed.* The request comes neither from a Product Team nor from the People-practice trainer for a training provider | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 8 |
+| *Proposed.* Advice is looked for and none has been asked for or prepared | `bss.not-found.no-renewal-and-exit-advice-given` | Nothing is returned as advice | Asks for the advice |
 
 No longer an error (decisions-steward-survey.md, Legal 8): a customer contract up for decision. The team is pointed to Contract support (guarantee 11), so `bss.undecided.renewal-advice-for-customer-contract` is not used here; it is retired (second open register, point 16, confirmed 10 December 2026).
 
@@ -111,7 +112,7 @@ No longer an error here (fourth open register bss4-022): whether a security re-c
 
 - `bss:catalog/policy/procurement-advice-is-advisory`: precondition 1, guarantees 3, 4 and 5, and the declined error on the decision.
 - `bss:catalog/policy/legal-advice-from-third-party-expert-service`: guarantee 6 and its declined error.
-- Graph, candidate mode (AI-led and human-approved): precondition 3 and guarantee 2. Not a catalog rule.
+- decisions-steward-survey.md, Procurement Advisory 3 (unapproved advice is not released): precondition 3 and guarantee 2. Not a catalog rule.
 - Secondary mode deterministic (second open register bss2-052): guarantee 7, the warning sent with no approval before it and reviewed after it is sent.
 
 ## Related capabilities
@@ -133,7 +134,7 @@ No edge is reported to `pt:capability/renewal-management` (stage 1): it concerns
 - Specification: [`../specifications/renewal-and-exit-advice.feature`](../specifications/renewal-and-exit-advice.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md)
 - Decisions: Business Support domain map, scope decisions "Procurement" and "Funding"; Decisions from review, "Who buys, and who advises?" and "Is legal advice given in-house or by an outside expert service?"
-- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Vendor advice" line is Open). No context-map row joins Vendor management advice and Contract support, so no cross-domain contract is written for that hand-over.
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Vendor advice" line is Open). The row "exit and data-return terms with a team's vendor" joins Vendor management advice and Contract support (both ways); no cross-domain contract is written for it yet.
 
 ## Open questions
 
@@ -142,7 +143,7 @@ Question 6 is for the steward (the answer would change a stage or a specificatio
 1. Settled (decisions-steward-survey.md, Legal 8): advice on a customer contract renewal sits in Contract support, by widening contract obligation advice; this capability stays with vendors (guarantee 11). Whether stage 2 also `uses` `bss:capability/contract-obligation-advice` for a customer contract is for the graph (entry, open question 1).
 2. What the advice is prepared from, and how performance, spend and contract terms reach Vendor management advice (entry, open question 2).
 3. No context-map row carries this advice from Vendor management advice to a Product Team: the subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The advice travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
-4. No context-map row joins Vendor management advice and Contract support (entry, open question 4).
+4. The only row joining Vendor management advice and Contract support carries exit and data-return terms; whether the advice or the team's decision passes on it is not recorded (entry, open question 4).
 5. Settled for this capability (fourth open register bss4-022, resting on P-13 and bss3-022): no security re-check is a precondition of the advice or of the team's renewal decision. When a renewal needs a re-check is P-13's, held in Security policy & risk; a re-check result, where one exists, is an input this advice explains (entry, open question 5).
 6. Whether this advice waits for contract obligation advice or runs beside it (entry, open question 7). Would order stage 2.
 7. What the approval covers and what follows a refusal (entry, open question 8).

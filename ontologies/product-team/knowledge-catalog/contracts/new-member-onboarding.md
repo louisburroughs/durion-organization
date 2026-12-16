@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/new-member-onboarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/new-member-onboarding
@@ -29,9 +30,9 @@ Promises the team that a person who joins it is brought into the team, its produ
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The employee, handed back to the team | That the person the team selected is employed by Durion and is a member of the team. Open: which further facts come with it (entry, open question 1) | Talent acquisition, Management Team (`mgmt:catalog/contract/new-hire-intake`, Outputs; cross-domain contract, Exposed) | yes; held in Human Resources, and in Membership & hiring as the team's own record that the member has joined | when the member was hired (this journey) |
-| That the member's devices and accounts are set up | A fact about the member's working access | Open: Workplace technology support (Management Team) in the graph; no context-map row carries it to the team | yes; held where the set-up is done | Open (entry, open question 4) |
-| Onboarding training and materials | How to onboard a member; current released materials | People-practice training & materials, Business Support Team (context map, "people-practice training") | no | when the team asks for training or picks up the materials. Open for onboarding (entry, open question 5) |
-| The single-holder responsibility a successor is to take up | Which responsibility is held by one member only | Open: Product succession & continuity in the graph; no context-map row carries it | yes; the team's own record | when the member joins as a successor |
+| *Proposed.* That the member's devices and accounts are set up | A fact about the member's working access | Open: Workplace technology support (Management Team) in the graph; no context-map row carries it to the team | yes; held where the set-up is done | Open (entry, open question 4) |
+| *Proposed.* Onboarding training and materials | How to onboard a member; current released materials | People-practice training & materials, Business Support Team (context map, "people-practice training") | no | when the team asks for training or picks up the materials. Open for onboarding (entry, open question 5) |
+| *Proposed.* The single-holder responsibility a successor is to take up | Which responsibility is held by one member only | Open: Product succession & continuity in the graph; no context-map row carries it | yes; the team's own record | when the member joins as a successor |
 
 ## Outputs
 
@@ -60,10 +61,10 @@ Whether set-up of devices and accounts is a precondition is Open (entry, open qu
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A hired person has not been handed back to the team as an employee | `pt.not-ready.employee-not-handed-back` | The person is not received as a new member | Wait for the hand-back from New-hire intake (Management Team) |
-| An introduction or a passing-on is asked for a person whose joining the team has not been recorded | `pt.not-ready.member-arrival-not-recorded` | Nothing is recorded | Record that the member has joined, then start again |
+| *Proposed.* An introduction or a passing-on is asked for a person whose joining the team has not been recorded | `pt.not-ready.member-arrival-not-recorded` | Nothing is recorded | Record that the member has joined, then start again |
 | A commitment of the member, or the content of a TMLU, is offered to onboarding to set or to hold | `pt.not-permitted.tmlu-content-not-held-here` | Nothing is set or held | Take it to TMLU negotiation; the TMLU is kept in the team's own TMLU records |
-| The new member has been handed back and their devices and accounts are not set up | `pt.undecided.member-joined-without-working-access` | Open | Stops and raises the open question (entry, open question 4) |
-| The end of onboarding is to be stated and no rule says when the member knows enough | `pt.undecided.onboarding-end-not-defined` | The introduction may be recorded; that onboarding has ended is not stated | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The new member has been handed back and their devices and accounts are not set up | `pt.undecided.member-joined-without-working-access` | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The end of onboarding is to be stated and no rule says when the member knows enough | `pt.undecided.onboarding-end-not-defined` | The introduction may be recorded; that onboarding has ended is not stated | Stops and raises the open question (entry, open question 3) |
 | The hand-back does not come because intake could not finish | intake's own code, passed on (`mgmt:catalog/contract/new-hire-intake`, Error behaviour) | See that contract | See that contract |
 
 A person who leaves, or whose employment does not hold, after onboarding has started has no code: no source says what onboarding does (entry, Exceptions).

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/shared-vendor-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/shared-vendor-selection
@@ -27,6 +28,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-060)
+  - tech:catalog/policy/engineering-principles-architecture
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
 ---
 
 # Shared vendor selection: capability contract
@@ -37,9 +40,9 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The need for a shared component's vendor | That products need a component every product depends on, and which. Open: what makes a component one every product depends on (entry, open question 1) | Open; Component sourcing (build or buy). For the standard billing service: the billing requirements, from the Management Team (context map, "billing requirements ⇄ standard billing service") | no | always |
-| The requirements the vendor must meet | What the vendor's service must do for every product. Open: what a selection is chosen against (entry, open question 7) | Component sourcing (build or buy); for integration, the Component maintainer (`tech:role/component-maintainer`, graph: "Integration requirements for the selected vendor's service") | no | always |
-| An analysis of candidate vendors | How candidate vendors compare against the requirements, prepared with AI | Component sourcing (build or buy), same subdomain | no | always |
+| The need for a shared component's vendor | That products need a component every product depends on, and which. *Proposed:* Open: what makes a component one every product depends on (entry, open question 1) | *Proposed:* Open; Component sourcing (build or buy). For the standard billing service: the billing requirements, from the Management Team (context map, "billing requirements ⇄ standard billing service") | no | always |
+| The requirements the vendor must meet | What the vendor's service must do for every product. *Proposed:* Open: what a selection is chosen against (entry, open question 7) | Component sourcing (build or buy); for integration, the Component maintainer (`tech:role/component-maintainer`, graph: "Integration requirements for the selected vendor's service") | no | always |
+| *Proposed.* An analysis of candidate vendors | How candidate vendors compare against the requirements, prepared with AI | Component sourcing (build or buy), same subdomain | no | always |
 | That a vendor must be replaced | That the vendor of a shared component fails, ends the service, changes terms or no longer meets requirements, as a changed recommendation approved in Build-or-buy evaluation on the watch's finding | Component sourcing, same subdomain (Recommended component watch finds it, fed by Procurement's Supplier risk and exit planning; Build-or-buy evaluation approves the changed recommendation; steward survey, Architecture & Standards 13) | no | when a vendor is reselected |
 | A return of the vendor | That the recommended vendor failed the supplier risk assessment, the exit plan or the vendor security and privacy check, with the failed check and why (L4, 9 December 2026); or that it passed the checks but will not sign on acceptable terms, recorded by Procurement as "returned: terms not agreed" (mgmt-055, 9 December 2026) | Procurement (Management Team), on the existing selection row; carried on the cross-domain contract for that row (mgmt-060) | no | when a vendor fails a check or will not sign on acceptable terms |
 | The Sourcing analyst's decision | Which vendor every product is to depend on | Sourcing analyst (`tech:role/sourcing-analyst`) | no | always |
@@ -48,10 +51,10 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The shared vendor selection | Which vendor every product is to depend on, for which component. Open: what else it holds (entry, open question 7) | Component sourcing (build or buy) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing |
+| The shared vendor selection | Which vendor every product is to depend on, for which component. *Proposed:* Open: what else it holds (entry, open question 7) | Component sourcing (build or buy) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing |
 | The selection, handed over for contracting | The selection of the vendor | Procurement (Management Team), by the context-map row "Selection of vendors every product depends on"; first input of `mgmt:catalog/contract/shared-vendor-contract-ownership` | as above; once handed over, held in Procurement |
 | The selected vendor's service, for integration | Which vendor's service the integration is to be provided to | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
-| That nothing was selected | That the request was for a team's own vendor, or that no decision stands | Whoever asked | no |
+| That nothing was selected | That the request was for a team's own vendor, *Proposed:* or that no decision stands | Whoever asked | no |
 
 ## Preconditions
 
@@ -61,7 +64,7 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 
 ## Guarantees
 
-1. A vendor is selected only by the Sourcing analyst's decision; an analysis of candidate vendors, however complete, selects nothing and nothing is handed over on it ("Analysis of vendors is not a selection until the Sourcing analyst has decided").
+1. *Proposed.* A vendor is selected only by the Sourcing analyst's decision; an analysis of candidate vendors, however complete, selects nothing and nothing is handed over on it ("Analysis of vendors is not a selection until the Sourcing analyst has decided").
 2. A decided selection is recorded in Component sourcing and handed over to Procurement for contracting ("The vendor for a component every product depends on is selected and the choice handed over for contracting"; context-map row "Selection of vendors every product depends on").
 3. Selecting holds no contract: the Technical Team holds no contract with the vendor, drafts and signs none and owns no relationship with it; the contract is held in Procurement ("Selecting a vendor holds no contract and runs no change"; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`, points 2 and 3).
 4. Selecting runs no change: a mandatory change that follows from the choice is tracked by the Management Team (same scenario; same policy, point 4).
@@ -76,23 +79,24 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A selection is to be recorded, read as standing or handed over, and the Sourcing analyst has not decided | `tech.not-ready.vendor-selection-not-decided` | No vendor is selected and nothing is handed over (guarantee 1) | Puts the analysis to the Sourcing analyst |
+| *Proposed.* A selection is to be recorded, read as standing or handed over, and the Sourcing analyst has not decided | `tech.not-ready.vendor-selection-not-decided` | No vendor is selected and nothing is handed over (guarantee 1) | Puts the analysis to the Sourcing analyst |
 | A selection is asked for and no need, or no requirements the vendor must meet, is stated | `tech.not-ready.shared-component-requirements-not-stated` | Nothing is selected | States the need and the requirements; for the billing service, the Management Team's billing requirements |
-| A selection is asked about and none has been made for the component | `tech.not-found.no-shared-vendor-selected` | Nothing is returned as a selection; an analysis is not returned in its place | Asks for a selection; the Management side's code for the same absence is `mgmt.not-ready.shared-vendor-not-selected` |
+| *Proposed.* A selection is asked about and none has been made for the component | `tech.not-found.no-shared-vendor-selected` | Nothing is returned as a selection; an analysis is not returned in its place | Asks for a selection; the Management side's code for the same absence is `mgmt.not-ready.shared-vendor-not-selected` |
 | The capability is asked to draft, sign or hold a contract, own the vendor relationship, assess supplier risk, or run or track a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` | Nothing of it is done here (guarantees 3 and 4) | Procurement for the contract and relationship; Business Support's Contract support for drafting; Shared services management for a mandatory change |
 | The capability is asked to choose a Product Team's own vendor | `tech.declined.not-a-shared-component-vendor` | No vendor is selected (guarantee 6) | The Product Team selects and manages its own vendor, with Business Support's advice |
-| It is in doubt whether a vendor is one every product depends on, and no rule says | `tech.undecided.shared-vendor-not-defined` | Nothing is selected on an assumption | Stops and raises the open question (entry, open question 1). The Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
-| A selection is to stand and it is needed whether anyone besides the Sourcing analyst must agree it | `tech.undecided.vendor-selection-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* It is in doubt whether a vendor is one every product depends on, and no rule says | `tech.undecided.shared-vendor-not-defined` | Nothing is selected on an assumption | Stops and raises the open question (entry, open question 1). The Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
+| *Proposed.* A selection is to stand and it is needed whether anyone besides the Sourcing analyst must agree it | `tech.undecided.vendor-selection-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | A selection is to be handed over, or read as standing for contracting, and it is returned with the failed check named (supplier risk assessment, exit plan, or vendor security and privacy check) | `tech.not-ready.vendor-selection-returned-checks-failed` | The recommendation stands as "returned: checks failed"; nothing is contracted and no hand-over stands on it (guarantee 9) | Has Build-or-buy evaluation confirm the same vendor once the failure is remedied, or approve a changed recommendation |
-| A selection is to be handed over, or read as standing for contracting, and it is returned as "returned: terms not agreed" | `tech.not-ready.vendor-selection-returned-terms-not-agreed` (code needed, meaning below) | The recommendation stands as "returned"; nothing is contracted and no hand-over stands on it (guarantee 10) | Has Build-or-buy evaluation confirm or change the recommendation |
+| A selection is to be handed over, or read as standing for contracting, and it is returned as "returned: terms not agreed" | `tech.not-ready.vendor-selection-returned-terms-not-agreed` | The recommendation stands as "returned"; nothing is contracted and no hand-over stands on it (guarantee 10) | Has Build-or-buy evaluation confirm or change the recommendation |
 | A reselection is asked for and Build-or-buy evaluation has approved no changed recommendation for the component | `tech.not-ready.recommendation-change-not-approved` | The earlier selection stays as recorded | Has the watch's finding taken to Build-or-buy evaluation (precondition 2; Architecture & Standards 13) |
-| A Product Team asks, in checking for an existing corporate vendor contract, which vendors have been selected | `tech.undecided.selection-notice-to-product-teams` | Nothing is told on this contract; contracts with shared vendors are made known by Procurement | Stops and raises the open question (entry, open question 5); asks Procurement for the contract |
-| The selected vendor withdraws, or the selection is withdrawn, before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | The selection no longer stands. Procurement is told on the existing selection row (L4, 9 December 2026) | Asks for a reselection |
+| *Proposed.* A Product Team asks, in checking for an existing corporate vendor contract, which vendors have been selected | `tech.undecided.selection-notice-to-product-teams` | Nothing is told on this contract; contracts with shared vendors are made known by Procurement | Stops and raises the open question (entry, open question 5); asks Procurement for the contract |
+| *Proposed.* The selected vendor withdraws, or the selection is withdrawn, before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | The selection no longer stands. Procurement is told on the existing selection row (L4, 9 December 2026) | Asks for a reselection |
 
 ## Rules enforced
 
 - `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: guarantees 2 to 5 and the first declined error.
 - `mgmt:catalog/policy/corporate-buying-sits-in-procurement` (point 2): guarantee 6.
+- [`tech:catalog/policy/engineering-principles-architecture`](../policies/engineering-principles-architecture.md) (EP-ARC-09), named by the accepted specification. Which term it enforces is open.
 
 ## Related capabilities
 

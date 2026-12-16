@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/product-p-l-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/product-p-l-reporting
@@ -30,20 +31,20 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; Management glossary, "Actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 5). Treated as "no" until then | always |
-| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation"); until it is agreed, an interim method stated in the view (Financial Advisory 2) | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its agreed content is Open (Open question 2) |
+| Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; Management glossary, "Actuals") | Accounting & financial reporting (Management Team) | *Proposed:* Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 5). Treated as "no" until then | always |
+| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation"); until it is agreed, an interim method stated in the view (Financial Advisory 2) | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its content is decided as direct costs only (fifth open register, P-29 A), and the interim method applies until it is in force in Accounting & financial reporting |
 | Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2; Open question 3) |
-| Report definitions | The fixed rules the view is built by (graph, reason for the mode); until they are agreed, the interim method stated in the view (Financial Advisory 2) | Product economics & profit participation; candidate role Product economics analyst | no | always; their agreed content is Open (Open question 4) |
+| Report definitions | The fixed rules the view is built by (graph, reason for the mode); until they are agreed, the interim method stated in the view (Financial Advisory 2) | Product economics & profit participation; role Product economics analyst (`bss:role/product-economics-analyst`) | no | always; *Proposed:* their agreed content is Open (Open question 4) |
 | The closed period the view covers | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team), with the team books and actuals | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Product-level P&L view | The product's results for the team for a closed period, as the books and actuals record them, with costs assigned by the cost allocation method; when the interim method is used, the method is stated and the view is labelled provisional | Product economics & profit participation (held there) | no (subject to Open question 5) |
+| Product-level P&L view | The product's results for the team for a closed period, as the books and actuals record them, with costs assigned by the cost allocation method; when the interim method is used, the method is stated and the view is labelled provisional | Product economics & profit participation (held there) | no (*Proposed:* subject to Open question 5) |
 | Product results | The same view, as the actual figures advice is grounded in (glossary, "Product results"; context-map row "product results") | Pricing, budgeting & expense advisory (Business Support; same domain); Cost driver analysis (same subdomain), for which it is the standing basis (Financial Advisory 1) | no |
 | The view for the team | Carried in the message "team P&L explained", which Product results explanation sends (Financial Advisory 3) | Team budget & P&L (Product Team) | no |
-| Record of the view | Open (entry, open question 9) | Open | Open |
+| *Proposed.* Record of the view | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
 
@@ -66,14 +67,14 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 
 ## Error behaviour
 
-Codes are new unless marked existing; the new ones are in this run's notes for [`errors.md`](errors.md). No scenario covers any of these; the `undecided` ones stop and raise the open question.
+Codes are defined in [`errors.md`](errors.md). Rows 2 and 5 are covered by scenarios; no scenario covers the others; the `undecided` ones stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, budget, expense and funding advice go out as partial advice (Financial Advisory 5), cost driver analysis stops with `bss.not-found.no-p-l-view-built` (Financial Advisory 1), and credit and refund advice goes out as partial advice too (second confirmation cycle, Q-090, 10 December 2026; `bss.undecided.no-product-results-baseline` retires) |
+| *Proposed.* No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, budget, expense and funding advice go out as partial advice (Financial Advisory 5), cost driver analysis stops with `bss.not-found.no-p-l-view-built` (Financial Advisory 1), and credit and refund advice goes out as partial advice too (second confirmation cycle, Q-090, 10 December 2026; `bss.undecided.no-product-results-baseline` retires) |
 | The view is asked for a period that is not closed (precondition 4) | `bss.not-ready.period-not-closed` (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
-| The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
-| A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
+| *Proposed.* The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
+| *Proposed.* A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
 | The view is asked for, outside Financial Advisory, by anyone other than the owning team, the Financial controller, or the Portfolio steward for a portfolio decision on that product | `bss.not-permitted.p-l-view-reader-not-named` (new, third open register, R-10; replaces the retired undecided code for P&L view readers, fifth open register, bss5-015) | The view is not handed over (guarantee 9) | Asks through the owning team, or, for a portfolio decision, through the Portfolio steward |
 
 The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here. The second is to be retired (second open register confirmations, point 16, 10 December 2026); the first is replaced by `bss.not-ready.cost-allocation-method-not-in-force`, raised only by the profit participation calculation (second confirmation cycle, Q-091, 10 December 2026).
@@ -105,7 +106,7 @@ No edge is reported to a Management Team capability for the books: the capabilit
 - Specification: [`../specifications/product-p-l-reporting.feature`](../specifications/product-p-l-reporting.feature)
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md)
 - Decisions: Business Support domain map, Decisions from review, "Who handles finance transactions?" (the Management Team; Business Support keeps product economics to explain each team's numbers)
-- Cross-domain contracts it relies on: none exists. The row "team books & actuals" (Accounting & financial reporting → Product economics & profit participation) has no cross-domain contract; the Management Team owns what is exposed, so it is not written here. The product results pass inside the Financial Advisory domain (a shared model), so no cross-domain contract.
+- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals`](../../../management/knowledge-catalog/contracts/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals.md) (the Management Team's; the row now reads "team and corporate books & actuals", bss5-051). The product results pass inside the Financial Advisory domain (a shared model), so no cross-domain contract.
 
 ## Open questions
 
@@ -119,7 +120,7 @@ Parked:
 3. The reporting standards have no content (entry, open question 3). Needs agreement from `bss-marketing-analytics-enablement`.
 4. The report definitions are not recorded (entry, open question 4).
 5. Whether the team books and actuals show one person's pay; if so the first input is personal data (entry, open question 5). Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-6. *Decided 7 December 2026 (Financial Advisory 3):* the view reaches a team in the message "team P&L explained", sent by Product results explanation and landing in Team budget & P&L. The cross-domain contract for that row still ends in Profit participation allocation and is to be changed.
-7. No cross-domain contract exists for "team books & actuals"; needs writing by `mgmt-finance-investor-relations`.
-8. Teams without a product (entry, open question 6); retention of the view (open question 9); the candidate mode and role names (open question 10).
+6. *Decided 7 December 2026 (Financial Advisory 3):* the view reaches a team in the message "team P&L explained", sent by Product results explanation and landing in Team budget & P&L. Its contract is `product-economics-profit-participation-to-profit-participation-allocation-profit-participation`, re-pointed to Team budget & P&L (bss-095).
+7. *Settled:* the Management Team's contract for "team books & actuals" exists (Links).
+8. Teams without a product (entry, open question 6); retention of the view (open question 9); the candidate mode (open question 10).
 9. *Decided 10 December 2026 (third open register, R-10):* readers outside Financial Advisory (guarantee 9). No context-map row carries the view to the Financial controller's or the Portfolio steward's subdomain in the Management Team; which rows would carry those reads is listed for the cartographer and the steward, not drawn here.

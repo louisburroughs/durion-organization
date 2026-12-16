@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/data-loss-recovery-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/data-loss-recovery-support
@@ -18,6 +19,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Data loss recovery support: capability contract
@@ -39,7 +41,7 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 | --- | --- | --- | --- |
 | What was lost, whose it is and the state to restore | The established extent of the loss, the owner of the data and the state to restore it to | SRE (Product Team), Site reliability engineer | no (kinds and owners, not the data) |
 | The case, when a security cause is found | The loss and what is known of it | Security operations & incident response, Security incident responder | Open |
-| The draft account of actions taken | A draft of the Product Team's report of what happened and what was done | SRE (Product Team). Open: whether it also goes to Enterprise risk from here (open question 2) | no |
+| *Proposed.* The draft account of actions taken | A draft of the Product Team's report of what happened and what was done | SRE (Product Team). Open: whether it also goes to Enterprise risk from here (open question 2) | no |
 
 ## Preconditions
 
@@ -49,7 +51,7 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 
 ## Guarantees
 
-1. The Data steward works with the team to establish what was lost, who owns it and the state to restore it to; AI may help reconstruct and draft, and no step is taken without a person ("A Product Team is helped to establish what was lost, whose it is and the state to restore"; graph mode reason).
+1. The Data steward works with the team to establish what was lost, who owns it and the state to restore it to; *Proposed:* AI may help reconstruct and draft, and no step is taken without a person ("A Product Team is helped to establish what was lost, whose it is and the state to restore"; graph mode reason).
 2. The Product Team restores the data and owns the incident in its product; Data governance & stewardship restores nothing ("The Product Team owns the loss and restores the data"; decision from review; graph edge).
 3. When personal data is involved, the Privacy officer joins and checks whether the loss triggers a notification duty ("Privacy & data protection joins when personal data is involved"; decision from review).
 4. When a security incident is found behind the loss, Security operations & incident response takes the case over ("A security cause moves the case to security incident response"; graph edge); a first report already sent stands (third open register, pt3-047 `data-loss-security-cause-handling`, 10 December 2026).
@@ -64,15 +66,15 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 | Help is asked for and the team has reported no loss | `bss.not-ready.data-loss-not-reported` (*new*) | Nothing is established on an assumption | The team reports the loss, then asks again |
 | The capability is asked to restore the data or to own the incident | `bss.declined.data-loss-restoration-stays-with-team` (*new*) | Nothing is restored here (guarantee 2) | The team's SRE restores the data |
 | A security incident is found behind the loss | `bss.withdrawn.data-loss-security-cause-found` (*new*) | The case passes to Security operations & incident response (guarantee 4) | Security incident response handles it as a security incident |
-| The account of actions taken is to go to Enterprise risk from Data governance & stewardship and no context-map row carries it | `bss.undecided.data-loss-account-route` (*new*) | The draft goes to the Product Team only | Stops and raises the open question (open question 2) |
-| The assets involved are not in the data catalog | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed about their owner | Establishes the owner with the team |
-| A record of help asked about does not exist | `bss.not-found.no-data-loss-recorded` (*new*) | Nothing is changed | Checks which loss is meant |
+| *Proposed.* The account of actions taken is to go to Enterprise risk from Data governance & stewardship and no context-map row carries it | `bss.undecided.data-loss-account-route` (*new*) | The draft goes to the Product Team only | Stops and raises the open question (open question 2) |
+| *Proposed.* The assets involved are not in the data catalog | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed about their owner | Establishes the owner with the team |
+| *Proposed.* A record of help asked about does not exist | `bss.not-found.no-data-loss-recorded` (*new*) | Nothing is changed | Checks which loss is meant |
 
 ## Rules enforced
 
 - Business Support domain map, Decisions from review ("Who owns customer data that is lost or corrupted inside a product without a security breach?" and "Which Business Support subdomain helps ...?"): guarantees 2, 3 and 5. Not yet a catalog policy.
-- `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`: what was lost is established from the catalog, without taking over the product ontology (*Proposed* reading).
-- The graph's mode (AI-assisted, candidate): guarantee 1.
+- *Proposed.* `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`: what was lost is established from the catalog, without taking over the product ontology (*Proposed* reading).
+- *Proposed.* The graph's mode (AI-assisted, candidate): guarantee 1.
 
 ## Related capabilities
 
@@ -90,7 +92,7 @@ This contract was written with edges to capabilities of `bss:journey/vendor-depe
 
 1. Decided (Procurement Advisory 8): the capability leaves stage 4 of `bss:journey/vendor-dependency-preparation` (entry, open question 1).
 2. How the account of actions taken reaches Enterprise risk (entry, open question 2). Needs agreement from `mgmt-risk-compliance`.
-3. What "who owns it" means for customer data (entry, open question 3).
+3. Decided (Data Management & Security 16): customer data inside a product is recorded as the Product Team's (entry, Exceptions).
 4. What starts the help (entry, open question 4).
 5. Who approves a restore (entry, open question 5; `pt.undecided.restore-approver-in-incident`).
 6. Whether the capability helps draft the notice to affected customers (entry, open question 6).

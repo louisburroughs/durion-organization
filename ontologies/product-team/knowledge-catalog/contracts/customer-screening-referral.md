@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/customer-screening-referral
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/customer-screening-referral
@@ -21,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-066)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-032, confirmed by The Board on 10 December 2026)
+  - ontologies/management/domain-models/reviews/open-register-3/ (pt3-028, conflict A8)
 ---
 
 # Customer screening referral: capability contract
@@ -31,7 +33,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The prospective customer's details | Who the prospect is. Open: which details (entry, open question 5) | Sales & customer contracts (a qualified opportunity or a sign-up) | yes where the prospect is a person or a contact person is named; held in Sales & customer contracts | always |
+| The prospective customer's details | Who the prospect is. *Proposed:* Open: which details (entry, open question 5) | Sales & customer contracts (a qualified opportunity or a sign-up) | yes where the prospect is a person or a contact person is named; held in Sales & customer contracts | always |
 | The result of the screening | Clear, pending (a match awaiting a decision) or blocked, as Compliance gives it, never the findings behind it | Compliance (Management Team), received in Sales & customer contracts (decision; Product Team context map, Management Team row "Sales & customer contracts: Trade-screening referrals; the result back", two-way) | yes, as above | to end the referral |
 
 ## Outputs
@@ -64,12 +66,12 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A referral is asked for and no prospective customer is known | `pt.not-ready.no-prospect-to-refer` | Nothing is passed to Compliance | Qualifies the opportunity or waits for the sign-up |
-| A referral or its result is looked for and none is recorded | `pt.not-found.screening-referral-not-found` | Nothing is returned | Refers the prospect |
+| *Proposed.* A referral or its result is looked for and none is recorded | `pt.not-found.screening-referral-not-found` | Nothing is returned | Refers the prospect |
 | The result is asked for and Compliance has returned none | `pt.not-ready.screening-result-not-received` | No result is given or assumed | Waits for Compliance |
 | The Product Team is asked to screen a prospect, or to give or change a result | `pt.not-permitted.screening-sits-in-compliance` | Nothing is screened or decided here (guarantee 2) | Takes it to Compliance (Management Team) |
 | A contract is to be signed, a subscription activated or a self-service sign-up billed, and the result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed, activated or billed (guarantees 4 and 6) | Waits for Compliance's result; negotiation may go on |
 | Compliance has returned a blocked result and the sale is to go on | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed; nothing is signed or activated (guarantee 5); the prospect gets only the fixed message (guarantee 7) | Closes the opportunity; refers any question from the prospect to Compliance |
-| It must be known which details of a prospect may be passed or kept | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question |
+| *Proposed.* It must be known which details of a prospect may be passed or kept | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question |
 
 ## Rules enforced
 
@@ -95,7 +97,7 @@ No edge is reported to Trade compliance advice (`bss:capability/trade-compliance
 - Capability entry: [`../capabilities/customer-screening-referral.md`](../capabilities/customer-screening-referral.md)
 - Specification: [`../specifications/customer-screening-referral.feature`](../specifications/customer-screening-referral.feature)
 - Rules: none written in the Product Team catalog
-- Decisions: Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"
+- Decisions: Product Team domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"; Product Team steward survey, Go-to-Market 2; open registers pt-023 and pt-066; second open register Q-032; third open register pt3-028
 - Cross-domain contracts it relies on: [`compliance-to-sales-customer-contracts-trade-screening`](../../../management/knowledge-catalog/contracts/compliance-to-sales-customer-contracts-trade-screening.md) (Management Team owns it), split from the earlier Compliance contract on the row "Sales & customer contracts: Trade-screening referrals; the result back" (second open register Q-032; third open register pt3-028 and conflict A8, 10 December 2026).
 
 ## Open questions

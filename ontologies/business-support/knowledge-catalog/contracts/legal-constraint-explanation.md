@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/legal-constraint-explanation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/legal-constraint-explanation
@@ -32,7 +33,7 @@ Promises a team that asks which legal constraints apply to something it wants to
 | The approved explanation | Which legal constraints apply to what the team wants to do, why, the jurisdiction of each, and any point left open | The team that asked; in that journey, the People-practice trainer and the Candidate screener. Open: no context-map row carries it to People Enablement (open question 2) | no |
 | The confirmation of a method's constraints | That the advertising and consent constraints built into a new or changed method, template or guidance are confirmed, or what is wrong with them; and, on request, the explained constraints Marketing methods & training carries in its own training (bss3-041) | The method steward who asked (Marketing & Analytics Enablement 2), on the widened row to Marketing methods & training | no |
 | The offer of compliant-path design | That help to design a compliant alternative is available where the preferred path is blocked | The team that asked | no |
-| The record of the approval | That the Regulatory advisor approved the explanation before it was passed on | Regulatory & compliance advisory | no |
+| *Proposed.* The record of the approval | That the Regulatory advisor approved the explanation before it was passed on | Regulatory & compliance advisory | no |
 
 ## Preconditions
 
@@ -53,16 +54,16 @@ Promises a team that asks which legal constraints apply to something it wants to
 
 ## Error behaviour
 
-All codes below are new and proposed in this run; none is in `errors.md` yet.
+Every code below is defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not said what it wants to do clearly enough to put a question to the outside service | `bss.not-ready.legal-question-not-stated` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States what it wants to do, then asks again |
+| *Proposed.* The team has not said what it wants to do clearly enough to put a question to the outside service | `bss.not-ready.legal-question-not-stated` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States what it wants to do, then asks again |
 | An explanation is asked for and none has been approved | `bss.not-ready.legal-explanation-not-approved` | Nothing has been passed to the team (guarantee 3) | Waits; asks the Regulatory advisor |
-| The Regulatory advisor does not accept what was prepared from the service's advice | `bss.declined.legal-explanation-not-accepted` | The draft does not stand and is not passed on. Open: what happens next (entry, Exceptions) | The Regulatory advisor has it prepared again or goes back to the service |
+| *Proposed.* The Regulatory advisor does not accept what was prepared from the service's advice | `bss.declined.legal-explanation-not-accepted` | The draft does not stand and is not passed on. Open: what happens next (entry, Exceptions) | The Regulatory advisor has it prepared again or goes back to the service |
 | The team asks for its plan to be approved or refused | `bss.declined.legal-explanation-is-not-approval` | The plan is neither approved nor refused; the explanation and the offer of compliant-path design stand (guarantee 4) | Decides itself, within the constraints explained |
-| The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` | No explanation is passed on, and none is given in its place (guarantee 3). Open: what happens next | Open (entry, open question 4) |
-| The explanation is to pass to another Business Support domain and no agreed message carries it | `bss.undecided.legal-explanation-handover-message` | Open | Stops and raises the open question (open question 2) |
+| *Proposed.* The outside service does not deliver its advice | `bss.provider-unavailable.legal-expert-service-not-delivered` | No explanation is passed on, and none is given in its place (guarantee 3). Open: what happens next | Open (entry, open question 4) |
+| *Proposed.* The explanation is to pass to another Business Support domain and no agreed message carries it | `bss.undecided.legal-explanation-handover-message` | Open | Stops and raises the open question (open question 2) |
 
 ## Rules enforced
 
@@ -78,7 +79,7 @@ Only edges to capabilities of `bss:journey/framework-or-law-change-realignment`.
 | --- | --- | --- | --- |
 | `mgmt:capability/obligations-register-publication` | precedes | `bss:capability/legal-constraint-explanation` | Stage 1 before stage 2. Not `requires`: precondition 3 holds only for a question that arises from a changed obligation, and this capability is used in journeys with no obligation change |
 
-The three `precedes` edges from this capability to `bss:capability/hiring-and-interviewing-training`, `bss:capability/onboarding-and-feedback-materials` and `bss:capability/screening-criteria-definition` no longer hold: revision does not wait for an explanation (People Enablement 3). Their removal from the graph is listed in the survey knock-on notes for `bss-people-enablement`.
+The three `precedes` edges from this capability to `bss:capability/hiring-and-interviewing-training`, `bss:capability/onboarding-and-feedback-materials` and `bss:capability/screening-criteria-definition` no longer hold: revision does not wait for an explanation (People Enablement 3). They have been removed from the graph.
 
 No edge is reported to `bss:capability/role-and-pay-framework-alignment`: the two share stage 2, and no source says whether they run together or in an order.
 

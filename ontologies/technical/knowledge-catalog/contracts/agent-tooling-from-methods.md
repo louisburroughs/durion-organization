@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/agent-tooling-from-methods
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/agent-tooling-from-methods
@@ -38,11 +39,11 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The published domain agent method | A method by which domain agents research, find ambiguities and propose rules, as published to Product Teams | Domain agent methods (context-map row "agent tooling"; same domain) | no | always |
-| Teams' asks for tooling | That teams using the method ask for tooling to run it | Tooling needs gathering, Packaging & dissemination (stage 1). Open: no context-map row carries a stated need into Automation & agent tooling (entry, open question 5) | no | for a method to be selected |
-| The selection of the method | Which published method is to be implemented, once it is used beyond its origin (AI & Agent Engineering 11) | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Use beyond its origin means use by at least one Product Team other than the origin team (P-77, third open register, 10 December 2026, draft). Deciding role (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer (`tech:role/agent-tooling-engineer`) prepares it and shows the use beyond the origin | no | always |
+| *Proposed.* Teams' asks for tooling | That teams using the method ask for tooling to run it | Tooling needs gathering, Packaging & dissemination (stage 1). Open: no context-map row carries a stated need into Automation & agent tooling (entry, open question 5) | no | for a method to be selected |
+| The selection of the method | Which published method is to be implemented, once it is used beyond its origin (AI & Agent Engineering 11) | Agent methods engineer (`tech:role/agent-methods-engineer`), with the Innovation disseminator (stage 1). Use beyond its origin means use by at least one Product Team other than the origin team (P-77, third open register, 10 December 2026). Deciding role (R-07, The Board, fourth open register, 11 December 2026, tech4-085): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer (`tech:role/agent-tooling-engineer`) prepares it and shows the use beyond the origin | no | always |
 | The chosen framework and model integration | The agent framework and, where the tooling uses a model, the approved model integration it is built on | Agent tooling engineer (`tech:role/agent-tooling-engineer`; graph, contributing role), from Agent framework evaluation and Model integration (stage 2; same subdomain) | no | always; the model integration only where a model is used |
-| A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning; Sandbox steward). Open: no context-map row from that subdomain to this one (entry, open question 5) | no | to build and test |
-| Test data | Data used to test the tooling: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | Tools-development sandboxes | no | to test |
+| A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning; Sandbox steward), on the row "a ready sandbox" (Technical context map, section 1) | no | to build and test |
+| Test data | Data used to test the tooling: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026; AI & Agent Engineering 12) | Tools-development sandboxes | no | to test |
 | The approval or the decline | The Agent methods engineer's finding that the built tooling still matches, or departs from, its method | Agent methods engineer | no | always, before the tooling goes on |
 
 ## Outputs
@@ -51,15 +52,15 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | --- | --- | --- | --- |
 | The method selected for tooling | Which published method will be implemented | Automation & agent tooling; Agent tooling engineer for stage 2 | no |
 | Built method tooling, awaiting approval | The tooling as built with AI and tested in a sandbox; it goes nowhere yet | Agent methods engineer | no |
-| The approved method tooling | Tooling found to still match its method, for validation, packaging and registration | Automation & agent tooling. Open: to Generalization & validation (stage 4) and Packaging & dissemination (stage 5), no context-map row (entry, open question 5) | no |
+| The approved method tooling | Tooling found to still match its method, for validation, packaging and registration | Generalization & validation (stage 4), on the row "approved tooling for validation beyond its origin; failure back" (Technical context map, section 1). Open: to Packaging & dissemination (stage 5) | no |
 | That no tooling stands | That the build was declined or is not approved | Whoever asked | no |
 | The withdrawal of the approval | That a failed validation or packaging has withdrawn the approval and the tooling returns for change (AI & Agent Engineering 8 and 11) | Automation & agent tooling; Agent tooling engineer | no |
-| The released version for the register | The released version of the tooling, for the one register with its adopters (AI & Agent Engineering 1) | Reusable frameworks & components (Recommendation and adoption register). Open: no context-map row | no |
+| The released version for the register | The released version of the tooling, for the one register with its adopters (AI & Agent Engineering 1) | Reusable frameworks & components (Recommendation and adoption register), on the row "released versions for the one register" (Technical context map, section 1) | no |
 
 ## Preconditions
 
 1. The method to be implemented has been published to Product Teams (journey trigger; specification, first scenario, Given).
-2. To build: the method has been selected for tooling, which it can be only once it is used beyond its origin (stage 1; first scenario, Given; "A method is selected for tooling only once it is used beyond its origin"; AI & Agent Engineering 11): that is, once at least one Product Team other than the origin team uses it (P-77, third open register; draft).
+2. To build: the method has been selected for tooling, which it can be only once it is used beyond its origin (stage 1; first scenario, Given; "A method is selected for tooling only once it is used beyond its origin"; AI & Agent Engineering 11): that is, once at least one Product Team other than the origin team uses it (P-77, third open register).
 3. To build: a tools-development sandbox is ready (Sandbox provisioning; first scenario, Given).
 4. To build tooling that uses a model from an AI model provider: an approved model integration exists (`tech:catalog/contract/model-integration`, guarantees 1 and 3; context map, section 3).
 5. To approve or decline: built tooling exists (second and third scenarios, Given).
@@ -93,10 +94,10 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 | The tooling is to reach a provider's model without the anti-corruption layer | `tech.declined.model-access-without-anti-corruption-layer` | No direct coupling is built (guarantee 6) | Uses the model integration |
 | Built tooling is to go on, or be relied on, and the Agent methods engineer has not approved it | `tech.not-ready.method-tooling-not-approved` | It goes nowhere (guarantee 3) | Puts the built tooling to the Agent methods engineer |
 | The Agent methods engineer finds the built tooling departs from its method | `tech.declined.method-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 3) | Changes the build and proposes it again |
-| Built or approved tooling is asked about, approved or declined and none exists for the method | `tech.not-found.method-tooling-not-found` | Nothing is changed or returned | Checks which method is meant, or has tooling built |
+| *Proposed.* Built or approved tooling is asked about, approved or declined and none exists for the method | `tech.not-found.method-tooling-not-found` | Nothing is changed or returned | Checks which method is meant, or has tooling built |
 | The capability is asked to run the tooling for a team or in production, decide meaning or put a rule into a catalog, change the method, or require a team to adopt the tooling | `tech.declined.outside-agent-tooling-from-methods` | None of it is done here (guarantees 2, 4 and 5) | The team runs the tooling and its stewards decide meaning; Domain agent methods for the method; Standards for anything binding |
-| Approved tooling is to go to Generalization & validation or Packaging & dissemination, and no agreed link carries it | `tech.undecided.method-tooling-handover-not-agreed` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 5) |
-| The method behind approved tooling is revised | `tech.undecided.method-revision-after-tooling` | The approved tooling is not changed or withdrawn on an assumption | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Approved tooling is to go to Generalization & validation or Packaging & dissemination, and no agreed link carries it | `tech.undecided.method-tooling-handover-not-agreed` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The method behind approved tooling is revised | `tech.undecided.method-revision-after-tooling` | The approved tooling is not changed or withdrawn on an assumption | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
@@ -104,7 +105,7 @@ Promises whoever relies on agent tooling built from a method (validation beyond 
 - [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md) and Technical domain map, "Demonstrate, don't police": guarantee 5.
 - Product ontology guidelines, rule 5 (Established), and the Technical domain map's description of Domain agent methods: guarantee 4. No catalog entry.
 - Repository context-map rule "External parties always connect through an anti-corruption layer" and Technical context map, section 3: precondition 4 and guarantee 6. No catalog entry.
-- Guarantee 3 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+- Guarantee 3 rests on the accepted specification, second and third scenarios.
 
 ## Related capabilities
 
@@ -117,7 +118,7 @@ Edges to other capabilities of `tech:journey/domain-agent-tooling-release` only.
 | Model integration (`tech:capability/model-integration`) | precedes | Agent tooling from methods | Stage 2 before stage 3. Not `requires` for every build: precondition 4 holds only for tooling that uses a model |
 | Agent tooling from methods | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 3: a ready sandbox holds only because Sandbox provisioning set it up (stage 3) |
 | Agent tooling from methods | parallel_with | Non-production isolation (`tech:capability/non-production-isolation`) | Both in stage 3; isolation keeps the sandbox apart from production while the tooling is built (guarantee 2) |
-| Agent tooling from methods | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 3 before stage 4. Not `requires`: no context-map row carries the tooling there, and that contract is written in the same run |
+| Agent tooling from methods | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 3 before stage 4. The row "approved tooling for validation beyond its origin; failure back" (Technical context map, section 1) now carries the tooling there. Open: whether the edge becomes `requires` is for the graph |
 
 No edge to the capabilities of stages 5 and 6 is reported: the tooling reaches them through validation.
 
@@ -127,13 +128,13 @@ No edge to the capabilities of stages 5 and 6 is reported: the tooling reaches t
 - Specification: [`../specifications/agent-tooling-from-methods.feature`](../specifications/agent-tooling-from-methods.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [guidelines, rule 5](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page)
 - Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); Decisions from review, "Lab environments" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?"
-- Cross-domain contracts it relies on: none. The "agent tooling" row lies inside one domain; no row carries the tooling to Generalization & validation or Packaging & dissemination.
+- Cross-domain contracts it relies on: none. The "agent tooling" row lies inside one domain; no cross-domain contract is written for the row to Generalization & validation, and no row carries the tooling to Packaging & dissemination.
 
 ## Open questions
 
-1. Decided: a method is selected once it is used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register, tech3-060). Decided (R-07, The Board, fourth open register, 11 December 2026, tech4-085; draft): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer contributes, preparing the selection and showing the use beyond the origin.
-2. What happens to approved tooling when its method is revised (entry, open question 2).
-3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (entry, open question 3).
+1. Decided: a method is selected once it is used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register, tech3-060). Decided (R-07, The Board, fourth open register, 11 December 2026, tech4-085): the Agent methods engineer is accountable and approves the selection; the Agent tooling engineer contributes, preparing the selection and showing the use beyond the origin.
+2. What happens to approved tooling when its method is revised (entry, open question 1).
+3. Decided (P-78, third open register, tech3-061): only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data.
 4. Decided: this capability approves the build and the release, and a failed validation or packaging withdraws the approval (AI & Agent Engineering 8). Whether the Agent tooling engineer also approves is not recorded (entry, open question 4).
-5. The hand-overs to Generalization & validation and Packaging & dissemination, and the sandbox's link into this subdomain, have no context-map row (entry, open question 5).
+5. The hand-over to Packaging & dissemination has no context-map row.
 6. Guarantee 6 has no scenario of its own.

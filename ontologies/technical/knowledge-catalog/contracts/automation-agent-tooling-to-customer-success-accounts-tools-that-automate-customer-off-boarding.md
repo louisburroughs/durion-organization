@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/off-boarding-automation-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -37,13 +38,13 @@ Source capability: `tech:capability/customer-off-boarding-automation-tooling`. R
 | --- | --- | --- | --- |
 | The approved off-boarding tools | Tools a Product Team can run on its own product, built to the supplied off-boarding process | no | Once the Off-boarding automation engineer has approved them (tooling contract, guarantees 2 and 3) |
 | Which process the tools were built to | The off-boarding process, as supplied from Contract support, that the tools follow | no | With the tools |
-| A revised version | Open: how a team learns of one (open question 3) | no | Open |
+| *Proposed.* A revised version | Open: how a team learns of one (open question 3) | no | Open |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row is one-way, out to the team | no | Open: a fault report, and feedback from running the tools (open question 3) |
+| *Proposed.* Nothing is recorded as flowing back on this row | The row is one-way, out to the team | no | Open: a fault report, and feedback from running the tools (open question 3) |
 
 ## Permitted interactions
 
@@ -52,7 +53,7 @@ Kind of interface: a **service** to the Product Team (an open host service: tool
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Automation & agent tooling | Make approved tools available; say which process they follow | Run the tools on a product; return, keep or delete a customer's data; carry out or approve an off-boarding; offer tools a person has not approved |
-| Customer success & accounts (Product Team) | Run the tools on its own product; carry off-boarding out without them | Open: nothing is recorded that the Product Team may not do. The off-boarding process, the data rules and the approval of a case stay as the Product Team's own contract states them |
+| Customer success & accounts (Product Team) | Run the tools on its own product; carry off-boarding out without them | *Proposed:* Open: nothing is recorded that the Product Team may not do. The off-boarding process, the data rules and the approval of a case stay as the Product Team's own contract states them |
 | Either side | | Treat the tools as changing the off-boarding process or the data rules: those are Business Support's (Contract support; Records management & retention) |
 
 ## Shared meaning
@@ -60,19 +61,19 @@ Kind of interface: a **service** to the Product Team (an open host service: tool
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Off-boarding process | Product Team | Defined there from the domain-map decision |
-| Off-boarding tools | Technical Team | Proposed term; not yet in a glossary |
-| Customer off-boarding | Product Team | Open: the Product Team glossary names it as a related term of other entries; its own row was not checked |
+| *Proposed.* Off-boarding tools | Technical Team | Proposed term; not yet in a glossary |
+| Customer off-boarding | Product Team | |
 | Tools-development sandbox | Technical Team | In the glossary; where the tools are built and tested |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Tools are asked for and none have been approved | `tech.not-ready.off-boarding-tools-not-approved` | Carries the process out without them meanwhile; asks again later |
-| Tools are asked for and none exist | `tech.not-found.no-off-boarding-tools-available` | Checks with Contract support whether the process has been supplied |
+| Tools are asked for and none have been approved | `tech.not-ready.off-boarding-tools-not-approved` | *Proposed:* Carries the process out without them meanwhile; asks again later |
+| Tools are asked for and none exist | `tech.not-found.no-off-boarding-tools-available` | *Proposed:* Checks with Contract support whether the process has been supplied |
 | The team asks through this link for the Technical Team to run the tools, carry out an off-boarding or handle a customer's data | `tech.declined.outside-off-boarding-tooling` | Runs the tools itself, on its own product |
-| A fault report or a notice of a revised version is to cross and no agreed link carries it | `tech.undecided.off-boarding-tools-release-and-fault-route` | Either side stops and raises the open question |
-| It is needed which steps the tools automate | `tech.undecided.off-boarding-steps-to-automate` | Either side stops and raises the open question; the steps stay with a person meanwhile |
+| *Proposed.* A fault report or a notice of a revised version is to cross and no agreed link carries it | `tech.undecided.off-boarding-tools-release-and-fault-route` | Either side stops and raises the open question |
+| *Proposed.* It is needed which steps the tools automate | `tech.undecided.off-boarding-steps-to-automate` | Either side stops and raises the open question; the steps stay with a person meanwhile |
 
 ## Links
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/role-and-pay-frameworks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/role-and-pay-frameworks
@@ -22,6 +23,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-056)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-007)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-41, R-33)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-10, mgmt5-050)
 ---
 
 # Role and pay frameworks: capability contract
@@ -36,7 +40,7 @@ Promises every team that each role it may hire into is published with a known ba
 | The yearly inflation adjustment | The costed change to the published rates, agreed by Management Team consensus (steward survey Human Resources 11) | Consensus decisions & escalation (Team Management); the planned adjustment is costed in Pricing, budgeting & expense advisory (Business Support), not in cost allocation (Financial Advisory 1) | no | yearly |
 | A team's request for a role that is not published | The role a team needs (steward survey Human Resources 12) | The requesting team's Membership & hiring | no | when a team requests a role |
 | The role competencies | The competencies of each role, published with it | Role competency definition (Talent acquisition) | no | always (steward survey Human Resources 12) |
-| The Technical Team's skills framework | The skills framework, read to check it fits the competencies | Technical Team (no context-map row names it) | no | when the frameworks are set or revised (steward survey Human Resources 12) |
+| The Technical Team's skills framework | The skills framework, read to check it fits the competencies | Technical Team (context-map row "The skills framework, read to check its fit") | no | when the frameworks are set or revised (steward survey Human Resources 12) |
 | The Technical Team's advancement and transfer report | The report that tells of the criteria the Technical Team has agreed, with no member names, also sent to this capability (open register tech-063, condition of `mgmt-human-resources`) | Advancement & transfer pathways (Technical Team), through `tech:capability/advancement-and-transfer-reporting`; cross-domain contract `tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria` (second open register, tech2-056) | no | each report |
 | A request for a role the published framework lacks, from the Technical Team | The Technical Team's criteria do not match the published role and pay framework: the criteria are not published and no advancement is decided on them; a request for a missing role goes to Talent acquisition and the Management Team decides, not only through the Technical report (open register tech-059, condition of `mgmt-human-resources`); the framework stays as published until the Management Team changes it | Technical Team (Advancement & transfer pathways); cross-domain contract `tech:catalog/contract/advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria` (second open register, tech2-056) | no | when criteria do not match |
 | The pay benchmark | The market the rate is based on: South Carolina for the US; the corporate headquarters' market in each other country or region | Talent acquisition. Open: the pay data sources (entry, open question 2) | no | always |
@@ -79,8 +83,8 @@ No output states the pay of a named person: the rate belongs to the role.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: what the team does while it waits (entry, open question 4) | Requests the role; the Management Team decides (guarantee 8) |
-| The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark; one rate applies everywhere in the US (guarantee 12) | Uses the published rate; the question is decided later (P-41; Management domain map, open question 4) |
+| *Proposed.* The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: what the team does while it waits (entry, open question 4) | Requests the role; the Management Team decides (guarantee 8) |
+| *Proposed.* The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark; one rate applies everywhere in the US (guarantee 12) | Uses the published rate; the question is decided later (P-41; Management domain map, open question 4) |
 
 ## Rules enforced
 
@@ -96,7 +100,7 @@ No output states the pay of a named person: the rate belongs to the role.
 | Employment agreements (`mgmt:capability/employment-agreements`) | requires | Role and pay frameworks | The agreement carries the published role and rate (agreements specification, first scenario) |
 | Hiring procedures (`mgmt:capability/hiring-procedures`) | parallel_with | Role and pay frameworks | Written in the graph edge's direction. Both are published for stage 3; neither is produced from the other |
 | Role and pay frameworks | requires | Role competency definition (`mgmt:capability/role-competency-definition`) | Competencies are published with each role, so a role is published only with its competencies (Management steward survey, Human Resources 12) |
-| Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | requires | Role and pay frameworks | Criteria are published only after the role and pay framework is published, and read it (Talent Development 2; edge proposed in the Technical notes) |
+| Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | requires | Role and pay frameworks | Criteria are published only after the role and pay framework is published, and read it (Talent Development 2) |
 
 The frameworks and the Technical Team's skills framework are drafted in parallel; neither waits for the other (Talent Development 2). Only publication is ordered: the frameworks are published before the advancement criteria.
 
@@ -105,12 +109,12 @@ The frameworks and the Technical Team's skills framework are drafted in parallel
 - Capability entry: [`../capabilities/role-and-pay-frameworks.md`](../capabilities/role-and-pay-frameworks.md)
 - Specification: [`../specifications/role-and-pay-frameworks.feature`](../specifications/role-and-pay-frameworks.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md)
-- Decisions: Management domain map, Decisions from review, "How are roles and base pay set?", "Does the hiring and pay model change by country?", "Do the South Carolina rates carry over to other countries?", "How can team members earn more than base pay?"
+- Decisions: Management domain map, Decisions from review, "How are roles and base pay set?", "Does the hiring and pay model change by country?", "Do the South Carolina rates carry over to other countries?", "How can team members earn more than base pay?"; steward survey Human Resources 11 and 12; open register mgmt-067, tech-059, tech-063; second open register pt2-025, tech2-056; third open register P-41, R-33; fifth open register P-10
 - Cross-domain contracts it relies on: [`talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`](talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks.md); [`talent-acquisition-to-membership-hiring-procedures-and-hires`](talent-acquisition-to-membership-hiring-procedures-and-hires.md)
 
 ## Open questions
 
 1. Settled (guarantee 6; steward survey Human Resources 11): one published rate per role. Whether it is a yearly or an hourly figure is open (entry, open question 5).
-4. No error code covers a yearly adjustment put forward before it is costed, or a skills framework that does not fit the competencies; neither is in this contract.
-2. Who may see the published rates beyond the intranet, which may depend on US state pay-transparency rules; the states are not listed (entry, open question 6). US federal and state first, then Canada; no evidence is in the RAG.
-3. No context-map row to the Product Teams names the role and pay frameworks; the domain map says only that they are published on the company intranet.
+2. No error code covers a yearly adjustment put forward before it is costed, or a skills framework that does not fit the competencies; neither is in this contract.
+3. Who may see the published rates beyond the intranet, which may depend on US state pay-transparency rules; the states are not listed (entry, open question 6). US federal and state first, then Canada; no evidence is in the RAG.
+4. No context-map row to the Product Teams names the role and pay frameworks; the domain map says only that they are published on the company intranet.

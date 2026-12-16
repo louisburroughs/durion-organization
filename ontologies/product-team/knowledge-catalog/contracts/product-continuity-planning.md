@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/product-continuity-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/product-continuity-planning
@@ -27,6 +28,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
+  - ontologies/management/domain-models/reviews/open-register-3/CONFIRMATIONS-3.md (K-03)
 ---
 
 # Product continuity planning: capability contract
@@ -37,23 +40,23 @@ Promises the team that it has one continuity plan for its product, that no plan 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Product health | The judgement of whether the product and its team remain sustainable | Product succession & continuity (Product health assessment), on the health that comes from Product roadmap & improvement (context-map row "product health") | no | Open (open question 2) |
-| The agreed key dependency findings | What rests with a single holder, and its agreed remedy | Product succession & continuity (`pt:catalog/contract/key-dependency-tracking`, Outputs) | yes; held in Product succession & continuity | when findings exist |
-| Operational continuity input | What running the product needs to keep going as people change | Site reliability engineer (contributing role). No context-map row from SRE (open question 5) | no | Open (open question 2) |
-| The team's vendor arrangements | Which vendors the product depends on, and how the arrangements continue | Team purchasing coordinator (contributing role). No context-map row from Purchasing & outside services (open question 5) | no | Open (open question 2) |
+| Product health | The judgement of whether the product and its team remain sustainable | Product succession & continuity (Product health assessment), on the health that comes from Product roadmap & improvement (context-map row "product health") | no | *Proposed:* Open (open question 2) |
+| *Proposed.* The agreed key dependency findings | What rests with a single holder, and its agreed remedy | Product succession & continuity (`pt:catalog/contract/key-dependency-tracking`, Outputs) | yes; held in Product succession & continuity | when findings exist |
+| Operational continuity input | What running the product needs to keep going as people change | Site reliability engineer (contributing role). *Proposed:* No context-map row from SRE (open question 5) | no | *Proposed:* Open (open question 2) |
+| The team's vendor arrangements | Which vendors the product depends on, and how the arrangements continue | Team purchasing coordinator (contributing role). *Proposed:* No context-map row from Purchasing & outside services (open question 5) | no | *Proposed:* Open (open question 2) |
 | The vendor services the product depends on, and vendor failure notice | The vendor services Reliability monitoring publishes as those the product depends on, and notice that one of them has failed (Product Development 11) | Reliability monitoring, SRE (`pt:capability/reliability-monitoring`). The context-map row is still to be added (open question 5) | no | when a vendor failure notice arrives: the plan records it (guarantee 8; open register, pt-111) |
-| Members' own intentions and circumstances | What each member has said of their own plans, as far as it bears on support of the product | The members themselves, in discussion (graph, reason for the mode) | yes; held in the team. Open: what may be recorded (open question 3) | Open (open question 3) |
-| The Management Team's decision on a transfer, a split or a succession | That the product is to be transferred, the team split or successors recruited | Product portfolio management, Management Team. The context-map row that carries succession decisions ends in New product & ontology proposals (open question 5) | no | when a decided action or a handover is planned |
+| Members' own intentions and circumstances | What each member has said of their own plans, as far as it bears on support of the product | The members themselves, in discussion (graph, reason for the mode) | yes; held in the team. *Proposed:* Open: what may be recorded (open question 3) | *Proposed:* Open (open question 3) |
+| The Management Team's decision on a transfer, a split or a succession | That the product is to be transferred, the team split or successors recruited | Product portfolio management, Management Team. *Proposed:* The context-map row that carries succession decisions ends in New product & ontology proposals (open question 5) | no | when a decided action or a handover is planned |
 | The members' agreement | That the members agree, or do not agree, the plan at its periodic review | The team's members, by consensus, recorded with Consensus decisions & escalation (Product Evolution 1) | no | at the periodic review; an update between reviews does not wait for it |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed continuity plan | A draft plan, with the places where support of the product is not covered | Continuity steward; the members | Open (open question 3) |
-| The agreed continuity plan | How the product stays supported as the team and its members change | Product succession & continuity (kept there; read by Product handover and Succession case preparation) | Open (open question 3) |
+| The proposed continuity plan | A draft plan, with the places where support of the product is not covered | Continuity steward; the members | *Proposed:* Open (open question 3) |
+| The agreed continuity plan | How the product stays supported as the team and its members change | Product succession & continuity (kept there; read by Product handover and Succession case preparation) | *Proposed:* Open (open question 3) |
 | A concern that the product cannot stay supported by the team's own means | A fact about the product, to be set out as a succession case | Product succession & continuity (Succession case preparation) | no |
-| The plan of a decided action | What the team must do after a succession decision, or for a handover | Work coordinator, Project management (`pt:journey/succession-decision`, stage 6; `pt:journey/product-transfer`, stage 1). No context-map row carries it (open question 5) | no |
+| *Proposed.* The plan of a decided action | What the team must do after a succession decision, or for a handover | Work coordinator, Project management (`pt:journey/succession-decision`, stage 6; `pt:journey/product-transfer`, stage 1). No context-map row carries it (open question 5) | no |
 | The transfer plan | For a decided transfer or split: what passes to the receivers, in what order and by when; part of the continuity plan (Product Evolution 14) | Product handover (same subdomain), whose confirmation requires it agreed | no |
 
 ## Preconditions
@@ -85,10 +88,10 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | The plan is asked to decide a split, the recruiting of successors, a transfer or cover | `pt.not-permitted.matter-reserved-outside-team` (existing) | Nothing is decided here (guarantee 3) | Set the matter out in Succession case preparation for the Management Team |
 | The plan is asked to reallocate a responsibility, change a TMLU, hire or move a member | `pt.not-permitted.not-part-of-continuity-planning` | Nothing is changed here (guarantee 4) | Take it to Responsibilities & TMLUs or Membership & hiring |
 | A handover is to be planned and the Management Team has not decided a transfer or split | `pt.not-ready.product-handover-not-decided` (existing) | No handover is planned (precondition 2) | Wait for the Management Team's decision, or bring a succession case |
-| A plan is looked for and none exists for the product | `pt.not-found.continuity-plan-not-found` | Nothing is changed | Have a plan proposed |
-| It must be said what a plan has to hold, how often it is brought up to date, or whether the product counts as successful, and no rule says | `pt.undecided.continuity-plan-content` | Open: nothing is fixed | Stop and raise the open question (open question 2) |
-| It must be said what may be recorded of a member's intentions and circumstances, or who may see it | `pt.undecided.member-intentions-in-continuity-plan` | Open: nothing about a named member is recorded on an assumed rule | Stop and raise the open question (open question 3) |
-| The team has too few members to hold the accountable role or agree a plan | `pt.undecided.team-side-without-members` (existing) | Open: no source says who plans | Stop and raise the open question (open question 6) |
+| *Proposed.* A plan is looked for and none exists for the product | `pt.not-found.continuity-plan-not-found` | Nothing is changed | Have a plan proposed |
+| *Proposed.* It must be said what a plan has to hold, how often it is brought up to date, or whether the product counts as successful, and no rule says | `pt.undecided.continuity-plan-content` | Open: nothing is fixed | Stop and raise the open question (open question 2) |
+| *Proposed.* It must be said what may be recorded of a member's intentions and circumstances, or who may see it | `pt.undecided.member-intentions-in-continuity-plan` | Open: nothing about a named member is recorded on an assumed rule | Stop and raise the open question (open question 3) |
+| *Proposed.* The team has too few members to hold the accountable role or agree a plan | `pt.undecided.team-side-without-members` (existing) | Open: no source says who plans | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
 
@@ -96,11 +99,11 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 - `pt:catalog/invariant/consensus-not-voting`: precondition 1 and guarantee 2, where the members' agreement is a consensus decision (open question 4).
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records` and `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 4.
 - `pt:catalog/policy/team-manages-its-own-key-person-dependency`: guarantee 6.
-- Precondition 1 also rests on the graph's candidate mode and its reason; no rule in a catalog states that a continuity plan needs the members' agreement.
+- Precondition 1 also rests on Product Evolution 1 (consensus at the periodic review); no rule in a catalog states that a continuity plan needs the members' agreement.
 
 ## Related capabilities
 
-Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/product-transfer` only.
+Edges to capabilities of `pt:journey/product-transfer`, and the `triggers` edge from open register pt-111; all are in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -116,7 +119,7 @@ Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retir
 - Capability entry: [`../capabilities/product-continuity-planning.md`](../capabilities/product-continuity-planning.md)
 - Specification: [`../specifications/product-continuity-planning.feature`](../specifications/product-continuity-planning.feature)
 - Rules: [`product-succession-and-retirement-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md), [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md), [`../policies/team-manages-its-own-key-person-dependency.md`](../policies/team-manages-its-own-key-person-dependency.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
-- Decisions: Product Team domain map, Decisions from review, "Who holds the company-wide view of key-person dependency?", "What is reserved to the Management Team in an emergency?" and "Where does a team member's long absence sit?"
+- Decisions: Product Team decisions from the steward survey, Product Evolution 1 and 14, Product Development 11; open register pt-111; third open register E-0 to E-3 (`open-register-3/REVISIT.md`) and K-03. Product Team domain map, Decisions from review, "Who holds the company-wide view of key-person dependency?", "What is reserved to the Management Team in an emergency?" and "Where does a team member's long absence sit?"
 - Cross-domain contracts it relies on: none. The row "product health" runs inside the Product Evolution domain, where subdomains may share a model. The row "Cover for a product whose team cannot run it" exposes the Management Team's cover, so its contract is the Management Team's to write. No other row touches the capability (open question 5).
 
 ## Open questions

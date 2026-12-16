@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/tmlu-negotiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/tmlu-negotiation
@@ -33,7 +34,7 @@ Promises each member that their commitments to the team are negotiated between t
 | --- | --- | --- | --- | --- |
 | The new member, passed on | That a new member has joined and their first TMLU negotiation is due; never the content of a TMLU | Membership & hiring (context map, "new members"; New member onboarding, or Team rebuild cooperation for a formed member) | yes; held in the team's own records | when the negotiation is a first TMLU |
 | The change of responsibilities | That a member's responsibilities have changed enough to need a new TMLU | Responsibilities & TMLUs (TMLU steward). Where the line with TMLU review falls is Open (open question 5) | yes; held in the team's own records | when the negotiation is not a first TMLU |
-| The team's responsibilities | Which responsibilities the team must cover and which are held, uncovered or held by one member only | Responsibilities & TMLUs (Responsibility allocation). Whether it must come first is Open (open question 6) | yes; held in the team's own records | Open |
+| *Proposed.* The team's responsibilities | Which responsibilities the team must cover and which are held, uncovered or held by one member only | Responsibilities & TMLUs (Responsibility allocation). Whether it must come first is Open (open question 6) | yes; held in the team's own records | Open |
 | The team's bonus structure | The structure the team agreed by consensus, within corporate rules | Profit participation allocation (context map, "bonus structure"; Profit participation steward) | Open: depends on whether a structure names members | when the negotiation draws on it |
 | What the member proposes to contribute | The commitments the member proposes and the expectations of the team | The member and the team. No graph role stands for the member (open question 9) | yes; held in the team's own TMLU records | always |
 | The team's request for facilitation | That the team asks Business Support to facilitate a negotiation | The team (TMLU steward) | no content of a TMLU; that a named member's negotiation is open is personal data, held in the team | when the team wants facilitation |
@@ -43,7 +44,7 @@ Promises each member that their commitments to the team are negotiated between t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the team have negotiated as the member's TMLU | Responsibilities & TMLUs only (TMLU record keeping) | yes; held in the team's own TMLU records |
-| A negotiated TMLU awaiting agreement | That a member's negotiated TMLU is ready for the team's agreement; never its content beyond what the team itself sees | Consensus decisions & escalation (context map, "commitments & gaps"), for the team's consensus decision in which the member is a decider (steward survey, Management 8) | yes; held in the team's own records |
+| A negotiated TMLU awaiting agreement | That a member's negotiated TMLU is ready for the team's agreement; never its content beyond what the team itself sees | Consensus decisions & escalation (context map, "commitments & gaps"), for the team's consensus decision, to which the member agrees as a party and in which the member does not count when the team consents on its side (steward survey, Management 8; P-27) | yes; held in the team's own records |
 | The request for facilitation | That the team asks for facilitation of a TMLU negotiation | TMLU facilitation, Business Support Team (both context maps, "TMLU negotiation & reviews") | Open: what the facilitator is told about the member (open question 7) |
 | Who does what | That the member's commitments have changed what the member holds | Project management (context map, "who does what") | yes; held in the team's own records |
 
@@ -63,9 +64,9 @@ Whether the team's responsibilities must have been set out or allocated first is
 3. Where the team asks for facilitation, the TMLU facilitator supports the negotiation; the commitments are still negotiated by the member and the team, and the facilitator holds no TMLU record (scenario "The team asks Business Support to facilitate a negotiation").
 4. The negotiated commitments are passed on only to the team's own TMLU records; no other team and no other capability's records hold their content (scenario "The content of a negotiated TMLU stays in the team").
 5. The negotiation may draw on the team's agreed bonus structure and never changes it (scenario "The negotiation draws on the team's bonus structure without changing it").
-6. The capability does not itself agree the TMLU for the team or record it: the negotiated TMLU is passed on to the team's consensus decision, in which the member is a decider with the others, and is recorded only after that agreement (scenario "A negotiated TMLU is agreed by the team's consensus with the member as a decider"; steward survey, Management 8).
+6. The capability does not itself agree the TMLU for the team or record it: the negotiated TMLU becomes the member's TMLU only when the team reaches consensus on it and the member agrees to it as a party; the member does not count when the team consents on its side; it is recorded only after that agreement (scenario "A negotiated TMLU is agreed by the team's consensus and by the member as a party"; steward survey, Management 8; P-27).
 7. It never ends a person's employment or removes a member from the team (capability entry, Rules it depends on; no scenario).
-8. A revision of a TMLU follows the same route as a first TMLU: negotiation between the member and the team, then the team's consensus with the member as a decider, then recording. If the member disagrees, the consensus-failure route applies (Business Support's consensus facilitation, then escalation); nothing is recorded meanwhile (scenario "A member who disagrees with a TMLU follows the consensus-failure route"; steward survey, Management 8).
+8. A revision of a TMLU follows the same route as a first TMLU: negotiation between the member and the team, then the team's consensus and the member's agreement as a party, then recording. If the member disagrees, the consensus-failure route applies (Business Support's consensus facilitation, then escalation); nothing is recorded meanwhile (scenario "A member who disagrees with a TMLU follows the consensus-failure route"; steward survey, Management 8).
 
 ## Error behaviour
 
@@ -77,23 +78,23 @@ Whether the team's responsibilities must have been set out or allocated first is
 | The content of a member's TMLU, or of an open negotiation, is asked for outside the team's own TMLU records | `pt.not-permitted.tmlu-content-stays-in-team` | Nothing of the content is given (guarantee 4) | Ask for a fact about it only (for example that a negotiation is open or concluded); originals for termination cases are Governance's (Management Team) |
 | The negotiation is to draw on the bonus structure and the team has none agreed by consensus | `pt.not-ready.bonus-structure-not-agreed` | The negotiation goes on without it; no draft structure is used (precondition 4) | Agree a bonus structure by consensus first |
 | The member and the team do not come to agreement on the commitments, or the member disagrees in the team's decision | `pt.declined.consensus-not-reached` | No commitments are agreed or recorded (guarantee 8) | Follow the consensus-failure route: Business Support's consensus facilitation, then escalation (steward survey, Management 8) |
-| A negotiated TMLU is to be treated as agreed, or recorded, without the team's consensus with the member as a decider | `pt.not-ready.no-consensus-decision-to-record` | The negotiated commitments stay negotiated, not agreed (guarantee 6) | Take the negotiated TMLU to the team's consensus decision |
+| A negotiated TMLU is to be treated as agreed, or recorded, without the team's consensus and the member's agreement as a party | `pt.not-ready.no-consensus-decision-to-record` | The negotiated commitments stay negotiated, not agreed (guarantee 6) | Take the negotiated TMLU to the team's consensus decision |
+| *Proposed.* The negotiation is in a rebuilt or new team with no standing members, or too few, to negotiate with | `pt.undecided.team-side-without-members` | Open: no source says who holds the team's side | Stop and raise the open question (open question 2) |
+| *Proposed.* The caller asks whether a negotiation followed the TMLU procedures, whose content is not recorded | `pt.undecided.tmlu-procedures-undefined` | Open: only that the member and the team negotiated can be stated | Stop and raise the open question (open question 3) |
 
 The earlier rows for `pt.undecided.tmlu-negotiation-without-agreement` and `pt.undecided.tmlu-acceptance-procedure` were removed by the steward survey decision Management 8 (7 December 2026).
-| The negotiation is in a rebuilt or new team with no standing members, or too few, to negotiate with | `pt.undecided.team-side-without-members` | Open: no source says who holds the team's side | Stop and raise the open question (open question 2) |
-| The caller asks whether a negotiation followed the TMLU procedures, whose content is not recorded | `pt.undecided.tmlu-procedures-undefined` | Open: only that the member and the team negotiated can be stated | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantees 3 and 4; error `pt.not-permitted.tmlu-content-stays-in-team`.
 - `pt:catalog/policy/bonus-structure-within-corporate-rules`: precondition 4 and guarantee 5.
-- `pt:catalog/invariant/consensus-not-voting`: guarantees 6 and 8; the agreement of a TMLU is a consensus decision with the member as a decider (steward survey, Management 8).
+- `pt:catalog/invariant/consensus-not-voting`: guarantees 6 and 8; the agreement of a TMLU is the team's consensus with the member agreeing as a party (steward survey, Management 8; P-27).
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 7.
 - Guarantee 1 rests on the graph description ("with the team") and on the neighbouring contracts' guarantees; no policy or invariant in a catalog states it in one sentence. The TMLU procedures (Governance, Management Team) have no catalog entry.
 
 ## Related capabilities
 
-Report only; proposed, not in a graph (the second row is already a typed edge in the Product Team graph).
+All in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

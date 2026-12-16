@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-usage-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/team-usage-reporting
@@ -19,6 +20,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-056, bss4-057, bss4-058; R-14)
+  - ontologies/management/domain-models/reviews/open-register-5/BOARD-ANSWERS.md (P-16, R-01)
+  - pt:catalog/invariant/consensus-not-voting
 ---
 
 # Team usage reporting: capability contract
@@ -30,7 +33,7 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Recorded service usage | What a team has requested and used of Business Support's services (context map: "Requests are recorded as usage") | Service usage & demand reporting (Service usage recording); Service request coordinator supplies "the recorded requests behind each report" (graph) | no: a usage record and a usage report keep only the team and the service and name no individual; the requester's name and the request as the team worded it are never copied into them (Team Management other 17; Q-110) | always |
-| The reporting period | The period a usage report covers | Open: no reporting period is defined (entry, open question 3) | no | always |
+| *Proposed.* The reporting period | The period a usage report covers | Open: no reporting period is defined (entry, open question 3) | no | always |
 | A wish to read a usage report | That a role of any team asks for a team's usage report, its own or another team's (Team Management other 17). An input fact, not a request Business Support approves | Each team's budget steward, for its own team's report (R-09, bss3-077, The Board, 10 December 2026): Team finance steward (`pt:role/team-finance-steward`, Product Team), Business Support budget steward (`bss:role/bss-budget-steward`), Team budget steward (`tech:role/team-budget-steward`, Technical Team), Management budget steward (`mgmt:role/management-budget-steward`) | no | when a report is read |
 | Whether the team has fewer than 5 members | Needed to apply the small-group rule (guarantees 9 and 10). Only yes or no ("fewer than 5") enters the report; the count itself is not copied into it | The team's own Membership & hiring, member count at the end of the reporting period, as a number only, with no names (bss4-056, fourth open register, 11 December 2026): `pt:subdomain/membership-hiring` (each Product Team), `tech:subdomain/membership-hiring`, `mgmt:subdomain/membership-hiring`, `bss:subdomain/membership-hiring`. Each team's membership role gives the count (R-01, fifth open register, The Board, 11 December 2026): `pt:role/membership-coordinator`, `tech:role/membership-coordinator`, `mgmt:role/management-membership-steward`, `bss:role/bss-membership-coordinator`; the Service demand analyst (`bss:role/service-demand-analyst`) receives it and uses it only for the small-group rule | no | always, when a report is issued |
 
@@ -66,10 +69,10 @@ Promises every team (each Product Team, the Technical Team, the Management Team 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No service usage has been recorded to draw the report from | `bss.not-ready.service-usage-not-recorded` | No usage report is issued from nothing. Open: whether a team with no usage in the period still gets a report | Have the requests recorded as usage (Service usage recording), then ask again |
+| *Proposed.* No service usage has been recorded to draw the report from | `bss.not-ready.service-usage-not-recorded` | No usage report is issued from nothing. Open: whether a team with no usage in the period still gets a report | Have the requests recorded as usage (Service usage recording), then ask again |
 | A usage report is asked for and none has been issued for that team and reporting period | `bss.not-found.usage-report-not-issued` | Nothing is returned in its place | Ask again once the report has been issued |
 | A usage report is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The report is not provided for that purpose; no team is charged (guarantee 3) | Nothing; teams are not charged for Business Support's services |
-| A report is to be issued and no reporting period is defined | `bss.undecided.usage-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A report is to be issued and no reporting period is defined | `bss.undecided.usage-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 
 Settled and no longer raised: how the use of a confidential service is shown for a small team (guarantee 9; P-15, The Board, 10 December 2026), so `bss.undecided.confidential-service-use-in-usage-report` is no longer raised and is to be retired with no replacement (bss3-048: "retire when bss3-062 sets the rule"). Who may read a usage report (every team, guarantee 2) and which teams receive one (every team, guarantee 7), both by Team Management other 17; `bss.undecided.usage-report-readers` and `bss.undecided.usage-report-for-non-product-team` are retired in `errors.md` with no replacement (Confirmation 16; for the readers code, also Q-110, 10 December 2026).
 

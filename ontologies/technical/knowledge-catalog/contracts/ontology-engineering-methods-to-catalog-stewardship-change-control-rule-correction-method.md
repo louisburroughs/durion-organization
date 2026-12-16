@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,7 +21,7 @@ Promises every Product Team the approved method for correcting an accepted catal
 
 ## Context-map link realized
 
-Decided 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`; `FINAL-SET.md` section 3 and work points R3-W3 and R3-W7). The rows are to be drawn by `context-map-cartographer`:
+Decided 10 December 2026 (third open register, tech3-036, agreed by `pt-product-ontology`; `FINAL-SET.md` section 3 and work points R3-W3 and R3-W7). The rows are drawn:
 
 - Technical Team context map, section 4, Product Teams: "Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review; using it is optional | Out to the team".
 - Product Team context map, Technical Team: "Catalog stewardship & change control | The method for correcting a wrong catalog entry | Into the Product Team".
@@ -37,7 +38,7 @@ Source capability: `tech:capability/ontology-rule-correction-method`. Receiving 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The approved correction method | How to correct an accepted catalog or graph entry found wrong by a new version, keep the wrong version, and trace what was built on it, with its version | no | Once the Ontology methodologist has approved the version (`tech:catalog/contract/ontology-rule-correction-method`, precondition 1, guarantee 1) |
+| The approved correction method | *Proposed:* How to correct an accepted catalog or graph entry found wrong by a new version, keep the wrong version, and trace what was built on it, with its version | no | Once the Ontology methodologist has approved the version (`tech:catalog/contract/ontology-rule-correction-method`, precondition 1, guarantee 1) |
 | That the method was revised or withdrawn | The event `tech:event/ontology-rule-correction-method/method-version-approved`, emitted when a version is approved. A withdrawal is a version that withdraws the method. The notice binds no team (second confirmation cycle, 10 December 2026, Q-126) | no | When the version is approved |
 
 ## Required
@@ -50,21 +51,21 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Ontology engineering methods | Make approved versions of the method available; announce a new or withdrawing version by the event | Confirm an error, approve or write a correction, or trace anything in a team's catalog; require a team to use the method; offer a draft as the method |
+| Ontology engineering methods | Make approved versions of the method available; announce a new or withdrawing version by the event | Confirm an error, approve or write a correction, or trace anything in a team's catalog; require a team to use the method; *Proposed:* offer a draft as the method |
 | Catalog stewardship & change control | Use the method during a correction, or not, and record that it did not (Product Ontology 12) | Treat the method as a binding standard: only a standard approved in Standards binds (Technical context map, design principle 2) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Method revision | Technical Team | |
+| *Proposed.* Method revision | Technical Team | |
 | Ontology rule correction method | none | Name of the capability; no glossary entry |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The method is asked for and no version has been approved | `tech.not-ready.rule-correction-method-not-approved` | Corrects with guide 3's change control meanwhile; waits for, or asks for, an approved version |
+| *Proposed.* The method is asked for and no version has been approved | `tech.not-ready.rule-correction-method-not-approved` | Corrects with guide 3's change control meanwhile; waits for, or asks for, an approved version |
 | The Technical Team is asked through this link to confirm an error, approve or write a correction, trace or notify in a team's catalog, or to require the method | `tech.declined.outside-ontology-rule-correction-method` | Acts in its own catalog stewardship; whether a rule is right goes to the rule correctness review method |
 
 ## Links
@@ -76,4 +77,3 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 ## Open questions
 
 1. Needs agreement from `pt-product-ontology` on the receiving side's `consumes` entry: the Product Team's tool design for catalog error correction does not yet consume the event.
-2. The rows are decided but not yet drawn in either context map; until they are, `generate_diagrams.py` shows no line for this link.

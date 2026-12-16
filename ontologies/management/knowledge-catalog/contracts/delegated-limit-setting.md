@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/delegated-limit-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/delegated-limit-setting
@@ -20,6 +21,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
   - ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md (P-03)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-31, P-62, P-63, P-64, mgmt3-062)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
+  - ontologies/management/domain-models/decisions-steward-survey.md (K-18, P-39)
 ---
 
 # Delegated limit setting: capability contract
@@ -30,11 +34,11 @@ Promises every team that a delegated limit in force is one the Management Team d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger; candidate); a team, as a request. Open: no context-map row carries a team's request | no | when a limit is set or revised |
-| Evidence on the current limits | Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person | Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1; candidates). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
+| A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger); a team, as a request. *Proposed:* Open: no context-map row carries a team's request | no | when a limit is set or revised |
+| Evidence on the current limits | *Proposed:* Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person. The recorded above-limit price exceptions (their number, mgmt2-058) and purchase exceptions (a count and a reason, mgmt3-062), never changing a limit on their own | Above-limit price decision; Above-limit purchase decision (same subdomain). *Proposed:* Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
 | The board-approved risk appetite | That the board has approved the risk appetite, and what it is | Governance (Risk appetite setting, `mgmt:capability/risk-appetite-setting`, which drafts it from Enterprise risk's input and submits it for the board's approval; open register item mgmt-066) | no | always, before drafting (Strategy & Governance 5) |
-| Capital input | What the capital position allows | Capital planning. Open: no row from Capital planning to Governance | no | Open: whether a limit may be drafted without it |
-| A drafted limit | A draft; never the limit | Governance rules steward (graph; candidate) | no | always |
+| *Proposed.* Capital input | What the capital position allows | Capital planning. Open: no row from Capital planning to Governance | no | Open: whether a limit may be drafted without it |
+| A drafted limit | A draft; never the limit | Governance rules steward (`mgmt:role/governance-rules-steward`) | no | always |
 | The decision on the drafted limit | That the Management Team has decided it by consensus; the board does not approve it (Strategy & Governance 1) | The Management Team's consensus decision (journey stage 4) | no | before a limit is in force |
 
 ## Outputs
@@ -73,7 +77,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); all were ne
 | A separate limit for service credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is set (guarantee 4) | Uses the team pricing limit |
 | A limit is to be drafted and the board has not approved the risk appetite | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Nothing is drafted; the limits in force stand (guarantee 8) | Waits for the board's approval of the risk appetite |
 | A limit other than the three is asked for (for example a "spending" limit) | `mgmt.declined.delegated-limit-not-one-of-three` | Nothing is set (guarantee 7) | Uses the three limits |
-| A limit is changed and a commitment made under the earlier limit is still running | `mgmt.undecided.delegated-limit-change-effect` | Open | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A limit is changed and a commitment made under the earlier limit is still running | `mgmt.undecided.delegated-limit-change-effect` | Open | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 

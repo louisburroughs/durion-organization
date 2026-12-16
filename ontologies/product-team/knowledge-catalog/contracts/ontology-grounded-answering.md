@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/ontology-grounded-answering
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/ontology-grounded-answering
@@ -25,6 +26,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-062)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-106)
 ---
 
 # Ontology-grounded answering: capability contract
@@ -39,16 +41,16 @@ Promises the Support specialist, Customer support and, through them, the product
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers](catalog-stewardship-change-control-to-customer-support-grounded-answers.md), Exposed) | no | always |
 | That the published language has changed | A fact about the published language | Catalog stewardship & change control (same contract, Exposed; `pt:catalog/contract/approved-knowledge-publishing`, guarantee 4) | no | when an entry changes |
 | The correction notice | What was wrong in an approved entry and since when, approved by the Catalog steward | Catalog error correction, Catalog stewardship & change control (`pt:catalog/contract/catalog-error-correction`, output to Customer support, row "grounded answers"). The grounded-answers contract exposes it (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13) | no | in `pt:journey/catalog-error-correction`, stage 7 |
-| Reusable answers held | Answers kept for reuse across requests, with the entries and versions each rests on (*Proposed*) | Customer support; drafted with the Education content author (graph contributing edge) | no, as *Proposed* | always |
+| Reusable answers held | Answers kept for reuse across requests, *Proposed:* with the entries and versions each rests on (*Proposed*) | Customer support; drafted with the Education content author (graph contributing edge) | *Proposed:* no, as *Proposed* | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The answer | An answer to the customer's question, resting only on the published language, with the entries and versions it rests on (*Proposed*) | Customer support (for the customer, by Support request handling) | yes, possibly: given in a request that may name the customer contact; held in Customer support |
-| A question not answered from the approved catalog | That the published language does not answer the question | Support specialist; for patterns, Support issue pattern capture (same subdomain) | yes, possibly (as the request) |
-| Recomposed or withdrawn reusable answers | Reusable answers that rested on a corrected entry, now resting on the corrected version, or withdrawn | Customer support; Education content author | no, as *Proposed* |
-| Answers open to sampling | The answers given, for a role to sample afterwards | Open: no role is recorded (open question 3) | yes, possibly |
+| The answer | An answer to the customer's question, resting only on the published language, *Proposed:* with the entries and versions it rests on (*Proposed*) | Customer support (for the customer, by Support request handling) | yes, possibly: given in a request that may name the customer contact; held in Customer support |
+| *Proposed.* A question not answered from the approved catalog | That the published language does not answer the question | Support specialist; for patterns, Support issue pattern capture (same subdomain) | yes, possibly (as the request) |
+| Recomposed or withdrawn reusable answers | Reusable answers that rested on a corrected entry, now resting on the corrected version, or withdrawn | Customer support; Education content author | *Proposed:* no, as *Proposed* |
+| *Proposed.* Answers open to sampling | The answers given, for a role to sample afterwards | Open: no role is recorded (open question 3) | yes, possibly |
 
 ## Preconditions
 
@@ -58,9 +60,9 @@ Promises the Support specialist, Customer support and, through them, the product
 
 ## Guarantees
 
-1. An answer states as what the product does only meaning from the published language and records which approved entries, and which versions, it rests on (*Proposed* for the record) ("A customer's question is answered from the published language"; graph description).
-2. A question the published language does not answer is not answered with evidence, a proposal or a draft entry as a rule of the product; it is left to the Support specialist, marked as not answered from the approved catalog ("A question the published language does not answer is not answered as a rule of the product"; grounded-answers contract, Permitted interactions; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`, statement 3).
-3. Answers are given without a person approving each one first and are open to sampling afterwards ("Answers are given without waiting for a person and sampled afterwards"; graph mode reason). Which role samples, and how often, is Open (open question 3).
+1. An answer states as what the product does only meaning from the published language and *Proposed:* records which approved entries, and which versions, it rests on (*Proposed* for the record) ("A customer's question is answered from the published language"; graph description).
+2. A question the published language does not answer is not answered with evidence, a proposal or a draft entry as a rule of the product; *Proposed:* it is left to the Support specialist, marked as not answered from the approved catalog ("A question the published language does not answer is not answered as a rule of the product"; grounded-answers contract, Permitted interactions; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`, statement 3).
+3. *Proposed.* Answers are given without a person approving each one first and are open to sampling afterwards ("Answers are given without waiting for a person and sampled afterwards"; graph mode reason). Which role samples, and how often, is Open (open question 3).
 4. Once a correction is approved and Customer support is told, every reusable answer resting on the corrected entry is recomposed from the corrected version or withdrawn, and none rests on the superseded version any longer ("After an approved correction, reusable answers follow the corrected entry"; journey outcome, "support answers ... follow it").
 5. A drafted correction that is not approved changes no answer; answers rest on the approved version ("A correction not yet approved changes no answer"; `pt:catalog/contract/catalog-error-correction`, guarantees 1 and 3).
 6. It never changes the meaning of a catalog entry and never describes behaviour the catalog does not yet state ("A question the published language does not answer ..."; grounded-answers contract, Permitted interactions; `pt:catalog/policy/catalog-updated-before-behavior-changes`, statement 1).
@@ -75,15 +77,15 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A question is to be answered and no such customer support request is held | `pt.not-found.support-request-not-found` | Nothing is composed (precondition 1) | Check which request is meant |
+| *Proposed.* A question is to be answered and no such customer support request is held | `pt.not-found.support-request-not-found` | Nothing is composed (precondition 1) | Check which request is meant |
 | A term or rule the answer would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it; the question is left to the Support specialist (guarantee 2) | Check whether the entry is approved |
 | The answer would rest on an entry not yet approved, or on evidence or a proposal | `pt.not-ready.entry-not-approved-for-publishing` | Nothing unapproved is stated as a rule of the product (guarantees 2 and 6) | Answer without it, or leave the question to the Support specialist |
 | Reusable answers are to follow a correction the Catalog steward has not approved | `pt.not-ready.entry-correction-not-approved` | No answer changes; answers rest on the approved version (guarantee 5) | Wait for the correction to be approved |
-| A reusable answer is looked for and none is held | `pt.not-found.reusable-answer-not-found` (*new*) | Nothing is returned or changed | Check which answer or entry is meant |
+| *Proposed.* A reusable answer is looked for and none is held | `pt.not-found.reusable-answer-not-found` (*new*) | Nothing is returned or changed | Check which answer or entry is meant |
 | Answering is asked to change or correct the meaning of a catalog entry | `pt.not-permitted.answering-changes-no-meaning` (*new*) | No meaning is changed (guarantee 6) | Take the finding to Catalog stewardship & change control |
-| Customers given an answer resting on a corrected entry are to be found | `pt.undecided.answers-traced-to-customers` (*new*) | No customer is identified on an assumed trace | Stop and raise the open question (entry, open question 1) |
-| Answers are to be sampled and no role, frequency or follow-up is recorded | `pt.undecided.answer-sampling-not-defined` (*new*) | Answers are still given; none is presented as sampled | Stop and raise the open question (entry, open question 3) |
-| A question concerns an individual's personal data | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary question on an assumed rule | Stop and raise the open question |
+| *Proposed.* Customers given an answer resting on a corrected entry are to be found | `pt.undecided.answers-traced-to-customers` (*new*) | No customer is identified on an assumed trace | Stop and raise the open question (entry, open question 1) |
+| *Proposed.* Answers are to be sampled and no role, frequency or follow-up is recorded | `pt.undecided.answer-sampling-not-defined` (*new*) | Answers are still given; none is presented as sampled | Stop and raise the open question (entry, open question 3) |
+| *Proposed.* A question concerns an individual's personal data | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary question on an assumed rule | Stop and raise the open question |
 
 ## Rules enforced
 
@@ -94,7 +96,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 
 ## Related capabilities
 
-Edges within `pt:journey/catalog-error-correction` only. Proposed; not in a graph.
+Edges within `pt:journey/catalog-error-correction` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

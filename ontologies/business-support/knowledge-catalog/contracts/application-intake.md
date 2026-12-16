@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/application-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/application-intake
@@ -21,7 +22,7 @@ Promises a team with an open role that the applications candidates send and the 
 | Open role | That a team has an open role candidates may apply for | The requesting team's Membership & hiring; in `bss:journey/member-hiring`, Membership & hiring (Business Support Team) | no | always |
 | Applications | What candidates submit for the role | Candidates (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when candidates apply directly |
 | Candidate shortlist | The candidates a recruiting partner the team engaged puts forward | Recruiting partners & agencies (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when the team uses a partner |
-| Privacy requirements for candidate data | What may be collected and what a candidate is told; not written | Privacy & data protection | no | Open |
+| *Proposed.* Privacy requirements for candidate data | What may be collected and what a candidate is told; not written | Privacy & data protection | no | Open |
 
 ## Outputs
 
@@ -45,10 +46,10 @@ Promises a team with an open role that the applications candidates send and the 
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has no open role | `bss.not-ready.role-not-open` | Nothing is filed against a role. Open: what happens to what was received | The team opens the vacancy within corporate hiring procedures |
-| A shortlist arrives from a partner the team has not engaged | `bss.undecided.shortlist-from-unengaged-partner` | Open | Stops and raises the open question |
-| The role is open, it is another team's role (not the Business Support Team's own), and the team has not asked for screening | `bss.undecided.intake-without-screening-request` | Open: no rule says whether intake runs. For the Business Support Team's own roles intake runs (guarantee 4) | Stops and raises the open question (entry, open question 1) |
-| A rule on what may be collected or what the candidate is told is needed | `bss.undecided.candidate-privacy-requirements` | No requirement is assumed | Raises the open question with Privacy & data protection |
+| *Proposed.* The team has no open role | `bss.not-ready.role-not-open` | Nothing is filed against a role. Open: what happens to what was received | The team opens the vacancy within corporate hiring procedures |
+| *Proposed.* A shortlist arrives from a partner the team has not engaged | `bss.undecided.shortlist-from-unengaged-partner` | Open | Stops and raises the open question |
+| *Proposed.* The role is open, it is another team's role (not the Business Support Team's own), and the team has not asked for screening | `bss.undecided.intake-without-screening-request` | Open: no rule says whether intake runs. For the Business Support Team's own roles intake runs (guarantee 4) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A rule on what may be collected or what the candidate is told is needed | `bss.undecided.candidate-privacy-requirements` | No requirement is assumed | Raises the open question with Privacy & data protection |
 | Intake is asked to filter, select or reject | `bss.declined.selection-stays-with-team` | Nothing but receipt and filing is done | Filtering is preliminary screening; the decision is the team's |
 
 ## Rules enforced
@@ -73,12 +74,12 @@ Edges to capabilities of `bss:journey/member-hiring`.
 - Specification: [`../specifications/application-intake.feature`](../specifications/application-intake.feature)
 - Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md`](../../../management/knowledge-catalog/policies/hiring-within-corporate-procedures.md)
 - Decisions: Business Support domain map, Scope decisions, "People enablement".
-- Cross-domain contracts it relies on: none exists for the two external-party rows (applications; candidate shortlists), and none for the open role of a team other than a Product Team. See open questions 1 and 2.
+- Cross-domain contracts it relies on: none exists for the two external-party rows (applications; candidate shortlists), and none for the open role as such: the Business Support, Technical and Management Teams' rows with Candidate screening support carry screening requests, not the open role. See open questions 1 and 2.
 
 ## Open questions
 
 1. No cross-domain contract carries "applications" from Candidates or "candidate shortlists" from Recruiting partners & agencies into Candidate screening support. The context-map rows exist (section 3), but the external party owns what is sent, so none was written here.
-2. No context-map row links the Business Support Team's own Membership & hiring to Candidate screening support, so the open role has no agreed message to travel by in `bss:journey/member-hiring`.
+2. Context-map rows now link the Business Support Team's own Membership & hiring and Candidate screening support (open register 3, bss3-028). The open role itself is not named in those rows.
 3. Whether intake runs without a screening request: decided for the Business Support Team's own roles (guarantee 4; Team Management 1); still open for other teams' roles (entry, open question 1).
 4. An application or shortlist for a role that is not open, or from a partner not engaged (entry, open question 3).
 5. Privacy requirements for candidate data are not written (Privacy & data protection); US federal and the states involved, which are not listed; Canada after.

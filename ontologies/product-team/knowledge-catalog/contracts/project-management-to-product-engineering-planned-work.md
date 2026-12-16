@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/project-management-to-product-engineering-planned-work
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -45,7 +46,7 @@ Project management (Product Team, Management domain) owns the meaning of "planne
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | The map shows nothing flowing back on this row. Progress is tracked in Project management (the candidate capability Progress tracking); how it is gathered from Product engineering is Open (question 1) | no | Open |
+| *Proposed.* Nothing recorded | The map shows nothing flowing back on this row. Progress is tracked in Project management (the candidate capability Progress tracking); how it is gathered from Product engineering is Open (question 1) | no | Open |
 
 ## Permitted interactions
 
@@ -53,7 +54,7 @@ An **agreed message** between two domains of one team. It is not an approval gat
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Project management | Make the planned work of an approved plan available, and the changed planned work when a new plan is approved | Give work from a draft that is not approved as planned work; assign work to a member (who does the work is Commitment and capacity matching) |
+| Project management | Make the planned work of an approved plan available, and the changed planned work when a new plan is approved | *Proposed:* Give work from a draft that is not approved as planned work; assign work to a member (who does the work is Commitment and capacity matching) |
 | Product engineering | Read the planned work and build to it | Change the planned work or the roadmap (a trade-off goes to the team's consensus through Trade-off reporting) |
 
 ## Shared meaning
@@ -61,19 +62,19 @@ An **agreed message** between two domains of one team. It is not an approval gat
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Planned work | Product Team | In the glossary, draft. What a piece of planned work is (its size or kind) is not recorded |
-| Work plan | Product Team | Proposed in this run; not in a glossary yet |
+| *Proposed.* Work plan | Product Team | Proposed in this run; not in a glossary yet |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Planned work is asked for and the team has none | `pt.not-found.planned-work-not-found` | Waits for a plan to be drafted and approved |
-| Only a draft exists that is not approved | `pt.not-ready.work-plan-not-approved` | Waits; a draft is not planned work |
-| It matters how the members approve a plan | `pt.undecided.work-plan-approval-by-members` | Stops and raises the open question (question 2) |
+| *Proposed.* Only a draft exists that is not approved | `pt.not-ready.work-plan-not-approved` | Waits; a draft is not planned work |
+| *Proposed.* It matters how the members approve a plan | `pt.undecided.work-plan-approval-by-members` | Stops and raises the open question (question 2) |
 
 ## Links
 
-- Capability contracts on each side: [`work-planning.md`](work-planning.md); Product engineering side: none written yet.
+- Capability contracts on each side: [`work-planning.md`](work-planning.md); Product engineering side: [`feature-implementation.md`](feature-implementation.md) and [`user-experience-design.md`](user-experience-design.md) (input "The planned work").
 - Specifications: [`../specifications/work-planning.feature`](../specifications/work-planning.feature)
 - Rules: none in a catalog governs the link. [`consensus-not-voting`](../invariants/consensus-not-voting.md) governs the trade-offs that are not settled on this link.
 - Decisions: Product Team domain map, Management domain row "Project management". No "Decisions from review" row concerns the link.

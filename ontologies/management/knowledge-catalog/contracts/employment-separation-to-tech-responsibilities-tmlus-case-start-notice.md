@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -42,7 +43,7 @@ Mirrored in the Technical map (Management Team: Responsibilities & TMLUs, notice
 
 Employment & separation (Human Resources, Management Team) owns the meaning of the notice. Responsibilities & TMLUs (Team Management, Technical Team) is its customer and acts on it by handing the original TMLU to Governance. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). The receiving operation and its `consumes` entry are the Technical Team's to add (`tech-team-management`, tech3-015).
+Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). Received by `tech:operation/tmlu-record-keeping/hand-over-tmlu-original`, which consumes the event (tech3-015).
 
 ## Exposed
 
@@ -66,7 +67,7 @@ Kind of interface: a published fact (a notice), not a request for approval.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Employment & separation | Send the notice once the member has been told | Send it before the member is told; say anything about the grounds; use it as the departure notice |
-| Responsibilities & TMLUs (Technical Team) | Hand the original TMLU to Governance; keep its own records | Ask for the grounds on this link; take the notice as a decision on the member's employment or membership |
+| Responsibilities & TMLUs (Technical Team) | Hand the original TMLU to Governance; *Proposed:* keep its own records | Ask for the grounds on this link; take the notice as a decision on the member's employment or membership |
 
 ## Shared meaning
 
@@ -80,7 +81,7 @@ Kind of interface: a published fact (a notice), not a request for approval.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
+| *Proposed.* The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
 
 ## Links
 

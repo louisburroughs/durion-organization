@@ -1,13 +1,14 @@
 ---
 id: bss:catalog/contract/preliminary-candidate-screening
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/preliminary-candidate-screening
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3 and 4)]
+sources: [bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3 and 4), ontologies/business-support/domain-models/decisions-steward-survey.md (bss3-028)]
 ---
 
 # Preliminary candidate screening: capability contract
@@ -20,18 +21,18 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Screening request | That a team with an open role asks for screening; for a Product Team, its own event `pt:event/member-selection-and-hiring/screening-requested` (second confirmation cycle, Q-112) | Membership & hiring (Product Team), straight to Candidate screening support; not through Service request intake (People Enablement 1) | no | always |
+| Screening request | That a team with an open role asks for screening; for a Product Team, its own event `pt:event/member-selection-and-hiring/screening-requested` (second confirmation cycle, Q-112) | The requesting team's Membership & hiring (Product, Business Support, Technical or Management Team; bss3-028), straight to Candidate screening support; not through Service request intake (People Enablement 1). The other teams' events: `bss:event/member-selection/screening-requested` (bss4-014), `tech:event/member-selection/candidate-screening-requested` (tech5-044 A), `mgmt:event/member-selection/screening-requested` (mgmt4-043) | no | always |
 | Applications | What candidates submit for the role | Candidates (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when candidates apply directly |
 | Candidate shortlist | The candidates a recruiting partner the team engaged puts forward | Recruiting partners & agencies (external party, through an anti-corruption layer) | yes; held in Candidate screening support | when the team uses a partner |
 | Screening guides | The practices screening follows | People-practice training & materials | no | always |
-| Screening criteria | What candidates are filtered against | Open (entry, open question 2) | no | Open |
+| Screening criteria | What candidates are filtered against | Candidate screening support (`bss:capability/screening-criteria-definition`), agreed with the team and checked (Team Management 2) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Screened candidates | The result of the filtering, covering direct and partner-sourced candidates | Membership & hiring (Product Team) | yes; held in Candidate screening support, and by the team once handed back |
-| Reasons each candidate passed | Why each screened candidate passed the filter, against the screening criteria. Open: what they must contain | Membership & hiring (Product Team) | yes; held as above |
+| Screened candidates | The result of the filtering, covering direct and partner-sourced candidates | The requesting team's Membership & hiring | yes; held in Candidate screening support, and by the team once handed back |
+| Reasons each candidate passed | Why each screened candidate passed the filter, against the screening criteria. Open: what they must contain | The requesting team's Membership & hiring | yes; held as above |
 | Records of the candidates screened | Applicant records created by the screening | Stay in Candidate screening support, for `bss:capability/non-hire-record-disposal` | yes; held in Candidate screening support |
 | Record of the handover | That the shortlist was handed over, as a screening outcome | Stays in Candidate screening support, for `bss:capability/applicant-record-keeping` | yes; held in Candidate screening support |
 | Screening delivered | That a screening was delivered to the requesting team, for usage recording after delivery; no candidate data | Service usage & demand reporting (`bss:capability/service-usage-recording`; People Enablement 1) | no |
@@ -65,10 +66,10 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 | The request asks Business Support to select or reject a candidate | `bss.declined.selection-stays-with-team` | The result is still handed back as a filter only | Makes the decision itself, by consensus |
 | The request asks for a background check, or for the result of one with the shortlist | `bss.declined.background-check-not-in-screening` | No background check is made and none is handed over; screening goes on without it | Nothing: it sits in Human Resources after selection |
 | The request asks for a reference check, or for the result of one with the shortlist | `bss.declined.reference-check-not-in-screening` | No reference check is made and none is handed over; screening goes on without it | Makes any reference check itself, as part of its selection (Management 4) |
-| No criteria are agreed for the role | `bss.undecided.screening-criteria` | Open | Raises the open question |
-| No candidate passed the filter | `bss.undecided.no-candidate-passed-filter` | Open: no source says what is handed over | Raises the open question; the team's decision is unaffected |
-| The team asks about candidates who did not pass | `bss.undecided.candidates-not-passed` | Open | Raises the open question (policy, open question 3) |
-| The team challenges a result or its reasons | `bss.undecided.screening-result-challenge` | The result does not bind the team in any case | Decides as it sees fit; raises the open question |
+| *Proposed.* No criteria are agreed for the role | `bss.undecided.screening-criteria` | Open | Raises the open question |
+| *Proposed.* No candidate passed the filter | `bss.undecided.no-candidate-passed-filter` | Open: no source says what is handed over | Raises the open question; the team's decision is unaffected |
+| *Proposed.* The team asks about candidates who did not pass | `bss.undecided.candidates-not-passed` | Open | Raises the open question (policy, open question 3) |
+| *Proposed.* The team challenges a result or its reasons | `bss.undecided.screening-result-challenge` | The result does not bind the team in any case | Decides as it sees fit; raises the open question |
 
 ## Rules enforced
 
@@ -80,7 +81,7 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/preliminary-candidate-screening` | precedes | `pt:capability/member-selection-and-hiring` | Stage 4 before stage 5; selection starts "with or without" screening, so it is not required |
+| `bss:capability/preliminary-candidate-screening` | precedes | `pt:capability/member-selection-and-hiring` | Stage 5 before stage 6; selection starts "with or without" screening, so it is not required |
 | `bss:capability/preliminary-candidate-screening` | parallel_with | `bss:capability/recruiting-partner-search` | Both at stage 4; screening can run on direct applications alone |
 | `mgmt:capability/hiring-procedures` | precedes | `bss:capability/preliminary-candidate-screening` | The vacancy is opened at stage 3 |
 | `bss:capability/preliminary-candidate-screening` | precedes | `bss:capability/member-selection` | In `bss:journey/member-hiring`, stage 5 before stage 6. Not `requires`: the team needs no shortlist to select (guarantee 4) |
@@ -97,8 +98,8 @@ The hand-over of the screened shortlist is part of this contract: it was a separ
 
 ## Open questions
 
-1. *Decided 7 December 2026 (Product Team steward survey Management 4):* a reference check is not part of screening (guarantee 10). The error code for a request for one is still to be added to `errors.md`.
-2. Screening criteria: the check against the published hiring practices and US federal equal-employment rules before screening starts is decided (guarantee 11; Team Management 2); the input "Screening criteria" still names no source (entry, open question 2).
+1. *Decided 7 December 2026 (Product Team steward survey Management 4):* a reference check is not part of screening (guarantee 10).
+2. *Settled:* the criteria come from `bss:capability/screening-criteria-definition`, agreed with the team and checked before screening starts (guarantee 11; Team Management 2; entry, open question 2).
 3. Whether human review of each result is required by law: US federal law and the states involved, which are not listed; Canada after (entry, open question 1).
 4. Privacy requirements for candidate data are not written (Privacy & data protection). *Decided 7 December 2026 (People Enablement 2):* Candidate screening support holds applicant records during screening and carries out Records management & retention's rules on them; the Management domain map, open question 8, second point, still asks how that fits Human Resources' rule on personal data.
 5. Whether the team may consider a candidate the filter did not pass, and what it is told about such candidates (policy, open question 3; entry, open question 7).

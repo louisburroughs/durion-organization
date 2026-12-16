@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/support-issue-pattern-capture
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/support-issue-pattern-capture
@@ -23,6 +24,8 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (pt4-062)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (pt5-055)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-61, P-67)
 ---
 
 # Support issue pattern capture: capability contract
@@ -35,14 +38,14 @@ Promises Customer feedback & discovery, the Customer insight steward and the Sup
 | --- | --- | --- | --- | --- |
 | Customer support requests and their recorded resolutions | What customers asked or complained of, and how each request was resolved | Customer support; Support specialist (`pt:catalog/contract/support-request-handling`) | yes, possibly: a recorded resolution may name the customer contact (Product Team glossary, "Recorded resolution"); held in Customer support | always |
 | Whether a request was answered from the approved catalog | For a question, whether Customer support could answer it from the approved catalog | Customer support (context map, row "grounded answers") | no | when a question was asked |
-| The form of recorded patterns | How patterns are to be recorded for analysis in feedback and discovery | Customer insight steward (graph contributing edge, "Agreement on the form of recorded patterns") | no | Open: no form is recorded (open question 4) |
+| *Proposed.* The form of recorded patterns | How patterns are to be recorded for analysis in feedback and discovery | Customer insight steward (graph contributing edge, "Agreement on the form of recorded patterns") | no | Open: no form is recorded (open question 4) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Support issue patterns | Each recurring question or complaint, how often it recurs and the requests it was seen in | Customer feedback & discovery; Customer insight steward (context map, section 1, "questions & complaints"; same domain) | Open (open question 2); held in Customer support |
-| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). Also Catalog stewardship & change control, as support gaps for the pre-release report that it gathers for Release planning (steward survey, Product Ontology 11), on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors" (Product Ontology 11; widened, open register 4, pt4-062). No cross-domain contract or event is written for that row. Open: competency testing's use of them (open question 1) | Open (open question 2) |
+| Support issue patterns | Each recurring question or complaint, how often it recurs and the requests it was seen in | Customer feedback & discovery; Customer insight steward (context map, section 1, "questions & complaints"; same domain) | *Proposed:* Open (open question 2); held in Customer support |
+| Recurring questions not answered from the approved catalog | The patterns marked as questions support could not answer from the approved catalog | Customer feedback & discovery (as above). Also Catalog stewardship & change control, as support gaps for the pre-release report that it gathers for Release planning (steward survey, Product Ontology 11), on the row "Customer support → Catalog stewardship & change control: Recurring questions the approved catalog does not answer, and suspected catalog errors" (Product Ontology 11; widened, open register 4, pt4-062). No cross-domain contract or event is written for that row. *Proposed:* Open: competency testing's use of them (open question 1) | *Proposed:* Open (open question 2) |
 | Suspected catalog errors | A meaning support found wrong in the approved catalog, seen in recurring questions or complaints | Catalog stewardship & change control, on the same row, widened (open register 4, pt4-062), sent by `pt:operation/support-issue-pattern-capture/issue-suspected-catalog-error` (*Proposal*; open register 5, pt5-055) and received by `pt:operation/rule-correctness-review/request-rule-review` as a signal (its guarantee 9, P-61); it starts *Correcting a wrong catalog entry* (`pt:capability/rule-correctness-review`) | no: de-identified before it is sent (guarantee 6; P-67) |
 
 ## Preconditions
@@ -53,8 +56,8 @@ Promises Customer feedback & discovery, the Customer insight steward and the Sup
 ## Guarantees
 
 1. A question or complaint that recurs across customer support requests is recorded as a support issue pattern, with how often it recurs and the requests it was seen in, and is available to Customer feedback & discovery ("Recurring questions and complaints are recorded as patterns for feedback and discovery"; graph description; context-map row "questions & complaints").
-2. Patterns are recorded without a person approving each one first, and are open to review in Customer feedback & discovery ("Patterns are recorded without waiting for a person"; graph mode reason). Which role reviews, and when, is Open (open question 3).
-3. A recurring question that Customer support could not answer from the approved catalog is marked as such in its pattern ("A recurring question support could not answer from the approved catalog is marked as a gap"; guide 8, step 21, point 6).
+2. *Proposed.* Patterns are recorded without a person approving each one first, and are open to review in Customer feedback & discovery ("Patterns are recorded without waiting for a person"; graph mode reason). Which role reviews, and when, is Open (open question 3).
+3. *Proposed.* A recurring question that Customer support could not answer from the approved catalog is marked as such in its pattern ("A recurring question support could not answer from the approved catalog is marked as a gap"; guide 8, step 21, point 6).
 4. A pattern is never given as an answer to a customer, a change to the catalog, a stated need or a decision on the roadmap ("A pattern is evidence, not a stated need, a decision or a rule"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; `pt:catalog/invariant/consensus-not-voting`).
 5. A recurring question that Customer support could not answer from the approved catalog is sent to Catalog stewardship & change control as a gap, for the one pre-release report it gathers for Release planning ("A recurring unanswered question is sent as a gap for the pre-release report"; steward survey, Product Ontology 11). Reporting that no support input was received is Catalog stewardship & change control's, as a separate gap.
 6. A suspected catalog error is sent to Catalog stewardship & change control, citing the approved entry, the question and the answer given, with names, contacts and account ids removed, so that the entry is selected for a rule correctness review as a signal; sending it changes no entry and judges nothing ("A suspected catalog error is sent de-identified as a signal for review"; open register 5, pt5-055, option B; third open register, P-67 and P-61, `status: draft`).
@@ -67,13 +70,13 @@ It promises nothing about how patterns reach competency testing, whether a patte
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A pattern is looked for, for a question, a complaint or a period, and none is recorded | `pt.not-found.support-issue-pattern-not-found` | Nothing is returned as a pattern | Checks whether the requests are held in Customer support |
+| *Proposed.* A pattern is looked for, for a question, a complaint or a period, and none is recorded | `pt.not-found.support-issue-pattern-not-found` | Nothing is returned as a pattern | Checks whether the requests are held in Customer support |
 | A pattern is asked for as a stated need for the roadmap | `pt.declined.feedback-is-not-a-stated-need` | It is not given as a need (guarantee 4) | Takes it to Customer need synthesis |
 | A pattern is asked for as a decision on the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 4) | Takes it to the team's consensus decision |
-| Patterns are to be recorded and no form has been agreed with the Customer insight steward | `pt.undecided.pattern-form-not-agreed` | Open: nothing is recorded in an assumed form | Stops and raises the open question (open question 4) |
-| A pattern would carry a customer's or a customer contact's details | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is added to a pattern on an assumed rule | Stops and raises the open question (open questions 2 and 7) |
+| *Proposed.* Patterns are to be recorded and no form has been agreed with the Customer insight steward | `pt.undecided.pattern-form-not-agreed` | Open: nothing is recorded in an assumed form | Stops and raises the open question (open question 4) |
+| *Proposed.* A pattern would carry a customer's or a customer contact's details | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is added to a pattern on an assumed rule | Stops and raises the open question (open questions 2 and 7) |
 | A suspected catalog error is to be sent and its question or answer still holds a customer's or a customer contact's details | `pt.not-ready.rule-review-evidence-not-de-identified` | Nothing is sent (guarantee 6) | Removes names, contacts and account ids, then sends it (P-67) |
-| An unanswered question in a pattern that may carry a customer's details is to become a competency question | `pt.undecided.customer-details-in-competency-questions` | It is not offered on an assumption | Stops and raises the open question with Data Management & Security (open question 2) |
+| *Proposed.* An unanswered question in a pattern that may carry a customer's details is to become a competency question | `pt.undecided.customer-details-in-competency-questions` | It is not offered on an assumption | Stops and raises the open question with Data Management & Security (open question 2) |
 
 ## Rules enforced
 

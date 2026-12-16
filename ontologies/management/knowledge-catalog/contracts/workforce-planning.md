@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/workforce-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/workforce-planning
@@ -29,9 +30,9 @@ Promises the Management Team a workforce plan for the company as a whole, stated
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team capacity needs | The capacity the product and Product Team plans call for (context map: "Team capacity needs") | Product portfolio management | no | always |
-| The signal of a collective measure | That a product retirement, sale, team change or company restructuring means many people will leave at once (steward survey Human Resources 3) | Product portfolio management; Strategy. No context-map row carries it to Talent acquisition | no | when a measure is signalled |
-| The people strategy | The people strategy for the company as a whole. Open: how the plan is drawn from it | Talent acquisition (People strategy) | no | Open |
-| The teams' own staffing intentions | What each team intends for its own membership; never a request for approval. Open: how it is gathered and in what form (entry, open question 1) | Membership & hiring in each team. No context-map row carries it | no | Open |
+| The signal of a collective measure | That a product retirement, sale, team change or company restructuring means many people will leave at once (steward survey Human Resources 3) | Product portfolio management (context-map row "Signal of a collective measure"); Strategy (no row) | no | when a measure is signalled |
+| *Proposed.* The people strategy | The people strategy for the company as a whole. Open: how the plan is drawn from it | Talent acquisition (People strategy) | no | Open |
+| *Proposed.* The teams' own staffing intentions | What each team intends for its own membership; never a request for approval. Open: how it is gathered and in what form (entry, open question 1) | Membership & hiring in each team. No context-map row carries it | no | Open |
 | That the Management Team has agreed the plan | A recorded decision of the Management Team | Consensus decisions & escalation (Management Team) | no | before anything is carried into frameworks, procedures or collective measures |
 
 ## Outputs
@@ -39,11 +40,11 @@ Promises the Management Team a workforce plan for the company as a whole, stated
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The draft workforce plan | Numbers and kinds of roles the company as a whole will need | Consensus decisions & escalation (Management Team), for the team's agreement, the only approval (steward survey Human Resources 15) | no |
-| The gap left by a plan cut to fit | What the cut plan leaves out (steward survey Human Resources 15) | Capital planning. No context-map row carries it | no |
+| The gap left by a plan cut to fit | What the cut plan leaves out (steward survey Human Resources 15) | Capital planning (context-map row "Funding gap of a cut workforce plan") | no |
 | The sized collective measure | A measure sized in aggregate, in numbers and kinds of roles; no person named (steward survey Human Resources 3) | Collective separation measures (Employment & separation) | no |
 | The changes the agreed plan calls for in roles and procedures | A reason to set or revise the role and pay frameworks or the hiring procedures | Talent acquisition (Role and pay frameworks; Hiring procedures) | no |
 | The part of the agreed plan that leads to collective measures | Roles and numbers; never who is affected (entry, open question 7) | Employment & separation | no |
-| The agreed workforce plan, to be read | The workforce plan. Open: who may read it (entry, open question 8) | Open | no |
+| *Proposed.* The agreed workforce plan, to be read | The workforce plan. Open: who may read it (entry, open question 8) | Open | no |
 
 No input or output is about a named person. The plan is of roles; the people who hold them are in the employment record, in Employment & separation.
 
@@ -70,10 +71,10 @@ No input or output is about a named person. The plan is of roles; the people who
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team capacity needs have not been supplied | `mgmt.not-ready.workforce-plan-inputs-missing` | No plan is drafted | Asks Product portfolio management for the team capacity needs |
-| The teams' staffing intentions are needed and no way of gathering them is decided | `mgmt.undecided.staffing-intentions-collection` | The plan is drafted without them, or not at all: Open. Nothing is asked of a team as an approval | Stops and raises the open question (entry, open question 1) |
-| The Management Team does not reach consensus on the plan | `mgmt.declined.consensus-not-reached` | The plan is not agreed and nothing is carried forward. Open: whether the Management Team's deadlock route applies | See [consensus decision-making](common-consensus-decision-making.md) |
+| *Proposed.* The teams' staffing intentions are needed and no way of gathering them is decided | `mgmt.undecided.staffing-intentions-collection` | The plan is drafted without them, or not at all: Open. Nothing is asked of a team as an approval | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The Management Team does not reach consensus on the plan | `mgmt.declined.consensus-not-reached` | The plan is not agreed and nothing is carried forward. Open: whether the Management Team's deadlock route applies | See [consensus decision-making](common-consensus-decision-making.md) |
 | Carrying forward is asked for a plan the Management Team has not agreed | `mgmt.not-ready.workforce-plan-not-agreed` | Nothing is passed to the frameworks, the procedures or Employment & separation | Waits for the team's agreement |
-| The workforce plan is asked for and none has been agreed | `mgmt.not-found.workforce-plan-not-made` | Nothing is returned as the plan; a draft is never returned as the agreed plan | Open: what a team relies on meanwhile |
+| *Proposed.* The workforce plan is asked for and none has been agreed | `mgmt.not-found.workforce-plan-not-made` | Nothing is returned as the plan; a draft is never returned as the agreed plan | Open: what a team relies on meanwhile |
 
 ## Rules enforced
 
@@ -92,7 +93,7 @@ No input or output is about a named person. The plan is of roles; the people who
 | Staffing needs identification (`bss:capability/staffing-needs-identification`) | precedes | Workforce planning | As above |
 | Staffing needs planning (`tech:capability/staffing-needs-planning`) | precedes | Workforce planning | As above |
 | People strategy (`mgmt:capability/people-strategy`) | precedes | Workforce planning | Journey stage 3 before stage 4; no source says the plan is produced from the strategy |
-| Workforce planning | triggers | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The approved draft is put to the Management Team for its agreement (journey stage 5) |
+| Workforce planning | triggers | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The draft is put to the Management Team for its agreement, the only approval (journey stage 5; steward survey Human Resources 15) |
 | Workforce planning | precedes | Team decision recording (`mgmt:capability/team-decision-recording`) | Journey stage 4 before stage 5 |
 | Workforce planning | triggers | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | "A workforce plan ... calls for roles or rates to be set or revised" (trigger of `mgmt:journey/role-and-pay-framework-publication`; that contract's Inputs) |
 | Workforce planning | triggers | Hiring procedures (`mgmt:capability/hiring-procedures`) | The capability "adjusts the role frameworks and hiring procedures to match" (graph description) |
@@ -105,12 +106,12 @@ No input or output is about a named person. The plan is of roles; the people who
 - Capability entry: [`../capabilities/workforce-planning.md`](../capabilities/workforce-planning.md)
 - Specification: [`../specifications/workforce-planning.feature`](../specifications/workforce-planning.feature)
 - Rules: [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
-- Decisions: Management domain map, Decisions from review, "Who owns people strategy, workforce planning, collective redundancy and outplacement?"
+- Decisions: Management domain map, Decisions from review, "Who owns people strategy, workforce planning, collective redundancy and outplacement?"; steward survey Human Resources 3 and 15
 - Cross-domain contracts it relies on: [`product-portfolio-management-to-talent-acquisition-team-capacity-needs`](product-portfolio-management-to-talent-acquisition-team-capacity-needs.md) (draft; owned on the Product portfolio management side) for the row Product portfolio management to Talent acquisition, "Team capacity needs". Its event `mgmt:event/venture-establishment/team-capacity-needs-stated` is consumed by `propose-workforce-plan`, not by vacancy design (Q-050, second confirmation cycle, 10 December 2026).
 
 ## Open questions
 
-1. Hand-overs with no context-map row: the gap of a cut plan to Capital planning; the signal of a collective measure from Product portfolio management and Strategy; the teams' staffing intentions from each team's Membership & hiring; the agreed plan to the Business Support and Technical Teams, to the Management Team's own Membership & hiring and to Workplace technology & support (whose planning journeys use this capability). No cross-domain contract was written and the tool design has no event. The hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, where subdomains may share a model.
+1. Hand-overs with no context-map row: the signal of a collective measure from Strategy; the teams' staffing intentions from each team's Membership & hiring; the agreed plan to the Business Support and Technical Teams, to the Management Team's own Membership & hiring and to Workplace technology & support (whose planning journeys use this capability). No cross-domain contract was written and the tool design has no event. The hand-overs to Role and pay frameworks, Hiring procedures and Employment & separation stay inside Human Resources, where subdomains may share a model.
 2. Which Product portfolio management capability supplies the team capacity needs: for a new venture it is venture establishment (`hand-over-team-capacity-needs`; Q-050); for an existing product it is not stated (the journey uses Investment case management at stage 1, whose description is the message to capital planning, not to Talent acquisition; cross-domain contract, open question 1).
 3. This capability both puts the plan to the Management Team and waits for its agreement before carrying it forward, so the pair is reported as `triggers`, not as a two-way `requires` (entry, open questions 4 and 5).
 4. Guarantee 3 rests on steward survey Human Resources 15. What the plan must fit, once envelopes are not its input, is not stated by the decision.

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/data-catalog-maintenance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/data-catalog-maintenance
@@ -32,8 +33,8 @@ Promises every Durion team and the subdomains of Data Management & Security a co
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The description of a data asset | What a business data asset is, what it means and where it lives | Open: the holder of the asset; no context-map row carries descriptions into Data governance & stewardship (open question 1) | no | always, to record an entry |
-| The catalog format | The set format entries are written in (graph mode reason) | Data governance & stewardship (same subdomain). Open: not recorded (open question 2) | no | always |
+| *Proposed.* The description of a data asset | What a business data asset is, what it means and where it lives | Open: the holder of the asset; no context-map row carries descriptions into Data governance & stewardship (open question 1) | no | always, to record an entry |
+| *Proposed.* The catalog format | The set format entries are written in (graph mode reason) | Data governance & stewardship (same subdomain). Open: not recorded (open question 2) | no | always |
 | The marking of personal data | That an entry describes an asset holding personal data | Privacy officer (graph contribution) | no (the marking names a kind of data, not a person) | when the asset holds personal data |
 | The question where records live | Which records a production request calls for, as far as the catalog is asked | Records manager, Records production (same domain) | no | in this journey, at stage 4 |
 
@@ -50,7 +51,7 @@ No data asset, record or personal data is written into this ontology repository.
 
 ## Preconditions
 
-1. To record an entry: a description of the asset exists, and the catalog format is known (entry, Starts when; scenario "A data asset is described in the catalog and the Data steward samples entries afterwards", Given). The format is not recorded (open question 2).
+1. To record an entry: a description of the asset exists, *Proposed:* and the catalog format is known (entry, Starts when; scenario "A data asset is described in the catalog and the Data steward samples entries afterwards", Given). The format is not recorded (open question 2).
 2. To include an entry in the data inventory: the entry has been marked as holding personal data (scenario "An entry that holds personal data is marked for the personal data inventory").
 3. To say where records live: a production request is being worked in Records production (`bss:catalog/contract/records-production`, precondition 1; scenario "The catalog says where records live and hands nothing over", Given).
 4. To sample: entries have been recorded (scenario "A data asset is described in the catalog and the Data steward samples entries afterwards").
@@ -60,9 +61,9 @@ No data asset, record or personal data is written into this ontology repository.
 1. A routine addition or refresh of an entry is in the catalog without waiting for a person's approval, and the Data steward samples entries afterwards ("A data asset is described in the catalog and the Data steward samples entries afterwards", "A routine addition or refresh stands without approval"; graph mode, candidate). The exception is a change guarantee 8 names.
 2. The catalog records what a business data asset means and where it lives, and takes over no product ontology; the product ontology stays with its Product Team ("The catalog does not take over a product ontology"; `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`).
 3. An entry marked as holding personal data is part of the data inventory Privacy & data protection starts from ("An entry that holds personal data is marked for the personal data inventory").
-4. Asked where the records a production request calls for live, the catalog gives the places its entries record, and says which records it has no entry for ("The catalog says where records live and hands nothing over"; the second half is *Proposed* shape).
-5. The catalog collects no record, hands no record over and grants no access; a restricted repository is reached only with access granted in Identity & access management ("The catalog says where records live and hands nothing over"; `bss:catalog/policy/access-follows-access-policy`).
-6. The catalog places, lifts and disposes of nothing; the retention schedule and legal holds go on reaching the data it describes, carried out by whoever holds it (entry, Exceptions; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). *Proposed* shape; no scenario covers it.
+4. Asked where the records a production request calls for live, the catalog gives the places its entries record, *Proposed:* and says which records it has no entry for ("The catalog says where records live and hands nothing over"; the second half is *Proposed* shape).
+5. *Proposed.* The catalog collects no record, hands no record over and grants no access; a restricted repository is reached only with access granted in Identity & access management ("The catalog says where records live and hands nothing over"; `bss:catalog/policy/access-follows-access-policy`).
+6. The catalog places, lifts and disposes of nothing; the retention schedule and legal holds go on reaching the data it describes, carried out by whoever holds it (entry, Exceptions; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 7. Each fact has one owning record and any other record only refers to it: the catalog owns business data assets; the Technical Team's registry owns models and lists data assets by reference to the catalog ("Each fact has one owning record"; Data Management & Security 17).
 8. Where the catalog and another record disagree, the owning record's side changes and the other is brought to refer to it. A catalog change that settles a disagreement between two records, or changes an asset's owner, classification or meaning, stands only once the Data steward has approved it ("Where two records disagree, the owner's side changes", "A change that settles a disagreement or changes an asset's owner, classification or meaning waits for the Data steward"; Data Management & Security 17, read narrowly: open register bss-078, decided 9 December 2026). Routine additions and refreshes are not held for approval (guarantee 1); the graph's AI-autonomous mode stays as primary, and the approval before effect for those kinds of change is the capability's `ai-led-human-approved` secondary mode, shown as one approve operation held by the Data steward role (open register-2 bss2-011, decided 10 December 2026).
 9. The catalog does not change the registry automatically, and the registry does not change the catalog; the retirement of a data asset triggers a comparison that lists the differences, and the model's governing team is told ("A data asset's retirement triggers a comparison with the registry"; Knowledge Engineering 5).
@@ -71,12 +72,12 @@ No data asset, record or personal data is written into this ontology repository.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An entry is to be recorded and no catalog format is recorded | `bss.undecided.data-catalog-format` | The description is not checked against a format; nothing is reported as conforming | Stops and raises the open question (open question 2) |
+| *Proposed.* An entry is to be recorded and no catalog format is recorded | `bss.undecided.data-catalog-format` | The description is not checked against a format; nothing is reported as conforming | Stops and raises the open question (open question 2) |
 | The catalog is asked to hold or take over a product's ontology | `bss.declined.product-ontology-stays-with-team` | Nothing of the ontology is taken over (guarantee 2) | Leaves the ontology with its Product Team; records only the asset's meaning and where it lives |
-| The catalog has no entry for a record or asset asked about | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed (guarantee 4) | The Records manager looks for the record by another route; where it is held by another team, see the next row |
-| A record asked about is held by another team or subdomain and it is not decided whether the catalog describes it | `bss.undecided.data-catalog-coverage-of-other-holders` | Nothing is reported as described or as absent | Stops and raises the open question (open question 3) |
-| The catalog is asked to collect or hand over a record, or to grant access to one | `bss.declined.data-catalog-collects-and-grants-nothing` | Nothing is collected, handed over or granted (guarantee 5) | Takes the collection and the hand-over to Records production, and the access to Identity & access management |
-| A record called for is to be collected from another holder | `bss.undecided.records-collection-from-other-holders` (existing) | The record is not collected by assumption | Stops and raises the open question (Records production, open question 3) |
+| *Proposed.* The catalog has no entry for a record or asset asked about | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed (guarantee 4) | The Records manager looks for the record by another route; where it is held by another team, see the next row |
+| *Proposed.* A record asked about is held by another team or subdomain and it is not decided whether the catalog describes it | `bss.undecided.data-catalog-coverage-of-other-holders` | Nothing is reported as described or as absent | Stops and raises the open question (open question 3) |
+| *Proposed.* The catalog is asked to collect or hand over a record, or to grant access to one | `bss.declined.data-catalog-collects-and-grants-nothing` | Nothing is collected, handed over or granted (guarantee 5) | Takes the collection and the hand-over to Records production, and the access to Identity & access management |
+| *Proposed.* A record called for is to be collected from another holder | `bss.undecided.records-collection-from-other-holders` (existing) | The record is not collected by assumption | Stops and raises the open question (Records production, open question 3) |
 | A catalog change that settles a disagreement with another record, or changes an asset's owner, classification or meaning, is to stand and the Data steward has not approved it | `bss.not-ready.data-catalog-change-not-approved` (new) | The catalog entry stays as it was (guarantee 8) | Takes the change to the Data steward |
 | A data asset's description is to be held as owned in a record other than the catalog | `bss.declined.data-asset-owned-by-catalog` (new) | Nothing is recorded as owned there; the other record refers to the catalog (guarantee 7) | Refers to the catalog entry |
 
@@ -85,7 +86,7 @@ No data asset, record or personal data is written into this ontology repository.
 - `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`: guarantee 2 and its error.
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 5.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantee 6.
-- The graph's mode (AI-autonomous, candidate) and mode reason: guarantee 1. The `ai-led-human-approved` secondary mode (open register-2 bss2-011): guarantee 8.
+- *Proposed:* The graph's mode (AI-autonomous, candidate) and mode reason: guarantee 1. The `ai-led-human-approved` secondary mode (open register-2 bss2-011): guarantee 8.
 
 ## Related capabilities
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -39,7 +40,7 @@ SRE (Product Team, Product Development) owns the oversight of the product's AI a
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The report of the agent's risk | The risk the team's own AI agent carries, in the team's own terms. Open: what it contains (open question 1) | no | When the Site reliability engineer has approved it (`pt:catalog/contract/production-ai-agent-oversight`, guarantee 6). Open: how often (open question 1) |
+| The report of the agent's risk | The risk the team's own AI agent carries, in the team's own terms. *Proposed:* Open: what it contains (open question 1) | no | When the Site reliability engineer has approved it (`pt:catalog/contract/production-ai-agent-oversight`, guarantee 6). *Proposed:* Open: how often (open question 1) |
 
 ## Required
 
@@ -60,19 +61,19 @@ An **agreed message** out of the Product Team, not an approval gate.
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| AI agent risk report | Product Team | Proposed in this run; not in a glossary yet |
-| Action trail (of an AI agent) | Product Team | Proposed in this run; not in a glossary yet |
+| AI agent risk report | Product Team | In the Product Team glossary (draft) |
+| Action trail (of an AI agent) | Product Team | In the Product Team glossary (draft) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A report is asked for and the Site reliability engineer has not approved one | `pt.not-ready.agent-control-change-not-approved` | Waits for the team's report |
-| It must be said what an event report contains or when it is sent (the periodic input is settled by P-32 and travels inside the team's quarterly report) | `pt.undecided.agent-risk-report-content` (to narrow to the event report, third open register) | Raises the open question with the team |
+| *Proposed.* It must be said what an event report contains or when it is sent (the periodic input is settled by P-32 and travels inside the team's quarterly report) | `pt.undecided.agent-risk-report-content` (to narrow to the event report, third open register) | Raises the open question with the team |
 
 ## Links
 
-- Capability contracts on each side: [`production-ai-agent-oversight.md`](production-ai-agent-oversight.md); Management side: `mgmt:catalog/capability/enterprise-risk-register` (its contract was not checked for this link).
+- Capability contracts on each side: [`production-ai-agent-oversight.md`](production-ai-agent-oversight.md); Management side: [`enterprise-risk-register`](../../../management/knowledge-catalog/contracts/enterprise-risk-register.md).
 - Specifications: [`../specifications/production-ai-agent-oversight.feature`](../specifications/production-ai-agent-oversight.feature), scenario "The team reports its own agent's risk to Enterprise risk".
 - Rules: [`team-owns-and-oversees-its-own-ai-agent`](../policies/team-owns-and-oversees-its-own-ai-agent.md)
 - Decisions: Product Team, Management and Technical domain maps, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?".

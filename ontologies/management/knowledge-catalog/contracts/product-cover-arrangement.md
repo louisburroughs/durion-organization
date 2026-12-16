@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/product-cover-arrangement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/product-cover-arrangement
@@ -30,27 +31,27 @@ Promises a Product Team that cannot run its product that the Management Team arr
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| That a Product Team cannot run its product | A fact about a team and its product. Open: what "cannot run" means and who reports it (entry, open question 3) | Open: no context-map row carries it into Product portfolio management | no | always |
-| The response chosen for a failing team | That cover is the response to a team determined to be failing. Open: no capability makes the choice (entry, open question 1) | Open | no | in `mgmt:journey/failing-team-response` |
+| *Proposed.* That a Product Team cannot run its product | A fact about a team and its product. Open: what "cannot run" means and who reports it (entry, open question 3) | Open: no context-map row carries it into Product portfolio management | no | always |
+| The response chosen for a failing team | That cover is the response to a team determined to be failing. Chosen by the Management Team's consensus in Team failure determination (Strategy & Governance 11) | Team failure determination (Product portfolio management), by the Management Team's consensus | no | in `mgmt:journey/failing-team-response` |
 | The product's continuity plan | What the product needs to keep running (Product Team glossary, "Continuity plan") | Product succession & continuity (Product Team); held there | no | always |
 | The skills and roles needed to keep the product running | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
-| The people available and able to step in | Who could keep the product running. Open: from where, by name (entry, open question 4) | Open: Talent acquisition (graph, "help finding available people") and the Technical Team's transfer candidates (cover journey, stage 3); no row carries named people to Product portfolio management | yes | always |
-| Each person's agreement and the terms of cover | That a person asked has agreed to step in, and on what terms. Open: what the terms hold (entry, open question 7) | The person asked, through the holder of the accountable role | yes | before the arrangement is recorded |
+| *Proposed.* The people available and able to step in | Who could keep the product running. Open: from where, by name (entry, open question 4) | Open: Talent acquisition (graph, "help finding available people") and the Technical Team's transfer candidates (cover journey, stage 3); no row carries named people to Product portfolio management | yes | always |
+| *Proposed.* Each person's agreement and the terms of cover | That a person asked has agreed to step in, and on what terms. Open: what the terms hold (entry, open question 7) | The person asked, through the holder of the accountable role | yes | before the arrangement is recorded |
 | That a team takes the product back | That the product's team, a rebuilt team or a successor team takes the product back. Open: what shows it | Open | no | to end the cover |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| People found who are available and able | A list prepared with AI help; never an arrangement | Portfolio steward; Chief technology officer | yes |
+| *Proposed.* People found who are available and able | A list prepared with AI help; never an arrangement | Portfolio steward; Chief technology officer | yes |
 | The cover arranged | Which people keep the product running, from when, and that cover is in place | Product succession & continuity (Product Team), on the context-map row "Cover for a product whose team cannot run it" | yes; where the record is held is open (entry, Personal data) |
 | The return of the product to a team | That cover has ended and which team runs the product again | Product succession & continuity (Product Team); Product portfolio management | no |
-| The cover situation as a risk | Open: whether it travels on the row "Product and delivery risk" (entry, open question 9) | Enterprise risk | no |
+| *Proposed.* The cover situation as a risk | Open: whether it travels on the row "Product and delivery risk" (entry, open question 9) | Enterprise risk | no |
 
 ## Preconditions
 
 1. A Product Team cannot run its product ("A product whose team cannot run it is kept running by cover arranged case by case"; policy, point 1). Open: what "cannot run" means.
-2. For an arrangement to be recorded: each person arranged as cover has been asked by the holder of a role and has agreed, with the terms agreed by the holder of a role ("People are asked and terms agreed by a person"; rests on the capability's candidate mode).
+2. *Proposed.* For an arrangement to be recorded: each person arranged as cover has been asked by the holder of a role and has agreed, with the terms agreed by the holder of a role ("People are asked and terms agreed by a person"; rests on the capability's candidate mode).
 3. For the cover to end: the product's team, a rebuilt team or a successor team takes the product back ("Cover lasts until a team takes the product back"). Open: what shows it.
 
 ## Guarantees
@@ -58,7 +59,7 @@ Promises a Product Team that cannot run its product that the Management Team arr
 1. Cover is arranged case by case from whoever is available; no standing operator is called on ("A product whose team cannot run it is kept running by cover arranged case by case"; policy, point 2).
 2. The Product Team is told the cover arranged for its product (same scenario; context-map row, out to the team). Telling the team is a service to it, not an approval the team must obtain.
 3. The Technical Team is not made the product's operator; it runs nothing in production ("Cover never makes the Technical Team the product's operator"; policy, point 3).
-4. Each person is asked and the terms are agreed by the holder of a role; AI only helps find who is available, and no AI agent arranges cover on its own ("People are asked and terms agreed by a person"; graph mode reason, candidate).
+4. *Proposed.* Each person is asked and the terms are agreed by the holder of a role; AI only helps find who is available, and no AI agent arranges cover on its own ("People are asked and terms agreed by a person"; graph mode reason, candidate).
 5. Cover lasts until a team takes the product back; the return is recorded in Product portfolio management ("Cover lasts until a team takes the product back").
 6. Arranging cover decides no succession, transfer or retirement of the product and no rebuilding, and ends nobody's employment ("Arranging cover decides nothing about the product's future or anyone's employment"; succession policy; invariant).
 7. Cover is arranged only for a team that cannot run its product; it is chosen as a response by the Management Team's consensus in Team failure determination and is not imposed on a team that can still run its product (Strategy & Governance 11).
@@ -70,16 +71,16 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-r
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Cover is asked for and nothing settles whether the team cannot run its product, or who may report it | `mgmt.undecided.team-cannot-run-product-not-defined` | No cover is arranged on an assumed meaning | Stops and raises the open question (entry, open question 3) |
-| Named people are needed and no agreed message carries them to Product portfolio management | `mgmt.undecided.cover-people-source-not-agreed` | No personal data is taken on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Cover is asked for and nothing settles whether the team cannot run its product, or who may report it | `mgmt.undecided.team-cannot-run-product-not-defined` | No cover is arranged on an assumed meaning | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* Named people are needed and no agreed message carries them to Product portfolio management | `mgmt.undecided.cover-people-source-not-agreed` | No personal data is taken on an unrecorded link | Stops and raises the open question (entry, open question 4) |
 | The Technical Team is asked to run the product as its operator | `mgmt.not-permitted.technical-team-runs-product-in-production` | Nothing is arranged with the Technical Team as operator (guarantee 3) | Looks for other people available |
-| No suitable person is available | `mgmt.not-found.no-person-available-for-cover` | No cover is arranged. Open: what follows (rebuilding, transfer, retirement) | Open |
-| An arrangement is to be recorded and a person has not agreed, or the terms have not been agreed by a person | `mgmt.not-ready.cover-not-agreed` | Nothing is recorded as cover (guarantee 4) | The holder of the role asks the person and agrees the terms |
-| A person asked declines, or withdraws while covering | `mgmt.withdrawn.cover-person-declined` | The person does not cover. Open: what follows | Looks for other people available; open |
-| The terms of cover are to be agreed and nothing records what they hold | `mgmt.undecided.cover-terms-not-defined` | Open | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* No suitable person is available | `mgmt.not-found.no-person-available-for-cover` | No cover is arranged. Open: what follows (rebuilding, transfer, retirement) | Open |
+| *Proposed.* An arrangement is to be recorded and a person has not agreed, or the terms have not been agreed by a person | `mgmt.not-ready.cover-not-agreed` | Nothing is recorded as cover (guarantee 4) | The holder of the role asks the person and agrees the terms |
+| *Proposed.* A person asked declines, or withdraws while covering | `mgmt.withdrawn.cover-person-declined` | The person does not cover. Open: what follows | Looks for other people available; open |
+| *Proposed.* The terms of cover are to be agreed and nothing records what they hold | `mgmt.undecided.cover-terms-not-defined` | Open | Stops and raises the open question (entry, open question 7) |
 | The product's critical accounts must be recovered and no authorisation of emergency access by a holder of a role different from the requester's is recorded | `mgmt.not-ready.emergency-access-not-authorised` | No emergency access is used through this capability; nothing is recovered | Obtain the authorisation (C-17): by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Workplace technology administrator carries it out (The Board, R-32 and K-13) |
-| The cover is to end and nothing defines what shows that a team can take the product back | `mgmt.undecided.product-return-readiness-not-defined` | The cover stays in place | Stops and raises the open question (entry, open question 6) |
-| Cover is asked about for a product with none recorded | `mgmt.not-found.cover-arrangement-not-found` | Nothing is returned as cover; the absence is not a finding that the product is running | Asks whether cover is being arranged |
+| *Proposed.* The cover is to end and nothing defines what shows that a team can take the product back | `mgmt.undecided.product-return-readiness-not-defined` | The cover stays in place | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Cover is asked about for a product with none recorded | `mgmt.not-found.cover-arrangement-not-found` | Nothing is returned as cover; the absence is not a finding that the product is running | Asks whether cover is being arranged |
 | A succession, transfer, retirement or rebuild is asked of the arrangement | `mgmt.not-permitted.cover-decides-no-product-future` | Nothing is decided (guarantee 6) | Takes it to Product succession and retirement or Product Team rebuilding |
 
 ## Rules enforced
@@ -96,7 +97,7 @@ Edges to capabilities of `mgmt:journey/failing-team-response` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Team failure determination (`mgmt:capability/team-failure-determination`) | precedes | Product cover arrangement | Stage 3 before stage 4. Order only: the determination chooses no response (its contract, guarantee 6), and cover is also arranged without one (`mgmt:journey/product-cover-arrangement`) |
+| *Proposed.* Team failure determination (`mgmt:capability/team-failure-determination`) | precedes | Product cover arrangement | Stage 3 before stage 4. Order only: the determination chooses no response (its contract, guarantee 6), and cover is also arranged without one (`mgmt:journey/product-cover-arrangement`) |
 | Product cover arrangement | parallel_with | Product Team rebuilding (`mgmt:capability/product-team-rebuilding`) | The product runs under cover while its team is rebuilt, until the rebuilt team takes it back (`mgmt:journey/product-cover-arrangement`, outcome and stage 6; `pt:journey/product-cover-handover`, stages 4 and 5) |
 | Product cover arrangement | precedes | Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | Stage 4 before stage 5, "Reporting of the risk". Order only: no row is agreed to carry the cover situation (entry, open question 9) |
 
@@ -115,6 +116,5 @@ Not reported: an edge to Product succession and retirement (a successor team may
 1. Settled (Strategy & Governance 11): the Management Team chooses the response by consensus in Team failure determination, and cover is only for a team that cannot run its product.
 2. What "cannot run" means and who reports it (entry, open question 3). Precondition 1 cannot be tested until then.
 3. Where named people come from, and where the record of who covers is held (entry, open question 4 and Personal data).
-4. Whether Technical Team members may cover as individuals (entry, open question 5).
-5. The terms of cover, and what shows that a team can take the product back (entry, open questions 6 and 7). Precondition 3 cannot be tested until then.
-6. Needs agreement from `pt-product-evolution` (the continuity plan and what the team is told), `tech-talent-development` (Technical Team people as cover), `mgmt-human-resources` (finding available people), `mgmt-shared-operations` (break-glass access) and `mgmt-risk-compliance` (risk and declared emergencies).
+4. The terms of cover, and what shows that a team can take the product back (entry, open questions 6 and 7). Precondition 3 cannot be tested until then.
+5. Needs agreement from `pt-product-evolution` (the continuity plan and what the team is told), `tech-talent-development` (Technical Team people as cover), `mgmt-human-resources` (finding available people), `mgmt-shared-operations` (break-glass access) and `mgmt-risk-compliance` (risk and declared emergencies).

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -41,7 +42,7 @@ Pricing & subscriptions (Product Team, Go-to-Market) owns the subscriptions the 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Billing data | The subscription facts central billing bills and collects on: that a subscription is active, changed or ended, on which plan and price, and how it is to be paid (card on file or prepayment). Open: what else billing data holds (question 2) | Open: no where the customer is an organization; yes where a customer is a person. Payment details are not part of what the team exposes | When a subscription is activated, changed or ended (`pt:catalog/contract/subscription-order-handling`, guarantee 5) |
+| Billing data | The subscription facts central billing bills and collects on: that a subscription is active, changed or ended, on which plan and price, and how it is to be paid (card on file or prepayment). *Proposed:* Open: what else billing data holds (question 2) | *Proposed:* Open: no where the customer is an organization; yes where a customer is a person. Payment details are not part of what the team exposes | When a subscription is activated, changed or ended (`pt:catalog/contract/subscription-order-handling`, guarantee 5) |
 
 ## Required
 
@@ -62,28 +63,28 @@ An **agreed message** out of the Product Team. It is not an approval gate: centr
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Billing data | Product Team | Proposed in this run; not in a glossary yet. The Management Team may define it differently: Open |
-| Subscription | Product Team | Proposed in this run; not in a glossary yet |
-| Subscription payment terms | Product Team | Proposed in this journey's run; card on file or prepayment |
+| Billing data | Product Team | In the Product Team glossary; what it holds is not defined (open question 2). The Management Team may define it differently: Open |
+| Subscription | Product Team | In the Product Team glossary |
+| Subscription payment terms | Product Team | In the Product Team glossary; card on file or prepayment |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Billing data is looked for and the customer has no subscription | `pt.not-found.subscription-not-found` | Checks with the Pricing steward which customer is meant |
-| The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Waits; tells the Delivery engineer |
+| *Proposed.* Billing data is looked for and the customer has no subscription | `pt.not-found.subscription-not-found` | Checks with the Pricing steward which customer is meant |
+| *Proposed.* The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Waits; tells the Delivery engineer |
 | Central billing is asked through this link to set a price or change a subscription's terms | `pt.not-permitted.order-handling-sets-no-terms-or-prices` | Takes it to the team |
 
 ## Links
 
-- Capability contracts on each side: [`subscription-order-handling.md`](subscription-order-handling.md); Management side: none known to this contract.
+- Capability contracts on each side: [`subscription-order-handling.md`](subscription-order-handling.md); Management side: [`billing-operations`](../../../management/knowledge-catalog/contracts/billing-operations.md), [`central-revenue-collection`](../../../management/knowledge-catalog/contracts/central-revenue-collection.md).
 - Specifications: [`../specifications/subscription-order-handling.feature`](../specifications/subscription-order-handling.feature)
 - Rules: [`../policies/subscription-fees-by-card-on-file-or-prepayment.md`](../policies/subscription-fees-by-card-on-file-or-prepayment.md)
-- Decisions: Product Team domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?"
+- Decisions: Product Team domain map, Decisions from review, "Who stops and resumes service on non-payment, and who tells the customer?"; Product Team `decisions-steward-survey.md` (Go-to-Market 4 and 5); Management `decisions-steward-survey.md` (Finance & Investor Relations 5)
 
 ## Open questions
 
 1. The two context maps word the link differently, and the Management map names "Product Teams" without a subdomain. Not resolved here.
 2. What billing data holds, and whether usage, invoices and tax facts are part of it (the external-party row reads "Billing service provider | Pricing & subscriptions | subscriptions, invoices").
-3. Whether the data crosses from the team at all, or sits from the start in a billing service that central billing configures: the split between the team's and central billing's configuration is not drawn in either domain map (journey gap, *Introducing or changing prices and plans*, stage 6). Needs agreement from `mgmt-finance-investor-relations`.
+3. Settled in part (steward survey, Go-to-Market 5): the team agrees and publishes its prices and plans and hands them over; Revenue collection & billing operations configures them in the billing service without re-checking the price. Still open: Whether the data crosses from the team at all, or sits from the start in a billing service that central billing configures: the split between the team's and central billing's configuration is not drawn in either domain map (journey gap, *Introducing or changing prices and plans*, stage 6). Management `decisions-steward-survey.md` (Finance & Investor Relations 5: Pricing & subscriptions activates subscriptions) and the Management domain map (Revenue collection & billing operations: its configuration and data sit there) suggest the data sits from the start in that billing service; no decision says the link carries nothing. Needs agreement from `mgmt-finance-investor-relations`.
 4. Personal data and payment details in billing data; no privacy requirement is published to this subdomain.

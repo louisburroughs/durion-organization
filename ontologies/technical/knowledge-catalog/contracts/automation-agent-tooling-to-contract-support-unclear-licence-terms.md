@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/automation-agent-tooling-to-contract-support-unclear-licence-terms
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -43,7 +44,7 @@ Event: none named. No source names an event for this row; it is left open (open 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Contract counsel's answer | What the licence terms require for evaluation use | no | Before the trial starts (agent-framework-evaluation, guarantee 9; `tech.not-ready.trial-awaits-licence-clearance`) |
+| Contract counsel's answer | What the licence terms require for evaluation use, as the third-party expert service read them and the Contract counsel approved (`bss:catalog/contract/contract-obligation-advice`, guarantee 2) | no | Before the trial starts (agent-framework-evaluation, guarantee 9; `tech.not-ready.trial-awaits-licence-clearance`) |
 
 A needed change of terms is not part of this answer. It becomes a separate request, not negotiation support on this row (bss5-042, noted by `tech-ai-agent-engineering` and `tech-experimentation-innovation`).
 
@@ -61,7 +62,7 @@ Kind of interface: a **service** Business Support provides the Technical Team as
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Tools-development sandbox | Technical Team | In the glossary (draft); where every trial runs |
-| Licence clearance | none checked | Used in `tech.not-ready.trial-awaits-licence-clearance`; whether either glossary holds it is not checked here |
+| *Proposed.* Licence clearance | none checked | Used in `tech.not-ready.trial-awaits-licence-clearance`; whether either glossary holds it is not checked here |
 
 ## Error behaviour
 

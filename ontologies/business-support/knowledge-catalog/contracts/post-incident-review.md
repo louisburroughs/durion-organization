@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/post-incident-review
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/post-incident-review
@@ -37,45 +38,45 @@ Promises Security policy & risk and the affected team that each security inciden
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The draft findings, awaiting approval | The timeline, the findings and the lessons as AI drafted them | Security incident responder | Open (as the incident record) |
-| The post-incident review record | The approved findings and lessons, and the record of the approval | Held in Security operations & incident response | Open (open question 4) |
+| *Proposed.* The draft findings, awaiting approval | The timeline, the findings and the lessons as AI drafted them | Security incident responder | Open (as the incident record) |
+| *Proposed.* The post-incident review record | The approved findings and lessons, and the record of the approval | Held in Security operations & incident response | Open (open question 4) |
 | Lessons for policy and risk | Approved lessons that bear on security policy or security risk assessment | Security policy & risk, Security risk architect (graph relation; same domain) | no |
 | Lessons for the team's practice | Approved lessons that bear on how the affected team works, as advice | The affected team: for a Product Team, SRE (row "incident handling") | no |
-| Lessons for the continuity plan and the risk register | Open: no row carries them (open question 2) | Open: Enterprise risk (journey outcome) | no |
+| *Proposed.* Lessons for the continuity plan and the risk register | Open: no row carries them (open question 2) | Open: Enterprise risk (journey outcome) | no |
 
 ## Preconditions
 
 1. The security incident is recorded and has been contained and recovered (scenario "Each security incident is reviewed after it is contained and recovered", Given; graph description "afterwards").
 2. For a product incident: the Product Team's Incident coordinator takes part (scenario "A product incident is reviewed jointly with the Product Team").
 3. To hand on any lesson: the Security incident responder has approved the findings with the affected team (scenarios "Approved lessons for policy and risk go to Security policy & risk", "Lessons for a team's practice are advice the team decides on", "Findings that are not approved are not passed on").
-4. To read a review: it is recorded (*Proposed* shape).
+4. *Proposed.* To read a review: it is recorded (*Proposed* shape).
 
 ## Guarantees
 
-1. Each security incident is reviewed after it is contained and recovered; AI builds the timeline and drafts findings and lessons, and nothing drafted is relied on until the Security incident responder approves it with the affected team ("Each security incident is reviewed after it is contained and recovered"; graph mode reason).
+1. Each security incident is reviewed after it is contained and recovered; *Proposed:* AI builds the timeline and drafts findings and lessons, and nothing drafted is relied on until the Security incident responder approves it with the affected team ("Each security incident is reviewed after it is contained and recovered"; graph mode reason).
 2. Approved lessons that bear on policy or risk assessment are handed to Security policy & risk; the review changes no policy itself ("Approved lessons for policy and risk go to Security policy & risk"; graph relation; context-map row "security policies").
 3. Approved lessons that bear on a team's practice are given to the team as advice; the team decides its own practice ("Lessons for a team's practice are advice the team decides on"; domain map, team description).
 4. A product incident is reviewed jointly with the Product Team's Incident coordinator; the product side stays in the Product Team's own review ("A product incident is reviewed jointly with the Product Team"; `pt:journey/security-incident-product-side`, stage 7).
-5. Findings that are not approved pass to no one ("Findings that are not approved are not passed on").
+5. *Proposed.* Findings that are not approved pass to no one ("Findings that are not approved are not passed on").
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The incident to be reviewed is not recorded | `bss.not-found.no-security-incident-recorded` (existing) | Nothing is reviewed | Checks which incident is meant |
+| *Proposed.* The incident to be reviewed is not recorded | `bss.not-found.no-security-incident-recorded` (existing) | Nothing is reviewed | Checks which incident is meant |
 | A review is asked for before the incident is contained and recovered | `bss.not-ready.security-incident-not-yet-recovered` (new) | Nothing is drafted as findings (precondition 1) | Waits for recovery in Security incident response |
-| A lesson is to be handed on before the findings are approved | `bss.not-ready.post-incident-findings-not-approved` (new) | Nothing is handed on (guarantee 5) | Has the Security incident responder review the findings |
-| The Security incident responder does not approve the draft findings | `bss.declined.post-incident-findings-not-approved` (new) | Nothing is handed on (guarantee 5) | Redrafts the findings, or closes the review without lessons |
+| *Proposed.* A lesson is to be handed on before the findings are approved | `bss.not-ready.post-incident-findings-not-approved` (new) | Nothing is handed on (guarantee 5) | Has the Security incident responder review the findings |
+| *Proposed.* The Security incident responder does not approve the draft findings | `bss.declined.post-incident-findings-not-approved` (new) | Nothing is handed on (guarantee 5) | Redrafts the findings, or closes the review without lessons |
 | The review is asked to change a security policy | `bss.declined.review-changes-no-policy` (new) | No policy is changed (guarantee 2) | Takes the lesson to Security policy & risk |
 | The review is asked to set or change a team's practice | `bss.declined.team-practice-stays-with-team` (new) | Nothing is imposed on the team (guarantee 3) | The team decides, with the lesson as advice |
-| Lessons are to reach the continuity plan or the risk register and no route is agreed | `bss.undecided.post-incident-lessons-to-enterprise-risk-route` (new) | The lessons are kept in the review record; nothing is sent over an assumed link | Stops and raises the open question (entry, open question 2) |
-| The review is to cover the Management Team's coordination of a declared emergency | `bss.undecided.declared-emergency-corporate-review` (new) | The review covers the security incident only | Stops and raises the open question (entry, open question 1) |
-| A review asked for does not exist | `bss.not-found.no-post-incident-review-recorded` (new) | Nothing is changed | Checks which review is meant |
+| *Proposed.* Lessons are to reach the continuity plan or the risk register and no route is agreed | `bss.undecided.post-incident-lessons-to-enterprise-risk-route` (new) | The lessons are kept in the review record; nothing is sent over an assumed link | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The review is to cover the Management Team's coordination of a declared emergency | `bss.undecided.declared-emergency-corporate-review` (new) | The review covers the security incident only | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A review asked for does not exist | `bss.not-found.no-post-incident-review-recorded` (new) | Nothing is changed | Checks which review is meant |
 
 ## Rules enforced
 
 - `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`: the review covers the security incident Business Support handles; the declared emergency's coordination is not reviewed here (the `undecided.declared-emergency-corporate-review` error).
-- The graph's mode (AI-led and human-approved, candidate): guarantees 1 and 5 and the `not-ready` and `declined` approval errors.
+- *Proposed.* The graph's mode (AI-led and human-approved, candidate): guarantees 1 and 5 and the `not-ready` and `declined` approval errors.
 - Guarantee 3 rests on the Business Support team description (advises and enables rather than gates) and the context-map design rules, not on a catalog policy.
 
 ## Related capabilities

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -35,7 +36,7 @@ Source capability: `tech:capability/rule-correctness-review-method`. Product Tea
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| A version of the method for checking that a rule is right | How a catalog steward checks that an approved rule is right in practice, not only consistent, with its version (`tech:catalog/contract/rule-correctness-review-method`, guarantees 1 to 3) | no | Once the Ontology quality toolsmith has set it (that contract, precondition 1); its content is a *Proposed* outline, not agreed |
+| A version of the method for checking that a rule is right | *Proposed:* How a catalog steward checks that an approved rule is right in practice, not only consistent, with its version (`tech:catalog/contract/rule-correctness-review-method`, guarantees 1 to 3) | no | Once the Ontology quality toolsmith has set it (that contract, precondition 1); its content is a *Proposed* outline, not agreed |
 
 ## Required
 
@@ -57,16 +58,16 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Rule correctness review | Product Team | In the glossary (draft); what the team does with the method |
 | Review outcome (rule correctness review) | Product Team | In the glossary (draft, proposed name); how the method ends |
 | Approved catalog | Product Team | In the glossary (draft); the rules the method is applied to |
-| Rule correctness review method | none | Proposed in this run's notes for the Technical glossary |
+| Rule correctness review method | Technical Team | In the glossary (draft) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A team asks for the method and no version has been set | `tech.not-ready.rule-correctness-review-method-not-set` | Waits for, or asks for, a set version (on the Product Team side, `pt.provider-unavailable.rule-correctness-method-unavailable`) |
+| *Proposed.* A team asks for the method and no version has been set | `tech.not-ready.rule-correctness-review-method-not-set` | Waits for, or asks for, a set version (on the Product Team side, `pt.provider-unavailable.rule-correctness-method-unavailable`) |
 | The Technical Team is asked through this link to judge, confirm or correct a rule, record an outcome, or require a team to follow the method | `tech.declined.outside-rule-correctness-review-method` | Decides in its own catalog stewardship; a rule found wrong goes to Catalog error correction |
-| A team's case is to come back to the Technical Team through this link | `tech.undecided.correctness-case-sharing-not-defined` | Keeps its case; raises the open question |
-| A team is to be told that the method changed | `tech.undecided.rule-correctness-method-change-notice-not-defined` | Reads the method again; raises the open question |
+| *Proposed.* A team's case is to come back to the Technical Team through this link | `tech.undecided.correctness-case-sharing-not-defined` | Keeps its case; raises the open question |
+| *Proposed.* A team is to be told that the method changed | `tech.undecided.rule-correctness-method-change-notice-not-defined` | Reads the method again; raises the open question |
 
 ## Links
 

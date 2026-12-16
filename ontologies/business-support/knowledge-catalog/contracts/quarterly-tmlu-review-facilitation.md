@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/quarterly-tmlu-review-facilitation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/tmlu-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/quarterly-tmlu-review-facilitation
@@ -18,11 +19,11 @@ Promises a team that asks for it support through the review of a member's TMLU, 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for support with a review | That the team wants support with the review of a member's TMLU | Responsibilities & TMLUs (Product Team), `pt:role/tmlu-steward` (candidate). How it arrives is open (open question 1); from the Business Support, Technical and Management Teams it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 4, closed) | yes: it shows that a named member's review is open | always |
+| Request for support with a review | That the team wants support with the review of a member's TMLU | Responsibilities & TMLUs (Product Team), `pt:role/tmlu-steward`. It arrives through Service request intake (steward survey, Coaching & Advice 4); what intake may record of it is open (open question 1); from the Business Support, Technical and Management Teams it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 4, closed) | yes: it shows that a named member's review is open | always |
 | TMLU procedures | The procedures TMLU work follows, including any review interval; content not recorded | Governance (Management Team) | no | always |
 | The review conversation | What the member and the team say about the member's commitments | The member and the members who take part; it stays in the review and the team's own TMLU records | yes | always, for support of the conversation |
 | The team's review dates | The dates the team gives so that it can be reminded; held only when the team asks for reminders (steward survey, Coaching & Advice 7) | Responsibilities & TMLUs of the team that asks | yes: they are about named members' reviews | only for reminders |
-| Material for an agenda | What the team chooses to share to prepare the review, for example commitments compared with delivered work (`pt:catalog/contract/tmlu-review`, inputs) | Responsibilities & TMLUs (Product Team). What AI may be given of it is open (open question 5) | yes | Open |
+| *Proposed.* Material for an agenda | What the team chooses to share to prepare the review, for example commitments compared with delivered work (`pt:catalog/contract/tmlu-review`, inputs) | Responsibilities & TMLUs (Product Team). What AI may be given of it is open (open question 5) | yes | Open |
 
 ## Outputs
 
@@ -30,8 +31,8 @@ Promises a team that asks for it support through the review of a member's TMLU, 
 | --- | --- | --- | --- |
 | Support for the review | The supported conversation itself | Responsibilities & TMLUs (Product Team) | no |
 | Reminder that a review is due | A notice to the team that a review falls due | `pt:role/tmlu-steward`. Only on the dates the team gave when it asked for reminders (steward survey, Coaching & Advice 7) | yes: it is about a named member's review |
-| Agenda for the review | Structure for the conversation, for the team to use or leave, prepared with the help of AI | Responsibilities & TMLUs (Product Team), which keeps what it uses | yes, where it concerns a named member |
-| That the support has ended | A fact about the support, never a result or anything said | Responsibilities & TMLUs (Product Team); held in TMLU facilitation | yes: it is about a named member's review |
+| *Proposed.* Agenda for the review | Structure for the conversation, for the team to use or leave, prepared with the help of AI | Responsibilities & TMLUs (Product Team), which keeps what it uses | yes, where it concerns a named member |
+| *Proposed.* That the support has ended | A fact about the support, never a result or anything said | Responsibilities & TMLUs (Product Team); held in TMLU facilitation | yes: it is about a named member's review |
 
 The result of the review, the TMLU and any revision are **not** outputs of this capability. They are the member's and the team's, in the team's own TMLU records.
 
@@ -45,7 +46,7 @@ That a review is due on a set interval is not a precondition any source states; 
 ## Guarantees
 
 1. The member and the team are supported through the review and reach their own result: the TMLU confirmed, or a revision needed (scenario "A team that asks is supported through a member's TMLU review"; `pt:catalog/contract/tmlu-review`, guarantee 1).
-2. Neither the TMLU facilitator nor AI decides the result of a review or whether a commitment still fits; an agenda is offered for the team to use or leave (scenario "A team that asks is supported through a member's TMLU review").
+2. Neither the TMLU facilitator nor AI decides the result of a review or whether a commitment still fits; *Proposed:* an agenda is offered for the team to use or leave (scenario "A team that asks is supported through a member's TMLU review").
 3. The TMLU and the result of the review are kept in the team's own TMLU records; Business Support holds no TMLU record and no record of the review (scenario "The review and its record stay in the team").
 4. Nothing that was said in the review is passed on; on escalation only the list of steps already taken crosses the confidentiality wall (scenario "What is said in a supported review stays behind the confidentiality wall").
 5. Support is never a condition of a review: a team that does not ask holds its review itself and no approval from Business Support is needed (scenario "A team reviews a TMLU without asking for support").
@@ -63,12 +64,12 @@ That a review is due on a set interval is not a precondition any source states; 
 | Business Support is asked to keep, hold or supply a TMLU or the result of a review | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record and no record of the review is held | Goes to the team's own TMLU records |
 | Another team, or the Management Team, asks what was said in the review | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
 | Something of the review is to be passed to Team & individual coaching, or to another Coaching & Advice subdomain | `bss.not-permitted.engagement-notes-stay-in-subdomain` | Nothing of the review leaves TMLU facilitation | The member or the team asks for coaching themselves |
-| A reminder is to be sent that a review is due, and the team has given no dates and no interval is set in the TMLU procedures | `bss.undecided.tmlu-review-due-date-not-known` | No reminder is sent on a date TMLU facilitation works out itself | The team gives its dates, or keeps them itself (open question 2) |
-| A member's TMLU, or material about the member, is to be given to AI to prepare an agenda | `bss.undecided.tmlu-content-given-to-ai-in-facilitation` | Nothing of a TMLU is given to AI | Raises the open question (open question 5); the agenda is prepared without it |
-| Something of the review is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record in another form | `bss.undecided.tmlu-facilitation-note-content` (exists) | Nothing of the review is noted | Raises the open question (open question 7) |
+| *Proposed.* A reminder is to be sent that a review is due, and the team has given no dates and no interval is set in the TMLU procedures | `bss.undecided.tmlu-review-due-date-not-known` | No reminder is sent on a date TMLU facilitation works out itself | The team gives its dates, or keeps them itself (open question 2) |
+| *Proposed.* A member's TMLU, or material about the member, is to be given to AI to prepare an agenda | `bss.undecided.tmlu-content-given-to-ai-in-facilitation` | Nothing of a TMLU is given to AI | Raises the open question (open question 5); the agenda is prepared without it |
+| *Proposed.* Something of the review is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record in another form | `bss.undecided.tmlu-facilitation-note-content` (exists) | Nothing of the review is noted | Raises the open question (open question 7) |
 | The request comes from the Technical Team, or from the Management Team for one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 4, closed) |
-| The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
-| The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
+| *Proposed.* The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
+| *Proposed.* The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
 
 The existing `tmlu-facilitation-…` codes were worded for a negotiation; their meaning would have to be widened to a review (reported in the run's notes). A review that shows a commitment not being met is not an error: it leads to `bss:journey/unfulfilled-commitment-resolution`.
 
@@ -103,7 +104,7 @@ No edge to `tech:capability/tmlu-review` or `bss:capability/tmlu-review` (also i
 
 ## Open questions
 
-1. How a request for TMLU facilitation arrives, and what intake may record of it (entry, open question 1).
+1. Partly closed (steward survey, Coaching & Advice 4): a request arrives through Service request intake. What intake may record of it is open (entry, open question 1).
 2. What the TMLU procedures require of a review, including its interval; precondition 2 can be checked only as "received" (entry, open question 2).
 3. Closed: TMLU facilitation holds a team's review dates only when the team asks, for reminders (steward survey, Coaching & Advice 7).
 4. Closed (decisions row bss-065; open register 2, bss2-008): requests from the Technical Team and the Management Team arrive on the drawn row and are served as a Product Team's (entry, open question 4). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).

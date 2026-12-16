@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/customer-breach-notice-delivery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/customer-breach-notice-delivery
@@ -70,7 +71,7 @@ New codes are listed in the notes (open register, pt-056); `bss.not-ready.breach
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Delivery is asked for and Privacy & data protection has not approved the notice | `bss.not-ready.breach-notice-not-approved` | Nothing is delivered (guarantee 3) | Waits for the approved notice |
-| Delivery is asked for and the row from Privacy & data protection is not recorded | `pt.not-ready.breach-notice-row-not-recorded` | Nothing is delivered on an unrecorded route | Waits for the row |
+| *Proposed.* Delivery is asked for and the row from Privacy & data protection is not recorded | `pt.not-ready.breach-notice-row-not-recorded` | Nothing is delivered on an unrecorded route | Waits for the row |
 | The notice text is to be written or altered here | `pt.not-permitted.breach-notice-wording-added-in-delivery` | The approved notice is unchanged (guarantee 2) | Takes the wording to Privacy & data protection |
 | The decision whether a breach is notified is asked of this capability | `pt.not-permitted.breach-notification-decision-sits-in-privacy` | Nothing is decided here (guarantee 5) | Takes it to Breach notification, Privacy & data protection |
 
@@ -100,4 +101,4 @@ No `relates_to` to the Customer Experience domain or to `bss:subdomain/privacy-d
 1. Who tells the individuals when Durion serves a business customer: waits on the law (open register 2, pt2-020, evidence) and stays with Business Support (`bss-data-management-security`).
 2. The law that governs telling customers of a breach (US federal and state, then Canada): no source in the RAG (pt2-020). If it sets a required channel or timing, it overrides guarantees 6 to 8.
 3. Settled (open register 2, pt2-019): the channel and the record of delivery (guarantees 6 to 9).
-4. Settled as to the route in: the row from Privacy & data protection to Customer success & accounts is drawn in both teams' context maps. The way back (notice delivered, and a failed delivery, to Privacy & data protection) is listed for the context maps in the notes (open register 2, pt2-019).
+4. Settled (open register 2, pt2-019): the two-way row between Privacy & data protection and Customer success & accounts is drawn in both teams' context maps, carrying the approved notice in and "notice delivered", or a failed delivery, back.

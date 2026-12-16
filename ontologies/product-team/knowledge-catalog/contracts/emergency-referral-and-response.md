@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/emergency-referral-and-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-governance-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/emergency-referral-and-response
@@ -33,9 +34,9 @@ Promises the team's members and the Management Team's Enterprise risk that a sit
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The situation | A product incident or other situation, and what is known of it | SRE (graph relation "source of the product incident that may need referral"; `pt:capability/incident-response`, Incident coordinator); or the team's members | Open: may concern people affected or involved; held in the team (open question 8) | always |
-| Signals that the situation may need referral | What an AI agent flags as a sign that the situation may cross teams or not wait for consensus | Drafted with AI assistance (graph mode reason) | no | when available; never sufficient alone |
-| A person's judgement to refer | That a person in the team has judged that the situation crosses teams or cannot wait for consensus | Open: who may judge and refer (open question 2); the criteria are open (open question 1) | no | always, for a referral |
+| The situation | A product incident or other situation, and what is known of it | SRE (graph relation "source of the product incident that may need referral"; `pt:capability/incident-response`, Incident coordinator); or the team's members | *Proposed:* Open: may concern people affected or involved; held in the team (open question 8) | always |
+| *Proposed.* Signals that the situation may need referral | What an AI agent flags as a sign that the situation may cross teams or not wait for consensus | Drafted with AI assistance (graph mode reason) | no | when available; never sufficient alone |
+| A person's judgement to refer | That a person in the team has judged that the situation crosses teams or cannot wait for consensus | *Proposed:* Open: who may judge and refer (open question 2); the criteria are open (open question 1) | no | always, for a referral |
 | The Management Team's answer | That the referral is declared an emergency, or is not declared | Enterprise risk, Management Team (`mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination`, Exposed) | no | after a referral |
 | A binding decision | What the Management Team decided in coordinating the emergency and that it binds the team | Enterprise risk (same contract, Exposed) | Open (as in that contract) | during a declared emergency |
 | The closure | That the emergency is closed and the matter returned to the team; event `mgmt:event/emergency-declaration-and-coordination/emergency-closed-for-product-team`, consumed by `record-management-answer` (third open register, pt3-037) | Enterprise risk (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`) | no | when Enterprise risk closes the emergency |
@@ -44,11 +45,11 @@ Promises the team's members and the Management Team's Enterprise risk that a sit
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A drafted referral | A draft of the emergency referral, kept in the team | Team governance liaison (`pt:role/team-governance-liaison`) | Open (as the situation) |
-| The emergency referral | That the team has a situation that crosses teams or cannot wait for consensus, and what is known of it | Enterprise risk, Management Team (context-map row "Emergency referrals to the Management Team; its emergency declaration and coordination back", two-way) | Open (open question 8) |
+| *Proposed.* A drafted referral | A draft of the emergency referral, kept in the team | Team governance liaison (`pt:role/team-governance-liaison`) | Open (as the situation) |
+| The emergency referral | That the team has a situation that crosses teams or cannot wait for consensus, and what is known of it | Enterprise risk, Management Team (context-map row "Emergency referrals to the Management Team; its emergency declaration and coordination back", two-way) | *Proposed:* Open (open question 8) |
 | The team's record of the referral and of the answer | That the referral was made, and whether it was declared | Consensus decisions & escalation (Consensus facilitator; graph role "Recording of the referral and of the binding decisions received") | no |
-| A binding decision as received | The binding decision, recorded as received from the Management Team | Consensus decisions & escalation (Consensus facilitator); Project management (Work coordinator, graph role "Fitting of the binding decisions into the team's planned work") | Open |
-| A binding decision for the incident | A declared emergency's binding decision that bears on the product incident; it prevails over the Incident coordinator's own decisions | SRE (Incident coordinator, `pt:role/incident-coordinator`; `pt:capability/incident-response`; steward survey, Product Development 1) | Open |
+| A binding decision as received | The binding decision, recorded as received from the Management Team | Consensus decisions & escalation (Consensus facilitator); Project management (Work coordinator, graph role "Fitting of the binding decisions into the team's planned work") | *Proposed:* Open |
+| A binding decision for the incident | A declared emergency's binding decision that bears on the product incident; it prevails over the Incident coordinator's own decisions | SRE (Incident coordinator, `pt:role/incident-coordinator`; `pt:capability/incident-response`; steward survey, Product Development 1) | *Proposed:* Open |
 
 ## Preconditions
 
@@ -60,8 +61,8 @@ Promises the team's members and the Management Team's Enterprise risk that a sit
 
 1. A situation that meets precondition 1 is referred to the Management Team (Enterprise risk), and the team keeps handling its product incident meanwhile (scenario "A situation that crosses teams is referred ..."; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?").
 2. The team declares no emergency, coordinates none across teams and makes no binding decision for other teams (same scenario; same decision; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, points 1 to 3).
-3. Nothing is referred on a draft alone: an AI agent may flag signals and draft the referral, and a person judges and refers (scenario "A drafted referral is not a referral"; graph mode reason, a candidate).
-4. A referral that is not declared is recorded, and the incident stays with the team below the level of a declared emergency (scenario "A referral that is not declared an emergency stays with the team"; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 3).
+3. *Proposed.* Nothing is referred on a draft alone: an AI agent may flag signals and draft the referral, and a person judges and refers (scenario "A drafted referral is not a referral"; graph mode reason, a candidate).
+4. *Proposed.* A referral that is not declared is recorded, and the incident stays with the team below the level of a declared emergency (scenario "A referral that is not declared an emergency stays with the team"; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 3).
 5. A binding decision that binds the team is recorded as a decision received, never as a decision the team reached, and is taken into the team's planned work (scenario "A binding decision from a declared emergency is carried out in the team"; `pt:catalog/invariant/consensus-not-voting`; graph roles of the Consensus facilitator and the Work coordinator).
 6. No outside message about a declared emergency is approved in the team; the team delivers approved messages to its own customers, from Customer support (scenario "The team does not approve outside messages in a declared emergency"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
 7. Nothing here uses or grants break-glass access, or notifies a regulator, insurer or customer of a breach: those sit in Workplace technology & support, Regulatory filings and inspections, Insurance programme management and Breach notification (Product Team domain map, same decision; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, point 5; stages 3 to 5 of `mgmt:journey/cross-team-emergency`). No scenario.
@@ -73,18 +74,18 @@ Codes with the prefix `pt` are new with this contract unless marked (exists); th
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A referral is to go to the Management Team and no person has judged that the situation cannot wait (a draft exists, or only signals) | `pt.not-ready.emergency-referral-not-judged-by-a-person` | Nothing is referred; the draft stays in the team (guarantee 3) | Bring the draft to a person in the team |
-| Whether the situation crosses teams or cannot wait for consensus must be decided, and no criteria are set | `mgmt.undecided.emergency-declaration-criteria` (exists) | Nothing is referred on an assumed criterion; the team keeps handling its incident | Stop and raise the open question (open question 1) |
-| It matters who in the team may decide to refer when the situation cannot wait for consensus | `pt.undecided.emergency-referral-decision-without-consensus` | Open | Stop and raise the open question (open question 2) |
+| *Proposed.* A referral is to go to the Management Team and no person has judged that the situation cannot wait (a draft exists, or only signals) | `pt.not-ready.emergency-referral-not-judged-by-a-person` | Nothing is referred; the draft stays in the team (guarantee 3) | Bring the draft to a person in the team |
+| *Proposed.* Whether the situation crosses teams or cannot wait for consensus must be decided, and no criteria are set | `mgmt.undecided.emergency-declaration-criteria` (exists) | Nothing is referred on an assumed criterion; the team keeps handling its incident | Stop and raise the open question (open question 1) |
+| *Proposed.* It matters who in the team may decide to refer when the situation cannot wait for consensus | `pt.undecided.emergency-referral-decision-without-consensus` | Open | Stop and raise the open question (open question 2) |
 | The team is asked to declare, or to coordinate across teams, an emergency | `pt.not-permitted.team-does-not-declare-emergency` | Nothing is declared by the team (guarantee 2) | Refer the situation to the Management Team (Enterprise risk) |
-| The team would act beyond handling its product incident while a referral awaits a declaration | `pt.undecided.action-pending-emergency-declaration` | Open; the team keeps handling its product incident | Stop and raise the open question (open question 3) |
-| An answer or a binding decision is to be recorded and no referral or declared emergency is known to the team | `pt.not-found.emergency-referral-not-found` | Nothing is recorded | Check which referral is meant |
+| *Proposed.* The team would act beyond handling its product incident while a referral awaits a declaration | `pt.undecided.action-pending-emergency-declaration` | Open; the team keeps handling its product incident | Stop and raise the open question (open question 3) |
+| *Proposed.* An answer or a binding decision is to be recorded and no referral or declared emergency is known to the team | `pt.not-found.emergency-referral-not-found` | Nothing is recorded | Check which referral is meant |
 | A binding decision is to be recorded as a decision the team reached by consensus | `pt.declined.binding-decision-not-the-teams-decision` | It is recorded as received only (guarantee 5) | Record it as a decision received; take anything the team must still decide to its consensus |
-| A binding decision would reach into what the team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` (exists) | Nothing is recorded as binding | Stop and raise the open question (open question 4) |
+| *Proposed.* A binding decision would reach into what the team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` (exists) | Nothing is recorded as binding | Stop and raise the open question (open question 4) |
 | An outside message about a declared emergency is to be approved in the team | `pt.not-permitted.emergency-outside-message-approved-outside-team` | Nothing is approved in the team (guarantee 6) | Take it to Brand & corporate communications (Management Team) |
 | Emergency access to a critical account is asked for here | `pt.not-permitted.break-glass-access-held-by-management-team` (exists) | Nothing is granted (guarantee 7) | Take it to Workplace technology & support (Management Team) |
-| The situation is also a security incident, and it must be known whether the team or Business Support refers it | `pt.undecided.security-incident-referral-route` | Open; the team keeps handling its product incident | Stop and raise the open question (open question 6) |
-| It matters what the referral may hold about people affected or involved | `pt.undecided.emergency-referral-content` | Only what the situation is and what is known of it is passed on, with no facts about people added | Stop and raise the open question (open question 8) |
+| *Proposed.* The situation is also a security incident, and it must be known whether the team or Business Support refers it | `pt.undecided.security-incident-referral-route` | Open; the team keeps handling its product incident | Stop and raise the open question (open question 6) |
+| *Proposed.* It matters what the referral may hold about people affected or involved | `pt.undecided.emergency-referral-content` | Only what the situation is and what is known of it is passed on, with no facts about people added | Stop and raise the open question (open question 8) |
 
 That the Management Team does not declare an emergency (`mgmt.declined.incident-not-declared-an-emergency`) is an answer this capability records (guarantee 4), not an error it raises.
 
@@ -98,13 +99,13 @@ That the Management Team does not declare an emergency (`mgmt.declined.incident-
 
 ## Related capabilities
 
-Edges to capabilities of `mgmt:journey/cross-team-emergency` only. Proposed; not in a graph.
+Edges to capabilities of `mgmt:journey/cross-team-emergency` only. All three are in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/emergency-referral-and-response` | triggers | `mgmt:capability/emergency-declaration-and-coordination` | Guarantee 1: the referral makes that contract's precondition 1 true and starts the decision to declare or not (stage 1 to stage 2; graph relation "destination of the referral") |
 | `pt:capability/emergency-referral-and-response` | parallel_with | `pt:capability/incident-response` | Same stage 1; the team "keeps handling its own product incident" while it refers and carries out the binding decisions (graph description; guarantee 1) |
-| `pt:capability/emergency-referral-and-response` | triggers | `pt:capability/incident-response` | Guarantee 8: a declared emergency's binding decisions are carried to the Incident coordinator (steward survey, Product Development 1). Confirmed by `pt-management` as the right Consensus decisions & escalation capability; not in a graph yet |
+| `pt:capability/emergency-referral-and-response` | triggers | `pt:capability/incident-response` | Guarantee 8: a declared emergency's binding decisions are carried to the Incident coordinator (steward survey, Product Development 1). Confirmed by `pt-management` as the right Consensus decisions & escalation capability |
 
 No edge to `bss:capability/security-incident-escalation` or `tech:capability/emergency-referral-and-response` (same stage): they are other teams' referrals of their own situations; how a security incident in a product is referred is open (open question 6). No edge to the stage 3 to 7 capabilities: no source ties this capability to them beyond the order of the stages.
 

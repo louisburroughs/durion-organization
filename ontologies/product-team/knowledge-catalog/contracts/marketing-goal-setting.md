@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/marketing-goal-setting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/marketing-goal-setting
@@ -29,10 +30,10 @@ Promises the team, and the roles that measure marketing against its goals, that 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Baselines (commercial) | Commercial results reported before goals are agreed | Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`; same domain) | no | Open: when available; whether they are a condition is not recorded (open question 4) |
+| *Proposed.* Baselines (commercial) | Commercial results reported before goals are agreed | Business analytics (`pt:capability/commercial-results-reporting`, `pt:capability/channel-performance-analysis`; same domain) | no | Open: when available; whether they are a condition is not recorded (open question 4) |
 | The method for choosing goals and measures | A method, and help in applying it | Marketing methods & training and Business analytics methods & training, Business Support Team (`bss:capability/goal-and-measure-setting-methods`; context-map rows "marketing methods, training" and "analytics methods, training") | no | when the team uses it; not a condition (Business Support context map, design principles 1 and 2) |
-| Data and candidate measures | Data and candidate measures supplied by AI | Open: AI working for the Product marketer (graph, mode reason) | no | when used |
-| The marketing fund committed | The marketing portion of the profit share the team committed | Profit participation allocation (context-map row "marketing fund"; `pt:journey/profit-funded-marketing-and-r-d`, stage 1) | no | Open: in that journey only; how it bears on the goals is not recorded (open question 5) |
+| *Proposed.* Data and candidate measures | Data and candidate measures supplied by AI | Open: AI working for the Product marketer (graph, mode reason) | no | when used |
+| *Proposed.* The marketing fund committed | The marketing portion of the profit share the team committed | Profit participation allocation (context-map row "marketing fund"; `pt:journey/profit-funded-marketing-and-r-d`, stage 1) | no | Open: in that journey only; how it bears on the goals is not recorded (open question 5) |
 | The team's consensus decision on the draft | That the team agreed the draft, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`; graph edge) | no | before the goals stand |
 
 ## Outputs
@@ -55,8 +56,8 @@ Nothing leaves the Product Team from this capability.
 2. Goals and measures stand as the team's marketing goals and agreed measures only once the team has reached consensus on them; then the team's roles can read them ("The marketing goals become the team's only by consensus").
 3. Without consensus the draft stays a draft; no vote or tie-breaker makes it the team's goals ("Without consensus there are no agreed marketing goals"; `pt:catalog/invariant/consensus-not-voting`).
 4. The goals are the team's own: Business Support supplies the method and help in applying it and chooses no goal or measure ("The team sets its own goals with Business Support's method"; `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`).
-5. Data and candidate measures supplied by AI enter the draft only as the Product marketer chooses them, and none is a goal until the team has agreed it ("Candidate measures from AI are not goals"; graph, mode reason, candidate).
-6. Agreed goals are held in the Team decision record and are reopened only by the team's consensus; where they rested on wrong information, that is corrected on record and members are told, and the goals stay as they are until the team agrees otherwise (steward survey, Management 7; no scenario).
+5. *Proposed.* Data and candidate measures supplied by AI enter the draft only as the Product marketer chooses them, and none is a goal until the team has agreed it ("Candidate measures from AI are not goals"; graph, mode reason, candidate).
+6. *Proposed:* Agreed goals are held in the Team decision record; they are reopened only by the team's consensus; where they rested on wrong information, that is corrected on record and members are told, and the goals stay as they are until the team agrees otherwise (steward survey, Management 7; no scenario).
 
 It promises nothing about the period the goals cover, what the measures are, whether they use common metric definitions, or how goals bear on the marketing fund (open questions 1, 2, 4 and 5).
 
@@ -71,9 +72,9 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The team did not reach consensus on the draft | `pt.declined.consensus-not-reached` | The draft stays a draft (guarantee 3) | Keep working on it, ask Business Support for coaching and advice, or escalate as the consensus contract sets out |
 | A vote or tie-breaker is proposed to settle the goals | `pt.declined.vote-or-tie-breaker` | Nothing is agreed (guarantee 3) | Return to seeking consensus |
 | Business Support is asked to choose the team's goals or measures | `bss.declined.goals-and-targets-stay-with-team` | The team still holds the method; no goal is set by Business Support (guarantee 4) | Choose its own goals with the method; may ask for help applying it |
-| Marketing goals are looked for and none are recorded | `pt.not-found.marketing-goals-not-found` (*new*) | Nothing is returned | Draft the goals |
-| The period the goals cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
-| It must be known what the measures, segments or channels are, or whether a measure must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
+| *Proposed.* Marketing goals are looked for and none are recorded | `pt.not-found.marketing-goals-not-found` (*new*) | Nothing is returned | Draft the goals |
+| *Proposed.* The period the goals cover must be known and no rule sets it | `pt.undecided.commercial-goal-period-undefined` (*new*) | Open | Stop and raise the open question (open question 1) |
+| *Proposed.* It must be known what the measures, segments or channels are, or whether a measure must use common metric definitions | `pt.undecided.goal-measure-definitions-undefined` (*new*) | No measure is given as required on an assumed definition | Stop and raise the open question (open question 2) |
 | Agreed goals are to be changed without the team's consensus to reopen them | `pt.not-ready.no-consensus-decision-to-record` | The agreed goals stay as they are (guarantee 6) | Take the change to the team's consensus (Consensus decision-making) |
 
 ## Rules enforced
@@ -100,7 +101,7 @@ Not reported: edges to the stage 4 referrals (legal and privacy questions arise 
 - Capability entry: [`../capabilities/marketing-goal-setting.md`](../capabilities/marketing-goal-setting.md)
 - Specification: [`../specifications/marketing-goal-setting.feature`](../specifications/marketing-goal-setting.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
-- Decisions: none recorded for this capability. Product Team domain map, Go-to-Market and the authority table.
+- Decisions: Product Team steward survey, Management 7. Product Team domain map, Go-to-Market and the authority table.
 - Cross-domain contracts it relies on: none written. The rows "Marketing | marketing methods, training" and "Business analytics | analytics methods, training" are owned on Business Support's side. The draft reaches Consensus decisions & escalation (Management domain) with no context-map row (reported in the notes).
 
 ## Open questions

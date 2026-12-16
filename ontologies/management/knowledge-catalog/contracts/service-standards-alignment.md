@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/service-standards-alignment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/service-standards-alignment
@@ -23,7 +24,7 @@ sources:
 
 # Service standards alignment: capability contract
 
-Promises Service agreement management, and through it both sides of a service agreement, that the agreement for a new Business Support service is compared with the approved, published service standards, and that any amendment to bring it in step passes on only once the Shared services agreement owner has approved it. Limited to `bss:journey/new-service-introduction`, stage 5.
+Promises Service agreement management, and through it both sides of a service agreement, that the agreement for a new Business Support service is compared with the approved, published service standards, and that any amendment to bring it in step passes on only once the Shared services agreement owner has approved it. Written for `bss:journey/new-service-introduction`, stage 5, and the follow-up check after a realignment (mgmt3-036).
 
 ## Inputs
 
@@ -31,7 +32,7 @@ Promises Service agreement management, and through it both sides of a service ag
 | --- | --- | --- | --- | --- |
 | The decision to offer the new service | That Business Support has decided by consensus to offer the service, and recorded it | Business Support (Team Management, Team decision log; journey stage 2) | no | always |
 | The service agreement to check | The draft first agreement for the new service, or the agreement in force | Shared services management (Service agreement management; a first agreement is drafted by `propose-service-agreement`, Q-111) | no | always |
-| The described service and its service level | The service, its request route and its service level as Business Support defined them | Business Support (Service catalog & service levels; journey stages 3 and 4) | no | Open: whether the check needs them beyond the agreement (entry, open question 3) |
+| *Proposed.* The described service and its service level | The service, its request route and its service level as Business Support defined them | Business Support (Service catalog & service levels; journey stages 3 and 4) | no | Open: whether the check needs them beyond the agreement (entry, open question 3) |
 | The published service standards | The approved standards, with their versions, that shared services must meet | Standards (Standards publication and versioning, guarantee 5; Standards steward) | no | always |
 | The agreement owner's approval | That the Shared services agreement owner approves or declines a drafted alignment amendment | Shared services agreement owner | no | when an amendment is drafted |
 
@@ -57,7 +58,7 @@ No fact about a person is an input or an output.
 1. The agreement is compared with every published service standard that applies to the service, and the standards alignment result shows it in step or names each gap ("A new service's agreement is brought in step with the service standards"; "An agreement already in step is not amended"). Which standards apply is open (entry, open question 3).
 2. An agreement found in step has no alignment amendment drafted and is left as it is ("An agreement already in step is not amended").
 3. A standard Standards has not approved is never applied, and no agreement is amended on it ("Only approved service standards are applied").
-4. An alignment amendment passes to Service agreement management only once the Shared services agreement owner has approved it; a drafted or declined amendment changes nothing ("An amendment the agreement owner has not approved changes nothing"; graph mode reason).
+4. An alignment amendment passes to Service agreement management only once the Shared services agreement owner has approved it; *Proposed:* a drafted or declined amendment changes nothing ("An amendment the agreement owner has not approved changes nothing"; graph mode reason).
 5. An approved alignment amendment is not part of the service agreement in force until both sides have agreed it in Service agreement management ("A new service's agreement is brought in step with the service standards"; `mgmt:catalog/contract/service-agreement-management`, guarantee 4).
 6. No agreement is checked or amended for a service Business Support has not decided to offer ("Alignment waits for Business Support's decision to offer the service").
 7. The capability approves, changes or retires no standard, decides no exception, sets no service level and publishes no catalog entry (entry, Where it sits; domain map, Standards row).
@@ -72,12 +73,11 @@ No fact about a person is an input or an output.
 | No agreement, drafted or in force, is in Shared services management for the service | `mgmt.not-found.service-agreement-not-found` (existing) | Nothing is checked or amended | Check which service is meant; a first agreement is drafted in service agreement management |
 | A standard to be applied is not published | `mgmt.not-found.standard-not-published` (existing) | It is not applied | Check which standard is meant |
 | A standard to be applied has not been approved by Standards | `mgmt.not-ready.standard-not-approved` (existing) | It is not applied; nothing is amended on it (guarantee 3) | Take it through Standards; until then it is advice |
-| An alignment amendment is to pass on before the Shared services agreement owner has approved it | `mgmt.not-ready.alignment-amendment-not-approved` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Put the drafted amendment to the Shared services agreement owner |
-| The Shared services agreement owner declines the drafted amendment | `mgmt.declined.alignment-amendment-declined` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Redraft from the standards alignment result, or raise the gap (open question 2) |
-| The new service cannot meet an applicable service standard however its agreement is worded | `mgmt.undecided.service-standard-cannot-be-met` (new) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* An alignment amendment is to pass on before the Shared services agreement owner has approved it | `mgmt.not-ready.alignment-amendment-not-approved` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Put the drafted amendment to the Shared services agreement owner |
+| *Proposed.* The Shared services agreement owner declines the drafted amendment | `mgmt.declined.alignment-amendment-declined` (new) | Nothing passes on; the agreement is unchanged (guarantee 4) | Redraft from the standards alignment result, or raise the gap (open question 2) |
+| *Proposed.* The new service cannot meet an applicable service standard however its agreement is worded, or the agreement is to be agreed with a gap still open | `mgmt.undecided.service-standard-cannot-be-met` | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
 | The agreement is to be agreed before the check is finished | `mgmt.not-ready.service-standards-check-not-finished` (existing; replaces `mgmt.undecided.standards-check-before-first-agreement`, Service Management 5) | No first agreement is made (guarantee 8) | Finish the check |
 | A realigned agreement makes a method binding through a service standard that Standards has not approved | `mgmt.not-permitted.unapproved-method-made-binding-by-service-standard` (existing; raised here too, mgmt3-036) | The realignment already recorded stands; the finding is in the result (guarantee 9) | The Shared services agreement owner takes the finding to Standards and to the other side of the agreement |
-| The agreement is to be agreed with a gap still open | `mgmt.undecided.service-standard-cannot-be-met` (existing) | Nothing is amended or passed on for that gap. Open: what follows | Stop and raise the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -85,7 +85,7 @@ No catalog rule yet. From the domain map, Standards row ("Only approved standard
 
 ## Related capabilities
 
-Only capabilities of `bss:journey/new-service-introduction`, and only what the sources show.
+Edges to other capabilities in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -94,6 +94,7 @@ Only capabilities of `bss:journey/new-service-introduction`, and only what the s
 | Service level definition (`bss:capability/service-level-definition`) | precedes | Service standards alignment | Stage 4 then stage 5 (journey order; the service level is an input whose need is open) |
 | Service standards alignment | precedes | Service agreement management (`mgmt:capability/service-agreement-management`) | The check precedes the agreement for a new service, as in the Management lifecycle journey (Service Management 5; guarantee 8). Replaces the earlier `parallel_with` |
 | Service standards alignment | precedes | Team capacity planning (`bss:capability/team-capacity-planning`) | Stage 5 then stage 6 (journey order only) |
+| Technical service offering (`tech:capability/technical-service-offering`) | precedes | Service standards alignment | Stage 2 then stage 3; order only (Technical graph; basis: `tech:catalog/contract/technical-service-offering`) |
 
 ## Links
 

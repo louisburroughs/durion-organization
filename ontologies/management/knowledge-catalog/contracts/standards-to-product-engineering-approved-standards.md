@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/standards-to-product-engineering-approved-standards
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -26,7 +27,7 @@ sources:
 
 # Approved standards to Product Teams: cross-domain contract
 
-Standards makes every approved standard available to each Product Team in one stable, versioned form. It is a published constraint the team accepts as given; it is not an approval gate.
+Every approved standard is made available from Standards to each Product Team in one stable, versioned form. It is a published constraint the team accepts as given; it is not an approval gate.
 
 ## Context-map link realized
 
@@ -70,8 +71,8 @@ How a team is given time to move to a new version is Open (open question 2).
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Approved standard | Product Team glossary | The Product Team entry notes that the Management glossary may be the better home; reported for the Management glossary |
-| Exception to an approved standard | Product Team glossary | Used only to point to the separate link |
+| Approved standard | Management (candidate); Product Team | The Product Team entry notes that the Management glossary may be the better home |
+| Exception to an approved standard | Management (candidate); Product Team | Used only to point to the separate link |
 
 ## Error behaviour
 
@@ -79,11 +80,11 @@ How a team is given time to move to a new version is Open (open question 2).
 | --- | --- | --- |
 | A standard is read that is not published | `mgmt.not-found.standard-not-published` | Checks which standard is meant |
 | A proposal is presented as a standard before approval | `mgmt.not-ready.standard-not-approved` | Treats it as advice until Standards approves it |
-| How long a team has to move to a new version is needed | `mgmt.undecided.standard-version-and-transition-rules` | Stops and raises the open question |
+| *Proposed.* How long a team has to move to a new version is needed | `mgmt.undecided.standard-version-and-transition-rules` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: Standards: [`standards-publication-and-versioning`](standards-publication-and-versioning.md). Product engineering: not written.
+- Capability contracts on each side: Standards: [`standards-publication-and-versioning`](standards-publication-and-versioning.md). Product engineering: [`secure-coding`](../../../product-team/knowledge-catalog/contracts/secure-coding.md) and [`feature-implementation`](../../../product-team/knowledge-catalog/contracts/feature-implementation.md) rely on it.
 - Specifications: [`../specifications/standards-publication-and-versioning.feature`](../specifications/standards-publication-and-versioning.feature)
 - Rules: none in the catalog yet ("Only approved standards bind teams", Management domain map).
 - Decisions: Management domain map, Decisions from review, "Does Standards belong with governance or shared services?"

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/trade-off-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/trade-off-reporting
@@ -29,27 +30,27 @@ Promises a Product Team's members that a trade-off report put to them for a deci
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The trade-off to set out | What competes in scope, time or capacity (for example an unplanned need and what it would displace) | Project management (Work coordinator) | no | always |
-| Progress of the planned work | How far planned work has come | Project management (the candidate capability Progress tracking), shared model | no | when the trade-off touches work under way |
+| Progress of the planned work | How far planned work has come | Project management (`pt:capability/progress-tracking`), shared model | no | when the trade-off touches work under way |
 | The matches and the unmatched work | Which planned work is matched to which member's commitment, and which is not | Project management (`pt:capability/commitment-and-capacity-matching`), shared model | yes; the team's own record | when the trade-off touches capacity |
-| A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
-| The budget effect of the options | What each option would mean for the team's operating budget | Team finance steward (graph, contributing role). No context-map row links Project management with Team budget & P&L (open question 3) | no | when the trade-off has a budget effect |
+| *Proposed.* A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
+| The budget effect of the options | What each option would mean for the team's operating budget | *Proposed:* Team finance steward (graph, contributing role). No context-map row links Project management with Team budget & P&L (open question 3) | no | when the trade-off has a budget effect |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A drafted trade-off report | The options and their consequences, not yet approved | Work coordinator | depends on the trade-off |
+| *Proposed.* A drafted trade-off report | The options and their consequences, not yet approved | Work coordinator | depends on the trade-off |
 | The trade-off report | The approved report: progress and trade-offs in scope, time and capacity, with the budget effect where supplied | Consensus decisions & escalation (context map, "progress & trade-offs"; Consensus facilitator, for the team's decision agenda) | depends on the trade-off; no content of a TMLU |
 
 ## Preconditions
 
 1. A trade-off in scope, time or capacity is before the team (specification, Background).
-2. To approve: a report has been drafted, and the Work coordinator has checked that it is fair and complete ("An approved trade-off report is put to the team for its decision"; graph mode reason, a candidate).
+2. *Proposed.* To approve: a report has been drafted, and the Work coordinator has checked that it is fair and complete ("An approved trade-off report is put to the team for its decision"; graph mode reason, a candidate).
 
 ## Guarantees
 
-1. A trade-off report is put to the team only once the Work coordinator has checked that it is fair and complete and approved it ("An approved trade-off report is put to the team for its decision").
-2. A draft that is not approved is not put to the team as the report, and an earlier approved report is unchanged ("A drafted report is not put to the team until it is approved").
+1. *Proposed.* A trade-off report is put to the team only once the Work coordinator has checked that it is fair and complete and approved it ("An approved trade-off report is put to the team for its decision").
+2. *Proposed.* A draft that is not approved is not put to the team as the report, and an earlier approved report is unchanged ("A drafted report is not put to the team until it is approved").
 3. The report decides nothing: no option in it stands as the team's decision without the team's consensus, and the report changes no planned work, roadmap, budget, TMLU or allocation ("A trade-off report decides nothing"; `pt:catalog/invariant/consensus-not-voting`).
 4. The approved report goes to Consensus decisions & escalation, where the team decides (context map, "Progress and trade-offs inform collective decisions"; "An approved trade-off report is put to the team for its decision").
 5. Where the Team finance steward has supplied it, the report states the budget effect of each option; it sets no budget ("A report on an unplanned need states the budget effect and sets no budget").
@@ -62,13 +63,13 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A report is asked for and no trade-off has been stated | `pt.not-ready.trade-off-not-stated` | Nothing is drafted | State what competes (in a budget revision, the unplanned need and its cost), then start again |
-| The report is asked for, or is to go to the team, and only a draft exists that the Work coordinator has not approved | `pt.not-ready.trade-off-report-not-approved` | The draft is not given as the report (guarantee 2) | Take the draft to the Work coordinator |
-| The Work coordinator declined the draft as not fair or not complete | `pt.declined.trade-off-report-not-accepted` | The draft does not stand; an earlier approved report is unchanged | Change the draft and propose it again |
+| *Proposed.* The report is asked for, or is to go to the team, and only a draft exists that the Work coordinator has not approved | `pt.not-ready.trade-off-report-not-approved` | The draft is not given as the report (guarantee 2) | Take the draft to the Work coordinator |
+| *Proposed.* The Work coordinator declined the draft as not fair or not complete | `pt.declined.trade-off-report-not-accepted` | The draft does not stand; an earlier approved report is unchanged | Change the draft and propose it again |
 | A report, or a draft, is looked for and none exists for the trade-off | `pt.not-found.trade-off-report-not-found` | Nothing is returned | Have one drafted |
 | The report is used to change planned work, the roadmap, the budget, a TMLU or an allocation, or is treated as the team's decision | `pt.not-permitted.trade-off-decided-by-team-only` | Nothing is changed (guarantee 3) | Take the trade-off to the team's consensus decision (Consensus decision-making) |
-| The budget effect is needed and has not been supplied, or it is asked how it reaches the report | `pt.undecided.trade-off-budget-effect-handover` | Open; the report states no budget effect | Stop and raise the open question (open question 3) |
-| A member's capacity is needed to set out the trade-off | `pt.undecided.member-capacity-not-defined` (exists) | Open | Stop and raise the open question (open question 2) |
-| It must be said what a report must contain, or whether it is fair and complete | `pt.undecided.trade-off-report-content` | Open; the Work coordinator's own check stands in for a rule | Stop and raise the open question (open question 1) |
+| *Proposed.* The budget effect is needed and has not been supplied, or it is asked how it reaches the report | `pt.undecided.trade-off-budget-effect-handover` | Open; the report states no budget effect | Stop and raise the open question (open question 3) |
+| *Proposed.* A member's capacity is needed to set out the trade-off | `pt.undecided.member-capacity-not-defined` (exists) | Open | Stop and raise the open question (open question 2) |
+| *Proposed.* It must be said what a report must contain, or whether it is fair and complete | `pt.undecided.trade-off-report-content` | Open; the Work coordinator's own check stands in for a rule | Stop and raise the open question (open question 1) |
 
 A trade-off on which the team does not reach consensus is the Consensus decision-making contract's `pt.declined.consensus-not-reached`, not an error of this capability.
 
@@ -101,6 +102,6 @@ No edge to `pt:capability/operating-budget-planning` or `pt:capability/budget-tr
 2. What a member's capacity is and where it is read from.
 3. How the budget effect reaches the report when the Team finance steward supplies it: no context-map row links Project management with Team budget & P&L (Finance domain). The capability no longer takes part in `pt:journey/budget-revision` (steward survey, Finance 9).
 4. Who approves: the mode reason says "a member"; the Work coordinator is the candidate owner.
-5. What follows when the team cannot reach consensus on a trade-off.
+5. Settled (CONFIRMATIONS-3, K-01 to K-03; E-2): a trade-off the team cannot agree on goes to Business Support's facilitation, then to the Management Team, whose decision binds the team on this decision that belongs to it.
 6. Whether progress reported back to the Management Team on mandatory cross-team changes (context map) uses this report.
 7. Guarantee 6 has no scenario.

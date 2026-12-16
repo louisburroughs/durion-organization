@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -21,13 +22,13 @@ Promises the Management Team that the method it receives for a mandatory change 
 ## Context-map link realized
 
 - Technical Team context map, section 4, Management Team: "Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way" (`ontologies/technical/domain-models/context-map.md`; widened before the third open register, confirmed by tech3-043).
-- Management Team context map, Other Durion teams: "Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+- Management Team context map, Other Durion teams: "Technical Team | Shared services management | A declared mandatory change out, which starts the method; the method for a mandatory change every team must make by a fixed date back | Two-way" (`ontologies/management/domain-models/context-map.md`).
 
-The two maps word what crosses identically. The Management map names the Technical Team and no subdomain; the sending subdomain is taken from the Technical map.
+Both maps mark the row two-way. The Management map names the Technical Team and no subdomain; the sending subdomain is taken from the Technical map.
 
 ## Owner
 
-Technology portability & migration methods (Technical Team, Experimentation & Innovation) owns the meaning of the method. Shared services management (Management Team, Shared Operations) is its customer and owns what follows: declaring the change, its fixed date and tracking it to that date (Management policy, point 1). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+Technology portability & migration methods (Technical Team, Experimentation & Innovation) owns the meaning of the method. Shared services management (Management Team, Shared Operations) is its customer and owns what follows: declaring the change when its basis is an approved standard or a vendor exit (by Management Team consensus, Shared Operations 4), publishing every declared change, including those Compliance declares from a legal obligation, with its fixed date, and tracking it to that date (conflict 13). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 Source capability: `tech:capability/cross-team-migration-method`. Receiving capability: `mgmt:capability/mandatory-cross-team-change-coordination` (its contract's input "The method for the change", "after declaration").
 
@@ -35,8 +36,9 @@ Source capability: `tech:capability/cross-team-migration-method`. Receiving capa
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The method for the change | How each team makes the declared change in its own product | no | Once the change is declared and the Portability method steward has decided the method (capability contract, preconditions 1 and 2) |
-| That no method has been supplied yet | That nothing has been supplied for a declared change | no | On asking |
+| The method for the change | How each team makes the declared change in its own product | no | Once the change is declared, the Portability method steward has decided the method and Technology transfer experiments has tried it without the trial being declined (capability contract, preconditions 1 and 2; Experimentation & Innovation 8) |
+| Notice that the method is late | That the method cannot be ready by the fixed date; no untried or undecided method is supplied in its place | no | When the method cannot be ready by the fixed date |
+| *Proposed.* That no method has been supplied yet | That nothing has been supplied for a declared change | no | On asking |
 
 ## Required
 
@@ -50,16 +52,16 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Technology portability & migration methods | Supply the method for a declared change once the Portability method steward has decided it; say whether a method has been supplied | Declare the change, set or move its date, track it, run it or do its work in a product (Technical domain map, Decisions from review; Management policy, points 1 to 3); select the replacement vendor (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`); supply the tooling (CI/CD practices & pipeline tooling) |
+| Technology portability & migration methods | Supply the method for a declared change once the Portability method steward has decided it and its trial was not declined; say whether a method has been supplied | Declare the change, set or move its date, track it, run it or do its work in a product (Technical domain map, Decisions from review; Management policy, points 1 to 3); select the replacement vendor (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`); supply the tooling (CI/CD practices & pipeline tooling) |
 | Shared services management (Management Team) | Receive the method; ask whether a method has been supplied | Make the method itself (Management contract, guarantee 6) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Mandatory cross-team change | Management Team and Technical Team | Both glossaries hold it, in different words: the Management entry says "every Product Team", the Technical entry "every team". Which is meant is open (open question 3) |
+| Mandatory cross-team change | Management Team and Technical Team | Both glossaries hold it, in different words: the Management entry says "every Product Team", the Technical entry "every team". *Proposed:* Which is meant is open (open question 3) |
 | Fixed date (of a mandatory change) | Management Team and Technical Team | Both glossaries hold it; the Management entry says "every Product Team" |
-| Method for a mandatory change | Technical Team | Proposed term; in this run's notes |
+| *Proposed.* Method for a mandatory change | Technical Team | In the glossary (proposed term, draft) |
 
 ## Error behaviour
 
@@ -67,10 +69,10 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | --- | --- | --- |
 | A method is asked for a change that has not been declared or dated | `tech.not-ready.mandatory-change-not-declared` | Declares the change with its fixed date; the method follows |
 | A method is expected and the Portability method steward has not decided it | `tech.not-ready.migration-method-not-decided` | Waits, or asks when it will be supplied |
-| A method is asked for and none has been supplied | `tech.not-found.migration-method-not-found` | Asks which change is meant, or waits |
+| *Proposed.* A method is asked for and none has been supplied | `tech.not-found.migration-method-not-found` | Asks which change is meant, or waits |
 | The Technical Team is asked through this link to run, track or do the work of the change | `tech.declined.running-or-tracking-a-mandatory-change` | Tracks the change itself; each team does the work |
 | The method is asked to be made binding on a team | `tech.declined.migration-method-offered-not-required` | Only the change by the fixed date binds; the method is offered, and a team may make the change its own way. A method that must bind goes to the standards path (Experimentation & Innovation 8; Architecture & Standards 14) |
-| It is needed whether the change reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` | Either side stops and raises the open question |
+| *Proposed.* It is needed whether the change reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` | Either side stops and raises the open question |
 
 ## Links
 
@@ -81,7 +83,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 ## Open questions
 
-1. *Settled* (tech3-043, third open register, 10 December 2026): the Technical context map's row is two-way, "A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date"; the declared change and its date reach the Technical Team on it. Still to do: the `carries` field gives the method only; whether the Management map's mirror is two-way is for the cartographer; no event id is defined for the declaration; the Management contract's open question 4 should be closed on its side.
+1. *Settled* (tech3-043, third open register, 10 December 2026): the Technical context map's row is two-way, "A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date"; the declared change and its date reach the Technical Team on it. Still to do: the `carries` field gives the method only; no event id is defined for the declaration; the Management contract's open question 4 should be closed on its side.
 2. How the method reaches the teams that must make the change: *settled* (fourth open register, tech4-073 link 1, option A, 11 December 2026): the method reaches the Product Teams as help to meet the change, on the widened Product Team row "technology transfer support; the method for a mandatory change, as help to meet it" (`technology-portability-migration-methods-to-product-engineering-technology-transfer-support`). This row stays as it is, for the declared change and the method.
 3. "Every team" (both context maps) or "every Product Team" (Management decision and glossary).
 4. Settled (Experimentation & Innovation 8; Architecture & Standards 14): only the change by the fixed date binds a team; the method is offered and is supplied only after a trial. `tech.undecided.migration-method-binding-on-teams` is no longer raised here (open register 2, confirmation point 16).

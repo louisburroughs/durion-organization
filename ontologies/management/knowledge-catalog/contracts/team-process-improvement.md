@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/team-process-improvement
@@ -19,6 +20,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
 ---
 
 # Team process improvement: capability contract
@@ -29,7 +32,7 @@ Promises the Management Team's members that what shows how the team could work b
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Measurements of how the team works | How the Management Team's own processes perform; what is measured is Open (open question 1) | Project management (`mgmt:journey/mgmt-process-improvement`, stage 1) | Open (open question 2) | when the change starts from measurement |
+| *Proposed.* Measurements of how the team works | How the Management Team's own processes perform; what is measured is Open (open question 1) | Project management (`mgmt:journey/mgmt-process-improvement`, stage 1) | Open (open question 2) | when the change starts from measurement |
 | A problem in how the team works | What prompted a look at how the team works (`mgmt:journey/mgmt-process-improvement`, trigger) | The team's members | no | when the change starts from it |
 | An improvement seen at a walk | A process improvement another team showed at a kaizen and gemba walk | Project management (`mgmt:capability/cross-team-improvement-sharing`) | no | when the change starts from a walk |
 | The team's decision on the proposed change | That the team adopted the change by consensus, or reached no decision | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`; `mgmt:catalog/contract/common-consensus-decision-making`, guarantees 1 and 3) | no | always, before a change is recorded as adopted |
@@ -47,14 +50,14 @@ Promises the Management Team's members that what shows how the team could work b
 1. To propose a change: something prompts it: a measurement of the team's processes, a problem in how the team works, or an improvement another team showed at a walk (`mgmt:journey/mgmt-process-improvement`, trigger and stage 1; scenarios "A process change the Management Team adopts by consensus is carried out" and "An improvement seen at a kaizen and gemba walk is taken up only by the team's own decision"; made true by the team's own measurement or by `mgmt:capability/cross-team-improvement-sharing`).
 2. To record a change as the team's: the team has adopted it by consensus (scenario "A process change the Management Team adopts by consensus is carried out", When; made true in `mgmt:capability/consensus-decision-making`, `mgmt:catalog/contract/common-consensus-decision-making` guarantee 1).
 3. The change concerns the Management Team's own working processes (domain map, Decisions from review, "Each team improves its own processes"; scenario "The Management Team improves only its own processes").
-4. To measure: measures for the team's own processes are defined. Open: none is (entry, open question 1).
+4. *Proposed.* To measure: measures for the team's own processes are defined. Open: none is (entry, open question 1).
 
 ## Guarantees
 
 1. A measurement, a proposal or a draft made with AI help changes nothing in how the team works; neither one member's say, an AI agent's output, a vote nor a tie-breaker adopts a change ("A measurement or an AI draft changes nothing until the team adopts it"; graph mode reason; `pt:catalog/invariant/consensus-not-voting`).
 2. A process change is the team's only once the team has adopted it by consensus, with the Management Team consensus facilitator facilitating; the work to put it into the team's work is then passed to Team work planning, and this capability changes no work plan itself ("A process change the Management Team adopts by consensus is carried out"; graph edge to Consensus decisions & escalation and contributing role; `mgmt:journey/mgmt-process-improvement`, stages 2 and 3).
 3. An improvement another team showed at a walk is, for the Management Team, a proposed change only; it is not adopted by being shown ("An improvement seen at a kaizen and gemba walk is taken up only by the team's own decision"; `bss:journey/kaizen-gemba-walk`, outcome and stage 4).
-4. An adopted process change is available to Cross-team improvement sharing to show at a kaizen and gemba walk; this capability runs no walk ("An adopted process change is available to share at a kaizen and gemba walk"; domain map, Decisions from review on the walks; `bss:journey/kaizen-gemba-walk`, stage 1).
+4. An adopted process change is available to Cross-team improvement sharing to show at a kaizen and gemba walk; this capability runs no walk ("An adopted process change is available to share at a kaizen and gemba walk"; domain map, Decisions from review on the walks; `bss:journey/kaizen-gemba-walk`, stage 1). Which adopted changes are shown at a walk is the team's own decision by consensus; a process touching reserved authority may be shown, but confidential content (personnel, investor, legal or deal matters) never is (Team Management 4, B3).
 5. The capability neither adopts nor approves a change to another team's processes, and is no central quality function; it allocates no responsibility ("The Management Team improves only its own processes"; domain map, Decisions from review, "There is no central quality function"; domain map, Responsibilities & TMLUs).
 
 ## Error behaviour
@@ -69,17 +72,17 @@ Codes with the prefix `mgmt` are in the Management Team's [`errors.md`](errors.m
 | A change is to be put into effect on one member's say, an AI agent's output or because another team showed it at a walk | `mgmt.declined.process-change-not-adopted-by-team` | Nothing changes (guarantees 1 and 3) | Put the proposal to the team's consensus decision |
 | A vote or tie-breaker is proposed to settle the change | `mgmt.declined.vote-or-tie-breaker` (exists) | The change is not decided | Return to seeking consensus |
 | The capability is asked to adopt or approve a change to another team's processes, to change the work plan itself, to allocate a responsibility or to run a walk | `mgmt.declined.outside-team-process-improvement` | Nothing of these changes (guarantees 2, 4 and 5) | The team that owns the process; Team work planning; Responsibilities & TMLUs; Team & individual coaching (Business Support) for the walk |
-| The team's process changes are asked for and none is recorded | `mgmt.not-found.process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
-| The team's processes are to be measured and no measures for them are defined | `mgmt.undecided.own-process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (entry, open question 1) |
-| A process measure would show which member did which work | `mgmt.undecided.process-measure-names-member` | No measure naming a member is read | Stop and raise the open question (entry, open question 2) |
-| The CEO or the CTO decided a deadlocked process change and it is to be carried out, and the record does not show the matter's subject (code narrowed, open register mgmt-038) | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Stop and raise the open question (entry, open question 3) |
+| *Proposed.* The team's process changes are asked for and none is recorded | `mgmt.not-found.process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
+| *Proposed.* The team's processes are to be measured and no measures for them are defined | `mgmt.undecided.own-process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (entry, open question 1) |
+| *Proposed.* A process measure would show which member did which work | `mgmt.undecided.process-measure-names-member` | No measure naming a member is read | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* The CEO's or the CTO's direction on a deadlocked process change is to be carried out as it stands (code narrowed, open register mgmt-038) | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Return the matter to the team, which must reach consensus (direction only, mgmt-085) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: a change is adopted by consensus only (precondition 2, guarantees 1 and 2, the vote code).
 - `mgmt:catalog/contract/common-consensus-decision-making` (guarantees 1 to 3): a matter is the team's only by consensus; a matter without consensus stays undecided.
 
-Precondition 3 and guarantee 5 rest on the domain maps' Decisions from review, not on a catalog entry (entry, open question 5). Guarantee 1 rests on the graph's mode and mode reason, which are candidates.
+Precondition 3 and guarantee 5 rest on the domain maps' Decisions from review, not on a catalog entry (entry, open question 5). Guarantee 1 rests on the accepted specification.
 
 ## Related capabilities
 
@@ -109,7 +112,7 @@ Not reported: a `triggers` edge to `mgmt:capability/team-work-planning` (guarant
 
 1. What the Management Team's processes are measured by, and how often.
 2. Whether a measure may show an individual member's work, and what an AI agent may read to measure.
-3. Whether an outcome the CEO or the CTO decides on a deadlocked process change is carried out as it stands or returns to the team.
+3. *Settled (mgmt-085):* a process change fits no subject, so the CEO's or the CTO's answer is direction and the team must reach consensus.
 4. *Settled (steward survey decision, Coaching & Advice 10):* only changes the team offers through Cross-team improvement sharing reach a walk, once the team says the change is in use; the walk host does not read this capability's list.
 5. Precondition 3 and guarantee 5 rest on no catalog rule entry.
 6. Whether "no change needed" is a recorded outcome.

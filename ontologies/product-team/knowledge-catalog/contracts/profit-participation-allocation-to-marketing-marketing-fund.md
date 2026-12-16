@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/profit-participation-allocation-to-marketing-marketing-fund
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -50,7 +51,7 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "mar
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The named marketing work | What the fund is to be committed to | no | Open: the map shows nothing flowing this way; the graph names the Product marketer's "Proposals for the use of the marketing fund, for the team to agree" (capability contract, open question 5) |
+| *Proposed.* The named marketing work | What the fund is to be committed to | no | Open: the map shows nothing flowing this way; the graph names the Product marketer's "Proposals for the use of the marketing fund, for the team to agree" (capability contract, open question 5) |
 
 ## Permitted interactions
 
@@ -59,7 +60,7 @@ An **agreed message** between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Profit participation allocation | Make the committed marketing fund available, and say when none has been committed | Approve a campaign plan or its spend; give a proposed commitment as the marketing fund |
-| Marketing | Use the marketing fund as an input to campaign plans (`pt:catalog/contract/campaign-management`, input "The marketing fund committed") and to marketing goals (`pt:catalog/contract/marketing-goal-setting`, input "The marketing fund committed") | Change the commitment or commit more of the profit share; that takes the team's own decision in Profit participation allocation |
+| Marketing | Use the marketing fund as an input to campaign plans (`pt:catalog/contract/campaign-management`, input "The marketing fund committed") *Proposed:* and to marketing goals (`pt:catalog/contract/marketing-goal-setting`, input "The marketing fund committed") | Change the commitment or commit more of the profit share; that takes the team's own decision in Profit participation allocation |
 
 ## Shared meaning
 
@@ -68,7 +69,7 @@ An **agreed message** between two domains of one team.
 | Marketing portion (marketing fund) | Product Team | In the glossary. Whether unspent funds carry over is not decided |
 | Split (of the profit share) | Product Team | In the glossary; the marketing portion is part of it |
 | Campaign plan | Product Team | In the glossary; the fund is an input to it, and the plan's spend is approved in Marketing |
-| Committed marketing fund | none | *Proposed* name; reported for the Product Team glossary |
+| *Proposed.* Committed marketing fund | Product Team | In the glossary; proposed name |
 
 ## Error behaviour
 
@@ -76,7 +77,7 @@ An **agreed message** between two domains of one team.
 | --- | --- | --- |
 | No marketing fund has been committed for the period | `pt.not-found.marketing-fund-not-found` | Before a profit share exists, funds the campaign from the team's agreed operating budget (Go-to-Market 13) |
 | A commitment has been proposed and the team has not agreed the split that holds it | `pt.not-ready.marketing-fund-commitment-not-agreed` | Waits; a proposal is not the marketing fund |
-| Unspent marketing funds are to be carried into a later period | `pt.undecided.marketing-fund-carry-over` | Stops and raises the open question |
+| *Proposed.* Unspent marketing funds are to be carried into a later period | `pt.undecided.marketing-fund-carry-over` | Stops and raises the open question |
 
 ## Links
 

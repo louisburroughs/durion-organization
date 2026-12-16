@@ -31515,12 +31515,6 @@ edges:
     props:
       basis: "mgmt:journey/new-venture-to-running-team stage 3; Management domain map, Decisions from review, 'How do the executives fit a Management Team that decides by consensus?'"
       note: "The decision recorded is the Management Team's consensus (contract precondition 3). Rests on the reading put to the steward."
-  - from: mgmt:capability/investment-case-management
-    to: mgmt:capability/new-venture-authorization
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md"
-      note: "Order only: stage 2 before stage 3; whether the case is a condition is open."
   - from: mgmt:capability/new-venture-authorization
     to: mgmt:capability/capital-allocation
     type: precedes
@@ -38902,3 +38896,13 @@ edges:
     props:
       basis: "Go-to-Market 17 (steward survey)"
       note: "Decided by The Board, 13 December 2026, contract-table review (G1-047)"
+  - from: mgmt:capability/new-venture-authorization
+    to: mgmt:capability/investment-case-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)"
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:capability/treasury-controls-administration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"

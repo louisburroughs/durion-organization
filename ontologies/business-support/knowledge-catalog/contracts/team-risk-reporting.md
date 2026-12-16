@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-risk-reporting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/team-risk-reporting
@@ -38,8 +39,8 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 | --- | --- | --- | --- | --- |
 | Plan data | The team's planned work and its progress, in which a risk to delivery may show | Project management (same subdomain) | no; Open where a plan item points to one member's commitments (entry, Personal data) | always |
 | Budget data and budget risks | The team's operating budget against actuals, and the risks the Budget steward sees in them | Team budget & profit-share allocation (graph relation, "source of the team's budget risks"); Business Support budget steward | no | when there is one |
-| Responsibilities without cover | That a responsibility can be carried by one member only | Responsibilities & TMLUs (`bss:capability/responsibility-cover-planning`; `bss:journey/team-risk-reporting`, stage 1) | Open: it may point to one member; never reported as a named member | Open (entry, open question 5) |
-| The team's own treatment of a risk | What the team has agreed to do about a risk | Consensus decisions & escalation (`bss:capability/consensus-decision-making`; `bss:journey/team-risk-reporting`, stage 2) | no | Open: whether it must exist before reporting (entry, open question 4) |
+| *Proposed.* Responsibilities without cover | That a responsibility can be carried by one member only | Responsibilities & TMLUs (`bss:capability/responsibility-cover-planning`; `bss:journey/team-risk-reporting`, stage 1) | Open: it may point to one member; never reported as a named member | Open (entry, open question 5) |
+| *Proposed.* The team's own treatment of a risk | What the team has agreed to do about a risk | Consensus decisions & escalation (`bss:capability/consensus-decision-making`; `bss:journey/team-risk-reporting`, stage 2) | no | Open: whether it must exist before reporting (entry, open question 4) |
 | A reporting point | That a quarter has ended (the report is due within 15 working days). A new risk found between quarters is not a reporting point: it goes into the next quarterly report under "changes since the last report" (guarantee 10; fourth open register, bss4-060). Enterprise risk sends a reminder on the due date and marks "not reported" after 10 more working days; never a gate on work (The Board, P-32, 10 December 2026) | The team's own calendar, in Project management; the reminder from Enterprise risk (Management Team) on the row it shares with the report. An input fact, not a request to approve | no | always |
 | What a team risk is, and how it is rated | A team risk is something that may or may not happen and that, if it happens, would harm the team's ability to do its agreed work, stay within its agreed operating budget, or keep its commitments to customers and other teams. The team states it in its own words under P-32's headings and rates it low, medium or high for likelihood and for harm (The Board, P-22, option A, fourth open register) | The Board's answer P-22, one shared definition for all four teams | no | always |
 | Risk insight back | Insight from Enterprise risk that concerns the team's reported risks; no personal data; it directs nobody (`mgmt:catalog/contract/risk-insight-sharing`, guarantees 3 and 4) | Enterprise risk (Management Team), on the back direction of the same row and `mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report`, as `mgmt:event/risk-insight-sharing/risk-insight-issued` (fourth open register, mgmt4-041, bss4-061) | no | when Enterprise risk shares insight |
@@ -51,7 +52,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 | --- | --- | --- | --- |
 | A drafted risk list, awaiting approval | The risks to the team's delivery and budget that the plan and budget data show; it reports nothing | Business Support work coordinator | no |
 | The team risk report | The approved report of the team's delivery and budget risks, in the team's own terms, saying that it comes from the Business Support Team, with the team's own treatment noted where there is one | Enterprise risk (Management Team), taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`), on the row "Project management | Enterprise risk | One approved risk report per cycle ... risk insight back | Two-way" and `mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report` (third open register, bss3-044), as `bss:event/team-risk-reporting/team-risk-report-approved` | no |
-| That nothing was reported | That no risk was found, or that the risk is not one this capability reports | Whoever asked | no |
+| *Proposed.* That nothing was reported | That no risk was found, or that the risk is not one this capability reports | Whoever asked | no |
 | Risk insight, as received | The insight Enterprise risk shared, kept for the team's own use in its next report and its own treatment of risks | Project management (Business Support work coordinator) | no |
 
 ## Preconditions
@@ -62,7 +63,7 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 
 ## Guarantees
 
-1. Nothing is reported to the Management Team until the Business Support work coordinator has approved the report; a drafted risk list reports nothing, and no register entry rests on it ("A drafted risk list reports nothing until the Business Support work coordinator has approved it").
+1. Nothing is reported to the Management Team until the Business Support work coordinator has approved the report; *Proposed:* a drafted risk list reports nothing, and no register entry rests on it ("A drafted risk list reports nothing until the Business Support work coordinator has approved it").
 2. An approved report of the team's delivery and budget risks reaches the Management Team, in Enterprise risk, and says that it comes from the Business Support Team ("The team's delivery and budget risks are reported in the team's own terms once approved"; `mgmt:catalog/contract/enterprise-risk-register`, precondition 1), on the row and cross-domain contract agreed in the third open register (bss3-044).
 3. The report is in the team's own terms: the team does not translate its risks into the enterprise risk taxonomy (same scenario; Management context map, section 2; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 4. A report names no member and holds no fact about one person ("A team risk report holds nothing about one person"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 4).
@@ -82,16 +83,16 @@ Codes with the prefix `bss` are new with this contract and are reported for the 
 | --- | --- | --- | --- |
 | A report is to reach the Management Team, or to be read as reported, and the Work coordinator has not approved it | `bss.not-ready.own-team-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted risk list to the Work coordinator; the Management side waits or asks again |
 | A report is to be approved and no risk list has been drafted | `bss.not-ready.own-team-risk-list-not-drafted` | Nothing is approved or reported | Drafts the risk list first |
-| The Work coordinator declines the drafted risk list | `bss.declined.own-team-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
+| *Proposed.* The Work coordinator declines the drafted risk list | `bss.declined.own-team-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
 | The team's risks are listed and the plan and budget data show no risk | `bss.not-found.own-no-team-risk-to-report` | The list is empty; the quarter's report says "no risk" (guarantee 8) | Draft the "no risk" report for approval |
-| A report is asked about and none exists | `bss.not-found.own-team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
+| *Proposed.* A report is asked about and none exists | `bss.not-found.own-team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
 | A draft or a report names a member or holds a fact about one person | `bss.not-permitted.own-member-named-in-team-risk-report` | Nothing about the person is reported (guarantee 4) | Puts the risk as a responsibility or a piece of work, without the member |
 | The capability is asked to assess or rank a risk for the enterprise, or to change the work plan or the operating budget | `bss.declined.own-outside-team-risk-reporting` | Nothing changes (guarantees 5 and 6) | Enterprise risk for assessment; Team work planning or Operating budget management for the plan or the budget; the team's consensus for its own treatment |
 | A security risk is put forward to be reported as a team risk | `bss.declined.own-security-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 7) | Takes it to Security policy & risk |
 | A second regular report reaches the register in the same quarter | `mgmt.declined.team-risk-report-already-received` (exists; raised by the register, mgmt4-040 option B) | The first report stands; the risk waits for the next quarterly report (guarantee 10) | Put it under "changes since the last report" in the next report; if it cannot wait, refer it as a possible emergency (escalation to Management Team) |
-| A report is to go and the team has not agreed its own treatment, and no rule says whether that must come first | `bss.undecided.own-team-risk-treatment-before-reporting` | Open | Stops and raises the open question (open question 4) |
-| A residual key-person dependency is to be reported in aggregate and could point to one member in a small team | `bss.undecided.own-key-person-dependency-risk-reporting` | Nothing about the dependency is reported on an assumption; the rest of the report goes | Stops and raises the open question (open question 5) |
-| The register cannot take the report because the enterprise risk taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
+| *Proposed.* A report is to go and the team has not agreed its own treatment, and no rule says whether that must come first | `bss.undecided.own-team-risk-treatment-before-reporting` | Open | Stops and raises the open question (open question 4) |
+| *Proposed.* A residual key-person dependency is to be reported in aggregate and could point to one member in a small team | `bss.undecided.own-key-person-dependency-risk-reporting` | Nothing about the dependency is reported on an assumption; the rest of the report goes | Stops and raises the open question (open question 5) |
+| *Proposed.* The register cannot take the report because the enterprise risk taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
 
 ## Rules enforced
 

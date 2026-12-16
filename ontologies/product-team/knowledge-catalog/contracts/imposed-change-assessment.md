@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/imposed-change-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/imposed-change-assessment
@@ -20,7 +21,7 @@ sources:
 
 # Imposed change assessment: capability contract
 
-Promises Product roadmap & improvement that an imposed change reaches the roadmap with Product engineering's assessment of what it does to the product and of any binding date, and that the assessment orders nothing. It sits in **Product engineering** (`pt:subdomain/product-engineering`). A draft of a candidate capability; roles are candidates and the grouping of inputs and outputs is *Proposed*.
+Promises Product roadmap & improvement that an imposed change reaches the roadmap with Product engineering's assessment of what it does to the product and of any binding date, and that the assessment orders nothing. It sits in **Product engineering** (`pt:subdomain/product-engineering`). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -48,13 +49,11 @@ Promises Product roadmap & improvement that an imposed change reaches the roadma
 
 ## Error behaviour
 
-New codes are listed in the notes of the open-register apply (`apply/pt-product-development.md`); the other exists.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An order is to be proposed for an imposed change and no assessment is in hand | `pt.not-ready.imposed-change-not-assessed` (existing, Roadmap prioritization) | No order is proposed | Asks Product engineering for its assessment |
-| An assessment is asked for and no imposed change is recorded (precondition 1) | `pt.not-found.imposed-change-not-found` (new) | Nothing is assessed | Checks that the change was received |
-| An assessment is looked for and none was recorded | `pt.not-found.imposed-change-assessment-not-found` (new) | Nothing is changed | Has the Product engineer record it |
+| An order is to be proposed for an imposed change and no assessment is in hand | `pt.not-ready.imposed-change-not-assessed` (Roadmap prioritization's) | No order is proposed | Asks Product engineering for its assessment |
+| An assessment is asked for and no imposed change is recorded (precondition 1) | `pt.not-found.imposed-change-not-found` | Nothing is assessed | Checks that the change was received |
+| *Proposed.* An assessment is looked for and none was recorded | `pt.not-found.imposed-change-assessment-not-found` | Nothing is changed | Has the Product engineer record it |
 
 ## Rules enforced
 
@@ -76,5 +75,4 @@ Graph edges decided in the open register (pt-053): `imposed-change-assessment` `
 
 ## Open questions
 
-1. **The row that carries the assessment** to Product roadmap & improvement. *Decided 10 December 2026 (open register 2, pt2-050):* no new row; the existing row "Product engineering -> Product roadmap & improvement: Assessment of an imposed change" (Product Evolution 3) carries it. Product Development holds this capability's entry set; Product Evolution edits only what FINAL-SET pt-053 gives it.
 2. **What an assessment holds.**

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/rule-classification-and-state-modeling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/rule-classification-and-state-modeling
@@ -22,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-055, Q-057)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.6, pt3-045)
+  - tech:catalog/policy/engineering-principles-domain-modelling
 ---
 
 # Rule classification and state modeling: capability contract
@@ -78,7 +80,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | The Catalog steward does not accept a draft | `pt.declined.rule-draft-not-accepted` (new) | The draft does not go forward | Change the classification or the draft, and propose it again |
 | A technical choice is to be drafted as a policy or an invariant | `pt.not-permitted.technical-choice-not-a-catalog-rule` (new) | Nothing is drafted as a catalog rule (guarantee 4) | Set it apart as a technical choice |
 | A draft is to be approved here, or used as a rule of the product | `pt.not-permitted.rule-draft-is-not-approved-meaning` (new) | Nothing is approved (guarantee 6) | Take the draft to Meaning approval |
-| A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
+| *Proposed.* A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
 
 ## Rules enforced
 
@@ -87,16 +89,17 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 - `pt:catalog/policy/catalog-updated-before-behavior-changes`, point 3: the line between business meaning and an implementation matter in guarantee 4.
 - Guarantee 5 rests on guide 8, step 16 (how-to guidance); no policy states it.
 - Guarantees 8 and 9 rest on the third open register's settled answers (pt3-043.6, pt3-045) and on Product Ontology 17; no policy states them.
+- Engineering principles EP-DOM-06, EP-DOM-08, EP-DOM-09, EP-DOM-10, EP-DOM-13 and EP-DOM-14 (approved standards, 15 December 2026; `tech:catalog/policy/engineering-principles-domain-modelling`).
 
 ## Related capabilities
 
-Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
+All four are typed edges in the graphs. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/rule-classification-and-state-modeling` | precedes | `pt:capability/meaning-approval` | The drafts are made "for approval" (graph description); stage 13 comes before stage 16, "Approval of first meaning". Only order is shown: the team's agreement comes between (stage 15) |
 | `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/rag-source-curation` | A rule classified as an external constraint or invariant with no held source is listed as needing evidence; stage 14 is "Gathering of evidence for unsupported rules", and RAG source curation takes "Where evidence is short" from the Domain modeler (its contract) |
-| `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/model-decision-record` | Both at stage 13; each drafted rule's decision is recorded there as a Domain Decision Record (Product Ontology 3). Proposed in place of `parallel_with`; graph not yet changed |
+| `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/model-decision-record` | Both at stage 13; each drafted rule's decision is recorded there as a Domain Decision Record (Product Ontology 3) |
 | `pt:capability/rule-classification-and-state-modeling` | parallel_with | `tech:capability/rule-proposal-for-stewards` | Both at stage 13; the graph names Domain agent methods as "Source of the method for agents' candidate rules for stewards" |
 
 ## Links
@@ -114,5 +117,5 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 3. *Decided* (third open register, pt3-043.6 and pt3-045, 10 December 2026): each version is listed as a gap and none is chosen on an assumption; the conflict goes to the steward only under guide 8 step 16 (guarantee 8). `pt.undecided.conflicting-rule-sources` retires with no replacement.
 4. *Decided* (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057): technical choices are recorded in Product engineering's ADR set; a choice set apart here passes inside the domain to Model decision record and reaches Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways". `pt.undecided.technical-choice-destination` is retired with no replacement.
 5. *Decided* (third open register, pt3-045, 10 December 2026): one rule with a variant per jurisdiction, US federal or state first, then Canada; no state assumed; an unknown state is an open question on the rule (guarantee 9). `pt.undecided.location-dependent-rule-drafting` is no longer raised by this contract.
-6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added. *Decided* for the templates half (third open register, pt3-045, 10 December 2026): no. The row "specification & contract templates" (row 368) carries only templates; the DDR practice comes on "ontology methods, coaching" (row 366) into Domain modeling & context mapping, where Model decision record sits; the ADR practice reaches Product engineering on the Technical rows "technical standards" and "reference architectures" (rows 372 and 373).
+6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added. *Decided* for the templates half (third open register, pt3-045, 10 December 2026): no. The row "specification & contract templates" carries only templates; the DDR practice comes on "ontology methods, coaching" into Domain modeling & context mapping, where Model decision record sits; the ADR practice reaches Product engineering on the Technical rows "technical standards" and "reference architectures".
 7. *Decided* (third open register, pt3-045, 10 December 2026): already settled by Product Ontology 1; guarantee 6 now cites it.

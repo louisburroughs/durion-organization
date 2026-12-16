@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -27,7 +28,7 @@ sources:
 
 # Exception requests and decisions: cross-domain contract
 
-A Product Team asks Standards for an exception to an approved standard, and Standards sends its decision back. The request is the team's choice to make; the decision is Standards', after the Technical Team's advice.
+A Product Team asks Standards for an exception to an approved standard, and the decision comes back from Standards. The request is the team's choice to make; the decision is taken in Standards, after the Technical Team's advice.
 
 ## Context-map link realized
 
@@ -46,7 +47,8 @@ Standards subdomain, Shared Operations domain, Management Team: it owns what an 
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The decision on the request | Exception granted or refused; the standard applies meanwhile, and the risk of a granted exception is entered in the enterprise risk register (Shared Operations 3) | no | Once Standards has decided, after the Technical Team's advice (capability contract, guarantees 1 and 2) |
+| The decision on the request | Exception granted or refused; a granted exception states its conditions (or "none beyond the stated scope"), its end date and its review at lapse (mgmt2-054); the standard applies meanwhile, and the risk of a granted exception is entered in the enterprise risk register (Shared Operations 3) | no | Once Standards has decided, after the Technical Team's advice (capability contract, guarantees 1 and 2) |
+| The outcome of the review at lapse | That a granted exception has ended, been renewed (with new conditions, end date and review), or been turned into a change to the standard | no | At lapse (mgmt2-054) |
 
 ## Required
 
@@ -63,14 +65,14 @@ Kind of interface: a service the team requests. It is not a routine approval gat
 | Product engineering | Ask for an exception; work within the decision | Grant itself an exception (capability contract, guarantee 3) |
 | Standards | Decide the request after the Technical Team's advice, and send the decision back | Decide before the advice is in (guarantee 2); correct the team's product (guarantee 5) |
 
-Who in the team makes the request is a parked role question (Management domain map, open question 7). Whether a refused request may be made again is Open.
+In a Product Team the Governance liaison sends the request and the Product engineer prepares it (The Board, R-26); on the team's side the request goes only after the team's consensus to ask (Product Development 16). *Proposed:* Whether a refused request may be made again is Open.
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Approved standard | Product Team glossary | Reported for the Management glossary |
-| Exception to an approved standard | Product Team glossary | "A team asks Standards for it; Standards decides after the Technical Team's advice. The team never decides it." |
+| Approved standard | Management (candidate); Product Team | |
+| Exception to an approved standard | Management (candidate); Product Team | "A team asks Standards for it; Standards decides after the Technical Team's advice. The team never decides it." |
 
 ## Error behaviour
 
@@ -84,13 +86,13 @@ Who in the team makes the request is a parked role question (Management domain m
 
 ## Links
 
-- Capability contracts on each side: Standards: [`standards-exception-and-non-conformance-handling`](standards-exception-and-non-conformance-handling.md). Product engineering: not written.
+- Capability contracts on each side: Standards: [`standards-exception-and-non-conformance-handling`](standards-exception-and-non-conformance-handling.md). Product engineering: [`architecture-and-framework-selection`](../../../product-team/knowledge-catalog/contracts/architecture-and-framework-selection.md), which sends the request once the team has agreed to ask (Product Development 16).
 - Specifications: [`../specifications/standards-exception-and-non-conformance-handling.feature`](../specifications/standards-exception-and-non-conformance-handling.feature)
 - Rules: none in the catalog yet.
 - Decisions: Management domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"
 
 ## Open questions
 
-1. Whether a granted exception carries conditions or an end date, and how it is reviewed (no register exists).
+1. The maximum length of an exception and the review interval (policy content). The exceptions register is kept in Standards, and conditions, an end date and a review at lapse are recorded for every exception (mgmt-068; mgmt2-054).
 2. Whether a refused request may be made again, and on what.
 3. Whether the team also receives the Technical Team's advice, or only the decision.

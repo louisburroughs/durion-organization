@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/standards-publication-and-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/standards-publication-and-guidance
@@ -37,8 +38,8 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 | Standards' return of a proposal | That Standards returned a proposal, with its reasons | Standards (`mgmt:role/standards-steward`), on the row "proposed ⇄ approved standards (Standards)" | no | when a proposal shown as advice is returned |
 | Reference architectures and patterns as help | Proven patterns that help meet the standard | Reference architectures & patterns, same domain; Reference architect | no | when they help |
 | Guidance on approved accessibility and design standards | Help to meet an approved design or accessibility standard | Design systems & UX practices, same domain; Design system steward | no | when the standard is one |
-| A team's question on meeting an approved standard | What the team wants to know | Product engineering (Product Team). Open: no row carries it in (entry, open question 2) | no | Open |
-| The Standards proposer's review | That guidance and answers given since the last review have been looked at | Standards proposer (`tech:role/standards-proposer`) | no | afterwards, never before guidance is given |
+| *Proposed.* A team's question on meeting an approved standard | What the team wants to know | Product engineering (Product Team). Open: no row carries it in (entry, open question 2) | no | Open |
+| *Proposed.* The Standards proposer's review | That guidance and answers given since the last review have been looked at | Standards proposer (`tech:role/standards-proposer`) | no | afterwards, never before guidance is given |
 
 ## Outputs
 
@@ -46,8 +47,8 @@ Promises the Product Teams help to meet every approved standard, and promises ev
 | --- | --- | --- | --- |
 | Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with and its testable checks | Product Teams (Product engineering), on the row "technical standards"; Technical Team | no |
 | A proposal marked as advice | A proposed standard, shown with the marking that it is advice and binds nobody; marked "returned" with the reason once Standards returns it | Product Teams (Product engineering), on the row "technical standards" | no |
-| An answer to a team's question | Help on meeting an approved standard | The team that asked (Product engineer). Open: route (entry, open question 2) | no |
-| The standards guidance in force | Which approved standards have guidance, and which proposals are shown as advice | Anyone who asks | no |
+| *Proposed.* An answer to a team's question | Help on meeting an approved standard | The team that asked (Product engineer). Open: route (entry, open question 2) | no |
+| *Proposed.* The standards guidance in force | Which approved standards have guidance, and which proposals are shown as advice | Anyone who asks | no |
 
 The approved text itself is not an output here: Standards publishes it (steward survey, Architecture & Standards 5).
 
@@ -55,7 +56,7 @@ The approved text itself is not an output here: Standards publishes it (steward 
 
 1. For guidance: Standards has approved the standard and it is published, and its testable checks are defined (scenarios "An approved standard is given guidance to meet it" and "Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1 and guarantee 1; steward survey, Architecture & Standards 5).
 2. For showing a proposal to teams: it is a proposed standard that has been submitted to Standards and that Standards has not yet decided; it may be shown, marked as advice ("proposed, not approved"), from its submission until Standards decides (third open register, tech3-047, 10 December 2026).
-3. For an answer: the question has reached Technical standards by an agreed route. Open (entry, open question 2).
+3. *Proposed.* For an answer: the question has reached Technical standards by an agreed route. Open (entry, open question 2).
 4. For guidance or an answer to be read or reviewed: it has been given (guarantee 1).
 5. For advice to be marked "returned": the proposal was shown as advice and Standards has returned it with reasons (scenario "Advice for a returned proposal is marked \"returned\" with the reason").
 
@@ -65,7 +66,7 @@ The approved text itself is not an output here: Standards publishes it (steward 
 2. Guidance adds no requirement to the approved standard ("An approved standard is given guidance to meet it"; `CLAUDE.md`, context-map design rules).
 3. A proposal shown to teams is marked as advice and binds no team ("A proposal is shown to teams only as advice"; Technical context map, section 2).
 4. No guidance is published as a standard for anything Standards has not approved ("Nothing unapproved is given guidance as a standard"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 2).
-5. Guidance and answers are given without waiting for a person, and every one given since the last review is in the Standards proposer's next review ("Guidance is given without waiting for a person and reviewed afterwards"; graph mode and mode reason, candidate).
+5. *Proposed.* Guidance and answers are given without waiting for a person, and every one given since the last review is in the Standards proposer's next review ("Guidance is given without waiting for a person and reviewed afterwards"; graph mode and mode reason, candidate).
 6. Guidance approves, refuses or gates no team's choice; the team makes and records its own ("Guidance is help, not an approval of the team's choice"; `pt:catalog/contract/architecture-and-framework-selection`, guarantee 1). It decides no exception, and approves, versions or retires no standard (entry, Exceptions).
 7. Guidance names the testable checks for the standard it helps to meet; the approved text is published by Standards, never here ("An approved standard is given guidance to meet it", "The approved text is published by Standards, not here"; steward survey, Architecture & Standards 5).
 8. Advice for a proposal Standards returns is marked "returned" with the reason, is not withdrawn, and binds no team ("Advice for a returned proposal is marked \"returned\" with the reason"; steward survey, Architecture & Standards 5).
@@ -82,12 +83,12 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | Guidance is asked for a standard that is not published | `mgmt.not-found.standard-not-published` (existing, Management) | Nothing is published | Checks which standard is meant |
 | A proposal is to be shown as binding, or without the advice marking | `tech.declined.standard-proposal-binds-no-team` (existing, Technical) | It is not shown that way (guarantee 3) | Shows it as advice, or waits for Standards' decision |
 | Guidance is asked to require more than the approved standard, or to approve or gate a team's choice | `tech.declined.standard-guidance-adds-no-requirement` | Nothing is required or approved (guarantees 2 and 6) | The team decides within the approved standard; for an exception, asks Standards |
-| Guidance or an answer is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Nothing is returned | Checks which standard is meant, or asks for guidance |
+| *Proposed.* Guidance or an answer is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Nothing is returned | Checks which standard is meant, or asks for guidance |
 | The approved text is asked to be published here | `tech.declined.standard-guidance-adds-no-requirement` (existing, Technical; a closer code is listed in the survey knock-on notes) | Nothing is published here as the approved text (guarantee 7) | Reads the approved text from Standards' publication |
 | Advice is to be marked "returned" and no returned proposal exists | `tech.not-found.standard-proposal-not-found` (existing, Technical) | Nothing is marked (precondition 5) | Checks which proposal is meant |
-| A team's question is to be taken in and no row carries it to Technical standards | `tech.undecided.standards-question-route-not-defined` | Nothing is answered on an assumed route | Stops and raises the open question (entry, open question 2) |
-| The review afterwards finds guidance or an answer wrong and no rule says what follows | `tech.undecided.standard-guidance-found-wrong-at-review` | The guidance stays as given; nothing is withdrawn on an assumption | Stops and raises the open question (entry, open question 4) |
-| Guidance is needed for a new version, or for how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (existing, Management) | No transition is stated on an assumed rule | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A team's question is to be taken in and no row carries it to Technical standards | `tech.undecided.standards-question-route-not-defined` | Nothing is answered on an assumed route | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The review afterwards finds guidance or an answer wrong and no rule says what follows | `tech.undecided.standard-guidance-found-wrong-at-review` | The guidance stays as given; nothing is withdrawn on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Guidance is needed for a new version, or for how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (existing, Management) | No transition is stated on an assumed rule | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -124,4 +125,4 @@ Not reported: an edge with Architecture and framework selection (stage 8), becau
 4. What follows a review that finds guidance wrong (entry, open question 4).
 5. Guidance on a new version (entry, open question 5).
 6. What the row "technical standards" carries (entry, open question 6).
-7. Guarantees rest on the graph's candidate description and mode, on draft domain and context maps and on draft Management and Product Team contracts.
+7. Guarantee 5 rests on a @proposed scenario and the candidate mode; the other guarantees rest on decided scenarios and Architecture & Standards 5.

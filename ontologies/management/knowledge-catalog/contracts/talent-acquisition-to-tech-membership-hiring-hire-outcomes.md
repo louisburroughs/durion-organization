@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -17,7 +18,7 @@ graph_nodes:
   - tech:subdomain/membership-hiring
   - mgmt:capability/new-hire-intake
 sources:
-  - "ontologies/technical/domain-models/context-map.md (Management Team: Membership & hiring, \"The selected hire, by the Product Team's route\", to be widened to \"approval, decline or the selected person's withdrawal\"; conflict A7)"
+  - "ontologies/technical/domain-models/context-map.md (Management Team: Membership & hiring, \"The selected hire, by the Product Team's route; approval, decline or the selected person's withdrawal back, from Talent acquisition\", Two-way; conflict A7)"
   - "ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Technical Team and Talent acquisition, \"The team's selected hire, handed over by the team\")"
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, mgmt3-058, conflict A7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
@@ -35,15 +36,15 @@ Tells the Technical Team, for a hire it selected and handed over itself, how int
 
 | Team | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
-| Technical Team | Talent acquisition | The team's selected hire, handed over by the team (the Product Team's route); approval, decline or the selected person's withdrawal back | Two-way, once the cartographer widens the row |
+| Technical Team | Talent acquisition | The team's selected hire, handed over by the team (the Product Team's route); approval, decline or the selected person's withdrawal back | Two-way |
 
-Technical map, row "Membership & hiring | The selected hire, by the Product Team's route | Out to the team" (line 284), to be widened to "approval, decline or the selected person's withdrawal" (A7); the Management mirror is the Technical Team row to Talent acquisition (line 441).
+Technical map, row "Membership & hiring | The selected hire, by the Product Team's route; approval, decline or the selected person's withdrawal back, from Talent acquisition | Two-way"; the Management mirror is the Technical Team row to Talent acquisition ("The team's selected hire, handed over by the team ...").
 
 ## Owner
 
 Talent acquisition (Human Resources, Management Team) owns the meaning of the hire approval, the decline and the withdrawal notice. Membership & hiring (Team Management, Technical Team) is its customer and owns what the team does next. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving capability, named in A7: `tech:capability/hiring-within-corporate-procedures` (its operation and `consumes` entries are the Technical Team's to add).
+Source capability: `mgmt:capability/new-hire-intake` (operations `approve-hire`, `decline-hire`, `record-withdrawal`). Receiving capability, named in A7: `tech:capability/hiring-within-corporate-procedures` (its `consumes` entries are in hiring-within-corporate-procedures.yaml).
 
 ## Exposed
 
@@ -92,5 +93,4 @@ Kind of interface: a service (the outcome of taking on the person the team selec
 
 ## Open questions
 
-1. The Technical row (line 284) still reads one-way until the cartographer widens it (A7).
-2. What the team is told beyond the condition when a hire is declined (background-check entry, open question 9).
+1. What the team is told beyond the condition when a hire is declined (background-check entry, open question 9).

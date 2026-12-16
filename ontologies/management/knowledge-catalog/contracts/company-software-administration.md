@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/company-software-administration
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/company-software-administration
@@ -30,19 +31,19 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | That the joiner setup has started | That a new employee is being equipped, with the accounts created for the person | Workplace technology & support (Joiner and leaver setup; same subdomain) | yes; held in Workplace technology & support | always |
-| The company software the new employee is to have | The standard software bundle (Shared Operations 13). Open: what the bundle holds (entry, open question 3) | Open | no | always |
-| The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
+| The company software the new employee is to have | The standard software bundle (Shared Operations 13). What the bundle holds is set by kind (The Board, P-25); whether software outside it is set up is open (entry, open question 3) | *Proposed:* Open | no | always |
+| The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team), on the context-map row "Security and access policies" into Workplace technology & support | no | always |
 | Whether a licence is available | For software that needs one, whether the corporation holds a licence the new employee can use | Procurement (Renewal and licence tracking; same domain) | no | when the software needs a licence |
-| The approval of the set-up | That the proposed set-up may be carried out | Workplace technology administrator | no | Not for the standard bundle (Shared Operations 13). Approval stays only for software outside the bundle and for payroll, finance or billing access (mgmt-081; the approver is the owning function's role, K-08); see open question 1 |
+| The approval of the set-up | That the proposed set-up may be carried out | For payroll, finance or billing access: the owning function's role (The Board, R-16, K-08); *Proposed:* for software outside the bundle: open | no | Not for the standard bundle (Shared Operations 13). Approval stays only for software outside the bundle and for payroll, finance or billing access (mgmt-081; the approver is the owning function's role, K-08); see open question 1 |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed set-up | Which company software is to be set up for the new employee | Workplace technology administrator | yes |
-| That the company software is set up | That the new employee has the company software | Workplace technology & support (Joiner and leaver setup; Workplace asset register). Open: who else is told (entry, open question 8) | yes; held in Workplace technology & support |
+| *Proposed.* The proposed set-up | Which company software is to be set up for the new employee | Workplace technology administrator | yes |
+| That the company software is set up | That the new employee has the company software | Workplace technology & support (Joiner and leaver setup; Workplace asset register). *Proposed:* Open: who else is told (entry, open question 8) | yes; held in Workplace technology & support |
 | The need for company software or a licence | What the corporation does not hold and the set-up needs | Procurement (Renewal and licence tracking; Corporate purchasing). Context-map row Procurement to Workplace technology & support, "Devices and software" | no |
-| The use of a licence | That a licence has been taken into use | Procurement (Renewal and licence tracking). Open: whether it is reported directly or read from the asset register (tracking entry, open question 1) | Open |
+| *Proposed.* The use of a licence | That a licence has been taken into use | Procurement (Renewal and licence tracking). Open: whether it is reported directly or read from the asset register (tracking entry, open question 1) | Open |
 
 ## Preconditions
 
@@ -65,14 +66,14 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A set-up is asked for a person for whom no joiner setup has started | `mgmt.not-ready.no-joiner-signal` (existing) | Nothing is set up | Waits for the joiner setup, which starts on Talent acquisition's signal |
-| Which company software the new employee is to have is needed and no rule states it | `mgmt.undecided.company-software-for-a-new-employee-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| The security and access policies are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
-| Software outside the standard bundle is to be set up, and the candidate mode's approval has not been given | `mgmt.not-ready.software-setup-not-approved` | Nothing outside the bundle is set up | Brings the proposed set-up to the Workplace technology administrator. Open: whether software outside the bundle is set up at all |
-| The Workplace technology administrator does not accept a proposed set-up outside the standard bundle | `mgmt.declined.software-setup-not-accepted` | Nothing outside the bundle is set up | Changes the proposal and proposes again |
+| *Proposed.* Whether software outside the standard bundle is set up is needed and no rule states it | `mgmt.undecided.company-software-for-a-new-employee-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The security and access policies are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
+| *Proposed.* Software outside the standard bundle is to be set up, and the candidate mode's approval has not been given | `mgmt.not-ready.software-setup-not-approved` | Nothing outside the bundle is set up | Brings the proposed set-up to the Workplace technology administrator. Open: whether software outside the bundle is set up at all |
+| *Proposed.* The Workplace technology administrator does not accept a proposed set-up outside the standard bundle | `mgmt.declined.software-setup-not-accepted` | Nothing outside the bundle is set up | Changes the proposal and proposes again |
 | The software needs a licence and none is available, or the software is not held | `mgmt.not-ready.no-licence-available` | That software is not set up; the need is passed to Procurement and the set-up waits for the purchase (guarantee 4) | Waits for Procurement; see the [licence tracking contract](renewal-and-licence-tracking.md) and the [purchasing contract](corporate-purchasing.md) |
 | It is asked to grant, change or remove access | `mgmt.not-permitted.access-granted-in-identity-access-management` | No access is changed (guarantee 5) | Asks Identity & access management (Business Support Team) |
 | It is asked to change the configuration or the data of the HR/payroll system, the finance system or the billing service | `mgmt.not-permitted.system-configuration-or-data-change` | Nothing is changed (guarantee 6) | Asks the subdomain that owns the system's configuration and data |
-| The hire does not go ahead after the set-up has started | `mgmt.withdrawn.selected-person-withdrew` (existing), passed on | Open: releasing the software and the licence is the leaver side, not covered by this draft | Open (entry, open question 9) |
+| *Proposed.* The hire does not go ahead after the set-up has started | `mgmt.withdrawn.selected-person-withdrew` (existing), passed on | Open: releasing the software and the licence is the leaver side, not covered by this draft | Open (entry, open question 9) |
 
 ## Rules enforced
 
@@ -86,9 +87,13 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Company software administration (`mgmt:capability/company-software-administration`) | requires | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Precondition 1 holds only because the joiner setup has started and created the accounts (its guarantee 1; stage 3 before stage 4). No source gives this capability a signal of its own |
-| Company software administration | parallel_with | Renewal and licence tracking (`mgmt:capability/renewal-and-licence-tracking`) | Same stage, "Set-up of company software and licences"; the graph relates the tracking to Workplace technology & support for "use of the licences and reporting of the need". Whether the set-up waits for a licence is open, so no `requires` is reported |
+| Company software administration | parallel_with | Renewal and licence tracking (`mgmt:capability/renewal-and-licence-tracking`) | Same stage, "Set-up of company software and licences"; the graph relates the tracking to Workplace technology & support for "use of the licences and reporting of the need". The set-up waits for a missing licence (Shared Operations 13); whether the edge should be `requires` is open |
 | Company software administration | precedes | Workplace asset register (`mgmt:capability/workplace-asset-register`) | Order of the journey: software is set up at stage 4 and recorded in the register at stage 5. The register's contract covers the leaver side only, so no `requires` is reported |
 | Workplace user support (`mgmt:capability/workplace-user-support`) | triggers | Company software administration | A support request that needs administrative access is passed on (graph: Workplace technology administrator contributes "resolution of requests that need administrative access"; *Resolving a workplace support request*, stage 2). Reported from the support contract |
+| Legal hold handling (`bss:capability/legal-hold-handling`) | parallel_with | Company software administration | Business Support graph: both used at stage 4 of *Recovering technology from a leaver* (Management journey map); no source orders them |
+| Access review (`bss:capability/access-review`) | parallel_with | Company software administration | Business Support graph (basis: Management journey map): both at stage 5; no source orders them |
+| Records disposal (`bss:capability/records-disposal`) | parallel_with | Company software administration | Business Support graph (basis: Management journey map): both at stage 6; no source orders them |
+| Billing provider management (`mgmt:capability/billing-provider-management`) | parallel_with | Company software administration | Management graph: both in stage 6 of *Contracting a vendor every product depends on* (Management journey map); no source says console access comes first |
 
 ## Links
 
@@ -96,7 +101,7 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 - Specification: [`../specifications/company-software-administration.feature`](../specifications/company-software-administration.feature)
 - Rules: [`../policies/workplace-technology-within-security-and-access-policies.md`](../policies/workplace-technology-within-security-and-access-policies.md); [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
 - Decisions: Management domain map, Decisions from review, "Who runs workplace technology and buys for the corporation?"; "Who runs the corporation's HR/payroll and finance systems?"; "Is the standard billing service part of the finance system?"; "Where does granting a new employee's access to company systems sit" (4 December 2026: split).
-- Cross-domain contracts it relies on: none. Inside Shared Operations (Joiner and leaver setup, the asset register, Procurement) the subdomains may share a model. The security and access policies cross from Business Support with no context-map row. The three context-map rows from Workplace technology & support to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations have no cross-domain contract; none was written here, because no source says a new employee's set-up uses them (open question 4).
+- Cross-domain contracts it relies on: none. Inside Shared Operations (Joiner and leaver setup, the asset register, Procurement) the subdomains may share a model. The three context-map rows from Workplace technology & support to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations have no cross-domain contract; none was written here, because no source says a new employee's set-up uses them (open question 4).
 
 ## Open questions
 

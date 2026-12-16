@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/contract-obligation-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/contract-obligation-advice
@@ -45,7 +46,7 @@ Promises a team that asks what a signed customer or vendor contract requires wri
 2. The reading is the one the third-party expert service gave, and no advice is given to the team until the Contract counsel has approved it (scenario "Advice reaches the team only after the Contract counsel has approved it").
 3. The advice decides nothing: a service credit or refund is neither granted nor refused by it; the decision is the Product Team's, in Customer success & accounts, within the team pricing limit; the financial effect is advised in Pricing, budgeting & expense advisory (scenario "The advice informs a decision on a service credit or refund and does not make it").
 4. Advising prepares and ends nothing: no notice, termination or assignment is prepared by it, no contract ends or passes to anyone else, and nothing is signed (scenario "Advising on a contract's notice and termination terms prepares and ends nothing").
-5. It promises nothing about a contract that was not provided, and nothing about what a court or the other party would accept (entry, Evidence; no scenario).
+5. *Proposed.* It promises nothing about a contract that was not provided, and nothing about what a court or the other party would accept (entry, Evidence; no scenario).
 6. Advice is given only on request and feeds the capability that asked; it is never a fixed step or a precondition, and what a contract obliges binds whether or not advice was asked (Legal 6; scenario "Advice is given only on request and is never a fixed step").
 7. A question that becomes a dispute passes whole to the Management Team's Disputes & claims; no further advice on it is given here, and Contract support's further work is dispute case support (Legal 7; scenario "A question that becomes a dispute passes whole to Disputes & claims").
 8. A team considering a customer contract's renewal can have advice on what the contract obliges on renewal; vendor renewals are advised in Vendor management advice (Legal 8; scenario "A team receives advice on a customer contract's renewal").
@@ -54,19 +55,17 @@ Promises a team that asks what a signed customer or vendor contract requires wri
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The team has not said what it asks about the contract clearly enough to put to the outside service | `bss.not-ready.contract-question-not-stated` (*new*) | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the question, then asks again |
-| The signed contract has not been provided, or, for a product's ending, the affected contracts have not been listed | `bss.not-ready.signed-contract-not-provided` (*new*); `bss.not-ready.affected-contracts-not-listed` | Nothing is handed to the outside service; no term is assumed | The team that holds the contract provides it, then asks again |
-| Advice is asked for and the Contract counsel has approved none | `bss.not-ready.obligation-advice-not-approved` (*new*) | Nothing has been given to the team (guarantee 2) | Waits; asks the Contract counsel |
-| The Contract counsel does not accept what the service returned | `bss.declined.obligation-advice-not-accepted` (*new*) | The advice does not stand and is not given. Open: what happens next | The Contract counsel has it prepared again or goes back to the service |
-| The team asks for the credit, refund or other matter to be decided, approved or refused here | `bss.declined.obligation-advice-decides-nothing` (*new*) | Nothing is decided; the advice stands as advice (guarantee 3) | Decides itself, with the advice |
-| This capability is asked to prepare a notice, end a contract or sign | `bss.not-permitted.contract-ending-carried-out-elsewhere`; `bss.not-permitted.signing-outside-signature-authority` | Nothing is prepared, ended or signed (guarantee 4) | Takes it to contract ending and transfer support, or to the check against the delegated signature limits |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is given, and none is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 5) |
-| The question, the contract or the advice is to cross to or from a subdomain no context-map row links to Contract support for that purpose | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (open question 1) |
-| The question or the contract would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The team has not said what it asks about the contract clearly enough to put to the outside service | `bss.not-ready.contract-question-not-stated` | Nothing is handed to the outside service. *Proposed shape:* no scenario covers it | States the question, then asks again |
+| The signed contract has not been provided, or, for a product's ending, the affected contracts have not been listed | `bss.not-ready.signed-contract-not-provided`; `bss.not-ready.affected-contracts-not-listed` | Nothing is handed to the outside service; no term is assumed | The team that holds the contract provides it, then asks again |
+| Advice is asked for and the Contract counsel has approved none | `bss.not-ready.obligation-advice-not-approved` | Nothing has been given to the team (guarantee 2) | Waits; asks the Contract counsel |
+| *Proposed.* The Contract counsel does not accept what the service returned | `bss.declined.obligation-advice-not-accepted` | The advice does not stand and is not given. Open: what happens next | The Contract counsel has it prepared again or goes back to the service |
+| The team asks for the credit, refund or other matter to be decided, approved or refused here | `bss.declined.obligation-advice-decides-nothing` | Nothing is decided; the advice stands as advice (guarantee 3) | Decides itself, with the advice |
+| This capability is asked to prepare a notice, end a contract or sign | `bss.not-permitted.contract-ending-carried-out-elsewhere`; `bss.not-permitted.signing-outside-signature-authority` | Nothing is prepared, ended or signed (guarantee 4) | Takes it to contract ending and transfer support, or to Signature routing |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is given, and none is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 5) |
+| *Proposed.* The question, the contract or the advice is to cross to or from a subdomain no context-map row links to Contract support for that purpose | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (open question 1) |
+| *Proposed.* The question or the contract would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 4) |
 | The question has turned into a dispute | `bss.declined.obligation-question-turned-dispute` (replaces `bss.undecided.obligation-question-turned-dispute`) | No further advice is given here (guarantee 7) | Takes the matter to the Management Team's Disputes & claims |
 
 ## Rules enforced
@@ -106,5 +105,5 @@ No edge is reported to `bss:capability/contract-ending-and-transfer-support`: th
 3. Personal data in a signed contract and what may go to the outside service (entry, open question 4).
 4. What happens when the service cannot deliver or the result is not accepted, and whether any time limit applies.
 5. What the Contract counsel's approval covers; guarantee 2 says only that it comes first.
-6. *Closed by Legal 7:* the matter passes whole to Disputes & claims (guarantee 7). No context-map row yet carries the hand-over from Contract support to Disputes & claims for this case (survey knock-on notes).
+6. *Closed by Legal 7:* the matter passes whole to Disputes & claims (guarantee 7). The context-map row "An obligation question that became a dispute, passed whole to Disputes & claims" carries the hand-over.
 7. Whether the advice is kept, where and for how long.

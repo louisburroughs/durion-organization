@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/access-revocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/access-revocation
@@ -24,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-074)
 ---
 
 # Access revocation: capability contract
@@ -39,7 +41,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 | The leaver or move signal | That a person leaves, moves from one team to another, or was to be hired and will not be (Data Management & Security 8) | Joiner and leaver setup, Workplace technology & support (Management Team), the one sender; Human Resources publishes to it and has no direct row to Identity & access management (Conflict 1). Carried by the context-map row "Identity & access management" (Business Support map, Management Team section) | yes | for a leaver, a move or a hire that does not go ahead |
 | A review finding or a system retirement | That access is to be removed because a review found it, or because the system is being retired | Access review (same subdomain), or the system's retirement | yes where it names a person's access | when revocation runs on one |
 | That the team's handover is done | That the team has handed over the person's work, naming sole-held access and shared secrets (Data Management & Security 8, 9) | The person's team (Member departure handover) | yes | for a leaver or a move, unless the departure is already effective (conflict 2) |
-| The employee's role in the new team | Which role the employee holds in the new team, as the fact the policy's rules are applied to. Open: whether the rules go by published role, by the responsibilities the team allocates, or both | Open; the published role is recorded in Human Resources (Management Team) | yes | always |
+| *Proposed.* The employee's role in the new team | Which role the employee holds in the new team, as the fact the policy's rules are applied to. Open: whether the rules go by published role, by the responsibilities the team allocates, or both | Open; the published role is recorded in Human Resources (Management Team) | yes | always |
 | The access policy | The rules for which access a role carries | Security policy & risk | no | always |
 | The access the employee holds | Which access to Durion systems and data the employee's identity holds | Identity & access management | yes | always |
 
@@ -64,10 +66,10 @@ Identity & access management "grants, reviews and revokes access under the acces
 
 1. Access the employee holds that the access policy does not set for their role in the new team is removed ("An employee who has moved keeps no access the access policy does not set for the new team").
 2. Access the access policy sets for the employee's role in the new team is not removed ("Access the access policy sets for the new team is not removed").
-3. The removal follows the rule of the access policy and waits for no role's approval ("Removal by rule waits for no approval"; graph mode, candidate).
+3. *Proposed.* The removal follows the rule of the access policy and waits for no role's approval ("Removal by rule waits for no approval"; graph mode, candidate).
 4. Emergency (break-glass) access is never changed here; the matter is pointed to Workplace technology & support ("Emergency access is not removed through access revocation").
 5. No account is closed here; access is removed from what the accounts may reach ("The employee's accounts are not closed by access revocation").
-6. What was removed and what was left in place can be read afterwards in Identity & access management (Outputs; *Proposed* shape, no scenario covers it).
+6. *Proposed.* What was removed and what was left in place can be read afterwards in Identity & access management (Outputs; *Proposed* shape, no scenario covers it).
 7. For a leaver, a move or a hire that does not go ahead, revocation runs on Joiner and leaver setup's signal; for a review finding or a system retirement it runs directly ("Joiner and leaver setup triggers revocation ..."; "Review findings and system retirement use revocation directly"; Data Management & Security 8).
 8. For a move, or a leaver whose departure is not yet effective, no access is removed before the team's handover is done ("The team's handover comes before revocation"). Once the departure is effective, access is revoked whether or not the handover is done, which then continues from preserved records and break-glass custody ("A departure that is already effective is not held back by an unfinished handover"; conflict 2).
 9. Shared secrets the team named in its handover are changed at revocation ("Shared secrets are changed at revocation"; Data Management & Security 9).
@@ -81,9 +83,9 @@ Identity & access management "grants, reviews and revokes access under the acces
 | --- | --- | --- | --- |
 | Joiner and leaver setup has not signalled the leaver, move or hire that does not go ahead | `bss.not-ready.team-move-not-confirmed` | Nothing is removed | Asks again once the signal has come |
 | Revocation is asked for a move, or a leaver whose departure is not yet effective, before the team's handover is done | `bss.not-ready.handover-not-done` (*new*) | Nothing is removed (guarantee 8) | Waits for the team's handover |
-| No access policy sets the access for the role in the new team | `bss.undecided.access-policy-not-defined` (existing) | Nothing is removed by rule | Stops and raises the open question with Security policy & risk (entry, open question 3) |
-| The move is a member exchange and it is not known whether access is to be removed | `bss.undecided.access-on-member-exchange` | Open | Stops and raises the open question (entry, open question 6) |
-| Identity & access management holds no access for the person named | `bss.not-found.no-access-held-for-person` | Nothing is removed | Checks the person named; if nothing is held, nothing is to be done |
+| *Proposed.* No access policy sets the access for the role in the new team | `bss.undecided.access-policy-not-defined` (existing) | Nothing is removed by rule | Stops and raises the open question with Security policy & risk (entry, open question 3) |
+| *Proposed.* The move is a member exchange and it is not known whether access is to be removed | `bss.undecided.access-on-member-exchange` | Open | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Identity & access management holds no access for the person named | `bss.not-found.no-access-held-for-person` | Nothing is removed | Checks the person named; if nothing is held, nothing is to be done |
 | Removal of emergency (break-glass) access is asked for | `bss.declined.emergency-access-not-held-here` (existing) | Nothing is changed (guarantee 4) | Takes it to Workplace technology & support (Management Team) |
 
 ## Rules enforced
@@ -97,7 +99,7 @@ Edges to capabilities of this journey only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Access revocation | parallel_with | Access provisioning (`bss:capability/access-provisioning`) | Both are used at stage 5, "Change of access for the new team"; no source orders them (open question 3) |
+| Access revocation | parallel_with | Access provisioning (`bss:capability/access-provisioning`) | Both are used at stage 5, "Change of access for the new team". On a transfer the new team's access is granted first and the former team's is revoked when the overlap ends (Product Team steward survey, Product Evolution 15). Open: whether the graph edge becomes `precedes` (provisioning before revocation) |
 | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | triggers | Access revocation | Precondition 1: joiner and leaver setup triggers revocation for a leaver, a move and a hire that does not go ahead (Data Management & Security 8); replaces the earlier `parallel_with` |
 | Employee record keeping (`mgmt:capability/employee-record-keeping`) | precedes | Access revocation | Order of the journey only: the record is updated at stage 4, access is changed at stage 5 |
 | Payroll processing (`mgmt:capability/payroll-processing`) | precedes | Access revocation | Order of the journey only, as above |

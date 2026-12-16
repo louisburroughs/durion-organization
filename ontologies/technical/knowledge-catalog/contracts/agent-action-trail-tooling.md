@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/agent-action-trail-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/agent-action-trail-tooling
@@ -35,10 +36,10 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The call for a trail | That AI agent requirements or a Product Team's need call for a trail of an agent's actions; in this journey, a team deploying an agent that needs to act on Durion systems or data | Open: no context-map row carries a Product Team's need into Automation & agent tooling (entry, open question 1) | no | always |
-| The retention and legal-hold rules for agent logs | What the trail must allow for: that the schedule and legal holds reach AI agent logs, and any period set | Records management & retention (Business Support Team; graph relation). Open: no context-map row, no period published (entry, open question 2) | no | always |
-| A ready sandbox | That a tools-development sandbox is set up for building, testing and demonstrating | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build, test and demonstrate |
-| Test data | Data used to test the tooling | Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026, draft; AI & Agent Engineering 12) | no | to test |
+| *Proposed.* The call for a trail | That AI agent requirements or a Product Team's need call for a trail of an agent's actions; in this journey, a team deploying an agent that needs to act on Durion systems or data | Open: no context-map row carries a Product Team's need into Automation & agent tooling (entry, open question 1) | no | always |
+| *Proposed.* The retention and legal-hold rules for agent logs | What the trail must allow for: that the schedule and legal holds reach AI agent logs, and any period set | Records management & retention (Business Support Team; graph relation). Open: no context-map row, no period published (entry, open question 2) | no | always |
+| A ready sandbox | That a tools-development sandbox is set up for building, testing and demonstrating | Tools-development sandboxes (Sandbox provisioning), on the row "a ready sandbox" (Technical context map, section 1) | no | to build, test and demonstrate |
+| Test data | Data used to test the tooling | Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register, 10 December 2026; AI & Agent Engineering 12) | no | to test |
 | The approval or the decline | The Agent tooling engineer's decision on the built tooling's completeness | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the tooling |
 
 ## Outputs
@@ -46,9 +47,9 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Built trail tooling, awaiting approval | The tooling as built with AI and tested in a sandbox; available to no team | Agent tooling engineer | no |
-| The approved trail tooling | Tooling, with its reader, that a Product Team puts in its product so that each action of its agent is recorded with the tool used and the ontology rule acted on | Automation & agent tooling. Open: to the Product Team (SRE), no context-map row (entry, open question 1) | no |
-| The released trail tooling and its reader, for fitting | The trail and its reader, demonstrated in a sandbox and released, to be fitted into the monitoring tooling | Reliability & observability practices (decisions-steward-survey, AI & Agent Engineering 6). Open: no context-map row yet (entry, open question 3) | no |
-| The register entry of a released version | The version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
+| *Proposed.* The approved trail tooling | Tooling, with its reader, that a Product Team puts in its product so that each action of its agent is recorded with the tool used and the ontology rule acted on | Automation & agent tooling. Open: to the Product Team (SRE), no context-map row (entry, open question 1) | no |
+| The released trail tooling and its reader, for fitting | The trail and its reader, demonstrated in a sandbox and released, to be fitted into the monitoring tooling | Reliability & observability practices (decisions-steward-survey, AI & Agent Engineering 6), on the row "released trail tooling and its reader" (Technical context map, section 1) | no |
+| The register entry of a released version | The version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1), on the row "released versions for the one register" (Technical context map, section 1) | no |
 | That no tooling stands | That the build was declined, is not approved, or its approval was withdrawn after a failed validation or packaging | Whoever asked | no |
 
 ## Preconditions
@@ -77,18 +78,18 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Tooling is to be built and nothing calls for a trail | `tech.not-ready.no-trail-call-stated` | Nothing is built | States the requirement or the team's need |
-| Tooling is to be built and the retention and legal-hold rules for agent logs have not reached this subdomain | `tech.undecided.agent-log-retention-rules-not-received` | Nothing is built on an assumed period or an assumed route (guarantee 4) | Stops and raises the open question with Records management & retention (entry, open question 2) |
+| *Proposed.* Tooling is to be built and the retention and legal-hold rules for agent logs have not reached this subdomain | `tech.undecided.agent-log-retention-rules-not-received` | Nothing is built on an assumed period or an assumed route (guarantee 4) | Stops and raises the open question with Records management & retention (entry, open question 2) |
 | Tooling is asked for fitting into the monitoring tooling before it has been demonstrated in a sandbox and released | `tech.not-ready.trail-tooling-not-demonstrated-and-released` | Nothing is offered for fitting (guarantee 7) | Demonstrates and releases the tooling first |
 | A validation or packaging of approved tooling fails | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn and the tooling is not available as released (guarantee 9) | Corrects the tooling and puts it for approval again |
-| Tooling is to be approved and it is needed what a complete trail must contain beyond the action, the tool and the ontology rule | `tech.undecided.trail-completeness-not-defined` | The tooling is not declared complete on an assumption (guarantee 1) | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Tooling is to be approved and it is needed what a complete trail must contain beyond the action, the tool and the ontology rule | `tech.undecided.trail-completeness-not-defined` | The tooling is not declared complete on an assumption (guarantee 1) | Stops and raises the open question (entry, open question 5) |
 | Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
 | Data other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts is to be used to test the tooling (P-78) | `tech.declined.data-not-allowed-in-sandbox` (proposed, third open register) | The data does not go into the sandbox and nothing is tested with it | Uses synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person or Durion's own non-personal artifacts |
 | Tooling is asked for, or is to be relied on, and the Agent tooling engineer has not approved it | `tech.not-ready.agent-action-trail-tooling-not-approved` | It is available to no team (guarantee 1) | Puts the built tooling to the Agent tooling engineer |
 | The Agent tooling engineer declines the built tooling | `tech.declined.agent-action-trail-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
-| Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-action-trail-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
+| *Proposed.* Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-action-trail-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
 | The capability is asked to keep or dispose of a product's trail, set a retention period, grant or revoke an identity or access, halt an agent, judge an action, require a team to adopt the tooling, fit the trail into the monitoring tooling, or decide what agent activity reaches Security monitoring | `tech.declined.outside-agent-action-trail-tooling` | None of it is done here (guarantees 2, 4, 5, 6, 7 and 8) | The Product Team keeps and reviews its trail; Records management & retention sets periods; Identity & access management handles identity and access; Reliability & observability practices fits the trail; Business Support decides what reaches Security monitoring |
-| Approved tooling is to go to a Product Team, or a team's need is to come in, and no context-map row carries it | `tech.undecided.agent-action-trail-tooling-route-to-teams` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 1) |
-| The tooling is asked for an agent or service in corporate systems, not a product's agent | `tech.undecided.agent-tooling-for-corporate-systems` | Nothing is offered for it on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Approved tooling is to go to a Product Team, or a team's need is to come in, and no context-map row carries it | `tech.undecided.agent-action-trail-tooling-route-to-teams` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The tooling is asked for an agent or service in corporate systems, not a product's agent | `tech.undecided.agent-tooling-for-corporate-systems` | Nothing is offered for it on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -96,7 +97,7 @@ Promises a Product Team that the trail tooling it is offered records what its ag
 - [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md) and Technical domain map, "Demonstrate, don't police": guarantee 6.
 - [`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), points 1 and 2: precondition 2 and guarantee 4.
 - [`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md), statement 1, and Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?": guarantee 5.
-- Guarantees 1 and 3 rest on the graph's candidate description, mode and reason; no rule in a catalog states them.
+- Guarantees 1 and 3 rest on the accepted specification, first, second and third scenarios.
 
 ## Related capabilities
 
@@ -122,7 +123,7 @@ Not reported: edges with Identity lifecycle management, Access provisioning, Per
 
 1. How the tooling reaches a Product Team, and a team's need reaches this subdomain (entry, open question 1); the first input and the second output are open.
 2. How the retention and legal-hold rules for agent logs reach this subdomain, and what period applies (entry, open question 2); the second input is open.
-3. Decided: the trail and its reader are built here and fitted by Reliability & observability practices after sandbox demonstration and release; agent activity reaches Security monitoring as Business Support decides (decisions-steward-survey, AI & Agent Engineering 6). Open: the context-map rows (entry, open question 3).
+3. Decided: the trail and its reader are built here and fitted by Reliability & observability practices after sandbox demonstration and release; agent activity reaches Security monitoring as Business Support decides (decisions-steward-survey, AI & Agent Engineering 6). Open: the context-map row to Business Support's Security monitoring (entry, open question 3).
 4. Whether the tooling serves agents and services in corporate systems (entry, open question 4).
-5. What a complete trail contains beyond action, tool and rule (entry, open question 6).
-6. Decided (P-78, third open register, tech3-061; draft): test data is synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts only; no customer or personal data.
+5. What a complete trail contains beyond action, tool and rule (entry, open question 5).
+6. Decided (P-78, third open register, tech3-061): test data is synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts only; no customer or personal data.

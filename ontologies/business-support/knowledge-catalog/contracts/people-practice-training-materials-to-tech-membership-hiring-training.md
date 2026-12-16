@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/people-practice-training-materials-to-tech-membership-hiring-training
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -42,7 +43,7 @@ One `events` entry per contract for each event, as bss4-044 A.
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for training | That the team wants training; no candidate data | no | For training; the materials need no request. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A; a Proposal id until `tech-team-management` emits it). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
+| Request for training | That the team wants training; no candidate data | no | For training; the materials need no request. The Technical Team's own event, from its own selection capability (bss3-028): `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A; emitted in member-selection.yaml). Sent by `tech:role/membership-coordinator` after the team's consensus to ask (The Board, R-04, 11 December 2026) |
 
 ## Permitted interactions
 
@@ -69,7 +70,7 @@ This is a **service the team requests**, with materials published for any team. 
 
 ## Links
 
-- Capability contract: [`hiring-and-interviewing-training.md`](hiring-and-interviewing-training.md). Technical side: the Technical Team's selection capability, written by `tech-team-management` (tech4-023).
+- Capability contract: [`hiring-and-interviewing-training.md`](hiring-and-interviewing-training.md). Technical side: `ontologies/technical/tools/operations/member-selection.yaml`, written by `tech-team-management` (tech5-044 A).
 - The Product Team's version: [`people-practice-training-materials-to-membership-hiring-training.md`](people-practice-training-materials-to-membership-hiring-training.md).
 
 ## Open questions

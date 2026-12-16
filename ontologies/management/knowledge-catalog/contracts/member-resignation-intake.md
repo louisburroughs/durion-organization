@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/member-resignation-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/member-resignation-intake
@@ -29,16 +30,16 @@ Promises a Management Team member who resigns, and Employment & separation, that
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The member's resignation | That a Management Team member has told the team the member is resigning. Open: which further facts (an intended last day, reasons) are taken in (entry, open question 1) | The resigning member, to the Management Team membership steward (candidate; who takes it is a parked role question) | yes; held in Membership & hiring | always |
+| The member's resignation | That a Management Team member has told the team the member is resigning. *Proposed:* Open: which further facts (an intended last day, reasons) are taken in (entry, open question 1) | The resigning member, to the Management Team membership steward (candidate; who takes it is a parked role question) | yes; held in Membership & hiring | always |
 | That the member retires | A retirement, received as a resignation is (steward survey decision, Human Resources 2) | The retiring member, to the Management Team membership steward (candidate) | yes; held in Membership & hiring | when the member retires |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A Management Team member's resignation (context-map row) | That the member has resigned, passed on for the employment side. Open: which further facts | Employment & separation (Offboarding); Employment and separation officer | yes; held in Employment & separation once passed on |
+| A Management Team member's resignation (context-map row) | That the member has resigned, passed on for the employment side. *Proposed:* Open: which further facts | Employment & separation (Offboarding); Employment and separation officer | yes; held in Employment & separation once passed on |
 | That the member's responsibilities need reallocating | That the member is leaving the team; nothing more of the resignation | Responsibilities & TMLUs (Member departure handover); Management Team responsibilities steward | yes; held in Responsibilities & TMLUs |
-| What the rest of the team is told | Open (entry, open question 8) | Open | Open |
+| *Proposed.* What the rest of the team is told | Open (entry, open question 8) | Open | Open |
 
 ## Preconditions
 
@@ -47,14 +48,14 @@ Promises a Management Team member who resigns, and Employment & separation, that
 
 ## Guarantees
 
-1. A resignation received in the team is passed to Employment & separation for the employment side ("A member's resignation is received in the team and passed on for the employment side"). Any time limit is Open.
+1. A resignation received in the team is passed to Employment & separation for the employment side ("A member's resignation is received in the team and passed on for the employment side"). *Proposed:* Any time limit is Open.
 2. The team's side stays with the team: the responsibilities steward is told that the member's responsibilities need reallocating, and nothing more about the resignation is passed to Responsibilities & TMLUs ("The resigning member's responsibilities are taken up in the team").
 3. The intake ends, settles and changes nothing of the member's employment; the member is still an employee until Employment & separation has handled the employment side ("Receiving a resignation ends nothing of the employment").
 4. Nothing is passed on as a resignation unless the member has resigned; a team's removal of a member is not a resignation ("A team's removal of a member is not a resignation").
 5. The intake is not an approval: no source gives the team or Employment & separation a decision on whether a member may resign (invariant wording, "the member's own act"; no scenario).
-6. The resignation is received by a person; no AI agent receives, records or passes it on (entry, "How it is done"; no scenario; rests on the candidate mode).
+6. *Proposed.* The resignation is received by a person; no AI agent receives, records or passes it on (entry, "How it is done"; no scenario; rests on the candidate mode).
 7. A retirement is received and passed on as a resignation is ("A retirement follows the resignation route"; steward survey decision, Human Resources 2).
-8. A C-suite member's resignation is received in the team and passed to Employment & separation like any other; for the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles. This capability does not take it to the board ("A C-suite member's resignation starts in the team"; same decision, as amended in review). How it reaches Governance is Open. A founder is not hired: the board then chooses and appoints the successor (Governance), the Management Team's hiring journey assisting by stating the need, describing the role, and screening and proposing candidates with its view by consensus (Board answer 1, open register mgmt2-011; second open register, Confirmation 1, 10 December 2026); none of that is this capability's.
+8. A C-suite member's resignation is received in the team and passed to Employment & separation like any other; for the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles. This capability does not take it to the board ("A C-suite member's resignation starts in the team"; same decision, as amended in review). *Proposed:* How it reaches Governance is Open. A founder is not hired: the board then chooses and appoints the successor (Governance), the Management Team's hiring journey assisting by stating the need, describing the role, and screening and proposing candidates with its view by consensus (Board answer 1, open register mgmt2-011; second open register, Confirmation 1, 10 December 2026); none of that is this capability's.
 
 ## Error behaviour
 
@@ -63,12 +64,12 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A resignation is to be passed on and none has been received from the member | `mgmt.not-ready.resignation-not-received` | Nothing is passed on (guarantee 4) | Nothing, until the member resigns. For a removal from the team: takes the case to the termination decision, if a termination is sought |
-| A resignation is asked about and none is recorded for the member | `mgmt.not-found.resignation-not-recorded` | Nothing is returned | Nothing; no resignation has been received |
+| *Proposed.* A resignation is asked about and none is recorded for the member | `mgmt.not-found.resignation-not-recorded` | Nothing is returned | Nothing; no resignation has been received |
 | The person named is not a member of the Management Team | `mgmt.not-permitted.resignation-of-another-teams-member` | Nothing is received here | The person's own team receives the resignation, in its Membership & hiring |
 | The intake is asked to end, settle or change the member's employment | `mgmt.not-permitted.employment-side-outside-membership-hiring` | Nothing of the employment changes (guarantee 3) | Employment & separation handles it |
-| The member withdraws a resignation | `mgmt.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (entry, open question 3) | Tells Employment & separation if it has been passed on, and raises the open question |
-| What a resignation passed on holds, or within what time it is passed on, has to be known | `mgmt.undecided.resignation-content-and-timing` | Only the fact that the member has resigned is passed on | Stops and raises the open question (entry, open questions 1 and 4) |
-| The resigning member holds the role that takes resignations | `mgmt.undecided.resignation-recipient-not-named` | Nothing is assumed about who receives it | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The member withdraws a resignation | `mgmt.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (entry, open question 3) | Tells Employment & separation if it has been passed on, and raises the open question |
+| *Proposed.* What a resignation passed on holds, or within what time it is passed on, has to be known | `mgmt.undecided.resignation-content-and-timing` | Only the fact that the member has resigned is passed on | Stops and raises the open question (entry, open questions 1 and 4) |
+| *Proposed.* The resigning member holds the role that takes resignations | `mgmt.undecided.resignation-recipient-not-named` | Nothing is assumed about who receives it | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 

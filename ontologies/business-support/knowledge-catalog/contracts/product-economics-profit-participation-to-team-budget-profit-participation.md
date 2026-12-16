@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-participation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/profit-participation-calculator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -36,7 +37,8 @@ Draft. What the Management Team's Team budget & profit-share allocation may expe
 
 ## Context-map link realized
 
-No row is drawn yet. The row this contract needs, in both teams' maps, is listed for the cartographer in `ontologies/management/domain-models/reviews/open-register-4/apply-4/bss-financial-advisory.md` ("Context-map links implied"): Business Support's Product economics & profit participation to the Management Team's Team budget & profit-share allocation, out to the Management Team. Until it is drawn, this contract realizes no row (open question 1).
+- Business Support context map: `| Product economics & profit participation | The Management Team's own share of company-wide distributable profit, to Team budget & profit-share allocation, issued once confirmed against the books (fourth open register, bss4-047) | Out to the team |` (`ontologies/business-support/domain-models/context-map.md`).
+- Management context map: `| Business Support Team | Team budget & profit-share allocation | The Management Team's own share of company-wide distributable profit, from Product economics & profit participation, issued once confirmed against the books (fourth open register, bss4-047) | Into the Management Team |` (`ontologies/management/domain-models/context-map.md`).
 
 At domain level the pattern is **Open host service**, as for the other teams: the team receives an agreed message and decides what to do with its share.
 
@@ -50,7 +52,7 @@ Not this link: the rows with Accounting & financial reporting (the rules in, the
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The Management Team's share | A percentage of company-wide distributable profit for the financial year: all products' distributable profit minus corporate costs not allocated to a product, measured once, before any team's participation is deducted (fourth open register, P-12). Each product's distributable profit is the product P&L's operating profit less a reserve share, with losses carried forward (C-04; reserve as P-37) | no: per team. Open whether it can ever name a member (capability contract, open question 6) | Once a year, after the year-end close and the outside audit (P-12); once calculated, approved by a holder of the Profit participation calculator role other than the one who calculated it (R-01) and confirmed against the books by Accounting & financial reporting (Financial Advisory 9; bss4-047). Not before the board sets the percentage: none is proposed until the first audited yearly accounts (P-12) |
+| The Management Team's share | A percentage of company-wide distributable profit for the financial year: all products' distributable profit minus corporate costs not allocated to a product, measured once, before any team's participation is deducted (fourth open register, P-12). Each product's distributable profit is the product P&L's operating profit less a reserve share, with losses carried forward (C-04; reserve as P-37) | no: per team. *Proposed:* Open whether it can ever name a member (capability contract, open question 6) | Once a year, after the year-end close and the outside audit (P-12); once calculated, approved by a holder of the Profit participation calculator role other than the one who calculated it (R-01) and confirmed against the books by Accounting & financial reporting (Financial Advisory 9; bss4-047). Not before the board sets the percentage: none is proposed until the first audited yearly accounts (P-12) |
 | That no figure can be issued, and why | That no rule is in force, that the percentage or the profit definition is not yet in the rules, or that a case is returned as undecided | no | When it arises |
 
 ## Required
@@ -84,10 +86,10 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 | --- | --- | --- |
 | No profit participation rule is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | The team waits; nothing is issued |
 | The percentage is not set, or the rules do not yet carry the profit definition (P-42, P-12, C-04) | `mgmt.not-ready.management-profit-share-not-calculated` (Management side, bss4-047) | Nothing is allocated; the team waits |
-| A rule turns on a definition that is not set (the reserve's percentage until the first operating budget, P-37) | `mgmt.undecided.profit-definitions-not-set` | Nothing is calculated on that rule |
+| *Proposed.* A rule turns on a definition that is not set (the reserve's percentage until the first operating budget, P-37) | `mgmt.undecided.profit-definitions-not-set` | Nothing is calculated on that rule |
 | The calculated allocation has not been confirmed by Accounting & financial reporting | `bss.not-ready.allocation-not-confirmed-by-accounting` | Nothing is issued; the team waits for the confirmation |
 | The person asked to approve the issue is the one who calculated the figure | `bss.not-permitted.issue-approved-by-calculator` | Another holder of the role approves |
-| A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with Accounting & financial reporting |
+| *Proposed.* A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with Accounting & financial reporting |
 
 ## Links
 
@@ -99,10 +101,10 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 
 For the steward:
 
-1. The context-map row is not drawn in either map (see "Context-map link realized").
-2. The Management side's consuming operation (`mgmt:tools/operations/profit-share-allocation`) is `mgmt-team-management`'s to add (a `consumes` entry naming this contract).
+1. *Settled:* the row is drawn in both maps (see "Context-map link realized").
+2. *Settled:* `mgmt:operation/profit-share-allocation/record-allocation-decision` consumes it (Management tool design, `profit-share-allocation.yaml`).
 
 Parked:
 
-3. *Decided 11 December 2026 (fifth open register, bss5-051):* the company-wide base is worked out in Product economics & profit participation; Accounting & financial reporting supplies the closed books' total costs and the costs allocated to products on the existing row, widened to "team and corporate books & actuals" (the widening is the cartographer's).
+3. *Decided 11 December 2026 (fifth open register, bss5-051):* the company-wide base is worked out in Product economics & profit participation; Accounting & financial reporting supplies the closed books' total costs and the costs allocated to products on the existing row, widened to "team and corporate books & actuals".
 4. Whether the figure can name a member; the profit participation statement is not defined (capability contract, open questions 5 and 6).

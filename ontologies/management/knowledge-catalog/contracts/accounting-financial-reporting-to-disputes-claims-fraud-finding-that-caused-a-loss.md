@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/accounting-financial-reporting-to-disputes-claims-fraud-finding-that-caused-a-loss
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -42,15 +43,15 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Accounting & financial reporting subdomain, Finance & Investor Relations domain, Management Team: it owns the meaning of the finding and the loss it reports. Disputes & claims (Risk & Compliance domain) receives it and owns every decision on whether a claim exists and how it is pursued. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/lawsuit-and-claim-intake` (operation `propose-claim-record`, input "A fraud finding that caused a loss"); `mgmt:capability/supplier-claim-pursuit` names the same input for a claim from a fraud loss. Both as their tool designs name them; for `mgmt-risk-compliance` to confirm the consumer.
+Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/lawsuit-and-claim-intake` (operation `propose-claim-record`, input "A fraud finding that caused a loss"); `mgmt:capability/supplier-claim-pursuit` names the same input for a claim from a fraud loss; Claim pursuit reads it from the claim record (confirmed by `mgmt-risk-compliance`, round 6).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| A report of a failure by a supplier or another party | The established finding that a supplier or another party failed, and the loss it caused, in Finance's terms; only what Disputes & claims must act on | yes: the other party may be a person, and a finding may name one | When the findings are established (capability contract, precondition 3) |
+| A report of a failure by a supplier or another party | The established finding that a supplier or another party failed, and the loss it caused, in Finance's terms; only what Disputes & claims must act on | *Proposed:* yes: the other party may be a person, and a finding may name one | When the findings are established (capability contract, precondition 3) |
 
-Event: `mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim` (draft name, proposed in the fourth open register apply), emitted by `mgmt:operation/financial-fraud-investigation/hand-over-findings`.
+*Proposed:* Event: `mgmt:event/financial-fraud-investigation/fraud-loss-reported-for-claim` (draft name, proposed in the fourth open register apply), emitted by `mgmt:operation/financial-fraud-investigation/hand-over-findings`.
 
 ## Required
 
@@ -84,7 +85,7 @@ Kind of interface: an agreed message between two domains of one team.
 
 ## Links
 
-- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Disputes & claims: `lawsuit-and-claim-intake` and `supplier-claim-pursuit` (for `mgmt-risk-compliance` to confirm the consumer).
+- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Disputes & claims: `lawsuit-and-claim-intake` (the consumer, confirmed by `mgmt-risk-compliance`, round 6) and `supplier-claim-pursuit`, which reads it from the claim record.
 - Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
 - Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: steward survey, Risk & Compliance 15 and Finance & Investor Relations 9; third open register, mgmt3-044.

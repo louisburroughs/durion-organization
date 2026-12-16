@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/offer-of-employment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/offer-of-employment
@@ -23,7 +24,7 @@ sources:
 
 # Offer of employment: capability contract
 
-Promises the person a team has selected one offer from the corporation as employer, carrying the published role, its base pay and the published conditions of employment, and promises intake the fact that the offer is accepted. The capability is a proposal (`basis: proposal`), a candidate in the graph and not agreed; that the Management Team makes the offer is a recorded decision. It never weighs or reopens the team's choice.
+Promises the person a team has selected one offer from the corporation as employer, carrying the published role, its base pay and the published conditions of employment, and promises intake the fact that the offer is accepted. The capability is accepted (approval round 3); that the Management Team makes the offer is a recorded decision. It never weighs or reopens the team's choice.
 
 ## Inputs
 
@@ -31,8 +32,8 @@ Promises the person a team has selected one offer from the corporation as employ
 | --- | --- | --- | --- | --- |
 | The selected hire | The selected person's identity, and that a team has handed the person over | New-hire intake (Talent acquisition); held in Talent acquisition | yes | always |
 | The published role and its base pay rate | Published role; published pay rate | Role and pay frameworks (Talent acquisition) | no | always |
-| The published conditions of employment | Each condition the hire will be tested against | Conditions of employment publication (Talent acquisition) | no | always. Open: whether an offer can be made while none is published |
-| Approval to make the offer for the corporation | Open: which role may bind the corporation with an offer; the signing-authority list sits with Governance | Open | no | always |
+| The published conditions of employment | Each condition the hire will be tested against | Conditions of employment publication (Talent acquisition) | no | always. *Proposed:* Open: whether an offer can be made while none is published |
+| *Proposed.* Approval to make the offer for the corporation | Open: which role may bind the corporation with an offer; the signing-authority list sits with Governance | Open | no | always |
 | The person's answer | That the person accepts or declines | The selected person (external party "Recruiters & candidates", through an anti-corruption layer) | yes | always |
 
 ## Outputs
@@ -41,7 +42,7 @@ Promises the person a team has selected one offer from the corporation as employ
 | --- | --- | --- | --- |
 | The offer of employment | Offer of employment (Management glossary): the published role, its base pay and the published conditions | The selected person | yes |
 | That the offer is accepted | A fact about the hire; the offer and the answer stay in Talent acquisition | New-hire intake (Talent acquisition); from there employment eligibility verification (Employment & separation, candidate placement) | yes |
-| That the offer is declined | A fact about the hire | New-hire intake (Talent acquisition). Open: what the team is told | yes |
+| That the offer is declined | A fact about the hire | New-hire intake (Talent acquisition), which tells the handing-over team only that the person withdrew (Board answer C-06; new-hire intake contract, guarantee 12) | yes |
 
 ## Preconditions
 
@@ -67,11 +68,11 @@ All codes are in [`errors.md`](errors.md); those first proposed for this contrac
 | --- | --- | --- | --- |
 | No team has handed over a selection for the person | `mgmt.not-ready.no-team-selection` | No offer is made (guarantee 4) | Waits for a team's hand-over at intake |
 | The role the person was selected for is not published | `mgmt.not-found.role-not-published` | No offer is made: there is no rate to carry | See the role and pay frameworks contract |
-| No condition of employment is published | `mgmt.undecided.conditions-not-defined` | Open: whether an offer can be made | Stops and raises the open question |
-| Nobody is named to make the offer for the corporation | `mgmt.undecided.offer-authority-not-named` | No offer is made | Stops and raises the open question with Governance |
-| The selected person declines the offer | `mgmt.withdrawn.selected-person-withdrew` | No check is started on the offer and no agreement is prepared. Open: what happens to the vacancy and the selection | Open (intake entry, Exceptions) |
-| The selected person asks for terms other than the published ones | `mgmt.undecided.offer-terms-outside-published` | The offer still carries the published role, rate and conditions (guarantee 2). Open: what happens to the hire | Stops and raises the open question |
-| The selected person does not answer, or the team withdraws its selection after the offer is made | `mgmt.undecided.offer-unanswered-or-selection-withdrawn` | Open | Stops and raises the open question |
+| *Proposed.* No condition of employment is published | `mgmt.undecided.conditions-not-defined` | Open: whether an offer can be made | Stops and raises the open question |
+| *Proposed.* Nobody is named to make the offer for the corporation | `mgmt.undecided.offer-authority-not-named` | No offer is made | Stops and raises the open question with Governance |
+| The selected person declines the offer | `mgmt.withdrawn.selected-person-withdrew` | No check is started on the offer and no agreement is prepared; intake tells the handing-over team only that the person withdrew (new-hire intake contract, guarantee 12) | The handing-over team decides in its own Membership & hiring whether to reopen selection or close the vacancy (Board answer C-06) |
+| *Proposed.* The selected person asks for terms other than the published ones | `mgmt.undecided.offer-terms-outside-published` | The offer still carries the published role, rate and conditions (guarantee 2). Open: what happens to the hire | Stops and raises the open question |
+| *Proposed.* The selected person does not answer, or the team withdraws its selection after the offer is made | `mgmt.undecided.offer-unanswered-or-selection-withdrawn` | Open | Stops and raises the open question |
 | A published condition is not met after the offer is accepted | `mgmt.declined.published-condition-not-met` (raised by intake) | The hire is declined on that condition; no employment agreement is prepared. Open: what the law requires before and after the decline (US federal evidence in `mgmt:rag/research-note-background-checks`, findings 4 and 5; the states are not listed) | See the intake contract |
 
 ## Rules enforced
@@ -106,4 +107,4 @@ New-hire intake `triggers` this capability (receipt of the selected hire starts 
 2. Whether an accepted conditional offer is, in law, an agreement that would have to be undone when a condition is not met (entry, open question 2). Depends on the US state or Canadian province; not in the RAG. A point for the steward.
 3. Which role may make an offer that binds the corporation is a role question (Management domain map, open question 7; Governance keeps the list of who may bind the corporation).
 4. What the offer states beyond the published role, base pay and conditions, and how long it stays open (entry, open question 5).
-5. What the team is told about the offer and its answer (entry, open question 6). No row of the cross-domain contract carries it.
+5. What the team is told about the offer and its acceptance (entry, open question 6); for a decline, only that the person withdrew (Board answer C-06). No row of the cross-domain contract carries it.

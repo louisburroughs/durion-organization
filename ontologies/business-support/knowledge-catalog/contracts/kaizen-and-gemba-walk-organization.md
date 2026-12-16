@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/kaizen-and-gemba-walk-organization
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/improvement-walk-host
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/kaizen-and-gemba-walk-organization
@@ -21,7 +22,7 @@ Promises every team that offers an improvement or asks for a walk a kaizen and g
 | Request for a walk | That a team asks for a walk to be held | Each team's Project management (steward survey, Coaching & Advice 9) | no | when the walk is not prompted by an offer |
 | An improvement offered to show | A process change a team offers through its Cross-team improvement sharing, with the team's statement that the change is in use, which is part of the offer and not a separate record (steward survey, Coaching & Advice 10) | Each team's Project management, through its Cross-team improvement sharing (`bss:capability/cross-team-improvement-sharing`, `mgmt:capability/cross-team-improvement-sharing`; Business Support Team: no context-map row, open question 1) | no. Customer, personal and confidential material is withheld or redacted under Business Support's security and privacy rule (steward survey, Coaching & Advice 11) | when a team offers one |
 | A checked anonymised pattern | A pattern that passed the stage 4 re-identification check, with the fact that it passed; shown at a walk as a theme from Business Support's coaching practice, not as a team's improvement, so precondition 2 is untouched (fifth open register, bss5-035) | Team & individual coaching (`bss:capability/anonymised-pattern-sharing`); same subdomain, so no context-map row | no | when the Improvement walk host offers a pattern as a theme for the walk |
-| A team's taking part | That a team will take part in the walk, and as a peer team; taking part is optional (steward survey, Coaching & Advice 9) | Each team's Project management (graph `relates_to` edges, "participation in the walks as a peer team") | no. Which members take part is the team's; whether it is recorded here is open (open question 6) | to plan the walk |
+| A team's taking part | That a team will take part in the walk, and as a peer team; taking part is optional (steward survey, Coaching & Advice 9) | Each team's Project management (graph `relates_to` edges, "participation in the walks as a peer team") | no. Which members take part is the team's; only the number of attendees is kept here, never their names (FINAL-SET.md, bss-116) | to plan the walk |
 
 ## Outputs
 
@@ -60,9 +61,9 @@ All codes below are new with this contract, except where marked (exists).
 | A walk is to be planned and no team has offered an improvement or asked for a walk | `bss.not-ready.no-walk-due-or-improvement-offered` | No walk is planned | A team offers an improvement or asks for a walk |
 | The host, or AI, is asked to approve, reject or rank a team's process change, or to decide what a team adopts | `bss.declined.walk-adoption-stays-with-each-team` | Nothing is decided for the team (guarantee 2) | The team decides by its own consensus |
 | Something said in a coaching engagement is proposed for showing at a walk | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | It is not shown (guarantee 5) | The team shows only what it chooses of its process improvements |
-| It must be known what form a walk takes for a remote workforce | `bss.undecided.walk-form-for-remote-teams` | No form is assumed | Stop and raise the open question (open question 4) |
+| *Proposed.* It must be known what form a walk takes for a remote workforce | `bss.undecided.walk-form-for-remote-teams` | No form is assumed | Stop and raise the open question (open question 4) |
 | An improvement to be shown, or the record of who took part, would show customer, personal or confidential material, or an individual member's work | `bss.not-permitted.walk-material-withheld` (replaces `bss.undecided.walk-shows-member-work`, FINAL-SET.md, bss-116) | Nothing naming a member is shown or recorded without that member's agreement; the material is withheld or redacted (guarantees 7 and 8) | The team withholds or redacts it |
-| A pattern without a passed check is to be put in the walk plan | `bss.not-permitted.pattern-not-checked-for-walk` (*Proposed* shape; fifth open register, bss5-035) | It is not put in the plan (precondition 3; guarantees 5 and 8 stand) | The host sends it to the stage 4 check, or leaves it out |
+| *Proposed.* A pattern without a passed check is to be put in the walk plan | `bss.not-permitted.pattern-not-checked-for-walk` (*Proposed* shape; fifth open register, bss5-035) | It is not put in the plan (precondition 3; guarantees 5 and 8 stand) | The host sends it to the stage 4 check, or leaves it out |
 
 A team that declines a walk is not an error (guarantee 6).
 
@@ -72,7 +73,7 @@ A team that declines a walk is not an error (guarantee 6).
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 2, in that each team adopts by its own consensus; applied in the team, not here.
 - Domain maps, Decisions from review, "Each team improves its own processes ... There is no central quality function": guarantee 2; error `bss.declined.walk-adoption-stays-with-each-team`. Not a catalog entry of its own (`bss:catalog/capability/team-process-improvement`, open question 6).
 - Context-map design principle "Enable, don't gate": guarantees 4 and 6. Not a catalog entry of its own.
-- Business Support's security and privacy rule on what may be shown or shared (steward survey, Coaching & Advice 11): guarantee 7. Not yet written; it sits with `bss-data-management-security`.
+- Business Support's security and privacy rule on what may be shown or shared (steward survey, Coaching & Advice 11): guarantee 7. Not yet written; it is sent to Team & individual coaching from Privacy & data protection (FINAL-SET.md, bss-062).
 
 ## Related capabilities
 

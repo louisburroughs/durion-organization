@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/trade-compliance-programme
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/trade-compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/trade-compliance-programme
@@ -31,10 +32,10 @@ Promises every Product Team a published programme and the guidance it needs to c
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The question of how a rule applies | Which sanctions or export rule is in question, and about what (a product kind, a destination, a kind of party) | Trade compliance officer | no | when the programme is set or changed |
-| Counsel's identification | Outside counsel's answer to whether and how a sanctions or export rule binds the corporation (Management glossary) | External party: external legal counsel (Management context map, Regulatory advice) | no | always, before a version is published |
-| The obligations register | Published obligations with their required controls (Management glossary) | Compliance (`mgmt:capability/obligations-register-publication`) | no | Open: how the programme relates to it (entry, open question 6) |
-| Trade-compliance advice | Advice on which constraints apply and why (Business Support glossary) | Regulatory & compliance advisory (Business Support Team). Open: no context-map row carries it to Compliance | no | when the Trade compliance officer asks for it |
+| *Proposed.* The question of how a rule applies | Which sanctions or export rule is in question, and about what (a product kind, a destination, a kind of party) | Trade compliance officer | no | when the programme is set or changed |
+| *Proposed.* Counsel's identification | Outside counsel's answer to whether and how a sanctions or export rule binds the corporation (Management glossary) | External party: external legal counsel (Management context map, Regulatory advice) | no | always, before a version is published |
+| The obligations register | Published obligations with their required controls (Management glossary) | Compliance (`mgmt:capability/obligations-register-publication`) | no | *Proposed:* Open: how the programme relates to it (entry, open question 6) |
+| Trade-compliance advice | Advice on which constraints apply and why (Business Support glossary) | Regulatory & compliance advisory (Business Support Team). *Proposed:* Open: no context-map row carries it to Compliance | no | when the Trade compliance officer asks for it |
 | The product's classification | How a Product Team has classified its own product, naming the product and the programme version it was made under (steward survey, Business Support, Legal 15) | Product engineering (Product Team) (`pt:capability/product-trade-classification`), handed back by a team member | no | when a team hands one over |
 | A reserved sanctions or export-control matter a team referred | A sanctions or export-control matter a team referred to Compliance as reserved, passed on inside Compliance from `mgmt:capability/obligations-register-publication`, which receives every reserved matter (fourth open register, bss4-049; same subdomain, no new row). It is taken in by its own recording step, not by the hand-over to counsel (fifth open register, mgmt5-016) | Compliance (`mgmt:capability/obligations-register-publication`) | no | when a team refers one |
 
@@ -43,21 +44,21 @@ Promises every Product Team a published programme and the guidance it needs to c
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The published programme | Which parties and transactions are screened, against which restrictions, as decided by the Trade compliance officer | Every Product Team (Product engineering); Compliance, for screening | no |
-| The classification guidance | What a team needs to classify its own product under the programme. Open: its content (entry, open question 3) | Every Product Team (Product engineering) | no |
-| The question as put to outside counsel | The question of how a rule applies | External party: external legal counsel | no |
+| The classification guidance | What a team needs to classify its own product under the programme. *Proposed:* Open: its content (entry, open question 3) | Every Product Team (Product engineering) | no |
+| *Proposed.* The question as put to outside counsel | The question of how a rule applies | External party: external legal counsel | no |
 | The classification held | Each product's classification, recorded as the team handed it over, with the product and the programme version | Compliance (`mgmt:capability/sanctions-and-export-screening`) | no |
 
 ## Preconditions
 
-1. Outside counsel can be asked for its identification: the provider link is the Management context map row "External legal counsel | Compliance | Regulatory advice" (graph provider, candidate). Open: how counsel is engaged for this work (entry, open question 4).
-2. Before a version is published: counsel's identification for what the version states is recorded, and the Trade compliance officer has decided the version (scenarios "How sanctions and export rules apply to the corporation comes from outside counsel" and "The Trade compliance officer decides every version of the programme").
+1. *Proposed.* Outside counsel can be asked for its identification: the provider link is the Management context map row "External legal counsel | Compliance | Regulatory advice" (graph provider, candidate). Open: how counsel is engaged for this work (entry, open question 4).
+2. Before a version is published: *Proposed:* counsel's identification for what the version states is recorded, and the Trade compliance officer has decided the version (scenarios "How sanctions and export rules apply to the corporation comes from outside counsel" and "The Trade compliance officer decides every version of the programme").
 3. Before a classification is held: the Product Team has classified its own product under a published version and handed it over (`pt:capability/product-trade-classification`; policy point 2; scenario "A team's classification is held in Compliance for screening").
 
 ## Guarantees
 
 1. Once a version is published, every Product Team can read the programme and its classification guidance, and the programme says which parties and transactions are screened and against which restrictions (scenario "Product Teams have what they need to classify their own product"; screening contract, precondition 2).
-2. The programme states how the rules apply only as outside counsel has identified it, and counsel's identification is recorded in Compliance (scenario "How sanctions and export rules apply to the corporation comes from outside counsel").
-3. No version is published that the Trade compliance officer has not decided; AI helps draft and analyse and decides nothing (scenario "The Trade compliance officer decides every version of the programme"; graph mode, candidate).
+2. *Proposed.* The programme states how the rules apply only as outside counsel has identified it, and counsel's identification is recorded in Compliance (scenario "How sanctions and export rules apply to the corporation comes from outside counsel").
+3. *Proposed.* No version is published that the Trade compliance officer has not decided; AI helps draft and analyse and decides nothing (scenario "The Trade compliance officer decides every version of the programme"; graph mode, candidate).
 4. Compliance classifies no product: a team that asks has the guidance and may ask Business Support for advice, and the classification stays its own (scenario "Compliance does not classify a team's product"; policy points 2 and 3).
 5. A classification a team member hands over is recorded in Compliance as given, without review, naming the product and the programme version it was made under, and is available to sanctions and export screening (scenarios "A team's classification is held in Compliance for screening" and "A classification is recorded as given"; `pt:journey/product-trade-classification`, outcome; steward survey, Business Support, Legal 15). A team member's question about classification enters advice at stage 1 of `bss:journey/trade-compliance-advice`, not here.
 6. Advice informs the programme and does not decide it (policy point 3; `bss:catalog/contract/trade-compliance-advice`, guarantee 5).
@@ -69,13 +70,13 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The programme has not said what is screened, or against which restrictions | `mgmt.undecided.screening-scope-not-defined` (existing) | Nothing is published as the programme's scope on an assumption | Stops and raises the open question (entry, open question 1) |
-| Outside counsel does not deliver its identification, is late, or cannot say how a rule applies | `mgmt.provider-unavailable.trade-counsel-identification-not-delivered` | Nothing is published from it (guarantee 2). Open: what happens meanwhile | Asks counsel again; Open (entry, open question 4) |
-| A drafted version is to be published and the Trade compliance officer has not decided it | `mgmt.not-ready.trade-programme-version-not-decided` | The version is not published (guarantee 3) | Takes the draft to the Trade compliance officer |
-| The programme or the classification guidance is asked for and no version is published | `mgmt.not-ready.trade-programme-not-published` | Nothing is returned as the programme. *Proposed shape:* no scenario covers it | Waits for a published version; raises it with Compliance |
+| *Proposed.* The programme has not said what is screened, or against which restrictions | `mgmt.undecided.screening-scope-not-defined` (existing) | Nothing is published as the programme's scope on an assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* Outside counsel does not deliver its identification, is late, or cannot say how a rule applies | `mgmt.provider-unavailable.trade-counsel-identification-not-delivered` | Nothing is published from it (guarantee 2). Open: what happens meanwhile | Asks counsel again; Open (entry, open question 4) |
+| *Proposed.* A drafted version is to be published and the Trade compliance officer has not decided it | `mgmt.not-ready.trade-programme-version-not-decided` | The version is not published (guarantee 3) | Takes the draft to the Trade compliance officer |
+| *Proposed.* The programme or the classification guidance is asked for and no version is published | `mgmt.not-ready.trade-programme-not-published` | Nothing is returned as the programme. *Proposed shape:* no scenario covers it | Waits for a published version; raises it with Compliance |
 | Compliance is asked to classify a team's product | `mgmt.declined.product-classified-by-its-team` | Nothing is classified in Compliance (guarantee 4) | The team classifies its own product, with the guidance and, if it wishes, Business Support's advice |
 | A classification is handed over without naming the product or the programme version, or not under a published version | `mgmt.not-ready.classification-not-identified` | Nothing is held (guarantee 5) | Completes the hand-over and hands it over again |
-| Trade-compliance advice is to reach Compliance and no context-map row or cross-domain contract carries it | `mgmt.undecided.trade-advice-route-to-compliance` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Trade-compliance advice is to reach Compliance and no context-map row or cross-domain contract carries it | `mgmt.undecided.trade-advice-route-to-compliance` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -100,7 +101,7 @@ No edge is reported to `bss:capability/trade-compliance-advice`: in this journey
 - Specification: [`../specifications/trade-compliance-programme.feature`](../specifications/trade-compliance-programme.feature)
 - Rules: [`../policies/trade-compliance-programme-and-screening-sit-in-compliance.md`](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)
 - Decisions: Management domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"
-- Cross-domain contracts it relies on: [`compliance-to-product-engineering-trade-compliance-programme-and-classification`](compliance-to-product-engineering-trade-compliance-programme-and-classification.md) (draft; the programme and classification half of the row); [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md) (draft; the screening half).
+- Cross-domain contracts it relies on: [`compliance-to-product-engineering-trade-compliance-programme-and-classification`](compliance-to-product-engineering-trade-compliance-programme-and-classification.md) (draft; the programme and classification half of the row); [`compliance-to-sales-customer-contracts-trade-screening`](compliance-to-sales-customer-contracts-trade-screening.md) (draft; the screening referrals and results, on the row Compliance to Sales & customer contracts, Q-032).
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/payment-terms-and-service-suspension
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/payment-terms-and-service-suspension
@@ -29,7 +30,7 @@ Promises the corporation that every subscription is set up to be paid by card on
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The subscription order | Which subscription the terms are for | Pricing & subscriptions (Subscription order handling) | no | always |
-| The way of paying | Card on file or prepayment, and that the customer has given what it needs. Never the payment details themselves | External party: customers, through the embedded billing integration | Open: the payment details are financial data, and personal data where the customer is a person; where they are held is open (entry, open question 4) | always |
+| The way of paying | Card on file or prepayment, and that the customer has given what it needs. Never the payment details themselves | External party: customers, through the embedded billing integration | *Proposed:* Open: the payment details are financial data, and personal data where the customer is a person; where they are held is open (entry, open question 4) | always |
 | The status of service for non-payment | That service was stopped or resumed for a customer | Revenue collection & billing operations (Management Team); the context-map row lands in Customer support | no | to show the status |
 
 ## Outputs
@@ -37,7 +38,7 @@ Promises the corporation that every subscription is set up to be paid by card on
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The subscription's payment terms | That the subscription is to be paid by card on file, or by prepayment | Pricing & subscriptions (Subscription order handling) | no |
-| The status of service for non-payment, as central billing reports it | Stopped or resumed | Customer support (context-map row). Open: Customer success & accounts (graph only) | no |
+| The status of service for non-payment, as central billing reports it | Stopped or resumed | Customer support (context-map row). *Proposed:* Open: Customer success & accounts (graph only) | no |
 
 ## Preconditions
 
@@ -49,7 +50,7 @@ Promises the corporation that every subscription is set up to be paid by card on
 
 1. The subscription is set up to be paid by card on file or by prepayment ("A subscription is set up to be paid by card on file or prepayment").
 2. No subscription is set up on customer credit ("No subscription is set up on credit").
-3. This capability never stops or resumes service for non-payment and never tells the customer: Revenue collection & billing operations sets the stop or resumption and tells the customer, and the product's billing integration applies it automatically and reports back; activating a subscription is Subscription order handling's ("The team does not stop or resume service for non-payment"; steward survey, Finance & Investor Relations 5).
+3. This capability never stops or resumes service for non-payment and never tells the customer: the stop or resumption is set, and the customer told, in Revenue collection & billing operations, and the product's billing integration applies it automatically and reports back; activating a subscription is Subscription order handling's ("The team does not stop or resume service for non-payment"; steward survey, Finance & Investor Relations 5).
 4. The status of service stopped or resumed for non-payment, as central billing reports it, can be seen by the team and is never changed here ("The team can see what has happened to its customer").
 
 ## Error behaviour
@@ -61,9 +62,9 @@ Promises the corporation that every subscription is set up to be paid by card on
 | Payment terms are to be set up and no subscription order has been taken | `pt.not-ready.no-subscription-order` | Nothing is set up | Takes the order first (Subscription order handling) |
 | The customer has given no card and chosen no prepayment, or what was given cannot be used | `pt.not-ready.payment-method-not-given` | No payment terms are set up; the order stays taken and not active, and Subscription order handling tells Customer success & accounts (steward survey, Go-to-Market 3) | Asks the customer for a card on file or prepayment |
 | Payment on credit is asked for | `pt.declined.customer-credit-not-agreed` | No credit is set up (guarantee 2) | Offers card on file or prepayment |
-| The team is asked to stop or resume service for non-payment, or to tell the customer | `pt.not-permitted.service-stop-sits-in-central-billing` | Nothing is stopped, resumed or sent here (guarantee 3) | Revenue collection & billing operations (Management Team) does it; the team reads the status |
-| Payment terms, or a stopped-service status, are looked for and none is recorded | `pt.not-found.subscription-payment-terms-not-found` | Nothing is returned | Checks whether the order was taken |
-| The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Nothing is set up or changed | Tries again; tells the Delivery engineer |
+| The team is asked to stop or resume service for non-payment, or to tell the customer | `pt.not-permitted.service-stop-sits-in-central-billing` | Nothing is stopped, resumed or sent here (guarantee 3) | It is done in Revenue collection & billing operations (Management Team); the team reads the status |
+| *Proposed.* Payment terms, or a stopped-service status, are looked for and none is recorded | `pt.not-found.subscription-payment-terms-not-found` | Nothing is returned | Checks whether the order was taken |
+| *Proposed.* The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Nothing is set up or changed | Tries again; tells the Delivery engineer |
 
 ## Rules enforced
 
@@ -83,7 +84,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 - Capability entry: [`../capabilities/payment-terms-and-service-suspension.md`](../capabilities/payment-terms-and-service-suspension.md)
 - Specification: [`../specifications/payment-terms-and-service-suspension.feature`](../specifications/payment-terms-and-service-suspension.feature)
 - Rules: [`../policies/subscription-fees-by-card-on-file-or-prepayment.md`](../policies/subscription-fees-by-card-on-file-or-prepayment.md)
-- Decisions: Product Team domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"; "Who stops and resumes service on non-payment, and who tells the customer?"
+- Decisions: Product Team domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"; "Who stops and resumes service on non-payment, and who tells the customer?"; Product Team `decisions-steward-survey.md` (Go-to-Market 3); Management `decisions-steward-survey.md` (Finance & Investor Relations 5)
 - Cross-domain contracts it relies on: none written. The status row ("Status of service stopped or resumed for non-payment, for the team to see") is owned on the Management side and lands in Customer support.
 
 ## Open questions

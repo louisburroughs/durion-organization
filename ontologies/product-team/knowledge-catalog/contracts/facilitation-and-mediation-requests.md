@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/facilitation-and-mediation-requests
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/facilitation-and-mediation-requests
@@ -46,9 +47,9 @@ Promises the team that when it cannot reach consensus, or members cannot settle 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The request for consensus facilitation | That the team wants help reaching consensus on a decision | Consensus facilitation & escalation support, Business Support Team (graph relation; `bss:catalog/contract/consensus-facilitation`, first input), on the Product Team context-map row "Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back" (Consensus decisions & escalation, two-way); it reaches Coaching & Advice through Service request intake as a catalog service (Business Support steward survey, Coaching & Advice 4) | Open: what the request says of the members (open question 3) |
-| The request for conflict coaching or advice | That people in a disagreement want coaching and advice | Conflict coaching & advice, Business Support Team (both context maps, "conflict coaching") | yes: it is about named members; what it says is Open (open question 3) |
-| The request for a check of remaining steps | That the team or a member wants guidance on which resolution steps remain before an escalation | Consensus facilitation & escalation support, Business Support Team (`bss:capability/escalation-readiness-guidance`; steward survey, Management 11) | Open: what the request says of the members (open question 3) |
+| The request for consensus facilitation | That the team wants help reaching consensus on a decision | Consensus facilitation & escalation support, Business Support Team (graph relation; `bss:catalog/contract/consensus-facilitation`, first input), on the Product Team context-map row "Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back" (Consensus decisions & escalation, two-way); it reaches Coaching & Advice through Service request intake as a catalog service (Business Support steward survey, Coaching & Advice 4) | *Proposed:* Open: what the request says of the members (open question 3) |
+| The request for conflict coaching or advice | That people in a disagreement want coaching and advice | Conflict coaching & advice, Business Support Team (both context maps, "conflict coaching") | yes: it is about named members; *Proposed:* what it says is Open (open question 3) |
+| The request for a check of remaining steps | That the team or a member wants guidance on which resolution steps remain before an escalation | Consensus facilitation & escalation support, Business Support Team (`bss:capability/escalation-readiness-guidance`; steward survey, Management 11) | *Proposed:* Open: what the request says of the members (open question 3) |
 | That help has been asked for | A fact about the request: which service was asked for and that it is open; never anything said | Consensus decisions & escalation (Consensus facilitator, Team governance liaison); for a later escalation it is one of the steps taken | yes; held in the team |
 
 The settling of the matter is **not** an output: a decision is the team's (`pt:capability/consensus-decision-making`), and a disagreement is settled by the members.
@@ -80,9 +81,9 @@ Codes marked (exists) are in a team's `errors.md`; the others are new with this 
 | --- | --- | --- | --- |
 | Help is asked for and there is no matter without consensus and no unsettled disagreement in the team | `pt.not-ready.no-matter-to-ask-help-for` | Nothing is asked of Business Support (precondition 1) | Go on with the team's own decision-making |
 | The request would have Business Support decide the matter, settle the disagreement or act as a neutral go-between | `pt.not-permitted.business-support-not-asked-to-settle` | No such request is made (guarantee 3) | Ask for consensus facilitation, coaching or advice; an outside mediator is bought by the team itself (Purchasing & outside services) |
-| It matters what the request may say of the matter or of named members | `pt.undecided.help-request-content` | Open: only that help is wanted, and which, is passed on | Stop and raise the open question (open question 3) |
-| A request is looked for and none is recorded | `pt.not-found.help-request-not-found` | Nothing changes | Check whether the team has asked |
-| The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Stop and raise the open question (open question 6) |
+| *Proposed.* It matters what the request may say of the matter or of named members | `pt.undecided.help-request-content` | Open: only that help is wanted, and which, is passed on | Stop and raise the open question (open question 3) |
+| *Proposed.* A request is looked for and none is recorded | `pt.not-found.help-request-not-found` | Nothing changes | Check whether the team has asked |
+| *Proposed.* The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Stop and raise the open question (open question 6) |
 
 The earlier row for `pt.undecided.who-may-ask-for-help` was removed by the steward survey decision Management 11 (7 December 2026): any member may ask alone. The rows for `pt.undecided.facilitation-request-route-not-agreed` (the row to Business Support now exists; Management 11 and Coaching & Advice 4) and `pt.undecided.persistent-deadlock-criteria` (facilitation comes before every escalation; Strategy & Governance 7) were removed on 10 December 2026 (second-register confirmation 16).
 
@@ -94,7 +95,7 @@ The earlier row for `pt.undecided.who-may-ask-for-help` was removed by the stewa
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/consensus-facilitation` only. Proposed; not in a graph.
+Edges to capabilities of `bss:journey/consensus-facilitation` only. All three are in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

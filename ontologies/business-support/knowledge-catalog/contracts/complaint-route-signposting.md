@@ -1,13 +1,14 @@
 ---
 id: bss:catalog/contract/complaint-route-signposting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/complaint-route-signposting
 graph_nodes: [bss:capability/complaint-route-signposting]
-sources: [bss:catalog/capability/complaint-route-signposting, bss:catalog/specification/complaint-route-signposting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/mediation-suitability-screening, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/complaint-route-signposting, bss:catalog/specification/complaint-route-signposting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/mediation-suitability-screening, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5), ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8)]
 ---
 
 # Complaint route signposting: capability contract
@@ -26,7 +27,7 @@ Promises a colleague or team who raises a conduct or wage concern in coaching th
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The complaint route that applies | Human Resources, or Governance for a complaint about a Management Team member | The colleague or team who raised the concern, told by `bss:role/self-management-coach` (or `bss:role/mediator`) in the session | no: the route itself is a published fact; that it was told to a person is not recorded (open question 7) |
+| The complaint route that applies | Human Resources; Governance for a complaint about a Management Team member who does not work in Governance and is not a C-level executive; complaint intake in Employment & separation for a report about someone working in Governance; the board of directors for a report about a C-level executive | The colleague or team who raised the concern, told by `bss:role/self-management-coach` (or `bss:role/mediator`) in the session | no: the route itself is a published fact; that it was told to a person is not recorded (open question 7) |
 
 A complaint is **not** an output: nothing is reported to Human Resources or to Governance by this capability. The person reports, or does not.
 
@@ -37,12 +38,12 @@ A complaint is **not** an output: nothing is reported to Human Resources or to G
 
 ## Guarantees
 
-1. A concern about a Management Team member: the person is told that such complaints are received in Governance (scenario "A concern about a Management Team member is pointed to Governance").
+1. A concern about a Management Team member who does not work in Governance and is not a C-level executive: the person is told that such complaints are received in Governance (scenario "A concern about a Management Team member is pointed to Governance"). A concern about someone working in Governance: the person is told it is a report about Governance, received at complaint intake in Employment & separation (scenario "A concern about someone working in Governance is pointed to Employment & separation"; Management steward survey, Human Resources 5; Team Management 8, as amended). A concern about a C-level executive: the person is told that such reports are received by the board of directors (scenario "A concern about a C-level executive is pointed to the board of directors"; Human Resources 5).
 2. Any other conduct or wage concern: the person is told that such complaints are received in Human Resources (scenario "Any other conduct or wage concern is pointed to Human Resources").
 3. The decision to report stays with the person (same scenarios; graph description).
 4. The coach does not receive, investigate or decide the complaint (scenario "The coach does not take the complaint"; Management domain map, Decisions from review).
 5. Nothing that was said, and not whether a concern was raised, is passed on outside the engagement (scenario "Nobody outside the engagement learns of the concern"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
-6. Which route applies follows only the published routes; the coach adds no judgement of the concern's merits (graph mode reason, a candidate). No scenario.
+6. *Proposed.* Which route applies follows only the published routes; the coach adds no judgement of the concern's merits (graph mode reason, a candidate). No scenario.
 
 ## Error behaviour
 
@@ -51,10 +52,9 @@ A complaint is **not** an output: nothing is reported to Human Resources or to G
 | The concern was not raised in a Coaching & Advice engagement | `bss.not-ready.concern-not-raised-in-coaching` | Nothing is signposted here | The person goes to where complaints are received |
 | The coach is asked to receive, investigate or decide the complaint | `bss.declined.complaint-not-received-in-coaching` | The complaint is not taken; the person is told the route | The person reports to Human Resources, or to Governance for a Management Team member, if they choose to |
 | Somebody outside the engagement asks what was said or whether a concern was raised | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is passed on | Nothing; a complaint, if made, is followed where it was made |
-| The concern is about a Management Team member whose responsibilities are in Governance, and both routes could apply | `bss.undecided.complaint-route-governance-member` | No route is stated as the only one | Raises the open question (open question 1) |
-| The person does not report, and it must be known whether Business Support must do anything more | `bss.undecided.complaint-heard-in-coaching-not-reported` | Nothing said is passed on by this capability | Raises the open question (open question 2) |
-| The person asks the coach to pass the complaint on for them | `bss.undecided.complaint-passed-on-at-persons-wish` | Nothing is passed on | Raises the open question (open question 4); meanwhile the person reports themselves |
-| Something about a signposting is to be kept | `bss.undecided.signposting-record` | Nothing said, and no record of the signposting, is kept | Raises the open question (open question 7) |
+| *Proposed.* The person does not report, and it must be known whether Business Support must do anything more | `bss.undecided.complaint-heard-in-coaching-not-reported` | Nothing said is passed on by this capability | Raises the open question (open question 2) |
+| *Proposed.* The person asks the coach to pass the complaint on for them | `bss.undecided.complaint-passed-on-at-persons-wish` | Nothing is passed on | Raises the open question (open question 4); meanwhile the person reports themselves |
+| *Proposed.* Something about a signposting is to be kept | `bss.undecided.signposting-record` | Nothing said, and no record of the signposting, is kept | Raises the open question (open question 7) |
 
 ## Rules enforced
 
@@ -83,7 +83,7 @@ No edge to the capabilities of stages 2 to 6: only the person's own choice to re
 
 ## Open questions
 
-1. A complaint about a Management Team member whose responsibilities are in Governance: Governance or Human Resources (entry, open question 1).
+1. Closed (Management steward survey, Human Resources 5; Team Management 8, as amended): a complaint about someone working in Governance goes to complaint intake in Employment & separation.
 2. What law bears on a concern heard in coaching, and what must happen when the person does not report (entry, open question 2). None is stated.
 3. Where the complaint routes are published for coaches; no context-map row carries them (entry, open question 3).
 4. Whether the coach may pass a complaint on at the person's wish (entry, open question 4).

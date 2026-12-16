@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/profit-share-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/profit-participation-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/profit-share-allocation
@@ -45,8 +46,8 @@ Promises a Product Team, and those who pay out or spend what it allocates, that 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The calculated profit participation | The team's share of net subscription profits for the period, calculated under the Management Team's rules, with the explanation of the team P&L | Product economics & profit participation (Business Support Team), as the message "team P&L explained", which lands in Team budget & P&L and is read there (Financial Advisory 3). Decided 10 December 2026 (bss2-021): the issued profit participation itself, not only the explanation, lands in Team budget & P&L, where this capability reads it (Pricing & subscriptions too); it is issued only after Accounting & financial reporting confirms the shares (`mgmt:capability/calculated-allocation-confirmation`) | no | always |
-| Budget and P&L context | What the team's budget and results mean for the options | Team budget & P&L; Team finance steward (same domain) | no | Open: the graph names the contribution; nothing requires it |
-| Proposals for the marketing share | What the marketing portion would be used for | Product marketer (Marketing). Open: no context-map row carries a proposal into this subdomain | no | Open, as above |
+| *Proposed.* Budget and P&L context | What the team's budget and results mean for the options | Team budget & P&L; Team finance steward (same domain) | no | Open: the graph names the contribution; nothing requires it |
+| *Proposed.* Proposals for the marketing share | What the marketing portion would be used for | Product marketer (Marketing). Open: no context-map row carries a proposal into this subdomain | no | Open, as above |
 | The proposed split | The portions proposed for marketing, bonuses and R&D, with the options modelled | Profit participation steward | no | always, before the team decides |
 | The team's consensus on the split | That the Product Team has agreed the split by consensus | Consensus decisions & escalation (`pt:capability/consensus-decision-making`). Open: no context-map row (question 4) | no | always, before a split stands |
 
@@ -94,12 +95,12 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The team does not reach consensus on the split | `pt.declined.consensus-not-reached` | No split stands; an earlier period's split is unchanged; nothing goes to Bonus payout while consensus fails (guarantee 8) | Keep working on it, then the common route: Business Support's facilitation, then the Consensus facilitator sends the matter to the Management Team for a decision, which binds the team only when the team and facilitation have both failed to agree (an allocation the team agrees needs no outside approval; K-06) (Consensus decision-making; escalation path E-0 to E-3, open-register-3 `REVISIT.md`, The Board, 10 December 2026, superseding the route to Governance) |
 | A vote or tie-breaker is proposed to settle the split | `pt.declined.vote-or-tie-breaker` | It settles nothing (guarantee 2) | Return to seeking consensus |
 | The split is to be decided or changed by someone outside the team | `pt.not-permitted.profit-share-allocated-outside-the-team` (*new*) | The split is unchanged (guarantee 3) | Bring the matter to the team |
-| A split is looked for and none, proposed or agreed, exists for the period | `pt.not-found.profit-share-split-not-found` (*new*) | Nothing is returned | Check whether the profit participation was calculated |
-| The calculated profit participation is nil or a loss | `pt.undecided.profit-share-split-without-distributable-profit` (*new*) | Open: nothing is allocated on an assumption | Stop and raise the open question (question 2) |
-| A portion is proposed for a use other than marketing, bonuses or R&D, or part of the share is left unallocated | `pt.undecided.profit-share-use-or-remainder-undefined` (*new*) | Open | Stop and raise the open question (question 3) |
+| *Proposed.* A split is looked for and none, proposed or agreed, exists for the period | `pt.not-found.profit-share-split-not-found` (*new*) | Nothing is returned | Check whether the profit participation was calculated |
+| *Proposed.* The calculated profit participation is nil or a loss | `pt.undecided.profit-share-split-without-distributable-profit` (*new*) | Open: nothing is allocated on an assumption | Stop and raise the open question (question 2) |
+| *Proposed.* A portion is proposed for a use other than marketing, bonuses or R&D, or part of the share is left unallocated | `pt.undecided.profit-share-use-or-remainder-undefined` (*new*) | Open | Stop and raise the open question (question 3) |
 | A correction to sent, unpaid bonus allocations would change the split and the team has not agreed the changed split | `pt.not-ready.profit-share-split-not-agreed` | The agreed split stays as it is; the correction is not sent (guarantee 7) | Bring the changed split to the team's consensus decision |
-| An allocation already in a pay run is to be edited in place | `pt.undecided.profit-share-split-revision` (to be narrowed or replaced by the steward: pt3-049 settles the bonus case, see guarantee 9) | The allocation in the pay run is unchanged | Record a revision as a new record, agreed by the team's consensus, naming the allocation it corrects (guarantee 9) |
-| An agreed split is to be changed after marketing or R&D funds are committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
+| *Proposed.* An allocation already in a pay run is to be edited in place | `pt.undecided.profit-share-split-revision` (to be narrowed or replaced by the steward: pt3-049 settles the bonus case, see guarantee 9) | The allocation in the pay run is unchanged | Record a revision as a new record, agreed by the team's consensus, naming the allocation it corrects (guarantee 9) |
+| *Proposed.* An agreed split is to be changed after marketing or R&D funds are committed | `pt.undecided.profit-share-split-revision` | The agreed split stays as it is | Stop and raise the open question (question 5) |
 | A member who declared a stake particular to them is to take part in deciding the split | `pt.not-permitted.member-with-stake-stands-aside` (*new*, proposed by `pt-management`) | The member declares the stake and stands aside; the rest of the team decides. A shared stake raises no error (guarantee 6) | Decide without that member (Management other 18) |
 
 Failures of the calculation are defined by Business Support's contract, not here.
@@ -147,6 +148,6 @@ Parked:
 3. **Uses other than marketing, bonuses and R&D, and what is left unallocated or unspent.**
 4. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed split. The team decision record holds the split (Finance 4). Needs agreement from `pt-management`.
 5. **Changing an agreed split after funds are committed.** Before payment, guarantee 7 applies (Finance 4). After an allocation is in a pay run, guarantee 9 applies (pt3-049). Still open: changing the split once the marketing or R&D portion is committed.
-6. Settled in part (bss2-021, 10 December 2026): the issued profit participation lands in Team budget & P&L under Business Support's cross-domain contract, and this capability reads it there; the Product Team context-map row "team P&L explained" is to be reworded to include it (cartographer). A team's dispute of a confirmed share follows the Financial Advisory 9 route (mgmt2-003). Still open: whether a team can question a calculation before allocating, beyond that route.
+6. Settled in part (bss2-021, 10 December 2026): the issued profit participation lands in Team budget & P&L under Business Support's cross-domain contract, and this capability reads it there; the Product Team context-map row now reads "team P&L explained and the issued profit participation". A team's dispute of a confirmed share follows the Financial Advisory 9 route (mgmt2-003). Still open: whether a team can question a calculation before allocating, beyond that route.
 7. Settled (Finance 2; Management other 18): a stake every member shares does not stop the split; a member with a stake particular to them declares it and stands aside.
 8. **The stage's name.** Stage 2 of the Management journey is "Allocation of bonuses by the team"; this capability agrees the bonus *portion*, and the allocations to members come from Bonus structure design.

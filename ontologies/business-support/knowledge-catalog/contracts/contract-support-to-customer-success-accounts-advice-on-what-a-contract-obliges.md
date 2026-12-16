@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -57,23 +58,23 @@ This is a **service the team requests**. It is never a routine approval gate (co
 | --- | --- | --- |
 | Team pricing limit | Business Support | Credits and refunds fall under it |
 | Third-party expert service (legal) | Business Support | |
-| Contract obligation advice | Business Support | Proposed in this run; not in a glossary yet |
-| Signed contract | Business Support | Proposed in this run; the Management glossary holds "Signed contract (shared vendor)" only |
-| Service credit; Refund | none | Used in both domain maps; in no glossary |
+| Contract obligation advice | Business Support | |
+| Signed contract | Business Support | Business Support's and the Management Team's glossaries hold it |
+| Service credit; Refund (to a customer) | Product Team | |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The question is not stated | `bss.not-ready.contract-question-not-stated` | States it, then asks again |
+| *Proposed.* The question is not stated | `bss.not-ready.contract-question-not-stated` | States it, then asks again |
 | The signed contract is not provided | `bss.not-ready.signed-contract-not-provided` | Has it provided from the contract register, then asks again |
 | Advice is asked for and none is approved | `bss.not-ready.obligation-advice-not-approved` | Waits; asks the Contract counsel |
 | The team asks for the credit or refund to be decided | `bss.declined.obligation-advice-decides-nothing` | Decides itself |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
 
 ## Links
 
-- Capability contracts on each side: [`contract-obligation-advice.md`](contract-obligation-advice.md); Product Team side: the capability the graph names for the decision is `pt:capability/service-credit-and-refund-decisions` (not checked here).
+- Capability contracts on each side: [`contract-obligation-advice.md`](contract-obligation-advice.md); Product Team side: [`service-credit-and-refund-decisions.md`](../../../product-team/knowledge-catalog/contracts/service-credit-and-refund-decisions.md).
 - Specifications: [`../specifications/contract-obligation-advice.feature`](../specifications/contract-obligation-advice.feature)
 - Rules: [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md); [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
 - Decisions: Business Support domain map, Decisions from review, "Where does Business Support's advice on service credits and refunds sit?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Is there a separate delegated limit for service credits and refunds?"

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -32,12 +33,12 @@ sources:
 
 # Technical Team service agreements: cross-domain contract
 
-*Proposed shape.* Shared services management and the Technical Team's Packaging & dissemination agree the service agreement for each Technical Team service. The Technical party to the row is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering`, as a single contact point (decided 9 December 2026, mgmt-076 with tech-081, Board choice). The agreement names the subdomain that provides each service. Business Support's side of the other service-agreements row stays `bss:subdomain/service-catalog-service-levels` (see the contract with Service catalog & service levels).
+*Proposed shape.* The service agreement for each Technical Team service is agreed in Shared services management with the Technical Team, through Packaging & dissemination. The Technical party to the row is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering`, as a single contact point (decided 9 December 2026, mgmt-076 with tech-081, Board choice). The agreement names the subdomain that provides each service. Business Support's side of the other service-agreements row stays `bss:subdomain/service-catalog-service-levels` (see the contract with Service catalog & service levels).
 
 ## Context-map link realized
 
-- Management context map, Other Durion teams: "Technical Team | Shared services management | Service agreements for research, tools and methods | Two-way".
-- Technical context map, Management Team: Shared services management, "service agreements".
+- Management context map, Other Durion teams: "Technical Team | Shared services management | Service agreements for research, tools and methods, through Packaging & dissemination (Technical service offering) as the single contact point; the agreement names the subdomain that provides each service (the Technical Team runs nothing in production) | Two-way".
+- Technical context map, Management Team: "Packaging & dissemination | service agreements: research, tools, methods, with Packaging & dissemination (Technical service offering) as the single contact point; the agreement names the subdomain that provides each service | Two-way".
 
 The Management map named no Technical subdomain before the decision; both maps now name Packaging & dissemination as the party (the context-map rows are the cartographer's).
 
@@ -75,9 +76,9 @@ An agreed message between two parties to an agreement (open host service with an
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Service agreement | Business Support (draft) | The Management glossary has no entry yet |
-| Technical service offering description | Technical (draft) | *Proposed* term |
-| Service level | Business Support | Whether an agreement states levels itself or refers to the published ones is open |
+| Service agreement | Management (draft); Business Support (draft) | Management glossary, Service agreement |
+| *Proposed.* Technical service offering description | Technical (draft) | *Proposed* term |
+| *Proposed.* Service level | Business Support | Whether an agreement states levels itself or refers to the published ones is open |
 
 ## Error behaviour
 
@@ -85,7 +86,7 @@ An agreed message between two parties to an agreement (open host service with an
 | --- | --- | --- |
 | A change or withdrawal is asked for a service with no agreement recorded | `mgmt.not-found.service-agreement-not-found` | Checks which service is meant |
 | A change is to be recorded with only one side's agreement | `mgmt.not-ready.service-agreement-not-agreed-by-both-sides` | Continues the agreement |
-| A description not approved by the Technical Team is put forward | `tech.not-ready.offering-description-not-approved` | Has the description approved first |
+| *Proposed.* A description not approved by the Technical Team is put forward | `tech.not-ready.offering-description-not-approved` | Has the description approved first |
 
 ## Links
 

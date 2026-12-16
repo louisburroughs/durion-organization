@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/people-practice-materials-feedback
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/people-practice-materials-feedback
@@ -19,7 +20,7 @@ Promises that feedback on the people-practice materials from teams and screeners
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team feedback on the materials | What a team found about the materials it used | Membership & hiring (Product Team); the row "people-practice training", two-way (People Enablement 6) | no | when a team gives feedback |
-| Technical Team's aggregated feedback on the materials and training | Feedback on Business Support's people-practice materials and training only, aggregated, with no member names and no assessment, development-plan or coaching content | Mentoring & skill growth (Technical Team), from `tech:capability/learning-effectiveness-review`, on the row to be added between Mentoring & skill growth and People-practice training & materials (open register bss2-042) | no | when the Technical Team gives feedback |
+| Technical Team's aggregated feedback on the materials and training | Feedback on Business Support's people-practice materials and training only, aggregated, with no member names and no assessment, development-plan or coaching content | Mentoring & skill growth (Technical Team), from `tech:capability/learning-effectiveness-review`, on the context-map row from Mentoring & skill growth to People-practice training & materials (open register bss2-042) | no | when the Technical Team gives feedback |
 | Screener feedback on the materials and guides | What screeners found about the screening guides | Candidate screening support (`bss:role/candidate-screener`); same domain | no | when a screener gives feedback |
 | Scheduled review point | That the review of the materials falls due | `bss:journey/people-practice-materials-upkeep`, trigger | no | for the scheduled review |
 

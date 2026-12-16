@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/retention-schedule-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/retention-schedule-management
@@ -12,8 +13,10 @@ sources:
   - bss:catalog/specification/retention-schedule-management
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:catalog/policy/employment-and-payroll-records-kept
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - mgmt:catalog/contract/employee-record-keeping
   - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
 ---
@@ -26,19 +29,19 @@ Promises whoever holds a record that the retention schedule states how long that
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The kind of record | Which kind of record a period is to be set or read for; here, the employee record of a former employee | Open. For this journey, Employment & separation (Management Team), which holds the record; no context-map row carries it (open question 2) | no | always |
-| The legal requirements for retention | The minimum periods the law sets for the kind of record, each with its jurisdiction. Held for employment and payroll records at US federal and Canada federal level only (`mgmt:catalog/policy/employment-and-payroll-records-kept` and its research notes) | Open. No context-map row carries legal requirements for retention to this subdomain (open question 3) | no | always |
+| *Proposed.* The kind of record | Which kind of record a period is to be set or read for; here, the employee record of a former employee | Open. For this journey, Employment & separation (Management Team), which holds the record; no context-map row carries it (open question 2) | no | always |
+| *Proposed.* The legal requirements for retention | The minimum periods the law sets for the kind of record, each with its jurisdiction. Held for employment and payroll records at US federal and Canada federal level only (`mgmt:catalog/policy/employment-and-payroll-records-kept` and its research notes) | Open. No context-map row carries legal requirements for retention to this subdomain (open question 3) | no | always |
 | Retention rules for personal data | The rules privacy places on how long personal data is kept. Not written | Privacy & data protection (context map: "retention rules") | no | when the kind of record holds personal data |
-| The jurisdictions in scope | The US states and Canadian provinces whose rules apply. Not recorded | Open | no | Open |
-| The Records manager's approval | That the Records manager approved the proposed period, or did not | Records manager | no | before a period is published |
+| *Proposed.* The jurisdictions in scope | The US states and Canadian provinces whose rules apply. Not recorded | Open | no | Open |
+| *Proposed.* The Records manager's approval | That the Records manager approved the proposed period, or did not | Records manager | no | before a period is published |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed retention period | A period for the kind of record, with the legal requirements and retention rules behind it and the jurisdiction of each | Records manager | no |
+| *Proposed.* The proposed retention period | A period for the kind of record, with the legal requirements and retention rules behind it and the jurisdiction of each | Records manager | no |
 | The published retention period | How long the kind of record is kept and when it is disposed of | Whoever holds the record; here Employment & separation (Management Team). Open: no context-map row carries it (open question 2) | no |
-| The record of the approval | That the Records manager approved the period, and when | Held in Records management & retention | no |
+| *Proposed.* The record of the approval | That the Records manager approved the period, and when | Held in Records management & retention | no |
 
 No input or output is personal data: the schedule is a rule about kinds of record. The employee record itself never enters this capability; it stays in Employment & separation.
 
@@ -51,26 +54,26 @@ No input or output is personal data: the schedule is a rule about kinds of recor
 
 ## Guarantees
 
-1. A retention period is published only once the Records manager has approved it ("A retention period is published only once the Records manager has approved it").
+1. *Proposed.* A retention period is published only once the Records manager has approved it ("A retention period is published only once the Records manager has approved it").
 2. A published period applies to every record of its kind, wherever it is held, and is carried out by whoever holds the record; no record is closed, kept or disposed of here ("Whoever holds the record carries out the published period").
 3. A period shorter than a legal minimum the repository records for the kind of record is not published ("A proposed period shorter than a recorded legal minimum is not published"). US federal and Canada federal only.
 4. A proposed period for records that hold personal data follows the retention rules handed over from Privacy & data protection ("A period for records that hold personal data follows the retention rules from Privacy & data protection").
 5. The schedule lifts no legal hold ("The retention schedule lifts no legal hold").
-6. Every proposed and published period names the jurisdiction of each legal requirement behind it, and what is not covered (repository jurisdiction rule; *Proposed* shape, no scenario covers it).
-7. The published period for a kind of record, and the record of its approval, can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+6. *Proposed.* Every proposed and published period names the jurisdiction of each legal requirement behind it, and what is not covered (repository jurisdiction rule; *Proposed* shape, no scenario covers it).
+7. *Proposed.* The published period for a kind of record, and the record of its approval, can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A period is proposed and the Records manager has not yet approved it | `bss.not-ready.retention-period-not-approved` | Nothing is published (guarantee 1) | Waits for the approval |
-| The Records manager does not accept the proposed period | `bss.declined.retention-period-not-accepted` | Nothing is published; a period already published stays as it is | Proposes a changed period |
+| *Proposed.* A period is proposed and the Records manager has not yet approved it | `bss.not-ready.retention-period-not-approved` | Nothing is published (guarantee 1) | Waits for the approval |
+| *Proposed.* The Records manager does not accept the proposed period | `bss.declined.retention-period-not-accepted` | Nothing is published; a period already published stays as it is | Proposes a changed period |
 | The proposed period is shorter than a recorded legal minimum | `bss.declined.retention-period-below-legal-minimum` | Nothing is published (guarantee 3) | Proposes a period that meets the minimum |
 | No period is published for the kind of record asked about | `bss.not-found.no-retention-period-published` | Nothing is returned; the holder disposes of nothing on an assumed period | Asks for a period to be set |
-| No period is set for the employee records of former employees | `bss.undecided.employee-record-retention-period` | The record is kept; none is disposed of on an assumed period | Stops and raises the open question with Records management & retention (entry, open question 2) |
-| The US states or Canadian provinces whose rules apply are not recorded | `bss.undecided.retention-jurisdictions-in-scope` | A period is proposed only with the open point named; no state or province is chosen | Stops and raises the open question (entry, open question 5) |
-| A retention rule for personal data points to a shorter period than a legal minimum | `bss.undecided.retention-rule-against-legal-minimum` | Nothing is published on an assumed answer | Stops and raises the open question (entry, open question 6) |
-| The published period is to be passed to a holder and no hand-over is defined | `bss.undecided.retention-schedule-handover-message` | The period is published in the schedule; nothing is reported as handed over | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* No period is set for the employee records of former employees | `bss.undecided.employee-record-retention-period` | The record is kept; none is disposed of on an assumed period | Stops and raises the open question with Records management & retention (entry, open question 2) |
+| *Proposed.* The US states or Canadian provinces whose rules apply are not recorded | `bss.undecided.retention-jurisdictions-in-scope` | A period is proposed only with the open point named; no state or province is chosen | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A retention rule for personal data points to a shorter period than a legal minimum | `bss.undecided.retention-rule-against-legal-minimum` | Nothing is published on an assumed answer | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* The published period is to be passed to a holder and no hand-over is defined | `bss.undecided.retention-schedule-handover-message` | The period is published in the schedule; nothing is reported as handed over | Stops and raises the open question (entry, open question 3) |
 
 `bss.not-ready.retention-period-not-passed` and `bss.declined.records-under-legal-hold` (existing) are raised by the capabilities that hold and dispose of records, not here. The period for the records of candidates not hired is set: 2 years from the end of the hiring, never from before the decision not to hire, unless a legal hold applies (The Board, third open register, P-18, 10 December 2026; whether law requires another period is evidence still owed, bss3-089). `bss.undecided.candidate-record-retention-period` retires.
 

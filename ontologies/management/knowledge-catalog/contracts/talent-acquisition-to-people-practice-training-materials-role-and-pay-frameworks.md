@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -59,8 +60,8 @@ An agreed message that carries a rule Business Support applies: the Business Sup
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Talent acquisition | Determine, publish and revise the roles, their base pay rates and their competencies | Open: nothing recorded |
-| People-practice training & materials | Align training and materials to the current frameworks; refer a suspected fault back | Set or reword a framework; make materials say something the framework does not; make or gate a hiring decision (it stays with the Product Teams) |
+| Talent acquisition | Determine, publish and revise the roles, their base pay rates and their competencies | *Proposed:* Open: nothing recorded |
+| People-practice training & materials | Align training and materials to the current frameworks; refer a suspected fault back | Set or reword a framework; make materials say something the framework does not; make or gate a hiring decision (it stays with the team that hires) |
 
 ## Shared meaning
 
@@ -74,19 +75,19 @@ An agreed message that carries a rule Business Support applies: the Business Sup
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A framework has changed and People Enablement has not been told | `mgmt.undecided.framework-change-notice` | Open: no agreed message tells People Enablement of a change (gap in `bss:journey/framework-or-law-change-realignment`). Raises the open question |
+| *Proposed.* A framework has changed and People Enablement has not been told | `mgmt.undecided.framework-change-notice` | Open: no agreed message tells People Enablement of a change (gap in `bss:journey/framework-or-law-change-realignment`). Raises the open question |
 | A role named in the materials is not in the published frameworks | `mgmt.not-found.role-not-published` | Does not put the role in the materials; refers the difference to the Management Team |
 
 ## Links
 
-- Capability contracts on each side: [role-and-pay-frameworks](role-and-pay-frameworks.md); Business Support: `bss:catalog/contract/role-and-pay-framework-alignment` (expected id)
+- Capability contracts on each side: [role-and-pay-frameworks](role-and-pay-frameworks.md); Business Support: [`bss:catalog/contract/role-and-pay-framework-alignment`](../../../business-support/knowledge-catalog/contracts/role-and-pay-framework-alignment.md)
 - Specifications: [`../specifications/role-and-pay-frameworks.feature`](../specifications/role-and-pay-frameworks.feature), [`../../../business-support/knowledge-catalog/specifications/role-and-pay-framework-alignment.feature`](../../../business-support/knowledge-catalog/specifications/role-and-pay-framework-alignment.feature)
 - Rules: [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md), [`../../../business-support/knowledge-catalog/policies/people-practice-materials-follow-management-frameworks.md`](../../../business-support/knowledge-catalog/policies/people-practice-materials-follow-management-frameworks.md)
-- Decisions: Management domain map, Decisions from review, "How are roles and base pay set?"
+- Decisions: Management domain map, Decisions from review, "How are roles and base pay set?"; steward survey Human Resources 12; open register mgmt-050
 
 ## Open questions
 
 1. The maps disagree. The Management row is two-way and names people-practice training, candidate screening and recruiting-partner support coming "back"; the Business Support row is one-way, into People-practice training & materials only, and its map shows training and screened candidates flowing to the Product Teams. This contract covers only the part both rows share.
 2. The hiring procedures: the hiring-procedures specification has People Enablement align training and screening criteria to them, but neither map's row carries the hiring procedures to Business Support. No contract is written for that hand-over.
-3. Applicant and non-hire records: no context-map row between Human Resources and Business Support carries the selected person's applicant record or anything about non-hire records. The Business Support journey map has a stage "Transfer of the selected candidate's details to new-hire intake" (`bss:journey/applicant-record-lifecycle`, stage 4) with no link behind it. No contract is written, and none is invented.
+3. Applicant and non-hire records: the selected person's applicant record goes from Candidate screening support to Talent acquisition on the team's hand-over notice (Management 3; BSS context map). No cross-domain contract is written for it yet; non-hire records stay in Candidate screening support (People Enablement 2), and no row carries anything about them.
 4. Pay wording in hiring materials may be bound by pay-disclosure and equal-pay rules (US federal and the states involved, which are not listed; then Canada). No source is in the RAG.

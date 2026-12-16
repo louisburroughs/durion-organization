@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/shared-semantic-model-registry-to-catalog-stewardship-change-control-prefix-entry
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -56,13 +57,13 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Shared semantic model registry | List the prefixes; record a prefix entry as the team gives it | Approve, decline or check a prefix; change a team's prefix or its meaning; change a team's ontology |
-| Catalog stewardship & change control (a Product Team) | Check its proposed prefix against the listed prefixes; record its new prefix entry | Change or remove another team's prefix entry |
+| Catalog stewardship & change control (a Product Team) | Check its proposed prefix against the listed prefixes; record its new prefix entry | *Proposed:* Change or remove another team's prefix entry |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Prefix (of a product ontology) | none | The graph-id prefix of a product's ontology (`pt:catalog/contract/ontology-bundle-setup`); not in a glossary yet |
+| *Proposed.* Prefix (of a product ontology) | none | The graph-id prefix of a product's ontology (`pt:catalog/contract/ontology-bundle-setup`); not in a glossary yet |
 
 ## Error behaviour
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -23,7 +24,9 @@ sources:
   - mgmt:catalog/capability/tax-assessment-handling
   - mgmt:catalog/specification/tax-assessment-handling
   - mgmt:catalog/contract/tax-assessment-handling
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles, accepted in approval rounds 3 and 4a)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
+  - mgmt:catalog/contract/government-inquiry-response
 ---
 
 # The need for a legal hold (tax): cross-domain contract
@@ -48,13 +51,13 @@ Source capability: `mgmt:capability/tax-assessment-handling`. Receiving capabili
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The need for a legal hold | That records concerned in a tax matter need to be preserved, and which records. Open: what the need must state (open question 1) | Open: yes where the need names a person whose records are to be preserved | When the accountable role holder in Tax & statutory filings has approved the need (tax assessment handling contract, precondition 4 and guarantee 5) |
+| The need for a legal hold | That records concerned in a tax matter need to be preserved, and which records. *Proposed:* Open: what the need must state (open question 1) | *Proposed:* Open: yes where the need names a person whose records are to be preserved | When the accountable role holder in Tax & statutory filings has approved the need (tax assessment handling contract, precondition 4 and guarantee 5) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as required | Open: whether Compliance tells Tax & statutory filings that the hold was requested, placed or lifted (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as required | Open: whether Compliance tells Tax & statutory filings that the hold was requested, placed or lifted (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -63,8 +66,8 @@ Kind of interface: an agreed message between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Tax & statutory filings | Make the need for a legal hold known to Compliance | Request a legal hold from Records management & retention directly (Decisions from review, "Who may request a legal hold?") |
-| Compliance | Request a legal hold on behalf of Tax & statutory filings | Open: whether Compliance may decline or narrow the need (open question 3) |
-| Tax & statutory filings | Open: ask for the hold to be lifted when the tax matter ends (open question 4) | Dispose of the records concerned while the need stands. Open: nothing records how the holders in Finance learn that a hold is in place other than from Records management & retention |
+| Compliance | Request a legal hold on behalf of Tax & statutory filings | *Proposed:* Open: whether Compliance may decline or narrow the need (open question 3) |
+| Tax & statutory filings | *Proposed:* Open: ask for the hold to be lifted when the tax matter ends (open question 4) | Dispose of the records concerned while the need stands. *Proposed:* Open: nothing records how the holders in Finance learn that a hold is in place other than from Records management & retention |
 
 ## Shared meaning
 
@@ -94,6 +97,6 @@ Kind of interface: an agreed message between two domains of one team.
 1. What the need must state: which records, held where, for which matter, and whether it names persons. Business Support's legal hold handling records that what a request must hold is not recorded.
 2. Whether anything comes back on this link: that the hold was requested, placed or lifted.
 3. Whether Compliance may decline or narrow a need Tax & statutory filings has stated.
-4. Who asks for the hold to be lifted when the tax matter ends, and by which link. `mgmt:journey/tax-assessment-or-audit` ends with "records are released from hold"; no capability names the release, and Business Support's contract leaves open who may ask.
+4. For a tax inquiry or audit, Compliance requests the release at closure (Risk & Compliance 10). Open: a tax matter that is not an inquiry (open question 5), and whether Tax & statutory filings is told (open question 2).
 5. Whether a need can arise for a tax matter that is not an inquiry or audit (the journey *Requesting and releasing a legal hold* names "tax matter" as a trigger on its own).
 6. What the law requires to be preserved for a tax matter, in the US (federal and the states involved) and in Canada: no source in the RAG.

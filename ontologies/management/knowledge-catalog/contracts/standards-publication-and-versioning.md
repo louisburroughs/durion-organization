@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/standards-publication-and-versioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/standards-publication-and-versioning
@@ -37,7 +38,7 @@ Promises the Product Teams, the Technical Team and shared services that every st
 | --- | --- | --- | --- |
 | The published standard | The approved standard in one stable, versioned form, or its retirement | Product Teams (Product engineering, per the Product Team context map); Technical Team; shared services | no |
 | The published service standard | A standard shared services must meet | Shared services management | no |
-| The standards in force | Which approved standards and versions are published, and which are retired | Anyone who asks | no |
+| *Proposed.* The standards in force | Which approved standards and versions are published, and which are retired | Anyone who asks | no |
 
 ## Preconditions
 
@@ -54,7 +55,7 @@ Promises the Product Teams, the Technical Team and shared services that every st
 5. A standard shared services must meet passes to Shared services management ("Service standards pass to Shared services management"; context map, Standards to Shared services management).
 6. Publication changes no standard's content and approves nothing (entry, Where it sits).
 7. A reporting standard is published here only if it is needed for company-wide reporting and Standards has approved it; a reporting standard teams adopt by choice is not published here (Marketing & Analytics Enablement 10).
-8. Standards publishes the approved text; a proposal Standards does not approve is returned with its reason, and the Technical Team's advice for it is marked "returned" with that reason (Architecture & Standards 5).
+8. The approved text is published from Standards; a proposal not approved in Standards is returned with its reason, and the Technical Team's advice for it is marked "returned" with that reason (Architecture & Standards 5).
 
 ## Error behaviour
 
@@ -62,8 +63,8 @@ Promises the Product Teams, the Technical Team and shared services that every st
 | --- | --- | --- | --- |
 | Publication is asked for a standard, change or retirement Standards has not approved | `mgmt.not-ready.standard-not-approved` (new) | Nothing is published (guarantee 2) | Takes it through Standards for approval |
 | A change or retirement is asked for a standard that is not published, or a standard is read that is not | `mgmt.not-found.standard-not-published` (new) | Nothing is published or shown | Checks which standard is meant |
-| It must be decided whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (new) | The change is not published on an assumed rule | Stops and raises the open question (entry, open question 4) |
-| A published standard is to go to Business Support and no context-map row carries it | `mgmt.undecided.standards-route-to-business-support` (new) | Open | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* It must be decided whether a change is a new version, or how long teams have to move to it | `mgmt.undecided.standard-version-and-transition-rules` (new) | The change is not published on an assumed rule | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A published standard is to go to Business Support and no context-map row carries it | `mgmt.undecided.standards-route-to-business-support` (new) | Open | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -71,7 +72,7 @@ No catalog rule yet. From the domain map, Standards row ("Only approved standard
 
 ## Related capabilities
 
-Only edges to capabilities of `bss:journey/reporting-standard-lifecycle`; each applies only where a reporting standard is ruled a Management-approved standard (journey gap, stage 4).
+Only edges to capabilities of `bss:journey/reporting-standard-lifecycle`; each applies only to a reporting standard needed for company-wide reporting, once Standards has approved it (Marketing & Analytics Enablement 10); who decides that a standard is company-wide is open.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

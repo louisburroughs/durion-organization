@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/employment-separation-to-pt-responsibilities-tmlus-case-start-notice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -42,7 +43,7 @@ Mirrored in the Product Team map (Management Team: Responsibilities & TMLUs, not
 
 Employment & separation (Human Resources, Management Team) owns the meaning of the notice. Responsibilities & TMLUs (Management domain, Product Team) is its customer and acts on it by handing the original TMLU to Governance (Product Team map: Responsibilities & TMLUs, the original TMLU to Governance). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). Receiving operation, named by `pt-management`: `pt:operation/tmlu-record-keeping/hand-over-tmlu-original` (its `consumes` entry is the Product Team's to add).
+Source capability: `mgmt:capability/termination-decision` (operation `notify-team-of-case-start`, event `mgmt:event/termination-decision/case-start-notified`). Receiving operation, named by `pt-management`: `pt:operation/tmlu-record-keeping/hand-over-tmlu-original` (which consumes the event).
 
 ## Exposed
 
@@ -80,7 +81,7 @@ Kind of interface: a published fact (a notice), not a request for approval and n
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
+| *Proposed.* The notice is asked for before the case is prepared | `mgmt.not-ready.termination-case-not-prepared` | Nothing is sent; the team waits |
 
 ## Links
 

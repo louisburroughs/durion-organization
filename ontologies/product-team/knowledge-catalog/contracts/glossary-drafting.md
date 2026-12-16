@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/glossary-drafting
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/glossary-drafting
@@ -16,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/08-how-to-build.md
+  - tech:catalog/policy/engineering-principles-domain-modelling
+  - tech:catalog/policy/engineering-principles-ai
 ---
 
 # Glossary drafting: capability contract
@@ -28,7 +31,7 @@ Promises the team, and Meaning approval in particular, that every term entry put
 | --- | --- | --- | --- | --- |
 | The agreed domain model | The domains and subdomains a term's owner domain is named from | Domain modeling & context mapping (Strategic domain modeling, `pt:capability/strategic-domain-modeling`) | no | always, before a term is put forward |
 | Evidence of usage and synonyms | The words practitioners and sources use, with provenance | Knowledge acquisition & practitioner research (Practitioner researcher; same domain) | no (evidence drawn from research records, not the records themselves) | when a term rests on it |
-| Terms as customers meet them in help content | The words customers see in guides and help content | Customer onboarding & education (Education content author). Open: no context-map row carries it (open question 3) | no | open |
+| *Proposed.* Terms as customers meet them in help content | The words customers see in guides and help content | Customer onboarding & education (Education content author). Open: no context-map row carries it (open question 3) | no | open |
 | The glossary method | How a term entry is written and what makes it ready | Ontology engineering methods (Technical Team; row "ontology methods, coaching") | no | always |
 | The Domain modeler's review | That the Domain modeler accepts a drafted entry to put forward, or returns it | Domain modeler | no | always, before an entry goes forward |
 
@@ -42,7 +45,7 @@ Promises the team, and Meaning approval in particular, that every term entry put
 
 ## Preconditions
 
-1. Before a term entry is put forward: the domain that owns the term exists in the agreed domain model (scenario "A term is ready only when it says what it is, what it is not and which domain owns it"; made true by Strategic domain modeling; guide 8, step 8).
+1. Before a term entry is put forward: the domain that owns the term exists in *Proposed:* the agreed domain model (scenario "A term is ready only when it says what it is, what it is not and which domain owns it"; made true by Strategic domain modeling; guide 8, step 8).
 2. Before a term entry is put forward: the Domain modeler has reviewed it (scenario "A drafted term goes forward only after the Domain modeler has reviewed it"; graph mode reason).
 
 ## Guarantees
@@ -60,25 +63,25 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A term is to be put forward and the domain model is not agreed | `pt.not-ready.domain-model-not-agreed` (existing) | Nothing is put forward with an owner domain taken from a draft | Wait for the team to agree the model (Strategic domain modeling) |
+| *Proposed.* A term is to be put forward and the domain model is not agreed | `pt.not-ready.domain-model-not-agreed` (existing) | Nothing is put forward with an owner domain taken from a draft | Wait for the team to agree the model (Strategic domain modeling) |
 | A term is to be put forward and its owner domain is not named | `pt.not-ready.term-owner-domain-not-named` (*new*) | It is not put forward (guarantee 2) | Name the owner domain, then put it to the Domain modeler again |
 | A drafted entry is to go forward and the Domain modeler has not reviewed it | `pt.not-ready.term-entry-not-reviewed` (*new*) | It does not go forward (guarantee 1) | Take it to the Domain modeler |
 | The Domain modeler returns a drafted entry | `pt.declined.term-entry-returned` (*new*) | It does not go forward | Change the draft and put it to the Domain modeler again |
-| A term entry is looked for and none has been drafted | `pt.not-found.term-entry-not-found` (*new*) | Nothing is changed | Check which term is meant, or have it drafted |
+| *Proposed.* A term entry is looked for and none has been drafted | `pt.not-found.term-entry-not-found` (*new*) | Nothing is changed | Check which term is meant, or have it drafted |
 | An identifier format is to be stated and has not been verified | `pt.not-ready.identifier-format-not-verified` (*new*) | No format is stated; the entry says to ask for the identifier as entered (guarantee 3) | Verify the format against its source first |
 | A drafted or put-forward term is to be used as approved meaning | `pt.not-permitted.drafted-term-is-not-approved-meaning` (*new*) | Nothing is treated as approved (guarantee 5) | Take the term to Meaning approval |
-| Terms by language are to be drafted and the product's languages are not recorded | `pt.undecided.product-languages-not-defined` (*new*) | No term by language is drafted on an assumption | Stop and raise the open question (open question 1) |
-| Terms from help content are to cross from Customer onboarding & education with no context-map row | `pt.undecided.help-content-terms-handover-not-agreed` (*new*) | Nothing passes on an unrecorded link | Stop and raise the open question (open question 3) |
+| *Proposed.* Terms by language are to be drafted and the product's languages are not recorded | `pt.undecided.product-languages-not-defined` (*new*) | No term by language is drafted on an assumption | Stop and raise the open question (open question 1) |
+| *Proposed.* Terms from help content are to cross from Customer onboarding & education with no context-map row | `pt.undecided.help-content-terms-handover-not-agreed` (*new*) | Nothing passes on an unrecorded link | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 5 and the error `pt.not-permitted.drafted-term-is-not-approved-meaning`.
 - Guide 8, step 8 (how-to guide; two of its columns *Proposed*): guarantees 2, 3 and 4. No catalog entry restates it.
-- Precondition 2 and guarantee 1 rest on the graph's candidate mode, not on a catalog rule.
+- Precondition 2 and guarantee 1 rest on the accepted entry's Exceptions and the decided scenario "A drafted term goes forward only after the Domain modeler has reviewed it".
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build`. All four are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -93,7 +96,7 @@ Edges within `pt:journey/existing-product-ontology-build`. Proposed; not in a gr
 - Specification: [`../specifications/glossary-drafting.feature`](../specifications/glossary-drafting.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); guide 8, step 8 (`guidelines/product-ontology/08-how-to-build.md`)
 - Decisions (domain map "Decisions from review", ADR or DDR): none recorded.
-- Cross-domain contracts it relies on: none. The Technical Team's row "ontology methods, coaching" has no cross-domain contract yet (the Technical Team's to write); the hand-over to Meaning approval is inside the Product Ontology domain.
+- Cross-domain contracts it relies on: `tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching` (Technical Team, for the glossary method); the hand-over to Meaning approval is inside the Product Ontology domain.
 
 ## Open questions
 

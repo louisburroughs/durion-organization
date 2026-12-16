@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -34,14 +35,14 @@ Catalog stewardship & change control (Product Team, Product Ontology) owns the m
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The published language | The approved catalog, as the product's language | no | When an entry is approved and its version recorded (`pt:catalog/contract/approved-knowledge-publishing`, preconditions 1 and 2, guarantee 1) |
-| That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
-| The correction notice | That a catalog entry was corrected: what was wrong in the approved entry, since when, and which answers given from it were wrong; approved by the Catalog steward | no | When a catalog correction is made (`pt:catalog/contract/catalog-error-correction`, output to Customer support; steward survey, Product Ontology 13; open register, pt-106) |
+| *Proposed.* That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
+| The correction notice | That a catalog entry was corrected: what was wrong in the approved entry, since when, *Proposed:* and which answers given from it were wrong; approved by the Catalog steward | no | When a catalog correction is made (`pt:catalog/contract/catalog-error-correction`, output to Customer support; steward survey, Product Ontology 13; open register, pt-106) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The map shows nothing flowing this way. Questions and complaints go from Customer support to Customer feedback & discovery, not to the catalog (question 2) | no | Open |
+| *Proposed.* Open | The map shows nothing flowing this way. Questions and complaints go from Customer support to Customer feedback & discovery, not to the catalog (they travel on their own row, Product Ontology 11) | no | Open |
 
 ## Permitted interactions
 
@@ -50,20 +51,20 @@ A **published language**, as the context map names the pattern.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Catalog stewardship & change control | Make the approved catalog available as the published language; send the correction notice on this row when an entry is corrected | Publish an entry that is not approved; add, reword or correct meaning in publishing (capability contract, guarantees 2 and 3) |
-| Customer support | Interpret customers' questions and answer from the published language; on the correction notice, tell the customers given an answer from the corrected entry (Support request handling, guarantee 10) | Treat evidence, a proposal or a draft as a rule of the product; change the meaning of an entry. A meaning it finds wrong goes to Catalog stewardship & change control; by what route is Open (question 2) |
+| Customer support | Interpret customers' questions and answer from the published language; on the correction notice, tell the customers given an answer from the corrected entry (Support request handling, guarantee 10) | Treat evidence, a proposal or a draft as a rule of the product; change the meaning of an entry. A meaning it finds wrong goes to Catalog stewardship & change control on the row "Recurring questions the approved catalog does not answer, and suspected catalog errors" (Product Ontology 11; open register 4, pt4-062) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Approved catalog | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
-| Published language | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+| Approved catalog | Product Team | Product Team glossary |
+| Published language | Product Team | Product Team glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; rests no answer on unapproved material as a rule |
+| *Proposed.* A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; rests no answer on unapproved material as a rule |
 | An entry has not been approved | `pt.not-ready.entry-not-approved-for-publishing` | Waits; the entry is evidence or a proposal |
 
 ## Links
@@ -71,10 +72,10 @@ A **published language**, as the context map names the pattern.
 - Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). Receiving side: [`ontology-grounded-answering.md`](ontology-grounded-answering.md) and, for the correction notice, [`support-request-handling.md`](support-request-handling.md). The event `pt:event/approved-knowledge-publishing/published-language-for-grounded-answers` is consumed by the Ontology-grounded answering tool design (confirmations of 10 December 2026, point 23).
 - Specifications: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
 - Rules: none in a catalog. Product ontology guidelines, rules 2 and 3 (Established).
-- Decisions: none.
+- Decisions: steward survey, Product Ontology 13 (the correction notice crosses on this row); Product Ontology 11 and open register 4, pt4-062 (what Customer support sends back travels on its own row). Open register, pt-106, is the work item that added the correction notice to this row.
 
 ## Open questions
 
 1. Whether the product's own AI agent, when it answers customers, is on this link or on another; not examined.
-2. How Customer support reports a meaning it finds wrong or missing. The map carries "questions & complaints" to Customer feedback & discovery only; no row runs back to Catalog stewardship & change control.
+2. Settled (Product Ontology 11; open register 4, pt4-062): recurring unanswered questions and suspected catalog errors go back on their own row, not on this one.
 3. The row carries "grounded answers"; what is exposed is the published language answers are grounded in. The answers themselves are Customer support's.

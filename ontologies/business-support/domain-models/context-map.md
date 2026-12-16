@@ -69,7 +69,7 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Product economics & profit participation | Team budget & profit-share allocation | Business Support's own share of company-wide distributable profit, issued once confirmed against the books (P-12) | Business Support receives its own share as every team does, once the figure is confirmed against the books (fifth open register, bss5-052) |
 | Regulatory & compliance advisory | Contract support | regulatory terms | Contracts carry the legal constraints |
 | Contract support | Intellectual property support | IP clauses | Contracts decide who owns what |
-| Regulatory & compliance advisory | Privacy & data protection | legal requirements | Privacy rules come from law |
+| Regulatory & compliance advisory | Privacy & data protection | explanation of privacy law on request | Privacy rules come from law |
 | TMLU facilitation | Conflict coaching & advice | unfulfilled commitments | An unmet commitment goes to conflict coaching after direct discussion and renegotiation |
 | Conflict coaching & advice | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that conflict coaching can't settle need consensus facilitation, then escalation |
 | Team & individual coaching | Conflict coaching & advice (both ways) | anonymised patterns | The two kinds of coaching learn from each other without naming people |
@@ -362,7 +362,7 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | People-practice training & materials | role & pay frameworks | Into Business Support |
 | TMLU facilitation | TMLU procedures | Into Business Support |
 | Security policy & risk | security risk; risk insight back | Two-way |
-| Privacy & data protection | privacy obligations | Two-way |
+| Privacy & data protection | The published obligations register (privacy obligations), read directly from Compliance (Legal 14) | Into Business Support |
 | Regulatory & compliance advisory | Legal advice and case support on disputes and litigation | Out to the team |
 | Regulatory & compliance advisory | Legal constraint explanation for a financing, on request, to Finance & Investor Relations (New investor relations, Capital planning or Existing investor relations, whichever is named as instructing); Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Out to the team |
 | Contract support | Contract drafting for vendors every product depends on | Out to the team |

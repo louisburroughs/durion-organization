@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -11,7 +12,7 @@ context_map_link:
   carries: security risk
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/security-policy-risk, mgmt:subdomain/enterprise-risk]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, bss:catalog/capability/security-risk-assessment, bss:catalog/specification/security-risk-assessment]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, bss:catalog/capability/security-risk-assessment, bss:catalog/specification/security-risk-assessment, ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)]
 ---
 
 # Security policy & risk to Enterprise risk, security risk: cross-domain contract
@@ -49,23 +50,23 @@ An **agreed message**: rated security risk is passed to Enterprise risk. It is n
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Security policy & risk | Pass approved, rated security risk | Pass a rating the Security risk architect has not approved; record a risk as accepted |
-| Enterprise risk | Receive the rated security risk for the enterprise risk register | Accept a security risk for the owning team (the owning team accepts, within the risk appetite, recorded in Security policy & risk; Data Management & Security 11). Open: whether it may change a rating |
+| Enterprise risk | Receive the rated security risk for the enterprise risk register | Accept a security risk for the owning team (the owning team accepts, within the risk appetite, recorded in Security policy & risk; Data Management & Security 11). *Proposed:* Open: whether it may change a rating |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Security risk | Business Support | In the Business Support glossary |
-| Risk rating | Open | In no glossary; the scale is not defined |
-| Enterprise risk register | Open | The Management Team's term; not checked in the Management glossary in this run |
+| *Proposed.* Security risk | Business Support | Not defined in the Business Support glossary; used in "Security risk assessment" |
+| *Proposed.* Risk rating | Business Support | The scale is not defined |
+| Enterprise risk register | Management | Management glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Enterprise risk relies on a rating that is not approved | `bss.not-ready.security-risk-assessment-not-approved` | Waits for the approval |
-| A risk is to be passed and no rating scale is defined | `bss.undecided.security-risk-rating-scale` | Raises the open question |
-| A risk left untreated is to be accepted and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-risk-treatment-and-acceptance`, settled by Data Management & Security 11) | Raises the open question; nothing is accepted against an assumed appetite |
+| *Proposed.* Enterprise risk relies on a rating that is not approved | `bss.not-ready.security-risk-assessment-not-approved` | Waits for the approval |
+| *Proposed.* A risk is to be passed and no rating scale is defined | `bss.undecided.security-risk-rating-scale` | Raises the open question |
+| *Proposed.* A risk left untreated is to be accepted and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-risk-treatment-and-acceptance`, settled by Data Management & Security 11) | Raises the open question; nothing is accepted against an assumed appetite |
 
 ## Links
 

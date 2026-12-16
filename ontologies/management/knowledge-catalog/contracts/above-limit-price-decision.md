@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/above-limit-price-decision
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/above-limit-price-decision
@@ -18,6 +19,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 24)
 ---
 
 # Above-limit price decision: capability contract
@@ -28,7 +30,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028); or, for a service credit or refund, Customer success & accounts, sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund` on the row "Above-limit credit or refund: the team's request; Governance's recorded exception or decline back" (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle; open register 3, pt3-025; to be drawn in both maps). A credit or refund is measured as the 12-month total of discretionary credits and refunds to the same customer, contractual credits excluded (The Board, P-64); a negotiated discount counts as price (P-63) | may be | always |
+| A request for a price, credit or refund above the limit | The price, credit or refund and the reason; never customer identity beyond what the request needs | A Product Team: Pricing & subscriptions, sent by `pt:capability/price-setting` on the existing two-way row "Requests for a price outside the team pricing limit; the answer back" (Product Team context map; Management context map, Product Teams to Governance; open register 2, pt2-028); or, for a service credit or refund, Customer success & accounts, sent by `pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund` on the row "Above-limit credit or refund: the team's request; Governance's recorded exception or decline back" (Go-to-Market 7; Q-093, confirmed by The Board in the second confirmation cycle; open register 3, pt3-025). A credit or refund is measured as the 12-month total of discretionary credits and refunds to the same customer, contractual credits excluded (The Board, P-64); a negotiated discount counts as price (P-63) | may be | always |
 | The team pricing limit in force | The limit as Governance's record holds it. Draft value (The Board, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees, measured as P-17 says (the customer's current monthly recurring fee after agreed discount, before sales taxes; one twelfth of a yearly plan's fee; one-off fees left out); an upper dollar cap the Management Team sets (K-18, not the board) by P-03's rule, the figure at the first operating budget (open register 4) | Governance (Delegated limit setting) | no | always |
 | The decision of the accountable person | Approve or decline | Chief executive officer (The Board, R-31) | no | before an answer |
 
@@ -36,7 +38,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
-| The answer to the request | Approved as a recorded exception, or declined with reasons; recorded and returned to the team by the Corporate secretary (The Board, R-31) | The team that asked: Pricing & subscriptions, or Customer success & accounts for a credit or refund (Q-093), where one event, `mgmt:event/above-limit-price-decision/price-exception-decided` (approved or declined), is consumed by `pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision` (pt3-025). The recorded exception goes to Revenue collection & billing operations with the credit or refund on the existing contract; nothing goes from here straight to refund and credit issuance (mgmt3-047). For a credit or refund the event travels on `pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund` (mgmt4-011) | no for a price; for a credit or refund, yes where the customer is a person (mgmt5-075, fifth open register: event and outputs agree; Data Management & Security's review still to come) |
+| The answer to the request | Approved as a recorded exception, or declined with reasons; recorded and returned to the team by the Corporate secretary (The Board, R-31) | The team that asked: Pricing & subscriptions, or Customer success & accounts for a credit or refund (Q-093), where one event, `mgmt:event/above-limit-price-decision/price-exception-decided` (approved or declined), is consumed by `pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision` (pt3-025). The recorded exception goes to Revenue collection & billing operations with the credit or refund on the existing contract; nothing goes from here straight to refund and credit issuance (mgmt3-047). For a credit or refund the event travels on `pt:catalog/contract/customer-success-accounts-to-governance-above-limit-credit-or-refund` (mgmt4-011) | *Proposed:* no for a price; for a credit or refund, yes where the customer is a person (mgmt5-075, fifth open register: event and outputs agree; Data Management & Security's review still to come) |
 | The recorded exception | The one price, credit or refund approved | Governance (record); read at stage 1 of `mgmt:journey/delegated-limit-setting` as evidence that a limit may no longer fit (open register 2, mgmt2-058) | no |
 
 ## Preconditions
@@ -55,13 +57,13 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md) once added; all three are *new* (see the notes file).
+Codes are defined in the Management Team's [`errors.md`](errors.md).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A price within the limit is sent here | `mgmt.declined.price-within-team-limit` (*new*) | Nothing is recorded (guarantee 4) | The team decides it |
-| The accountable person declines the request | `mgmt.declined.above-limit-price-not-approved` (*new*) | No exception is recorded (guarantee 3) | The team revises and may ask again |
-| An exception is to be recorded and nobody has approved it | `mgmt.not-ready.above-limit-price-not-approved` (*new*) | Nothing is recorded (guarantee 1) | Takes the request to the accountable person |
+| A price within the limit is sent here | `mgmt.declined.price-within-team-limit` | Nothing is recorded (guarantee 4) | The team decides it |
+| The accountable person declines the request | `mgmt.declined.above-limit-price-not-approved` | No exception is recorded (guarantee 3) | *Proposed:* The team revises and may ask again |
+| An exception is to be recorded and nobody has approved it | `mgmt.not-ready.above-limit-price-not-approved` | Nothing is recorded (guarantee 1) | Takes the request to the accountable person |
 
 ## Rules enforced
 

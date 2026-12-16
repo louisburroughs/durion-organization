@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/candidate-screening-support-to-bss-membership-hiring-screened-candidates
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -38,9 +39,9 @@ Candidate screening support (People Enablement) owns the meaning of "screened ca
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The team's own event `bss:event/member-selection/screening-requested`, from `bss:operation/member-selection/request-screening` (event id named in the fourth open register, bss4-014; a Proposal until agreed with `bss-team-management`, who emits it) |
+| Screening request | That the team has an open vacancy and asks for screening; no candidate data | no | To start; no request, no screening. The team's own event `bss:event/member-selection/screening-requested`, from `bss:operation/member-selection/request-screening` (event id named in the fourth open register, bss4-014; emitted by `bss-team-management`'s `member-selection.yaml`) |
 | Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2) |
-| End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | As for a Product Team (bss3-027); the Business Support Team's end event is not named (open question 2) |
+| End of the hiring | That the hiring for the vacancy has ended, so non-hire records fall under the retention schedule | no | *Proposed:* As for a Product Team (bss3-027); the Business Support Team's end event is not named (open question 2) |
 
 ## Permitted interactions
 
@@ -67,7 +68,7 @@ This is a **service the team requests**. Business Support approves nothing about
 | The request asks Candidate screening support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
 | The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
 | The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection |
-| No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
+| *Proposed.* No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
 
 ## Links
 
@@ -77,6 +78,6 @@ This is a **service the team requests**. Business Support approves nothing about
 
 ## Open questions
 
-1. The event id `bss:event/member-selection/screening-requested` mirrors the Product Team's and the Management Team's (mgmt4-043). It is a Proposal until `bss-team-management` adds the `emits` entry to `member-selection.yaml`.
+1. The event id `bss:event/member-selection/screening-requested` mirrors the Product Team's and the Management Team's (mgmt4-043). *Settled:* `bss-team-management` has added the `emits` entry to `member-selection.yaml` and agrees the id.
 2. Which Business Support event tells Candidate screening support that the team's hiring has ended is not named; until it is, non-hire record disposal for the team's own hiring has no start event.
 3. Who tells candidates not selected the outcome stays open (`member-selection` contract open question 6).

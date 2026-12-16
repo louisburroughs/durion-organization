@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/supplier-invoice-processing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/supplier-invoice-processing
@@ -31,9 +32,9 @@ Promises the rest of Payables, and Procurement, that a supplier's invoice counts
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The supplier's invoice | What the supplier asks to be paid, and for what (context map, Suppliers and Payables: "Invoices, payments") | Suppliers (external party, through an anti-corruption layer). Open: whether also through the Corporate buyer (entry, open question 7) | no by kind; yes where the supplier is an individual (held in Payables) | always |
+| The supplier's invoice | What the supplier asks to be paid, and for what (context map, Suppliers and Payables: "Invoices, payments") | Suppliers (external party, through an anti-corruption layer). *Proposed:* Open: whether also through the Corporate buyer (entry, open question 7) | no by kind; yes where the supplier is an individual (held in Payables) | always |
 | The purchase for payment | That an order has been placed for the corporation (Management glossary, "Purchase for payment"; procurement-to-payables contract, Exposed) | Procurement (Shared Operations) | as above | always, for a purchase of the corporation |
-| A team's purchase for payment | A purchase a Product Team has made within its limits (context map, Product Teams and Payables). Open: whether it is matched here (entry, open question 4) | Purchasing & outside services (Product Team) | as above | Open |
+| *Proposed.* A team's purchase for payment | A purchase a Product Team has made within its limits (context map, Product Teams and Payables). Open: whether it is matched here (entry, open question 4) | Purchasing & outside services (Product Team) | as above | Open |
 
 ## Outputs
 
@@ -41,7 +42,7 @@ Promises the rest of Payables, and Procurement, that a supplier's invoice counts
 | --- | --- | --- | --- |
 | The matched invoice | That the invoice has been matched to the purchase and is due (Management glossary, "Matched invoice") | Payables (same subdomain): supplier payment, team purchase payment | yes where the supplier is an individual |
 | The invoice that could not be matched | That an invoice has no purchase, or cannot be matched to it, and why | Payables specialist | as above |
-| What became of the invoice | Whether it is received, matched or with a person. *Proposed:* shape only | Payables. Open: nothing carries it back to Procurement or the supplier | no |
+| *Proposed.* What became of the invoice | Whether it is received, matched or with a person. *Proposed:* shape only | Payables. Open: nothing carries it back to Procurement or the supplier | no |
 
 ## Preconditions
 
@@ -52,11 +53,11 @@ Promises the rest of Payables, and Procurement, that a supplier's invoice counts
 
 1. An invoice is a matched invoice only when it has been matched to a purchase passed on for payment ("A supplier's invoice is matched to the purchase it belongs to").
 2. An invoice for a purchase that was not passed on is not matched, and nothing is supplied for payment for it ("An invoice for a purchase that was not passed on is not matched").
-3. An invoice that cannot be matched to its purchase is not treated as matched and reaches the Payables specialist ("An invoice that cannot be matched to its purchase reaches a person"; rests on the capability's candidate mode).
+3. *Proposed.* An invoice that cannot be matched to its purchase is not treated as matched and reaches the Payables specialist ("An invoice that cannot be matched to its purchase reaches a person"; rests on the capability's candidate mode).
 4. Matching places or changes no order ("Matching an invoice places no order and pays nobody").
 5. Matching pays nobody and supplies nothing to a payment run by itself ("Matching an invoice places no order and pays nobody"; supplier payment contract, guarantees 1 and 3).
-6. No invoice is treated as matched on an assumed tolerance: what counts as a match is not recorded (entry, open question 1; no scenario).
-7. Matches made with no person present are reviewed afterwards by the accountable role (rests on the capability's candidate mode; no scenario).
+6. *Proposed.* No invoice is treated as matched on an assumed tolerance: what counts as a match is not recorded (entry, open question 1; no scenario).
+7. *Proposed.* Matches made with no person present are reviewed afterwards by the accountable role (rests on the capability's candidate mode; no scenario).
 
 ## Error behaviour
 
@@ -66,14 +67,14 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | --- | --- | --- | --- |
 | A match is asked for and no invoice has been received | `mgmt.not-ready.supplier-invoice-not-received` (*new*) | Nothing is matched | Waits for the supplier's invoice |
 | An invoice arrives for a purchase Procurement has not passed on | `mgmt.not-found.purchase-not-passed-for-payment` | The invoice is not matched (guarantee 2) | Payables asks Procurement whether the purchase was placed; nothing is matched meanwhile |
-| An invoice arrives for a team's purchase no team has passed on | `mgmt.not-found.team-purchase-not-passed-for-payment` | The invoice is not matched (guarantee 2) | Asks the team whether it made the purchase |
-| The invoice cannot be matched to its purchase | `mgmt.declined.supplier-invoice-does-not-match-purchase` (*new*) | The invoice is not a matched invoice and has reached the Payables specialist (guarantee 3) | The Payables specialist takes it up; what may then be done is Open |
-| It must be settled what counts as a match, or within what tolerance an invoice may differ | `mgmt.undecided.invoice-match-tolerance-not-defined` (*new*) | Nothing is matched on an assumed tolerance (guarantee 6) | Stops and raises the open question (entry, open question 1) |
-| It must be settled what a person may do with a mismatched invoice | `mgmt.undecided.mismatched-invoice-resolution` (*new*) | The invoice stays unmatched | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* An invoice arrives for a team's purchase no team has passed on | `mgmt.not-found.team-purchase-not-passed-for-payment` | The invoice is not matched (guarantee 2) | Asks the team whether it made the purchase |
+| *Proposed.* The invoice cannot be matched to its purchase | `mgmt.declined.supplier-invoice-does-not-match-purchase` (*new*) | The invoice is not a matched invoice and has reached the Payables specialist (guarantee 3) | The Payables specialist takes it up; what may then be done is Open |
+| *Proposed.* It must be settled what counts as a match, or within what tolerance an invoice may differ | `mgmt.undecided.invoice-match-tolerance-not-defined` (*new*) | Nothing is matched on an assumed tolerance (guarantee 6) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* It must be settled what a person may do with a mismatched invoice | `mgmt.undecided.mismatched-invoice-resolution` (*new*) | The invoice stays unmatched | Stops and raises the open question (entry, open question 2) |
 | A matched invoice is to be passed on for payment and the requester has not confirmed receipt (Shared Operations 9) | `mgmt.not-ready.receipt-not-confirmed` | The invoice may be matched but nothing is supplied for payment | Waits for the requester's confirmation of receipt on the row "Confirmation of receipt before an invoice is payable" (first open register mgmt-074) |
-| It must be settled whether a team's purchase is matched here or in team purchase payment | `mgmt.undecided.team-purchase-invoice-matching-owner` (*new*) | Nothing is assumed about where it is matched | Stops and raises the open question (entry, open question 4) |
-| The same invoice is received again | `mgmt.undecided.supplier-invoice-received-twice` (*new*) | Nothing is matched a second time by assumption | Stops and raises the open question (entry, open question 8) |
-| An invoice is asked about and none is held | `mgmt.not-found.supplier-invoice-not-found` (*new*) | Nothing is returned | Checks the purchase and the supplier |
+| *Proposed.* It must be settled whether a team's purchase is matched here or in team purchase payment | `mgmt.undecided.team-purchase-invoice-matching-owner` (*new*) | Nothing is assumed about where it is matched | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The same invoice is received again | `mgmt.undecided.supplier-invoice-received-twice` (*new*) | Nothing is matched a second time by assumption | Stops and raises the open question (entry, open question 8) |
+| *Proposed.* An invoice is asked about and none is held | `mgmt.not-found.supplier-invoice-not-found` (*new*) | Nothing is returned | Checks the purchase and the supplier |
 | An order is to be placed or changed here | `mgmt.not-permitted.order-change-outside-procurement` (*new*) | No order is placed or changed (guarantee 4) | Takes the need to Procurement, or to the Product Team for its own purchase |
 
 ## Rules enforced

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/service-request-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/service-request-intake
@@ -38,8 +39,8 @@ Promises a team that its request for a Business Support service is recorded as t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The recorded service request | That the team asked, for which service, as the person who asked worded it | Held in Service catalog & service levels; available to Service usage & demand reporting (context-map row "service usage": "Requests are recorded as usage") | as the input |
-| The routed service request | The recorded request, passed to the domain that provides the service | Consensus facilitation & escalation support, Conflict coaching & advice, Team & individual coaching or TMLU facilitation (Coaching & Advice 4; the context-map rows are decided and not yet in the maps) | as the input |
-| Routings for review | Which request was routed to which domain | Service request coordinator (`bss:role/service-request-coordinator`), for the review afterwards | no |
+| The routed service request | The recorded request, passed to the domain that provides the service | Consensus facilitation & escalation support, Conflict coaching & advice, Team & individual coaching or TMLU facilitation (Coaching & Advice 4; context-map rows in both teams' maps) | as the input |
+| *Proposed.* Routings for review | Which request was routed to which domain | Service request coordinator (`bss:role/service-request-coordinator`), for the review afterwards | no |
 
 ## Preconditions
 
@@ -53,7 +54,7 @@ Promises a team that its request for a Business Support service is recorded as t
 3. The request is taken as the team worded it; the team is not required to adopt Business Support's internal model to be served ("A team asks in its own terms"; context map, design principle 1).
 4. Intake never approves or refuses a request and is never a condition a team must meet; it tests no condition of the service asked for ("Intake is a service to the team and never an approval gate"; graph description of the Service request coordinator; *Proposed:* the last clause, entry open question 4).
 5. The recorded request is available to be recorded as service usage, and neither the request nor its record is a basis for charging a team ("A request is recorded as service usage and never as a basis for charging"; "Intake is a service to the team and never an approval gate").
-6. A request routed to a domain that does not provide the service is reviewed afterwards by the Service request coordinator and then routed to the domain that does ("A misrouted request is reviewed afterwards and reaches the domain that provides the service"; graph mode reason, candidate).
+6. *Proposed.* A request routed to a domain that does not provide the service is reviewed afterwards by the Service request coordinator and then routed to the domain that does ("A misrouted request is reviewed afterwards and reaches the domain that provides the service"; graph mode reason, candidate).
 7. Intake records and routes only a request a person made; AI never makes the request ("Only a request a person made is recorded"; Coaching & Advice 4).
 8. Intake receives no screening request and holds no candidate data; a screening request goes straight to Candidate screening support ("A screening request does not pass through intake"; People Enablement 1).
 9. Intake does not close a request itself: a request for a Coaching & Advice service closes with the team when the providing domain reports that the help has ended ("A request closes when the providing domain reports that help has ended"; Coaching & Advice 4).
@@ -62,13 +63,13 @@ Promises a team that its request for a Business Support service is recorded as t
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The service asked for is not in the catalog, so no request route is published for it | `bss.not-found.service-not-in-catalog` | The request is not routed as a listed service. Open: whether it is still recorded, and where it goes | Open: the candidate journey `bss:journey/unlisted-request-handling` covers it, with gaps of its own (entry, open question 7) |
-| It cannot be told which domain provides the service asked for | `bss.undecided.providing-domain-not-determined` | The request stays recorded (guarantee 1); no rule says what happens next | Stops and raises the open question (entry, open question 7) |
-| The request is to be handed to a providing domain outside Coaching & Advice as an agreed message | `bss.undecided.service-request-handover-message` | Open: for Coaching & Advice the row is decided (Coaching & Advice 4); a screening request does not pass through intake but goes straight to Candidate screening support (People Enablement 1); for the other providing domains no context-map row or cross-domain contract carries the request | Stops and raises the open question (open question 1) |
-| A request is asked about and none is recorded for that team and service | `bss.not-found.no-service-request-recorded` | Nothing is changed | The team asks for the service if it wants it |
+| *Proposed.* The service asked for is not in the catalog, so no request route is published for it | `bss.not-found.service-not-in-catalog` | The request is not routed as a listed service. Open: whether it is still recorded, and where it goes | Open: the candidate journey `bss:journey/unlisted-request-handling` covers it, with gaps of its own (entry, open question 7) |
+| *Proposed.* It cannot be told which domain provides the service asked for | `bss.undecided.providing-domain-not-determined` | The request stays recorded (guarantee 1); no rule says what happens next | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* The request is to be handed to a providing domain outside Coaching & Advice as an agreed message | `bss.undecided.service-request-handover-message` | Open: for Coaching & Advice the row is decided (Coaching & Advice 4); a screening request does not pass through intake but goes straight to Candidate screening support (People Enablement 1); for the other providing domains no context-map row or cross-domain contract carries the request | Stops and raises the open question (open question 1) |
+| *Proposed.* A request is asked about and none is recorded for that team and service | `bss.not-found.no-service-request-recorded` | Nothing is changed | The team asks for the service if it wants it |
 | The record of requests is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The record is not provided for that purpose; no team is charged (guarantee 5) | Nothing; teams are not charged for Business Support's services |
-| The team withdraws or changes its request after intake | `bss.undecided.service-request-withdrawn-or-changed` | Open | Stops and raises the open question (entry, open question 7) |
-| A request needs confidential handling (coaching) and something about it is to be recorded | `bss.undecided.confidential-request-record` | Open: what the intake record may hold is not decided; coaching content is never recorded | Stops and raises the open question (gap in `bss:journey/service-request-fulfilment`, stage 3) |
+| *Proposed.* The team withdraws or changes its request after intake | `bss.undecided.service-request-withdrawn-or-changed` | Open | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* A request needs confidential handling (coaching) and something about it is to be recorded | `bss.undecided.confidential-request-record` | Open: what the intake record may hold is not decided; coaching content is never recorded | Stops and raises the open question (gap in `bss:journey/service-request-fulfilment`, stage 3) |
 
 Conditions of the service asked for are not tested here: a request for individual coaching made on a member's behalf is refused in Team & individual coaching (`bss.not-ready.individual-coaching-not-requested`), not at intake (*Proposed:* guarantee 4).
 

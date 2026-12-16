@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -84,4 +85,4 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 ## Open questions
 
 1. The reporting period, and whether a report is issued when a team used nothing (as in the Product Team's contract).
-2. No consuming operation on the Management side is written; it is `mgmt-team-management`'s to add.
+2. *Settled:* Budget spend tracking (`mgmt:capability/budget-spend-tracking`) consumes it.

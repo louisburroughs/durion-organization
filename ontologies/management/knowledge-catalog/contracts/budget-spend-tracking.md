@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/budget-spend-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/budget-spend-tracking
@@ -18,6 +19,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17)
 ---
 
 # Budget spend tracking: capability contract
@@ -29,9 +31,9 @@ Promises the Management Team's members that the team's reported spending is comp
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The Management Team's operating budget | The agreed budget | Team budget & profit-share allocation (`mgmt:capability/operating-budget-planning`) | no | always |
-| The Management Team's own spend report | The team's expense and company-card spend for the period, against its budget | Payables (`mgmt:capability/team-spend-reporting`; graph relation). No context-map row | Open; flagged yes until decided (Team spend reporting contract) | always |
-| The team's actuals from the books | The team's recorded spending | Accounting & financial reporting (graph relation). No context-map row | Open; flagged yes until decided | Open: whether beside the report or only through it |
-| What counts as drift | The measure by which spending has departed from the budget | Open: not set | no | Open |
+| The Management Team's own spend report | The team's expense and company-card spend for the period, against its budget | Payables (`mgmt:capability/team-spend-reporting`; graph relation). No context-map row | *Proposed:* Open; flagged yes until decided (Team spend reporting contract) | always |
+| *Proposed.* The team's actuals from the books | The team's recorded spending | Accounting & financial reporting (graph relation). No context-map row | Open; flagged yes until decided | Open: whether beside the report or only through it |
+| *Proposed.* What counts as drift | The measure by which spending has departed from the budget | Open: not set | no | Open |
 | The team's usage report for the period | What the Management Team used of Business Support's services, counted per team and per service, as information and never as a charge; event `bss:event/team-usage-reporting/usage-report` | Service usage & demand reporting, Business Support Team, under `bss:catalog/contract/service-usage-demand-reporting-to-mgmt-team-budget-usage-reports`; read by the Management budget steward (R-09) | no | when issued (fifth open register bss5-024; bss4-015) |
 
 ## Outputs
@@ -62,29 +64,27 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The Management Team has no operating budget | `mgmt.not-ready.operating-budget-missing` (exists) | Nothing is compared (guarantee 2) | Sets the budget first, in the team's own budget journey |
-| No spend report has been issued to the Management Team for the period | `mgmt.not-found.spend-report-not-issued` (exists) | Nothing is compared | Asks again once the report has been issued |
+| *Proposed.* No spend report has been issued to the Management Team for the period | `mgmt.not-found.spend-report-not-issued` (exists) | Nothing is compared | Asks again once the report has been issued |
 | The spend is another team's (for example a Product Team's purchase) | `mgmt.not-permitted.not-management-team-spend` | Guarantee 5 | The team follows it in its own budget tracking; its report comes from Team spend reporting, in Payables |
 | The tracking is asked to change the budget or the books | `mgmt.not-permitted.tracking-changes-no-budget` | Guarantee 4 | Takes a budget change to the team's consensus decision; a correction of the books to Accounting & financial reporting |
-| It must be known whether spending has drifted, or what follows a drift | `mgmt.undecided.budget-drift-not-defined` | Open; the budget position is still given | Stops and raises the open question (open question 2) |
-| Spend against the corporation's own capital spending plan is to be tracked | `mgmt.undecided.capital-plan-spend-tracking` | Open | Stops and raises the open question (open question 4) |
-| The period to track is not closed, or no period is defined | `mgmt.undecided.spend-reporting-period` (exists) | Open | Stops and raises the open question |
+| *Proposed.* It must be known whether spending has drifted, or what follows a drift | `mgmt.undecided.budget-drift-not-defined` | Open; the budget position is still given | Stops and raises the open question (open question 2) |
+| *Proposed.* Spend against the corporation's own capital spending plan is to be tracked | `mgmt.undecided.capital-plan-spend-tracking` | Open | Stops and raises the open question (open question 4) |
+| *Proposed.* The period to track is not closed, or no period is defined | `mgmt.undecided.spend-reporting-period` (exists) | Open | Stops and raises the open question |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/spend-reported-back-to-each-team`: where the spend comes from (points 1 and 2), and guarantee 5 with point 4.
 - `pt:catalog/invariant/consensus-not-voting`, through the Management Team's consensus decision-making: guarantee 4 (a budget change is the team's).
 
-Guarantees 1 and 3 rest on the graph's description, mode and mode reason, which are candidates.
+Guarantees 1 and 3 rest on the accepted entry and the decided scenarios "The Management Team's spending is followed against its operating budget" and "Drift is made known so that plans are adjusted".
 
 ## Related capabilities
 
-Edges to capabilities of `pt:journey/product-purchase-to-payment` only.
+None. Product Team journeys no longer use this capability (steward survey, Team Management 17).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Budget spend tracking | (none) | | |
-
-None is reported. The journey places this capability in stage 7 beside the Product Team's Budget tracking and variance (`pt:capability/budget-tracking-and-variance`), after the payment of the supplier (stage 6). By guarantee 5 this capability compares nothing for a Product Team, so no source shows that anything it produces is needed by, starts or is ordered with another capability of the journey (open question 1).
 
 ## Links
 
@@ -96,7 +96,7 @@ None is reported. The journey places this capability in stage 7 beside the Produ
 
 ## Open questions
 
-1. Whether `pt:journey/product-purchase-to-payment`, stage 7, and `pt:journey/budget-tracking-and-variance`, stage 1, should use this capability at all, or Team spend reporting (entry, open question 1). Guarantee 5 follows the graph description.
+1. *Settled (steward survey decision, Team Management 17):* Product Team journeys use Team spend reporting in Payables instead.
 2. What counts as drift, who is told and when, and whether the capability itself adjusts plans (description) or work planning does (mode reason).
 3. No context-map row carries the Management Team's own spend report or its actuals to this subdomain; the tool design has no event.
 4. Whether spend against the corporation's own capital spending plan is tracked here (`mgmt:journey/mgmt-corporate-capital-spending`, stage 7).

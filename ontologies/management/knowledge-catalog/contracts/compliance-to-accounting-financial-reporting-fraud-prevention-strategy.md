@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -27,7 +28,7 @@ sources:
 
 # Fraud-prevention strategy: cross-domain contract
 
-Compliance makes its fraud-prevention strategy, and each revision of it, available to Accounting & financial reporting, which operates the fraud controls under it. It promises nothing about which controls Finance runs or how.
+The fraud-prevention strategy set in Compliance, and each revision of it, is made available to Accounting & financial reporting, where the fraud controls are operated under it. It promises nothing about which controls Finance runs or how.
 
 ## Context-map link realized
 
@@ -39,7 +40,7 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 ## Owner
 
-Compliance subdomain, Risk & Compliance domain, Management Team. It owns the meaning of the fraud-prevention strategy. Accounting & financial reporting (Finance & Investor Relations domain) is its customer: it owns the fraud controls, their operation and the investigation of suspected fraud. A subdomain says where the responsibility lives; the accountable role is a separate question.
+Compliance subdomain, Risk & Compliance domain, Management Team. It owns the meaning of the fraud-prevention strategy. Accounting & financial reporting (Finance & Investor Relations domain) is its customer: it owns the fraud controls, their operation and the investigation of suspected fraud, except where anyone in Accounting & financial reporting is implicated: then the finding passes to Compliance by named hand-over and Compliance has it investigated by an outside investigator (Finance & Investor Relations 9, as amended). A subdomain says where the responsibility lives; the accountable role is a separate question.
 
 ## Exposed
 
@@ -52,7 +53,7 @@ Compliance subdomain, Risk & Compliance domain, Management Team. It owns the mea
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Accounting & financial reporting on this link | Open: whether findings and the operation of the controls come back (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Accounting & financial reporting on this link | Open: whether the operation of the controls and control test results come back; fraud findings come back on their own row (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -61,9 +62,9 @@ Kind of interface: a published constraint inside the Management Team, in the ope
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Compliance | Set and revise the strategy and make each version available | Operate or change a fraud control: the controls sit in Accounting & financial reporting (policy, point 1) |
-| Compliance | | Establish facts about a suspected fraud or a person: that sits in financial fraud investigation |
+| Compliance | | Establish facts about a suspected fraud or a person: that sits in financial fraud investigation, except fraud implicating someone in Accounting & financial reporting, which is investigated under Compliance with an outside investigator (`mgmt:capability/controller-fraud-outside-investigation`; Finance & Investor Relations 9, as amended) |
 | Accounting & financial reporting | Operate the fraud controls under the strategy, including those for expenses and company cards (policy, point 4) | Set or change the strategy (policy, point 2) |
-| Accounting & financial reporting | | Operate a control as if the strategy called for it when no strategy has reached it (`mgmt.not-ready.fraud-prevention-strategy-not-received`) |
+| *Proposed.* Accounting & financial reporting | | Operate a control as if the strategy called for it when no strategy has reached it (`mgmt.not-ready.fraud-prevention-strategy-not-received`) |
 
 Who may change a control after a revision is open (`mgmt.undecided.fraud-control-change-authority`).
 
@@ -78,9 +79,9 @@ Who may change a control after a revision is open (`mgmt.undecided.fraud-control
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Accounting & financial reporting is to operate the controls and no strategy has reached it | `mgmt.not-ready.fraud-prevention-strategy-not-received` (existing) | Asks Compliance for the strategy |
-| The strategy is asked for and none has been set | `mgmt.not-found.fraud-prevention-strategy-not-set` (new) | Asks Compliance to set it |
-| What the strategy must contain is needed and not defined | `mgmt.undecided.fraud-prevention-strategy-content-not-defined` (new) | Stops and raises the open question |
+| *Proposed.* Accounting & financial reporting is to operate the controls and no strategy has reached it | `mgmt.not-ready.fraud-prevention-strategy-not-received` (existing) | Asks Compliance for the strategy |
+| *Proposed.* The strategy is asked for and none has been set | `mgmt.not-found.fraud-prevention-strategy-not-set` (new) | Asks Compliance to set it |
+| *Proposed.* What the strategy must contain is needed and not defined | `mgmt.undecided.fraud-prevention-strategy-content-not-defined` (new) | Stops and raises the open question |
 
 ## Links
 
@@ -92,6 +93,6 @@ Who may change a control after a revision is open (`mgmt.undecided.fraud-control
 ## Open questions
 
 1. What the strategy contains and which controls it calls for (policy, open question 1).
-2. Whether the operation of the controls, control test results and fraud findings come back from Accounting & financial reporting to Compliance: the row runs one way (policy, open question 2).
+2. Whether the operation of the controls and control test results come back from Accounting & financial reporting to Compliance (policy, open question 2). Fraud findings are decided: they reach Compliance without names, or by named hand-over where someone in Accounting & financial reporting is implicated, over the row Accounting & financial reporting to Compliance, not on this link (steward survey Finance & Investor Relations 9).
 3. Whether the strategy also reaches Payables directly (graph edge "application of the strategy to expenses and company cards"); no context-map row runs from Compliance to Payables.
 4. How a new version is made known to Accounting & financial reporting, and from when it applies.

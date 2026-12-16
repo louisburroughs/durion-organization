@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-employment-separation-original-tmlus
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -30,7 +31,7 @@ sources:
 
 # Original TMLUs for termination cases: cross-domain contract
 
-Governance supplies the original TMLU of the member concerned to Employment & separation when a case may lead to termination, and to nobody else. The original is personal data: this contract names it by kind only, and the record is held outside this repository.
+The original TMLU of the member concerned is supplied from Governance to Employment & separation when a case may lead to termination, and to nobody else. The original is personal data: this contract names it by kind only, and the record is held outside this repository.
 
 ## Context-map link realized
 
@@ -56,7 +57,7 @@ Source capability: `mgmt:capability/tmlu-procedure-stewardship` (graph edge to E
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| That a case that may lead to termination is open, and which member it concerns | A fact about the case; never its grounds | yes; held in Employment & separation | Before an original is supplied |
+| That a case that may lead to termination is open, and which member it concerns | A fact about the case; never its grounds | yes; held in Employment & separation | Before an original is supplied, and only once the member has been told that the case has started (Q-036; Board answer C-01) |
 
 ## Permitted interactions
 

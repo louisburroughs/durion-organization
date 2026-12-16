@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/analytics-data-preparation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/analytics-data-preparation
@@ -35,18 +36,18 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 | --- | --- | --- | --- | --- |
 | The need for an analysis | What decision or question the analysis serves | Business analyst; the role that needs it (Roadmap steward, Customer insight steward, Product marketer, Account executive, Pricing steward, Team finance steward) | no | always |
 | The framed question | The question the analysis must answer, as the Business analyst framed it | Business analyst | no | always |
-| Usage, customer and commercial data | The data the question needs | Business analytics and Go-to-Market (shared kernel). Billing and revenue data for the team's own product come from Revenue collection & billing operations (Management Team) on their own one-way row to Business analytics, read-only and not as booked revenue (third open register pt3-048; entry, open question 3). Open: no context-map row from Product Development, Customer success & accounts or Customer support (entry, open question 4) | De-identified by default; identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy (steward survey, Marketing & Analytics Enablement 11); held where it comes from | always |
+| Usage, customer and commercial data | The data the question needs | Business analytics and Go-to-Market (shared kernel). Billing and revenue data for the team's own product come from Revenue collection & billing operations (Management Team) on their own one-way row to Business analytics, read-only and not as booked revenue (third open register pt3-048; entry, open question 3). *Proposed:* Open: no context-map row from Product Development, Customer success & accounts or Customer support (entry, open question 4) | De-identified by default; identifiable customer data only where the customer contract and the applicable US state (or Canadian province) law allow, under Business Support's privacy policy (steward survey, Marketing & Analytics Enablement 11); held where it comes from | always |
 | The analytics method and data-use guidance | How the analysis and its data are done, with the method's version | Business analytics methods & training (Business Support Team; context-map row "analytics methods, training"), as adopted by the team | no | when the team has adopted one |
 | A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
-| The privacy requirements for customer data | What may be used | Privacy & data protection (Business Support Team). Open: no context-map row lands them in Business analytics (entry, open question 2) | no | when customer data is prepared |
+| *Proposed.* The privacy requirements for customer data | What may be used | Privacy & data protection (Business Support Team). Open: no context-map row lands them in Business analytics (entry, open question 2) | no | when customer data is prepared |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The analysis question | The question as framed, with the need it serves | Held in Business analytics | no |
-| Prepared data | Data made ready for the analysis of one question, with the method and version used, and marked where the method was retired while the work was in progress | Business analytics (Usage analysis, Customer analysis, Marketing effectiveness analysis, Channel performance analysis, Commercial results reporting) | Open, as the data (entry, open question 1) |
-| A data quality problem found | That data does not meet what the analysis needs; it carries no personal data (steward survey, Go-to-Market 19) | Data governance & stewardship (Business Support Team). Open: no context-map row (entry, open question 5) | no |
+| Prepared data | Data made ready for the analysis of one question, with the method and version used, and marked where the method was retired while the work was in progress | Business analytics (Usage analysis, Customer analysis, Marketing effectiveness analysis, Channel performance analysis, Commercial results reporting) | *Proposed:* Open, as the data (entry, open question 1) |
+| A data quality problem found | That data does not meet what the analysis needs; it carries no personal data (steward survey, Go-to-Market 19) | Data governance & stewardship (Business Support Team). *Proposed:* Open: no context-map row (entry, open question 5) | no |
 
 ## Preconditions
 
@@ -70,19 +71,19 @@ Promises the team's analysis capabilities that every analysis starts from a ques
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Data is to be prepared and no person has framed the question | `pt.not-ready.analysis-question-not-framed` | Nothing is prepared (guarantee 2) | Takes the need to the Business analyst to frame the question |
-| An analysis question is looked for and none is recorded | `pt.not-found.analysis-question-not-found` | Nothing is returned | States the need for the analysis |
+| *Proposed.* An analysis question is looked for and none is recorded | `pt.not-found.analysis-question-not-found` | Nothing is returned | States the need for the analysis |
 | Prepared data is asked for and the data has not been prepared for the question | `pt.not-ready.analytics-data-not-prepared` | No prepared data is given | Waits for the preparation, or has the question framed |
 | Findings are asked of the preparation | `pt.declined.prepared-data-is-not-a-finding` | Nothing is given as a finding (guarantee 4) | Asks the analysis capability that answers the question |
 | Prepared data is to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as prepared (guarantee 5) | States the method and version used |
-| Identifiable customer data is to be prepared and it is not known whether the customer contract and the applicable state or provincial law allow it (which states and provinces apply is not recorded) | `pt.undecided.customer-data-use-in-analysis` | The data is prepared de-identified; nothing that names a person is prepared on an assumption (guarantee 7) | Stops and raises the open question (entry, open question 1). The de-identified default is settled (Marketing & Analytics Enablement 11) |
-| Data from another domain of the team, or from Business Support's data governance, is needed and no context-map row carries it | `pt.undecided.analytics-data-source-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 4) |
-| A data quality problem is to be reported to Data governance & stewardship and no row carries it | `pt.undecided.data-quality-report-handover-not-agreed` | The problem is recorded with the question; nothing is sent on an unrecorded link | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Identifiable customer data is to be prepared and it is not known whether the customer contract and the applicable state or provincial law allow it (which states and provinces apply is not recorded) | `pt.undecided.customer-data-use-in-analysis` | The data is prepared de-identified; nothing that names a person is prepared on an assumption (guarantee 7) | Stops and raises the open question (entry, open question 1). The de-identified default is settled (Marketing & Analytics Enablement 11) |
+| *Proposed.* Data from another domain of the team, or from Business Support's data governance, is needed and no context-map row carries it | `pt.undecided.analytics-data-source-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 4) |
+| *Proposed.* A data quality problem is to be reported to Data governance & stewardship and no row carries it | `pt.undecided.data-quality-report-handover-not-agreed` | The problem is recorded with the question; nothing is sent on an unrecorded link | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 3.
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the undecided customer-data error; no requirement is published to Business analytics.
-- Guarantee 2 rests on the graph's mode (candidate); guarantee 4 on the graph's description, which puts findings in the analysis capabilities.
+- Guarantees 2 and 4 rest on decided scenarios of the accepted specification.
 
 ## Related capabilities
 
@@ -100,7 +101,7 @@ The `requires` edges from Usage analysis, Customer analysis, Marketing effective
 - Capability entry: [`../capabilities/analytics-data-preparation.md`](../capabilities/analytics-data-preparation.md)
 - Specification: [`../specifications/analytics-data-preparation.feature`](../specifications/analytics-data-preparation.feature)
 - Rules: [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md); [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: none
+- Decisions: Product Team steward survey, Go-to-Market 8 and 19; Business Support steward survey, Marketing & Analytics Enablement 11; third open register pt3-048
 - Cross-domain contracts it relies on: none written. The row "Business analytics | analytics methods, training | Into the Product Team" is owned on Business Support's side and has no cross-domain contract yet (`bss:catalog/contract/analytics-method-library`, Links).
 
 ## Open questions

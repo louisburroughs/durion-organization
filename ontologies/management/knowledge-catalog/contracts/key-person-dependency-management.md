@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/key-person-dependency-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/key-person-dependency-management
@@ -34,9 +35,9 @@ Promises the Management Team that it knows where its own work depends on a singl
 | --- | --- | --- | --- | --- |
 | The allocation of responsibilities | Which member holds which responsibility | Responsibilities & TMLUs (Responsibility allocation) | yes; held in Responsibilities & TMLUs | always |
 | The deputy cover | For each responsibility a member holds, the named deputy or the lack of one | Responsibilities & TMLUs (Responsibility deputy cover) | yes; held in Responsibilities & TMLUs | always (the description: "beyond the cover a named deputy gives") |
-| Knowledge, access and relationships held by one member | That a piece of knowledge, an account or a relationship the team's work relies on rests with one member; never credentials | The team's own records and the members concerned. Open: no role for a member as such; what counts as a critical account is undecided (entry, open question 7) | yes | always |
+| Knowledge, access and relationships held by one member | That a piece of knowledge, an account or a relationship the team's work relies on rests with one member; never credentials | The team's own records and the members concerned. *Proposed:* Open: no role for a member as such; what counts as a critical account is undecided (entry, open question 7) | yes | always |
 | The coverage findings | Subdomains with no responsible member, from the latest coverage review | Responsibilities & TMLUs (Responsibility coverage review) | no (a finding names a subdomain) | when a review has been held |
-| The call for inputs to the continuity plan | That the corporate continuity plan is being prepared or revised and inputs on critical people are gathered | Continuity and emergency coordinator (Enterprise risk). Open: no context-map row (entry, open question 1) | no | in `mgmt:journey/corporate-continuity-plan`, stage 1 |
+| The call for inputs to the continuity plan | That the corporate continuity plan is being prepared or revised and inputs on critical people are gathered | Continuity and emergency coordinator (Enterprise risk). *Proposed:* Open: no context-map row (entry, open question 1) | no | in `mgmt:journey/corporate-continuity-plan`, stage 1 |
 
 ## Outputs
 
@@ -46,15 +47,15 @@ Promises the Management Team that it knows where its own work depends on a singl
 | A dependency to cover by a deputy | Which responsibility needs a named deputy | Responsibilities & TMLUs (Responsibility deputy cover) | no (names a responsibility) |
 | A dependency that needs a responsibility moved | Which responsibility the team is asked to reallocate | Responsibilities & TMLUs (Responsibility allocation) | no (names a responsibility) |
 | A dependency only a new member can relieve | Which responsibility or capacity the team cannot cover from its present members; names no person (*Proposed*, following Member departure handover) | Membership & hiring; Management Team membership steward | no |
-| The team's input on critical people | Which of the Management Team's responsibilities depend on a single member | Enterprise risk (Corporate continuity planning; Continuity and emergency coordinator). Open: no context-map row; whether it names members (entry, open questions 1 and 2) | open; treated as by responsibility |
-| Accounts only one member holds | Open: what is passed, if anything; never credentials | Open (Workplace technology & support; graph, "emergency access to critical accounts held by one person"). No context-map row | Open |
+| The team's input on critical people | Which of the Management Team's responsibilities depend on a single member | Enterprise risk (Corporate continuity planning; Continuity and emergency coordinator). *Proposed:* Open: no context-map row; whether it names members (entry, open questions 1 and 2) | *Proposed:* open; treated as by responsibility |
+| *Proposed.* Accounts only one member holds | Open: what is passed, if anything; never credentials | Open (Workplace technology & support; graph, "emergency access to critical accounts held by one person"). No context-map row | Open |
 | The team's residual key-person dependency, for its risk report | The residual dependency, carried in the team's one approved risk report per cycle ("no risk" when none); a group too small to hide a person is merged or withheld, with the reason given (steward survey decisions, Risk & Compliance 5 and 7) | Project management ([Team risk reporting](team-risk-reporting.md), `mgmt:capability/team-risk-reporting`), which sends the Management Team's one risk report per cycle to Enterprise risk on the row "Project management to Enterprise risk" (second confirmation cycle, Q-083; The Board, C-14, 10 December 2026) | by responsibility; no member named |
 
 ## Preconditions
 
 1. An allocation of responsibilities among the Management Team's members exists (specification, Background; made true by `mgmt:capability/responsibility-allocation`).
 2. For taking a dependency on to deputy cover, reallocation or Membership & hiring: the dependency has been identified ("A dependency is reduced where it sits, not by this capability", Given).
-3. For passing a dependency to Membership & hiring: it has been found that neither a named deputy nor a reallocation within the team can relieve it ("A dependency only a new member can relieve is an input to the need, not a vacancy", Given). Open: who finds so (entry, open question 5).
+3. For passing a dependency to Membership & hiring: it has been found that neither a named deputy nor a reallocation within the team can relieve it ("A dependency only a new member can relieve is an input to the need, not a vacancy", Given). *Proposed:* Open: who finds so (entry, open question 5).
 4. For the input to the continuity plan: the plan is being prepared or revised and inputs on critical people are gathered ("The continuity plan receives the team's input without taking over the team's view", Given; journey stage 1).
 
 ## Guarantees
@@ -64,7 +65,7 @@ Promises the Management Team that it knows where its own work depends on a singl
 3. A dependency only a new member can relieve goes to Membership & hiring as an input to the membership need; no vacancy is opened and no need is stated on it by this capability ("A dependency only a new member can relieve is an input to the need, not a vacancy"; Management domain map, Decisions from review, 5 December 2026).
 4. In the continuity journey, which of the team's responsibilities depend on a single member is given to Corporate continuity planning; the team goes on managing its own key-person dependency and no company-wide view is assembled ("The continuity plan receives the team's input without taking over the team's view"; `pt:catalog/policy/team-manages-its-own-key-person-dependency`, point 2; `mgmt:catalog/contract/corporate-continuity-planning`, guarantee 5).
 5. The capability holds, grants and uses no access; emergency access to an account only one member holds is a matter for Workplace technology & support ("Emergency access to an account one member holds is not held here"; Management domain map, Decisions from review, break-glass access).
-6. No member is named in the input to the continuity plan on an assumed rule: the work stops on the open question (entry, open question 2). The team's residual key-person dependency reaches Enterprise risk only in the team's one approved risk report per cycle, and a group too small to hide a person is merged or withheld with the reason given (steward survey decisions, Risk & Compliance 5 and 7; second open register, Confirmation 16). No scenario yet.
+6. *Proposed:* No member is named in the input to the continuity plan on an assumed rule: the work stops on the open question (entry, open question 2). The team's residual key-person dependency reaches Enterprise risk only in the team's one approved risk report per cycle, and a group too small to hide a person is merged or withheld with the reason given (steward survey decisions, Risk & Compliance 5 and 7; second open register, Confirmation 16). No scenario yet.
 
 ## Error behaviour
 
@@ -73,13 +74,13 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). New codes a
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No allocation of responsibilities exists to work from | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | No dependency is listed | Has the responsibilities allocated (Responsibility allocation), then starts again |
-| A dependency is to be taken on or read and none has been identified for what is asked | `mgmt.not-found.key-person-dependency-not-found` (new) | Nothing is passed on; the absence is not a finding that no dependency exists | Has the team's key-person dependency identified first |
+| *Proposed.* A dependency is to be taken on or read and none has been identified for what is asked | `mgmt.not-found.key-person-dependency-not-found` (new) | Nothing is passed on; the absence is not a finding that no dependency exists | Has the team's key-person dependency identified first |
 | The capability is asked to name a deputy, reallocate a responsibility, open a vacancy or grant access | `mgmt.not-permitted.reduction-outside-key-person-dependency-management` (new) | Nothing of the deputy cover, the allocation, the vacancy or access changes (guarantees 2, 3 and 5) | Takes it to Responsibility deputy cover, Responsibility allocation, Membership & hiring or Workplace technology & support |
 | A view of another team's key-person dependency, or a company-wide view, is asked for or offered | `mgmt.not-permitted.company-wide-key-person-view` (new) | No view beyond the Management Team's own is assembled or held (guarantee 4) | Leaves each team's dependency with that team |
-| A dependency is to be passed to Membership & hiring and nobody has found that only a new member can relieve it | `mgmt.undecided.new-member-only-dependency-not-judged` (new) | Nothing is passed to Membership & hiring | Stops and raises the open question (entry, open question 5) |
-| The input to the continuity plan would name the member a dependency rests on | `mgmt.undecided.key-person-input-names-members` (new) | The input is given by responsibility only (guarantee 6) | Stops and raises the open question (entry, open question 2) |
-| Whether an account counts as critical is needed | `mgmt.undecided.critical-account-not-defined` (existing) | The account is listed as held by one member without being called critical | Stops and raises the open question (entry, open question 7) |
-| When a scheduled review of key-person dependency is due is needed | `mgmt.undecided.key-person-review-schedule-not-defined` (new) | No review is reported as due or overdue | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A dependency is to be passed to Membership & hiring and nobody has found that only a new member can relieve it | `mgmt.undecided.new-member-only-dependency-not-judged` (new) | Nothing is passed to Membership & hiring | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The input to the continuity plan would name the member a dependency rests on | `mgmt.undecided.key-person-input-names-members` (new) | The input is given by responsibility only (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Whether an account counts as critical is needed | `mgmt.undecided.critical-account-not-defined` (existing) | The account is listed as held by one member without being called critical | Stops and raises the open question (entry, open question 7) |
+| *Proposed.* When a scheduled review of key-person dependency is due is needed | `mgmt.undecided.key-person-review-schedule-not-defined` (new) | No review is reported as due or overdue | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 

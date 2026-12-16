@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/compliance-to-records-management-retention-records-to-preserve
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes: mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve
 contract_kind: cross-domain
 context_map_link:
@@ -19,7 +20,7 @@ graph_nodes:
   - bss:capability/legal-hold-handling
 sources:
   - ontologies/management/domain-models/context-map.md (section 3, Business Support Team, Compliance, "Legal hold requests ...")
-  - ontologies/business-support/domain-models/context-map.md (Records management & retention, "Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold")
+  - ontologies/business-support/domain-models/context-map.md (Records management & retention, "Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold; which records to preserve ...")
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (5)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-016; R-27, mgmt3-104)
@@ -32,7 +33,7 @@ sources:
 
 # Records to preserve under a legal hold the Records manager places: cross-domain contract
 
-When a legal hold on finance records is placed by the Records manager, because Accounting & financial reporting may be implicated, Compliance tells Records management & retention which records to preserve. It tells nothing else: not the hold notice, which Compliance keeps, and not who is implicated. The Board decided on 11 December 2026 that the contract goes to Records management & retention, not to Accounting & financial reporting (fourth open register, C-06). It replaces [`compliance-to-accounting-financial-reporting-records-to-preserve`](compliance-to-accounting-financial-reporting-records-to-preserve.md), now retired. Written by `mgmt-risk-compliance` in the fourth open register's apply; draft.
+When a legal hold on finance records is placed by the Records manager, because Accounting & financial reporting may be implicated, Records management & retention is told from Compliance which records to preserve, and nothing else: not the hold notice, which is kept in Compliance, and not who is implicated. The Board decided on 11 December 2026 that the contract goes to Records management & retention, not to Accounting & financial reporting (fourth open register, C-06). It replaces [`compliance-to-accounting-financial-reporting-records-to-preserve`](compliance-to-accounting-financial-reporting-records-to-preserve.md), now retired. Written by `mgmt-risk-compliance` in the fourth open register's apply; draft.
 
 ## Context-map link realized
 
@@ -40,7 +41,7 @@ When a legal hold on finance records is placed by the Records manager, because A
 | --- | --- | --- | --- |
 | Compliance | Records management & retention (Business Support) | Which records to preserve under the legal hold (never the hold notice, which Compliance holds) | The Compliance officer could not rule out that Accounting & financial reporting is implicated, so the Records manager places the hold (R-01, R-27) and receives what to preserve (C-06) |
 
-It travels on the existing row between Compliance and Business Support's Records management & retention (Management context map, section 3, "Legal hold requests and requests to widen or release them ..."; Business Support context map, Records management & retention, "Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold"). Neither row's label names what to preserve yet; widening both labels is for the cartographer (apply-4 notes, Context-map links implied).
+It travels on the existing row between Compliance and Business Support's Records management & retention (Management context map, section 3, "Legal hold requests and requests to widen or release them, also on behalf of Tax & statutory filings; which records to preserve ..."; Business Support context map, Records management & retention, "Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold; which records to preserve ..."). Both rows' labels name which records to preserve and the notice to suspend disposal back (The Board, C-06; R-01; fifth open register, mgmt5-010).
 
 ## Owner
 
@@ -88,7 +89,7 @@ Kind of interface: a legal obligation passed on to Business Support, which the r
 
 ## Open questions
 
-1. *Decided 11 December 2026 (fifth open register, mgmt5-010, consent):* `bss:operation/legal-hold-handling/propose-hold-scope` takes in which records to preserve as a second input (Owner). Its `consumes` entry for the event is Business Support's to write.
+1. *Decided 11 December 2026 (fifth open register, mgmt5-010, consent):* `bss:operation/legal-hold-handling/propose-hold-scope` takes in which records to preserve as a second input (Owner). Its `consumes` entry is in Business Support's tool design.
 2. *Decided 11 December 2026 (fifth open register, mgmt5-010, option a):* a confirmation comes back: the notice to suspend disposal from `approve-hold-scope` (Required).
 3. How the records are named (by class, store or reference) is not defined.
-4. Whether anything still goes to Accounting & financial reporting on this branch (for example, so that it does not dispose of the records in its own system): C-06 names only Records management & retention. To confirm.
+4. *Settled (C-06; approval round 5c, decided scenario):* nothing about the hold goes to Accounting & financial reporting on this branch: not the hold notice, the hold request, the judgement or which records to preserve.

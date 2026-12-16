@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/feedback-loop-closure
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/feedback-loop-closure
@@ -43,21 +44,21 @@ Promises customers who gave feedback that they are told what became of it, what 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted reply | What a customer is to be told became of its feedback, drafted from the agreed roadmap | Customer insight steward | yes; addressed to a customer contact |
-| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: through Customer support (steward survey, Product Evolution 19). Open: no context-map row carries the reply to either (open question 3) | yes, as above |
+| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: through Customer support (steward survey, Product Evolution 19). *Proposed:* Open: no context-map row carries the reply to either (open question 3) | yes, as above |
 
 ## Preconditions
 
 1. The team has agreed its roadmap by consensus (scenarios "Customers are told what became of their feedback once the roadmap is agreed" and "A reply rests only on the agreed roadmap"; made true by `pt:capability/roadmap-prioritization` with `pt:capability/consensus-decision-making`).
 2. The feedback the reply concerns is in the body of feedback; feedback not yet in it is added through Feedback collection and consolidation before any reply (first scenario; scenario "Feedback not yet in the body of feedback is added before a reply"; `pt:capability/feedback-collection-and-consolidation`; steward survey, Customer Experience 7).
-3. Before a reply is given: the Customer insight steward has approved it (scenario "No reply is given until a person has approved it"; graph mode reason).
+3. *Proposed.* Before a reply is given: the Customer insight steward has approved it (scenario "No reply is given until a person has approved it"; graph mode reason).
 
 ## Guarantees
 
 1. Customers whose feedback the round considered are told what was taken up and what was not ("Customers are told what became of their feedback once the roadmap is agreed"; graph description).
-2. No reply is given to a customer until the Customer insight steward has approved it; a drafted reply changes nothing for the customer ("No reply is given until a person has approved it"; rests on the candidate mode).
+2. *Proposed.* No reply is given to a customer until the Customer insight steward has approved it; a drafted reply changes nothing for the customer ("No reply is given until a person has approved it"; rests on the candidate mode).
 3. Nothing in a prioritization proposal or an order the team has not agreed is reported to customers as taken up or not taken up ("A reply rests only on the agreed roadmap"; `pt:catalog/contract/roadmap-prioritization`, guarantee 2).
 4. An approved reply to an account customer reaches it through the Customer success partner ("Account customers hear the outcome through the Customer success partner"; graph role edge).
-5. A declined reply is not given ("A declined reply is not given").
+5. *Proposed.* A declined reply is not given ("A declined reply is not given").
 6. No reply is given about feedback that is not in the body of feedback; such feedback is added there first, so every reply traces to the consolidated record ("Feedback not yet in the body of feedback is added before a reply"; Customer Experience 7).
 7. A reply reaches customers through Customer success & accounts and Customer support, and not directly from Customer feedback & discovery ("Customers hear the outcome through Customer success & accounts and Customer support"; steward survey, Product Evolution 19).
 8. Feedback the round did not consider gets a reply that it was received and is kept for a later round ("Feedback the round did not consider is acknowledged and kept"; open register 3, pt3-046 code 52).
@@ -73,12 +74,12 @@ It promises nothing about a customer who has left (open question 6), or about wh
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A reply is to be drafted and the team has not agreed the roadmap by consensus | `pt.not-ready.roadmap-order-not-agreed` | Nothing is reported to customers (guarantee 3) | Waits for the team's consensus decision |
-| A reply is to be drafted and the product has no agreed roadmap | `pt.not-found.roadmap-not-found` | Nothing is reported | Has one prioritized and agreed |
+| *Proposed.* A reply is to be drafted and the product has no agreed roadmap | `pt.not-found.roadmap-not-found` | Nothing is reported | Has one prioritized and agreed |
 | A reply is to be drafted for feedback not held in the body of feedback | `pt.not-found.consolidated-feedback-not-found` | No reply is drafted (guarantee 6) | Has the feedback added to the body of feedback in Feedback collection and consolidation, then drafts the reply |
-| A reply is to be given and the Customer insight steward has not approved it | `pt.not-ready.feedback-reply-not-approved` | It is not given (guarantee 2) | Has the Customer insight steward approve or decline it |
-| The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
-| A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
-| A reply is for a customer who has left, and no rule says whether or what (narrowed, open register 3, pt3-046 code 52; the other cases are settled by guarantees 8 to 10) | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open question 6) |
+| *Proposed.* A reply is to be given and the Customer insight steward has not approved it | `pt.not-ready.feedback-reply-not-approved` | It is not given (guarantee 2) | Has the Customer insight steward approve or decline it |
+| *Proposed.* The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
+| *Proposed.* A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
+| *Proposed.* A reply is for a customer who has left, and no rule says whether or what (narrowed, open register 3, pt3-046 code 52; the other cases are settled by guarantees 8 to 10) | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open question 6) |
 
 ## Rules enforced
 
@@ -108,7 +109,7 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 
 ## Open questions
 
-1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
+1. Settled (approval round 3): the capability sits in Customer feedback & discovery.
 2. Settled: the row "Product roadmap & improvement → Customer feedback & discovery: The roadmap outcome, for closing the loop with the customers who gave the feedback" is drawn (open register 3, pt3-046 code 56), so `pt.undecided.roadmap-outcome-handover-not-agreed` is no longer raised here and is for the steward to retire (open register 4, pt4-020). Still open: no cross-domain contract or event carries the row (`pt-product-evolution` owns it).
 3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
 4. Settled (open register 3, pt3-046 code 52): feedback the round did not consider is acknowledged as received and kept for a later round; no date is promised unless the item is agreed and handed to planning (guarantees 8 and 9). What is said of an item held but not scheduled follows the same two rules.

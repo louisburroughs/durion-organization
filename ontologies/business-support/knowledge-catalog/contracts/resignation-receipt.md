@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/resignation-receipt
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/resignation-receipt
@@ -28,15 +29,15 @@ Promises the Business Support Team that a member's resignation received in the t
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The member's resignation | That a Business Support Team member has told the team the member is resigning. What else it holds is Open (open question 1) | The member, received in Membership & hiring by the Business Support membership coordinator (no role in the graph stands for a member) | yes; held in Membership & hiring | always |
-| The team's membership | That the person is a member of the Business Support Team | Membership & hiring. Where it is recorded is Open (open question 6) | yes; held in Membership & hiring | always |
+| The member's resignation | That a Business Support Team member has told the team the member is resigning. *Proposed:* What else it holds is Open (open question 1) | The member, received in Membership & hiring by the Business Support membership coordinator (no role in the graph stands for a member) | yes; held in Membership & hiring | always |
+| The team's membership | That the person is a member of the Business Support Team | Membership & hiring. *Proposed:* Where it is recorded is Open (open question 6) | yes; held in Membership & hiring | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The resignation, passed on for the employment side | That a Business Support Team member has resigned | Employment & separation, Management Team (Employment and separation officer; context maps, "A team member's resignation, passed on for the employment side") | yes; held in Membership & hiring, and in Employment & separation once passed on |
-| Notice that a member is leaving | That the member's responsibilities need reallocating | Responsibilities & TMLUs (Business Support TMLU record keeper; graph, "reallocation of the departing member's responsibilities"). When it is given is Open (open question 3) | yes |
+| Notice that a member is leaving | That the member's responsibilities need reallocating | Responsibilities & TMLUs (Business Support TMLU record keeper; graph, "reallocation of the departing member's responsibilities"). *Proposed:* When it is given is Open (open question 3) | yes |
 
 ## Preconditions
 
@@ -48,7 +49,7 @@ Promises the Business Support Team that a member's resignation received in the t
 1. A resignation received in the team is passed to Employment & separation for the employment side ("A member's resignation is received in the team and passed on for the employment side"; Business Support domain map, Decisions from review, "Where is a team member's resignation handled?").
 2. The capability ends no employment and settles nothing of the employment side: the ending of the employment, final pay and benefits are handled in the Management Team ("The team does not handle the employment side of a resignation"; `mgmt:catalog/invariant/only-management-ends-employment`).
 3. Nothing is passed to Employment & separation for a person who is not a member of the Business Support Team ("A resignation starts in the member's own team").
-4. A resignation is received and passed on by a person holding the Business Support membership coordinator role; no AI agent receives it or passes it on ("A resignation is received by a person"; graph mode human-only, a candidate).
+4. *Proposed.* A resignation is received and passed on by a person holding the Business Support membership coordinator role; no AI agent receives it or passes it on ("A resignation is received by a person"; graph mode human-only, a candidate).
 5. The capability reallocates nothing and closes no TMLU record: the reallocation of the departing member's responsibilities is left to Responsibilities & TMLUs, which is given notice that the member is leaving so that the Business Support TMLU record keeper can track it ("The departing member's responsibilities are left to be reallocated in the team"; graph relation of the capability and edge from `bss:role/bss-tmlu-record-keeper`). When the notice is given is Open (open question 3).
 
 ## Error behaviour
@@ -60,9 +61,9 @@ Codes with the prefix `bss` are defined in the Business Support Team's [`errors.
 | The person concerned is not a member of the Business Support Team | `bss.not-found.person-not-a-team-member` | Nothing is passed on (guarantee 3) | Take it to the person's own team, where a resignation starts |
 | A resignation is to be passed on and none has been received in the team | `bss.not-ready.resignation-not-received` | Nothing is passed to Employment & separation | The Business Support membership coordinator receives the resignation from the member first |
 | The capability is asked to end, settle or change the employment side (ending the employment, final pay, benefits, equipment, access) | `bss.not-permitted.employment-side-outside-the-team` | Nothing of the employment side is changed (guarantee 2) | Employment & separation (Management Team) |
-| A member withdraws a resignation that has been passed on | `bss.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 4) |
-| A member leaves by a route the capability does not describe and no source assigns to it (a retirement) | `bss.undecided.departure-route-not-defined` | Open; nothing is passed on by this capability | Stop and raise the open question (open question 5). A termination, transfer or other separation is `bss:journey/member-departure-other-separation`, not this capability |
-| The member who resigns holds the Business Support membership coordinator role, or nobody holds it | `bss.undecided.resignation-receiver-not-defined` | Open: no source says who receives the resignation | Stop and raise the open question (open question 2) |
+| *Proposed.* A member withdraws a resignation that has been passed on | `bss.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 4) |
+| *Proposed.* A member leaves by a route the capability does not describe and no source assigns to it (a retirement) | `bss.undecided.departure-route-not-defined` | Open; nothing is passed on by this capability | Stop and raise the open question (open question 5). A termination, transfer or other separation is `bss:journey/member-departure-other-separation`, not this capability |
+| *Proposed.* The member who resigns holds the Business Support membership coordinator role, or nobody holds it | `bss.undecided.resignation-receiver-not-defined` | Open: no source says who receives the resignation | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
 

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -48,13 +49,13 @@ Source capability written so far: `mgmt:capability/venture-establishment` (graph
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Team capacity needs of a venture being established | Roles, skills and timing | no | When the venture is established with its mandate and funding envelope (venture establishment contract, guarantees 1 and 4) |
-| Team capacity needs of an existing product and team | Roles, skills and timing | no | Open (open question 1) |
+| Team capacity needs of an existing product and team | Roles, skills and timing | no | *Proposed:* Open (open question 1) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back | "No personal data flows back" (context map, section 2) | no | Open: whether Talent acquisition says when or whether a need can be met |
+| Nothing is recorded as flowing back | "No personal data flows back" (context map, section 2) | no | *Proposed:* Open: whether Talent acquisition says when or whether a need can be met |
 
 ## Permitted interactions
 
@@ -73,7 +74,7 @@ Kind of interface: an agreed, published message between two domains of one team.
 | --- | --- | --- |
 | Team capacity needs | Management | Named in the context map; not defined beyond roles, skills and timing |
 | Portfolio | Management | Always the product portfolio |
-| Published role | Management | Open: whether a need must be stated in published roles |
+| *Proposed.* Published role | Management | Open: whether a need must be stated in published roles |
 | Workforce plan | Management | What Talent acquisition draws up from the needs |
 
 ## Error behaviour
@@ -89,11 +90,11 @@ Kind of interface: an agreed, published message between two domains of one team.
 - Capability contracts on each side: Product portfolio management: [`venture-establishment`](venture-establishment.md). Talent acquisition: [`workforce-planning`](workforce-planning.md) (written by Human Resources).
 - Specifications: [`../specifications/venture-establishment.feature`](../specifications/venture-establishment.feature) ("Team capacity needs name roles, skills and timing, never a person")
 - Rules: none in the catalog; the "never named people" statement is in the context map only.
-- Decisions: none recorded on this link.
+- Decisions: Human Resources 15 (the workforce plan takes the portfolio's team capacity needs, not funding envelopes); Q-050, second confirmation cycle (the consumer is Workforce planning, not vacancy design).
 
 ## Open questions
 
 1. Which capability states the capacity needs of an existing product and team: the investment case has a capacity element but is "the single message sent to capital planning", and the context map's next steps list a "capacity request" as a published message of its own ([investment case management](../capabilities/investment-case-management.md), open question 1). This contract covers what the row states and the one source capability written so far.
-2. A person chosen as a first member, or for a team being rebuilt, is a named person. This link does not carry one, and no other context-map row does (venture establishment and Product Team rebuilding entries, open question 1).
+2. A person chosen as a first member, or for a team being rebuilt, is a named person. This link does not carry one. Settled in part (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries it yet (venture establishment and Product Team rebuilding entries, open question 1).
 3. Whether a need must be stated in published roles, and what "timing" covers.
 4. *Answered for the venture case* (Q-050, round 3, confirmed by The Board in the second confirmation cycle): `mgmt-human-resources` agrees; the consumer is `mgmt:operation/workforce-planning/propose-workforce-plan`, not vacancy design. Open question 1 (which capability states the needs of an existing product) stays open.

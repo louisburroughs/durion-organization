@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/fraud-prevention-strategy
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/fraud-prevention-strategy
@@ -35,7 +36,7 @@ Promises the corporation that its strategy against financial fraud is set in Com
 | A named hand-over of a finding that implicates someone in Accounting & financial reporting | The finding, naming the person it implicates, for an outside investigator | Accounting & financial reporting (financial fraud controls or investigation), by named hand-over to Compliance, over the same row (steward survey Finance & Investor Relations 9; Risk & Compliance 15) | yes: names a person; held in Compliance only for the outside investigation | when a finding implicates someone in Accounting & financial reporting |
 | Control test results for the fraud controls | Whether each tested fraud control works | Compliance (control testing; same subdomain) | no | when the strategy is reviewed after a test |
 | The fraud risk position | Fraud risk as recorded in the enterprise risk register | Enterprise risk (same domain; Enterprise risk officer) | no | when the strategy is set or reviewed |
-| The wish to read the strategy | Which version; an input fact, not a request that is approved | Accounting & financial reporting (Financial controller); Enterprise risk officer | no | when the strategy is read |
+| *Proposed.* The wish to read the strategy | Which version; an input fact, not a request that is approved | Accounting & financial reporting (Financial controller); Enterprise risk officer | no | when the strategy is read |
 
 ## Outputs
 
@@ -51,13 +52,13 @@ Promises the corporation that its strategy against financial fraud is set in Com
 
 ## Guarantees
 
-1. The strategy is set or revised in Compliance by a person; AI only helps with analysis and drafting ("The strategy is set in Compliance and Finance operates the controls under it"; graph mode, a candidate).
+1. The strategy is set or revised in Compliance by a person; *Proposed:* AI only helps with analysis and drafting ("The strategy is set in Compliance and Finance operates the controls under it"; graph mode, a candidate).
 2. The strategy, and each revision, reaches Accounting & financial reporting, where Finance operates the fraud controls under it and does not set or change it (same scenario; policy, points 2 and 3).
 3. A weakness a fraud case shows leads to a revision of the strategy, and no control is changed by the revision itself ("A weakness a fraud case shows leads to a revision of the strategy"; policy, point 1).
 4. Setting or revising the strategy operates no fraud control and establishes no facts about a person ("Setting the strategy operates no control and makes no finding about a person").
 5. Expenses and company cards are covered by the strategy and their fraud controls are operated in Accounting & financial reporting ("Expenses and company cards are covered by the strategy and controlled in Accounting & financial reporting"; policy, point 4).
 6. The fraud risk the strategy addresses is passed to Enterprise risk for the register ("The fraud risk the strategy addresses reaches the enterprise risk register"; graph edge).
-7. Nothing is invented where the strategy's content, its review interval or who agrees it is not recorded: the work stops on the open question (entry, open questions 1 and 2).
+7. *Proposed.* Nothing is invented where the strategy's content, its review interval or who agrees it is not recorded: the work stops on the open question (entry, open questions 1 and 2).
 8. Where suspected fraud implicates the Financial controller, or anyone else in Accounting & financial reporting, it is not investigated there: the finding passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator ("Fraud implicating the Financial controller is investigated under Compliance"; steward survey Risk & Compliance 15 and Finance & Investor Relations 9). The investigation runs in `mgmt:capability/controller-fraud-outside-investigation`; this contract promises only where it is placed.
 9. Every other finding reaches Compliance without names; the strategy is revised from what a finding shows about controls, never from who was involved (steward survey Finance & Investor Relations 9; guarantee 4). No scenario of its own.
 
@@ -68,10 +69,10 @@ All codes are *new*, proposed in this run's notes, except the two reused ones ma
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The strategy is asked for and none has been set | `mgmt.not-found.fraud-prevention-strategy-not-set` | Nothing is returned as the strategy | Has the strategy set |
-| The strategy is to be set and who agrees it (the Compliance officer or the Management Team) is not recorded | `mgmt.undecided.fraud-prevention-strategy-agreement-not-set` | The strategy is set by the accountable role holder and the use is flagged | Stops and raises the open question (entry, open question 1) |
-| What the strategy must contain, or how often it is reviewed, is needed | `mgmt.undecided.fraud-prevention-strategy-content-not-defined` | Nothing is assumed as content or interval (guarantee 7) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* The strategy is to be set and who agrees it (the Compliance officer or the Management Team) is not recorded | `mgmt.undecided.fraud-prevention-strategy-agreement-not-set` | The strategy is set by the accountable role holder and the use is flagged | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* What the strategy must contain, or how often it is reviewed, is needed | `mgmt.undecided.fraud-prevention-strategy-content-not-defined` | Nothing is assumed as content or interval (guarantee 7) | Stops and raises the open question (entry, open question 2) |
 | The strategy is asked to operate or change a control, or to establish facts about a person | `mgmt.not-permitted.fraud-strategy-operates-no-control-and-finds-no-facts` | Nothing of the kind is done (guarantee 4) | Takes the control to Accounting & financial reporting and the facts to financial fraud investigation |
-| A control is to be changed after a revision | `mgmt.undecided.fraud-control-change-authority` (existing) | The control stays as it was | Stops and raises the open question (financial fraud controls contract) |
+| *Proposed.* A control is to be changed after a revision | `mgmt.undecided.fraud-control-change-authority` (existing) | The control stays as it was | Stops and raises the open question (financial fraud controls contract) |
 | Accounting & financial reporting has not received the strategy | `mgmt.not-ready.fraud-prevention-strategy-not-received` (existing; raised on the Finance side) | No control is operated as if the strategy called for it | Compliance publishes the strategy |
 
 ## Rules enforced

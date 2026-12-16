@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/business-analytics-to-product-roadmap-improvement-usage-insights
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -40,13 +41,13 @@ Business analytics (Product Team, Go-to-Market) owns the meaning of "usage insig
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Usage insights | Analysis of how the product is used, across customers | Open: insights are about usage across customers; whether one may name a customer or a person is open | Once recorded from prepared data (`pt:catalog/contract/usage-analysis`, guarantees 1 and 2) |
+| Usage insights | Analysis of how the product is used, across customers | *Proposed:* Open: insights are about usage across customers; whether one may name a customer or a person is open | Once recorded from prepared data (`pt:catalog/contract/usage-analysis`, guarantees 1 and 2) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | The map shows nothing flowing back. Whether Product roadmap & improvement puts questions to Business analytics on this link is Open (question 1) | no | Open |
+| *Proposed.* Nothing recorded | The map shows nothing flowing back. Whether Product roadmap & improvement puts questions to Business analytics on this link is Open (question 1) | no | Open |
 
 ## Permitted interactions
 
@@ -55,26 +56,26 @@ An **agreed message** between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Business analytics | Report usage insights produced from prepared data | Report as an insight anything from data that has not been prepared; present an insight as a roadmap decision |
-| Product roadmap & improvement | Use the insights as evidence when the roadmap is prioritized | Treat an insight as the team's decision; the roadmap is decided by the team's consensus |
+| Product roadmap & improvement | Use the insights as evidence when the roadmap is prioritized, in the product results report, and (inside the domain) in Product health assessment | Treat an insight as the team's decision; the roadmap is decided by the team's consensus |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Usage insights | Product Team | In the glossary, as analysis "of how the product is used and of its results"; this capability's graph description covers usage only (question 2) |
+| *Proposed.* Usage insights | Product Team | In the glossary, as analysis "of how the product is used and of its results"; this capability's graph description covers usage only (question 2) |
 | Roadmap (agreed roadmap) | Product Team | In the glossary |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` | Asks the Business analyst, or prioritizes without them (whether insights are a condition of prioritization is open in the Roadmap prioritization contract) |
+| *Proposed.* Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` | Asks the Business analyst, or prioritizes without them (whether insights are a condition of prioritization is open in the Roadmap prioritization contract) |
 | The usage data has not been prepared | `pt.not-ready.analytics-data-not-prepared` | Waits |
 | An insight is asked for as the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Takes the insights to Roadmap prioritization |
 
 ## Links
 
-- Capability contracts on each side: [`usage-analysis.md`](usage-analysis.md); [`roadmap-prioritization.md`](roadmap-prioritization.md).
+- Capability contracts on each side: [`usage-analysis.md`](usage-analysis.md); [`roadmap-prioritization.md`](roadmap-prioritization.md); [`product-results-reporting.md`](product-results-reporting.md).
 - Specifications: [`../specifications/usage-analysis.feature`](../specifications/usage-analysis.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: none

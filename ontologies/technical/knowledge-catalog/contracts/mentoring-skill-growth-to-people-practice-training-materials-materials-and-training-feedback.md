@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -29,7 +30,7 @@ Promises People-practice training & materials (Business Support Team) that what 
 
 ## Context-map link realized
 
-- *Proposed* row, not yet in either map (open register 2, bss2-042, work for `context-map-cartographer`): Technical Team context map, section 4, Business Support Team: "Mentoring & skill growth | feedback on people-practice materials and training (aggregated) | Out to the team"; Business Support Team context map, Technical Team: "People-practice training & materials | feedback on people-practice materials and training, from Mentoring & skill growth (aggregated) | Into the Business Support Team".
+- Technical Team context map, section 4, Business Support Team: "Mentoring & skill growth | Feedback on Business Support's people-practice materials and training, from Learning effectiveness review, to People-practice training & materials, aggregated with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the team; feedback, not a gate (open register 2, bss2-042) | Out to the team"; Business Support Team context map, Technical Team: "People-practice training & materials | Feedback on Business Support's people-practice materials and training, from Mentoring & skill growth (Learning effectiveness review), aggregated with no member names and no assessment, development-plan or coaching content; feedback, not a gate (open register 2, bss2-042) | Into Business Support".
 - Pattern: customer-supplier, the Technical Team as customer of Business Support's materials and training (bss2-042; the cartographer to confirm). It is feedback for `bss:capability/people-practice-materials-feedback`, not a gate.
 
 ## Owner
@@ -83,7 +84,5 @@ Kind of interface: an **agreed message** from the Technical Team to the Business
 
 ## Open questions
 
-1. The context-map row is not drawn yet in either map; the wording above is proposed for `context-map-cartographer`, who confirms the pattern. Needs agreement from `bss-people-enablement`.
-2. The Business Support side does not yet name a consumed event; the two sides' ids are to be aligned (`bss-people-enablement`).
-3. Who may read the member feedback inside the Technical Team, whether it is held with the findings and for how long, is policy content (tech2-057, P) and is not answered here.
-4. How small a group of members may be before aggregated feedback could identify one is not stated anywhere; no rule is proposed here.
+1. *Closed:* who may read the raw member feedback (the Talent pathway steward and the Capability assessor only), that it is kept apart from progress records, and that each piece is deleted 12 months after collection unless a legal hold covers it, are decided (P-72, P-27, P-28; Learning effectiveness review, guarantees 9 and 10).
+2. How small a group of members may be before aggregated feedback could identify one is not stated anywhere; no rule is proposed here.

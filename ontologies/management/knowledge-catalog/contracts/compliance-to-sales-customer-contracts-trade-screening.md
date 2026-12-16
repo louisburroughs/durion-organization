@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/trade-compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes: mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
 contract_kind: cross-domain
 context_map_link:
@@ -33,12 +34,12 @@ sources:
 
 # Trade screening for a Product Team's customer: cross-domain contract
 
-What a Product Team may expect of the screening Compliance carries out on a prospective customer the team refers: a result it can act on, decided only in Compliance. It realizes the screening on the row between Compliance and Sales & customer contracts, which both graphs and the Product Team map already have. It was split from [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md) by the second confirmation cycle (Q-032, consent of `mgmt-risk-compliance`, `pt-go-to-market` and `pt-product-development`, confirmed by The Board on 10 December 2026). The programme and the product's classification stay on the Product engineering row, under [`compliance-to-product-engineering-trade-compliance-programme-and-classification`](compliance-to-product-engineering-trade-compliance-programme-and-classification.md).
+What a Product Team may expect of the screening done in Compliance on a prospective customer the team refers: a result it can act on, decided only in Compliance. It realizes the screening on the row between Compliance and Sales & customer contracts, which both graphs and both maps have. It was split from [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md) by the second confirmation cycle (Q-032, consent of `mgmt-risk-compliance`, `pt-go-to-market` and `pt-product-development`, confirmed by The Board on 10 December 2026). The programme and the product's classification stay on the Product engineering row, under [`compliance-to-product-engineering-trade-compliance-programme-and-classification`](compliance-to-product-engineering-trade-compliance-programme-and-classification.md).
 
 ## Context-map link realized
 
 - Product Team context map, "Management Team": `| Sales & customer contracts | Trade-screening referrals; the result back | Two-way |` (`ontologies/product-team/domain-models/context-map.md`).
-- Management context map, team interfaces: the Product Teams and Compliance row that carries "trade-screening referrals back, with the screening result out" (`ontologies/management/domain-models/context-map.md`). Under Q-032 (work item W-04) the cartographer splits the screening onto its own Compliance to Sales & customer contracts row, mirrored in both maps, and narrows the Product engineering row's label to "Trade-compliance programme".
+- Management context map, team interfaces: the Product Teams and Compliance row "Trade-screening referrals in, from Sales & customer contracts; the screening result out (Q-032)" (`ontologies/management/domain-models/context-map.md`).
 
 ## Owner
 
@@ -48,7 +49,7 @@ What a Product Team may expect of the screening Compliance carries out on a pros
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The screening result (`mgmt:event/sanctions-and-export-screening/screening-result`) | That a referred party is cleared, or that a match awaits a decision | yes where the party is a person; flagged yes until decided. Held in Compliance. Open: where and for how long | Once the party has been screened |
+| The screening result (`mgmt:event/sanctions-and-export-screening/screening-result`) | That a referred party is cleared, or that a match awaits a decision | yes where the party is a person; flagged yes until decided. Held in Compliance. *Proposed:* Open: where and for how long | Once the party has been screened |
 | The decision on a match (`mgmt:event/sanctions-and-export-screening/match-decision`) | That the party is cleared or blocked | as above | Once the Trade compliance officer has decided |
 
 Both events are consumed in Sales & customer contracts by `pt:operation/customer-screening-referral/record-screening-result` (Q-032).
@@ -57,7 +58,7 @@ Both events are consumed in Sales & customer contracts by `pt:operation/customer
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The party to be screened | The prospective customer's identity, as far as screening needs it. Open: which facts | yes where the party is a person; flagged yes until decided | With the referral, before terms are agreed (`pt:capability/customer-screening-referral`) |
+| The party to be screened | The prospective customer's identity, as far as screening needs it. *Proposed:* Open: which facts | yes where the party is a person; flagged yes until decided | With the referral, before terms are agreed (`pt:capability/customer-screening-referral`) |
 
 The product's classification is not required on this row: it comes back on the Product engineering row and is held in Compliance for screening (`compliance-to-product-engineering-trade-compliance-programme-and-classification`).
 
@@ -85,14 +86,14 @@ Codes are raised by the capability contract `mgmt:catalog/contract/sanctions-and
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The referral does not identify the party well enough to screen | `mgmt.not-ready.party-to-screen-not-identified` | Completes the referral and refers again |
+| *Proposed.* The referral does not identify the party well enough to screen | `mgmt.not-ready.party-to-screen-not-identified` | Completes the referral and refers again |
 | The result is asked for while a match awaits a decision | `mgmt.not-ready.screening-match-not-decided` | May go on negotiating; does not sign or activate until the decision clears the party (Go-to-Market 2) |
 | The decision on a match is that the party is blocked | `mgmt.declined.party-blocked-on-screening` | Closes the opportunity; the result binds (Go-to-Market 2) |
-| The programme has not said what is screened, against what | `mgmt.undecided.screening-scope-not-defined` | Stops and raises the open question |
+| *Proposed.* The programme has not said what is screened, against what | `mgmt.undecided.screening-scope-not-defined` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: Compliance: [`sanctions-and-export-screening`](sanctions-and-export-screening.md). Product Team: `pt:catalog/contract/customer-screening-referral`.
+- Capability contracts on each side: Compliance: [`sanctions-and-export-screening`](sanctions-and-export-screening.md). Product Team: [`customer-screening-referral`](../../../product-team/knowledge-catalog/contracts/customer-screening-referral.md).
 - Specifications: [`../specifications/sanctions-and-export-screening.feature`](../specifications/sanctions-and-export-screening.feature)
 - Rules: [`../policies/trade-compliance-programme-and-screening-sit-in-compliance.md`](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)
 - Decisions: Management domain map, Decisions from review, "Who owns trade compliance (sanctions screening, export control, product classification)?"; second confirmation cycle, Q-032 (10 December 2026).
@@ -100,7 +101,7 @@ Codes are raised by the capability contract `mgmt:catalog/contract/sanctions-and
 ## Open questions
 
 1. *Settled (second confirmation cycle, Q-032):* the other end of the screening is Sales & customer contracts, not Product engineering.
-2. *Decided 7 December 2026 (steward survey, Product Team, Go-to-Market 2):* a blocked result binds and closes the opportunity; negotiation may go on while a match awaits a decision; signing and activation wait for the result. What the prospect is told on a blocked result is not decided.
+2. *Decided 7 December 2026 (steward survey, Product Team, Go-to-Market 2):* a blocked result binds and closes the opportunity; negotiation may go on while a match awaits a decision; signing and activation wait for the result. A blocked prospect is given only the one fixed message that Durion cannot go ahead with the sale, from Sales & customer contracts; any further question is referred to Compliance (approval round 5c, decided scenario). What may be disclosed beyond that message is open (needs evidence, E-07).
 3. Which facts about a prospective customer are handed over, where the screening record is held and which privacy rules cover it. Needs agreement from `bss-data-management-security`.
-4. Self-service sign-ups have no referral by a person; whether this contract covers them is open.
+4. Settled in part (steward survey, Go-to-Market 2): a self-service sign-up is screened too and is not billed until its result is clear (Subscription order handling, guarantee 9). Still open: how a self-service sign-up is referred with no person, and whether this contract or another carries it.
 5. A vendor screened at selection (Product Teams and Compliance, "A request to screen a vendor at selection; the result back") and a proposed supplier from Procurement travel on their own rows, not this one.

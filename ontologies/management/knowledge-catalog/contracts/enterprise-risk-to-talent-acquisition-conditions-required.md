@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -15,6 +16,8 @@ graph_nodes:
   - mgmt:subdomain/enterprise-risk
   - mgmt:subdomain/talent-acquisition
   - mgmt:capability/conditions-of-employment-publication
+  - mgmt:capability/insurance-programme-management
+  - mgmt:capability/risk-assessment-and-treatment
 sources:
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Talent acquisition; section 2, Risk & Compliance to all domains; external parties, Insurers)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "How do insurers' requirements reach the published conditions of employment?"; open question 8)
@@ -22,11 +25,15 @@ sources:
   - mgmt:catalog/specification/conditions-of-employment-publication
   - mgmt:catalog/policy/hire-approval-on-published-conditions
   - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-031)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-06)
+  - mgmt:catalog/contract/insurance-programme-management
+  - mgmt:catalog/contract/risk-assessment-and-treatment
 ---
 
 # Conditions insurers and the risk position require: cross-domain contract
 
-Enterprise risk makes known to Talent acquisition each condition of employment that an insurer or the corporation's risk position requires, with its source, so that it can be kept and published with the other conditions of employment. It promises nothing about any one hire.
+Each condition of employment that an insurer or the corporation's risk position requires is made known from Enterprise risk to Talent acquisition, with its source, so that it can be kept and published with the other conditions of employment. It promises nothing about any one hire.
 
 ## Context-map link realized
 
@@ -48,7 +55,7 @@ Source capabilities in Enterprise risk (decided: second confirmation cycle, Q-03
 | --- | --- | --- | --- |
 | A condition an insurer requires of the people the corporation employs | A requirement and its source (the kind of cover it comes from) | no | When an insurer calls for it or changes it (capability entry, "Starts when") |
 | A condition the risk position requires | A requirement and its source in the risk position | no | When the risk position calls for it or changes it (capability entry, "Starts when") |
-| *Proposed:* notice that such a condition is changed or no longer required | A change to a requirement already handed over | no | Open (open question 3) |
+| *Proposed.* Notice that such a condition is changed or no longer required | A change to a requirement already handed over | no | Open (open question 3) |
 
 The conditions themselves are not defined (decision "Does new-hire intake approve the hire a team has selected?": "still to be defined"). This contract lists none.
 
@@ -56,7 +63,7 @@ The conditions themselves are not defined (decision "Does new-hire intake approv
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Talent acquisition | Open (open question 4) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Talent acquisition | Open (open question 4) | no | Open |
 
 No fact about a candidate, a selected person or a hire crosses this link in either direction. People risk reaches Enterprise risk only in aggregate, on a different link (Organizational well-being to Enterprise risk, "no individual data").
 
@@ -88,11 +95,11 @@ Whether Talent acquisition may reword, question or decline to publish a conditio
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A condition arrives without its source | `mgmt.not-ready.condition-source-missing` | Talent acquisition does not publish it and returns it to Enterprise risk for the source; no hire is tested against it meanwhile |
-| A condition is asked for and nothing defines one (the list is still to be defined) | `mgmt.undecided.conditions-not-defined` | Stop and raise an open question; no hire is declined on an undefined condition |
+| *Proposed.* A condition is asked for and nothing defines one (the list is still to be defined) | `mgmt.undecided.conditions-not-defined` | Stop and raise an open question; no hire is declined on an undefined condition |
 
 ## Links
 
-- Capability contracts on each side: Talent acquisition: `mgmt:catalog/contract/conditions-of-employment-publication` (written by Human Resources). Enterprise risk: [`insurance-programme-management`](insurance-programme-management.md) (guarantee 7) and [`risk-assessment-and-treatment`](risk-assessment-and-treatment.md) (open question 1).
+- Capability contracts on each side: Talent acquisition: [`conditions-of-employment-publication`](conditions-of-employment-publication.md). Enterprise risk: [`insurance-programme-management`](insurance-programme-management.md) (guarantee 7) and [`risk-assessment-and-treatment`](risk-assessment-and-treatment.md) (open question 1).
 - Specifications: [`../specifications/conditions-of-employment-publication.feature`](../specifications/conditions-of-employment-publication.feature)
 - Capability entry: [`../capabilities/conditions-of-employment-publication.md`](../capabilities/conditions-of-employment-publication.md)
 - Rules: [`../policies/hire-approval-on-published-conditions.md`](../policies/hire-approval-on-published-conditions.md), [`../policies/hiring-within-corporate-procedures.md`](../policies/hiring-within-corporate-procedures.md)
@@ -104,6 +111,6 @@ Whether Talent acquisition may reword, question or decline to publish a conditio
 2. "Risk position" and "source" of a condition are in no glossary. Parked (Management domain map).
 3. How a changed or withdrawn requirement is handed over, and what it means for a hire between selection and approval, is not settled (capability entry, Exceptions).
 4. Whether Enterprise risk needs anything back, for example confirmation to an insurer that a condition is published and applied, in aggregate only. Nothing records it. Parked.
-5. Whether Talent acquisition may question or decline to publish a condition received, and which role approves it (capability entry, open question 9; roles are candidates only). Parked with the role questions (Management domain map, open question 7).
+5. Whether Talent acquisition may question or decline to publish a condition received, and which role approves it (capability entry, open question 9). Parked with the role questions (Management domain map, open question 7).
 6. A requirement that is both an insurer's and the law's runs into the parked point on the obligations register and the conditions (Management domain map, open question 8, first item). Not re-raised here.
 7. No insurer's requirement and no jurisdiction is in the RAG: which conditions an insurer may lawfully require differs by US state, and in Canada by province. Nothing here states one.

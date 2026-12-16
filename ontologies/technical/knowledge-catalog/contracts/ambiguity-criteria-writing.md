@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/ambiguity-criteria-writing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/ambiguity-criteria-writing
@@ -23,7 +24,7 @@ sources:
 
 # Ambiguity criteria writing: capability contract
 
-Proposal (9 December 2026, `FINAL-SET.md` tech-040). Promises Domain agent methods that the criteria it uses to recognize an ambiguous or conflicting term or rule are written from the ontology engineering methods and approved by the Ontology methodologist before the ambiguity-detection method is tested against them; and promises that the criteria decide no meaning, bind no team and run nothing. The grouping of inputs and outputs is *Proposed*; the role and mode are Proposals.
+Proposal (9 December 2026, `FINAL-SET.md` tech-040). Promises Domain agent methods that the criteria it uses to recognize an ambiguous or conflicting term or rule are written from the ontology engineering methods and approved by the Ontology methodologist before the ambiguity-detection method is tested against them; and promises that the criteria decide no meaning, bind no team and run nothing. The grouping of inputs and outputs is *Proposed*; the mode is a Proposal; the roles were accepted in approval round 4a.
 
 ## Inputs
 
@@ -42,20 +43,20 @@ Proposal (9 December 2026, `FINAL-SET.md` tech-040). Promises Domain agent metho
 
 ## Preconditions
 
-1. For criteria to stand: the Ontology methodologist has approved them (graph mode reason, Proposal).
+1. For criteria to stand: the Ontology methodologist has approved them (scenario "Approved criteria are available to the ambiguity-detection method").
 2. For an approval or decline: a drafted version exists.
 3. For criteria to be read: an approved version exists (guarantee 1).
 
 ## Guarantees
 
-1. Only criteria the Ontology methodologist has approved are available to Domain agent methods; a drafted or declined version goes nowhere and any earlier approved criteria stand.
+1. Only criteria the Ontology methodologist has approved are available to Domain agent methods; *Proposed:* a drafted or declined version goes nowhere and any earlier approved criteria stand.
 2. The criteria decide no meaning: an ambiguity is raised as an open question and stewards resolve it (`pt:catalog/policy/domain-agents-propose-stewards-decide`).
 3. No version of `tech:capability/ambiguity-detection` is approved until approved criteria exist (decided 9 December 2026, `FINAL-SET.md` tech-040; AI & Agent Engineering 10).
 4. The criteria are used only for the missed-ambiguity test of `ambiguity-detection`; no test is made from them for other domain agent methods (`FINAL-SET.md` tech-041).
 5. The criteria change nothing in a team's ontology and bind no team; only a standard approved in Standards binds.
 6. The criteria hold no personal data.
 
-Not promised, because nothing recorded supports it: which kinds of ambiguity beyond the three named; how long writing takes.
+Not promised, because nothing recorded supports it: which kinds of ambiguity beyond the six set by P-84 (third open register); how long writing takes.
 
 ## Error behaviour
 
@@ -63,9 +64,9 @@ All codes are new and listed in the notes file `apply/tech-knowledge-engineering
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Criteria are used, or a method version is approved on them, before the Ontology methodologist has approved them | `tech.not-ready.ambiguity-criteria-not-approved` | Nothing uses the criteria (guarantees 1 and 3) | Takes the draft to the Ontology methodologist |
-| Criteria to approve, decline or read are not found | `tech.not-found.ambiguity-criteria-not-found` | Nothing changes | Names the criteria |
-| The Ontology methodologist declines a drafted version | `tech.declined.ambiguity-criteria-draft-not-accepted` | The draft goes nowhere; earlier approved criteria stand (guarantee 1) | Redrafts, or drops it |
+| *Proposed:* Criteria are used, or a method version is approved on them, before the Ontology methodologist has approved them | `tech.not-ready.ambiguity-criteria-not-approved` | Nothing uses the criteria (guarantees 1 and 3) | Takes the draft to the Ontology methodologist |
+| *Proposed.* Criteria to approve, decline or read are not found | `tech.not-found.ambiguity-criteria-not-found` | Nothing changes | Names the criteria |
+| *Proposed.* The Ontology methodologist declines a drafted version | `tech.declined.ambiguity-criteria-draft-not-accepted` | The draft goes nowhere; earlier approved criteria stand (guarantee 1) | Redrafts, or drops it |
 | The criteria are asked to resolve an ambiguity, change a team's ontology, or serve as the test of another method | `tech.declined.outside-ambiguity-criteria-writing` | Nothing of that is done (guarantees 2, 4 and 5) | Takes the ambiguity to the team's steward; uses the existing pilot or sandbox trial for another method |
 
 ## Rules enforced
@@ -91,6 +92,6 @@ Report only; proposed. See the graph changes in the notes of 9 December 2026.
 
 ## Open questions
 
-1. Kinds of ambiguity beyond the three named (entry, open question 1).
+1. Kinds of ambiguity beyond the six set by P-84, and whether "two maps that disagree" is one of them (entry, open question 1).
 2. Re-checking of open questions after a revision (entry, open question 2).
-3. Approver: this contract takes the Ontology methodologist as accountable and approver (Proposal); whether the Agent methods engineer also approves is not recorded.
+3. Approver: the Ontology methodologist is accountable and approves (round 4a; decided scenario 1); whether the Agent methods engineer also approves is not recorded.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -26,7 +27,7 @@ sources:
 
 # The board's appointee to Talent acquisition: cross-domain contract
 
-When the board has chosen and appointed a successor CEO or CTO, Governance passes the appointee to Talent acquisition so that the person joins through the usual new-hire intake. Only a board appointee crosses this link: no other hire, and nothing about the board's deliberations.
+When the board has chosen and appointed a successor CEO or CTO, the appointee is passed from Governance to Talent acquisition so that the person joins through the usual new-hire intake. Only a board appointee crosses this link: no other hire, and nothing about the board's deliberations.
 
 ## Context-map link realized
 
@@ -40,13 +41,13 @@ Drawn in [`ontologies/management/domain-models/context-map.md`](../../domain-mod
 
 Governance subdomain, Strategy & Governance domain, Management Team: it records the board's appointment. Talent acquisition (Human Resources domain) is its customer. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/board-reporting` (operation `record-board-decision`, event `mgmt:event/board-reporting/successor-appointed`, a draft name given by Governance under Q-018). Receiving capability: `mgmt:capability/new-hire-intake` (the receiving operation is `mgmt-human-resources`' to name).
+Source capability: `mgmt:capability/board-reporting` (operation `record-board-decision`, event `mgmt:event/board-reporting/successor-appointed`, a draft name given by Governance under Q-018). Receiving capability: `mgmt:capability/new-hire-intake` (receiving operation `mgmt:operation/new-hire-intake/record-selected-hire`, as its tool design names it; a design, not approved).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The board's appointee | That the board has chosen and appointed this person as successor CEO or CTO, and to which role | yes | When the board has appointed and Governance has recorded the appointment (board reporting contract, guarantee 11) |
+| The board's appointee | That the board has chosen and appointed this person as successor CEO or CTO, and to which role | yes | When the board has appointed and the appointment is recorded in Governance (board reporting contract, guarantee 11) |
 
 ## Required
 
@@ -81,5 +82,5 @@ Kind of interface: published language. The link carries the appointment only; ne
 
 ## Open questions
 
-1. Who sets the base pay of a successor CEO or CTO role stays open (`mgmt-human-resources`, parked in the Management domain map; Q-019).
+1. *Settled* (third open register, R-33): the board sets it at appointment, on a proposal benchmarked to the South Carolina market, and the Corporate secretary records it.
 2. Confirmation 1 is to be checked against the founding documents once they are in the RAG.

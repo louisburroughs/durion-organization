@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/strategy-to-capital-planning-strategic-priorities
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -54,7 +55,7 @@ A draft is never exposed as priorities (strategic theme setting contract, guaran
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Capital planning on this link | Open (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Capital planning on this link | Open (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -70,7 +71,7 @@ Kind of interface: an agreed message between two domains of one team. Finance tr
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Strategic priorities | none | Used in the context-map row and the graph; in no glossary (open question 1) |
+| *Proposed.* Strategic priorities | none | Used in the context-map row and the graph; in no glossary (open question 1) |
 | Corporate themes and goals | none | Domain map wording for what Strategy sets; in no glossary |
 | Portfolio | Management | Always the product portfolio; financial holdings are "investments" or "capital" |
 
@@ -78,15 +79,15 @@ Kind of interface: an agreed message between two domains of one team. Finance tr
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Priorities are asked for and no themes and goals have been set | `mgmt.not-found.themes-and-goals-not-set` | Capital planning waits or asks that they be set; what it does meanwhile is open |
-| Priorities change while an allocation rests on them | `mgmt.undecided.themes-changed-while-relied-on` | Stop and raise the open question |
+| Priorities are asked for and no themes and goals have been set | `mgmt.not-found.themes-and-goals-not-set` | Capital planning waits or asks that they be set; *Proposed:* what it does meanwhile is open |
+| *Proposed.* Priorities change while an allocation rests on them | `mgmt.undecided.themes-changed-while-relied-on` | Stop and raise the open question |
 
 ## Links
 
 - Capability contracts on each side: Strategy: [`strategic-theme-setting`](strategic-theme-setting.md). Capital planning: `mgmt:catalog/contract/capital-allocation` (written by Finance & Investor Relations).
 - Specifications: [`../specifications/strategic-theme-setting.feature`](../specifications/strategic-theme-setting.feature)
 - Rules: none in the catalog.
-- Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?" (its link to capital planning is defined in the context map).
+- Decisions: Management domain map, Decisions from review, "Where does product portfolio management sit?" (its link to capital planning is defined in the context map); Strategy & Governance 1 (how the themes and goals are agreed); Q-050, second confirmation cycle (the receiving operation).
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/team-decision-record
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/team-decision-record
@@ -11,6 +12,7 @@ sources:
   - pt:catalog/capability/team-decision-record
   - pt:catalog/specification/team-decision-record
   - pt:catalog/invariant/consensus-not-voting
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -35,7 +37,7 @@ Promises the members of a Product Team that what the team decision record shows 
 | --- | --- | --- | --- | --- |
 | The team's decision | What the team decided by consensus, and on which matter | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; none for a bonus structure. Held in Consensus decisions & escalation, the team's own records | always |
 | A received decision that binds the team | A decision taken outside the team that binds it, such as a declared emergency's binding decision, with its sender | The deciding body, for example the Management Team through Emergency referral and response (steward survey, Management 7) | depends on the decision | when one is received |
-| The confirmation of the wording | That the drafted entry states what the members agreed. Open: who confirms (open question 3) | The team's members; Consensus facilitator (candidate) | no | always, before the entry stands |
+| The confirmation of the wording | That the drafted entry states what the members agreed. Open: who confirms (open question 3) | *Proposed:* The team's members; Consensus facilitator | no | always, before the entry stands |
 | The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention (Business Support Team, Data Management & Security). Open: no context-map row carries it | no | for disposal |
 | A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention (Business Support Team) | no | when a hold is placed or lifted |
 
@@ -44,7 +46,7 @@ Promises the members of a Product Team that what the team decision record shows 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20); the Technical Team's `tech:capability/research-method-piloting`, which reads the hosting team's acceptance or refusal of a pilot invitation (open register 2, tech2-048; which context-map row carries it is open, question 11) | depends on the decision; none for a bonus structure and split |
-| That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
+| *Proposed.* That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions
 
@@ -54,7 +56,7 @@ Promises the members of a Product Team that what the team decision record shows 
 ## Guarantees
 
 1. A decision the team reached by consensus is held in the team decision record, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded"). The consensus outcome is the entry: it enters the record as part of Consensus decision-making, with no separate recording act after consensus (conflict 8, `OUTCOME.md`, answer A).
-2. A drafted entry whose wording has not been confirmed is not shown as the team's record ("A decision entry does not stand until its wording is confirmed").
+2. *Proposed.* A drafted entry whose wording has not been confirmed is not shown as the team's record ("A decision entry does not stand until its wording is confirmed").
 3. A matter the team has not reached consensus on is never shown as a decision of the team ("A matter without consensus is not recorded as a decision"). The capability decides nothing, and records no vote, majority or member's position.
 4. The decision record is not disposed of while a legal hold covers it; the team carries out the hold on the record it keeps ("A legal hold suspends disposal of the decision record").
 5. The record holds every decision that binds the team, including those it received (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not shown as the team's own consensus ("A received decision that binds the team is recorded"; steward survey, Management 7).
@@ -71,12 +73,12 @@ It promises nothing about whether the recorded decision fits the corporate rules
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An entry is asked for and the team has not reached consensus on the matter | `pt.not-ready.no-consensus-decision-to-record` | Nothing is recorded as a decision (guarantee 3) | Take the matter to the team's consensus decision (`pt:capability/consensus-decision-making`) |
-| A drafted entry is asked to stand and its wording has not been confirmed | `pt.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have the wording confirmed |
-| The wording of a draft is not accepted | `pt.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
+| *Proposed.* A drafted entry is asked to stand and its wording has not been confirmed | `pt.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have the wording confirmed |
+| *Proposed.* The wording of a draft is not accepted | `pt.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
 | A decision is looked for and the record holds no entry for it | `pt.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
 | An entry would state the bonus allocation of a named member | `pt.not-permitted.member-allocation-not-in-decision-record` | The allocation is not recorded here; the structure and the split can still be recorded (guarantee 7) | Keep the allocation in Profit participation allocation's own record (steward survey, Finance 4) |
 | Disposal is asked for and a legal hold covers the record | `pt.declined.records-under-legal-hold` | The record is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
-| Disposal is asked for and the retention schedule sets no period for the decision record | `pt.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
+| *Proposed.* Disposal is asked for and the retention schedule sets no period for the decision record | `pt.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
 | A recorded decision is to be reopened, changed or replaced and the team has not reached consensus to reopen it | `pt.not-ready.no-consensus-decision-to-record` | The recorded entry stays as it is (guarantee 6) | Take the reopening to the team's consensus decision (steward survey, Management 7) |
 
 The earlier row for `pt.undecided.decision-revisiting` was removed by the steward survey decision Management 7 (7 December 2026): a decision is reopened only by consensus.
@@ -84,7 +86,7 @@ The earlier row for `pt.undecided.decision-revisiting` was removed by the stewar
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting` (points 1 and 3): precondition 1 and guarantee 3.
-- Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?": guarantee 4. No catalog entry states this rule yet.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything` (Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"): guarantee 4.
 
 ## Related capabilities
 

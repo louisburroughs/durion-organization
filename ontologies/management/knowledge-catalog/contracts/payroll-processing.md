@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/payroll-processing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/payroll-processing
@@ -27,16 +28,16 @@ Promises that a new employee whose employment record is open is set up on payrol
 | --- | --- | --- | --- | --- |
 | That the employment record is open, and where the person works | A fact about the employee, and the work location | Employee record keeping (Employment & separation); held there | yes | always |
 | The published role and its base pay rate | Published role; published pay rate | Role and pay frameworks (Talent acquisition) | no | always |
-| The team the employee is a member of | Which team | Employee record keeping (Employment & separation). Open: whether the record holds it (record entry, open question 1) | no | always |
-| How the employee is to be paid | *Proposed kind of fact.* Open: which facts the employee supplies (entry, open question 1) | The new employee; held in Payroll & benefits | yes | Open |
+| The team the employee is a member of | Which team | Employee record keeping (Employment & separation). *Proposed:* Open: whether the record holds it (record entry, open question 1) | no | always |
+| *Proposed.* How the employee is to be paid | *Proposed kind of fact.* Open: which facts the employee supplies (entry, open question 1) | The new employee; held in Payroll & benefits | yes | Open |
 | A pay and reward decision for the employee | Pay and reward decision, within the published rates | Talent retention | yes | when one exists; none is recorded for a new hire, whose base pay is the published rate |
-| That tax withholding is set up | A fact about the employee's payroll set-up | Payroll tax withholding (Payroll & benefits) | yes | Open: whether the employee counts as on payroll before it (same journey stage) |
+| That tax withholding is set up | A fact about the employee's payroll set-up | Payroll tax withholding (Payroll & benefits) | yes | *Proposed:* Open: whether the employee counts as on payroll before it (same journey stage) |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| That the employee is on payroll | A fact about the employee; the payroll data stays in Payroll & benefits | Open: the journey's hand-over (stage 9) needs it, and new-hire intake's contract names no such input (entry, open question 4) | yes |
+| That the employee is on payroll | A fact about the employee; the payroll data stays in Payroll & benefits | *Proposed:* Open: the journey's hand-over (stage 9) needs it, and new-hire intake's contract names no such input (entry, open question 4) | yes |
 
 ## Preconditions
 
@@ -56,10 +57,10 @@ Promises that a new employee whose employment record is open is set up on payrol
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` | The person is not set up on payroll | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` | The person is not set up on payroll | Waits for the work location to be recorded |
 | The role the employee holds is not a published role | `mgmt.not-found.role-not-published` | No rate is set up (guarantee 1) | See the role and pay frameworks contract |
-| A fact the set-up needs has not been supplied | `mgmt.not-ready.payroll-set-up-facts-missing` | The person is not reported as on payroll | Supplies the fact. Open: which facts (entry, open question 1) |
-| The person works in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is set up (guarantee 1) | Uses the published rate; the question is parked |
-| The tax withholding set-up cannot be completed | the withholding contract's own code, passed on | See the [payroll tax withholding contract](payroll-tax-withholding.md) | See that contract |
-| The person withdraws before employment starts, after the set-up | `mgmt.withdrawn.selected-person-withdrew` | Open: what happens to the set-up is not recorded | Open |
+| *Proposed.* A fact the set-up needs has not been supplied | `mgmt.not-ready.payroll-set-up-facts-missing` | The person is not reported as on payroll | Supplies the fact. Open: which facts (entry, open question 1) |
+| *Proposed.* The person works in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is set up (guarantee 1) | Uses the published rate; the question is parked |
+| *Proposed.* The tax withholding set-up cannot be completed | the withholding contract's own code, passed on | See the [payroll tax withholding contract](payroll-tax-withholding.md) | See that contract |
+| *Proposed.* The person withdraws before employment starts, after the set-up | `mgmt.withdrawn.selected-person-withdrew` | Open: what happens to the set-up is not recorded | Open |
 
 ## Rules enforced
 
@@ -92,4 +93,4 @@ Promises that a new employee whose employment record is open is set up on payrol
 1. Whether the benefits deductions must be set up before the employee counts as on payroll: this journey lists the three set-ups in one stage, and `mgmt:journey/benefits-enrolment-and-claims` puts the deduction after the enrolment.
 2. Who receives "that the employee is on payroll" (Outputs).
 3. Which facts the employee supplies, the pay cycle and a first pay for part of a cycle (entry, open questions 1 and 2).
-4. Guarantee 3 rests on the context-map row only; how a team is named in the books is Accounting & financial reporting's side (`mgmt-finance-investor-relations`).
+4. Guarantee 3 rests on the context-map row and a decided scenario; how a team is named in the books is Accounting & financial reporting's side (`mgmt-finance-investor-relations`).

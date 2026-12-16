@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/service-satisfaction-measurement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/service-satisfaction-measurement
@@ -63,12 +64,12 @@ Promises Business Support a satisfaction result for a service that rests on what
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A team is to be asked about a service and no request of its own for that service has been recorded | `bss.not-ready.no-recorded-request-to-ask-about` | The team is not asked (guarantee 1) | Have the request recorded as usage (Service usage recording), or do not ask |
-| A team is to be asked and it cannot be told whether its request has been handled | `bss.undecided.request-closure-not-defined` | Open outside Coaching & Advice: no capability closes a request with the requesting team | Stops and raises the open question (entry, open question 5) |
-| A satisfaction result is asked for and no team has answered for the service | `bss.not-ready.no-satisfaction-answers` | No result is made from nothing (guarantee 2). Open: what the reader is told then | Wait for answers |
+| *Proposed.* A team is to be asked and it cannot be told whether its request has been handled | `bss.undecided.request-closure-not-defined` | Open outside Coaching & Advice: no capability closes a request with the requesting team | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A satisfaction result is asked for and no team has answered for the service | `bss.not-ready.no-satisfaction-answers` | No result is made from nothing (guarantee 2). Open: what the reader is told then | Wait for answers |
 | The satisfaction result is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The result is not provided for that purpose; no team is charged (guarantee 6) | Nothing; teams are not charged for Business Support's services |
-| A team is to be asked about a coaching or conflict coaching service | `bss.undecided.satisfaction-about-coaching-services` | Nothing of the content of coaching is asked for, recorded or reported (guarantee 7) | Stops and raises the open question (entry, open question 6) |
-| A reported result looks poor and a follow-up is expected | `bss.undecided.poor-satisfaction-result-follow-up` | The result stands as reported; nothing is promised about a follow-up | Stops and raises the open question (entry, open question 7). A team's complaint has its own journey |
-| The satisfaction question or answer is to cross to a team as an agreed message | `bss.undecided.satisfaction-handover-message` | Open: no context-map row and no cross-domain contract carries it | Stops and raises the open question (open question 2) |
+| *Proposed.* A team is to be asked about a coaching or conflict coaching service | `bss.undecided.satisfaction-about-coaching-services` | Nothing of the content of coaching is asked for, recorded or reported (guarantee 7) | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* A reported result looks poor and a follow-up is expected | `bss.undecided.poor-satisfaction-result-follow-up` | The result stands as reported; nothing is promised about a follow-up | Stops and raises the open question (entry, open question 7). A team's complaint has its own journey |
+| *Proposed.* The satisfaction question or answer is to cross to a team as an agreed message | `bss.undecided.satisfaction-handover-message` | Open: no context-map row and no cross-domain contract carries it | Stops and raises the open question (open question 2) |
 
 Feedback on the people-practice materials or from screeners is not an error here: it is taken to People-practice training & materials (guarantee 4).
 
@@ -83,8 +84,11 @@ Feedback on the people-practice materials or from screeners is not an error here
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Service satisfaction measurement | requires | Service usage recording (`bss:capability/service-usage-recording`) | Precondition 1 (graph edge, `bss:journey/hiring-practice-training`) |
+| Service satisfaction measurement | precedes | Marketing method library (`bss:capability/marketing-method-library`) | Satisfaction evidence is gathered at stage 1 before the review at stage 2 (graph edge; journey-map.md, Periodic review of the method library and training offer) |
+| Service satisfaction measurement | precedes | Team process improvement (`bss:capability/team-process-improvement`) | Stage 2 before stage 4; one source of figures (graph edge; `mgmt:journey/service-performance-review`) |
+| Service satisfaction measurement | precedes | Service performance review (`mgmt:capability/service-performance-review`) | Stage 2 then stage 3; whether the review needs a satisfaction result is open (graph edge; Management journey-map.md, Reviewing shared-service performance) |
 
-The graph's `parallel_with` Recruiting partner performance review and `precedes` Role and pay framework alignment came from `bss:journey/people-practice-materials-upkeep` stage 1; with the stage use removed (People Enablement 6) they have no basis (entry, open question 11).
+The `parallel_with` Recruiting partner performance review and `precedes` Role and pay framework alignment, which had no basis once People Enablement 6 removed the stage use, are no longer in the graph.
 
 ## Links
 

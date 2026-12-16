@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/model-reuse-compatibility-assessment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/model-reuse-compatibility-assessment
@@ -31,7 +32,7 @@ Promises a Product Team that may reuse a registered model a method, with AI help
 | --- | --- | --- | --- | --- |
 | The registered model | A model in the registry, with its governing team, version and scope of meaning | Shared semantic model registry (registry entries, cross-domain contract) | no | always |
 | The product's terms and domain | The part of the product's domain map, context map and glossary the model would cover | Domain modeling & context mapping, Product Team: Domain modeler (`pt:role/domain-modeler`) | no | always |
-| The compatibility method | How to compare meanings and what to weigh | This capability; criteria from the Ontology methodologist (`tech:role/ontology-methodologist`). Open: no criteria are written (entry, open question 1) | no | always; Open |
+| *Proposed.* The compatibility method | How to compare meanings and what to weigh | This capability; criteria from the Ontology methodologist (`tech:role/ontology-methodologist`). Open: no criteria are written (entry, open question 1) | no | always; Open |
 | The team's judgement | Compatible, not compatible, or compatible except for named meaning differences | Domain modeler, Product Team | no | to record a judgement |
 
 ## Outputs
@@ -39,13 +40,13 @@ Promises a Product Team that may reuse a registered model a method, with AI help
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Meaning differences | Where the model's definitions and the product's terms differ, flagged by an AI agent | Domain modeler; Semantic registry curator (`tech:role/semantic-registry-curator`) | no |
-| The compatibility judgement | The adopting team's judgement for a named model (or version) and product, with any meaning differences | Domain modeling & context mapping, Product Team; Shared model adoption support, same subdomain (`tech:catalog/contract/shared-model-adoption-support`, input "The compatibility judgement"). Open: where it is kept (entry, open question 3) | no |
+| The compatibility judgement | The adopting team's judgement for a named model (or version) and product, with any meaning differences | Domain modeling & context mapping, Product Team; Shared model adoption support, same subdomain (`tech:catalog/contract/shared-model-adoption-support`, input "The compatibility judgement"). *Proposed:* Open: where it is kept (entry, open question 3) | no |
 
 ## Preconditions
 
 1. The registered model is named and in the registry (scenario "The adopting team judges whether a registered model fits its product", Given; `tech:journey/shared-model-reuse`, stage 1).
-2. The product's domain is drawn far enough to compare: in this journey, the domain map and context map (stages 7 and 8 before stage 9).
-3. For a judgement to rest on the method: the compatibility criteria are written. Open (entry, open question 1).
+2. The product's domain is drawn far enough to compare: in this journey, the domain map and *Proposed:* context map (stages 7 and 8 before stage 9).
+3. *Proposed.* For a judgement to rest on the method: the compatibility criteria are written. Open (entry, open question 1).
 
 ## Guarantees
 
@@ -58,16 +59,16 @@ Not promised, because nothing recorded supports it: what "compatible" means beyo
 
 ## Error behaviour
 
-Codes marked (existing) are in the Technical Team's `contracts/errors.md`; (run 3) are new in the parallel run for Shared model adoption support; the others are new and reported in this run's notes.
+Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the others are new and reported in this run's notes.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The model named is not in the registry | `tech.not-found.registered-model-not-found` (run 3) | Nothing is compared or judged | Names a registered model, or searches with Shared model adoption support |
-| The product's terms or domain to compare are not given | `tech.not-ready.product-terms-not-drawn` | Nothing is compared or judged | Draws or names the part of the domain first |
-| A judgement is to rest on compatibility criteria and none are written | `tech.undecided.compatibility-criteria-not-defined` | Differences may still be flagged; no judgement is presented as meeting criteria | Stops and raises the open question (entry, open question 1); the team may still record its own judgement, marked as made without criteria |
+| *Proposed.* The model named is not in the registry | `tech.not-found.registered-model-not-found` (existing) | Nothing is compared or judged | Names a registered model, or searches with Shared model adoption support |
+| *Proposed.* The product's terms or domain to compare are not given | `tech.not-ready.product-terms-not-drawn` | Nothing is compared or judged | Draws or names the part of the domain first |
+| *Proposed.* A judgement is to rest on compatibility criteria and none are written | `tech.undecided.compatibility-criteria-not-defined` | Differences may still be flagged; no judgement is presented as meeting criteria | Stops and raises the open question (entry, open question 1); the team may still record its own judgement, marked as made without criteria |
 | The assessment is asked to change the registered model, decide for the adopting team, change the team's ontology, or adopt the model | `tech.declined.outside-model-reuse-compatibility-assessment` | Nothing is changed or decided for the team (guarantees 2 and 3) | Asks the governing team for a change to the model; adopts in its own ontology |
-| A judgement of compatible is to be used as authorization to reuse | `tech.undecided.model-reuse-authorization-not-defined` | No reuse is authorized by the judgement (guarantee 4) | Stops and raises the open question (entry, open question 2) |
-| A judgement to read is not found | `tech.not-found.compatibility-judgement-not-found` | Nothing changes | Names the model and product, or records a judgement |
+| *Proposed.* A judgement of compatible is to be used as authorization to reuse | `tech.undecided.model-reuse-authorization-not-defined` | No reuse is authorized by the judgement (guarantee 4) | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A judgement to read is not found | `tech.not-found.compatibility-judgement-not-found` | Nothing changes | Names the model and product, or records a judgement |
 
 ## Rules enforced
 

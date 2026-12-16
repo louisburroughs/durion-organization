@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/code-of-conduct-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/code-of-conduct-stewardship
@@ -27,15 +28,15 @@ Promises every team, and Employment & separation, one code of conduct in force, 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A change need | That the code is due for review, a law has changed, a gap was exposed or a team asks for a change; never a case about a person | Governance (journey stage 1); a team, as a request | no | when a change starts |
-| A proposed code, or a change to it | A draft; never the code | Governance rules steward (graph; candidate) | no | when the code is set or changed |
-| The legal obligations the code must reflect | Published obligations | Compliance (graph edge). Open: no context-map row | no | Open |
+| A proposed code, or a change to it | A draft; never the code | Governance rules steward (`mgmt:role/governance-rules-steward`) | no | when the code is set or changed |
+| *Proposed.* The legal obligations the code must reflect | Published obligations | Compliance (graph edge). Open: no context-map row | no | Open |
 | The decision on the code or the change | That it is decided: Governance drafts, the Management Team agrees by consensus, and the change comes into force when Operating procedure documentation publishes it (Strategy & Governance 3; Confirmation 16 of the second open register) | Consensus decisions & escalation (Management Team); Operating procedure documentation (Governance) | no | before a change is in force |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The code of conduct in force | The code every team applies; content not recorded | Each team's Consensus decisions & escalation (Product, Business Support and Technical Teams; context-map rows); Employment & separation (context-map row). The Management Team's own teams domain: Open, no row | no |
+| The code of conduct in force | The code every team applies; content not recorded | Each team's Consensus decisions & escalation (Product, Business Support and Technical Teams; context-map rows); Employment & separation (context-map row). *Proposed:* The Management Team's own teams domain: Open, no row | no |
 | That the code has changed | A fact about the code | The same | no |
 | The decided code, for documentation | The text to document and publish | Operating procedure documentation (Governance) | no |
 
@@ -54,20 +55,20 @@ Promises every team, and Employment & separation, one code of conduct in force, 
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract. `mgmt.undecided.code-of-conduct-decision-authority` is no longer raised: the Management Team agrees a change by consensus and it is in force once published (Strategy & Governance 3; the code is not in the board's reserved set, Strategy & Governance 1); it is retired under Confirmation 16 of the second open register (10 December 2026).
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.code-of-conduct-decision-authority` is no longer raised: the Management Team agrees a change by consensus and it is in force once published (Strategy & Governance 3; the code is not in the board's reserved set, Strategy & Governance 1); it is retired under Confirmation 16 of the second open register (10 December 2026).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The code is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | No draft is given in its place (guarantee 2) | Stops; what a team or an investigation does meanwhile is open (entry, open question 3). A team's own code names the same gap from its side (for example `tech.not-found.conduct-code-or-rule-not-available`) |
+| The code is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | No draft is given in its place (guarantee 2) | *Proposed:* Stops; what a team or an investigation does meanwhile is open (entry, open question 3). A team's own code names the same gap from its side (for example `tech.not-found.conduct-code-or-rule-not-available`) |
 | A drafted change is to be put in force and the Management Team has not agreed it, or it has not been published | `mgmt.not-ready.code-of-conduct-change-not-decided` | The code in force stands | Takes the draft to the Management Team's consensus, then to Operating procedure documentation |
 | A team, or anyone outside Governance, sets or changes the code | `mgmt.not-permitted.code-of-conduct-set-outside-governance` | The code in force stands (guarantees 1 and 4) | Brings the wish to Governance as a change need |
-| The code changes while an investigation is measuring conduct against it | `mgmt.undecided.code-of-conduct-changed-during-investigation` | Open | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The code changes while an investigation is measuring conduct against it | `mgmt.undecided.code-of-conduct-changed-during-investigation` | Open | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance`: guarantees 1, 3 and 4; the not-permitted error.
 - `mgmt:catalog/policy/obligations-published-once-for-every-domain`: the Inputs row for legal obligations.
-- Guarantee 2 and precondition 1 rest on the journey's decision stage (candidate), not on a catalog rule.
+- Guarantee 2 and precondition 1 rest on Strategy & Governance 3 and a decided scenario.
 - No external constraint is enforced: no law on a code of conduct is in the RAG.
 
 ## Related capabilities
@@ -93,5 +94,5 @@ No edge to Legal constraint explanation (`bss:capability/legal-constraint-explan
 
 1. The content of the code (entry, open question 1); precondition 2 cannot be met until a code is in force. Who decides is settled (Strategy & Governance 3; entry, open question 2).
 2. No context-map row carries the code to the Management Team's own teams domain, to Business Support's People-practice training & materials, or the legal obligations from Compliance to Governance (entry, open questions 4 and 5).
-3. Guarantee 5 has no scenario; guarantee 2 rests on a candidate journey stage.
+3. Guarantee 5 has no scenario.
 4. Other teams' journeys use this capability where they apply the code; the contract covers only reading the code in force for that.

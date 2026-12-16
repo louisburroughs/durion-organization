@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/people-practice-training-materials-to-bss-membership-hiring-training
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,9 +21,9 @@ Promises the Business Support Team, when it hires for itself, hiring and intervi
 
 ## Context-map link realized
 
-- Business Support context map, links between domains: "Membership & hiring | People-practice training & materials | a request for training from the team itself" (`ontologies/business-support/domain-models/context-map.md`).
+- Business Support context map, links between domains: "Membership & hiring | People-practice training & materials (both ways) | a request for training from the team itself; the training and materials back" (`ontologies/business-support/domain-models/context-map.md`).
 
-Both subdomains are in the Business Support Team, so the link appears in one map only. The row names the request; this contract reads the training and materials as what comes back, as on the Technical and Management rows.
+Both subdomains are in the Business Support Team, so the link appears in one map only.
 
 ## Owner
 
@@ -41,7 +42,7 @@ One `events` entry per contract for each event, as bss4-044 A.
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for training | That the team wants training; names only the members who ask, no candidate data | no | For training; the materials need no request. The team's own event `bss:event/member-selection/training-requested`, from `bss:operation/member-selection/request-training` (event id named in the fourth open register, bss4-014; a Proposal until agreed with `bss-team-management`, who emits it) |
+| Request for training | That the team wants training; names only the members who ask, no candidate data | no | For training; the materials need no request. The team's own event `bss:event/member-selection/training-requested`, from `bss:operation/member-selection/request-training` (event id named in the fourth open register, bss4-014) |
 
 ## Permitted interactions
 
@@ -73,5 +74,5 @@ This is a **service the team requests**, with materials published for any team. 
 
 ## Open questions
 
-1. The event id `bss:event/member-selection/training-requested` mirrors the Product Team's and the Management Team's (mgmt4-043). It is a Proposal until `bss-team-management` adds the `emits` entry to `member-selection.yaml`.
+1. The event id `bss:event/member-selection/training-requested` mirrors the Product Team's and the Management Team's (mgmt4-043). *Settled:* `bss-team-management` has added the `emits` entry to `member-selection.yaml` and agrees the id.
 2. The `member-selection` tool design gives the request input "Which members want training" as personal data and the request output as not; this contract follows the output.

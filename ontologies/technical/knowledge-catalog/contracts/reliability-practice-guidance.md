@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/reliability-practice-guidance
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reliability-practice-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/reliability-practice-guidance
@@ -26,6 +27,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
+  - tech:catalog/policy/engineering-principles-delivery
 ---
 
 # Reliability practice guidance: capability contract
@@ -36,31 +39,31 @@ Promises every Product Team that a reliability practice (on service-level target
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A drafted reliability practice | A practice on service-level targets or runbooks, new or revised, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
-| Measurement tooling view | What measurement tooling the service-level targets rely on | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role) | no | Open: whether it is needed before a practice is accepted (entry, open question 5) |
-| The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| A lesson pointing to a gap in reliability practice | What a team's incident showed about shared reliability practice | Incident practice guidance, same subdomain, which takes the lesson in directly as an input; not Product Team innovation intake (decision, Delivery Practices & Tooling 3). The Product Team's side of the message and its context-map row are still to be added | Open | when a lesson concerns reliability practice |
+| A drafted reliability practice | A practice on service-level targets or runbooks, new or revised, *Proposed:* drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
+| *Proposed.* Measurement tooling view | What measurement tooling the service-level targets rely on | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role) | no | Open: whether it is needed before a practice is accepted (entry, open question 5) |
+| *Proposed.* The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
+| A lesson pointing to a gap in reliability practice | What a team's incident showed about shared reliability practice | Incident practice guidance, same subdomain, which takes the lesson in directly as an input; not Product Team innovation intake (decision, Delivery Practices & Tooling 3). The lesson travels on the row "reliability and observability practices & tooling", two-way (open register, tech-074) | Open | when a lesson concerns reliability practice |
 | That the offered practices are asked for | A Product Team looks for the practices on offer | SRE, Product Teams | no | when a team asks |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted practice, awaiting acceptance | The draft | Reliability practice engineer | no |
-| An offered reliability practice | A practice on service-level targets or runbooks that a Product Team may use for the product it operates | Product Teams' SRE and DevOps, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); read in On-call and operating procedures (`pt:catalog/contract/on-call-and-operating-procedures`, Inputs, "Incident and reliability practices") | no |
-| That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
+| *Proposed.* The drafted practice, awaiting acceptance | The draft | Reliability practice engineer | no |
+| An offered reliability practice | A practice on service-level targets or runbooks that a Product Team may use for the product it operates | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE and the row "pipeline tooling, CI checks and release practice", open register tech-074); read in On-call and operating procedures (`pt:catalog/contract/on-call-and-operating-procedures`, Inputs, "Incident and reliability practices") | no |
+| *Proposed.* That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
 
 ## Preconditions
 
 1. A drafted reliability practice exists (specification, first and second scenarios, Given).
-2. For a practice to be offered: the Reliability practice engineer has accepted it (scenario "A reliability practice is offered only once the Reliability practice engineer has accepted it"; rests on the capability's candidate mode).
-3. For offered practices to be listed: at least one practice has been offered (guarantee 3).
+2. *Proposed.* For a practice to be offered: the Reliability practice engineer has accepted it (scenario "A reliability practice is offered only once the Reliability practice engineer has accepted it"; rests on the capability's candidate mode).
+3. *Proposed.* For offered practices to be listed: at least one practice has been offered (guarantee 3).
 
 ## Guarantees
 
-1. A practice is offered only once the Reliability practice engineer has accepted it (scenario "A reliability practice is offered only once the Reliability practice engineer has accepted it").
-2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
-3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE and DevOps (decision, Delivery Practices & Tooling 1).
+1. *Proposed.* A practice is offered only once the Reliability practice engineer has accepted it (scenario "A reliability practice is offered only once the Reliability practice engineer has accepted it").
+2. *Proposed.* A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
+3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE, open register tech-074).
 4. Provided, not run: the Technical Team sets no product's reliability targets, writes or approves no product's runbook and runs nothing in a product; the Product Team sets its targets and procedures and operates them itself (scenario "A Product Team sets its own targets and runbooks with the practices it chooses"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; `tech:journey/reliability-practice-adoption`, stage 3 and outcome; Product Team context map, section 4).
 5. An offered practice binds no team: a team uses it by its own choice, and only a standard approved in Standards binds (scenario "An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
 6. The runbook practice is drafted and offered here; Incident practice guidance points to it (scenario "The runbook practice is drafted here and Incident practice guidance points to it"; decision, Delivery Practices & Tooling 2).
@@ -74,19 +77,20 @@ All `tech.` codes are new and are proposed in this run's notes; the `pt.` code e
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A practice is to be offered, or is asked for as offered, and the Reliability practice engineer has not accepted it (precondition 2) | `tech.not-ready.reliability-practice-not-accepted` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
-| The Reliability practice engineer declines a drafted practice | `tech.declined.reliability-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
-| A drafted practice is asked about, accepted or declined and none exists (precondition 1) | `tech.not-found.reliability-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
-| Offered practices are asked for and none has been offered (precondition 3) | `tech.not-found.no-reliability-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own targets and runbooks are unaffected |
+| *Proposed.* A practice is to be offered, or is asked for as offered, and the Reliability practice engineer has not accepted it (precondition 2) | `tech.not-ready.reliability-practice-not-accepted` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
+| *Proposed.* The Reliability practice engineer declines a drafted practice | `tech.declined.reliability-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
+| *Proposed.* A drafted practice is asked about, accepted or declined and none exists (precondition 1) | `tech.not-found.reliability-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
+| *Proposed.* Offered practices are asked for and none has been offered (precondition 3) | `tech.not-found.no-reliability-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own targets and runbooks are unaffected |
 | The capability is asked to set a product's reliability targets, write or approve its runbooks, or run anything in it | `tech.declined.reliability-targets-and-runbooks-are-the-product-teams` | None of it is done here (guarantee 4) | The Product Team's Site reliability engineer does it (On-call and operating procedures; Reliability monitoring) |
 | The capability is asked to require a team to use a practice, or to treat one as binding | `tech.declined.reliability-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
-| A practice would say how a team's own targets relate to the service levels it has promised customers | `tech.undecided.reliability-targets-and-customer-commitments` | Nothing is said on it on an assumption | Stops and raises the open question (entry, open question 4) |
-| A practice is to be accepted and it is not recorded what it is checked against, or whether the Observability tooling engineer's view is needed first | `tech.undecided.reliability-practice-checks-before-acceptance` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A practice would say how a team's own targets relate to the service levels it has promised customers | `tech.undecided.reliability-targets-and-customer-commitments` | Nothing is said on it on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A practice is to be accepted and it is not recorded what it is checked against, or whether the Observability tooling engineer's view is needed first | `tech.undecided.reliability-practice-checks-before-acceptance` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
 - [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 4 and `tech.declined.reliability-targets-and-runbooks-are-the-product-teams`.
 - "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; no catalog rule entry): guarantee 5 and `tech.declined.reliability-practice-is-not-a-requirement`.
+- [tech:catalog/policy/engineering-principles-delivery](../policies/engineering-principles-delivery.md) (EP-OPS-03, EP-OPS-11, EP-OPS-12): which term each enforces is open.
 - The capability's candidate mode (graph: "a person's judgement and credibility; AI drafts"): precondition 2, guarantees 1 and 2. A candidate, not a rule.
 
 ## Related capabilities

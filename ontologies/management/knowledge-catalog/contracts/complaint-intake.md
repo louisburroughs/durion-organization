@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/complaint-intake
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/complaint-intake
@@ -60,7 +61,7 @@ Promises an employee, a former employee, an applicant or a contractor who raises
 
 ## Guarantees
 
-1. A person receives the complaint and it is recorded in Employment & separation; an AI agent may help record it and check its route only in a session that person drives, and never receives a complaint alone (scenario "A conduct complaint is received by a person, recorded and passed on"; graph mode and mode reason, candidates).
+1. A person receives the complaint and it is recorded in Employment & separation; *Proposed:* an AI agent may help record it and check its route only in a session that person drives, and never receives a complaint alone (scenario "A conduct complaint is received by a person, recorded and passed on"; graph mode and mode reason, candidates).
 2. A recorded complaint is passed on for investigation in Employment & separation (same scenario; scenario "A wage complaint is received ..."; `mgmt:catalog/contract/complaint-investigation`, precondition 1).
 3. The person who raised the complaint is handed over for protection and support in Organizational well-being (scenario "A conduct complaint is received ..."; graph edges "protection and support for the person who raised the complaint" and "Hand-off of complainants needing protection from intake and investigation").
 4. A complaint that arrives as an HR enquiry is recorded here as a complaint and is not answered as an enquiry (scenario "A wage complaint is received ..."; `mgmt:catalog/contract/employee-hr-enquiries`, guarantee 3).
@@ -84,13 +85,13 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | The complaint is about a Management Team member | `mgmt.not-permitted.management-member-complaint-in-complaint-intake` | It is not recorded here (guarantee 5) | Brings it to Governance |
 | The matter is a report about Governance itself | `mgmt.not-permitted.report-about-governance-taken-as-complaint` | It is not recorded as a conduct complaint (guarantee 6) | Has it received in governance report handling |
 | A complaint is to be passed on or its complainant handed over, and it is not recorded | `mgmt.not-ready.complaint-not-received` (existing) | Nothing is passed on or handed over | Records the complaint first |
-| An AI agent would receive or record a complaint with no person driving the session | `mgmt.not-permitted.complaint-received-by-ai-agent` | Nothing is recorded (guarantee 1) | A person receives the complaint |
+| *Proposed.* An AI agent would receive or record a complaint with no person driving the session | `mgmt.not-permitted.complaint-received-by-ai-agent` | Nothing is recorded (guarantee 1) | A person receives the complaint |
 | The complaint record is asked for from outside Human Resources | `mgmt.not-permitted.complaint-record-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 8) | Asks for complaint trends in aggregate |
-| A complaint is asked for and none is recorded | `mgmt.not-found.complaint-not-recorded` | Nothing is returned | Checks which complaint is meant |
-| What a complaint holds, or in what form, must be known | `mgmt.undecided.complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A complaint is asked for and none is recorded | `mgmt.not-found.complaint-not-recorded` | Nothing is returned | Checks which complaint is meant |
+| *Proposed.* What a complaint holds, or in what form, must be known | `mgmt.undecided.complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
 | Every holder of the role that would receive the complaint is named in it | `mgmt.not-permitted.management-member-complaint-in-complaint-intake` (existing; replaces `mgmt.undecided.intake-recipient-named-in-complaint`, fourth open register, R-02) | It is not recorded here (guarantee 14); where only some holders are named, a holder who is not named takes it (guarantee 13) | Brings it to the Corporate secretary in Governance (management member complaint intake) |
-| Who says whether the matter is a complaint or a peer disagreement must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing about it is passed to Business Support; the person may still be offered conflict coaching (guarantee 10) | Stops and raises the open question (entry, open question 5) |
-| The person who raised the complaint withdraws it | `mgmt.undecided.complaint-withdrawn` | The record stays; nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Who says whether the matter is a complaint or a peer disagreement must be known | `mgmt.undecided.complaint-or-peer-disagreement` | It is recorded as raised; nothing about it is passed to Business Support; the person may still be offered conflict coaching (guarantee 10) | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The person who raised the complaint withdraws it | `mgmt.undecided.complaint-withdrawn` | The record stays; nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -113,7 +114,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 - Capability entry: [`../capabilities/complaint-intake.md`](../capabilities/complaint-intake.md)
 - Specification: [`../specifications/complaint-intake.feature`](../specifications/complaint-intake.feature)
 - Rules: [`../policies/complaints-about-management-team-members-received-in-governance.md`](../policies/complaints-about-management-team-members-received-in-governance.md); [`../policies/people-risk-reported-in-aggregate-only.md`](../policies/people-risk-reported-in-aggregate-only.md)
-- Decisions: Management domain map, Decisions from review: "Who owns employee relations ...?", "Who handles a complaint about a Management Team member?"
+- Decisions: steward survey Human Resources 5, Team Management 8 and 9 (Management) and Management 14 (Product Team); third open register R-25; fourth open register R-02 and mgmt4-049. Management domain map, Decisions from review: "Who owns employee relations ...?", "Who handles a complaint about a Management Team member?"
 - Cross-domain contracts it relies on: none. The hand-overs to investigation and to protection stay inside Human Resources. Nothing is handed to Governance or to Business Support.
 
 ## Open questions

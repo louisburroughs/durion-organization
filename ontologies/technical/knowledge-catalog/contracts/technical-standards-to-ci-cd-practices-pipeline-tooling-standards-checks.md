@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,6 +21,7 @@ sources:
   - tech:catalog/capability/standards-check-definition
   - tech:catalog/specification/standards-check-definition
   - tech:catalog/contract/standards-check-definition
+  - tech:catalog/contract/documentation-and-permissions-checks
 ---
 
 # Technical standards to CI/CD practices & pipeline tooling, standards checks: cross-domain contract
@@ -46,7 +48,7 @@ Technical standards (Architecture & Standards) owns the meaning of a standards c
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | The row runs one way; whether CI/CD practices & pipeline tooling reports what it can test, or that a definition cannot be implemented, is not recorded | no | Open (open question 2) |
+| *Proposed.* Nothing recorded | The row runs one way; whether CI/CD practices & pipeline tooling reports what it can test, or that a definition cannot be implemented, is not recorded | no | Open (open question 2) |
 
 ## Permitted interactions
 
@@ -61,21 +63,21 @@ Kind of interface: an **agreed message** between two domains of the same team ("
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Standards check definition | none | Proposed in this run's notes for the Technical glossary |
-| Approved standard | Product Team (candidate term) | The Product Team glossary notes the Management glossary may be the better home |
+| *Proposed.* Standards check definition | tech | Draft glossary term |
+| *Proposed.* Approved standard | Product Team (candidate term) | The Product Team glossary notes the Management glossary may be the better home |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A definition is asked for that the Standards proposer has not confirmed | `tech.not-ready.standards-check-definition-not-confirmed` | Waits for it |
+| *Proposed.* A definition is asked for that the Standards proposer has not confirmed | `tech.not-ready.standards-check-definition-not-confirmed` | Waits for it |
 | A definition is asked for and none exists for the standard meant | `tech.not-found.standards-check-definition-not-found` | Checks which standard is meant |
 | A definition is asked to require more than the approved standard | `tech.declined.standards-check-definition-adds-no-requirement` | Implements only what is defined; a change goes through Standards |
-| A check is to be made mandatory in team pipelines | `tech.undecided.standards-check-mandatory-or-offered` | Stops and raises the open question |
+| *Proposed.* A check is to be made mandatory in team pipelines | `tech.undecided.standards-check-mandatory-or-offered` | Stops and raises the open question |
 
 ## Links
 
-- Capability contracts on each side: Technical standards: [`standards-check-definition`](standards-check-definition.md). CI/CD practices & pipeline tooling: none written yet (Documentation and permissions checks, `tech:capability/documentation-and-permissions-checks`).
+- Capability contracts on each side: Technical standards: [`standards-check-definition`](standards-check-definition.md). CI/CD practices & pipeline tooling: [`documentation-and-permissions-checks`](documentation-and-permissions-checks.md).
 - Specifications: [`../specifications/standards-check-definition.feature`](../specifications/standards-check-definition.feature)
 - Rules: none in a catalog.
 - Decisions: Technical domain map, Decisions from review, "Who approves technical standards?"; scope decision "DevOps, CI/CD & reliability".

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/improvement-walk-host
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -35,13 +36,13 @@ Team & individual coaching (Business Support Team, Coaching & Advice) owns the w
 | --- | --- | --- | --- |
 | Walk invitation | That a walk will be held, with its plan, so the team can take part | no | When a walk is planned; a team's offer or request starts one (steward survey, Coaching & Advice 9) |
 | The walk | Teams showing each other their process improvements, hosted by a person | no | When the walk is held |
-| That the walk was held | When it was held and which teams took part; never what a team adopts | no | After the walk |
+| That the walk was held | The offering team, the date, the process change shown, the host (by role) and the number of attendees; never a list of attendee names, member work or what any team adopts (FINAL-SET.md, bss-116) | no | After the walk |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| An improvement offered to show | A process change the Management Team offers through `mgmt:capability/cross-team-improvement-sharing`, with its statement that the change is in use, which is part of the offer (steward survey, Coaching & Advice 10) | no. Customer, personal and confidential material is withheld or redacted under Business Support's security and privacy rule (steward survey, Coaching & Advice 11) | When the team offers one |
+| An improvement offered to show | A process change the Management Team offers through `mgmt:capability/cross-team-improvement-sharing`, with its statement that the change is in use, which is part of the offer (steward survey, Coaching & Advice 10); which improvements are offered is the Management Team's decision by consensus; confidential content (personnel, investor, legal or deal matters) is never shown (Team Management 4) | no. Customer, personal and confidential material is withheld or redacted under Business Support's security and privacy rule (steward survey, Coaching & Advice 11) | When the team offers one |
 | Request for a walk | That the Management Team asks for a walk to be held (steward survey, Coaching & Advice 9) | no | When the team asks |
 | The team's taking part | That the Management Team will take part in a walk; taking part is optional | no | To plan the walk |
 
@@ -62,9 +63,9 @@ A walk is optional: the team may decline an invitation (steward survey, Coaching
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Kaizen and gemba walk | Business Support | Not in the Management glossary; reported for it |
-| Process change | Business Support | Defined there for the Business Support Team's own processes; the Management glossary has no term for the Management Team's own (reported) |
-| Walk invitation | none yet | *Proposed* term; reported for the glossary |
+| Kaizen and gemba walk | Business Support | Also in the Management glossary |
+| Process change | Business Support | Defined there for the Business Support Team's own processes; the Management glossary has *Process change (Management Team)* |
+| *Proposed.* Walk invitation | none yet | *Proposed* term; reported for the glossary |
 | Confidentiality wall | Business Support | |
 
 ## Error behaviour
@@ -77,7 +78,7 @@ A walk is optional: the team may decline an invitation (steward survey, Coaching
 
 ## Links
 
-- Capability contracts on each side: [`kaizen-and-gemba-walk-organization.md`](kaizen-and-gemba-walk-organization.md); Management Team side: `mgmt:capability/cross-team-improvement-sharing` (its contract is being written in the same run).
+- Capability contracts on each side: [`kaizen-and-gemba-walk-organization.md`](kaizen-and-gemba-walk-organization.md); Management Team side: [`cross-team-improvement-sharing.md`](../../../management/knowledge-catalog/contracts/cross-team-improvement-sharing.md) (`mgmt:catalog/contract/cross-team-improvement-sharing`).
 - Specifications: [`../specifications/kaizen-and-gemba-walk-organization.feature`](../specifications/kaizen-and-gemba-walk-organization.feature)
 - Rules: [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md)
 - Decisions: Business Support and Management domain maps, Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?", "Who organizes the kaizen and gemba walks through which teams share process improvements?".

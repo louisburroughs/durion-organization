@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/defence-direction
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/defence-direction
@@ -33,12 +34,12 @@ Promises the corporation that the defence of a claim against it is conducted by 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The claim record | Who claims what against whom, and where its handling stands | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`) | yes where the other party is a person; held in Disputes & claims | always |
-| That outside counsel is instructed | Which counsel acts for the corporation in the claim | Disputes & claims (`mgmt:capability/outside-counsel-instruction`) | no: the firm, not a person | always in this journey. Open: elsewhere (entry, open question 7) |
-| The decision on how the case is run | The direction the accountable role holder gives | Disputes and claims coordinator | no | before any direction is handed over |
+| That outside counsel is instructed | Which counsel acts for the corporation in the claim | Disputes & claims (`mgmt:capability/outside-counsel-instruction`) | no: the firm, not a person | always in this journey. *Proposed:* Open: elsewhere (entry, open question 7) |
+| The decision on how the case is run | The direction the accountable role holder gives | Disputes and claims lead (`mgmt:role/disputes-and-claims-coordinator`) | no | before any direction is handed over |
 | Counsel's advice and report | Advice, representation and what has happened in the case | External legal counsel (external party, through Disputes & claims' anti-corruption layer; context map) | Open: depends on the case | as the case runs |
 | Legal advice and case support | Contract history and earlier advice the case needs; once counsel is instructed the case analysis is counsel's (steward survey Risk & Compliance 15) | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:capability/dispute-case-support`) | Open | when asked for |
-| The records the case needs | Company records under the legal hold, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when the case calls for them |
-| The insurer's position | Whether the insurer accepts the claim and what it covers or asks for | Enterprise risk (`mgmt:capability/insurance-programme-management`, Outputs); same domain | no | when the claim is insured |
+| *Proposed.* The records the case needs | Company records under the legal hold, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when the case calls for them |
+| *Proposed.* The insurer's position | Whether the insurer accepts the claim and what it covers or asks for | Enterprise risk (`mgmt:capability/insurance-programme-management`, Outputs); same domain | no | when the claim is insured |
 | The consent check for an insured claim | What the policy's consent terms require of the defence | Enterprise risk (`mgmt:capability/insurance-programme-management`, guarantee 8; steward survey Risk & Compliance 14) | no | when the claim is insured, before a direction the terms cover |
 
 ## Outputs
@@ -48,8 +49,8 @@ Promises the corporation that the defence of a claim against it is conducted by 
 | The direction to counsel | How the corporation wants the case run | External legal counsel (external party, through the anti-corruption layer) | Open: depends on the case |
 | The record of the case | The directions given, counsel's advice and reports, and where the case stands | Held in Disputes & claims, with the claim record | yes where the other party is a person |
 | The request for case support | What Business Support's Legal domain is asked to supply | Business Support Team (context-map row) | Open |
-| The request for records | Which records the case needs | Records management & retention (Business Support). Open: no context-map row | Open |
-| Provisions and costs arising from the case | That the exposure or the costs have changed | Accounting & financial reporting (`mgmt:capability/provision-and-liability-accounting`). Open: no context-map row | no |
+| *Proposed.* The request for records | Which records the case needs | Records management & retention (Business Support). Open: no context-map row | Open |
+| *Proposed.* Provisions and costs arising from the case | That the exposure or the costs have changed | Accounting & financial reporting (`mgmt:capability/provision-and-liability-accounting`). Open: no context-map row | no |
 | The matter, for its end | That the case has reached a settlement, a judgment or a withdrawal that would end it | Disputes & claims (`mgmt:capability/dispute-settlement-and-resolution`) | as the claim record |
 
 ## Preconditions
@@ -76,15 +77,15 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | --- | --- | --- | --- |
 | Direction is asked for a claim that is not recorded | `mgmt.not-found.claim-not-found` (new with `mgmt:catalog/contract/lawsuit-and-claim-intake`) | Nothing is handed over | Has the claim taken in |
 | Direction is to be handed over and no outside counsel is instructed for the claim | `mgmt.not-ready.outside-counsel-not-instructed` | Nothing is handed over (precondition 2) | Has counsel instructed (Outside counsel instruction) |
-| Direction is to be handed over and the role holder has not decided it | `mgmt.not-ready.case-direction-not-decided` | Nothing reaches counsel (guarantee 1) | Takes it to the Disputes and claims coordinator |
+| Direction is to be handed over and the role holder has not decided it | `mgmt.not-ready.case-direction-not-decided` | Nothing reaches counsel (guarantee 1) | Takes it to the Disputes and claims lead (`mgmt:role/disputes-and-claims-coordinator`) |
 | Someone outside Disputes & claims is to direct the defence | `mgmt.not-permitted.defence-directed-outside-disputes-claims` | No direction is handed over from elsewhere (guarantee 3) | Brings what they have to Disputes & claims |
 | Something is to be agreed with the other party as part of directing the defence | `mgmt.declined.settlement-not-agreed-in-defence-direction` | Nothing is agreed (guarantee 4) | Takes it to dispute settlement and resolution |
-| Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
-| The dollar value of the delegated limit a decision is measured against is needed and not yet set (the limit is 1% of the annual operating budget per matter, fourth open register P-01; its dollar value is worked out at each yearly budget approval, the first at the first operating budget, fifth open register P-01) | `mgmt.undecided.settlement-decision-authority` | Nothing is assumed (guarantee 8) | Stops and raises the open question (entry, open question 1) |
-| The claim is insured and the policy's consent terms are not recorded, so they cannot be checked (guarantee 7) | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
-| Records are needed for the case and no agreed link carries the request or the records | `mgmt.undecided.case-records-handover-not-agreed` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 3) |
-| Provisions or costs are to reach Accounting & financial reporting and no agreed link carries them | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (new with `mgmt:catalog/contract/lawsuit-and-claim-intake`) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 4) |
-| A step in the case depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
+| *Proposed.* Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
+| *Proposed.* The dollar value of the delegated limit a decision is measured against is needed and not yet set (the limit is 1% of the annual operating budget per matter, fourth open register P-01; its dollar value is worked out at each yearly budget approval, the first at the first operating budget, fifth open register P-01) | `mgmt.undecided.settlement-decision-authority` | Nothing is assumed (guarantee 8) | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* The claim is insured and the policy's consent terms are not recorded, so they cannot be checked (guarantee 7) | `mgmt.undecided.insurer-control-of-defence` (new with `mgmt:catalog/contract/insurance-programme-management`) | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Records are needed for the case and no agreed link carries the request or the records | `mgmt.undecided.case-records-handover-not-agreed` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* Provisions or costs are to reach Accounting & financial reporting and no agreed link carries them | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (new with `mgmt:catalog/contract/lawsuit-and-claim-intake`) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A step in the case depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
 
 ## Rules enforced
 

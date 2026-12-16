@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-decision-log
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/team-decision-log
@@ -27,7 +28,7 @@ Promises the members of the Business Support Team that what the log shows as a d
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's decision | What the team decided by consensus, and on which matter | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; none for a decision to open a vacancy. Held in Consensus decisions & escalation, the team's own records | always |
-| The confirmation of the wording | That the named role has confirmed the drafted entry (steward survey, Team Management 4) | Business Support consensus steward (candidate) | no | always, before the entry stands |
+| The confirmation of the wording | That the named role has confirmed the drafted entry (steward survey, Team Management 4) | Business Support consensus steward | no | always, before the entry stands |
 | The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention, Data Management & Security. Open: no context-map row carries it | no | for disposal |
 | A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention | no | when a hold is placed or lifted |
 
@@ -36,7 +37,7 @@ Promises the members of the Business Support Team that what the log shows as a d
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The decision entry | The decision and its status, in confirmed wording. Open: which statuses exist | The members of the team; the subdomain that raised the matter (in the hiring journey, Membership & hiring) | depends on the decision |
-| That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
+| *Proposed.* That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions
 
@@ -57,11 +58,11 @@ Promises the members of the Business Support Team that what the log shows as a d
 | --- | --- | --- | --- |
 | An entry is asked for and the team has not reached consensus on the matter | `bss.not-ready.no-consensus-decision-to-record` | Nothing is recorded as a decision (guarantee 3) | Take the matter to the team's consensus decision |
 | A drafted entry is asked to stand and the consensus steward has not confirmed its wording | `bss.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have the consensus steward confirm the wording |
-| The wording of a draft is not accepted | `bss.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
-| A decision is looked for and the log holds no entry for it | `bss.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
+| *Proposed.* The wording of a draft is not accepted | `bss.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
+| *Proposed.* A decision is looked for and the log holds no entry for it | `bss.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
 | Disposal is asked for and a legal hold covers the record | `bss.declined.records-under-legal-hold` | The record is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
-| Disposal is asked for and the retention schedule sets no period for the decision record | `bss.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
-| A recorded decision is to be revisited, changed or given another status | `bss.undecided.decision-status-and-revisiting` | Open: the recorded entry stays as it is | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* Disposal is asked for and the retention schedule sets no period for the decision record | `bss.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
+| *Proposed.* A recorded decision is to be revisited, changed or given another status | `bss.undecided.decision-status-and-revisiting` | Open: the recorded entry stays as it is | Stops and raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
@@ -89,8 +90,8 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 
 1. No context-map row carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, so no cross-domain contract was written and the tool design has no event.
 2. Which statuses a decision has, and how a recorded decision is revisited, changed or replaced.
-3. Settled; no longer open: the named role, the consensus steward (candidate), confirms the wording (steward survey, Team Management 4).
+3. Settled; no longer open: the named role, the consensus steward, confirms the wording (steward survey, Team Management 4).
 4. No retention period is recorded for the decision record.
-5. Settled; no longer open: recording the outcome in Consensus decision-making and the entry here are one act (guarantee 5; steward survey, Team Management 4). The `requires` edge from this capability to Consensus decision-making may need to become a single recording in the graph; listed for the graph.
+5. Settled; no longer open: recording the outcome in Consensus decision-making and the entry here are one act (guarantee 5; steward survey, Team Management 4). The graph holds the `triggers` edge from Consensus decision-making; the earlier `requires` edge is gone.
 6. Whether a decision that names a person is logged, and how personal data in the log is limited.
 7. Whether Records management & retention is told that a record was disposed of or kept under a hold.

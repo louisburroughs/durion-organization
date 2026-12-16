@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/component-inventory-tooling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/component-inventory-tooling
@@ -31,7 +32,7 @@ Promises each Product Team that runs the tooling in its own pipeline that every 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The product's build | The build of a release, with the manifests from which components and versions are read | DevOps (Product Team), the pipeline the team operates; Delivery engineer (`pt:role/delivery-engineer`) | no | always |
-| The rules of the listing | Which build manifests are read and what an entry holds beyond component and version | Open (entry, open question 1) | no | Open |
+| *Proposed.* The rules of the listing | Which build manifests are read and what an entry holds beyond component and version | Open (entry, open question 1) | no | Open |
 
 ## Outputs
 
@@ -44,11 +45,11 @@ Promises each Product Team that runs the tooling in its own pipeline that every 
 
 1. A release of the tooling has been made available to the Product Teams, and the team runs it in the pipeline it operates (scenario "The tooling runs in the team's own pipeline and the Technical Team runs nothing in production"; Technical context map, open host service). A release is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it (decision, Delivery Practices & Tooling 4).
 2. The team builds a release of its product with the tooling (scenario "A build lists the components and versions the release ships", Given and When; `pt:catalog/policy/team-records-the-components-its-product-ships`, point 2).
-3. Which build manifests are read and what an entry holds are set. Open (entry, open question 1).
+3. *Proposed.* Which build manifests are read and what an entry holds are set. Open (entry, open question 1).
 
 ## Guarantees
 
-1. Each build run with the tooling lists the third-party and open-source components and versions the release ships, by code, with no judgement on each release (scenario "A build lists the components and versions the release ships"; graph mode reason).
+1. *Proposed.* Each build run with the tooling lists the third-party and open-source components and versions the release ships, by code, with no judgement on each release (scenario "A build lists the components and versions the release ships"; graph mode reason).
 2. The list is handed to the Product Team as its shipped component inventory for that release; the Technical Team keeps no record of what a product ships (scenario "The shipped component inventory stays the Product Team's own record"; `pt:catalog/policy/team-records-the-components-its-product-ships`, points 1 and 2).
 3. The tooling runs in the pipeline the team operates; the Technical Team runs nothing in production (scenario "The tooling runs in the team's own pipeline and the Technical Team runs nothing in production"; Technical domain map, Scope decisions "DevOps, CI/CD & reliability" and "Production operations").
 4. What a product ships is answered from the team's inventory; the register of recommendations and adoptions is never used in its place (scenario "The register of recommendations does not stand in for the inventory"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
@@ -61,8 +62,8 @@ It promises nothing about licence status, about who outside the Product Team may
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team builds, or asks for the tooling, before a release of it has been made available | `pt.not-ready.component-inventory-tooling-not-available` (existing) | No inventory is generated; the last one stands (guarantee 5) | Asks the Technical Team for the tooling |
-| The listing is to run and it is needed which build manifests are read or what an entry holds | `tech.undecided.component-inventory-sources-not-set` | Nothing is listed on an assumed rule | Stops and raises the open question (entry, open question 1) |
-| A build's manifests cannot be read by the tooling | `tech.not-ready.component-inventory-manifest-not-readable` | No list is produced for that build; the last inventory stands (guarantee 5). Open: what the team is told (entry, open question 5) | Fixes the build, or raises the open question |
+| *Proposed.* The listing is to run and it is needed which build manifests are read or what an entry holds | `tech.undecided.component-inventory-sources-not-set` | Nothing is listed on an assumed rule | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A build's manifests cannot be read by the tooling | `tech.not-ready.component-inventory-manifest-not-readable` | No list is produced for that build; the last inventory stands (guarantee 5). Open: what the team is told (entry, open question 5) | Fixes the build, or raises the open question |
 | The Technical Team is asked to keep, hold or answer for a product's shipped component inventory | `tech.declined.inventory-is-the-teams-own-record` | No record of what the product ships is kept in the Technical Team (guarantee 2) | The Product Team keeps its own inventory in Product engineering |
 | The Technical Team is asked to run the tooling for a team or to run anything in a product | `tech.declined.components-are-provided-not-run` (existing) | Nothing is run in any product or in production (guarantee 3) | The Product Team runs the tooling in its own pipeline |
 | The register of recommendations and adoptions is asked to answer for what a product ships | `tech.declined.register-is-not-the-shipped-component-record` (existing) | Nothing is answered from the register (guarantee 4) | Uses the team's shipped component inventory |
@@ -90,7 +91,7 @@ No edge to Component advisory and withdrawal, Recommended component watch, Compo
 - Specification: [`../specifications/component-inventory-tooling.feature`](../specifications/component-inventory-tooling.feature)
 - Rules: [`team-records-the-components-its-product-ships`](../../../product-team/knowledge-catalog/policies/team-records-the-components-its-product-ships.md); [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, Decisions from review, "Who records the third-party and open-source components products ship?"; Scope decisions, "DevOps, CI/CD & reliability", "Production operations".
-- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (the row that carries the tooling to DevOps; its Exposed table does not yet list the inventory tooling).
+- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (the row that carries the tooling to DevOps; its Exposed table lists the inventory tooling, third open register, tech3-011).
 
 ## Open questions
 

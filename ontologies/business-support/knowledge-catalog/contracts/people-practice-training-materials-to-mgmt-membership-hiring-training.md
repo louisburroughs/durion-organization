@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/people-practice-training-materials-to-mgmt-membership-hiring-training
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -74,4 +75,4 @@ This is a **service the team requests**, with materials published for any team. 
 
 ## Open questions
 
-1. The request event id is the one agreed for mgmt4-043; the `consumes` entry warns "consumed, not emitted" until `mgmt-team-management` writes `member-selection.yaml`.
+1. The request event id is the one agreed for mgmt4-043; *Settled:* `mgmt:operation/member-selection/request-training` emits it (mgmt4-043, mgmt5-085).

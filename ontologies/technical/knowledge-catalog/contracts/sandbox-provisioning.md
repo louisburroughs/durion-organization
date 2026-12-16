@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/sandbox-provisioning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/sandbox-provisioning
@@ -38,10 +39,10 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 | The existing sandbox the person joins | Which existing tools-development sandbox the person is to join | Tools-development sandboxes (a provisioned sandbox, guarantee 1); Sandbox steward | no | in the onboarding journey |
 | That lab access was granted | That Identity & access management has granted the person access to the existing sandbox | Identity & access management (Business Support Team). Open: no context-map row carries it to this subdomain (see the survey knock-on notes) | no | before the lab environment is shown as ready for the person |
 | Sandbox requirements | What the sandbox must offer for the work | Agent tooling engineer (agent framework trials); Ontology quality toolsmith (validation tool development) | no | when the work has requirements of its own |
-| The sandbox definition | The definition from which the sandbox is set up. Open: what it holds (entry, open question 5) | Sandbox steward; Tools-development sandboxes | no | always |
-| That sandbox infrastructure is available | A fact about the infrastructure the sandbox is set up on | Open: the Technical Team's own budget or the Management Team's workplace technology and procurement (entry, open question 4) | no | always |
+| *Proposed.* The sandbox definition | The definition from which the sandbox is set up. Open: what it holds (entry, open question 5) | Sandbox steward; Tools-development sandboxes | no | always |
+| *Proposed.* That sandbox infrastructure is available | A fact about the infrastructure the sandbox is set up on | Open: the Technical Team's own budget or the Management Team's workplace technology and procurement (entry, open question 4) | no | always |
 | The rules for data in a sandbox | Which data may enter a sandbox: only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026; K-21, both lists allowed; sandbox policy, point 4). A copy of a product's own application counts as a non-personal artifact only when it is code, configuration and schema only, with every secret, key and production address removed, no customer or personal data, and the owning Product Team's agreement (The Board, P-21, 11 December 2026). Personal data in product material is masked before hand-over (The Board, C-05; a Business Support privacy-policy rule; no method named) | Business Support's Data Management & Security, whose answer governs (FINAL-SET A6); written in the sandbox policy. No context-map row carries it to this subdomain (entry, open question 3) | no | when data is to be placed in the sandbox |
-| Masked product material, with its masking statement | Code, configuration and schema only, with "Personal data masked: yes", the masking method and its version, the date, the confirming role and the masking record id | SRE, Product Team, from the hand-over of product material (`pt:operation/sandbox-environment-provisioning/hand-over-product-material`, Proposal; fifth open register, pt5-059, bss5-041, 11 December 2026, draft). The context-map row is not drawn yet | no (kinds of fact only) | when product material is to be placed in the sandbox; `tech.declined.data-not-allowed-in-sandbox` stays (guarantee 6) |
+| Masked product material, with its masking statement | Code, configuration and schema only, with "Personal data masked: yes", the masking method and its version, the date, the confirming role and the masking record id | SRE, Product Team, from the hand-over of product material (`pt:operation/sandbox-environment-provisioning/hand-over-product-material`, Proposal; fifth open register, pt5-059, bss5-041, 11 December 2026, draft). Context-map row "Masked product material for a sandbox, with its masking statement" (Technical context map, Product Team) | no (kinds of fact only) | when product material is to be placed in the sandbox; `tech.declined.data-not-allowed-in-sandbox` stays (guarantee 6) |
 
 ## Outputs
 
@@ -55,8 +56,8 @@ Promises the Technical Team's members who need a sandbox, and the onboarding of 
 ## Preconditions
 
 1. A need for a sandbox is stated: an experiment, a validation or the development of a tool, or the introduction of a placed person to the lab environment (`tech:journey/sandbox-lifecycle`, trigger; `tech:journey/new-hire-onboarding-and-assessment`, stage 3). Open: which capability states it (entry, open question 1).
-2. A definition exists for the sandbox that is needed (graph mode reason of `tech:capability/sandbox-provisioning`, candidate). Open: what makes one exist (entry, open question 5).
-3. Sandbox infrastructure is available. Open: where it comes from (`tech:journey/sandbox-lifecycle`, stage 2, gap; entry, open question 4).
+2. *Proposed.* A definition exists for the sandbox that is needed (graph mode reason of `tech:capability/sandbox-provisioning`, candidate). Open: what makes one exist (entry, open question 5).
+3. *Proposed.* Sandbox infrastructure is available. Open: where it comes from (`tech:journey/sandbox-lifecycle`, stage 2, gap; entry, open question 4).
 4. The need is for the Technical Team's tools development: it is neither for production nor for a Product Team's product development (`tech:catalog/policy/tools-development-sandboxes-are-non-production`).
 5. For a lab environment to be ready for a person: an existing tools-development sandbox has been provisioned for the person to join, and Identity & access management has granted the person access to it ("A person being onboarded joins an existing sandbox, with access granted in Identity & access management"; steward survey decision, Talent Development other 14).
 
@@ -78,16 +79,15 @@ Codes marked new are reported in the run notes for `errors.md`.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A sandbox is to be set up and no need for it is stated | `tech.not-ready.no-sandbox-need-stated` (new) | No sandbox is set up | States the need |
-| No definition exists for the sandbox that is needed | `tech.not-found.sandbox-definition-not-available` (new) | No sandbox is set up | Asks the Sandbox steward for a definition. Open: how a definition comes to exist (entry, open question 5) |
-| No sandbox infrastructure is available | `tech.not-ready.sandbox-infrastructure-not-available` (new) | No sandbox is set up | Waits for the infrastructure, then tries again |
-| Infrastructure is missing and has to be obtained; no rule says through whom | `tech.undecided.sandbox-infrastructure-sourcing` (new) | Open | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* No definition exists for the sandbox that is needed | `tech.not-found.sandbox-definition-not-available` (new) | No sandbox is set up | Asks the Sandbox steward for a definition. Open: how a definition comes to exist (entry, open question 5) |
+| *Proposed.* No sandbox infrastructure is available | `tech.not-ready.sandbox-infrastructure-not-available` (new) | No sandbox is set up | Waits for the infrastructure, then tries again |
+| *Proposed.* Infrastructure is missing and has to be obtained; no rule says through whom | `tech.undecided.sandbox-infrastructure-sourcing` (new) | Open | Stops and raises the open question (entry, open question 4) |
 | The environment is asked for production use, or for a Product Team's product development | `tech.declined.not-a-tools-development-sandbox` (new) | No sandbox is set up; guarantees 3 and 4 hold | A Product Team uses its own sandboxes; nothing of the Technical Team's runs in production |
-| Customer data, personal data or any data other than synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts is to be placed in the sandbox | `tech.declined.data-not-allowed-in-sandbox` (new, P-78) | That data does not enter; the sandbox may be set up without it | Uses synthetic data or the team's own test accounts |
 | Data other than synthetic data, the team's own test accounts, public data that relates to no person or Durion's own non-personal artifacts is to go into the sandbox (customer or personal data never does; K-21, The Board, 10 December 2026; replaces the earlier open question) | `tech.declined.data-not-allowed-in-sandbox` | That data does not enter; the rest of the work goes on without it | Declines that data and says which kinds are allowed |
 | A copy of a product's own application is to go into the sandbox and one of P-21's conditions does not hold (a database copy, backup or log from a running environment; a secret, key or production address left in; customer or personal data; no agreement from the owning Product Team), or product material is to go in with its personal data not masked (C-05) | `tech.declined.data-not-allowed-in-sandbox` (widened, P-21 and C-05, fourth open register) | The copy or material does not enter (guarantee 6) | Has the copy cleaned or the owning team's agreement recorded, or has the personal data masked under Business Support's privacy policy, then asks again |
 | This capability is asked to grant a person access to a sandbox, or to set up a new sandbox for a person being onboarded | `tech.declined.person-sandbox-access-not-granted-here` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | No access is granted and no sandbox is set up for the person (guarantee 5) | Makes the lab-access request to Identity & access management for an existing sandbox |
 | A lab environment is to be shown as ready for a person and Identity & access management has not granted the access | `tech.not-ready.lab-access-not-granted` (new; **Proposal**, open register 2, FINAL-SET tech2-034) | The lab environment is not shown as ready (precondition 5) | Waits for the grant from Identity & access management |
-| A sandbox is asked about and none is known for that need | `tech.not-found.sandbox-not-found` (new) | Nothing changes | States the need, or asks about another sandbox |
+| *Proposed.* A sandbox is asked about and none is known for that need | `tech.not-found.sandbox-not-found` (new) | Nothing changes | States the need, or asks about another sandbox |
 
 When no lab environment is ready, New-hire onboarding raises its own code, `tech.not-ready.lab-environment-not-available` (`tech:catalog/contract/new-hire-onboarding`); this capability does not raise it.
 

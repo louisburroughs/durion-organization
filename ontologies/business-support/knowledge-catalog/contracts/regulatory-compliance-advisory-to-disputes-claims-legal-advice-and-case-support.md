@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -41,7 +42,7 @@ Regulatory & compliance advisory (Business Support Team, Legal) owns the meaning
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The dispute or claim | That Disputes & claims runs it, and what it concerns | Open, as above | To start. Open: the row is one-way and does not carry it (open question 1) |
-| What the case needs | Which analysis, history or earlier advice is asked for | Open, as above | To start. Open, as above |
+| *Proposed.* What the case needs | Which analysis, history or earlier advice is asked for | Open, as above | To start. Open, as above |
 
 ## Permitted interactions
 
@@ -59,19 +60,19 @@ This is a **service to the Management Team**: support for an activity it owns. N
 | Third-party expert service (legal) | Business Support | Whether it is the same party as Disputes & claims' outside counsel is not recorded |
 | Matter | Business Support | "The dispute, claim, government inquiry or audit that a legal hold serves" |
 | Legal hold | Business Support | |
-| Case support | none | Proposed for the Business Support glossary in this run |
-| Dispute; Claim | none | Used in both domain maps; whether the Management glossary defines them was not found. An open question, not a choice for the author |
+| *Proposed.* Case support | none | Proposed for the Business Support glossary in this run |
+| *Proposed.* Dispute; Claim | none | Used in both domain maps; whether the Management glossary defines them was not found. An open question, not a choice for the author |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Case support is asked for and Disputes & claims runs no dispute or claim on the matter | `bss.not-ready.no-dispute-or-claim-run` | Opens the matter first |
-| What the case needs is not stated | `bss.not-ready.case-need-not-stated` | States it, then asks again |
+| *Proposed.* What the case needs is not stated | `bss.not-ready.case-need-not-stated` | States it, then asks again |
 | The Legal domain is asked to direct, settle or decide | `bss.declined.dispute-run-in-disputes-claims` | Decides itself |
 | The Legal domain is asked to instruct counsel for the dispute | `bss.declined.dispute-counsel-instructed-from-disputes-claims` | Instructs counsel itself |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
-| Case analysis is asked of the Legal domain once outside counsel is instructed | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | Takes the analysis from its outside counsel; receives history and earlier advice |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
+| Case analysis is asked of the Legal domain once outside counsel is instructed | *Proposed:* Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (replaces `bss.undecided.case-analysis-service-or-dispute-counsel`) | Takes the analysis from its outside counsel; receives history and earlier advice |
 
 ## Links
 

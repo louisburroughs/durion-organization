@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/payroll-tax-withholding
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/payroll-tax-withholding
@@ -21,7 +22,7 @@ sources:
 
 # Payroll tax withholding: capability contract
 
-Promises that a new employee's tax withholding is set up under the payroll tax and employment rules Compliance has published for the place where the employment record says the person works, with the federal default where no certificate is given, that payroll tax registration and state new-hire reporting are done here, and that the set-up decides no rule. It covers the set-up for a new employee only (`mgmt:journey/new-hire-employment`, stage 7). It states no state law: none is in the RAG.
+Promises that a new employee's tax withholding is set up under the payroll tax and employment rules Compliance has published for the place where the employment record says the person works, with the US federal default where a US employee gives no certificate, that payroll tax registration and state new-hire reporting are done here, and that the set-up decides no rule. It covers the set-up for a new employee only (`mgmt:journey/new-hire-employment`, stage 7). It states no state law: none is in the RAG.
 
 ## Inputs
 
@@ -29,20 +30,20 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 | --- | --- | --- | --- | --- |
 | That the employment record is open, and where the person works | A fact about the employee, and the work location | Employee record keeping (Employment & separation); held there | yes | always |
 | The payroll tax and employment rules that apply where the person works | Published rules (context map: "Payroll tax and employment rules") | Compliance | no | always |
-| The facts the employee must supply for withholding | Open: which facts is set by law that is not in the RAG (entry, open question 1) | The new employee; held in Payroll & benefits | yes | Open |
+| *Proposed.* The facts the employee must supply for withholding | Open: which facts is set by law that is not in the RAG (entry, open question 1) | The new employee; held in Payroll & benefits | yes | Open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | That the employee's withholding is set up | A fact about the employee's payroll set-up; the data stays in Payroll & benefits | Payroll processing (Payroll & benefits) | yes |
-| The payroll tax registration for a state | Registration for withholding and state unemployment accounts (steward survey Human Resources 7) | External party: the state's tax and unemployment authorities. Open: no context-map row connects them to Payroll & benefits | no |
-| The state new-hire report | The new hire, reported as Compliance publishes (steward survey Human Resources 7). Open: content and timing are set by state law not in the RAG | External party: the state agency. Open: no context-map row | yes |
+| The payroll tax registration for a state | Registration for withholding and state unemployment accounts (steward survey Human Resources 7) | External party: the state's tax and unemployment authorities. *Proposed:* Open: no context-map row connects them to Payroll & benefits | no |
+| The state new-hire report | The new hire, reported as Compliance publishes (steward survey Human Resources 7). *Proposed:* Open: content and timing are set by state law not in the RAG | External party: the state agency. *Proposed:* Open: no context-map row | yes |
 
 ## Preconditions
 
 1. The employee's employment record is open and states where the person works (`mgmt:capability/employee-record-keeping`, guarantee 1; "A new employee's withholding is set up under the rules published for where the person works").
-2. Compliance has published the payroll tax and employment rules that apply where the person works (Management context map, Compliance to Payroll & benefits; same scenario). Open: the published form, `mgmt:capability/obligations-register-publication`, is a candidate capability.
+2. Compliance has published the payroll tax and employment rules that apply where the person works (Management context map, Compliance to Payroll & benefits; same scenario). Open: whether `mgmt:capability/obligations-register-publication` is the published form (entry, open question 4).
 
 ## Guarantees
 
@@ -59,9 +60,9 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 | --- | --- | --- | --- |
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` | No withholding is set up | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` | No withholding is set up; no location is assumed (guarantee 2) | Waits for the work location to be recorded |
-| Compliance has not published the rules for the place where the person works | `mgmt.not-ready.payroll-rules-not-published-for-work-location` | No withholding is set up on rules that are not published (guarantees 1 and 3) | Asks Compliance for the rules for that place |
-| The employee does not supply a fact the withholding needs, other than the federal certificate | `mgmt.undecided.withholding-facts-not-given` | Open: what applies then is set by law that is not in the RAG | Stops and raises the open question |
-| The person withdraws before employment starts, after the set-up | `mgmt.withdrawn.selected-person-withdrew` | Open | Open |
+| *Proposed.* Compliance has not published the rules for the place where the person works | `mgmt.not-ready.payroll-rules-not-published-for-work-location` | No withholding is set up on rules that are not published (guarantees 1 and 3) | Asks Compliance for the rules for that place |
+| *Proposed.* The employee does not supply a fact the withholding needs, other than the federal certificate | `mgmt.undecided.withholding-facts-not-given` | Open: what applies then is set by law that is not in the RAG | Stops and raises the open question |
+| *Proposed.* The person withdraws before employment starts, after the set-up | `mgmt.withdrawn.selected-person-withdrew` | Open | Open |
 
 ## Rules enforced
 

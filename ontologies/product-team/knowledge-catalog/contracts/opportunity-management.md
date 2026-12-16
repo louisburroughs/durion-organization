@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/opportunity-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/opportunity-management
@@ -29,10 +30,10 @@ Promises the Product Team that every lead handed to sales is either qualified or
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The lead | That a prospect has shown interest, and in what | Marketing (context map: "leads"); held in Sales & customer contracts. Open: other origins (entry, open question 3) | yes: a lead can name a contact person at the prospect | always |
+| The lead | That a prospect has shown interest, and in what | Marketing (context map: "leads"); held in Sales & customer contracts. *Proposed:* Open: other origins (entry, open question 3) | yes: a lead can name a contact person at the prospect | always |
 | The qualification decision | Whether the lead is worth pursuing as an opportunity | Account executive | no | always |
 | The outcome | Won or lost | Account executive | no | to close the opportunity |
-| The deal facts | What the contract is for, with whom, and the commercial terms the team wants (Business Support glossary, "Deal facts") | Account executive; held in Sales & customer contracts | Open: yes where the customer or a named signatory is a person | when a contract is asked for |
+| The deal facts | What the contract is for, with whom, and the commercial terms the team wants (Business Support glossary, "Deal facts") | Account executive; held in Sales & customer contracts | *Proposed:* Open: yes where the customer or a named signatory is a person | when a contract is asked for |
 | A blocked trade-screening result | That Compliance has blocked the prospect | Sales & customer contracts (Customer screening referral) | no | when one is returned |
 | The team's consensus to pursue an expansion that commits capacity | That the team agreed to pursue it | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when an expansion opportunity commits capacity (steward survey, Go-to-Market 15) |
 | That the contract is signed and the subscription changed | The end of an expansion opportunity | Contract signature routing; Subscription order handling (same domain) | no | to close an expansion opportunity as won |
@@ -44,7 +45,7 @@ Promises the Product Team that every lead handed to sales is either qualified or
 | --- | --- | --- | --- |
 | The qualified opportunity | That a lead is being worked as a sales opportunity | Sales & customer contracts (held there) | yes, as the lead |
 | The recorded outcome | Won or lost. Won means the customer contract is signed and recorded in the register (guarantees 6 and 7) | Sales & customer contracts (held there) | no |
-| The contract request and the deal facts | As the cross-domain contract's "Required" row states them | Contract support (Business Support Team; context-map row "contract drafts for deals") | Open, as the deal facts |
+| The contract request and the deal facts | As the cross-domain contract's "Required" row states them | Contract support (Business Support Team; context-map row "contract drafts for deals") | *Proposed:* Open, as the deal facts |
 
 ## Preconditions
 
@@ -53,7 +54,7 @@ Promises the Product Team that every lead handed to sales is either qualified or
 
 ## Guarantees
 
-1. A lead is recorded as a qualified opportunity only on the Account executive's decision ("A lead from Marketing is qualified as a sales opportunity"; rests on the candidate mode).
+1. A lead is recorded as a qualified opportunity only on the Account executive's decision ("A lead from Marketing is qualified as a sales opportunity").
 2. Every qualified opportunity that is closed has a recorded outcome, won or lost ("Every opportunity ends with a recorded outcome").
 3. When the Account executive asks for a contract for the deal, the contract request and the deal facts are handed to Contract support, and the deal and its commercial terms remain the team's ("An opportunity that reaches the contract stage becomes a contract request").
 4. It agrees no commercial terms and signs nothing: an opportunity, whatever its outcome, binds nobody ("An opportunity binds nobody"; Business Support policy, points 1 to 3).
@@ -71,18 +72,18 @@ All codes below with the prefix `pt` are new with this contract, except `pt.not-
 | An expansion opportunity that commits capacity is to be pursued and the team has not reached consensus to pursue it | `pt.not-ready.capacity-commitment-not-agreed` | It is not worked further (guarantee 6) | Takes it to the team's consensus |
 | Qualification is asked for and no lead has been handed over | `pt.not-ready.lead-not-handed-over` | Nothing is recorded as an opportunity | Has the lead handed over (Lead generation, Marketing) |
 | An outcome or a contract request is asked for and the lead has not been qualified | `pt.not-ready.opportunity-not-qualified` | No outcome is recorded and nothing is handed to Contract support | Has the Account executive decide the qualification |
-| An opportunity is looked for and none is recorded | `pt.not-found.opportunity-not-found` | Nothing is returned | Checks whether the lead was handed over and qualified |
+| *Proposed.* An opportunity is looked for and none is recorded | `pt.not-found.opportunity-not-found` | Nothing is returned | Checks whether the lead was handed over and qualified |
 | Opportunity management is asked to agree terms with the customer, or to treat a won opportunity as a signed contract | `pt.not-permitted.opportunity-agrees-and-signs-nothing` | Nobody is bound (guarantee 4) | Takes the terms to Customer terms negotiation and the final contract to Contract signature routing |
-| A lead is to be qualified, or a self-service opportunity closed, by an AI agent alone, and no rule says within what limits | `pt.undecided.opportunity-qualification-rules` | Nothing is qualified or closed without the Account executive | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A lead is to be qualified, or a self-service opportunity closed, by an AI agent alone, and no rule says within what limits | `pt.undecided.opportunity-qualification-rules` | Nothing is qualified or closed without the Account executive | Stops and raises the open question (entry, open question 2) |
 | A new-customer opportunity is to be recorded as won and the register holds no entry for the signed customer contract | `pt.not-found.customer-contract-not-in-register` | It is not recorded as won (guarantee 7) | Has the signed contract entered in the register (Customer contract register), then closes it as won |
-| It must be known what may be kept about a prospect or its contact person, or how a prospect may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| The prospect withdraws | `pt.withdrawn.prospect-withdrew` | Open: whether the opportunity is then lost | Open |
-| The deal facts are not given clearly enough for a draft | `bss.not-ready.contract-deal-facts-not-given` (Business Support Team; existing) | Nothing is drafted | Gives the deal facts, then asks again |
+| *Proposed.* It must be known what may be kept about a prospect or its contact person, or how a prospect may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The prospect withdraws | `pt.withdrawn.prospect-withdrew` | Open: whether the opportunity is then lost | Open |
+| *Proposed.* The deal facts are not given clearly enough for a draft | `bss.not-ready.contract-deal-facts-not-given` (Business Support Team; existing) | Nothing is drafted | Gives the deal facts, then asks again |
 
 ## Rules enforced
 
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: guarantee 4 and the not-permitted error.
-- Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 1 rests on the decided scenario "A lead from Marketing is qualified as a sales opportunity", not on a catalog rule.
 - Steward survey, Go-to-Market 2 (Product Team decisions): guarantee 5. Not yet a catalog rule.
 - Second open register, Q-134 (round-2 consent, confirmed by The Board on 10 December 2026): guarantee 7. Not yet a catalog rule.
 
@@ -101,7 +102,7 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`, and the ed
 - Capability entry: [`../capabilities/opportunity-management.md`](../capabilities/opportunity-management.md)
 - Specification: [`../specifications/opportunity-management.feature`](../specifications/opportunity-management.feature)
 - Rules: [`../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)
-- Decisions: none of its own.
+- Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md` (Go-to-Market 2, 3 and 15); `ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md` (Q-134); third open register bss3-047; fourth open register pt4-046
 - Cross-domain contracts it relies on: [`contract-support-to-sales-customer-contracts-contract-drafts-for-deals`](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md) (Business Support Team owns it).
 
 ## Open questions

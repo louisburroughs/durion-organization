@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/vendor-data-recovery
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/vendor-data-recovery
@@ -25,7 +26,7 @@ sources:
 
 # Vendor data recovery: capability contract
 
-Promises the Product Team that the product's data held by a vendor it is leaving is exported and transferred to where the team keeps it against what the vendor's contract obliges, and that the team leaves the vendor only on a result a role has approved. It sits in **DevOps** (`pt:subdomain/devops`). A draft of a candidate capability; roles are candidates, the approver is a *Proposal*, and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team that the product's data held by a vendor it is leaving is exported and transferred to where the team keeps it against what the vendor's contract obliges, and that the team leaves the vendor only on a result a role has approved. It sits in **DevOps** (`pt:subdomain/devops`). Roles are accepted (approval round 4a) and the approver is the Delivery engineer (open register, confirmations, 3 (roles)); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -33,8 +34,8 @@ Promises the Product Team that the product's data held by a vendor it is leaving
 | --- | --- | --- | --- | --- |
 | What the vendor contract obliges on data return | The vendor's duty to return data, and any period | Contract ending and transfer support, Business Support Team (Legal; row Legal 11 to DevOps) | no | always |
 | The decision to leave the vendor | That the team is leaving a vendor: the approved vendor exit plan, agreed by the team's consensus (R-37) | Purchasing & outside services (Team vendor exit planning; `pt:journey/team-vendor-exit`), on the row "Purchasing & outside services \| DevOps" (pt3-032), carried by [`purchasing-outside-services-to-devops-vendor-exit-plan`](purchasing-outside-services-to-devops-vendor-exit-plan.md) as the event `pt:event/team-vendor-exit-planning/vendor-exit-plan-approved` (fourth open register, pt4-027) | no by kind; yes where the vendor or its contact is a person | always |
-| The product's data held by the vendor | The data to recover | The vendor | open: may include personal data | always |
-| The approval | That the role approves or declines the drafted result | The approving role (*Proposal*: Delivery engineer) | no | before the team leaves the vendor |
+| The product's data held by the vendor | The data to recover | The vendor | *Proposed:* open: may include personal data | always |
+| The approval | That the role approves or declines the drafted result | Delivery engineer (`pt:role/delivery-engineer`) | no | before the team leaves the vendor |
 
 ## Outputs
 
@@ -67,7 +68,7 @@ All codes are new and are listed in the notes of the open-register apply (`apply
 | A recovery is drafted and the vendor's data-return terms have not been passed (precondition 1) | `pt.not-ready.vendor-data-return-terms-not-received` | No recovery is drafted | Asks Contract ending and transfer support for the terms |
 | The result is to be taken as recovered and the role has not approved it (precondition 3) | `pt.not-ready.vendor-data-recovery-not-approved` | The data is not taken as recovered | Takes the drafted result to the role |
 | The role declines the drafted result | `pt.declined.vendor-data-recovery-not-accepted` | The result does not stand | Changes the recovery and drafts it again |
-| A recovery or its result is looked for and none exists | `pt.not-found.vendor-data-recovery-not-found` | Nothing is changed | Has the recovery drafted |
+| *Proposed.* A recovery or its result is looked for and none exists | `pt.not-found.vendor-data-recovery-not-found` | Nothing is changed | Has the recovery drafted |
 
 ## Rules enforced
 
@@ -94,5 +95,5 @@ The `requires` edge to `bss:capability/contract-ending-and-transfer-support` was
 ## Open questions
 
 1. **Stage 4 of `pt:journey/team-vendor-exit`.** *Decided 10 December 2026 (open register 2, pt2-051):* the stage uses this capability, in place of `pt:capability/customer-environment-and-data-migration`; the graph edge is drawn.
-2. **Accountable role and approver role** (open register, pt-047): answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Delivery engineer (`pt:role/delivery-engineer`), a candidate role (open register 2, pt2-042).
+2. **Accountable role and approver role** (open register, pt-047): answered on 9 December 2026 (CONFIRMATIONS, "3 (roles)"): the Delivery engineer (`pt:role/delivery-engineer`), accepted in approval round 4a.
 3. **Personal data** in the recovered data: flags not reviewed by Data Management & Security.

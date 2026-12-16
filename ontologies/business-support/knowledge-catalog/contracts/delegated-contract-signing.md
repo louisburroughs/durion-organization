@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/delegated-contract-signing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/delegated-contract-signatory
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/delegated-contract-signing
@@ -12,16 +13,16 @@ sources: [bss:catalog/capability/delegated-contract-signing, bss:catalog/specifi
 
 # Delegated contract signing: capability contract
 
-Promises a team whose final contract the check found within the delegated signature limit that a person on Governance's list of signatories, holding a Contract support role, signs it for the corporation and that the team receives the signed result, or the contract back with the reason if no listed signer signs it; and promises everyone that nobody else signs, that no AI agent signs, and that nothing above the limit is signed in Business Support. It sits in Contract support. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a team whose final contract the check found within the delegated authority (a purchase within the delegated signature limit, or a customer contract on the standard terms) that a person on Governance's list of signatories, holding a Contract support role, signs it for the corporation and that the team receives the signed result, or the contract back with the reason if no listed signer signs it; and promises everyone that nobody else signs, that no AI agent signs, and that nothing above the limit is signed in Business Support. It sits in Contract support. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The routing result | That the final contract is within the delegated signature limit and each result its type requires is on record | Contract support (`bss:capability/signature-routing`) | no | always |
+| The routing result | That the final contract is within the delegated authority (a purchase within the delegated signature limit, or a customer contract on the standard terms) and each result its type requires is on record | Contract support (`bss:capability/signature-routing`) | no | always |
 | The final contract | The contract as prepared and negotiated, ready for signature | Contract counsel; the team that asked | Open: yes where the counterparty or a named signatory is a person | always |
 | Governance's list of signatories | Who may sign for the corporation | Governance (Management Team's Governance subdomain; `mgmt:capability/signing-authority-register`) | yes: named signatories. Read, not kept | always |
-| The signer's decline | That a listed signer declines to sign on the merits, with the reason | The listed signer (`bss:role/delegated-contract-signatory`, candidate) | yes: who declined | when a listed signer declines (bss2-026) |
+| The signer's decline | That a listed signer declines to sign on the merits, with the reason | The listed signer (`bss:role/delegated-contract-signatory`) | yes: who declined | when a listed signer declines (bss2-026) |
 
 ## Outputs
 
@@ -29,7 +30,7 @@ Promises a team whose final contract the check found within the delegated signat
 | --- | --- | --- | --- |
 | The signed contract | The final contract, signed under the delegated authority | The team that asked: Sales & customer contracts for a customer contract, whose register keeps the contract and the fact that it was signed and under which authority (conflict 10; bss2-027) | Open, as the final contract |
 | The record of the signing | Who signed, when, under which entry of `mgmt:capability/signing-authority-register` and which limit | Contract support, where it is kept (bss2-027). How long it is kept is set by Records management & retention | yes: who signed |
-| The contract passed on | The final contract, passed to another holder of the Contract support signing role on Governance's list, because the first is unavailable | The other listed holder (`bss:role/delegated-contract-signatory`, candidate) | Open, as the final contract |
+| The contract passed on | The final contract, passed to another holder of the Contract support signing role on Governance's list, because the first is unavailable | The other listed holder (`bss:role/delegated-contract-signatory`) | Open, as the final contract |
 | The contract returned with the reason | The final contract, unsigned, with the reason: a listed signer declined it on the merits, or no listed holder can sign | The team that asked: Sales & customer contracts for a customer contract (bss2-026) | Open, as the final contract |
 
 ## Preconditions
@@ -37,7 +38,7 @@ Promises a team whose final contract the check found within the delegated signat
 1. The check has recorded a result for the contract and found it within the limit (scenario "Signing waits for the result of the check").
 2. Each result the contract's type requires before signature is on record (Signature routing, guarantee 8).
 3. The person who signs is on Governance's list of signatories and holds a Contract support role (scenario "A person not on the list cannot sign").
-4. The contract is not one found above the limit, and not a sale's termination or assignment (scenario "A contract above the limit is not signed in Business Support").
+4. The contract is not one the check sent to the Management Team (above the limit, not on standard terms, or with no purchase; C-02 A), and not a sale's termination or assignment (scenario "A contract above the limit is not signed in Business Support").
 
 ## Guarantees
 
@@ -52,17 +53,15 @@ Promises a team whose final contract the check found within the delegated signat
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run and are not in `errors.md` yet.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Signing is asked for and no routing result is recorded for the contract | `bss.not-found.no-signature-routing-result` | Nothing is signed (guarantee 1) | Has the check run, then asks again |
+| *Proposed.* Signing is asked for and no routing result is recorded for the contract | `bss.not-found.no-signature-routing-result` | Nothing is signed (guarantee 1) | Has the check run, then asks again |
 | A required result is not on record | `bss.not-ready.required-signature-result-not-on-record` | Nothing is signed (precondition 2) | Has the result put on record, then asks again |
 | A person not on Governance's list, or an AI agent, is to sign | `bss.not-permitted.signing-outside-signature-authority` | Nothing is signed (guarantees 1 and 2) | Takes the contract to a person on the list |
 | A contract found above the limit is to be signed here | `bss.declined.above-limit-contract-not-signed-in-contract-support` | Nothing is signed here (guarantee 3) | Sends it to Governance through the check |
-| A listed signer declines on the merits, or no listed holder can sign | `bss.declined.within-limit-signature-declined` (*new*; bss2-026) | Nothing is signed; the contract is returned with the reason and is not sent to Governance (guarantee 7) | Revises the contract and asks again, or decides by its own consensus what to do next |
-| The limit has no value | `bss.undecided.delegated-limit-values` | Nothing is signed | Stops and raises the open question |
-| The signed result is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question |
+| A listed signer declines on the merits, or no listed holder can sign | `bss.declined.within-limit-signature-declined` (bss2-026) | Nothing is signed; the contract is returned with the reason and is not sent to Governance (guarantee 7) | Revises the contract and asks again, or decides by its own consensus what to do next |
+| *Proposed.* The limit has no value, for a purchase (a customer contract is not measured against it; K-17, C-01 A) | `bss.undecided.delegated-limit-values` | Nothing is signed | Stops and raises the open question |
+| *Proposed.* The signed result is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question |
 
 ## Rules enforced
 

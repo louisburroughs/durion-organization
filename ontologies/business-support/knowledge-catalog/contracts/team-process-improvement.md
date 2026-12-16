@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/team-process-improvement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/team-process-improvement
@@ -45,7 +46,7 @@ Promises the Business Support Team that a change to how it works is made only wh
 | A proposed process change | A change to one of the team's own processes, with the figures it rests on, as a matter for the team to decide | Consensus decisions & escalation (Business Support consensus steward) | no |
 | The adopted process change | A process change the team adopted, and the work needed to carry it out | Project management (Team work planning; Business Support work coordinator) | no |
 | The team's process changes | The changes the team adopted and whether each has been carried out. For a walk, the process only: no coaching content, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14) | Project management (Cross-team improvement sharing, to show at a walk); the team's members | no |
-| The state of improvement actions for the next review | Which improvements from a review the team took up, and whether they are carried out | Open: Shared services management, Management Team (journey stage 6); no context-map row (open question 1) | no |
+| *Proposed.* The state of improvement actions for the next review | Which improvements from a review the team took up, and whether they are carried out | Open: Shared services management, Management Team (journey stage 6); no context-map row (open question 1) | no |
 
 ## Preconditions
 
@@ -75,10 +76,10 @@ All codes below are new with this contract, except where marked (exists).
 | A change is to be put into effect on one member's say or an AI agent's output | `bss.declined.own-process-change-not-adopted-by-team` | Nothing changes (guarantee 2) | Put the proposal to the team's consensus decision |
 | A vote or tie-breaker is proposed to settle the change | `bss.declined.own-vote-or-tie-breaker` (exists) | The change is not decided | Return to seeking consensus |
 | A process change is asked to change a service agreement or a published service level | `bss.declined.own-process-change-alters-no-service-level` | The agreement and the service level stand (guarantee 3) | Take the service level to Service level definition and the agreement to Service agreement management |
-| The team's process changes are asked for and none is recorded | `bss.not-found.own-process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
+| *Proposed.* The team's process changes are asked for and none is recorded | `bss.not-found.own-process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
 | An improvement action agreed with the Management Team in a service performance review is to be carried out without the team's own consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing is carried out (guarantee 6) | Put the action to the team's consensus decision as a proposed change |
-| A review result is to come in from Shared services management, or the state of improvement actions is to go back to it | `bss.undecided.own-service-review-handover` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
-| A process measure would show which member did which work | `bss.undecided.own-process-measure-names-member` | Open; no measure naming a member is read | Stop and raise the open question (open question 4) |
+| *Proposed.* A review result is to come in from Shared services management, or the state of improvement actions is to go back to it | `bss.undecided.own-service-review-handover` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
+| *Proposed.* A process measure would show which member did which work | `bss.undecided.own-process-measure-names-member` | Open; no measure naming a member is read | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
@@ -102,7 +103,7 @@ Edges to capabilities of `mgmt:journey/service-performance-review` only.
 | `bss:capability/team-process-improvement` | parallel_with | `tech:capability/team-process-improvement` | Same stage; each team improves its own processes (domain maps, Decisions from review) |
 | `bss:capability/team-process-improvement` | parallel_with | `mgmt:capability/service-agreement-management` | Same stage; a change to the agreement is made there, not here (guarantee 3) |
 
-Outside this journey: `bss:capability/team-process-improvement` requires `bss:capability/consensus-decision-making` (precondition 2); not reported as an edge here, because the consensus capability is not used in this journey (entry, open question 3).
+Outside this journey: `bss:capability/team-process-improvement` requires `bss:capability/consensus-decision-making` (precondition 2); not reported as an edge here, because the consensus capability is not used in this journey (entry, open question 3). The graph holds no such edge (only a `relates_to` edge to the subdomain Consensus decisions & escalation); whether to add a `requires` edge is open.
 
 ## Links
 

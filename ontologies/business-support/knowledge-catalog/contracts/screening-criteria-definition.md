@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/screening-criteria-definition
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/screening-criteria-definition
@@ -22,7 +23,7 @@ Promises a team that has asked for screening that candidates for its open role a
 | The role's requirements | What the team needs of a person in the role | The requesting team's Membership & hiring | no | always |
 | Screening guides | The practices screening follows | People-practice training & materials | no | always |
 | The requesting team's agreement | That the team agrees the criteria drawn up | The requesting team's Membership & hiring | no | always, to end |
-| Published hiring practices | The practices the criteria are checked against (Team Management 2) | Not named by the decision | no | always, before screening starts |
+| *Proposed.* Published hiring practices | The practices the criteria are checked against (Team Management 2) | Not named by the decision | no | always, before screening starts |
 | Advice on a criterion | Regulatory & compliance advisory's view on whether a criterion meets equal-employment rules | Regulatory & compliance advisory | no | only when the screening role is unsure (Team Management 2) |
 
 ## Outputs
@@ -52,8 +53,8 @@ Promises a team that has asked for screening that candidates for its open role a
 | The team has not asked for screening | `bss.not-ready.screening-not-requested` | No criteria are drawn up | Asks for screening if it wants it; it needs none to decide |
 | Screening is to start and the team has not agreed the criteria | `bss.not-ready.screening-criteria-not-agreed` | No candidate is filtered | Agrees the criteria, or goes on with its own hiring |
 | Screening is to start and the criteria have not been checked against the published hiring practices and US federal equal-employment rules | `bss.not-ready.screening-criteria-not-checked` | No candidate is filtered | The screening role checks them, asking Regulatory & compliance advisory if unsure (guarantee 5) |
-| The team and Business Support cannot agree on a criterion | `bss.undecided.criteria-disagreement` | No candidate is filtered; the team's decision is unaffected | Raises the open question |
-| The criteria are to change while screening is under way | `bss.undecided.criteria-change-during-screening` | Open | Stops and raises the open question |
+| *Proposed.* The team and Business Support cannot agree on a criterion | `bss.undecided.criteria-disagreement` | No candidate is filtered; the team's decision is unaffected | Raises the open question |
+| *Proposed.* The criteria are to change while screening is under way | `bss.undecided.criteria-change-during-screening` | Open | Stops and raises the open question |
 | The criteria are asked to select or reject a candidate | `bss.declined.selection-stays-with-team` | Criteria remain a filter only | Decides itself, by consensus |
 
 ## Rules enforced
@@ -78,13 +79,13 @@ Edges to capabilities of `bss:journey/member-hiring`.
 - Specification: [`../specifications/screening-criteria-definition.feature`](../specifications/screening-criteria-definition.feature)
 - Rules: [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md); [`../policies/people-practice-materials-follow-management-frameworks.md`](../policies/people-practice-materials-follow-management-frameworks.md); [`../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md`](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)
 - Decisions: Business Support domain map, Scope decisions, "People enablement".
-- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md) (its Required table lists "Screening criteria for the role" as Open); for the Business Support Team's own hiring, none exists. See open question 1.
+- Cross-domain contracts it relies on: for a Product Team, [`candidate-screening-support-to-membership-hiring-screened-candidates.md`](candidate-screening-support-to-membership-hiring-screened-candidates.md); for the Business Support, Technical and Management Teams' own hiring (fourth open register, bss4-014), [`candidate-screening-support-to-bss-membership-hiring-screened-candidates.md`](candidate-screening-support-to-bss-membership-hiring-screened-candidates.md), [`candidate-screening-support-to-tech-membership-hiring-screened-candidates.md`](candidate-screening-support-to-tech-membership-hiring-screened-candidates.md) and [`candidate-screening-support-to-mgmt-membership-hiring-screened-candidates.md`](candidate-screening-support-to-mgmt-membership-hiring-screened-candidates.md).
 
 ## Open questions
 
-1. No context-map row links the Business Support Team's own Membership & hiring to Candidate screening support, so the request, the role's requirements and the agreement have no agreed message to travel by in `bss:journey/member-hiring`.
-2. *Decided 7 December 2026 (Team Management 2):* the check before screening (guarantee 5). Still open: which publication holds the published hiring practices (input "Not named"), state rules (states not listed), Canada, and the error code for criteria not checked (to be added to `errors.md`).
+1. *Settled:* context-map rows link the Business Support Team's own Membership & hiring and Candidate screening support (open register 3, bss3-028).
+2. *Decided 7 December 2026 (Team Management 2):* the check before screening (guarantee 5). Still open: which publication holds the published hiring practices (input "Not named"), state rules (states not listed), and Canada.
 3. Whether criteria must stay within the competencies the Management Team publishes for the role (entry, open question 2); needs agreement from `mgmt-human-resources`.
 4. Disagreement on a criterion, and a change of criteria during screening (entry, open questions 3 and 4).
 5. Whether the agreed criteria are part of the applicant record and how long they are kept (entry, open question 5).
-6. The existing screening contract and cross-domain contract raise `bss.undecided.screening-criteria` and list criteria as Open; if this contract is agreed they need revising.
+6. *Settled:* the screening contract's input "Screening criteria" now names this capability as its source (Team Management 2).

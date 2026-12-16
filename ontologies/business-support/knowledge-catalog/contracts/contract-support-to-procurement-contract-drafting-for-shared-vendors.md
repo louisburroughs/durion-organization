@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -47,15 +48,15 @@ This is a **service** Business Support provides to the Management Team.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Procurement (Management Team) | Ask for a draft; decide the purchase and its commercial terms; hold the contract and the relationship | Treat a draft as a signed contract |
+| Procurement (Management Team) | Ask for a draft; decide the purchase and its commercial terms; confirm the vendor checks before signature; hold the contract and the relationship | Treat a draft as a signed contract |
 | Contract support | Draft, through the third-party expert service, and hand the approved draft over | Choose the vendor, decide the purchase, hold the vendor relationship, or sign |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Draft contract | Business Support | Proposed in this run; not in a glossary yet |
-| Deal facts | Business Support | Proposed in this run; not in a glossary yet |
+| Draft contract | Business Support | |
+| Deal facts | Business Support | |
 | Delegated limits | Management | |
 | Third-party expert service (legal) | Business Support | |
 
@@ -63,17 +64,17 @@ This is a **service** Business Support provides to the Management Team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The deal facts are not given | `bss.not-ready.contract-deal-facts-not-given` | Gives the deal facts, then asks again |
+| *Proposed.* The deal facts are not given | `bss.not-ready.contract-deal-facts-not-given` | Gives the deal facts, then asks again |
 | A draft is asked for and none is approved | `bss.not-ready.contract-draft-not-approved` | Waits; asks the Contract counsel |
 | A draft is to be treated as signed | `bss.not-permitted.signing-outside-signature-authority` | Takes the final contract to signature under the signature rule |
-| The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
+| *Proposed.* The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |
 
 ## Links
 
-- Capability contracts on each side: [`contract-drafting.md`](contract-drafting.md); Management side: none written yet for a capability of Procurement that asks for the draft.
+- Capability contracts on each side: [`contract-drafting.md`](contract-drafting.md); Management side: [`shared-vendor-contract-ownership.md`](../../../management/knowledge-catalog/contracts/shared-vendor-contract-ownership.md) (not checked for a matching input row).
 - Specifications: [`../specifications/contract-drafting.feature`](../specifications/contract-drafting.feature)
 - Rules: [`../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`../policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)
-- Decisions: none cited beyond the context-map row and the graph.
+- Decisions: Business Support `decisions-steward-survey.md`, Legal 19.
 
 ## Open questions
 
@@ -81,4 +82,4 @@ This is a **service** Business Support provides to the Management Team.
 2. Whether the row also covers Procurement's other corporate purchases (`mgmt:journey/corporate-purchase` uses contract drafting) or only vendors every product depends on, as worded.
 3. Who signs a contract Procurement holds, and whether the delegated limits apply to it (Management error vocabulary, `mgmt.undecided.purchase-contract-and-signature`).
 4. Whether negotiation support and contract ending for these vendors cross on this link; the row names drafting only.
-5. Decided 7 December 2026 (Legal other 19): Procurement holds and files the one contract for a vendor every product depends on, Governance keeps no copy, and Contract support drafts. Procurement decides what counts as "shared" by a published rule; until one exists, the requesting team files the contract, and the draft then goes to that team, not over this link. No rule is published yet.
+5. *Closed by Legal 19 (7 December 2026):* Procurement holds and files the one contract for a vendor every product depends on, Governance keeps no copy, and Contract support drafts. A provider counts as shared once it is on Procurement's published list of shared vendors, added when a second team uses it or asks to use it for the same kind of service (The Board, P-16); until then the first team's contract is its own, and its draft goes to that team, not over this link.

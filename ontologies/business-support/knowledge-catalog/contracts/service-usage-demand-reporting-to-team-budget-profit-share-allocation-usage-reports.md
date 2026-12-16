@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/service-usage-demand-reporting-to-team-budget-profit-share-allocation-usage-reports
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-demand-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -27,7 +28,7 @@ sources:
 
 # Usage reports to the Business Support Team's own budget: cross-domain contract
 
-What the Business Support Team, as a team with its own budget, may expect of the usage report Service Management issues about it: a transparent view of what the team used, as information and never as a charge. Copied from the Product Team's contract ([`service-usage-demand-reporting-to-team-budget-pl-usage-reports.md`](service-usage-demand-reporting-to-team-budget-pl-usage-reports.md)) with only the receiver changed (bss3-045, third open register, 10 December 2026).
+What the Business Support Team, as a team with its own budget, may expect of the usage report issued about it from Service usage & demand reporting: a transparent view of what the team used, as information and never as a charge. Copied from the Product Team's contract ([`service-usage-demand-reporting-to-team-budget-pl-usage-reports.md`](service-usage-demand-reporting-to-team-budget-pl-usage-reports.md)) with only the receiver changed (bss3-045, third open register, 10 December 2026).
 
 ## Context-map link realized
 
@@ -82,4 +83,4 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 ## Open questions
 
 1. The reporting period, and whether a report is issued when a team used nothing (as in the Product Team's contract).
-2. No consuming operation on the receiving side is written; it is `bss-team-management`'s to add.
+2. Settled: the receiving side consumes it on `bss:operation/budget-to-actuals-tracking/record-budget-comparison`.

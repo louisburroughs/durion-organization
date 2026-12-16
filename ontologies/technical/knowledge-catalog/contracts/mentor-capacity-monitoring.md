@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/mentor-capacity-monitoring
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/mentor-capacity-monitoring
@@ -33,13 +34,13 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 | --- | --- | --- | --- | --- |
 | Mentor load and availability | Which members mentor, how much mentoring each carries and whether each is available for more ("notice of mentor load and availability", graph). Only experienced mentors count: a Technical Team member who holds the Mentor role (`tech:role/mentor`) by the team's consensus and is not themselves a person in development (P-31, fourth open register) | Mentor (`tech:role/mentor`); held in Mentoring & skill growth | yes | always |
 | The people in development | Who the team is developing, whether each has a mentor, and from which day each needed one. A person in development is anyone with an agreed development plan in Talent Development that is not closed: placed persons and graduates after admission, members working toward advancement or transfer, and directly hired members of other teams for whom a mentor was asked (P-32). The 4 weeks run from the day the person starts needing a mentor: the start of onboarding after admission, the day a mentoring pairing ends with no replacement, or the day a request for a mentor for a directly hired member of another team is received (P-30) | Mentoring & skill growth (Mentor matching), from the development plans that Onboarding & capability assessment sets (context map, "development plans"); held in Talent Development | yes | always |
-| What counts as enough experienced mentors, and when a shortfall persists | The measure the comparison is made against (Talent Development 6). Set by P-81 (third open register, 10 December 2026; draft): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Its terms are defined by P-30, P-31 and P-32 (fourth open register, 11 December 2026; draft) | The Technical Team (where the measure is recorded is not stated) | no | always |
+| What counts as enough experienced mentors, and when a shortfall persists | The measure the comparison is made against (Talent Development 6). Set by P-81 (third open register, 10 December 2026; draft): every developing member has a mentor within 4 weeks; no mentor guides more than 3; a shortfall persists if the measure is missed at two quarterly checks in a row. Its terms are defined by P-30, P-31 and P-32 (fourth open register, 11 December 2026; draft) | The Technical Team (*Proposed:* where the measure is recorded is not stated) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The result of the comparison | Whether the team has enough experienced mentors for the people it is developing (enough / shortfall) | Talent pathway steward (`tech:role/talent-pathway-steward`); Mentoring & skill growth | no |
+| *Proposed.* The result of the comparison | Whether the team has enough experienced mentors for the people it is developing (enough / shortfall) | Talent pathway steward (`tech:role/talent-pathway-steward`); Mentoring & skill growth | no |
 | A mentor shortfall | That mentor capacity falls short of enough, and by how much against the measure; it names no member | Membership & hiring (Team Management), to the Membership coordinator (`tech:role/membership-coordinator`), for Staffing needs planning. Open: no context-map row carries it (open question 1) | no |
 | A persistent mentor shortfall | That a raised shortfall persists against the team's measure; it names no member (Talent Development 6) | Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`), Advancement & transfer pathways, same domain; it reaches the Management Team only in an approved report | no |
 
@@ -52,8 +53,8 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 ## Guarantees
 
 1. The comparison says whether the team has enough experienced mentors for the people it is developing, against the set measure and nothing else ("A mentor shortfall is raised to where the staffing need is worked out"; "Nothing is raised when the team has enough experienced mentors").
-2. A shortfall the comparison shows is raised to the Membership coordinator, in Membership & hiring, in one act with no separate approval or confirmation, and the Talent pathway steward is told ("A mentor shortfall is raised to where the staffing need is worked out"; "A shortfall is raised without a separate confirmation"; Management steward survey, Team Management 7).
-3. Where the comparison shows enough, no shortfall is raised ("Nothing is raised when the team has enough experienced mentors").
+2. A shortfall the comparison shows is raised *Proposed:* to the Membership coordinator, in Membership & hiring, in one act with no separate approval or confirmation, *Proposed:* and the Talent pathway steward is told ("A mentor shortfall is raised to where the staffing need is worked out"; "A shortfall is raised without a separate confirmation"; Management steward survey, Team Management 7).
+3. *Proposed.* Where the comparison shows enough, no shortfall is raised ("Nothing is raised when the team has enough experienced mentors").
 4. A raised shortfall is one of the things the staffing need is worked out from and nothing more: it states no staffing need, opens no vacancy and decides no hire, and it leaves the team's own budget check and its consensus to open a vacancy in place ("A raised shortfall feeds the staffing need and decides nothing"; Management domain map, Decisions from review, 5 December 2026).
 5. A shortfall and the result of the comparison name no member ("A mentor shortfall is raised to where the staffing need is worked out"; entry, Personal data).
 6. Where a raised shortfall persists against the team's measure, it is stated so and passed to Advancement and transfer reporting; the statement is not an escalation, which follows only a failed consensus ("A persistent shortfall is stated and passed on for reporting"; Talent Development 6).
@@ -62,8 +63,8 @@ Promises the Technical Team that it can tell whether it has enough experienced m
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Mentor load and availability, or the people in development, are not noted; or it is not recorded who holds the Mentor role by the team's consensus, whose development plan is open, or from which day a person has needed a mentor (P-30 to P-32) | `tech.not-ready.mentor-capacity-facts-not-noted` (widened, fourth open register) | No result is given and no shortfall is raised. Open: when a noted fact counts as out of date | Has the Mentors note their load and availability, or has the missing facts recorded, and compares again |
-| A shortfall is to be raised and the comparison shows enough experienced mentors | `tech.declined.no-mentor-shortfall-found` | Nothing is raised (guarantee 3) | Nothing; a need for a member on other grounds is stated in Staffing needs planning |
+| Mentor load and availability, or the people in development, are not noted; or it is not recorded who holds the Mentor role by the team's consensus, whose development plan is open, or from which day a person has needed a mentor (P-30 to P-32) | `tech.not-ready.mentor-capacity-facts-not-noted` (widened, fourth open register) | No result is given and no shortfall is raised. *Proposed:* Open: when a noted fact counts as out of date | Has the Mentors note their load and availability, or has the missing facts recorded, and compares again |
+| *Proposed.* A shortfall is to be raised and the comparison shows enough experienced mentors | `tech.declined.no-mentor-shortfall-found` | Nothing is raised (guarantee 3) | Nothing; a need for a member on other grounds is stated in Staffing needs planning |
 
 ## Rules enforced
 
@@ -98,4 +99,4 @@ No edge to Responsibility cover planning is reported: the two are used in the sa
 3. *Closed (Management steward survey, Team Management 7):* a mentor shortfall is raised in one act, without a separate approval, before it reaches Membership & hiring; the Talent pathway steward does not confirm it first (guarantee 2).
 4. What withdraws or closes a raised shortfall (entry, open question 6); no error or output covers it.
 5. When the comparison is made, and when a noted fact is out of date (entry, open question 3).
-6. The other journeys that use the capability (a placement, reporting) are not covered by this contract; the persistent shortfall of `tech:journey/mentor-capacity` is (guarantee 6). Decided that stage 5 of `tech:journey/membership-adjustment-after-transfer` also uses the capability, so a transfer out is checked for a mentor shortfall (Team Management 6); the graph change is for pass 2. No edge to that journey's other capabilities is reported: no source shows one depending on or starting the other.
+6. The other journeys that use the capability (a placement, reporting) are not covered by this contract; the persistent shortfall of `tech:journey/mentor-capacity` is (guarantee 6). Decided that stage 5 of `tech:journey/membership-adjustment-after-transfer` also uses the capability, so a transfer out is checked for a mentor shortfall (Team Management 6); the graph has it (stage 5). No edge to that journey's other capabilities is reported: no source shows one depending on or starting the other.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/regulatory-requirements-translation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/regulatory-requirements-translation
@@ -33,8 +34,8 @@ Promises Standards publication and versioning, and through it every team, that a
 | The regulatory requirement | An obligation with its required controls, as Compliance published or handed it over ("Regulatory requirements") | Compliance (Compliance officer); context map, Compliance to Standards | no | always |
 | The approved standards in force | Which approved standards and versions are published | Standards publication and versioning (same subdomain) | no | always |
 | The CTO's agreement | That the CTO agrees with the draft working standard or coverage finding | Chief technology officer | no | always, for an approval (Shared Operations 1) |
-| A requirement from Business Support | A privacy, legal or marketing requirement | Open: no context-map row from Business Support to Standards (entry, open question 4) | no | open |
-| Where the corporation's people and customers are | Which US states, and Canadian provinces, are involved | Open: not listed anywhere (entry, open question 6) | no | when the requirement depends on the place |
+| *Proposed.* A requirement from Business Support | A privacy, legal or marketing requirement | Open: no context-map row from Business Support to Standards (entry, open question 4) | no | open |
+| *Proposed.* Where the corporation's people and customers are | Which US states, and Canadian provinces, are involved | Open: not listed anywhere (entry, open question 6) | no | when the requirement depends on the place |
 
 No fact about a person is an input or an output.
 
@@ -43,8 +44,8 @@ No fact about a person is an input or an output.
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The approved working standard | A standard that meets the requirement, with the requirement it meets, approved in Standards | Standards publication and versioning (same subdomain), for publication to Product Teams, the Technical Team and shared services | no |
-| The coverage finding | That existing approved standards already meet the requirement, and which | Standards (recorded); Compliance on request | no |
-| The requirement's coverage | Which working standards or approved standards meet a given requirement | Anyone who asks (for example Compliance for control testing; Shared services management for a mandatory change) | no |
+| The coverage finding | That existing approved standards already meet the requirement, and which | Standards (recorded); *Proposed:* Compliance on request | no |
+| *Proposed.* The requirement's coverage | Which working standards or approved standards meet a given requirement | Anyone who asks (for example Compliance for control testing; Shared services management for a mandatory change) | no |
 
 ## Preconditions
 
@@ -70,13 +71,13 @@ No fact about a person is an input or an output.
 | A requirement to translate is not in what Compliance has published or handed over | `mgmt.not-found.obligation-not-in-register` (existing) | Nothing is drafted (guarantee 4) | Ask Compliance to identify and publish it |
 | A draft is to pass to publication without the Management Team's approval | `mgmt.not-ready.standard-not-approved` (existing) | Nothing passes to publication (guarantee 2) | Take the draft to approval |
 | An approval is asked for without the CTO's agreement | `mgmt.not-ready.cto-agreement-not-given` | Nothing passes to publication (guarantee 2) | Take the draft to the CTO |
-| The Management Team declines a draft | `mgmt.declined.working-standard-draft-not-accepted` (new) | Nothing passes to publication; no finding is recorded | Change the draft and put it forward again |
-| Coverage is asked for a requirement Standards has not translated or assessed | `mgmt.not-found.requirement-translation-not-recorded` (new) | Nothing is returned; the absence is not a finding that no standard meets it | Hand the requirement to Standards for translation |
+| *Proposed.* The Management Team declines a draft | `mgmt.declined.working-standard-draft-not-accepted` (new) | Nothing passes to publication; no finding is recorded | Change the draft and put it forward again |
+| *Proposed.* Coverage is asked for a requirement Standards has not translated or assessed | `mgmt.not-found.requirement-translation-not-recorded` (new) | Nothing is returned; the absence is not a finding that no standard meets it | Hand the requirement to Standards for translation |
 | The requirement reaches Standards before the obligation is published in versioned form | `mgmt.not-ready.obligations-version-not-approved` (existing; replaces `mgmt.undecided.translation-before-obligation-publication`, Risk & Compliance 12) | No draft is made or approved (guarantee 8) | Wait for Compliance to publish the obligation |
-| It must be decided whether Standards drafts the working standard or the Technical Team proposes it | `mgmt.undecided.working-standard-drafting-route` (new) | Open | Stop and raise the open question (entry, open question 2) |
-| A requirement reaches Standards from Business Support and no context-map row carries it | `mgmt.undecided.requirement-route-from-business-support` (new) | Nothing is translated on an assumed link | Stop and raise the open question (entry, open question 4) |
-| The requirement depends on a US state or Canadian province and the places are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stop and raise the open question (entry, open question 6) |
-| The obligation changes and an approved working standard rests on its earlier version; or a new version and teams' time to move are needed | `mgmt.undecided.standard-version-and-transition-rules` (existing) | The working standard is not revised on an assumed rule | Stop and raise the open question (entry, open question 7) |
+| *Proposed.* It must be decided whether Standards drafts the working standard or the Technical Team proposes it | `mgmt.undecided.working-standard-drafting-route` (new) | Open | Stop and raise the open question (entry, open question 2) |
+| *Proposed.* A requirement reaches Standards from Business Support and no context-map row carries it | `mgmt.undecided.requirement-route-from-business-support` (new) | Nothing is translated on an assumed link | Stop and raise the open question (entry, open question 4) |
+| *Proposed.* The requirement depends on a US state or Canadian province and the places are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stop and raise the open question (entry, open question 6) |
+| *Proposed.* The obligation changes and an approved working standard rests on its earlier version; or a new version and teams' time to move are needed | `mgmt.undecided.standard-version-and-transition-rules` (existing) | The working standard is not revised on an assumed rule | Stop and raise the open question (entry, open question 7) |
 
 ## Rules enforced
 
@@ -89,7 +90,7 @@ Only capabilities of `mgmt:journey/obligation-adoption`, and only what the sourc
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Regulatory requirements translation | requires | Obligations register publication (`mgmt:capability/obligations-register-publication`) | Precondition 1 holds only because Compliance has handed over the regulatory requirement (register contract, output "Regulatory requirements" to Standards; context map, Compliance to Standards). Whether it is the published version or the stage 3 definition is open (entry, open question 1) |
+| Regulatory requirements translation | requires | Obligations register publication (`mgmt:capability/obligations-register-publication`) | Precondition 1 holds only because Compliance has handed over the regulatory requirement (register contract, output "Regulatory requirements" to Standards; context map, Compliance to Standards). It is the published version (Risk & Compliance 12) |
 | Regulatory requirements translation | precedes | Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`) | Guarantee 1: the approved working standard passes to publication (both stage 4; publication's precondition 1 names "a sibling approving capability") |
 | Regulatory requirements translation | precedes | Mandatory cross-team change coordination (`mgmt:capability/mandatory-cross-team-change-coordination`) | Stage 4 before stage 6; that contract names Standards as the source of a forcing change from a standard or a regulation. Not every working standard forces a mandatory change ("where one is needed") |
 
@@ -107,4 +108,3 @@ Only capabilities of `mgmt:journey/obligation-adoption`, and only what the sourc
 2. Who drafts the working standard, and whether its approval sits here or in Technical standards approval (entry, open question 2). For the steward: it may change where approval sits.
 3. Decided (Shared Operations 1): the CTO's agreement is a condition of approval, with the Management Team's consensus.
 4. Requirements from Business Support, and the boundary with Business Support's privacy requirements (entry, open questions 4 and 5).
-5. Preconditions 1 and 2 and guarantee 2 rest on the graph's candidate mode and the domain map's Standards row, not on a decision about this capability.

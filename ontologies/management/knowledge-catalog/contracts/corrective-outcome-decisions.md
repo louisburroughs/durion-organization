@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/corrective-outcome-decisions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/corrective-outcome-decisions
@@ -21,11 +22,13 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16, 20)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-049; R-02)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-21, mgmt3-098)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-020)
 ---
 
 # Corrective outcome decisions: capability contract
 
-Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. For a complaint that is not about a Management Team member, the outcome is decided by someone other than the investigator (steward survey Human Resources 5); it does not say which role decides, nor which outcomes exist: neither is decided.
+Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. For a complaint that is not about a Management Team member, the outcome is decided by someone other than the investigator (steward survey Human Resources 5); the Employment and separation officer decides it (guarantee 9; R-21). Which outcomes exist is not decided.
 
 ## Inputs
 
@@ -33,10 +36,10 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 | --- | --- | --- | --- | --- |
 | The investigation findings | What the investigation of the complaint found, and whether the complaint is upheld | Complaint investigation (Employment & separation); held there | yes | always |
 | Findings of an outside fraud investigation that concern an employee | What the outside investigator found about an employee, for any conduct outcome (only what Employment & separation must act on) | Compliance (Risk & Compliance), on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022), Employment & separation being one of the readers of the findings for whom Confirmation 20 (10 December 2026) has a row drawn | yes | when an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee (mgmt2-032, mgmt2-033) |
-| Findings of a fraud investigation in Accounting & financial reporting that concern an employee | What the investigation on the main branch of `mgmt:journey/suspected-financial-fraud` (nobody in Accounting & financial reporting implicated) found about an employee, for any conduct outcome (only what Employment & separation must act on) | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`), on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Its cross-domain contract is not yet written (exposed side: Finance & Investor Relations) | yes | when the main-branch investigation has closed with findings about an employee |
+| Findings of a fraud investigation in Accounting & financial reporting that concern an employee | What the investigation on the main branch of `mgmt:journey/suspected-financial-fraud` (nobody in Accounting & financial reporting implicated) found about an employee, for any conduct outcome (only what Employment & separation must act on) | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`), on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Cross-domain contract: [`accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee`](accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee.md) | yes | when the main-branch investigation has closed with findings about an employee |
 | Whom the complaint is about | Whether the person is a Management Team member, and whether a C-level executive | Complaint investigation (Employment & separation) | yes | always |
 | The outcome decided by the C-level executives or the board | The decision on a complaint about a Management Team member. Open: no context-map row carries it (entry, open question 6) | Chief executive officer, Chief technology officer or Board member; the list of their decisions is kept in Governance | yes | when the complaint is about a Management Team member |
-| The outcome decided by a person | The decision on any other complaint, by someone other than the investigator (steward survey Human Resources 5). Open: which role (entry, open question 1) | Open; never the person who investigated the complaint | yes | when the complaint is not about a Management Team member |
+| The outcome decided by a person | The decision on any other complaint, by someone other than the investigator (steward survey Human Resources 5) | Employment and separation officer (`mgmt:role/employment-and-separation-officer`; R-21), never a holder who investigated the complaint or is named in it | yes | when the complaint is not about a Management Team member |
 
 ## Outputs
 
@@ -46,7 +49,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 | The correction of pay | That an employee's pay is to be corrected after an upheld wage complaint. Open: what it holds and by when it is paid (entry, open question 3) | Payroll and benefits administrator (Payroll & benefits) | yes |
 | That an outcome has been reached | A fact about the complaint, so that protection and support continue. Open: which facts pass | Well-being and safety coordinator (Organizational well-being) | yes |
 | The case referred for a termination decision | That the findings may warrant ending employment | Termination decision (Employment & separation) | yes |
-| What the people concerned and the team are told | Open (entry, open question 5) | Open | Open |
+| *Proposed.* What the people concerned and the team are told | Open (entry, open question 5) | Open | Open |
 
 ## Preconditions
 
@@ -56,7 +59,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 
 ## Guarantees
 
-1. The outcome is decided by a person and never by an AI agent, and it is recorded in Employment & separation ("The outcome of an investigated complaint is decided by a person and recorded"; graph mode, human-only).
+1. The outcome is decided by a person and *Proposed:* never by an AI agent, and it is recorded in Employment & separation ("The outcome of an investigated complaint is decided by a person and recorded"; graph mode, human-only).
 2. No outcome here ends employment. Where the findings may warrant it, the case is referred for a termination decision and nothing else changes the person's employment ("An outcome short of termination never ends employment"; invariant).
 3. Where a wage complaint is upheld, the correction of pay is passed to Payroll & benefits to be collected for a pay run. This capability calculates no pay and pays nothing ("An upheld wage complaint leads to a correction of pay in a pay run").
 4. For a complaint about a Management Team member, the outcome recorded and applied is the one the C-level executives decided for a member below C-level, or the board decided for a C-level executive. The Employee relations investigator does not decide it (the two scenarios on Management Team members; Decisions from review).
@@ -75,11 +78,11 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 | The outcome asked for would end the person's employment | `mgmt.not-permitted.outcome-would-end-employment` | The person remains an employee; no outcome is recorded (guarantee 2) | Refers the case for a termination decision |
 | An outcome is recorded for a complaint about a Management Team member as decided by anyone other than the C-level executives or the board | `mgmt.not-permitted.management-member-outcome-decided-elsewhere` | No outcome is recorded (guarantee 4) | Puts the findings to the C-level executives, or to the board for a C-level executive |
 | The complaint is about a Management Team member and the executives' or the board's decision is not yet made | `mgmt.not-ready.executive-or-board-outcome-not-decided` | No outcome is recorded or applied | Waits for the decision. Open: how the findings reach them (entry, open question 6) |
-| An outcome of a complaint that is not about a Management Team member is to be recorded as decided by the person who investigated it | `mgmt.not-permitted.outcome-decided-by-investigator` (new; second open register, Confirmation 16) | No outcome is recorded (guarantee 7) | Puts the findings to someone other than the investigator. Which role decides is a role question (entry, open question 1; Management domain map open question 13) |
-| Which outcomes may be decided, or on what grounds, is asked | `mgmt.undecided.corrective-outcomes-not-defined` | No list of outcomes is assumed | Stops and raises the open question (entry, open question 2) |
-| What a correction of pay holds, how it is calculated or by when it is paid is asked | `mgmt.undecided.pay-correction-content-and-timing` | The correction is passed on as decided; no amount, method or date is assumed | Stops and raises the open question (entry, open question 3) |
+| An outcome of a complaint that is not about a Management Team member is to be recorded as decided by the person who investigated it | `mgmt.not-permitted.outcome-decided-by-investigator` (new; second open register, Confirmation 16) | No outcome is recorded (guarantee 7) | Puts the findings to someone other than the investigator. The Employment and separation officer decides (guarantee 9) |
+| *Proposed.* Which outcomes may be decided, or on what grounds, is asked | `mgmt.undecided.corrective-outcomes-not-defined` | No list of outcomes is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* What a correction of pay holds, how it is calculated or by when it is paid is asked | `mgmt.undecided.pay-correction-content-and-timing` | The correction is passed on as decided; no amount, method or date is assumed | Stops and raises the open question (entry, open question 3) |
 | A correction of pay is asked to be passed on and the wage complaint is not upheld, or no outcome is recorded | `mgmt.not-found.corrective-outcome-not-recorded` | Nothing is passed to Payroll & benefits | Has the outcome decided and recorded first |
-| What the person who complained, the person complained about or the team is told is asked | `mgmt.undecided.outcome-notice-to-people-concerned` | Nothing is passed to a team (guarantee 6) | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* What the person who complained, the person complained about or the team is told is asked | `mgmt.undecided.outcome-notice-to-people-concerned` | Nothing is passed to a team (guarantee 6) | Stops and raises the open question (entry, open question 5) |
 | Every holder of the Employment and separation officer role is named in the complaint, or made or approved the pay decision it is about (mgmt5-020) | `mgmt.not-ready.executive-or-board-outcome-not-decided` (existing; replaces `mgmt.undecided.outcome-decider-named-in-complaint`, fourth open register, R-02) | No outcome is recorded by a named holder; the complaint concerns Management Team members (guarantee 9) | Puts the findings to the CEO and the CTO jointly, or to the board where either is named, and waits for their decision |
 
 ## Rules enforced
@@ -104,8 +107,8 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 - Capability entry: [`../capabilities/corrective-outcome-decisions.md`](../capabilities/corrective-outcome-decisions.md)
 - Specification: [`../specifications/corrective-outcome-decisions.feature`](../specifications/corrective-outcome-decisions.feature)
 - Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
-- Decisions: Management domain map, Decisions from review: "Who owns employee relations ...?", "Who decides the outcome of a complaint about a Management Team member?", "How do the executives fit a Management Team that decides by consensus?", "Can a Management Team member's complaint be investigated from inside?"
-- Cross-domain contracts it relies on: none exists. The context-map rows "Code of conduct" and "Complaints about Management Team members, for investigation" (Governance to Employment & separation) have no cross-domain contract, and Governance owns what they expose. No context-map row carries investigation findings to the executives or the board, or their decision back.
+- Decisions: steward survey Human Resources 5; second open register mgmt2-022, mgmt2-032, mgmt2-033 and Confirmations 16 and 20; second confirmation cycle Q-025; third open register R-21; fourth open register R-02 and mgmt4-049; fifth open register mgmt5-020. Management domain map, Decisions from review: "Who owns employee relations ...?", "Who decides the outcome of a complaint about a Management Team member?", "How do the executives fit a Management Team that decides by consensus?", "Can a Management Team member's complaint be investigated from inside?"
+- Cross-domain contracts it relies on: [`governance-to-employment-separation-code-of-conduct`](governance-to-employment-separation-code-of-conduct.md), [`governance-to-employment-separation-complaints-about-management-team-members`](governance-to-employment-separation-complaints-about-management-team-members.md) (Governance owns what they expose) and [`accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee`](accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee.md). No contract was found for the Compliance to Employment & separation row (mgmt2-022). No context-map row carries investigation findings to the executives or the board, or their decision back.
 
 ## Open questions
 
@@ -113,5 +116,5 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 2. The input "The outcome decided by the C-level executives or the board" crosses from Strategy & Governance with no context-map row; so does the hand-over of findings to them. Reported, not invented.
 3. Whether this capability applies an outcome the board decided about a C-level executive, whose complaint an external investigator investigated (entry, open question 6). Guarantee 4 records it; nothing says who applies it.
 4. Payroll processing's contract covers only the set-up of a new employee, so it has no input for a correction of pay; the `precedes` edge is reported from this side only.
-5. Guarantee 5 passes "that an outcome has been reached" to Organizational well-being; which facts that holds is open, and complainant protection and support has no contract yet.
+5. Guarantee 5 passes "that an outcome has been reached" to Organizational well-being; which facts that holds is open.
 6. The termination decision contract takes "Investigation findings" from the Employee relations investigator for a conduct-based case; whether the referral here is that input is not stated.

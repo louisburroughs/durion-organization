@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/responsibility-allocation
@@ -43,9 +44,9 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | --- | --- | --- | --- | --- |
 | The member concerned | That the person is a member of the Business Support Team | Membership & hiring (Business Support membership coordinator), same domain | yes; held in Membership & hiring | always |
 | That first responsibilities are due | That the new member has been introduced and passed on for the allocation of first responsibilities | Membership & hiring (`bss:capability/new-member-onboarding`, its contract's second output) | yes | when first responsibilities are allocated |
-| The team's responsibilities | Which responsibilities the team has to carry | Open: no source names where the list comes from (open question 3) | no | Open |
+| *Proposed.* The team's responsibilities | Which responsibilities the team has to carry | Open: no source names where the list comes from (open question 3) | no | Open |
 | The team's identified needs | The needs the team identified, with TMLU facilitation's support where the team asked for it | TMLU facilitation, Coaching & Advice (`bss:capability/tmlu-needs-identification`). No context-map row for this input (open question 7) | no | before responsibilities are allocated, in every journey, where the team asked for the support (steward survey, Coaching & Advice 5) |
-| The current spread and gaps | Which member carries which responsibility, and which responsibility no member carries | Responsibilities & TMLUs (the team's own records) | yes; held in Responsibilities & TMLUs | always |
+| *Proposed.* The current spread and gaps | Which member carries which responsibility, and which responsibility no member carries | Responsibilities & TMLUs (the team's own records) | yes; held in Responsibilities & TMLUs | always |
 | The member's agreement | That the member agrees to carry the responsibility | The member concerned, in person (no role in the graph stands for a member) | yes | always, before an allocation is recorded |
 | The team's consensus on the allocation | That the team agrees the allocation by consensus | Consensus decisions & escalation (`bss:capability/consensus-decision-making`) | yes | always: for first responsibilities, of a new or transferred member (steward survey, Team Management 5), and for every other allocation, since an allocation binds the team (Team Management 4; for a departing member, Data Management & Security 8) |
 | A critical account whose holder is unavailable | Which registered critical account the team depends on, that the member who holds it is absent or has left, and that the team's cover plan needs it | Responsibilities & TMLUs (the team's own records; `bss:capability/responsibility-cover-planning`, `bss:capability/member-departure-handover`) | yes (who holds the account) | for a break-glass request (The Board, R-06, fourth open register) |
@@ -57,7 +58,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | --- | --- | --- | --- |
 | The allocation | Which member has agreed to carry which responsibility | Responsibilities & TMLUs (Business Support TMLU record keeper; TMLU negotiation, `bss:capability/tmlu-negotiation`, its input "The member's allocated responsibilities") | yes; held in Responsibilities & TMLUs |
 | The allocation, for work planning | Which member carries which responsibility | Project management (Business Support work coordinator; graph, "Matching of allocated responsibilities to the team's planned work") | yes |
-| The responsibilities no member carries | Which responsibilities are not allocated | Business Support TMLU record keeper; Business Support work coordinator | no |
+| *Proposed.* The responsibilities no member carries | Which responsibilities are not allocated | Business Support TMLU record keeper; Business Support work coordinator | no |
 | The request to use emergency access | Which registered critical account, that its holder is absent or has left and the cover plan needs it, and who asks (the holder of the Business Support TMLU record keeper's role) | Workplace technology & support, Management Team (`mgmt:capability/break-glass-access-custody`, `request-emergency-access-use`), on the row "Responsibilities & TMLUs | Request for emergency (break-glass) access ... | Two-way" and `mgmt:catalog/contract/workplace-technology-support-to-bss-responsibilities-tmlus-emergency-access`, as `bss:event/responsibility-allocation/emergency-access-requested` | yes |
 
 ## Preconditions
@@ -69,9 +70,9 @@ Promises a Business Support Team member and the rest of the team that a responsi
 
 ## Guarantees
 
-1. A responsibility recorded as allocated is carried by a member who agreed to carry it, and the allocation is held in Responsibilities & TMLUs, where TMLU negotiation and work planning can rely on it ("A new member's first responsibilities are allocated by the team's consensus").
-2. Nothing is recorded as allocated to a member who has not agreed; the responsibility is shown as not allocated ("Nothing is allocated to a member who has not agreed to carry it"; graph mode reason, a candidate).
-3. No AI agent decides or records an allocation; showing the current spread and gaps changes nothing ("No AI agent decides an allocation"; graph mode and mode reason, candidates).
+1. *Proposed.* A responsibility recorded as allocated is carried by a member who agreed to carry it, and the allocation is held in Responsibilities & TMLUs, where TMLU negotiation and work planning can rely on it ("A new member's first responsibilities are allocated by the team's consensus").
+2. *Proposed.* Nothing is recorded as allocated to a member who has not agreed; the responsibility is shown as not allocated ("Nothing is allocated to a member who has not agreed to carry it"; graph mode reason, a candidate).
+3. *Proposed.* No AI agent decides or records an allocation; showing the current spread and gaps changes nothing ("No AI agent decides an allocation"; graph mode and mode reason, candidates).
 4. The allocation negotiates and records no TMLU commitment: that is TMLU negotiation's and TMLU record keeping's ("An allocation negotiates no TMLU and grants no access"; `bss:journey/new-member-onboarding`, stages 3 and 4).
 5. The allocation grants, moves and removes no access (same scenario; `bss:catalog/policy/access-follows-access-policy`).
 6. A new or transferred member's first responsibilities are recorded only on the team's consensus, and the first TMLU is negotiated only after that allocation ("First responsibilities come before the first TMLU, for a transferred member too"; "First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5).
@@ -88,13 +89,13 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | A responsibility is to be allocated to a person who is not a member of the Business Support Team | `bss.not-ready.own-allocation-person-not-a-team-member` | Nothing is allocated | Wait until the person has been handed to the team as its member |
 | First responsibilities are to be allocated and the new member has not been passed on from onboarding | `bss.not-ready.own-new-member-not-passed-on-for-first-responsibilities` | Nothing is allocated | Have the new member introduced and passed on (New member onboarding), then start again |
-| An allocation is to be recorded and the member has not agreed to carry the responsibility | `bss.not-ready.own-allocation-member-not-agreed` | Nothing is recorded; the responsibility is shown as not allocated (guarantee 2) | The member and the rest of the team agree, or another member takes it. If no present member can or will take it, the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 9; steward survey, Team Management 9) |
-| An AI agent is to decide or record an allocation | `bss.not-permitted.own-responsibility-allocation-by-ai-agent` | Nothing is decided or recorded (guarantee 3) | The members act themselves |
+| *Proposed.* An allocation is to be recorded and the member has not agreed to carry the responsibility | `bss.not-ready.own-allocation-member-not-agreed` | Nothing is recorded; the responsibility is shown as not allocated (guarantee 2) | The member and the rest of the team agree, or another member takes it. If no present member can or will take it, the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 9; steward survey, Team Management 9) |
+| *Proposed.* An AI agent is to decide or record an allocation | `bss.not-permitted.own-responsibility-allocation-by-ai-agent` | Nothing is decided or recorded (guarantee 3) | The members act themselves |
 | The allocation is asked to grant, move or remove access | `bss.declined.own-allocation-changes-no-access` | No access is changed (guarantee 5) | Take it to Identity & access management (Access provisioning, Access revocation) |
 | An allocation (first responsibilities or any other) is to be recorded and the team has not agreed it by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded; for first responsibilities, the first TMLU does not start (guarantees 6 and 8) | Take the allocation to the team's consensus decision |
-| The member and the rest of the team do not agree on the member's first responsibilities | `bss.undecided.own-first-responsibilities-not-agreed` | Open; nothing is recorded, and the first TMLU has no allocation to rely on | Stop and raise the open question (open question 2) |
-| The list of the team's responsibilities is needed and no source says where it comes from | `bss.undecided.own-responsibilities-list-source` | Open | Stop and raise the open question (open question 3) |
-| Responsibilities are to be returned to a member who comes back from a long absence | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 6) |
+| *Proposed.* The member and the rest of the team do not agree on the member's first responsibilities | `bss.undecided.own-first-responsibilities-not-agreed` | Open; nothing is recorded, and the first TMLU has no allocation to rely on | Stop and raise the open question (open question 2) |
+| *Proposed.* The list of the team's responsibilities is needed and no source says where it comes from | `bss.undecided.own-responsibilities-list-source` | Open | Stop and raise the open question (open question 3) |
+| *Proposed.* Responsibilities are to be returned to a member who comes back from a long absence | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 6) |
 | Emergency access is asked for an account not registered for it | `mgmt.not-found.critical-account-not-registered` (exists; Management) | Nothing is used | Have the account registered; registration has no row yet (Management contract) |
 | Emergency access is to be used and the team's consensus, recorded by a holder of a different role, is not on record, or the requester would authorise its own request | `mgmt.not-ready.emergency-access-not-authorised`, `mgmt.not-permitted.emergency-access-self-authorisation` (exist; raised by Workplace technology & support) | Nothing is recovered (guarantee 10) | Take the use to the team's consensus; the consensus steward records it |
 
@@ -140,4 +141,4 @@ Not reported: an edge to `bss:capability/work-to-commitment-matching` (it matche
 6. How responsibilities are returned after a long absence.
 7. Whether the hand-overs inside Team Management need an agreed message.
 8. Guarantee 5 has a scenario but no source that an allocation was ever meant to carry access; it is stated so that nobody reads an allocation as an access grant. Guarantee 10 is not an access grant either: the team asks, and Workplace technology & support carries out and records the use.
-9. The break-glass request sits here as the mirror of the Product Team's `request-emergency-access` (pt4-039, a `bss-team-management` Proposal); which capability holds it was not named by a source for Business Support, and `bss:capability/responsibility-cover-planning` is the other candidate. The record of the use comes back as `mgmt:event/break-glass-access-custody/emergency-access-used` (fifth open register, mgmt5-008) and is taken in by `record-emergency-access-use` (a Proposal named by `bss-team-management`).
+9. Settled: the break-glass request is made from this capability (accepted entry, Where it sits; pt4-039 mirror). The record of the use comes back as `mgmt:event/break-glass-access-custody/emergency-access-used` (fifth open register, mgmt5-008) and is taken in by `record-emergency-access-use` (a Proposal named by `bss-team-management`).

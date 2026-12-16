@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/responsibility-allocation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/responsibility-allocation
@@ -33,7 +34,7 @@ Promises the Technical Team's members that each responsibility considered is hel
 | --- | --- | --- | --- | --- |
 | The team's responsibilities, set out | The responsibilities the team has to cover | Responsibilities & TMLUs (specification, Background). Which capability sets them out is Open (open question 4) | no | always |
 | The members available to hold them | Who is a member of the team and what each already holds | Responsibilities & TMLUs. In the journey, the new member arrives from Onboarding & capability assessment; no context-map row carries it (open question 1) | yes; held in the team's own records, in Responsibilities & TMLUs | always |
-| The members' load and skills, and the gaps in the allocation | What an AI agent may show to help the members agree | Open: what may be read is not decided (open question 6) | yes | Open |
+| *Proposed.* The members' load and skills, and the gaps in the allocation | What an AI agent may show to help the members agree | Open: what may be read is not decided (open question 6) | yes | Open |
 | The member's agreement to take a responsibility | Agreement given or not given, by the member and the affected colleagues (Team Management 1) | Responsibilities & TMLUs (the member concerned and the affected colleagues; no role in the graph stands for a member) | yes; held in the team's own records | always |
 | The team's identified needs | What the team needs, identified with Business Support's TMLU facilitation before responsibilities are allocated (Coaching & Advice 5) | TMLU facilitation, Business Support Team (`bss:capability/tmlu-needs-identification`). No context-map row to the Technical Team names it yet | no | when the team's needs are identified with TMLU facilitation, before allocation |
 
@@ -57,7 +58,7 @@ Promises the Technical Team's members that each responsibility considered is hel
 3. No responsibility is allocated to a member who has not agreed to take it, and the responsibilities already allocated stand ("No responsibility is allocated to a member who has not agreed to take it").
 4. A disagreement over who takes a responsibility is brought to the team's consensus decision, and the responsibility is not allocated until the team has decided ("A disagreement over who takes a responsibility goes to the team's consensus decision").
 5. Nothing is allocated on what an AI agent has shown alone ("What an AI agent shows is not an allocation").
-6. It never changes a member's TMLU: commitments are negotiated in TMLU negotiation (capability entry, Exceptions; no scenario, see open question 7). Allocation comes first; a TMLU or commitment change is then negotiated with the member and affected colleagues and recorded in Responsibilities & TMLUs (Talent Development other 12). For a new member, the development plan and the mentor match are weighed in TMLU negotiation, where the first commitments are agreed, not here (Talent Development 9).
+6. It never changes a member's TMLU: commitments are negotiated in TMLU negotiation (capability entry, Exceptions; "Allocation comes before the TMLU is negotiated"). Allocation comes first; a TMLU or commitment change is then negotiated with the member and affected colleagues and recorded in Responsibilities & TMLUs (Talent Development other 12). For a new member, the development plan and the mentor match are weighed in TMLU negotiation, where the first commitments are agreed, not here (Talent Development 9).
 
 ## Error behaviour
 
@@ -77,8 +78,6 @@ No policy or invariant in the Technical Team's catalog governs this capability.
 - The team allocates its own responsibilities (Technical domain map, Responsibilities & TMLUs); no catalog rule entry. Shows as the capability as a whole.
 - `mgmt:catalog/capability/common-consensus-decision-making` (the slot's files govern consensus): shows as guarantee 4.
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records` (the Technical domain map states the same for this team): shows as guarantee 6 and in the Personal data column.
-
-Guarantees 3 and 5 rest on the graph's mode reason, which is a candidate.
 
 ## Related capabilities
 
@@ -103,11 +102,11 @@ No edge to `tech:capability/development-planning`: the plan is weighed in TMLU n
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* a placed new hire is a member only once the team admits the person by consensus. Which Membership & hiring capability records the admission is still to be named in the graph.
+1. *Closed (Talent Development 7):* a placed new hire is a member only once the team admits the person by consensus. The admission is recorded in Placed person admission (`tech:capability/placed-person-admission`, leftover L1).
 2. *Closed (Talent Development 9 and other 12):* allocation comes first; the development plan bears on the first commitments in TMLU negotiation.
 3. *Closed (Team Management 1):* only a disputed allocation goes to the team's consensus; an agreed one needs the agreement of those affected only.
 4. Which capability sets the team's responsibilities out (precondition 1).
 5. Where the allocation is recorded, and for how long.
 6. What an AI agent may read to show load, skills and gaps; TMLUs are confidential to the team.
-7. Guarantee 6 has no scenario in the specification.
+7. *Closed:* guarantee 6 rests on the decided scenario "Allocation comes before the TMLU is negotiated".
 8. What happens when no responsibility fits the new member, or the member takes none: not recorded.

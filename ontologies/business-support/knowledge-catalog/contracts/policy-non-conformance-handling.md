@@ -1,13 +1,14 @@
 ---
 id: bss:catalog/contract/policy-non-conformance-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/policy-non-conformance-handling
 graph_nodes: [bss:capability/policy-non-conformance-handling]
-sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)"]
+sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)", bss:catalog/policy/one-exception-route-for-security-and-privacy-policies]
 ---
 
 # Policy non-conformance handling: capability contract
@@ -18,11 +19,11 @@ Promises a team that cannot yet meet a published security or privacy policy that
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The report of the shortfall | Which published security or privacy policy a team cannot yet meet, for which product or system, and what is missing | The team (graph: Product Development, "report of the shortfall"), or Security operations & incident response (monitoring) or Security testing (same domain, shared model). Open: no context-map row carries a team's report in (open question 1) | no. Open: to be reviewed where a shortfall concerns a named person's access (entry, open question 8) | always |
+| *Proposed.* The report of the shortfall | Which published security or privacy policy a team cannot yet meet, for which product or system, and what is missing | The team (graph: Product Development, "report of the shortfall"), or Security operations & incident response (monitoring) or Security testing (same domain, shared model). Open: no context-map row carries a team's report in (open question 1) | no. Open: to be reviewed where a shortfall concerns a named person's access (entry, open question 8) | always |
 | The published policy concerned | The security policy or privacy requirement in force | Security policy & risk (same subdomain); Privacy & data protection for a privacy requirement (same domain) | no | always |
 | The approved assessment of the risk left open | The risk the shortfall leaves open, its rating and the recommended treatment | Security risk assessment (`bss:capability/security-risk-assessment`, same subdomain) | no | always |
 | The Privacy officer's assessment | The privacy side of a shortfall against a privacy requirement | Privacy & data protection, through the Privacy officer (graph) | no | for a privacy shortfall |
-| The rated risk that shows a shortfall | A risk rated in a security risk assessment that shows an owning team does not meet a policy | Security risk assessment, in `bss:journey/security-risk-assessment-cycle`, stage 4. Open: which rated risks count (entry, open question 4) | no | in the risk-assessment cycle |
+| *Proposed.* The rated risk that shows a shortfall | A risk rated in a security risk assessment that shows an owning team does not meet a policy | Security risk assessment, in `bss:journey/security-risk-assessment-cycle`, stage 4. Open: which rated risks count (entry, open question 4) | no | in the risk-assessment cycle |
 
 ## Outputs
 
@@ -37,8 +38,8 @@ Promises a team that cannot yet meet a published security or privacy policy that
 ## Preconditions
 
 1. The policy concerned is published; a draft binds nobody (scenario "A gap against a draft policy is not recorded as a non-conformance"; glossary, "Draft security policy").
-2. The shortfall has been described: which policy, for which product or system, and what is missing (scenario "A team's shortfall is recorded and a path to meeting the policy is agreed with the team", Given). *Proposed shape.*
-3. Before the open risk is passed on or the path agreed: the risk left open has been assessed and the assessment approved by the Security risk architect (`bss:catalog/contract/security-risk-assessment`, guarantee 2; scenario "The open risk reaches Enterprise risk only as an approved assessment"). The rating scale is not defined, so this cannot hold today (`bss.undecided.security-risk-rating-scale`).
+2. *Proposed.* The shortfall has been described: which policy, for which product or system, and what is missing (scenario "A team's shortfall is recorded and a path to meeting the policy is agreed with the team", Given). *Proposed shape.*
+3. Before the open risk is passed on *Proposed:* or the path agreed: the risk left open has been assessed and the assessment approved by the Security risk architect (`bss:catalog/contract/security-risk-assessment`, guarantee 2; scenario "The open risk reaches Enterprise risk only as an approved assessment"). The rating scale is not defined, so this cannot hold today (`bss.undecided.security-risk-rating-scale`).
 4. For a privacy shortfall: the Privacy officer has taken part in the assessment (scenario "A shortfall against a privacy requirement is assessed with the Privacy officer").
 
 ## Guarantees
@@ -58,26 +59,27 @@ Codes marked *existing* are in `contracts/errors.md`; the others are new and pro
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A shortfall is reported without saying which policy, for what, and what is missing | `bss.not-ready.policy-shortfall-not-described` | Nothing is recorded on a guess (precondition 2) | Describes the shortfall, then reports it again |
+| *Proposed.* A shortfall is reported without saying which policy, for what, and what is missing | `bss.not-ready.policy-shortfall-not-described` | Nothing is recorded on a guess (precondition 2) | Describes the shortfall, then reports it again |
 | The policy concerned is a draft | `bss.not-ready.security-policy-not-approved` (existing) | No shortfall is recorded (guarantee 3) | Applies only published policies |
-| No published security policy covers the matter reported | `bss.not-found.no-security-policy-covers-question` (existing) | No shortfall is recorded against an invented rule | Takes the need to the Security risk architect |
-| No published privacy requirement covers the matter reported | `bss.not-found.no-privacy-requirement-published` (existing) | No shortfall is recorded against an invented rule | Raises the need with the Privacy officer |
+| *Proposed.* No published security policy covers the matter reported | `bss.not-found.no-security-policy-covers-question` (existing) | No shortfall is recorded against an invented rule | Takes the need to the Security risk architect |
+| *Proposed.* No published privacy requirement covers the matter reported | `bss.not-found.no-privacy-requirement-published` (existing) | No shortfall is recorded against an invented rule | Raises the need with the Privacy officer |
 | The open risk is to be passed on, or a path agreed, before the assessment of the risk is approved | `bss.not-ready.security-risk-assessment-not-approved` (existing) | Nothing is passed to Enterprise risk (guarantee 4) | Waits for the approval |
-| The risk left open is to be rated and no rating scale is defined | `bss.undecided.security-risk-rating-scale` (existing) | Open | Stops and raises the open question |
-| A record of a shortfall is asked for and none is recorded | `bss.not-found.no-policy-non-conformance-recorded` | No shortfall is stated that was not recorded | Reports the shortfall |
-| A team asks for an exception to a security policy, or the open risk is to be accepted, and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (existing, Management Team; replaces `bss.undecided.security-policy-exception-route` and `bss.undecided.security-risk-treatment-and-acceptance`, whose questions Data Management & Security 11 settles) | The policy applies as published (guarantee 2); nothing is accepted against an assumed appetite and the shortfall stays recorded as open | Raises the open question with Enterprise risk; who accepts, where exceptions sit and where acceptance is recorded are decided (Data Management & Security 11) |
+| *Proposed.* The risk left open is to be rated and no rating scale is defined | `bss.undecided.security-risk-rating-scale` (existing) | Open | Stops and raises the open question |
+| *Proposed.* A record of a shortfall is asked for and none is recorded | `bss.not-found.no-policy-non-conformance-recorded` | No shortfall is stated that was not recorded | Reports the shortfall |
+| *Proposed.* A team asks for an exception to a security policy, or the open risk is to be accepted, and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (existing, Management Team; replaces `bss.undecided.security-policy-exception-route` and `bss.undecided.security-risk-treatment-and-acceptance`, whose questions Data Management & Security 11 settles) | The policy applies as published (guarantee 2); nothing is accepted against an assumed appetite and the shortfall stays recorded as open | Raises the open question with Enterprise risk; who accepts, where exceptions sit and where acceptance is recorded are decided (Data Management & Security 11) |
 | A team's acceptance is above the risk appetite, not in writing or not time-limited | `bss.declined.security-risk-acceptance-outside-appetite` (new, also Vulnerability tracking) | Nothing is recorded as accepted; the shortfall stays open (guarantee 6) | The team follows the path, or makes a valid acceptance |
-| A team asks for an interim exception to a privacy requirement | `bss.undecided.privacy-requirement-exception` (existing) | The requirement applies as published | Meets the requirement as published; raises the open question |
-| The unfollowed path is to go to consensus facilitation and no context-map row carries it yet | `bss.undecided.policy-non-conformance-handover-message` | The shortfall stays recorded as open and the policy keeps binding (guarantee 7) | Raises the open question; the route itself is decided |
+| *Proposed.* A team asks for an interim exception to a privacy requirement | `bss.undecided.privacy-requirement-exception` (existing) | The requirement applies as published | Meets the requirement as published; raises the open question |
+| *Proposed.* The unfollowed path is to go to consensus facilitation and no context-map row carries it yet | `bss.undecided.policy-non-conformance-handover-message` | The shortfall stays recorded as open and the policy keeps binding (guarantee 7) | Raises the open question; the route itself is decided |
 | Business Support is asked to carry out the team's path for it | `bss.declined.non-conformance-path-carried-out-by-team` | Nothing is done in the team's product or system (guarantee 5) | The team carries out the path, with help |
-| A report, the agreed path or the follow-up is to pass to or from a team or subdomain that no context-map row links to Security policy & risk for it | `bss.undecided.policy-non-conformance-handover-message` | Open | Stops and raises the open question (open question 1) |
-| The shortfall also concerns an approved technical standard | `bss.undecided.non-conformance-standards-referral` | The security or privacy shortfall is handled here; nothing is decided on the standard | Stops and raises the open question (open question 5) |
+| *Proposed.* A report, the agreed path or the follow-up is to pass to or from a team or subdomain that no context-map row links to Security policy & risk for it | `bss.undecided.policy-non-conformance-handover-message` | Open | Stops and raises the open question (open question 1) |
+| *Proposed.* The shortfall also concerns an approved technical standard | `bss.undecided.non-conformance-standards-referral` | The security or privacy shortfall is handled here; nothing is decided on the standard | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
 
 - `bss:catalog/policy/security-policies-published-once-for-every-team`: guarantees 2, 3 and 5 (accepted as given; help, not a gate).
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 2 for privacy requirements; precondition 4.
-- Graph mode reason ("Agreeing a path with a team and judging the risk left open needs a person"; candidate): the agreed path is recorded by a person. Not a catalog rule.
+- `bss:catalog/policy/one-exception-route-for-security-and-privacy-policies`: guarantee 8 (the exception request is taken in Security policy & risk).
+- *Proposed.* Graph mode reason ("Agreeing a path with a team and judging the risk left open needs a person"; candidate): the agreed path is recorded by a person. Not a catalog rule.
 
 ## Related capabilities
 
@@ -100,7 +102,7 @@ Only edges to capabilities of `bss:journey/security-risk-assessment-cycle`.
 ## Open questions
 
 1. No context-map row carries a team's report of a shortfall into Security policy & risk, or the agreed path and the follow-up back to it, for Product Teams, the Technical Team or the Management Team (entry, open question 1).
-2. The risk appetite and which policies allow an exception; who accepts, where exceptions sit and where acceptance is recorded are decided (Data Management & Security 11; entry, open question 2). Until the appetite is set, the Management code `mgmt.undecided.risk-appetite-not-set` is raised in place of the retired `bss.undecided.security-policy-exception-route` and `bss.undecided.security-risk-treatment-and-acceptance` (10 December 2026, The Board's point 16).
+2. The risk appetite and which policies allow an exception; who accepts, where exceptions sit and where acceptance is recorded are decided (Data Management & Security 11; entry, open question 2). Until the appetite is set, the Management code `mgmt.undecided.risk-appetite-not-set` is raised in place of the retired `bss.undecided.security-policy-exception-route` and `bss.undecided.security-risk-treatment-and-acceptance` (10 December 2026, The Board's point 16). Every security and privacy policy has one exception route in Security policy & risk (The Board, 15 December 2026).
 3. Decided (Business Support steward survey, Legal 3; confirmed 10 December 2026 under The Board's point 16): a vendor's "not met" is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying; nobody accepts it above appetite. It is recorded here as a shortfall like any other, so `bss.undecided.vendor-non-conformance-handling` is no longer raised (entry, open question 3).
 4. Which rated risks are recorded as shortfalls (entry, open question 4).
 5. The row that carries an unfollowed path to consensus facilitation (the route is decided, Data Management & Security 11), and how a shortfall that also concerns an approved technical standard meets the Management Team's Standards exception and non-conformance handling (entry, open questions 5 and 7).

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/cross-team-improvement-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/cross-team-improvement-sharing
@@ -35,13 +36,13 @@ Promises the Product Team's members that, at the kaizen and gemba walks Business
 | --- | --- | --- | --- | --- |
 | The agreed process change | A change to how the team works that the team agreed by consensus | Project management (`pt:capability/team-process-improvement`, guarantee 4) | no | to offer something to show |
 | A walk organized for the teams | That a walk is due, and its plan | Team & individual coaching, Business Support Team (`bss:capability/kaizen-and-gemba-walk-organization`; context-map row "Kaizen and gemba walks for sharing process improvements between teams", Two-way) | no | to take part |
-| Another team's improvement seen at a walk | A process improvement another team showed | The walk (Team & individual coaching, Business Support Team; the other teams' Project management) | Open (open question 2) | to bring a lesson back |
+| Another team's improvement seen at a walk | A process improvement another team showed | The walk (Team & individual coaching, Business Support Team; the other teams' Project management) | *Proposed:* Open (open question 2) | to bring a lesson back |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| An improvement offered to show | An agreed process change the team offers at a walk, with material an AI agent may help prepare | Team & individual coaching, Business Support Team (Improvement walk host), by the context-map row above | Open (open question 2) |
+| An improvement offered to show | An agreed process change the team offers at a walk, *Proposed:* with material an AI agent may help prepare | Team & individual coaching, Business Support Team (Improvement walk host), by the context-map row above | *Proposed:* Open (open question 2) |
 | A lesson brought back from a walk | What the team saw of another team's improvement, captured for the team | Consensus decisions & escalation (Consensus facilitator), for the team's decision on what to adopt | no |
 
 ## Preconditions
@@ -49,7 +50,7 @@ Promises the Product Team's members that, at the kaizen and gemba walks Business
 1. To offer something to show: the team has agreed the process change by consensus (`pt:catalog/contract/team-process-improvement`, guarantee 2; scenario "The team shows only process changes it has agreed").
 2. To take part: a walk has been organized in Team & individual coaching (domain map, Decisions from review; scenario "The team takes part in walks and organizes none").
 3. What is offered is a process improvement, not a product or technical innovation (graph relation to Local innovation; scenario "Product and technical innovations go to Innovation sharing, not to a walk").
-4. What may be shown is defined where the real work touches customer data, personal data or confidential product material. Open: nothing defines it (open question 2).
+4. *Proposed.* What may be shown is defined where the real work touches customer data, personal data or confidential product material. Open: nothing defines it (open question 2).
 
 ## Guarantees
 
@@ -72,7 +73,7 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). A
 | A lesson brought back is to change how the team works without the team's decision | `pt.declined.walk-lesson-not-adopted-by-team` | How the team works is unchanged (guarantee 3) | Put the lesson to the team's consensus decision |
 | The capability is asked to organize a walk, to decide what another team adopts, to have its adoption decided outside the team, or to share a product or technical innovation | `pt.declined.outside-cross-team-improvement-sharing` | Nothing of these is done (guarantees 2, 4 and 5) | Team & individual coaching for a walk; the other team; Consensus decision-making; Innovation sharing |
 | Material offered for a walk holds coaching content | `pt.declined.coaching-content-not-shown-at-walk` (steward survey, Management 13) | Nothing of it is shown (guarantee 7) | Remove the coaching content; it stays behind the confidentiality wall |
-| Material to show touches customer data, personal data or confidential product material, and what may be shown is not defined | `pt.undecided.walk-material-confidentiality` | Nothing of it is shown | Stop and raise the open question (open question 2) |
+| *Proposed.* Material to show touches customer data, personal data or confidential product material, and what may be shown is not defined | `pt.undecided.walk-material-confidentiality` | Nothing of it is shown | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
 

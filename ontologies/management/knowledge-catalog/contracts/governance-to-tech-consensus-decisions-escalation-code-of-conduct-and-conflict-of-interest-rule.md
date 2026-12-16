@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -24,12 +25,12 @@ sources:
   - mgmt:catalog/contract/code-of-conduct-stewardship
   - mgmt:catalog/contract/conflict-of-interest-rule-setting
   - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles)
 ---
 
 # Code of conduct and conflict-of-interest rule, to the Technical Team: cross-domain contract
 
-Governance makes the code of conduct and the conflict-of-interest rule in force known to the Technical Team, which applies them in its own decisions. It promises nothing about any decision the team takes. The file name carries the team prefix because three teams have a subdomain of the same name (*Proposed* naming).
+The code of conduct and the conflict-of-interest rule in force are made known from Governance to the Technical Team, which applies them in its own decisions. It promises nothing about any decision the team takes. The file name carries the team prefix because three teams have a subdomain of the same name (*Proposed* naming).
 
 ## Context-map link realized
 
@@ -49,7 +50,7 @@ Source capabilities: `mgmt:capability/code-of-conduct-stewardship` and `mgmt:cap
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The code of conduct in force | The code every team applies; content not recorded | no | When a code is in force. Open: none is recorded yet |
-| The conflict-of-interest rule in force | The rule every team applies in its consensus decisions; content not recorded | no | When a rule is in force. Open: none is recorded yet |
+| The conflict-of-interest rule in force | The rule every team applies in its consensus decisions; what it requires is the policy's items 4 to 10, and its text is not yet published | no | When the rule's text is published (Operating procedure documentation) |
 | That the code or the rule has changed | A fact about the code or the rule | no | When a change is decided |
 
 A draft is never exposed as the code or the rule (both capability contracts, guarantee 2).
@@ -58,13 +59,13 @@ A draft is never exposed as the code or the rule (both capability contracts, gua
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from the team on this link | Open (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from the team on this link | Open (open question 2) | no | Open |
 
 No fact about a member, a personal stake or a decision crosses this link.
 
 ## Permitted interactions
 
-Kind of interface: a published constraint, with help to meet it. Governance approves no decision of the team through this link.
+Kind of interface: a published constraint, with help to meet it. No decision of the team is approved in Governance through this link.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
@@ -76,26 +77,26 @@ Kind of interface: a published constraint, with help to meet it. Governance appr
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Code of conduct | Management | Content not recorded |
-| Conflict-of-interest rule | Management | Content not recorded |
-| Personal stake | Management | What counts as one is part of the rule's content, not recorded |
+| Conflict-of-interest rule | Management | Content: the policy's items 4 to 10; text not yet published |
+| Personal stake | Management | Only a stake particular to one member counts; a stake every decider shares does not stop the decision (policy, items 4 and 5) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The code is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | The team stops and makes up no rule of its own (its own code `tech.not-found.conduct-code-or-rule-not-available` names the same gap) |
-| The rule is asked for and none is in force | `mgmt.not-found.conflict-of-interest-rule-not-in-force` | The same |
-| The rule changes while a decision it bears on is under way | `mgmt.undecided.conflict-of-interest-rule-changed-mid-decision` | Stop and raise the open question |
+| *Proposed.* The code is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | The team stops and makes up no rule of its own (its own code `tech.not-found.conduct-code-or-rule-not-available` names the same gap) |
+| *Proposed.* The rule is asked for and none is in force | `mgmt.not-found.conflict-of-interest-rule-not-in-force` | The same |
+| *Proposed.* The rule changes while a decision it bears on is under way | `mgmt.undecided.conflict-of-interest-rule-changed-mid-decision` | Stop and raise the open question |
 
 ## Links
 
-- Capability contracts on each side: Governance: [`code-of-conduct-stewardship`](code-of-conduct-stewardship.md), [`conflict-of-interest-rule-setting`](conflict-of-interest-rule-setting.md). Technical Team: its conduct and conflict-of-interest application contract (needs agreement from `tech-team-management`).
+- Capability contracts on each side: Governance: [`code-of-conduct-stewardship`](code-of-conduct-stewardship.md), [`conflict-of-interest-rule-setting`](conflict-of-interest-rule-setting.md). Technical Team: [`conduct-and-conflict-of-interest-application`](../../../technical/knowledge-catalog/contracts/conduct-and-conflict-of-interest-application.md).
 - Specifications: [`../specifications/code-of-conduct-stewardship.feature`](../specifications/code-of-conduct-stewardship.feature), [`../specifications/conflict-of-interest-rule-setting.feature`](../specifications/conflict-of-interest-rule-setting.feature)
 - Rules: [`../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md`](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md)
 - Decisions: Management domain map, Decisions from review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?".
 
 ## Open questions
 
-1. The content of the code and of the rule is not recorded, so nothing can yet be exposed.
+1. The content of the code is not recorded, and the rule's text (the policy's items 4 to 10) is not yet published, so nothing can yet be exposed.
 2. Whether Governance needs anything back on this link, for example feedback from applying the rule.
 3. The code and the rule are not in the context-map design rules' list of constraints a team must accept as they are; whether they belong there is not decided.

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,10 +21,10 @@ Promises every Product Team that moves its own application to another technology
 
 ## Context-map link realized
 
-- Technical Team context map, section 4, Product Teams: "Technology portability & migration methods | technology transfer support | Two-way" (`ontologies/technical/domain-models/context-map.md`).
-- Product Team context map, Technical Team: "Product engineering | technology transfer support | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
+- Technical Team context map, section 4, Product Teams: "Technology portability & migration methods | technology transfer support; the method for a mandatory change, as help to meet it (fourth open register, tech4-060 and tech4-073 link 1) | Two-way" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "Product engineering | technology transfer support; the method for a mandatory change, as help to meet it (fourth open register, tech4-060) | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The fourth open register (tech4-073 link 1, option A, settled by consent, 11 December 2026) widens the row in both maps to "technology transfer support; the method for a mandatory change, as help to meet it"; the cartographer draws the widened row. Until then the two maps word what crosses identically and both mark it two-way. The Technical map names no Product Team subdomain; the receiving subdomain is taken from the Product Team map, and the Technical graph agrees (`tech:capability/technology-transfer-support` relates to `pt:subdomain/product-engineering`, "carrying out of the transfer for the product"). Neither map says what flows back (open question 1).
+The fourth open register (tech4-073 link 1, option A, settled by consent, 11 December 2026) widened the row in both maps to "technology transfer support; the method for a mandatory change, as help to meet it"; both maps mark it two-way. The Technical map names no Product Team subdomain; the receiving subdomain is taken from the Product Team map, and the Technical graph agrees (`tech:capability/technology-transfer-support` relates to `pt:subdomain/product-engineering`, "carrying out of the transfer for the product"). Neither map says what flows back (open question 1).
 
 ## Owner
 
@@ -44,7 +45,7 @@ Source capability: `tech:capability/technology-transfer-support`. No Product Tea
 | --- | --- | --- | --- |
 | The team's request for help | That the team asks for help with its transfer or with applying the method | no | Always |
 | The team's decision to transfer | That the team has decided, by its own consensus, to move its application | no | For a team's own transfer |
-| What the team reports back | What the team's transfer taught | no | Open: the row is two-way, but what comes back is not recorded (open question 1) |
+| *Proposed.* What the team reports back | What the team's transfer taught | no | Open: the row is two-way, but what comes back is not recorded (open question 1) |
 
 ## Permitted interactions
 
@@ -52,7 +53,7 @@ Kind of interface: a **service** the Technical Team offers every Product Team (T
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Technology portability & migration methods | Give guidance a person holding the Portability method steward role has given; record the support given with the team and the method | Do the transfer or the change in the team's product; run anything in production; track a mandatory change to its date (Management policy, points 1 to 3); approve, require or stop the team's transfer or plan; record a recommendation (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`) |
+| Technology portability & migration methods | Give guidance a person holding the Portability method steward role has given; *Proposed:* record the support given with the team and the method | Do the transfer or the change in the team's product; run anything in production; track a mandatory change to its date (Management policy, points 1 to 3); approve, require or stop the team's transfer or plan; record a recommendation (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`) |
 | Product engineering | Ask for help or not; take the guidance or the method for a mandatory change or not; carry out its transfer or the change in its own product | Nothing on this link binds the team; only Standards-approved standards bind (Technical domain map, purpose). The method for a mandatory change does not bind; only the change by the fixed date does (open question 3) |
 
 ## Shared meaning
@@ -61,8 +62,8 @@ Kind of interface: a **service** the Technical Team offers every Product Team (T
 | --- | --- | --- |
 | Migration method | Technical Team | In the glossary (draft). The Product Team glossary has no entry |
 | Method for a mandatory change | Technical Team | In the glossary (draft) |
-| Technology transfer | none | Proposed in this run's notes for the Technical glossary: a team moving its own application from one technology to another. The Product Team glossary has no entry |
-| Transfer guidance | none | Proposed in this run's notes for the Technical glossary |
+| *Proposed.* Technology transfer | Technical Team | In the glossary (proposed term, draft): a team moving its own application from one technology to another. The Product Team glossary has no entry |
+| *Proposed.* Transfer guidance | Technical Team | In the glossary (proposed term, draft) |
 
 ## Error behaviour
 

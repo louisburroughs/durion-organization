@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/plan-service-level-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/plan-service-level-confirmation
@@ -20,7 +21,7 @@ sources:
 
 # Plan service level confirmation: capability contract
 
-Promises the team, and Pricing & subscriptions, that a plan's service levels are confirmed as ones that can be kept before the team agrees the plan, on measured reliability or, where there is none, on the team's own recorded targets, and that the confirmation is the Site reliability engineer's. It sits in **SRE** (`pt:subdomain/sre`). A draft of a candidate capability; roles and mode are *Proposals*, and the grouping of inputs and outputs is *Proposed*.
+Promises the team, and Pricing & subscriptions, that a plan's service levels are confirmed as ones that can be kept before the team agrees the plan, on measured reliability or, where there is none, on the team's own recorded targets, and that the confirmation is the Site reliability engineer's. It sits in **SRE** (`pt:subdomain/sre`). Roles and mode were confirmed by The Board on 9 December 2026; the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -28,8 +29,8 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 | --- | --- | --- | --- | --- |
 | The drafted plan's service levels | What service levels a drafted plan offers | Pricing & subscriptions, through the team (`pt:capability/plan-and-subscription-design`). Inside the Product Team, on the `requires` edge; no context-map row is drawn (FINAL-SET pt-052; open register 2, pt2-032) | no | always |
 | Reliability measurements | How reliable the product has been | Reliability monitoring (SRE) | no | when measured |
-| The team's own reliability targets | What the team has set itself | SRE (place open) | no | where there are no measurements |
-| The approval | That the role approves or declines the drafted confirmation | Site reliability engineer (*Proposal*) | no | always |
+| The team's own reliability targets | What the team has set itself | SRE (*Proposed:* place open) | no | where there are no measurements |
+| The approval | That the role approves or declines the drafted confirmation | Site reliability engineer | no | always |
 
 ## Outputs
 
@@ -52,14 +53,12 @@ Promises the team, and Pricing & subscriptions, that a plan's service levels are
 
 ## Error behaviour
 
-New codes are listed in the notes of the open-register apply (`apply/pt-product-development.md`); the others exist.
-
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Neither measurements nor recorded targets exist (precondition 1) | `pt.not-ready.reliability-targets-not-set` (existing) | Nothing is confirmed | Has the team set its targets |
-| The confirmation is to take effect and the role has not approved it (precondition 2) | `pt.not-ready.plan-service-level-confirmation-not-approved` (new) | The plan's service levels are not confirmed | Takes the draft to the role |
-| The role declines the drafted confirmation | `pt.declined.plan-service-level-confirmation-not-accepted` (new) | The plan is not the product's plan | Changes the plan's service levels and asks again |
-| A confirmation is looked for and none exists | `pt.not-found.plan-service-level-confirmation-not-found` (new) | Nothing is changed | Has it drafted |
+| Neither measurements nor recorded targets exist (precondition 1) | `pt.not-ready.reliability-targets-not-set` | Nothing is confirmed | Has the team set its targets |
+| The confirmation is to take effect and the role has not approved it (precondition 2) | `pt.not-ready.plan-service-level-confirmation-not-approved` | The plan's service levels are not confirmed | Takes the draft to the role |
+| The role declines the drafted confirmation | `pt.declined.plan-service-level-confirmation-not-accepted` | The plan is not the product's plan | Changes the plan's service levels and asks again |
+| *Proposed.* A confirmation is looked for and none exists | `pt.not-found.plan-service-level-confirmation-not-found` | Nothing is changed | Has it drafted |
 
 ## Rules enforced
 
@@ -77,6 +76,4 @@ Graph edge decided in the open register (pt-052): `pt:capability/plan-and-subscr
 
 ## Open questions
 
-1. **How the confirmation reaches Pricing & subscriptions.** *Decided 10 December 2026 (open register 2, pt2-032, as FINAL-SET pt-052 settled):* on the `requires` edge from `pt:capability/plan-and-subscription-design`; no context-map row is drawn. The stale context-map row "SRE -> Pricing & subscriptions" is for the cartographer to remove.
-2. **What a confirmation holds.** *Decided 10 December 2026 (open register 2, pt2-032):* the drafted plan it refers to and, for each service level the plan offers, the level, whether SRE confirms it can be met, its basis (measured reliability with the period measured, or "the team's recorded target" where nothing is measured), approved or declined by the Site reliability engineer, and the date (output row).
-3. **Roles and mode** are Proposals.
+None.

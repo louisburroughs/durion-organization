@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -33,13 +34,13 @@ New product & ontology proposals (Product Team, Product Evolution) owns the mean
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The proposed ontology | The approved outline of the ontology a new product would start from. Open: what it contains (capability entry, open question 1) | no | When the Venture proposer has approved the outline (`pt:catalog/contract/proposed-ontology-drafting`, guarantees 1 and 3) |
+| The proposed ontology | The approved outline of the ontology a new product would start from. *Proposed:* Open: what it contains (capability entry, open question 1) | no | When the Venture proposer has approved the outline (`pt:catalog/contract/proposed-ontology-drafting`, guarantees 1 and 3) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Open | The map shows nothing flowing this way. The graph names the Domain modeler's "Modelling of the proposed ontology's subdomains and contexts" as a contribution to the drafting (question 2) | no | Open |
+| *Proposed.* Open | The map shows nothing flowing this way. The graph names the Domain modeler's "Modelling of the proposed ontology's subdomains and contexts" as a contribution to the drafting (question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -48,14 +49,14 @@ An **agreed message** between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | New product & ontology proposals | Make the approved proposed ontology available | Present a draft outline as the proposed ontology; present the proposed ontology as an authorized venture or as approved meaning (capability contract, guarantees 2 and 4) |
-| Domain modeling & context mapping | Start the modelling of a new product from the proposed ontology. What it does with it before a venture is authorized is Open (question 1) | Treat the proposed ontology as an agreed model or as approved meaning; agreed models are recorded only through Catalog stewardship & change control (context map, "agreed model") |
+| Domain modeling & context mapping | Start the modelling of a new product from the proposed ontology. Before a venture is authorized the outline is kept as `status: draft` in the proposing team's product ontology repository, and it moves to the new product's repository once the venture is authorized (Product Evolution 2) | Treat the proposed ontology as an agreed model or as approved meaning; agreed models are recorded only through Catalog stewardship & change control (context map, "agreed model") |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Proposed ontology | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
-| Product ontology guidelines | Product Team | Proposed term; not yet in a glossary. The guidelines themselves are in `guidelines/product-ontology/` |
+| *Proposed.* Proposed ontology | Product Team | In the glossary; definition still to be confirmed |
+| Product ontology guidelines | Product Team | In the glossary. The guidelines themselves are in `guidelines/product-ontology/` |
 
 ## Error behaviour
 
@@ -67,10 +68,10 @@ An outline not yet reviewed has no code: nothing is made available until the Ven
 
 ## Links
 
-- Capability contracts on each side: [`proposed-ontology-drafting.md`](proposed-ontology-drafting.md). No capability contract exists yet on the receiving side (Strategic domain modeling, `pt:capability/strategic-domain-modeling`, is used at the same journey stage and has no catalog entry).
+- Capability contracts on each side: [`proposed-ontology-drafting.md`](proposed-ontology-drafting.md). Receiving side: [`strategic-domain-modeling.md`](strategic-domain-modeling.md) (Product Evolution 2), input "What is to be modelled".
 - Specifications: [`../specifications/proposed-ontology-drafting.feature`](../specifications/proposed-ontology-drafting.feature)
 - Rules: none in a catalog.
-- Decisions: none.
+- Decisions: Product Team decisions from the steward survey, Product Evolution 2 (`ontologies/product-team/domain-models/decisions-steward-survey.md`); The Board, C-08 B (second confirmation cycle, 10 December 2026).
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/evidence-handoff
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/evidence-handoff
@@ -40,7 +41,7 @@ Promises Catalog stewardship & change control that the evidence it receives from
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The evidence package | The gathered evidence, each piece with its provenance, linked to what it is for | Catalog stewardship & change control (row "evidence"); Catalog steward | no name (Product Ontology 4) |
-| The review afterwards | That the Catalog steward has reviewed the handoff, and when | Knowledge acquisition & practitioner research; Practitioner researcher | no |
+| *Proposed.* The review afterwards | That the Catalog steward has reviewed the handoff, and when | Knowledge acquisition & practitioner research; Practitioner researcher | no |
 
 ## Preconditions
 
@@ -50,10 +51,10 @@ Promises Catalog stewardship & change control that the evidence it receives from
 ## Guarantees
 
 1. Every piece of evidence handed over carries its provenance (scenario "Gathered evidence is handed to the catalog with its provenance").
-2. A piece of evidence whose provenance is not known is not handed over, and the Practitioner researcher is told what is missing (scenario "Evidence whose provenance is not known is not handed over").
+2. A piece of evidence whose provenance is not known is not handed over, and *Proposed:* the Practitioner researcher is told what is missing (scenario "Evidence whose provenance is not known is not handed over").
 3. The handoff approves no meaning and makes no rule; what is handed over is evidence only (scenario "Handing evidence over approves no meaning"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
 4. The research records the evidence was drawn from are not handed over; they stay in Knowledge acquisition & practitioner research (scenario "What is handed over is the evidence, not the research records"; glossary "Research records").
-5. Each handoff is reviewed by the Catalog steward after it is made, and the review is recorded with it; the review never approves meaning (scenario "Each handoff is reviewed by the Catalog steward after it is made"; graph mode reason).
+5. *Proposed.* Each handoff is reviewed by the Catalog steward after it is made, and the review is recorded with it; the review never approves meaning (scenario "Each handoff is reviewed by the Catalog steward after it is made"; graph mode reason).
 6. Evidence may be handed over before the team has agreed the model or approved first meaning, and is handed over as evidence (scenario "Evidence is handed over before the team has agreed the model"; Product Ontology 2).
 7. The provenance of practitioner evidence names a pseudonymous research record in the RAG, never the practitioner; the name stays in the restricted research store (scenario "Practitioner evidence is attributed to a pseudonymous research record"; Product Ontology 4).
 8. Withdrawing a source never changes evidence already handed over; the withdrawal is noted in Catalog version history and the Catalog steward is told; accepted entries citing the evidence go to Rule correctness review (scenario "Evidence handed over stays as it was when its source is withdrawn"; open register pt-006).
@@ -66,7 +67,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 | --- | --- | --- | --- |
 | The RAG source named as evidence is not held | `pt.not-found.rag-source-not-found` | Nothing is handed over for it | Check which source is meant, or have it curated first |
 | A piece of evidence has no known provenance | `pt.not-ready.evidence-provenance-missing` | It is not handed over (guarantee 2) | Find where it came from, then prepare it again |
-| An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
+| *Proposed.* An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
 | The handoff is asked to approve the meaning the evidence supports | `pt.not-permitted.evidence-handoff-approves-no-meaning` | Nothing is approved (guarantee 3) | Take the meaning to Meaning approval |
 | The provenance of practitioner evidence would name a practitioner | `pt.not-permitted.practitioner-named-in-provenance` | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
 | Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 8; id kept unchanged, decided 10 December 2026, open register 2, pt2-057) | The package is unchanged (guarantee 8) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
@@ -77,7 +78,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 
 ## Related capabilities
 
-Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+Edges within `pt:journey/existing-product-ontology-build` only. All four are typed edges in the Product Team graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |

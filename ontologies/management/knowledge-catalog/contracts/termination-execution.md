@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/termination-execution
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/termination-execution
@@ -29,17 +30,17 @@ Promises an employee that a termination is carried out only on a recorded decisi
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The termination decision | For one employee: that employment is to be terminated | Termination decision (Employment & separation); held there | yes | always |
-| Where the person works | Work location (Management glossary) | Employee record keeping (Employment & separation); held there | yes | Open: needed where what is owed depends on the place (entry, open question 3) |
-| The obligations at the end of employment for that place | Obligations and required controls, as published | Compliance. Open: none is published, and no context-map row runs from Compliance to Employment & separation | no | Open |
+| *Proposed.* Where the person works | Work location (Management glossary) | Employee record keeping (Employment & separation); held there | yes | Open: needed where what is owed depends on the place (entry, open question 3) |
+| *Proposed.* The obligations at the end of employment for that place | Obligations and required controls, as published | Compliance. Open: none is published, and no context-map row runs from Compliance to Employment & separation | no | Open |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The documents and checklist of the termination | Prepared for the accountable person. Open: their content | Employment and separation officer | yes |
+| *Proposed.* The documents and checklist of the termination | Prepared for the accountable person. Open: their content | Employment and separation officer | yes |
 | That the employee has been told | A fact about the termination, with who told the person | Employment & separation | yes |
 | The person, passed on to offboarding | That the termination has been carried out | Offboarding (Employment & separation) | yes |
-| Notice of the departure, to the person's team | The fact of the departure only, never the case or its reason; given when the member is told, never before (Product Team Management 15) | Membership & hiring of the member's own team | yes |
+| Notice of the departure, to the person's team | The fact of the departure only, never the case or its reason; given when the member is told, never before (Product Team Management 15) | Membership & hiring of the member's own team (context-map row "Notice of any departure"). Open: rows for the Business Support and Technical Teams are not found | yes |
 
 ## Preconditions
 
@@ -48,9 +49,9 @@ Promises an employee that a termination is carried out only on a recorded decisi
 ## Guarantees
 
 1. Nothing is carried out as a termination without a recorded decision; without one the person remains an employee ("No termination is carried out without a recorded decision").
-2. A person tells the employee; an AI agent never does ("A decided termination is carried out and a person tells the employee"; graph mode reason, candidate).
+2. A person tells the employee; *Proposed:* an AI agent never does ("A decided termination is carried out and a person tells the employee"; graph mode reason, candidate).
 3. Carrying out the termination pays nothing, ends no benefit and hands no final pay to Payroll & benefits: offboarding hands over final pay for every leaver, and settlement after a resignation, a retirement or a death is never asked of this capability (steward survey Human Resources 2; "Termination execution hands over no final pay", "Settlement after a resignation or a death is not asked of termination execution").
-4. Once the employee has been told, the person is passed on to offboarding ("A person whose termination is carried out is passed on to offboarding"; rests on the order of the candidate journeys).
+4. Once the employee has been told, the person is passed on to offboarding ("A person whose termination is carried out is passed on to offboarding"; `mgmt:journey/termination`, stages 5 and 6).
 5. The decision, what it rests on and the documents stay inside Human Resources (entry, Rules it depends on; no scenario).
 6. The member's team is told of the departure when the member is told, never before, and is told the fact only (Product Team Management 15; "The team is told when the member is told, never before").
 
@@ -60,9 +61,9 @@ Promises an employee that a termination is carried out only on a recorded decisi
 | --- | --- | --- | --- |
 | A termination is asked for and no decision to terminate is recorded for the person | `mgmt.not-ready.termination-not-decided` | Nothing is carried out and the person remains an employee (guarantee 1) | Puts a termination case for decision |
 | The person is to be passed on and has not been told by a person | `mgmt.not-ready.employee-not-told` | Nobody is passed to offboarding (guarantees 2 and 4) | Has a person tell the employee |
-| Whether access is revoked before the person is told is asked | `mgmt.undecided.access-revocation-before-telling` | No order is assumed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Whether access is revoked before the person is told is asked | `mgmt.undecided.access-revocation-before-telling` | No order is assumed | Stops and raises the open question (entry, open question 4) |
 | The team is to be told before the member has been told | `mgmt.not-ready.employee-not-told` | Nothing is passed to the team (guarantee 6) | Has a person tell the employee first |
-| When the employment ends, what is owed by then, or which notice the person must receive is asked for the place where the person works | `mgmt.undecided.separation-obligations-by-work-location` | Nothing is assumed, and the pay benchmark is never used as the place of work | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* When the employment ends, what is owed by then, or which notice the person must receive is asked for the place where the person works | `mgmt.undecided.separation-obligations-by-work-location` | Nothing is assumed, and the pay benchmark is never used as the place of work | Stops and raises the open question (entry, open question 3) |
 | Settlement is asked of this capability after a resignation, a retirement or a death, with no termination decided | `mgmt.not-ready.termination-not-decided` | Nothing is carried out as a termination (guarantee 3) | Has offboarding start for the person |
 
 ## Rules enforced
@@ -91,8 +92,7 @@ Promises an employee that a termination is carried out only on a recorded decisi
 ## Open questions
 
 1. No law on the end of employment is stated: final pay and when it is due, notices to the person, and continuation of benefits, in the US (federal and each state where a person works) and in Canada (federal and provincial), have no source in the RAG.
-2. Guarantee 4 rests on the order of candidate journeys, not on a recorded decision.
-3. The existing payroll processing and benefits administration contracts were written for a new employee; neither yet covers final pay or the ending of benefits. The `triggers` edges are to be removed (guarantee 3).
-4. Settled by steward survey Human Resources 2: offboarding gives the leaver signal and hands over final pay (guarantee 3).
-5. Settled by steward survey Human Resources 2: settlement after a resignation or a death starts from offboarding (guarantee 3).
-6. Settled by Product Team Management 15 (guarantee 6): the team is told when the member is told. `mgmt.undecided.team-notification-of-departure` is no longer used here. No context-map row carries the notice to the team yet.
+2. The existing payroll processing and benefits administration contracts were written for a new employee; neither yet covers final pay or the ending of benefits.
+3. Settled by steward survey Human Resources 2: offboarding gives the leaver signal and hands over final pay (guarantee 3).
+4. Settled by steward survey Human Resources 2: settlement after a resignation or a death starts from offboarding (guarantee 3).
+5. Settled by Product Team Management 15 (guarantee 6): the team is told when the member is told. `mgmt.undecided.team-notification-of-departure` is no longer used here. The Product Team row "Notice of any departure" carries it; no row is found for the Business Support and Technical Teams.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-service-catalog-service-levels-delegated-limits
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -25,11 +26,13 @@ sources:
   - mgmt:catalog/contract/delegated-limit-setting
   - bss:catalog/contract/delegated-limits-publication
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-31)
 ---
 
 # Delegated limits: cross-domain contract
 
-Governance makes the delegated limits in force known to Business Support's Service catalog & service levels, as they were set, so that the service catalog publishes the limits the Management Team decided and no others.
+The delegated limits in force are made known from Governance to Business Support's Service catalog & service levels, as they were set, so that the limits published in the service catalog are those the Management Team decided and no others.
 
 ## Context-map link realized
 
@@ -49,7 +52,7 @@ Source capability: `mgmt:capability/delegated-limit-setting` (graph edge to Serv
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing, as set. The team pricing limit covers service credits and refunds | no | When a limit is decided (setting contract, guarantees 1 and 2). Open: no limit has a value yet |
+| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing, as set. The team pricing limit covers service credits and refunds | no | When a limit is decided (setting contract, guarantees 1 and 2). The limits have draft values (P-31), drafts until published in the service catalog; the dollar cap waits for the first operating budget (P-02, P-03) |
 | That a limit has changed | A fact about the limits | no | When a changed limit is decided |
 
 A drafted limit is never exposed as a limit (setting contract, guarantee 3).
@@ -58,7 +61,7 @@ A drafted limit is never exposed as a limit (setting contract, guarantee 3).
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Service catalog & service levels on this link | Open: whether it reports back that a limit is published, or what teams find unworkable in a limit (open question 3) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Service catalog & service levels on this link | Open: whether it reports back that a limit is published, or what teams find unworkable in a limit (open question 3) | no | Open |
 
 ## Permitted interactions
 
@@ -73,10 +76,10 @@ Kind of interface: an agreed message between two teams, carrying a published con
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Delegated limits | Management | Their values are not yet defined |
+| Delegated limits | Management | Draft values (P-31); drafts until published in the service catalog |
 | Delegated signature limit | Management | One of the delegated limits |
-| Team pricing limit | Open: in no glossary | Covers service credits and refunds by decision |
-| Outside-buying limit | Open: in no glossary | The Business Support domain map words it as the limits within which a team may buy a service from outside |
+| Team pricing limit | Management | Covers service credits and refunds by decision |
+| Outside-buying limit | Management (also Business Support) | The Business Support domain map words it as the limits within which a team may buy a service from outside |
 
 ## Error behaviour
 
@@ -95,7 +98,6 @@ Kind of interface: an agreed message between two teams, carrying a published con
 
 ## Open questions
 
-1. No limit has a value, so nothing can yet be exposed.
-2. The Management context map's row to Product Teams names "pricing, spending, outside-buying and signature limits" and sends them to the teams directly. Whether a spending limit exists, and whether a team relies on the service catalog or on that row, is not recorded; this contract covers the Business Support row only.
+1. The limits have draft values only (P-31); the dollar cap waits for the first operating budget (P-02, P-03).
+2. The Management context map's row to Product Teams names "pricing, spending, outside-buying and signature limits" and sends them to the teams directly. *Settled* (Strategy & Governance 5): only three limits exist and there is no spending limit, so that row needs correcting. Whether a team relies on the service catalog or on that row is not recorded; this contract covers the Business Support row only.
 3. Whether anything flows back to Governance. The row is one-way.
-4. "Team pricing limit" and "outside-buying limit" are in no glossary. Needs agreement from `bss-service-management`.

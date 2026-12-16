@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/team-hiring-within-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/team-hiring-within-procedures
@@ -22,6 +23,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 1)
   - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-057, R-33)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-054)
+  - ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-021, bss5-055)
+  - mgmt:catalog/contract/talent-acquisition-to-mgmt-membership-hiring-hire-outcomes
 ---
 
 # Team hiring within procedures: capability contract
@@ -34,8 +37,8 @@ Promises the Management Team that the person it selected for itself, and nobody 
 | --- | --- | --- | --- | --- |
 | The team's selection | The selected person's identity, as the team's consensus decision | Membership & hiring (Member selection); the decision is made in Consensus decisions & escalation. Held in Membership & hiring | yes | always, for the hand-over |
 | The published role the person was selected for | Which published role | Talent acquisition (Role and pay frameworks) | no | always |
-| The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition | no | always; Open while none is published |
-| The outcome at intake | That the hire was approved, declined, or that the selected person withdrew (the fact only, no reason), by the events `mgmt:event/new-hire-intake/hire-approved`, `hire-declined-on-condition` and `selected-person-withdrew`, consumed at `hand-over-selected-member` (third open register mgmt3-057, option (a), 10 December 2026). Open: no cross-domain contract yet names the Management Team's own Membership & hiring as a receiver | Talent acquisition (New-hire intake), on the widened row "approval, decline or the selected person's withdrawal" | yes | after hand-over |
+| *Proposed.* The hiring procedures | The corporate procedures a team hires within; content Open | Talent acquisition | no | always; Open while none is published |
+| The outcome at intake | That the hire was approved, declined, or that the selected person withdrew (the fact only, no reason), by the events `mgmt:event/new-hire-intake/hire-approved`, `hire-declined-on-condition` and `selected-person-withdrew`, consumed at `hand-over-selected-member` (third open register mgmt3-057, option (a), 10 December 2026), under the cross-domain contract `talent-acquisition-to-mgmt-membership-hiring-hire-outcomes` (mgmt4-054) | Talent acquisition (New-hire intake), on the widened row "approval, decline or the selected person's withdrawal" | yes | after hand-over |
 
 No budget fact is an input: the row "The budget confirmation" was removed by the decision of 5 December 2026 (there is no budget confirmation; see Preconditions).
 
@@ -43,7 +46,7 @@ No budget fact is an input: the row "The budget confirmation" was removed by the
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A request to find recruiting partners, with the hiring need; or a request for help engaging a chosen partner | That the team wants outside help to fill a hiring need and what it needs filled; or the partner it has chosen (a business, not a person). No candidate data (guarantee 6) | Recruiting partner sourcing, Business Support Team, on the two-way row of bss5-055 (to be drawn by the cartographer; no cross-domain contract yet) | no |
+| A request to find recruiting partners, with the hiring need; or a request for help engaging a chosen partner | That the team wants outside help to fill a hiring need and what it needs filled; or the partner it has chosen (a business, not a person). No candidate data (guarantee 6) | Recruiting partner sourcing, Business Support Team, on the two-way row of bss5-055 (Recruiting partner sourcing; no cross-domain contract yet) | no |
 | The selected hire, handed over for employment | The selected person's identity and the published role the person was selected for. Open: what else is handed over | Talent acquisition (New-hire intake); held in Membership & hiring until hand-over, then in Human Resources | yes |
 
 No budget fact is an output: the row "The budget confirmation, recorded" was removed by the same decision.
@@ -69,12 +72,12 @@ There is no budget condition on the hand-over: the budget check is the team's ow
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A hand-over is asked for and the team has not selected a person by consensus | `mgmt.not-ready.own-member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Settled; no longer open: a selection the team cannot reach by consensus goes to Business Support's coaching and then to the CEO or the CTO (Consensus decision-making (common) contract, guarantee 8; decision of 5 December 2026). What the CEO or the CTO decides cannot be handed over as the team's selection: it only returns the matter to the team, as direction, and the team must first reach consensus on a person itself (guarantee 2). What happens if the team still cannot reach consensus is not recorded |
+| A hand-over is asked for and the team has not selected a person by consensus | `mgmt.not-ready.own-member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Settled; no longer open: a selection the team cannot reach by consensus goes to Business Support's coaching and then to the CEO or the CTO (Consensus decision-making (common) contract, guarantee 8; decision of 5 December 2026). What the CEO or the CTO decides cannot be handed over as the team's selection: it only returns the matter to the team, as direction, and the team must first reach consensus on a person itself (guarantee 2). If the team still cannot agree after the CEO's or the CTO's direction, the matter goes to the board of directors, whose answer on a hiring decision is direction; nobody is handed over until the team agrees, and the team may withdraw the need (D-02, E-1, mgmt5-021) |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the role and pay frameworks contract |
-| The hire does not fit the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stops and raises the open question (entry, open question 4). Fit with the team's own budget is not tested here (no budget condition on the hand-over) |
-| No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
-| The people who would receive, approve or make the offer for the hire belong to the team that selected the person | `mgmt.undecided.own-hire-conflict-of-interest` | Open: no rule says how Governance's conflict-of-interest rule applies | Stops and raises the open question (entry, open question 2) |
-| After hand-over, a published condition is not met, or the selected person withdraws | the intake contract's own code, passed on (`mgmt.declined.published-condition-not-met`, `mgmt.withdrawn.selected-person-withdrew`); the fact reaches Membership & hiring as intake's event (input "The outcome at intake"; mgmt3-057) | See the [new-hire intake contract](new-hire-intake.md) | Open: what the team does with its vacancy (open question 5) |
+| *Proposed.* The hire does not fit the hiring procedures or a published role and rate | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the procedures are not defined | Stops and raises the open question (entry, open question 4). Fit with the team's own budget is not tested here (no budget condition on the hand-over) |
+| *Proposed.* No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
+| *Proposed.* The people who would receive, approve or make the offer for the hire belong to the team that selected the person | `mgmt.undecided.own-hire-conflict-of-interest` | Open: no rule says how Governance's conflict-of-interest rule applies | Stops and raises the open question (entry, open question 2) |
+| After hand-over, a published condition is not met, or the selected person withdraws | the intake contract's own code, passed on (`mgmt.declined.published-condition-not-met`, `mgmt.withdrawn.selected-person-withdrew`); the fact reaches Membership & hiring as intake's event (input "The outcome at intake"; mgmt3-057) | See the [new-hire intake contract](new-hire-intake.md) | *Proposed:* Open: what the team does with its vacancy (open question 5) |
 
 ## Rules enforced
 
@@ -106,7 +109,7 @@ Edges to Member selection and Consensus decision-making belong to `mgmt:journey/
 
 1. No context-map row carries the selected hire from Membership & hiring (Team Management) to Talent acquisition (Human Resources), so no cross-domain contract was written and the tool design has no event.
 2. Settled; no longer open: there is no budget confirmation, so no row is needed to carry one (decision of 5 December 2026, Management domain map).
-3. Whether the offer for a Management Team hire is made in Talent acquisition, as the decision of 4 December 2026 reads, or by a member, as the graph's mode reason reads (entry, open question 1). Guarantee 3 follows the decision.
+3. *Settled (decision of 4 December 2026; accepted specification):* the offer is made in Talent acquisition on the team's selection (guarantee 3). The graph's mode reason still says a member carries the offer; that is a mode point for the tool designs.
 4. Settled; no longer open: no budget confirmation is a condition of the hand-over (decision of 5 December 2026, Management domain map; precondition 3 removed).
-5. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after hand-over. *Partly settled (third open register mgmt3-057, 10 December 2026):* the approval, the decline and the withdrawal reach the team's Membership & hiring from new-hire intake, as for the other teams; what the team then does is still not recorded. Still open: the cross-domain contract that names the Management Team's own Membership & hiring as receiver (Human Resources' side; `mgmt-human-resources`).
+5. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after hand-over. *Partly settled (third open register mgmt3-057, 10 December 2026):* the approval, the decline and the withdrawal reach the team's Membership & hiring from new-hire intake, as for the other teams; what the team then does is still not recorded. Settled (mgmt4-054): `talent-acquisition-to-mgmt-membership-hiring-hire-outcomes` carries it.
 6. Settled (steward survey decision, Team Management 14, as corrected by Board answer 1, open register mgmt2-011): a C-level role no longer stops the hand-over, and a founder is not hired (guarantee 5); the row for `mgmt.undecided.own-hire-c-level-role` was removed. Confirmed on 10 December 2026 (second open register, Confirmation 1): the steps that assist are stating the need, describing the role, and screening and proposing candidates; the team gives its view by consensus; the hand-over to the board is the team's proposal of candidates with its view, and the board chooses and appoints (Governance); the appointee joins through the usual new-hire intake. To be checked against the founding documents once they are in the RAG. *Settled (second confirmation cycle, Q-018 and Q-019, 10 December 2026):* Board reporting passes the appointee to new-hire intake (`mgmt:capability/board-reporting` `precedes` `mgmt:capability/new-hire-intake`, only for a successor CEO or CTO appointed by the board, on the drawn row Governance to Talent acquisition); this capability does not. The team's budget check takes part as information in the team's view to the board, not a gate; a result of "does not fit" is stated in the view and does not bind the board's choice; the role is described through Vacancy definition and the team opens no vacancy on its own consensus; the role description and the stated need go to the board with the team's proposal (the `board-reporting` input "A matter for the board's approval"). *Answered (The Board's role answer R-33, mgmt3-111, 10 December 2026):* the board sets the base pay of a successor CEO or CTO at appointment, on a proposal benchmarked to the South Carolina market, and the Corporate secretary records it; that sits outside this capability.

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/scope-change-initiation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/scope-change-initiation
@@ -26,16 +27,16 @@ sources:
 
 # Scope change initiation: capability contract
 
-Promises a Product Team, and Domain modeling & context mapping in particular, that a scope change reaches the model only once the Roadmap steward has confirmed it, and that starting a scope change changes no roadmap, makes no team decision and decides nothing about the product mandate. Written for `pt:journey/product-scope-change`, stage 1. The capability sits in **Product roadmap & improvement** (`pt:subdomain/product-roadmap-improvement`). It is a draft of a candidate capability; all roles named are candidates, and the names "flagged scope change" and "confirmed scope change" are *Proposed*.
+Promises a Product Team, and Domain modeling & context mapping in particular, that a scope change reaches the model only once the Roadmap steward has confirmed it, and that starting a scope change changes no roadmap, makes no team decision and decides nothing about the product mandate. Written for `pt:journey/product-scope-change`, stage 1. The capability sits in **Product roadmap & improvement** (`pt:subdomain/product-roadmap-improvement`). The capability and the roles named are accepted (approval rounds 3 and 4a); the names "flagged scope change" and "confirmed scope change" are *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The candidate change | A roadmap item, candidate improvement or customer need found to change what the product covers | Product roadmap & improvement (Roadmap steward); or a stated need from Customer feedback & discovery over the row "feedback & needs" | no (*Proposed*: stated by kind). Whether a stated need can identify a customer or a person is not recorded (open question 6) | always |
-| A rule needing remodeling | A business rule that a catalog correction or a rule correctness review found to need remodeling, taken in as a scope change (Product Ontology 13) | Catalog stewardship & change control (`pt:capability/catalog-error-correction`, `pt:capability/rule-correctness-review`). The context-map row is still to be added (open question 3) | no | when one is sent |
-| The domain model | The product's model of its domain, against which the change is compared | Domain modeling & context mapping. Open: no context-map row carries it to Product roadmap & improvement (open question 3) | no | Open (open question 3) |
-| The Domain modeler's input | Modelling input on whether the change alters the product's domain boundaries | Domain modeler (graph, contributing role) | no | Open |
+| The candidate change | A roadmap item, candidate improvement or customer need found to change what the product covers | Product roadmap & improvement (Roadmap steward); or a stated need from Customer feedback & discovery over the row "feedback & needs" | *Proposed:* no (*Proposed*: stated by kind). Whether a stated need can identify a customer or a person is not recorded (open question 6) | always |
+| A rule needing remodeling | A business rule that a catalog correction or a rule correctness review found to need remodeling, taken in as a scope change (Product Ontology 13) | Catalog stewardship & change control (`pt:capability/catalog-error-correction`, `pt:capability/rule-correctness-review`). Context-map row "A rule needing remodeling, as a scope change" (Product Ontology 13) | no | when one is sent |
+| *Proposed.* The domain model | The product's model of its domain, against which the change is compared | Domain modeling & context mapping. Open: no context-map row carries it to Product roadmap & improvement (open question 3) | no | Open (open question 3) |
+| *Proposed.* The Domain modeler's input | Modelling input on whether the change alters the product's domain boundaries | Domain modeler (graph, contributing role) | no | Open |
 | The Roadmap steward's confirmation or decline | That the flagged scope change is, or is not, a scope change to start | Roadmap steward | no | always, before anything is handed on |
 
 ## Outputs
@@ -74,11 +75,11 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A flagged scope change is to be handed on, or looked for as a scope change to model, before the Roadmap steward has confirmed it (precondition 3) | `pt.not-ready.scope-change-not-confirmed` | Nothing is handed on (guarantee 2) | Take the flag to the Roadmap steward |
-| The Roadmap steward declines the flag | `pt.declined.scope-change-flag-not-confirmed` | No scope change starts (guarantee 3) | Open: what becomes of the candidate (open question 4) |
-| A flagged or confirmed scope change is looked for and none exists | `pt.not-found.scope-change-not-found` | Nothing is returned | Check which candidate is meant, or have it compared |
+| The Roadmap steward declines the flag | `pt.declined.scope-change-flag-not-confirmed` | No scope change starts (guarantee 3) | *Proposed:* Open: what becomes of the candidate (open question 4) |
+| *Proposed.* A flagged or confirmed scope change is looked for and none exists | `pt.not-found.scope-change-not-found` | Nothing is returned | Check which candidate is meant, or have it compared |
 | There is no domain model to compare the candidate with (precondition 2) | `pt.not-found.domain-model-not-found` (existing code) | No flag is raised | Have the domain modelled (Domain modeling & context mapping) |
-| It cannot be said whether the candidate is inside or outside the existing scope | `pt.undecided.new-product-scope-boundary` (existing code) | Open; nothing is flagged or handed on on an assumption | Stop and raise the open question (open question 1) |
-| The domain model, or the Domain modeler's input, is to be read across from Product Ontology for the comparison | `pt.undecided.domain-model-reading-not-agreed` | Open: no context-map row carries it | Stop and raise the open question (open question 3) |
+| *Proposed.* It cannot be said whether the candidate is inside or outside the existing scope | `pt.undecided.new-product-scope-boundary` (existing code) | Open; nothing is flagged or handed on on an assumption | Stop and raise the open question (open question 1) |
+| *Proposed.* The domain model, or the Domain modeler's input, is to be read across from Product Ontology for the comparison | `pt.undecided.domain-model-reading-not-agreed` | Open: no context-map row carries it | Stop and raise the open question (open question 3) |
 | The capability is asked to change the roadmap, record the team's decision on the scope change, or decide whether the change replaces the product mandate | `pt.not-permitted.scope-change-initiation-decides-nothing` | Nothing is changed or decided (guarantee 5) | Roadmap prioritization and the team's consensus for the roadmap; stage 3 of the journey for the mandate |
 
 ## Rules enforced
@@ -89,7 +90,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 
 ## Related capabilities
 
-Edges within `pt:journey/product-scope-change` only.
+Edges in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -106,7 +107,7 @@ Not reported: edges to stages 3 to 6 (not adjacent; no contract shows them using
 - Capability entry: [`../capabilities/scope-change-initiation.md`](../capabilities/scope-change-initiation.md)
 - Specification: [`../specifications/scope-change-initiation.feature`](../specifications/scope-change-initiation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`venture-authorization-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/venture-authorization-reserved-to-the-management-team.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none recorded for this capability.
+- Decisions: decisions from the steward survey, Product Evolution 1 and 16; Product Ontology 13.
 - Cross-domain contracts it relies on: [`product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes`](product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes.md) (written with this contract; carries the confirmed scope change out); [`customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`](customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs.md) (carries stated needs in).
 
 ## Open questions

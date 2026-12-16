@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/reference-architecture-publication
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/reference-architecture-publication
@@ -26,6 +27,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
+  - tech:catalog/policy/engineering-principles-architecture
+  - tech:catalog/policy/engineering-principles-security
+  - tech:catalog/policy/engineering-principles-user-experience
 ---
 
 # Reference architecture publication: capability contract
@@ -36,7 +40,7 @@ Promises every Product Team's Product engineering that a reference architecture 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The proven work | The pattern proven in a product, an experiment or a technology transfer that the architecture is assembled from | Reference architectures & patterns, same subdomain (Pattern catalog curation, journey stage 1). Open: whether it must be a catalogued pattern (entry, open question 6) | no | always |
+| The proven work | The pattern proven in a product, an experiment or a technology transfer that the architecture is assembled from | Reference architectures & patterns, same subdomain (Pattern catalog curation, journey stage 1). *Proposed:* Open: whether it must be a catalogued pattern (entry, open question 6) | no | always |
 | The confirmed demonstration | That the architecture's demonstration honestly shows its value | Reference architectures & patterns (Architecture demonstration, journey stage 2) | no | always (entry, Exceptions; for the steward, open question 2) |
 | The observability pattern | How a team can observe the architecture once running, approved | Reference architectures & patterns (Observability pattern design, journey stage 3) | no | always (entry, Exceptions; for the steward, open question 2) |
 | The shared frameworks and components named | Which maintained frameworks and components the architecture names | Component maintainer (`tech:role/component-maintainer`), Reusable frameworks & components (same domain, shared kernel) | no | when the architecture names shared components |
@@ -51,7 +55,7 @@ Promises every Product Team's Product engineering that a reference architecture 
 | --- | --- | --- | --- |
 | A drafted reference architecture, awaiting the Reference architect | The architecture assembled with AI from the proven work, with its observability pattern | Reference architect | no |
 | A published reference architecture | An architecture vouched for as proven, with its observability pattern, that teams can adopt by choice | Product engineering, every Product Team (context-map rows "reference architectures"; cross-domain contract, Exposed) | no |
-| That nothing is published | That the draft was declined or is not vouched for | Reference architect; recorded in Reference architectures & patterns | no |
+| *Proposed.* That nothing is published | That the draft was declined or is not vouched for | Reference architect; recorded in Reference architectures & patterns | no |
 | That a reference architecture is withdrawn | Which architecture is no longer published, and why | The adopting teams' Product engineering; Reliability & observability practices (Delivery Practices & Tooling); Observability pattern design, same subdomain, to revise or withdraw the pattern (steward survey, Architecture & Standards 12) | no |
 
 ## Preconditions
@@ -66,7 +70,7 @@ Promises every Product Team's Product engineering that a reference architecture 
 ## Guarantees
 
 1. A vouched-for architecture is published, with its observability pattern, for every Product Team's Product engineering ("A reference architecture is published once the Reference architect vouches that it is proven"; context-map rows "reference architectures").
-2. A draft that is not vouched for, or is declined, is not published, and the architectures already published are unchanged ("A drafted architecture that is not vouched for, or is declined, is not published").
+2. *Proposed.* A draft that is not vouched for, or is declined, is not published, and the architectures already published are unchanged ("A drafted architecture that is not vouched for, or is declined, is not published").
 3. No architecture is published without its approved observability pattern and a confirmed demonstration ("An architecture is not published without how to observe it and a confirmed demonstration").
 4. A published architecture is advice: it requires nothing of any team, a team may adopt, adapt or not use it, departing from it needs no exception, and only a standard approved in Standards binds ("A published reference architecture is advice, and each team chooses its own architecture"; Technical domain map, purpose and Decisions from review; `pt:catalog/contract/architecture-and-framework-selection`, precondition 2).
 5. Publishing records no recommendation and no adoption in the register, and the Technical Team builds or runs nothing in a product (same scenario; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decision "Architecture & platform services").
@@ -84,14 +88,14 @@ Guarantee 3 is decided (steward survey, Architecture & Standards 11). Not promis
 | A reference architecture is drafted, published, withdrawn or read and none is recorded by that name | `tech.not-found.reference-architecture-not-found` | Nothing changes | Checks which reference architecture is meant |
 | An architecture is to be published and has no approved observability pattern (precondition 2) | `tech.not-ready.reference-architecture-observability-pattern-missing` | Nothing is published (guarantee 3) | Has the pattern designed and approved (Observability pattern design) |
 | An architecture is to be published and its demonstration has not been confirmed (precondition 3) | `tech.not-ready.demonstration-not-confirmed` (existing) | Nothing is published (guarantee 3) | Waits for the Reference architect's confirmation in Architecture demonstration |
-| An architecture is to be published, or is read as published, and the Reference architect has not vouched for it (precondition 4) | `tech.not-ready.reference-architecture-not-vouched` | Nothing is published (guarantee 2) | Puts the draft to the Reference architect |
-| The Reference architect declines a drafted architecture | `tech.declined.reference-architecture-not-accepted` | Nothing is published; architectures already published are unchanged (guarantee 2) | Redrafts, or leaves it |
+| *Proposed.* An architecture is to be published, or is read as published, and the Reference architect has not vouched for it (precondition 4) | `tech.not-ready.reference-architecture-not-vouched` | Nothing is published (guarantee 2) | Puts the draft to the Reference architect |
+| *Proposed.* The Reference architect declines a drafted architecture | `tech.declined.reference-architecture-not-accepted` | Nothing is published; architectures already published are unchanged (guarantee 2) | Redrafts, or leaves it |
 | A drafted architecture is vouched for, declined or read and none exists | `tech.not-found.reference-architecture-draft-not-found` | Nothing changes | Has the architecture drafted first |
-| Published architectures are asked for and none has been published | `tech.not-found.no-reference-architecture-published` | Nothing is returned; no draft is returned in its place | The team carries on with its own architecture choice |
+| *Proposed.* Published architectures are asked for and none has been published | `tech.not-found.no-reference-architecture-published` | Nothing is returned; no draft is returned in its place | The team carries on with its own architecture choice |
 | The capability is asked to require a team to adopt an architecture, to treat one as binding, to grant or require an exception for departing from it, or to record an adoption | `tech.declined.reference-architecture-is-not-a-requirement` | Nothing is required, granted or recorded (guarantees 4 and 5) | Requirements come only from standards approved in Standards; adoptions go to the Recommendation and adoption register |
 | The capability is asked to choose a product's architecture, or to build or run it in a product | `tech.declined.product-architecture-is-chosen-by-the-product-team` | Nothing is chosen, built or run (guarantees 4 and 5) | The Product Team chooses in Architecture and framework selection |
-| An architecture is to be vouched for and it is needed what counts as proven, or whether a sandbox demonstration is enough | `tech.undecided.proven-in-use-not-defined` (existing) | The draft stays a draft | Stops and raises the open question (entry, open question 1) |
-| It is needed whether a published architecture is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` (existing) | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* An architecture is to be vouched for and it is needed what counts as proven, or whether a sandbox demonstration is enough | `tech.undecided.proven-in-use-not-defined` (existing) | The draft stays a draft | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* It is needed whether a published architecture is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` (existing) | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -100,6 +104,7 @@ Guarantee 3 is decided (steward survey, Architecture & Standards 11). Not promis
 - "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map; no catalog entry): guarantee 4.
 - "Product Teams are customers ... never routine approval gates" (repository context-map rules; no catalog entry): guarantee 4.
 - The candidate mode (graph mode reason): preconditions 1 and 4, guarantees 1 and 2. The candidate journey outcome: preconditions 2 and 3, guarantee 3. Candidates, not rules.
+- Engineering principles named by the accepted entry and specification: [architecture](../policies/engineering-principles-architecture.md) (EP-ARC-01, -05, -15), [security](../policies/engineering-principles-security.md) (EP-SEC-01, -02, -07, -09), [user experience](../policies/engineering-principles-user-experience.md) (EP-UX-08, -14). Which term each enforces is open.
 
 ## Related capabilities
 

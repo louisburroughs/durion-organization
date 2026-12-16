@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/credit-facility-management
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/credit-facility-management
@@ -31,9 +32,9 @@ Promises Capital planning that the credit facilities in place, and the borrowing
 | The Management Team's agreement to borrow | That the Management Team has agreed the borrowing by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | when a facility is recorded as in place |
 | The board's approval to borrow | That the board approved it, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | when a facility is recorded as in place |
 | Legal support of the facility documents | That outside legal counsel has supported the documents (Finance & Investor Relations 2) | External party: outside legal counsel, engaged through Corporate purchasing and instructed by Capital planning for a facility with no investor audience (point 5) | no | when a facility is arranged |
-| The financial figures for covenant reporting | Figures from the books (graph, role edge of the Financial controller). Open: whether an open period's figures may be used | Accounting & financial reporting (same domain) | no | when a covenant report is drafted |
-| The approval of a drafted covenant report | A role holder's decision | Treasurer (candidate role). Open: who may approve (entry, open question 6) | no | before a report is issued |
-| That the report has passed the disclosure gate | Open: how the gate works for a lender (entry, open question 3) | Governance and Compliance (context map, section 3). No context-map row carries it | no | before a report is issued |
+| The financial figures for covenant reporting | Figures from the books (graph, role edge of the Financial controller). *Proposed:* Open: whether an open period's figures may be used | Accounting & financial reporting (same domain) | no | when a covenant report is drafted |
+| The approval of a drafted covenant report | A role holder's decision | Treasurer (`mgmt:role/treasurer`). *Proposed:* Open: who may approve (entry, open question 6) | no | before a report is issued |
+| That the report has passed the disclosure gate | *Proposed:* Open: how the gate works for a lender (entry, open question 3) | Governance and Compliance (context map, section 3). *Proposed:* No context-map row carries it | no | before a report is issued |
 
 ## Outputs
 
@@ -56,7 +57,7 @@ Promises Capital planning that the credit facilities in place, and the borrowing
 2. Where no facility is in place, the borrowing capacity given is none; none is assumed ("No facility in place means no borrowing capacity").
 3. A facility is recorded as in place only when its agreement is signed under the authority Governance records ("A facility counts as in place only when signed under the authority Governance records").
 4. A facility and its covenants are held in Durion's own terms; the lender's terms are translated at the edge and never become Management Team terms ("The facilities in place are known as a funding source"; "An approved covenant report leaves the company through the disclosure gate").
-5. A drafted covenant report does not go to a lender until a role holder has approved it ("A covenant report goes to the lender only after a role holder approves it"; rests on the capability's candidate mode).
+5. *Proposed.* A drafted covenant report does not go to a lender until a role holder has approved it ("A covenant report goes to the lender only after a role holder approves it"; rests on the capability's candidate mode).
 6. A covenant report that is issued has passed the disclosure gate in Governance and Compliance ("An approved covenant report leaves the company through the disclosure gate").
 7. Nothing in this contract approves borrowing; a facility is recorded as in place only on the Management Team's consensus and the board's approval ("Borrowing is agreed by the Management Team and approved by the board"; "Borrowing the board has not approved is not recorded as in place").
 
@@ -67,15 +68,15 @@ Promises Capital planning that the credit facilities in place, and the borrowing
 | A named facility is asked for and none is recorded | `mgmt.not-found.credit-facility-not-recorded` | Nothing is returned as a facility; the capacity given is none (guarantee 2) | Checks whether a facility was ever arranged |
 | A facility is to be recorded as in place and its agreement is not signed under the authority Governance records | `mgmt.not-permitted.facility-signatory-not-authorized` | The facility is not recorded as in place (guarantee 3) | Has the agreement signed by someone on Governance's list |
 | A facility is to be recorded as in place and the board has not decided the borrowing | `mgmt.not-ready.board-decision-not-given` | The facility is not recorded as in place (guarantee 7) | Waits for the board's decision through Board reporting |
-| The board did not approve the borrowing | `mgmt.declined.board-approval-not-given` | The facility is not recorded as in place (guarantee 7) | Open: what follows a refusal is not recorded |
-| A facility is to be put to the board and the Management Team has not agreed the borrowing by consensus | Code to be added (see the knock-on notes for this domain) | Nothing is put to the board and the facility is not recorded as in place | Takes it to the Management Team's consensus |
+| The board did not approve the borrowing | `mgmt.declined.board-approval-not-given` | The facility is not recorded as in place (guarantee 7) | *Proposed:* Open: what follows a refusal is not recorded |
+| *Proposed.* A facility is to be put to the board and the Management Team has not agreed the borrowing by consensus | Code to be added (see the knock-on notes for this domain) | Nothing is put to the board and the facility is not recorded as in place | Takes it to the Management Team's consensus |
 | A covenant report is to be drafted and the financial figures have not been supplied | `mgmt.not-ready.covenant-figures-missing` | No report is drafted | Obtains the figures from Accounting & financial reporting |
-| A covenant report is to be issued and no role holder has approved it | `mgmt.not-ready.covenant-report-not-approved` | The report does not go to the lender (guarantee 5) | Takes the draft to approval |
+| *Proposed.* A covenant report is to be issued and no role holder has approved it | `mgmt.not-ready.covenant-report-not-approved` | The report does not go to the lender (guarantee 5) | Takes the draft to approval |
 | A covenant report is to be issued and it has not passed the disclosure gate | `mgmt.not-ready.disclosure-gate-not-passed` | The report does not leave the company (guarantee 6) | Takes it through the disclosure gate |
-| How the disclosure gate works for a covenant report is needed and not recorded | `mgmt.undecided.disclosure-gate-for-lender-reporting` | The report does not leave the company | Stops and raises the open question (entry, open question 3) |
-| A covenant is at risk or is not met | `mgmt.undecided.covenant-at-risk-or-not-met` | The figures stand as supplied; nothing else follows, because no rule says what does | Stops and raises the open question (entry, open question 4) |
-| The figures for a covenant report are for a period that is not closed | `mgmt.undecided.open-period-covenant-figures` | Open | Stops and raises the open question (entry, open question 5) |
-| How the borrowing capacity enters the forecast of available cash and funding sources is needed and not defined | `mgmt.undecided.cash-forecast-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* How the disclosure gate works for a covenant report is needed and not recorded | `mgmt.undecided.disclosure-gate-for-lender-reporting` | The report does not leave the company | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A covenant is at risk or is not met | `mgmt.undecided.covenant-at-risk-or-not-met` | The figures stand as supplied; nothing else follows, because no rule says what does | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* The figures for a covenant report are for a period that is not closed | `mgmt.undecided.open-period-covenant-figures` | Open | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* How the borrowing capacity enters the forecast of available cash and funding sources is needed and not defined | `mgmt.undecided.cash-forecast-content-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
@@ -104,7 +105,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 ## Open questions
 
-1. Who may approve borrowing is settled (Finance & Investor Relations 2). No context-map row yet carries the matter from Capital planning to Board reporting; what follows a refusal is not recorded.
+1. Who may approve borrowing is settled (Finance & Investor Relations 2). The row Capital planning – Governance carries the borrowing terms for board approval after consensus; what follows a refusal is not recorded.
 2. How the disclosure gate applies to a covenant report, and by what link the report reaches it (entry, open question 3). Precondition 3 states the map's rule; nothing says how it is met.
 3. What follows a covenant at risk or not met, and whether it is financial exposure for Enterprise risk (entry, open question 4).
 4. The figures from Accounting & financial reporting and the output to the forecast stay inside Finance & Investor Relations, which may share a model; no cross-domain contract is needed for them.

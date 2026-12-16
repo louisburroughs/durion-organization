@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -11,7 +12,7 @@ context_map_link:
   carries: security policies
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/security-policy-risk, pt:subdomain/product-engineering]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/capability/security-policy-and-standards, bss:catalog/specification/security-policy-and-standards, bss:catalog/policy/security-policies-published-once-for-every-team]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/capability/security-policy-and-standards, bss:catalog/specification/security-policy-and-standards, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/one-exception-route-for-security-and-privacy-policies, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10, 11)"]
 ---
 
 # Security policy & risk to Product engineering, security policies: cross-domain contract
@@ -50,7 +51,7 @@ A **published constraint with help to meet it** (Business Support context map, s
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Security policy & risk | Publish approved policies and their revisions; explain them and help the team meet them (with Security awareness guidance) | Publish a draft as binding; approve or refuse the team's product decisions as a routine gate |
-| Product engineering | Read and apply the published policies; ask for help to meet them; report a shortfall (Policy non-conformance handling) | Keep its own version of a security policy; set a published policy aside. Open: whether an interim exception can be asked for (open question 2) |
+| Product engineering | Read and apply the published policies; ask for help to meet them; report a shortfall (Policy non-conformance handling); ask Security policy & risk for an exception where the policy allows, on the row "Requests for an exception to a security policy; the decision back" (Data Management & Security 11; one exception route) | Keep its own version of a security policy; set a published policy aside |
 
 ## Shared meaning
 
@@ -64,15 +65,15 @@ A **published constraint with help to meet it** (Business Support context map, s
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team relies on a draft that is not approved | `bss.not-ready.security-policy-not-approved` | Applies only published policies |
-| The team asks which policy covers a matter and none does | `bss.not-found.no-security-policy-covers-question` | Takes the need to the Security risk architect |
-| The team asks for an exception and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-policy-exception-route`, settled by Data Management & Security 11) | Meets the policy as published meanwhile; reports the shortfall |
+| *Proposed.* The team asks which policy covers a matter and none does | `bss.not-found.no-security-policy-covers-question` | Takes the need to the Security risk architect |
+| *Proposed.* The team asks for an exception and the risk appetite is not set | `mgmt.undecided.risk-appetite-not-set` (Management Team; replaces `bss.undecided.security-policy-exception-route`, settled by Data Management & Security 11) | Meets the policy as published meanwhile; reports the shortfall |
 
 ## Links
 
-- Capability contracts on each side: [`security-policy-and-standards.md`](security-policy-and-standards.md). Product engineering side: none written.
+- Capability contracts on each side: [`security-policy-and-standards.md`](security-policy-and-standards.md). Product engineering side: [`secure-coding`](../../../product-team/knowledge-catalog/contracts/secure-coding.md).
 - Specifications: [`../specifications/security-policy-and-standards.feature`](../specifications/security-policy-and-standards.feature)
-- Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md)
-- Decisions: Business Support decisions from the steward survey, Data Management & Security 11 (exceptions sit in Security policy & risk; the owning team accepts only within the risk appetite, in writing and time-limited).
+- Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md), [`../policies/one-exception-route-for-security-and-privacy-policies.md`](../policies/one-exception-route-for-security-and-privacy-policies.md)
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 10 (a published policy binds on publication) and 11 (exceptions sit in Security policy & risk; the owning team accepts only within the risk appetite, in writing and time-limited).
 
 ## Open questions
 

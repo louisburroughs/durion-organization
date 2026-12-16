@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/responsibility-cover-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/responsibility-cover-planning
@@ -18,6 +19,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (tech4-024)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-32)
+  - mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access
 ---
 
 # Responsibility cover planning: capability contract
@@ -29,7 +33,7 @@ Promises the Technical Team that each responsibility, piece of knowledge or tool
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's responsibilities and their holders | Which responsibilities and knowledge the team has, and which member holds each | Responsibilities & TMLUs (the team's own allocation and TMLU records) | yes; held in the team's own TMLU records | always |
-| Tool and sandbox access held by one member | Which tool or sandbox access only one member has | Open: no source names where this view comes from (open question 2) | yes | Open |
+| *Proposed.* Tool and sandbox access held by one member | Which tool or sandbox access only one member has | Open: no source names where this view comes from (open question 2) | yes | Open |
 | That a member is on long absence | That a member is, or is expected to be, on long absence; never the reason | Payroll & benefits, Management Team (graph, "administration of the absent member's leave"). No context-map row; how the notice arrives is Open (open question 1) | yes; the leave record stays in Payroll & benefits | when a long absence starts it |
 | The covering member's agreement | That the member who would cover agrees to take the cover on | Responsibilities & TMLUs (the member; no role in the graph stands for a member) | yes | always, before a cover arrangement is recorded |
 
@@ -38,9 +42,9 @@ Promises the Technical Team that each responsibility, piece of knowledge or tool
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The cover arrangement | Which member is able to cover which responsibility, knowledge or access | Responsibilities & TMLUs; Project management (Work coordinator, for the adjustment of planned work in a long absence) | yes; held in Responsibilities & TMLUs |
-| The cover gap that needs a new member | Which responsibility, knowledge or access no present member can cover; not the holder (*Proposed*) | Membership & hiring (Membership coordinator; graph, "destination of cover gaps that need a new member") | no |
-| Critical accounts with a single holder | Which critical accounts are held by one person or the team alone | Workplace technology & support, Management Team (graph, "break-glass access to critical accounts held by one person or one team"). What is passed is Open (open question 1) | Open |
-| A request to use emergency (break-glass) access | Which critical account, that its holder is unavailable, and that the team's consensus authorises the request (guarantee 7) | Workplace technology & support, Management Team, on the two-way row of mgmt3-041, as the Proposed event `tech:event/responsibility-cover-planning/emergency-access-requested` (mgmt5-071); the record of the use comes back as `mgmt:event/break-glass-access-custody/emergency-access-used`, taken in by `record-emergency-access-use` (mgmt5-008). Cross-domain contract: `mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access` | yes |
+| The cover gap that needs a new member | Which responsibility, knowledge or access no present member can cover; *Proposed:* not the holder | Membership & hiring (Membership coordinator; graph, "destination of cover gaps that need a new member") | no |
+| *Proposed.* Critical accounts with a single holder | Which critical accounts are held by one person or the team alone | Workplace technology & support, Management Team (graph, "break-glass access to critical accounts held by one person or one team"). What is passed is Open (open question 1) | Open |
+| A request to use emergency (break-glass) access | Which critical account, that its holder is unavailable, and that the team's consensus authorises the request (guarantee 7) | Workplace technology & support, Management Team, on the two-way row of mgmt3-041, *Proposed:* as the Proposed event `tech:event/responsibility-cover-planning/emergency-access-requested` (mgmt5-071); the record of the use comes back as `mgmt:event/break-glass-access-custody/emergency-access-used`, taken in by `record-emergency-access-use` (mgmt5-008). Cross-domain contract: `mgmt:catalog/contract/workplace-technology-support-to-tech-responsibilities-tmlus-emergency-access` | yes |
 
 ## Preconditions
 
@@ -64,9 +68,9 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team's responsibilities and their holders are not recorded | `tech.not-ready.responsibilities-not-recorded` | No cover arrangement and no cover gap is recorded | Have the responsibilities allocated and recorded (Responsibility allocation), then start again |
-| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member; a disagreement goes to the team. What follows when the team does not settle it and nobody else can cover is Open (open question 5) |
-| Cover is asked for an absence and no source says whether it is a long absence | `tech.undecided.long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (entry, open question 4) |
-| Notice of a leave would have to carry personal or medical detail to reach the team | `tech.undecided.absence-notice-route` | Open; no such detail is taken in | Stop and raise the open question (entry, open question 5) |
+| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member; a disagreement goes to the team. *Proposed:* What follows when the team does not settle it and nobody else can cover is Open (open question 5) |
+| *Proposed.* Cover is asked for an absence and no source says whether it is a long absence | `tech.undecided.long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (entry, open question 4) |
+| *Proposed.* Notice of a leave would have to carry personal or medical detail to reach the team | `tech.undecided.absence-notice-route` | Open; no such detail is taken in | Stop and raise the open question (entry, open question 5) |
 
 ## Rules enforced
 

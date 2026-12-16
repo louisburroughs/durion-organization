@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/advancement-transfer-pathways-to-membership-hiring-member-hand-over
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -23,7 +24,7 @@ Promises a Product Team that has selected a Technical Team member, and whose mem
 - Technical Team context map, section 4, Product Teams, row "Advancement & transfer pathways", two-way, widened in the fourth open register (tech4-070, 11 December 2026): "members available for selection; views on advancement and transfer criteria back; for a member the team has selected and who consents to the move, the hand-over of the member's skills and remaining development needs, with the member taking part (C-29)" (`ontologies/technical/domain-models/context-map.md`).
 - Product Team context map, Technical Team: the mirror row "Membership & hiring", widened the same way (`pt-management` agrees the mirror row; `ontologies/product-team/domain-models/context-map.md`).
 
-The widening is for `context-map-cartographer` to draw in both maps. Until it is drawn, this contract names the row as decided (FINAL-SET, tech4-070). Availability before the selection is a separate contract on the same row: [`advancement-transfer-pathways-to-membership-hiring-members-available-for-selection.md`](advancement-transfer-pathways-to-membership-hiring-members-available-for-selection.md).
+Both maps carry the widened row (tech4-070). The Product Team row reads "Into the Product Team" and omits "views on advancement and transfer criteria back", while the Technical row is two-way; the direction mismatch is open, for `context-map-cartographer` with `pt-management`. Availability before the selection is a separate contract on the same row: [`advancement-transfer-pathways-to-membership-hiring-members-available-for-selection.md`](advancement-transfer-pathways-to-membership-hiring-members-available-for-selection.md).
 
 ## Owner
 
@@ -57,9 +58,9 @@ This is a **service the Product Team uses once it has selected a member**. It is
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Hand-over (of a member) | Technical Team | Proposed term; not yet in the glossary |
+| Transfer hand-over | Technical Team | In the glossary (draft) |
 | Selection (of a member) | Product Team | The team's consensus choice; a hiring decision (pt4-037) |
-| Remaining development needs | Technical Team | Proposed term; what the team needs to know is open (open question 2) |
+| *Proposed.* Remaining development needs | Technical Team | In the glossary (draft); what the team needs to know is open (open question 2) |
 
 ## Error behaviour
 
@@ -68,8 +69,8 @@ This is a **service the Product Team uses once it has selected a member**. It is
 | A hand-over is asked for a member the team has not selected | `tech.not-ready.member-not-selected-by-receiving-team` | Selects the member by its own consensus first, or not at all |
 | The member declines the move | `tech.withdrawn.member-declined-move` | The selection ends; the team may select someone else |
 | A part of the summary the member still objects to is asked for | `tech.not-ready.hand-over-content-not-agreed-by-member` | Takes the rest; decides by its own consensus whether to go ahead without that part |
-| The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
-| More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
+| *Proposed.* The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
+| *Proposed.* More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
 
 ## Links
 
@@ -80,7 +81,7 @@ This is a **service the Product Team uses once it has selected a member**. It is
 
 ## Open questions
 
-1. The Product Team side's `consumes` entries for the two events, and any event for its selection, are for `pt-management` to add to `technical-team-member-selection.yaml`. Until then the tool check warns that no operation consumes the event.
+1. *Closed in part:* the Product Team side consumes `member-declined-move` on this contract (`technical-team-member-selection.yaml`, operation `record-team-selection`). Still open, for `pt-management` to add: no Product Team operation consumes `hand-over-made-to-receiving-team`, and no event carries the selection. Until then the tool check warns that no operation consumes the event.
 2. What the receiving team "needs to know", who in the team may see it and for how long (`member-transfer-handover` contract, open question 4). No law is stated: the research note on sharing members' information inside the company (E-05) is not yet in the RAG, and the states involved are not listed (E-02, parked). US federal law first, then the states; Canada federal and provincial law differs.
-3. The same hand-over to the Management Team (C51) has its own contract with the same event ids: [`advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md`](advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md) (tech5-045). The hand-over to the Business Support Team (C50) has no contract yet; Business Support writes it (bss5-022), with its own `events` entries and the same event ids (bss4-044).
+3. The same hand-over to the Management Team (C51) has its own contract with the same event ids: [`advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md`](advancement-transfer-pathways-to-mgmt-membership-hiring-member-hand-over.md) (tech5-045). The hand-over to the Business Support Team (C50) has its own contract with the same event ids: [`advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over`](../../../business-support/knowledge-catalog/contracts/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over.md) (bss5-022).
 4. The personal-data flags have not been reviewed by Data Management & Security (tech4-035).

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/corporate-brand-stewardship
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/corporate-brand-stewardship
@@ -29,51 +30,51 @@ Promises the corporation, and every team that uses the corporate brand, that the
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The change need | That a brand refresh is decided, or that a team asks for a change or new element in the corporate brand | Brand & corporate communications; any team (Open: no context-map row carries a team's request in; entry, open question 3) | no | always |
+| The change need | That a brand refresh is decided, or that a team asks for a change or new element in the corporate brand | Brand & corporate communications; *Proposed:* any team (Open: no context-map row carries a team's request in; entry, open question 3) | no | always |
 | The current corporate brand | The logos, design system and style guide now current | Brand & corporate communications | no | always |
 | Published marketing methods and approved marketing training | The shared methods and training the Management Team uses | Marketing methods & training (Business Support), on the row "Marketing methods and training" | no | when used; never a condition (cross-domain contract, Permitted interactions) |
-| The approval, or the decision not to change | A decision on the drafted change. Open: a role holder or the Management Team by consensus (entry, open question 1) | Open | no | before publication |
+| The approval, *Proposed:* or the decision not to change | A decision on the drafted change. The brand role for a refresh; the Management Team, by consensus, for a new brand element (Strategy & Governance 10) | The Brand and communications steward (`mgmt:role/brand-communications-steward`), or the Management Team (Consensus decisions & escalation) | no | before publication |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The drafted change | A change to a logo, the design system or the style guide, prepared with AI help; never current | The approver (Open) | no |
-| The current corporate brand | The approved logos, design system and style guide, published as current | Brand & corporate communications; the teams that use it (Open: no row carries it out; entry, open question 3) | no |
-| The decision not to change, with reasons | That the change is not made, and why | The role or team that asked | no |
+| The drafted change | A change to a logo, the design system or the style guide, *Proposed:* prepared with AI help; never current | The brand role for a refresh; the Management Team for a new brand element (Strategy & Governance 10) | no |
+| The current corporate brand | The approved logos, design system and style guide, published as current | Brand & corporate communications; *Proposed:* the teams that use it (Open: no row carries it out; entry, open question 3) | no |
+| *Proposed.* The decision not to change, with reasons | That the change is not made, and why | The role or team that asked | no |
 
 ## Preconditions
 
 1. There is a change need concerning the corporate brand, not a product brand ("A change to a product brand is not made in Brand & corporate communications"; policy, point 2).
-2. For publication: the change has been approved ("An approved change to the corporate brand is published..."; "A change that has not been approved does not become the corporate brand"; graph mode reason, candidate).
+2. For publication: the change has been approved ("An approved change to the corporate brand is published..."; "A change that has not been approved does not become the corporate brand"; decided scenario).
 
 ## Guarantees
 
-1. The current corporate brand is the last approved version; a change becomes current only once approved, and the element it replaces is no longer current (first and second scenarios).
-2. AI drafts and maintains brand assets; it approves no change to the corporate brand (second scenario; graph mode reason, candidate).
+1. The current corporate brand is the last approved version; a change becomes current only once approved, and the element it replaces is no longer current ("An approved change to the corporate brand is published ..."; "A change that has not been approved does not become the corporate brand").
+2. *Proposed.* AI drafts and maintains brand assets; it approves no change to the corporate brand (second scenario; graph mode reason, candidate).
 3. A product brand is not changed here; it stays with its Product Team ("A change to a product brand is not made in Brand & corporate communications").
 4. Business Support's published methods and approved training are used without being a condition, and Business Support sets and holds none of the corporate brand ("The Management Team keeps its brand with Business Support's published methods"; Business Support policy; cross-domain contract).
-5. A change ends published as current, or not made with reasons (entry, Ends when). The second half has no scenario.
+5. A change ends published as current, *Proposed:* or not made with reasons (entry, Ends when). The second half has no scenario.
 6. A brand refresh is approved by the brand role; a new brand element is approved by the Management Team's consensus (Strategy & Governance 10).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). `bss.not-ready.marketing-method-not-approved` is Business Support's; the others are new with this contract. Strategy & Governance 10 settled the approver and how methods carry the rules, so `mgmt.undecided.brand-change-approver` and `bss.undecided.corporate-brand-in-marketing-methods` are no longer used here.
+Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). `bss.not-ready.marketing-method-not-approved` is Business Support's. Strategy & Governance 10 settled the approver and how methods carry the rules, so `mgmt.undecided.brand-change-approver` and `bss.undecided.corporate-brand-in-marketing-methods` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Publication is asked for and the change has not been approved | `mgmt.not-ready.brand-change-not-approved` | The corporate brand stays as it was (guarantee 1) | Takes the change to approval |
-| The change is decided against | `mgmt.declined.brand-change-declined` | The change is not made; the reasons are recorded (guarantee 5) | Revises the change and proposes it again, or drops it |
+| *Proposed.* The change is decided against | `mgmt.declined.brand-change-declined` | The change is not made; the reasons are recorded (guarantee 5) | Revises the change and proposes it again, or drops it |
 | A change to a product brand is brought here | `mgmt.not-permitted.product-brand-change` | Nothing is changed in the corporate brand (guarantee 3) | The Product Team changes its own brand |
-| A change touches the design system and how it relates to the Technical Team's design systems is needed | `mgmt.undecided.corporate-and-technical-design-system-relation` | The corporate design system stays as it was | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A change touches the design system and how it relates to the Technical Team's design systems is needed | `mgmt.undecided.corporate-and-technical-design-system-relation` | The corporate design system stays as it was | Stops and raises the open question (entry, open question 2) |
 | A drafted Business Support method is to be relied on | `bss.not-ready.marketing-method-not-approved` | Nothing rests on the draft method | Uses a published method, or waits |
-| An element of the corporate brand is asked for and none is current | `mgmt.not-found.corporate-brand-element-not-found` | Nothing is returned | Checks whether the element exists or a change is pending |
+| *Proposed.* An element of the corporate brand is asked for and none is current | `mgmt.not-found.corporate-brand-element-not-found` | Nothing is returned | Checks whether the element exists or a change is pending |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/outside-communications-in-the-corporations-name`: precondition 1 and guarantee 3.
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 4.
-- Precondition 2 and guarantees 1 and 2 rest on the graph's mode reason (candidate), not on a catalog rule.
+- Precondition 2 and guarantee 1 rest on decided scenarios; guarantee 2 rests on the mode (proposed).
 - No external constraint is enforced: no trademark law is in the RAG.
 
 ## Related capabilities

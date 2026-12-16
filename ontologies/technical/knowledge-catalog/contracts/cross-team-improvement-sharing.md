@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/cross-team-improvement-sharing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/cross-team-improvement-sharing
@@ -33,7 +34,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The planned walk | That a kaizen and gemba walk has been planned, and its plan | Team & individual coaching, Business Support (`bss:capability/kaizen-and-gemba-walk-organization`; Improvement walk host) | no | always |
-| The agreed process change | A change to how the Technical Team works that the team agreed by consensus, and that the team says is in use; "in use" is part of the offer, not a separate record (Coaching & Advice 10) | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; Open whether material about it may concern a member (open question 4) | to show an improvement |
+| The agreed process change | A change to how the Technical Team works that the team agreed by consensus, and that the team says is in use; "in use" is part of the offer, not a separate record (Coaching & Advice 10) | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; *Proposed:* Open whether material about it may concern a member (open question 4) | to show an improvement |
 | An improvement another team showed | A process improvement another team showed at the walk | The other team's own Project management, through the walk (Team & individual coaching) | no | to bring a lesson back |
 
 ## Outputs
@@ -48,13 +49,13 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 1. A kaizen and gemba walk has been planned in Business Support's Kaizen and gemba walk organization (Technical domain map, Decisions from review, "Who organizes the kaizen and gemba walks"; `bss:journey/kaizen-gemba-walk` stage 2 before stage 3; scenario "The walk is organized and hosted by the Business Support Team").
 2. To show an improvement: the Technical Team has agreed the process change by consensus and Team process improvement has made it available (`tech:catalog/contract/team-process-improvement` guarantee 4; scenario "Only a process change the team has agreed is shown at a walk").
 3. What is shown concerns the Technical Team's own working processes ("Each team improves its own processes", Technical domain map; scenario "No other team's processes are changed here").
-4. What may not be shown (material about individual members, or sensitive practice) is defined. Open: nothing defines it (open question 4).
+4. *Proposed.* What may not be shown (material about individual members, or sensitive practice) is defined. Open: nothing defines it (open question 4).
 
 ## Guarantees
 
 1. Only a process change the Technical Team has agreed is shown as its improvement; a proposed change it has not agreed is not ("Only a process change the team has agreed is shown at a walk").
 2. An improvement another team showed is brought back as a lesson from another team's walk for the team's own Team process improvement; it changes nothing in how the Technical Team works until the team agrees a change by consensus ("An improvement another team showed is brought back, not adopted"; `bss:journey/kaizen-gemba-walk` stage 4 gap; `pt:catalog/invariant/consensus-not-voting`).
-3. Material an AI agent prepared is shown or kept as the team's lesson only once the Work coordinator has taken it up; no AI agent shows or brings back an improvement with no person present ("Material an AI agent prepared is not shown or brought back on its own"; graph mode and mode reason).
+3. *Proposed.* Material an AI agent prepared is shown or kept as the team's lesson only once the Work coordinator has taken it up; no AI agent shows or brings back an improvement with no person present ("Material an AI agent prepared is not shown or brought back on its own"; graph mode and mode reason).
 4. This capability neither schedules nor hosts a walk, and judges no walk; with no planned walk, nothing is shown through it ("The walk is organized and hosted by the Business Support Team"; Technical domain map, Decisions from review).
 5. It never changes another team's processes and never adopts anything on another team's behalf ("No other team's processes are changed here"; Technical domain map, "Each team improves its own processes. ... There is no central quality function.").
 6. At a walk the Technical Team shows what it chooses to offer; it is never required to show an improvement ("The team shows only what it chooses to offer"; Team Management 13).
@@ -69,7 +70,7 @@ Codes with the prefix `tech` are in the Technical Team's [`errors.md`](errors.md
 | --- | --- | --- | --- |
 | An improvement is to be shown, or a lesson brought back, and no kaizen and gemba walk has been planned | `tech.not-ready.no-walk-planned` | Nothing is shown or brought back (guarantee 4) | Offer the improvement to the Improvement walk host (Business Support, Kaizen and gemba walk organization) and wait for a walk |
 | An improvement is to be shown and no agreed process change of the team is recorded for it | `tech.not-found.process-change-not-found` | Nothing is shown (guarantee 1) | Check which change is meant, or take it to the team's agreement first (Team process improvement) |
-| Material to be shown, or a lesson to be kept, concerns individual members or a practice that may be sensitive, and no rule says whether it may be shared | `tech.undecided.improvement-sharing-limits-not-defined` | Nothing of that material is shown or kept on an assumption | Stop and raise the open question (open question 4) |
+| *Proposed.* Material to be shown, or a lesson to be kept, concerns individual members or a practice that may be sensitive, and no rule says whether it may be shared | `tech.undecided.improvement-sharing-limits-not-defined` | Nothing of that material is shown or kept on an assumption | Stop and raise the open question (open question 4) |
 | The capability is asked to organize, host or judge a walk, to adopt an improvement for the team, to change another team's processes, or to show a change the team has not agreed | `tech.declined.outside-cross-team-improvement-sharing` | Nothing of these happens (guarantees 1, 2, 4 and 5) | Kaizen and gemba walk organization (Business Support) for the walk; the team's consensus for adoption; the team that owns the process; Team process improvement for a change not yet agreed |
 
 ## Rules enforced
@@ -93,7 +94,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `pt:capability/cross-team-improvement-sharing` | Same stage 3; each team's own side of the walk (graph relations; "Each team improves its own processes") |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `mgmt:capability/cross-team-improvement-sharing` | As above |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `bss:capability/cross-team-improvement-sharing` | As above |
-| `tech:capability/cross-team-improvement-sharing` | triggers | `tech:capability/team-process-improvement` | Guarantee 7: a lesson brought back goes first to Team process improvement (Team Management 13). Proposed for pass 2, in place of the `precedes` edge to `tech:capability/consensus-decision-making`: the consensus follows from Team process improvement, not from the walk |
+| `tech:capability/cross-team-improvement-sharing` | triggers | `tech:capability/team-process-improvement` | Guarantee 7: a lesson brought back goes first to Team process improvement (Team Management 13); the consensus follows from Team process improvement, not from the walk |
 
 ## Links
 

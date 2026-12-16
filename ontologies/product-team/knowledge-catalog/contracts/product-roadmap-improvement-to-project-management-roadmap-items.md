@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -20,6 +21,9 @@ sources:
   - pt:catalog/contract/roadmap-item-handoff
   - pt:catalog/contract/work-planning
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-55, pt3-060)
 ---
 
 # Product roadmap & improvement to Project management, roadmap items: cross-domain contract
@@ -34,21 +38,21 @@ The graph gives the same link as Roadmap item handoff's relation to Project mana
 
 ## Owner
 
-Product roadmap & improvement (Product Team, Product Evolution) owns the meaning of "roadmap item", and so governs this contract. Project management is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+The meaning of "roadmap item" sits in Product roadmap & improvement (Product Team, Product Evolution), the providing side of this contract. Project management is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Roadmap items | Agreed improvements, defined and confirmed, to be planned into work | no (*Proposed*: an item names an improvement, not a customer or a member) | Once the Roadmap steward has confirmed them (`pt:catalog/contract/roadmap-item-handoff`, guarantee 1) |
+| Roadmap items | Agreed improvements, defined and confirmed, each with its measurable intended result and, for an imposed change, any binding date, to be planned into work | *Proposed:* no (*Proposed*: an item names an improvement, not a customer or a member) | Once the Roadmap steward has confirmed them (`pt:catalog/contract/roadmap-item-handoff`, guarantee 1) |
 
-What an item holds is Open (question 1).
+What an item holds beyond its intended result and any binding date is Open (question 1).
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | The map shows nothing flowing back on this link. Progress and trade-offs go from Project management to Consensus decisions & escalation, not here | no | Open (question 3) |
+| *Proposed.* Nothing recorded | The map shows nothing flowing back on this link. Progress and trade-offs go from Project management to Consensus decisions & escalation, not here | no | Open (question 3) |
 
 ## Permitted interactions
 
@@ -71,17 +75,17 @@ An **agreed message** between two domains of one team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Roadmap items are looked for and none have been handed on | `pt.not-found.roadmap-item-not-found` | Waits, or asks the Roadmap steward; Work planning has nothing to plan from (`pt.not-ready.nothing-to-plan-from`) |
-| A drafted item is offered before it is confirmed | `pt.not-ready.roadmap-item-not-confirmed` | Does not plan from it |
+| *Proposed.* Roadmap items are looked for and none have been handed on | `pt.not-found.roadmap-item-not-found` | Waits, or asks the Roadmap steward; Work planning has nothing to plan from (`pt.not-ready.nothing-to-plan-from`) |
+| *Proposed.* A drafted item is offered before it is confirmed | `pt.not-ready.roadmap-item-not-confirmed` | Does not plan from it |
 | Planning is used to change the roadmap | `pt.declined.planning-changes-no-roadmap-or-commitment` (Work planning's code) | Takes the change or trade-off to the team's consensus decision |
-| The team agrees a new order after items were handed on | `pt.undecided.handed-off-item-after-new-order` | Stops and raises the open question; drops no planned work on an assumption |
+| *Proposed.* The team agrees a new order after items were handed on | `pt.undecided.handed-off-item-after-new-order` | Stops and raises the open question; drops no planned work on an assumption |
 
 ## Links
 
 - Capability contracts on each side: [`roadmap-item-handoff.md`](roadmap-item-handoff.md); [`work-planning.md`](work-planning.md).
 - Specifications: [`../specifications/roadmap-item-handoff.feature`](../specifications/roadmap-item-handoff.feature); [`../specifications/work-planning.feature`](../specifications/work-planning.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: none
+- Decisions: decisions from the steward survey, Product Evolution 3 and 18; third open register P-55 (pt3-060)
 
 ## Open questions
 

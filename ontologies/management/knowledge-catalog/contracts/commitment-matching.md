@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/commitment-matching
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/commitment-matching
@@ -29,10 +30,10 @@ Promises the Management Team that planned work is matched to a member only when 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The planned work | The drafted, revised or current plan of the team's work, including the departing or absent member's open commitments to replan | Project management (`mgmt:capability/team-work-planning`, outputs "The draft or revised plan" and "The team's current work plan"); Management Team work coordinator | yes; held in Project management | always. Open: whether the draft or only the approved plan is matched (entry, open question 4) |
+| The planned work | The drafted, revised or current plan of the team's work, including the departing or absent member's open commitments to replan | Project management (`mgmt:capability/team-work-planning`, outputs "The draft or revised plan" and "The team's current work plan"); Management Team work coordinator | yes; held in Project management | always. *Proposed:* Open: whether the draft or only the approved plan is matched (entry, open question 4) |
 | The allocation of responsibilities | Which member holds which responsibility, after any reallocation | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`, output "The allocation of responsibilities"), same domain; Management Team responsibilities steward | yes; held in Responsibilities & TMLUs | always |
 | Members' commitment facts | Each member's capacity and availability, never TMLU content (third open register mgmt3-061, option B, 10 December 2026) | Responsibilities & TMLUs ([Member TMLU record keeping](member-tmlu-record-keeping.md), `check-member-tmlu-record`), same domain | yes | always |
-| That a member is not available | That a member has left, is absent or is on leave, and when; never the reason | Responsibilities & TMLUs (departure handover; deputy cover), same domain. Open for leave: no context-map row carries the notice from Payroll & benefits (entry, open question 7) | yes | when a member is not available |
+| That a member is not available | That a member has left, is absent or is on leave, and when; never the reason | Responsibilities & TMLUs (departure handover; deputy cover), same domain; for a long absence, Payroll & benefits (Human Resources 16; mgmt-079). *Proposed:* Open for other leave: no context-map row carries the notice from Payroll & benefits (entry, open question 7) | yes | when a member is not available |
 | The member's confirmation | That the member confirms taking on the matched work. It is the only approval of the match (steward survey decision, Team Management 3) | The member; the graph has no role for a member as such, so the work coordinator records it | yes | always, before a match stands (graph mode reason, candidate) |
 
 ## Outputs
@@ -67,18 +68,18 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | A match is to be proposed and no planned work is drafted, revised or current | `mgmt.not-ready.planned-work-to-match-missing` (new) | Nothing is proposed | Has the work planned (Team work planning), then starts again |
 | No allocation of responsibilities exists to match against | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; worded for the coverage review, would need widening) | Nothing is proposed | Has the responsibilities allocated (Responsibility allocation), then starts again |
 | A match is to stand and the member has not confirmed it | `mgmt.not-ready.commitment-match-not-confirmed-by-member` (new) | The work is not matched to that member (guarantee 2) | Asks the member, or proposes another member |
-| A match is asked for and none has been made for that work | `mgmt.not-found.commitment-match-not-found` (new) | Nothing is returned | Has the work matched |
+| *Proposed.* A match is asked for and none has been made for that work | `mgmt.not-found.commitment-match-not-found` (new) | Nothing is returned | Has the work matched |
 | Matching is asked to allocate or reallocate a responsibility | `mgmt.declined.commitment-matching-allocates-no-responsibility` (new) | No responsibility is allocated (guarantee 4) | Takes the need to Responsibility allocation |
 | After a departure, work is to be matched before the new allocation is recorded | `mgmt.not-ready.allocation-of-responsibilities-missing` (existing; would need widening) | Nothing is matched (guarantee 3) | Waits for Responsibility allocation to record the new allocation |
-| Whether matching comes before or after the plan is approved has to be known | `mgmt.undecided.matching-and-plan-approval-order` (new) | Nothing is matched on the caller's assumption about the order | Stops and raises the open question (entry, open question 4) |
-| A match would leave a member overcommitted and a measure is needed | `mgmt.undecided.overcommitment-measure` (existing) | No member is reported as overcommitted | Stops and raises the open question (entry, open question 5) |
-| A member declines a proposed match and the disagreement is to be settled | `mgmt.undecided.declined-commitment-match` (new) | The match does not stand | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* Whether matching comes before or after the plan is approved has to be known | `mgmt.undecided.matching-and-plan-approval-order` (new) | Nothing is matched on the caller's assumption about the order | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* A match would leave a member overcommitted and a measure is needed | `mgmt.undecided.overcommitment-measure` (existing) | No member is reported as overcommitted | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A member declines a proposed match and the disagreement is to be settled | `mgmt.undecided.declined-commitment-match` (new) | The match does not stand | Stops and raises the open question (entry, open question 6) |
 
 The row for `mgmt.undecided.management-tmlu-not-ratified` was removed with no replacement (second confirmation cycle, Q-001, 10 December 2026): Management Team members have TMLUs (Coaching & Advice 13).
 
 ## Rules enforced
 
-- No policy or invariant in a catalog governs this capability. Precondition 3 and guarantees 1 and 2 rest on the graph's mode and mode reason, candidates, and on the steward survey decision (Team Management 3). Guarantee 3 rests on the journey, the departure handover contract and the steward survey decision (Team Management 5). Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs.
+- No policy or invariant in a catalog governs this capability. Precondition 3 and guarantees 1 and 2 rest on the decided scenarios "Planned work is matched to a member who confirms it" and "A match the member has not confirmed does not stand", and on the steward survey decision (Team Management 3). Guarantee 3 rests on the journey, the departure handover contract and the steward survey decision (Team Management 5). Guarantee 4 rests on the domain map's split between Project management and Responsibilities & TMLUs.
 
 ## Related capabilities
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/service-usage-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/service-request-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/service-usage-recording
@@ -19,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
   - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (bss4-058; bss3-047)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-110)
 ---
 
 # Service usage recording: capability contract
@@ -32,8 +34,8 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 | The recorded service request | That a team asked, for which service, as the team worded it (output of Service request intake). In this journey: that a team asked for hiring or interviewing training | Service catalog & service levels (Service request intake; context-map row "service usage": "Requests are recorded as usage") | no: the usage record takes the team and the service only (Team Management other 17) | for every service except screening |
 | Screening delivered | That a screening was delivered to the requesting team; no candidate data | Candidate screening support (`bss:capability/preliminary-candidate-screening`; People Enablement 1) | no | for a screening, after delivery |
 | Count of deal requests | How many deal requests a team made to Contract support in the period: a count only, one per team per period, never with deal terms, customer names, values or the request's wording. The request itself goes straight to Contract support and not through Service request intake (bss3-047) | Contract support (bss4-058, fourth open register, 11 December 2026). Which Contract support capability sends it is not named | no | for deal requests, once per team per period |
-| The fixed rules for recording | What a usage record holds and how a request becomes one (graph, reason for the mode: "under fixed rules") | Open: not recorded. The Service demand analyst (`bss:role/service-demand-analyst`) contributes the "Shape of the usage record needed for reporting and planning" | no | always; Open (open question 2) |
-| What the team used beyond its request | That the service asked for was delivered | Open: no source says what it is or where it comes from (open question 1) | Open | Open |
+| *Proposed.* The fixed rules for recording | What a usage record holds and how a request becomes one (graph, reason for the mode: "under fixed rules") | Open: not recorded. The Service demand analyst (`bss:role/service-demand-analyst`) contributes the "Shape of the usage record needed for reporting and planning" | no | always; Open (open question 2) |
+| *Proposed.* What the team used beyond its request | That the service asked for was delivered | Open: no source says what it is or where it comes from (open question 1) | Open | Open |
 
 ## Outputs
 
@@ -43,13 +45,13 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 ## Preconditions
 
-1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario); or, for a screening, Candidate screening support has reported that it was delivered (People Enablement 1; specification, screening scenario); or, for deal requests, Contract support has reported the period's count for the team (bss4-058).
+1. The team's service request has been recorded at intake (`bss:capability/service-request-intake`, contract guarantees 1 and 5; context map, "Requests are recorded as usage"; specification, first scenario); or, for a screening, a report that it was delivered has come from Candidate screening support (People Enablement 1; specification, screening scenario); or, for deal requests, the period's count for the team has been reported from Contract support (bss4-058).
 2. Service usage has been recorded before it is read (specification, fifth scenario).
 
 ## Guarantees
 
 1. A recorded service request is recorded as service usage: the record of service usage shows that the team asked for that service ("A team's recorded training request is recorded as service usage").
-2. Recorded service usage rests on the recorded service request only; nothing is recorded where no service request was recorded ("A team's recorded training request is recorded as service usage"; "No service usage is recorded where no service request was recorded"; graph, reason for the mode).
+2. *Proposed.* Recorded service usage rests on the recorded service request only; nothing is recorded where no service request was recorded ("A team's recorded training request is recorded as service usage"; "No service usage is recorded where no service request was recorded"; graph, reason for the mode).
 3. Recording asks the team to approve nothing, and neither approves nor refuses the team's request; it is never a condition of being served ("Recording service usage asks nothing of the team"; context map, design principle 2).
 4. Recorded service usage is never provided as a basis for charging a team, and no team is charged for its use of Business Support services ("Recorded service usage is never a basis for charging a team").
 5. Recorded service usage is there for the Service demand analyst to draw on, to report usage back to the team, to plan Business Support's capacity and to ask the team how its request was handled ("Recorded service usage is there for reporting, planning and satisfaction measurement"; precondition 1 of the contracts for Team usage reporting, Demand and capacity planning and Service satisfaction measurement).
@@ -62,14 +64,14 @@ Promises Business Support's reporting, planning and satisfaction measurement tha
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Service usage is to be recorded and no service request is recorded for that team and service | `bss.not-found.no-service-request-recorded` | No service usage is recorded (guarantee 2) | The team asks for the service if it wants it; usage is recorded once the request is |
+| *Proposed.* Service usage is to be recorded and no service request is recorded for that team and service | `bss.not-found.no-service-request-recorded` | No service usage is recorded (guarantee 2) | The team asks for the service if it wants it; usage is recorded once the request is |
 | Service usage is asked for and none has been recorded | `bss.not-ready.service-usage-not-recorded` | Nothing is returned in its place | Have the requests recorded as usage, then ask again |
 | The record of service usage is asked for as a basis for charging a team | `bss.declined.usage-not-a-basis-for-charging` | The record is not provided for that purpose; no team is charged (guarantee 4) | Nothing; teams are not charged for Business Support's services |
-| Something is to be recorded of what a team used beyond its request (that the service was delivered, or how much of it) | `bss.undecided.use-beyond-request-not-defined` | The recorded request stands as service usage (guarantee 1); nothing more is recorded | Stops and raises the open question (open question 1) |
-| A request for a confidential service (coaching, conflict coaching) is to be recorded as service usage | `bss.undecided.confidential-service-use-in-usage-record` | Open: what may be recorded without revealing who was coached is not decided. Does not arise in this journey | Stops and raises the open question (gap in `bss:journey/individual-coaching-engagement`) |
-| A request for a service the catalog does not list is to be recorded as service usage | `bss.undecided.unlisted-request-as-usage` | Open: whether unmet requests are recorded as usage or kept separately is not decided | Stops and raises the open question (gap in `bss:journey/unlisted-request-handling`) |
-| The team withdraws or changes its request after it was recorded as service usage | `bss.undecided.service-request-withdrawn-or-changed` | Open | Stops and raises the open question (entry, open question 5) |
-| Recorded service usage is asked for by a role outside Service usage & demand reporting and Service catalog & service levels | `bss.undecided.service-usage-readers` | Nothing is provided; the record stays available inside the Service Management domain (guarantee 5) | Stops and raises the open question (open question 4). A team reads its own usage in its usage report (Team usage reporting) |
+| *Proposed.* Something is to be recorded of what a team used beyond its request (that the service was delivered, or how much of it) | `bss.undecided.use-beyond-request-not-defined` | The recorded request stands as service usage (guarantee 1); nothing more is recorded | Stops and raises the open question (open question 1) |
+| *Proposed.* A request for a confidential service (coaching, conflict coaching) is to be recorded as service usage | `bss.undecided.confidential-service-use-in-usage-record` | Open: what may be recorded without revealing who was coached is not decided. Does not arise in this journey | Stops and raises the open question (gap in `bss:journey/individual-coaching-engagement`) |
+| *Proposed.* A request for a service the catalog does not list is to be recorded as service usage | `bss.undecided.unlisted-request-as-usage` | Open: whether unmet requests are recorded as usage or kept separately is not decided | Stops and raises the open question (gap in `bss:journey/unlisted-request-handling`) |
+| *Proposed.* The team withdraws or changes its request after it was recorded as service usage | `bss.undecided.service-request-withdrawn-or-changed` | Open | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Recorded service usage is asked for by a role outside Service usage & demand reporting and Service catalog & service levels | `bss.undecided.service-usage-readers` | Nothing is provided; the record stays available inside the Service Management domain (guarantee 5) | Stops and raises the open question (open question 4). A team reads its own usage in its usage report (Team usage reporting) |
 
 ## Rules enforced
 
@@ -85,7 +87,7 @@ Edges inside `bss:journey/hiring-practice-training` only.
 | Service usage recording | requires | Service request intake (`bss:capability/service-request-intake`) | Precondition 1 holds only because intake recorded the request (intake contract, guarantees 1 and 5; context map, "Requests are recorded as usage"). Both are in stage 1 |
 | Service satisfaction measurement (`bss:capability/service-satisfaction-measurement`) | requires | Service usage recording | That contract's precondition 1 names this capability: the team's request "has been recorded as service usage". Stage 6 after stage 1 |
 
-Outside this journey: Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) `triggers` Service usage recording, for a screening recorded after delivery (People Enablement 1; not yet in the graph, listed in the People Enablement pass 1 notes). Contract support's deal-request count reaches Service usage recording (bss4-058); no source names the sending capability, so no edge is reported.
+Outside this journey: Preliminary candidate screening (`bss:capability/preliminary-candidate-screening`) `triggers` Service usage recording, for a screening recorded after delivery (People Enablement 1; in the graph). Contract support's deal-request count reaches Service usage recording (bss4-058); no source names the sending capability, so no edge is reported.
 
 No edge to Hiring and interviewing training and materials (`bss:capability/hiring-and-interviewing-training`) is reported: its contract takes the team's asking as its precondition and does not name recorded usage, and no source says the training waits for the record. Whether usage is also recorded after the training is delivered is open question 1.
 

@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/product-engineering-to-reusable-frameworks-components-shipped-components-and-adoptions
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -61,13 +62,13 @@ An **agreed message** between two teams. It is not an approval gate: it approves
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Shipped component inventory | Product Team | The record `shipped-component-inventory` keeps, called the shipped-component record on the row |
-| Register of recommendations and adoptions | Technical Team | The one register (R-28) |
+| Recommendation and adoption register | Technical Team | The one register (R-28) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| The record is read before any build has generated it | `pt.not-ready.shipped-component-inventory-not-generated` | Waits for the next build |
+| *Proposed.* The record is read before any build has generated it | `pt.not-ready.shipped-component-inventory-not-generated` | Waits for the next build |
 | A component is looked for and the product does not ship it | `pt.not-found.shipped-component-not-found` | Records no adoption |
 
 ## Links

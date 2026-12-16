@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/decision-conflict-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/decision-conflict-handling
@@ -22,7 +23,7 @@ sources:
 
 # Decision conflict handling: capability contract
 
-Promises the Management Team's members that a member's personal stake in one of the team's own decisions is handled under the conflict-of-interest rule Governance sets and under no other, in one shape (anyone may raise a stake; the member declares it and stands aside; the handling is judged and recorded only if the stake is disputed, and then outside the team), and promises whoever relies on the decision that the handling never decides the matter in the team's place. What the rule requires is not in a catalog, so the contract promises nothing about what standing aside covers. The grouping of inputs and outputs is *Proposed*.
+Promises the Management Team's members that a member's personal stake in one of the team's own decisions is handled under the conflict-of-interest rule Governance sets and under no other, in one shape (anyone may raise a stake; the member declares it and stands aside; the handling is judged and recorded only if the stake is disputed, and then outside the team), and promises whoever relies on the decision that the handling never decides the matter in the team's place. What the rule requires is not in a catalog, so the contract promises nothing about what counts as a personal stake; what standing aside covers is set by The Board (P-40; guarantee 10). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -31,8 +32,8 @@ Promises the Management Team's members that a member's personal stake in one of 
 | The matter to decide | A question before the Management Team for its own collective decision; at stage 6 of hiring, the selection of a new member | Consensus decisions & escalation (Consensus decision-making); at stage 6, Membership & hiring (Member selection) | depends on the matter; yes at stage 6 (the candidates), held in Membership & hiring | always |
 | A member's personal stake in the matter | That a member has, or may have, a personal stake, and what it is: raised by anyone and declared by the member (steward survey decision, Team Management 10) | Any member of the Management Team; the member concerned | yes, and confidential; held in Consensus decisions & escalation | always |
 | That the stake is disputed | That someone disputes the declared or raised stake | Any member of the Management Team | yes | only when disputed |
-| The conflict-of-interest rule | The rule the team applies; content not in a catalog | Governance (Strategy & Governance); no context-map row carries it to this subdomain | no | always. Open: what it says |
-| Facilitation of the decision | Help in reaching the decision | Consensus facilitation & escalation support, Business Support Team; no context-map row carries it | Open | when the team asks for it |
+| The conflict-of-interest rule | The rule the team applies; content not in a catalog | Governance (Strategy & Governance); no context-map row carries it to this subdomain | no | always. *Proposed:* Open: what it says |
+| Facilitation of the decision | Help in reaching the decision | Consensus facilitation & escalation support, Business Support Team; *Proposed:* no context-map row carries it | *Proposed:* Open | when the team asks for it |
 
 ## Outputs
 
@@ -40,7 +41,7 @@ Promises the Management Team's members that a member's personal stake in one of 
 | --- | --- | --- | --- |
 | That the member has declared the stake and stood aside | The declaration, noted in one line with the reason; nothing is judged (guarantee 10) | Consensus decisions & escalation (Consensus decision-making); at stage 6 also Membership & hiring (Member selection) | yes; held in Consensus decisions & escalation |
 | That no personal stake was raised | That the decision proceeds unchanged | Consensus decisions & escalation (Consensus decision-making) | no |
-| A disputed stake, referred | The stake, the matter and that it is disputed | Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance, complaint intake in Employment & separation; for a C-level subject, the board, as recorded (steward survey decision, Team Management 9, as amended in review). No context-map row carries it | yes |
+| A disputed stake, referred | The stake, the matter and that it is disputed | Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance, complaint intake in Employment & separation; for a C-level subject, the board, as recorded (steward survey decision, Team Management 9, as amended in review). *Proposed:* which route applies to a C-level executive who works in Governance is open (open question 4). No context-map row carries it | yes |
 
 ## Preconditions
 
@@ -53,10 +54,10 @@ Promises the Management Team's members that a member's personal stake in one of 
 2. The same holds where the stake is in a candidate for the team's vacancy: the member stands aside under that rule and the selection remains the team's own consensus decision ("A personal stake in a candidate is handled as part of selecting a new member").
 3. The handling never decides the matter: the matter is still decided by the team's consensus, and no candidate is selected by the handling of a stake ("Handling a stake never decides the matter"; Management domain map, Consensus decisions & escalation; decisions of 5 December 2026).
 4. Where no personal stake is raised, no member's part in the decision is changed ("A decision with no personal stake proceeds unchanged").
-5. A person raises or declares a stake; no AI agent judges it or handles a member's part in a decision ("A person declares and raises a stake"). Rests on the capability's candidate mode, which is not agreed.
+5. *Proposed.* A person raises or declares a stake; no AI agent judges it or handles a member's part in a decision ("A person declares and raises a stake"). Rests on the capability's candidate mode, which is not agreed.
 6. It sets and changes no rule: the conflict-of-interest rule stays Governance's (entry, Exceptions; no scenario).
 7. An undisputed stake is not judged, and no handling is recorded beyond the declaration ("An undisputed stake is not judged"; Team Management 10).
-8. A disputed stake is not settled by the team: it goes to Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance to complaint intake in Employment & separation; for a C-level subject to the board ("A disputed stake goes to Governance's intake"; "A disputed stake of someone working in Governance goes to Employment & separation"; "A disputed stake of a C-level executive goes to the board"; Team Management 9, as amended in review).
+8. A disputed stake is not settled by the team: it goes to Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance to complaint intake in Employment & separation; for a C-level subject to the board ("A disputed stake goes to Governance's intake"; "A disputed stake of someone working in Governance goes to Employment & separation"; "A disputed stake of a C-level executive goes to the board"; Team Management 9, as amended in review). *Proposed:* Which route applies to a C-level executive who works in Governance is open (open question 4).
 9. When the holder of the consensus facilitator role has the stake, another member holds that role for the case ("Another member holds the facilitator role when the facilitator has the stake"; Team Management 9).
 10. A member who stands aside may give facts when asked, then leaves the discussion and takes no part in the consensus; the team's record notes, in one line, that the member stood aside and why ("A member who stands aside gives facts, then leaves"; third open register P-40, mgmt3-080, The Board, 10 December 2026; an input to Governance's conflict-of-interest rule).
 11. On a member's own TMLU the member's stake is handled as [Member TMLU agreement](member-tmlu-agreement.md) guarantee 7 says (third open register P-27, mgmt3-071): the member may give facts and views, does not count in the team's consent on its side, and still agrees or declines as a party.
@@ -68,8 +69,8 @@ It promises nothing about what counts as a personal stake: the rule is not in a 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A stake is raised and no matter is before the team for its collective decision | `mgmt.not-ready.no-matter-before-team` | Nothing is handled | Bring the matter to the team's consensus decision first |
-| A stake is raised and the rule's content is not available, so whether it counts as a personal stake cannot be told | `mgmt.undecided.personal-stake-in-decision` (to be narrowed: what standing aside covers is set by P-40, and a member's own TMLU by P-27) | Open: no source says what counts as a personal stake | Stops and raises the open question with Governance, which sets the rule |
-| A stake comes to light after the team has decided | `mgmt.undecided.personal-stake-found-after-decision` | Open: whether the decision stands is not recorded | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* A stake is raised and the rule's content is not available, so whether it counts as a personal stake cannot be told | `mgmt.undecided.personal-stake-in-decision` (to be narrowed: what standing aside covers is set by P-40, and a member's own TMLU by P-27) | Open: no source says what counts as a personal stake | Stops and raises the open question with Governance, which sets the rule |
+| *Proposed.* A stake comes to light after the team has decided | `mgmt.undecided.personal-stake-found-after-decision` | Open: whether the decision stands is not recorded | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -83,7 +84,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-hiring` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Decision conflict handling | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | In `mgmt:journey/mgmt-consensus-decision` the declaration and handling of conflicts (stage 2) comes before the facilitated discussion and consensus (stage 3). In the hiring journey both are in stage 6 and no order is recorded there. Mere order: no precondition of the consensus decision rests on it, since how a stake changes the decision is open |
+| Decision conflict handling | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | In `mgmt:journey/mgmt-consensus-decision` the declaration and handling of conflicts (stage 2) comes before the facilitated discussion and consensus (stage 3). In the hiring journey both are in stage 6 and no order is recorded there. Mere order: no precondition of the consensus decision rests on it, since the member stands aside and the team still decides by consensus (guarantees 1, 3 and 10) |
 | Decision conflict handling | parallel_with | Member selection (`mgmt:capability/member-selection`) | Same stage 6 of `mgmt:journey/mgmt-member-hiring`; a stake in a candidate can only be recognized once the candidates are known to the team, and no order is recorded |
 
 ## Links

@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -11,12 +12,12 @@ context_map_link:
   carries: "specification & contract templates"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/specification-contract-methods, pt:subdomain/catalog-stewardship-change-control]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/knowledge-graph/graph.yaml, tech:catalog/capability/gherkin-acceptance-criteria-method, tech:catalog/capability/adr-and-ddr-practice, tech:catalog/capability/capability-and-cross-domain-contract-method, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, pt:catalog/contract/contract-definition, guidelines/product-ontology/05-contracts-and-tools.md]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/knowledge-graph/graph.yaml, tech:catalog/capability/gherkin-acceptance-criteria-method, tech:catalog/capability/adr-and-ddr-practice, tech:catalog/capability/capability-and-cross-domain-contract-method, tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies, pt:catalog/contract/contract-definition, guidelines/product-ontology/05-contracts-and-tools.md, tech:catalog/capability/story-to-capability-decomposition-method, tech:catalog/contract/story-to-capability-decomposition-method, "ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-045)"]
 ---
 
 # Specification & contract methods to Catalog stewardship & change control, specification and contract templates: cross-domain contract
 
-Promises every Product Team the Technical Team's specification and contract templates (Gherkin acceptance criteria, capability and cross-domain contracts, ADR and DDR practice, and the method for turning user stories into capabilities), made available once and taken up by the team for its own catalog; and promises that nothing on this link writes, approves or rejects a team's specifications, contracts or decision records, or requires a team to use a template.
+Promises every Product Team the Technical Team's specification and contract templates (Gherkin acceptance criteria, capability and cross-domain contracts, and the method for turning user stories into capabilities), made available once and taken up by the team for its own catalog; and promises that nothing on this link writes, approves or rejects a team's specifications, contracts or decision records, or requires a team to use a template.
 
 ## Context-map link realized
 
@@ -29,16 +30,15 @@ The two maps word what crosses identically and agree on its direction. The Techn
 
 Specification & contract methods (Technical Team, Knowledge Engineering) owns the meaning of the templates and practices. Catalog stewardship & change control (Product Team, Product Ontology) is its customer: the team keeps its own catalog, specifications, contracts and decision records. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capabilities written in this run: `tech:capability/gherkin-acceptance-criteria-method`, `tech:capability/adr-and-ddr-practice`, `tech:capability/capability-and-cross-domain-contract-method`. The same subdomain's `tech:capability/story-to-capability-decomposition-method` is written by another run.
+Source capabilities written in this run: `tech:capability/gherkin-acceptance-criteria-method`, `tech:capability/adr-and-ddr-practice`, `tech:capability/capability-and-cross-domain-contract-method`. The same subdomain's `tech:capability/story-to-capability-decomposition-method` also crosses on this row.
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The Gherkin acceptance criteria practice and templates | How to write a capability's acceptance criteria as Gherkin scenarios that state business outcomes | no | Once the Specification practice coach has approved them (capability contract, precondition 1) |
-| The decision record practice | How architecture decisions (ADRs) and domain decisions (DDRs) are recorded alongside specifications | no | Once the Specification practice coach has approved it |
 | The contract method and templates | How capability contracts and cross-domain contracts are written, with the error scheme | no | Once the Specification practice coach has approved them |
-| The story-to-capability method | How user stories are organized into capabilities | no | Open: its capability contract is written by another run |
+| The story-to-capability method | How user stories are organized into capabilities | no | Once the Specification practice coach has approved it (`tech:catalog/contract/story-to-capability-decomposition-method`, precondition 3) |
 
 ## Required
 
@@ -57,24 +57,24 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Specification & contract templates | none | The row's own wording. Proposed in this run's notes for the Technical glossary |
+| Specification & contract templates | Technical | Existing entry |
 | Capability contract | Product Team | |
 | Cross-domain contract | Product Team | |
 | Architecture decision record | Technical Team | |
-| Domain decision record | none | Proposed in this run's notes for the Technical glossary |
+| Domain decision record | Technical | Existing entry |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A team relies on a drafted template or practice that the coach has not approved | `tech.not-ready.specification-method-not-approved` | Uses the approved version; waits for the revision |
-| A team asks for a template or practice and none has been approved | `tech.not-found.specification-method-not-found` | Works from the product-ontology guidelines |
+| *Proposed.* A team asks for a template or practice and none has been approved | `tech.not-found.specification-method-not-found` | Works from the product-ontology guidelines |
 | The Technical Team is asked through this link to write, approve or reject a team's specification, contract or decision record, or to require a template | `tech.declined.outside-specification-contract-methods` | Writes and approves its own; Standards for anything binding |
-| A team is to be told that a template or practice changed | `tech.undecided.specification-method-change-notice-not-defined` | Reads the templates again; raises the open question |
+| *Proposed.* A team is to be told that a template or practice changed | `tech.undecided.specification-method-change-notice-not-defined` | Reads the templates again; raises the open question |
 
 ## Links
 
-- Capability contracts on the owner's side: [`gherkin-acceptance-criteria-method.md`](gherkin-acceptance-criteria-method.md), [`adr-and-ddr-practice.md`](adr-and-ddr-practice.md), [`capability-and-cross-domain-contract-method.md`](capability-and-cross-domain-contract-method.md). Product Team: [`contract-definition.md`](../../../product-team/knowledge-catalog/contracts/contract-definition.md) (draft).
+- Capability contracts on the owner's side: [`gherkin-acceptance-criteria-method.md`](gherkin-acceptance-criteria-method.md), [`adr-and-ddr-practice.md`](adr-and-ddr-practice.md), [`capability-and-cross-domain-contract-method.md`](capability-and-cross-domain-contract-method.md), [`story-to-capability-decomposition-method.md`](story-to-capability-decomposition-method.md). Product Team: [`contract-definition.md`](../../../product-team/knowledge-catalog/contracts/contract-definition.md) (draft).
 - Specifications: [`../specifications/gherkin-acceptance-criteria-method.feature`](../specifications/gherkin-acceptance-criteria-method.feature), [`../specifications/adr-and-ddr-practice.feature`](../specifications/adr-and-ddr-practice.feature), [`../specifications/capability-and-cross-domain-contract-method.feature`](../specifications/capability-and-cross-domain-contract-method.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: Technical domain map, Knowledge Engineering (Specification & contract methods).
@@ -83,4 +83,4 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 
 1. **Receiving subdomain.** The context maps land the templates in Catalog stewardship & change control; the graph relates the contract and story methods to Contracts & MCP tool catalog. Needs agreement from `pt-product-ontology`.
 2. How a team is told that a template or practice changed: no capability covers it (`tech:journey/specification-method-release`, stage 5 offers, but no notice is defined).
-3. The story-to-capability method carried by the same row is written by another run; its exposed row stays open here.
+3. Settled: the story-to-capability method's contract is written.

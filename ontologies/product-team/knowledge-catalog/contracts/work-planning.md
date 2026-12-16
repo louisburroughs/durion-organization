@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/work-planning
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/work-planning
@@ -36,12 +37,12 @@ Promises a Product Team's members that work becomes the team's planned work only
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The roadmap items to plan | Which agreed roadmap items are handed on for planning | Product roadmap & improvement (context map, "roadmap items"; Roadmap steward, graph: "Handoff of agreed roadmap items into planned work"; the candidate capability Roadmap item handoff, no contract yet) | no | when the roadmap starts the planning |
-| The retirement plan | The steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted | Product succession & continuity (Retirement coordinator; `pt:catalog/contract/product-retirement-execution`, output "The retirement plan"). No context-map row carries it (open question 2) | no | when a retirement starts the planning |
+| The roadmap items to plan | Which agreed roadmap items are handed on for planning | Product roadmap & improvement (context map, "roadmap items"; Roadmap steward, graph: "Handoff of agreed roadmap items into planned work"; Roadmap item handoff, `pt:catalog/contract/roadmap-item-handoff`) | no | when the roadmap starts the planning |
+| *Proposed.* The retirement plan | The steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted | Product succession & continuity (Retirement coordinator; `pt:catalog/contract/product-retirement-execution`, output "The retirement plan"). No context-map row carries it (open question 2) | no | when a retirement starts the planning |
 | The planned work the team already has | The work already planned | Project management | no | when replanning |
 | A checked design-system change | A design-system change approved by the Product designer with the Product engineer, after accessibility review, usability testing and alignment with the agreed customer experience (or alignment recorded as not applicable) | Product design & UX (steward survey, Product Development 13). No context-map row carries it into Project management yet | no | when a design-system change is to be rolled out |
 | Work landing from another journey | Effort another journey places on the team (for example a support service review's follow-up work), which enters through planning before it is matched to commitments | The journey's own capability (steward survey, Management 17); a declared mandatory change enters through Mandatory change planning instead | no | when another journey hands work to the team |
-| The approval | That the drafted plan is approved | Work coordinator, for the members (*Proposed*; open question 3) | no | always, before a plan takes effect |
+| *Proposed.* The approval | That the drafted plan is approved | Work coordinator, for the members (*Proposed*; open question 3) | no | always, before a plan takes effect |
 
 Who does what, and the members' commitments, are not inputs here: they are inputs of Commitment and capacity matching, which sets the planned work against them.
 
@@ -49,21 +50,21 @@ Who does what, and the members' commitments, are not inputs here: they are input
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A drafted work plan | The work proposed to be planned, not yet approved | Work coordinator and the members, for approval | no |
+| *Proposed.* A drafted work plan | The work proposed to be planned, not yet approved | Work coordinator and the members, for approval | no |
 | The planned work | The work the team has planned for itself | Project management (Commitment and capacity matching; the candidate capability Progress tracking); Product engineering (context map, "planned work"; [cross-domain contract](project-management-to-product-engineering-planned-work.md)) | no (*Proposed:* it names the work, not a member) |
-| The planned retirement work | The steps of the retirement as planned work | Retirement coordinator (`pt:journey/product-retirement`, stage 2). No context-map row carries it to Product succession & continuity or to the subdomains where the steps are done (open question 2) | no |
+| *Proposed.* The planned retirement work | The steps of the retirement as planned work | Retirement coordinator (`pt:journey/product-retirement`, stage 2). No context-map row carries it to Product succession & continuity or to the subdomains where the steps are done (open question 2) | no |
 
 ## Preconditions
 
 1. There is something to plan from: agreed roadmap items handed on for planning, or the retirement plan of a retirement (scenarios "Roadmap items become planned work when the plan is approved" and "A decided retirement is planned into the team's work"; context map, "roadmap items"). Whether other work is planned the same way is Open (open question 1).
 2. To plan retirement work: the Management Team has decided to retire the product and the Retirement coordinator has passed on the retirement plan (scenario "A decided retirement is planned into the team's work"; made true by `pt:capability/product-retirement-execution`, whose own precondition 1 is the decision).
-3. To approve: a work plan has been drafted (scenario "Roadmap items become planned work when the plan is approved", second Given).
+3. *Proposed.* To approve: a work plan has been drafted (scenario "Roadmap items become planned work when the plan is approved", second Given).
 
 ## Guarantees
 
-1. Once a drafted plan is approved, the work in it is the team's planned work and is available for matching to members' commitments ("Roadmap items become planned work when the plan is approved"; `pt:catalog/contract/commitment-and-capacity-matching`, precondition 1).
-2. A draft changes nothing until it is approved; the planned work the team already has stands ("A drafted plan is not the team's planned work until it is approved"; graph mode, a candidate).
-3. Once a plan drafted from the retirement plan is approved, the steps of the retirement are part of the team's planned work ("A decided retirement is planned into the team's work"; `pt:journey/product-retirement`, stage 2).
+1. *Proposed.* Once a drafted plan is approved, the work in it is the team's planned work and is available for matching to members' commitments ("Roadmap items become planned work when the plan is approved"; `pt:catalog/contract/commitment-and-capacity-matching`, precondition 1).
+2. *Proposed.* A draft changes nothing until it is approved; the planned work the team already has stands ("A drafted plan is not the team's planned work until it is approved"; graph mode, a candidate).
+3. *Proposed.* Once a plan drafted from the retirement plan is approved, the steps of the retirement are part of the team's planned work ("A decided retirement is planned into the team's work"; `pt:journey/product-retirement`, stage 2).
 4. No retirement work is planned unless precondition 2 holds; planning decides no retirement and carries out no step of one ("No retirement work is planned without the Management Team's decision"; "A decided retirement is planned into the team's work", last Then).
 5. Planning changes no agreed roadmap, no TMLU and no allocation of responsibilities, and matches no work to a member ("Planning changes no roadmap, no TMLU and no allocation").
 6. The plan holds nothing of the content of a TMLU (`pt:catalog/policy/team-keeps-its-own-tmlu-records`, point 4). No scenario (open question 8).
@@ -82,15 +83,15 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | --- | --- | --- | --- |
 | Work is to be planned and neither roadmap items nor a retirement plan have been handed on | `pt.not-ready.nothing-to-plan-from` | No plan is drafted; the planned work is unchanged | Have the roadmap items handed on (Roadmap item handoff) or the retirement plan passed on, then start again |
 | Retirement work is put forward and the Management Team has not decided to retire the product | `pt.not-ready.product-retirement-not-decided` (exists) | No retirement work is planned (guarantee 4) | Wait for the decision of Product portfolio management (Management Team) |
-| A plan is to be approved and no draft exists | `pt.not-found.work-plan-draft-not-found` | Nothing is approved | Have a plan drafted |
-| Work is to be treated as planned, and the plan that holds it has not been approved | `pt.not-ready.work-plan-not-approved` | The work is not planned work; the planned work the team already has stands (guarantee 2) | Put the draft forward for approval |
-| The drafted plan was not approved | `pt.declined.work-plan-not-accepted` | The draft does not stand; the planned work is unchanged | Change the draft and propose it again. What else follows is Open (open question 3) |
+| *Proposed.* A plan is to be approved and no draft exists | `pt.not-found.work-plan-draft-not-found` | Nothing is approved | Have a plan drafted |
+| *Proposed.* Work is to be treated as planned, and the plan that holds it has not been approved | `pt.not-ready.work-plan-not-approved` | The work is not planned work; the planned work the team already has stands (guarantee 2) | Put the draft forward for approval |
+| *Proposed.* The drafted plan was not approved | `pt.declined.work-plan-not-accepted` | The draft does not stand; the planned work is unchanged | Change the draft and propose it again. What else follows is Open (open question 3) |
 | Planned work is asked for and the team has none | `pt.not-found.planned-work-not-found` | Nothing is returned | Have a plan drafted and approved |
 | The plan is used to change the agreed roadmap, a TMLU or an allocation, or to match work to a member | `pt.declined.planning-changes-no-roadmap-or-commitment` | None of them is changed (guarantee 5) | The roadmap and a trade-off: the team's consensus (Trade-off reporting, Consensus decision-making). Commitments: TMLU negotiation or TMLU review. Responsibilities: Responsibility allocation. Who does the work: Commitment and capacity matching |
-| It matters to the caller how the members approve a plan | `pt.undecided.work-plan-approval-by-members` | Open; nothing takes effect on the caller's assumption | Stop and raise the open question (open question 3) |
-| A retirement is planned and it must be said what happens to work already planned from the roadmap | `pt.undecided.retirement-work-against-roadmap` | Open; no planned work is dropped on an assumption | Stop and raise the open question (open question 4) |
-| Planned retirement work is to reach a subdomain other than Product engineering, and no agreed message carries it | `pt.undecided.planned-work-handover-not-agreed` | Nothing passes on an unrecorded link | Stop and raise the open question (open question 2) |
-| The retirement decision is changed or withdrawn after the retirement has been planned | `pt.undecided.retirement-decision-changed` (exists) | Open | Stop and raise the open question (open question 7) |
+| *Proposed.* It matters to the caller how the members approve a plan | `pt.undecided.work-plan-approval-by-members` | Open; nothing takes effect on the caller's assumption | Stop and raise the open question (open question 3) |
+| *Proposed.* A retirement is planned and it must be said what happens to work already planned from the roadmap | `pt.undecided.retirement-work-against-roadmap` | Open; no planned work is dropped on an assumption | Stop and raise the open question (open question 4) |
+| *Proposed.* Planned retirement work is to reach a subdomain other than Product engineering, and no agreed message carries it | `pt.undecided.planned-work-handover-not-agreed` | Nothing passes on an unrecorded link | Stop and raise the open question (open question 2) |
+| *Proposed.* The retirement decision is changed or withdrawn after the retirement has been planned | `pt.undecided.retirement-decision-changed` (exists) | Open | Stop and raise the open question (open question 7) |
 
 ## Rules enforced
 
@@ -103,7 +104,7 @@ Guarantees 1 and 2 rest on the graph's mode and mode reason, which are candidate
 
 ## Related capabilities
 
-Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/product-retirement` only.
+Edges to capabilities of `pt:journey/product-retirement` only; all are in the graph.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
@@ -121,7 +122,7 @@ Not reported: edges to the capabilities of stages 4 to 9. No source relates them
 - Rules: [`consensus-not-voting`](../invariants/consensus-not-voting.md); [`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md); [`product-succession-and-retirement-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)
 - Decisions: Product Team domain map, Management domain row "Project management"; Decisions from review, "Who carries out a product retirement (customer notice, data return or deletion, ending contracts, switching off)?"
 - Capability contracts it meets: [`product-retirement-execution.md`](product-retirement-execution.md); [`commitment-and-capacity-matching.md`](commitment-and-capacity-matching.md); [`roadmap-prioritization.md`](roadmap-prioritization.md); [`trade-off-reporting.md`](trade-off-reporting.md).
-- Cross-domain contracts it relies on: [`project-management-to-product-engineering-planned-work.md`](project-management-to-product-engineering-planned-work.md) (written with this contract). The row "roadmap items" (Product roadmap & improvement to Project management) has no cross-domain contract; Product roadmap & improvement owns what it exposes, so it was not written here.
+- Cross-domain contracts it relies on: [`project-management-to-product-engineering-planned-work.md`](project-management-to-product-engineering-planned-work.md) (written with this contract). The row "roadmap items": [`product-roadmap-improvement-to-project-management-roadmap-items.md`](product-roadmap-improvement-to-project-management-roadmap-items.md), written by Product roadmap & improvement.
 
 ## Open questions
 

@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-consensus-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -33,15 +34,15 @@ Consensus decisions & escalation (Business Support Team, Team Management) owns w
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The escalated hiring decision | That the Business Support Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is. What else it holds is Open (open question 2). Event `bss:event/escalation-to-management-team/own-hiring-decision-escalated` | Open: a selection concerns candidates, whose records are held in the team's Membership & hiring | Once a member has called for escalation after facilitation failed, and the consensus steward sends it (P-17, E-3) |
+| The escalated hiring decision | That the Business Support Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is. *Proposed:* What else it holds is Open (open question 2). Event `bss:event/escalation-to-management-team/own-hiring-decision-escalated` | *Proposed:* Open: a selection concerns candidates, whose records are held in the team's Membership & hiring | Once a member has called for escalation after facilitation failed, and the consensus steward sends it (P-17, E-3) |
 | That consensus facilitation has been tried | That consensus facilitation was tried and has ended, and consensus is still not reached | no | With the escalated hiring decision |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The outcome of the escalation | The Management Team's decision on the hiring decision, or the board's answer where the Management Team could not agree and referred it (K-07); either is input to the team, and the matter goes back to the team (K-03, K-04; bss4-059). It comes back on the same two-way row. Events `mgmt:event/escalated-deadlock-resolution/management-decision-returned` (emitted by `hand-over-outcome`; it says the decision is input only on a hiring decision) and `mgmt:event/escalated-deadlock-resolution/board-answer-returned` ("board" means Durion's board of directors) (fifth open register, pt5-042, tech5-037) | Open | Before the team returns to its own consensus on the matter |
-| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register). Event `mgmt:event/escalated-deadlock-resolution/escalation-stalled`, from `mgmt:operation/escalated-deadlock-resolution/send-stall-notice` (fifth open register, mgmt5-006, pt5-042) | no | While the matter is with the Management Team |
+| The outcome of the escalation | The Management Team's decision on the hiring decision, or the board's answer where the Management Team could not agree and referred it (K-07); either is input to the team, and the matter goes back to the team (K-03, K-04; bss4-059). It comes back on the same two-way row. Events `mgmt:event/escalated-deadlock-resolution/management-decision-returned` (emitted by `hand-over-outcome`; it says the decision is input only on a hiring decision) and `mgmt:event/escalated-deadlock-resolution/board-answer-returned` ("board" means Durion's board of directors) (fifth open register, pt5-042, tech5-037) | *Proposed:* Open | Before the team returns to its own consensus on the matter |
+| That the matter has stalled | That the Management Team has not decided, and at which step; nothing else. Sent at once if it finds it cannot agree, and in any case after 10 working days with no decision and every 10 working days after that (The Board, P-09, fourth open register). Event `mgmt:event/escalated-deadlock-resolution/escalation-stalled`, from `mgmt:operation/escalated-deadlock-resolution/issue-stall-notice` (fifth open register, mgmt5-006, pt5-042) | no | While the matter is with the Management Team |
 
 ## Permitted interactions
 
@@ -59,8 +60,8 @@ The Management Team learns which earlier steps have been taken from Consensus fa
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Hiring decision | Management Team | Draft term in the Management glossary |
-| Direction (outcome of an escalation) | Management Team | Draft term in the Management glossary. On a hiring decision the outcome is now "input" (K-03); the glossary term is the Management steward's to reword |
-| Escalation (to the Management Team) | Business Support Team | Proposed term; the Technical Team's glossary has its own; not yet in the Business Support glossary |
+| *Proposed.* Direction (outcome of an escalation) | Management Team | Draft term in the Management glossary. On a hiring decision the outcome is now "input" (K-03); the glossary term is the Management steward's to reword |
+| *Proposed.* Escalation (to the Management Team) | Business Support Team | Proposed term; the Technical Team's glossary has its own; not yet in the Business Support glossary |
 | Consensus facilitation | Business Support Team | The service of `bss:capability/consensus-facilitation` |
 | Steps already taken | Business Support Team | Draft term in the Business Support glossary |
 
@@ -71,7 +72,7 @@ The Management Team learns which earlier steps have been taken from Consensus fa
 | A hiring decision is to be escalated and consensus facilitation has not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | Nothing; nothing is escalated |
 | No member has called for escalation after facilitation failed | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
 | The outcome is to be used as the team's decision | `bss.declined.own-escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
-| The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 4) |
+| *Proposed.* The team reaches consensus after escalating | `bss.withdrawn.own-escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 4) |
 
 ## Links
 

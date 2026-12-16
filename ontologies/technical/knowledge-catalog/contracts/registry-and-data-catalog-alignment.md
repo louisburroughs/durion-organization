@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/registry-and-data-catalog-alignment
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/registry-and-data-catalog-alignment
@@ -46,7 +47,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 | The comparison | Where the registry entry and the data catalog entry agree, and every difference | Semantic registry curator; Data steward (Business Support; row "data catalog, stewardship", cross-domain contract `data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship`, event `tech:event/registry-and-data-catalog-alignment/alignment-difference-listed`) | no |
 | A proposed alignment | A change to the registry entry that would bring it in step with the data catalog; it changes nothing until approved | Semantic registry curator | no |
 | The aligned registry entry | The registry entry after an approved alignment, with the approval recorded | Shared semantic model registry | no |
-| A listed difference | A difference not settled here: on the catalog side, or needing the model changed | Semantic registry curator; Data steward; and, always, the model's governing team, which is told (Knowledge Engineering 5) | no |
+| A listed difference | A difference not settled here: on the catalog side, or needing the model changed | Semantic registry curator; Data steward; and, always, the model's governing team, which is told in Domain modeling & context mapping on the two-way row "shared model registry" (Knowledge Engineering 5; `FINAL-SET.md` tech-056) | no |
 
 ## Preconditions
 
@@ -59,7 +60,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 
 1. The registry entry and the data catalog entry are compared; agreement is recorded and every difference is listed for the Semantic registry curator and the Data steward (scenario "The registry entry and the data catalog entry for an asset are compared and differences are listed"; outcome of `tech:journey/registry-data-catalog-alignment`).
 2. A proposed alignment changes nothing until the curator approves it; once approved, the registry entry is aligned and the approval is recorded with it (scenario "A proposed alignment of the registry changes nothing until the Semantic registry curator approves it").
-3. A declined alignment does not stand, and its difference stays listed (scenario "A declined alignment does not stand").
+3. *Proposed.* A declined alignment does not stand, and its difference stays listed (scenario "A declined alignment does not stand").
 4. Alignment makes and changes no data catalog entry; a difference on the catalog side is listed for the Data steward (scenario "Alignment makes and changes no data catalog entry"; context-map design rules).
 5. Alignment never changes a registered model's meaning; a difference that would need it is listed with the governing team named (scenario "Alignment never changes the meaning of a registered model"; `tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them`, point 1).
 6. Neither the registry nor the data catalog changes the other automatically: a comparison lists the difference and the model's governing team is told ("A difference changes neither side automatically and the governing team is told"; Knowledge Engineering 5).
@@ -74,10 +75,10 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | The model is not in the registry | `tech.not-found.registered-model-not-found` (existing) | Nothing is compared (precondition 1) | Registers the model first, or raises open question 4 when none was offered |
 | The asset has no data catalog entry | `bss.not-found.data-asset-not-in-catalog` (existing, Business Support) | Nothing is compared (precondition 2) | Waits for Data catalog maintenance to record the entry |
-| One side does not expose a field the comparison uses (precondition 3) | `tech.not-ready.alignment-fields-not-exposed` (new, open-register-2 tech2-052) | Nothing is compared on the missing field and nothing is reported as agreeing on it | Asks the side that lacks the field to expose it |
+| *Proposed.* One side does not expose a field the comparison uses (precondition 3) | `tech.not-ready.alignment-fields-not-exposed` (new, open-register-2 tech2-052) | Nothing is compared on the missing field and nothing is reported as agreeing on it | Asks the side that lacks the field to expose it |
 | A proposed alignment is relied on before the curator has approved it | `tech.not-ready.registry-alignment-not-approved` (new) | The registry entry is unchanged (guarantee 2) | Puts it to the Semantic registry curator |
-| The curator declines a proposed alignment | `tech.declined.registry-alignment-not-accepted` (new) | The registry entry is unchanged; the difference stays listed (guarantee 3) | Changes the proposal, or leaves the difference listed |
-| An approval or decline names a proposed alignment that does not exist | `tech.not-found.registry-alignment-proposal-not-found` (new) | Nothing is changed | Checks which proposal is meant |
+| *Proposed.* The curator declines a proposed alignment | `tech.declined.registry-alignment-not-accepted` (new) | The registry entry is unchanged; the difference stays listed (guarantee 3) | Changes the proposal, or leaves the difference listed |
+| *Proposed.* An approval or decline names a proposed alignment that does not exist | `tech.not-found.registry-alignment-proposal-not-found` (new) | Nothing is changed | Checks which proposal is meant |
 | Alignment is asked to make or change a data catalog entry, change a registered model's meaning, change either side automatically to settle a difference, or set an asset's owner, steward or classification | `tech.declined.outside-registry-and-data-catalog-alignment` (new) | Nothing of that is done (guarantees 4 to 6) | Takes it to Data catalog maintenance, the model's governing team, Business data ownership assignment or Data classification (Business Support), as the case may be |
 
 ## Rules enforced

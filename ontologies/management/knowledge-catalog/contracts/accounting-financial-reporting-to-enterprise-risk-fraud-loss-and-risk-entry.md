@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -42,16 +43,16 @@ Shown in one map only, [`ontologies/management/domain-models/context-map.md`](..
 
 Accounting & financial reporting subdomain, Finance & Investor Relations domain, Management Team: it owns the meaning of the loss it reports. Enterprise risk (Risk & Compliance domain) receives it and owns the risk taxonomy, the register and every decision on treatment. A subdomain says where the responsibility lives; the accountable role is a separate question.
 
-Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/enterprise-risk-register` (operation `record-risk-report`); where the loss may be insured, also the input "Notice of a loss that may be insured" of `mgmt:operation/insurance-programme-management/hand-over-claim-notification`. Both as their tool designs name them; for `mgmt-risk-compliance` to confirm. In the graph, the investigation `precedes` the register on the main branch (third open register, mgmt3-028; a graph change for the steward).
+Source capability: `mgmt:capability/financial-fraud-investigation` (operation `hand-over-findings`). Receiving capability: `mgmt:capability/enterprise-risk-register` (operation `record-risk-report`); where the loss may be insured, also the input "Notice of a loss that may be insured" of `mgmt:operation/insurance-programme-management/hand-over-claim-notification`. Both as their tool designs name them. In the graph, the investigation `precedes` the register on the main branch (third open register, mgmt3-028; a graph change for the steward).
 
 ## Exposed
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The loss | The loss the investigation established, as an amount and the area it arose in | no | When the findings are established (capability contract, precondition 3) |
-| The risk entry | What Enterprise risk must act on: the control failure or exposure the loss shows, in Finance's terms | no | As above |
+| The loss | The loss the investigation established, as an amount *Proposed:* and the area it arose in | no | When the findings are established (capability contract, guarantee 2) |
+| The risk entry | *Proposed:* What Enterprise risk must act on: the control failure or exposure the loss shows, in Finance's terms | no | When the findings are established (capability contract, guarantee 2) |
 
-Event: `mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported`, emitted by `mgmt:operation/financial-fraud-investigation/hand-over-findings`.
+*Proposed:* Event: `mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported`, emitted by `mgmt:operation/financial-fraud-investigation/hand-over-findings`.
 
 ## Required
 
@@ -86,7 +87,7 @@ Kind of interface: a report from one domain to Risk & Compliance in the reportin
 
 ## Links
 
-- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Enterprise risk: [`enterprise-risk-register`](enterprise-risk-register.md) (for `mgmt-risk-compliance` to confirm the consumer).
+- Capability contracts on each side: Accounting & financial reporting: [`financial-fraud-investigation`](financial-fraud-investigation.md). Enterprise risk: [`enterprise-risk-register`](enterprise-risk-register.md).
 - Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature) ("Enterprise risk receives only the loss and the risk entry")
 - Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)
 - Decisions: open register 2, Confirmation 20; second confirmation cycle, Q-026; third open register, mgmt3-028 and mgmt3-051.

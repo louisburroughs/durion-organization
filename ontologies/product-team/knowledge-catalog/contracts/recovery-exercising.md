@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/recovery-exercising
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/recovery-exercising
@@ -25,16 +26,16 @@ sources:
 
 # Recovery exercising: capability contract
 
-Promises the Product Team, and the parts of Durion that rely on its product's recovery, that every rehearsal's result is recorded as met or as a shortfall against the approved requirements only once the Site reliability engineer has confirmed it, and that the rehearsal is the team's own. Written for `pt:journey/production-environment-establishment`, stage 4; the assurance journey was read for its stages. The capability sits in **SRE** (`pt:subdomain/sre`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team, and the parts of Durion that rely on its product's recovery, that every rehearsal's result is recorded as met or as a shortfall against the approved requirements only once the Site reliability engineer has confirmed it, and that the rehearsal is the team's own. Written for `pt:journey/production-environment-establishment`, stage 4; the assurance journey was read for its stages. The capability sits in **SRE** (`pt:subdomain/sre`). The roles named are accepted (approval round 4a); the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A recorded backup and the restore procedure | That backups exist and how a restore is done | DevOps (`pt:catalog/contract/backup-and-restore-operation`, guarantee 1); Delivery engineer | no. The backed-up data may hold personal data; whether a rehearsal uses it is open (open question 3) | always |
+| A recorded backup and the restore procedure | That backups exist and how a restore is done | DevOps (`pt:catalog/contract/backup-and-restore-operation`, guarantee 1); Delivery engineer | no. The backed-up data may hold personal data; *Proposed:* whether a rehearsal uses it is open (open question 3) | always |
 | The approved backup and recovery requirements | What recovery must meet | Standards, Management Team (graph): decided in Technical standards approval (`mgmt:capability/technical-standards-approval`) by Management Team consensus with the CTO's agreement, recorded there with its reasons (Shared Operations 1) | no | when approved. Not written yet (open question 2) |
 | The team's own recorded recovery targets | What recovery must meet until requirements are approved | SRE; the team (Product Development 6) | no | while no requirements are approved |
-| Recovery exercise practice and tooling | How to rehearse | Reliability & observability practices, Technical Team, on the row to SRE and DevOps renamed "reliability and observability practices & tooling", which carries recovery practice (Delivery Practices & Tooling 1; the context map still reads "observability practices & tooling"). Backup and recovery requirements still travel the standards path | no | when it exists and the team chooses |
+| Recovery exercise practice and tooling | How to rehearse | Reliability & observability practices, Technical Team, on the row to SRE and DevOps renamed "reliability and observability practices & tooling", which carries recovery practice (Delivery Practices & Tooling 1; row "SRE \| reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back"). Backup and recovery requirements still travel the standards path | no | when it exists and the team chooses |
 | The confirmation | That the Site reliability engineer confirms or does not accept the drafted result | Site reliability engineer | no | always, before a result is recorded |
 
 ## Outputs
@@ -55,7 +56,7 @@ Promises the Product Team, and the parts of Durion that rely on its product's re
 1. A rehearsal's result is recorded only once the Site reliability engineer has confirmed it; a drafted result that is not confirmed is not a result (scenarios "A rehearsal's result stands only once the Site reliability engineer confirms it" and "A drafted result that is not confirmed is not a recorded result").
 2. A rehearsal that did not meet the requirements is recorded as a shortfall, never as met, and the shortfall is available to the Delivery engineer for correction (scenario "A rehearsal that does not meet the requirements is recorded as a shortfall").
 3. The rehearsal is the Product Team's; the Technical Team supplies practice and tooling and runs none (scenario "The Technical Team supplies the practice and the team runs the rehearsal").
-4. It sets no requirement, restores no production data on its own authority and corrects no shortfall itself (capability entry, Exceptions; `pt:catalog/contract/backup-and-restore-operation`, guarantee 2; no scenario).
+4. It sets no requirement, *Proposed:* restores no production data on its own authority and corrects no shortfall itself (capability entry, Exceptions; `pt:catalog/contract/backup-and-restore-operation`, guarantee 2; no scenario).
 5. A product does not serve its first customers until a rehearsal of its recovery has been recorded as met; the recorded result is what the go-live readiness check in SRE reads (scenario "A product does not serve its first customers without a passed recovery rehearsal"; Product Development 6).
 6. The results of the team's recovery tests go to Enterprise risk (Management Team) for the corporate continuity plan, as a report and never a gate: nothing the team does waits on Enterprise risk (scenario "Recovery results are reported to Enterprise risk and are never a gate"; fourth open register, mgmt4-056 row 3, agreed by `mgmt-risk-compliance`, `mgmt-shared-operations` and `pt-product-development`).
 
@@ -69,15 +70,15 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | --- | --- | --- | --- |
 | A rehearsal from backup is to run and no backup is recorded (precondition 1) | `pt.not-found.backup-not-found` | No rehearsal is run and no result recorded | Have backups set up in Backup and restore operation |
 | A result is to be recorded and the Site reliability engineer has not confirmed it (precondition 2) | `pt.not-ready.recovery-result-not-confirmed` | No result is recorded (guarantee 1) | Take the drafted result to the Site reliability engineer |
-| The Site reliability engineer does not accept a drafted result | `pt.declined.recovery-result-not-accepted` | The draft does not stand | Run the rehearsal again or correct the draft |
+| *Proposed.* The Site reliability engineer does not accept a drafted result | `pt.declined.recovery-result-not-accepted` | The draft does not stand | Run the rehearsal again or correct the draft |
 | A result is to be confirmed and neither approved requirements nor the team's own recorded targets exist (precondition 3) | `pt.not-ready.backup-and-recovery-requirements-not-approved` | No result is recorded as met | Record the team's own recovery targets, or ask Standards for the approved requirements |
-| A recorded result is looked for and none exists | `pt.not-found.recovery-result-not-found` | Nothing is changed | Have recovery rehearsed |
-| It must be said whether a rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` | Open; no production data is overwritten without the Delivery engineer's approval (Backup and restore operation, guarantee 2) | Stop and raise the open question (open question 3) |
+| *Proposed.* A recorded result is looked for and none exists | `pt.not-found.recovery-result-not-found` | Nothing is changed | Have recovery rehearsed |
+| *Proposed.* It must be said whether a rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` | Open; no production data is overwritten without the Delivery engineer's approval (Backup and restore operation, guarantee 2) | Stop and raise the open question (open question 3) |
 | A product is to serve its first customers and no recovery rehearsal is recorded as met (guarantee 5) | `pt.not-ready.go-live-recovery-rehearsal-not-passed` | The product does not serve its first customers | Rehearse recovery and correct any shortfall |
 
 ## Rules enforced
 
-No catalog rule entry. Preconditions 2 and 3 and guarantee 1 rest on the candidate mode in the graph and on the Decisions from review row on meeting the approved requirements; guarantee 3 on the Product Team context map, section 4.
+No catalog rule entry. Preconditions 2 and 3 and guarantee 1 rest on the accepted entry, Product Development 6 and the Decisions from review row on meeting the approved requirements; guarantee 3 on the Product Team context map, section 4.
 
 ## Related capabilities
 
@@ -94,7 +95,7 @@ Edges within `pt:journey/production-environment-establishment` only.
 - Specification: [`../specifications/recovery-exercising.feature`](../specifications/recovery-exercising.feature)
 - Rules: none in the catalog.
 - Decisions: Product Team domain map, Decisions from review, "Who owns the product's AI agent in production?" (approved backup and recovery requirements).
-- Cross-domain contracts it relies on: [`sre-to-enterprise-risk-recovery-results.md`](sre-to-enterprise-risk-recovery-results.md) (draft; its id and the event `pt:event/recovery-exercising/recovery-results-reported` agreed by `mgmt-risk-compliance`, fifth open register, pt5-030) on the row SRE to Enterprise risk (mgmt4-056 row 3); the row "SRE | observability practices & tooling" has no cross-domain contract.
+- Cross-domain contracts it relies on: [`sre-to-enterprise-risk-recovery-results.md`](sre-to-enterprise-risk-recovery-results.md) (draft; its id and the event `pt:event/recovery-exercising/recovery-results-reported` agreed by `mgmt-risk-compliance`, fifth open register, pt5-030) on the row SRE to Enterprise risk (mgmt4-056 row 3); and `tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling` (Technical Team) on the row "SRE | reliability and observability practices & tooling".
 
 ## Open questions
 

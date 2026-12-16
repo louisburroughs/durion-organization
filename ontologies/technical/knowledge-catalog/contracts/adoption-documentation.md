@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/adoption-documentation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/adoption-documentation
@@ -29,30 +30,30 @@ Promises the teams that documentation of a packaged innovation, or of approved o
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The item to document | A packaged innovation; in this journey, the approved off-boarding tools | Packaging & dissemination (Innovation packaging), inside the subdomain. For the off-boarding tools: Automation & agent tooling. Open: no context-map row (entry, open question 2) | no | always |
+| The item to document | A packaged innovation; in this journey, the approved off-boarding tools | Packaging & dissemination (Innovation packaging), inside the subdomain. *Proposed:* For the off-boarding tools: Automation & agent tooling. Open: no context-map row (entry, open question 2) | no | always |
 | The experiment records | What was tried and found when the item was developed and tested | Technology research & experiments (same domain, shared kernel). Open: what the records hold (entry, Personal data) | no | when they exist |
 | The validation evidence and limits | Where the item was shown to work and where it was not | Innovation generalizer (`tech:role/innovation-generalizer`); Generalization & validation (row "validated innovations") | no | when the item was validated |
-| Which process the tools were built to | The off-boarding process, as supplied from Contract support, that the tools follow | Automation & agent tooling (exposed on its cross-domain contract). Open: how it reaches this subdomain (entry, open question 2) | no | for the off-boarding tools |
+| *Proposed.* Which process the tools were built to | The off-boarding process, as supplied from Contract support, that the tools follow | Automation & agent tooling (exposed on its cross-domain contract). Open: how it reaches this subdomain (entry, open question 2) | no | for the off-boarding tools |
 | The approval | Approved or declined, as accurate and sufficient | Innovation disseminator (`tech:role/innovation-disseminator`) | no | before the documentation reaches any team |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Drafted documentation, awaiting approval | The documentation as drafted; available to no team | Innovation disseminator | no |
-| The approved adoption documentation | Documentation from which a team can understand and adopt the item without its originators | The teams. For packaged innovations, Product engineering (Product Team) by the row "packaged reusable assets". For the off-boarding tools, Customer success & accounts (Product Team): open, no context-map row from this subdomain (entry, open question 3) | no |
-| That the documentation was declined | That the draft does not stand and reaches no team | Innovation disseminator; whoever drafted it | no |
+| *Proposed.* Drafted documentation, awaiting approval | The documentation as drafted; available to no team | Innovation disseminator | no |
+| *Proposed.* The approved adoption documentation | Documentation from which a team can understand and adopt the item without its originators | The teams. For packaged innovations, Product engineering (Product Team) by the row "packaged reusable assets". For the off-boarding tools, Customer success & accounts (Product Team): open, no context-map row from this subdomain (entry, open question 3) | no |
+| *Proposed.* That the documentation was declined | That the draft does not stand and reaches no team | Innovation disseminator; whoever drafted it | no |
 
 ## Preconditions
 
 1. An item to document exists: a packaged innovation, or off-boarding tools the Off-boarding automation engineer has approved (graph description; `tech:catalog/contract/customer-off-boarding-automation-tooling`, guarantees 2 and 3; specification, first and third scenarios).
 2. Documentation has been drafted from the package and the experiment records (graph mode reason; first and second scenarios).
-3. The Innovation disseminator has approved the draft as accurate and sufficient, before it reaches any team (graph mode reason; first and second scenarios). Open: what sufficient means (entry, open question 1).
+3. The Innovation disseminator has approved the draft as accurate and sufficient, *Proposed:* before it reaches any team (graph mode reason; first and second scenarios). Open: what sufficient means (entry, open question 1).
 
 ## Guarantees
 
 1. Approved documentation is available to the teams, and a team can understand and adopt the item from it without the originators ("Approved documentation lets a team adopt an item without its originators").
-2. No drafted documentation reaches any team until the Innovation disseminator has approved it; a declined draft reaches none ("Drafted documentation reaches no team until the Innovation disseminator has approved it").
+2. *Proposed.* No drafted documentation reaches any team until the Innovation disseminator has approved it; a declined draft reaches none ("Drafted documentation reaches no team until the Innovation disseminator has approved it").
 3. Documentation of off-boarding tools covers only tools the Off-boarding automation engineer has approved, names the process they were built to, and sets no off-boarding process and no data rule of its own ("Off-boarding tools are documented as approved and built").
 4. Documentation binds no team: adopting the item is the team's own choice, and nothing in it is binding unless it is an approved standard ("Documentation binds no team").
 5. Documenting an item does not record it in the recommendation and adoption register; that stays in Reusable frameworks & components (entry, Exceptions; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`; no scenario of its own).
@@ -65,13 +66,13 @@ Not promised, because nothing recorded supports it: what a sufficient document c
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Documentation is to be drafted and no packaged innovation, or no approved off-boarding tools, exist | `tech.not-ready.nothing-to-document` | Nothing is drafted | Has the item packaged, or the tools approved, first |
-| Documentation is to be approved and none has been drafted | `tech.not-ready.adoption-documentation-not-drafted` | Nothing is approved | Has the documentation drafted first |
-| The Innovation disseminator declines the draft | `tech.declined.adoption-documentation-not-accepted` | The draft reaches no team; documentation already approved stays as it is (guarantee 2) | Changes the draft and proposes it again |
-| Documentation is asked for and none has been approved for the item | `tech.not-found.adoption-documentation-not-found` | Nothing is returned; no draft is returned in its place | Checks whether the item has been packaged or approved and documentation proposed |
+| *Proposed.* Documentation is to be drafted and no packaged innovation, or no approved off-boarding tools, exist | `tech.not-ready.nothing-to-document` | Nothing is drafted | Has the item packaged, or the tools approved, first |
+| *Proposed.* Documentation is to be approved and none has been drafted | `tech.not-ready.adoption-documentation-not-drafted` | Nothing is approved | Has the documentation drafted first |
+| *Proposed.* The Innovation disseminator declines the draft | `tech.declined.adoption-documentation-not-accepted` | The draft reaches no team; documentation already approved stays as it is (guarantee 2) | Changes the draft and proposes it again |
+| *Proposed.* Documentation is asked for and none has been approved for the item | `tech.not-found.adoption-documentation-not-found` | Nothing is returned; no draft is returned in its place | Checks whether the item has been packaged or approved and documentation proposed |
 | Documentation is asked to make adopting the item, or anything in it, binding on a team | `tech.declined.adoption-documentation-not-binding` | Nothing becomes binding (guarantee 4) | Takes a requirement every team must meet to the standards path (Technical standards, then the Management Team's Standards subdomain) |
-| The approved off-boarding tools are to come to this subdomain from Automation & agent tooling, and no agreed link carries them | `tech.undecided.off-boarding-tools-release-and-fault-route` | Nothing is documented on an unrecorded link; the tools stay available by their own row | Stops and raises the open question (entry, open question 2) |
-| Approved documentation is to reach a team by a route no context-map row carries (for the off-boarding tools, Customer success & accounts) | `tech.undecided.adoption-documentation-route-to-team` | The documentation stays approved here; nothing crosses on an assumed route | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The approved off-boarding tools are to come to this subdomain from Automation & agent tooling, and no agreed link carries them | `tech.undecided.off-boarding-tools-release-and-fault-route` | Nothing is documented on an unrecorded link; the tools stay available by their own row | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* Approved documentation is to reach a team by a route no context-map row carries (for the off-boarding tools, Customer success & accounts) | `tech.undecided.adoption-documentation-route-to-team` | The documentation stays approved here; nothing crosses on an assumed route | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -96,7 +97,7 @@ Edges to other capabilities of `tech:journey/off-boarding-automation-release` on
 - Specification: [`../specifications/adoption-documentation.feature`](../specifications/adoption-documentation.feature)
 - Rules: [`team-carries-out-customer-off-boarding`](../../../product-team/knowledge-catalog/policies/team-carries-out-customer-off-boarding.md), [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
 - Decisions: Technical domain map, purpose "Demonstrate, don't police"; Decisions from review, "Who owns the end of a customer subscription (off-boarding)?", "Which subdomains hold customer off-boarding in each team?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?"
-- Cross-domain contracts it relies on: [`automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding.md`](automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding.md) (the tools reach the team on that row, not through this capability). No cross-domain contract exists for "Packaging & dissemination | packaged reusable assets"; none was written, since nothing crosses on it in this journey.
+- Cross-domain contracts it relies on: [`automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding.md`](automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding.md) (the tools reach the team on that row, not through this capability). [`packaging-dissemination-to-product-engineering-packaged-reusable-assets.md`](packaging-dissemination-to-product-engineering-packaged-reusable-assets.md) carries packaged reusable assets to Product engineering; nothing crosses on it in this journey.
 
 ## Open questions
 

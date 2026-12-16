@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/time-recording
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/time-recording
@@ -31,7 +32,7 @@ Promises payroll that the time employees worked in a closed pay period is record
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | That the employment record is open, and where the person works | A fact about the employee, and the work location | Employee record keeping (Employment & separation); held there | yes | always |
-| Time worked | The time an employee worked. Open: who records it, and whether anyone confirms it (entry, open question 2) | Open; held in Payroll & benefits | yes | when time is recorded |
+| *Proposed.* Time worked | The time an employee worked. Open: who records it, and whether anyone confirms it (entry, open question 2) | Open; held in Payroll & benefits | yes | when time is recorded |
 | The wage and hour rules that apply where the person works | Published obligations and their controls | Compliance (obligations register publication) | no | when a time record is checked against the rules |
 | That a pay period has closed | Which pay period. Open: the pay period is not recorded (entry, open question 4) | Payroll & benefits | no | when time worked is supplied to payroll |
 | That a wage complaint is under investigation, and for which employee | A fact about the employee | Employee relations investigator (Employment & separation) | yes | when time records are read for an investigation |
@@ -53,7 +54,7 @@ Promises payroll that the time employees worked in a closed pay period is record
 ## Guarantees
 
 1. Time worked is recorded for the employee, in Payroll & benefits ("Time worked is recorded for an employee"; Management domain map, Decisions from review, time worked and leave).
-2. A time record is stated to meet only the wage and hour rules published for the place where the person works; no place is assumed and the pay benchmark is never used as one ("Time records follow the rules published for where the person works"; "No wage and hour rules are assumed for a place that has none published").
+2. A time record is stated to meet only the wage and hour rules published for the place where the person works; *Proposed:* no place is assumed; and the pay benchmark is never used as one ("Time records follow the rules published for where the person works"; "No wage and hour rules are assumed for a place that has none published").
 3. When a pay period has closed, the time worked in it is supplied to payroll. Time recording calculates no pay, pays nothing and decides no pay ("Time worked in a closed pay period is supplied to payroll"; graph description).
 4. The time records of an employee are available to the investigation of that employee's wage complaint ("Time records are available to the investigation of a wage complaint"; graph edge "use of time records in the investigation of wage complaints").
 5. Time records stay inside Human Resources (same scenario; entry, Rules it depends on: "Personal data stays inside this domain").
@@ -65,12 +66,12 @@ Promises payroll that the time employees worked in a closed pay period is record
 | --- | --- | --- | --- |
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` (existing) | No time is recorded | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` (existing) | The time record is not stated to meet any rules; no place is assumed (guarantee 2) | Has the work location recorded |
-| No wage and hour rules are published for the place where the person works | `mgmt.not-ready.wage-and-hour-rules-not-published-for-work-location` | The time record is not stated to meet any rules (guarantee 2) | Asks Compliance for the rules for that place |
-| No time is recorded for the employee or the period asked about | `mgmt.not-found.time-record-not-found` | Nothing is returned or supplied for that employee | Checks the employee and the period, or has the time recorded |
+| *Proposed.* No wage and hour rules are published for the place where the person works | `mgmt.not-ready.wage-and-hour-rules-not-published-for-work-location` | The time record is not stated to meet any rules (guarantee 2) | Asks Compliance for the rules for that place |
+| *Proposed.* No time is recorded for the employee or the period asked about | `mgmt.not-found.time-record-not-found` | Nothing is returned or supplied for that employee | Checks the employee and the period, or has the time recorded |
 | Time worked is asked to be supplied for a pay period that has not closed | `mgmt.not-ready.pay-period-not-closed` | Nothing is supplied to payroll | Waits for the pay period to close |
-| Which pay period applies, or when it closes, is asked | `mgmt.undecided.pay-period-not-defined` | No pay period is assumed | Stops and raises the open question (entry, open question 4) |
-| Who records time worked, or whether anyone must confirm it, is asked | `mgmt.undecided.time-record-source-and-confirmation` | The time is recorded as supplied | Stops and raises the open question (entry, open question 2) |
-| A time record already supplied to payroll is found to be wrong | `mgmt.undecided.time-record-correction` | The record supplied is not changed on this contract | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* Which pay period applies, or when it closes, is asked | `mgmt.undecided.pay-period-not-defined` | No pay period is assumed | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Who records time worked, or whether anyone must confirm it, is asked | `mgmt.undecided.time-record-source-and-confirmation` | The time is recorded as supplied | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A time record already supplied to payroll is found to be wrong | `mgmt.undecided.time-record-correction` | The record supplied is not changed on this contract | Stops and raises the open question (entry, open question 5) |
 | Time records are asked for from outside Human Resources | `mgmt.not-permitted.time-record-requested-outside-human-resources` | Nothing is returned (guarantee 5) | Asks Payroll & benefits; a government inquiry goes through Compliance |
 
 ## Rules enforced

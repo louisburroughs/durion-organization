@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/security-incident-escalation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/security-incident-escalation
@@ -43,20 +44,20 @@ Promises the Management Team's Enterprise risk that a security incident which cr
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The emergency referral | That a security incident crosses teams or cannot wait for consensus, and what is known of it | Enterprise risk (cross-domain contract, Required) | Open: may concern people affected; held in Security operations & incident response |
-| The record of the referral and of what came back | The referral, the declaration or decision not to declare, and the binding decisions received | Held in Security operations & incident response | Open (as the referral) |
+| *Proposed.* The record of the referral and of what came back | The referral, the declaration or decision not to declare, and the binding decisions received | Held in Security operations & incident response | Open (as the referral) |
 
 ## Preconditions
 
 1. A security incident is recorded in Security operations & incident response, or raised with it by a Product Team's SRE (scenario "An incident that crosses teams or cannot wait for consensus is referred to the Management Team", Given; `bss:catalog/contract/security-incident-response`).
 2. To refer: the Security incident responder has judged that the incident crosses teams or cannot wait for consensus (scenario "The referral is the Security incident responder's judgement").
-3. To record what came back: the incident has been referred (scenario "A referral the Management Team does not declare stays with Security operations", Given).
+3. *Proposed.* To record what came back: the incident has been referred (scenario "A referral the Management Team does not declare stays with Security operations", Given).
 4. To run the security response under coordination: the Management Team has declared the referred incident an emergency and the declaration has been received (scenario "Under a declared emergency the security response goes on under the Management Team's coordination", Given).
-5. To read a referral: it is recorded (*Proposed* shape).
+5. *Proposed.* To read a referral: it is recorded (*Proposed* shape).
 
 ## Guarantees
 
 1. An incident that crosses teams or cannot wait for consensus is referred to Enterprise risk with what is known of it; Business Support declares no emergency ("An incident that crosses teams or cannot wait for consensus is referred to the Management Team"; policy, points 2 and 3).
-2. Every referral is decided by the Security incident responder; AI may flag an incident but makes no referral ("The referral is the Security incident responder's judgement"; graph mode reason).
+2. *Proposed.* Every referral is decided by the Security incident responder; AI may flag an incident but makes no referral ("The referral is the Security incident responder's judgement"; graph mode reason).
 3. A referral that is not declared leaves the incident with Security operations & incident response below the level of a declared emergency ("A referral the Management Team does not declare stays with Security operations"; cross-domain contract, Exposed).
 4. Under a declared emergency the security response runs under Enterprise risk's coordination and binding decisions; Business Support leads no part of the emergency ("Under a declared emergency the security response goes on under the Management Team's coordination"; policy, point 2).
 5. No outside message is approved here ("Under a declared emergency ...", last line; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
@@ -67,14 +68,14 @@ Promises the Management Team's Enterprise risk that a security incident which cr
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| It must be decided whether an incident crosses teams or cannot wait for consensus, and no criteria are set | `bss.undecided.security-incident-escalation-criteria` (existing) | The response goes on below emergency level; the responder may still refer on judgement | Stops and raises the open question (entry, open question 1) |
-| Business Support is asked to declare or lead the emergency | `bss.declined.own-cross-team-emergency-not-led-by-team` (existing) | Nothing is declared or led (guarantees 1 and 4) | Refers the incident to Enterprise risk |
-| A referral is to be made by AI alone, with no person deciding | `bss.not-permitted.emergency-referral-only-by-a-person` (new) | No referral is made (guarantee 2) | Brings the flagged incident to the Security incident responder |
-| The incident to be referred is not recorded | `bss.not-found.no-security-incident-recorded` (existing) | Nothing is referred | Records the incident in Security incident response, or checks which is meant |
-| A declaration or binding decision is to be recorded for an incident never referred, or a referral asked for does not exist | `bss.not-found.no-emergency-referral-recorded` (new) | Nothing is recorded | Checks which referral is meant |
-| The security response is to run under coordination and no declaration has been received | `bss.not-ready.no-emergency-declaration-received` (new) | The incident is handled below that level (guarantee 3) | Waits for the Management Team's decision |
-| It must be known which part of the security response is run where under a declared emergency | `bss.undecided.security-response-under-declared-emergency` (new) | The response goes on as before the declaration; nothing is handed over by assumption | Stops and raises the open question (entry, open question 2) |
-| An outside message is to be approved here | `bss.not-permitted.outside-message-not-approved-in-security-operations` (new) | Nothing is approved (guarantee 5) | Takes it to Brand & corporate communications through the coordination |
+| *Proposed.* It must be decided whether an incident crosses teams or cannot wait for consensus, and no criteria are set | `bss.undecided.security-incident-escalation-criteria` | The response goes on below emergency level; the responder may still refer on judgement | Stops and raises the open question (entry, open question 1) |
+| Business Support is asked to declare or lead the emergency | `bss.declined.own-cross-team-emergency-not-led-by-team` | Nothing is declared or led (guarantees 1 and 4) | Refers the incident to Enterprise risk |
+| *Proposed.* A referral is to be made by AI alone, with no person deciding | `bss.not-permitted.emergency-referral-only-by-a-person` | No referral is made (guarantee 2) | Brings the flagged incident to the Security incident responder |
+| The incident to be referred is not recorded | `bss.not-found.no-security-incident-recorded` | Nothing is referred | Records the incident in Security incident response, or checks which is meant |
+| *Proposed.* A declaration or binding decision is to be recorded for an incident never referred, or a referral asked for does not exist | `bss.not-found.no-emergency-referral-recorded` | Nothing is recorded | Checks which referral is meant |
+| The security response is to run under coordination and no declaration has been received | `bss.not-ready.no-emergency-declaration-received` | The incident is handled below that level (guarantee 3) | Waits for the Management Team's decision |
+| *Proposed.* It must be known which part of the security response is run where under a declared emergency | `bss.undecided.security-response-under-declared-emergency` | The response goes on as before the declaration; nothing is handed over by assumption | Stops and raises the open question (entry, open question 2) |
+| An outside message is to be approved here | `bss.not-permitted.outside-message-not-approved-in-security-operations` | Nothing is approved (guarantee 5) | Takes it to Brand & corporate communications through the coordination |
 
 On the Management Team's side, `mgmt.declined.incident-not-declared-an-emergency` is raised by Enterprise risk (Management Team's `errors.md`); here it is received as a fact, not raised. Enterprise risk closes the emergency (steward survey Risk & Compliance 1; open register mgmt-099).
 

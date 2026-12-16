@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-to-employment-separation-complaints-about-management-team-members
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -22,12 +23,13 @@ sources:
   - mgmt:catalog/specification/management-member-complaint-intake
   - mgmt:catalog/contract/management-member-complaint-intake
   - mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 14)
 ---
 
 # Complaints about Management Team members, to Employment & separation: cross-domain contract
 
-Governance passes a complaint it has received about a Management Team member below C-level to Employment & separation for investigation. It promises nothing about the investigation or its outcome, and never passes a complaint about a C-level executive on this link.
+A complaint received in Governance about a Management Team member below C-level is passed to Employment & separation for investigation. Nothing is promised about the investigation or its outcome, and no complaint about a C-level executive is passed on this link.
 
 ## Context-map link realized
 
@@ -54,7 +56,7 @@ Source capability: `mgmt:capability/management-member-complaint-intake` (graph e
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed back from Employment & separation on this link | Open (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed back from Employment & separation on this link | Open (open question 2) | no | Open |
 
 The findings of the investigation go to the C-level executives (`mgmt:journey/management-member-complaint-investigation`, stage 5), not back over this link.
 
@@ -64,7 +66,7 @@ Kind of interface: an agreed message between two domains of one team.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Governance | Pass a received complaint about a member below C-level, naming the C-level executives as deciders | Pass a complaint about a C-level executive, a report about Governance itself, or a complaint about someone who is not a Management Team member; take part in or decide the investigation through this link |
+| Governance | Pass a received complaint about a member below C-level, naming the C-level executives as deciders | Pass a complaint about a C-level executive, a complaint about several members some of whom are at C-level, a report about Governance itself or a complaint about someone working in Governance, or a complaint about someone who is not a Management Team member (Strategy & Governance 14); take part in or decide the investigation through this link |
 | Employment & separation | Investigate the complaint, with nobody investigating a complaint about themselves | Take a decision on the outcome on this link's account; send the complaint to the Management Team's consensus |
 
 ## Shared meaning
@@ -80,11 +82,11 @@ Kind of interface: an agreed message between two domains of one team.
 | --- | --- | --- |
 | The complaint is about a C-level executive | `mgmt.not-permitted.c-level-complaint-outside-board` | Nothing is received on this link; the board handles it |
 | A complaint is to be passed and its receipt is not recorded in Governance | `mgmt.not-ready.management-member-complaint-not-received` | Nothing is received; waits |
-| The person who raised the complaint withdraws it after it is passed | `mgmt.undecided.management-member-complaint-withdrawn` | Stop and raise the open question |
+| *Proposed.* The person who raised the complaint withdraws it after it is passed | `mgmt.undecided.management-member-complaint-withdrawn` | Stop and raise the open question |
 
 ## Links
 
-- Capability contracts on each side: Governance: [`management-member-complaint-intake`](management-member-complaint-intake.md). Employment & separation: the complaint investigation contract (needs agreement from `mgmt-human-resources`).
+- Capability contracts on each side: Governance: [`management-member-complaint-intake`](management-member-complaint-intake.md). Employment & separation: [`complaint-investigation`](complaint-investigation.md).
 - Specifications: [`../specifications/management-member-complaint-intake.feature`](../specifications/management-member-complaint-intake.feature)
 - Rules: [`../policies/complaints-about-management-team-members-received-in-governance.md`](../policies/complaints-about-management-team-members-received-in-governance.md)
 - Decisions: Management domain map, Decisions from review, "Who handles a complaint about a Management Team member?", "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?".

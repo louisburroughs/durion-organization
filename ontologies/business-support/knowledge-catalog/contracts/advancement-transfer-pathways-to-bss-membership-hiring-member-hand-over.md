@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mentor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -23,7 +24,7 @@ Promises the Business Support Team, when it has selected a Technical Team member
 - Business Support Team context map, Technical Team table, row "Membership & hiring": "Members available for selection, from Advancement & transfer pathways; views on advancement and transfer criteria back; for a member the team has selected and who consents to the move, the hand-over of the member's skills and remaining development needs, with the member taking part" (C50).
 - Technical Team context map: the mirror row from Advancement & transfer pathways.
 
-Whether both maps carry the row two-way is for `context-map-cartographer` (C50: "row widened to two-way").
+Both maps carry the row two-way (C50).
 
 ## Owner
 
@@ -40,7 +41,7 @@ Advancement & transfer pathways (Technical Team, Talent Development) owns the me
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The Business Support Team's selection | That the team has selected the member by its own consensus, like any other candidate; selecting a member is a hiring decision (K-03, K-04; pt4-037). Recorded by `bss:operation/member-selection/record-team-selection`. An input fact, not a request to approve | yes | Always; without it nothing is handed over |
+| The Business Support Team's selection | That the team has selected the member by its own consensus, like any other candidate; selecting a member is a hiring decision (K-03, K-04; pt4-037). *Proposed:* Recorded by `bss:operation/member-selection/record-team-selection`. An input fact, not a request to approve | yes | Always; without it nothing is handed over |
 
 No inbound event id is named (open question 1).
 
@@ -57,9 +58,9 @@ This is a **service the Business Support Team uses once it has selected a member
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Hand-over (of a member) | Technical Team | Proposed term; not yet in the glossary |
+| Transfer hand-over | Technical Team | In the glossary (draft) |
 | Selection (of a member) | Business Support Team | The team's own hiring choice by consensus |
-| Remaining development needs | Technical Team | Proposed term; what the receiving team needs to know is open (open question 2) |
+| *Proposed.* Remaining development needs | Technical Team | In the glossary (draft); what the receiving team needs to know is open (open question 2) |
 
 ## Error behaviour
 
@@ -68,8 +69,8 @@ This is a **service the Business Support Team uses once it has selected a member
 | A hand-over is asked for a member the team has not selected | `tech.not-ready.member-not-selected-by-receiving-team` | Selects the member through its own hiring first, or not at all |
 | The member declines the move | `tech.withdrawn.member-declined-move` | The selection ends; the team may select someone else |
 | A part of the summary the member still objects to is asked for | `tech.not-ready.hand-over-content-not-agreed-by-member` | Takes the rest; decides by its own consensus whether to go ahead without that part |
-| The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
-| More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
+| *Proposed.* The member has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Waits for the hand-over to be arranged with the member |
+| *Proposed.* More than skills and remaining development needs is asked for | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over; the open question is raised |
 
 ## Links
 
@@ -81,4 +82,3 @@ This is a **service the Business Support Team uses once it has selected a member
 
 1. Which Business Support operation consumes the two events: no source names one. Candidates are `bss:operation/member-selection/record-team-selection` (for a decline) and `bss:operation/new-member-onboarding/check-new-member-arrival` (for the hand-over); a Proposal until agreed. Until then the tool check warns that no Business Support operation consumes them.
 2. What the receiving team needs to know beyond skills and remaining development needs (`tech.undecided.hand-over-content-not-defined`).
-3. `tech-talent-development` adds the `emits` entries for this contract to `member-transfer-handover.yaml`.

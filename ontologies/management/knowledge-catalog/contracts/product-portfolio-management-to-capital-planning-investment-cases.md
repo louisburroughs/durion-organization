@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -33,6 +34,8 @@ Product portfolio management sends Capital planning one approved investment case
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
 | Product portfolio management | Capital planning | Investment cases for products and teams | Funding is requested per product |
+
+The row also carries a venture envelope that would go beyond the portfolio envelope, brought back first (C-08), and a team's funding request passed on (Confirmation 9); this contract governs the investment cases only.
 
 Shown in one map only, [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Management Team. Section 2 gives the pattern between the two domains: customer–supplier with an anti-corruption layer in Finance, "through one published investment case (product, outcome, capacity, cost, timing)". The row back, "Funding envelopes" (Capital planning to Product portfolio management), is a separate link owned on the Capital planning side.
 
@@ -76,16 +79,16 @@ Whether Capital planning may return a case, ask for a change or ask for more tha
 | --- | --- | --- |
 | Portfolio | Management | Always the product portfolio; financial holdings are "investments" or "capital" |
 | Product portfolio management | Management | |
-| Investment case | none | Named and outlined in the context map; in no glossary (open question 1) |
-| Funding envelope | none | Used in the domain map and both rows; in no glossary |
+| Investment case | Management | Defined in the Management glossary; its five elements are not defined further |
+| Funding envelope | Management | Used in the domain map and both rows |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| A case is asked for and none exists for that product or Product Team | `mgmt.not-found.investment-case-not-found` | Capital planning asks Product portfolio management to have one prepared; whether a product can be funded with no case is open |
+| *Proposed.* A case is asked for and none exists for that product or Product Team | `mgmt.not-found.investment-case-not-found` | Capital planning asks Product portfolio management to have one prepared; whether a product can be funded with no case is open |
 | A case exists only as a draft | `mgmt.not-ready.investment-case-not-approved` | Capital planning waits for the approved case and does not allocate on the draft |
-| The venture envelope a case needs would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` (*Proposed*) | Take it back to Capital planning before the investment decision (The Board, C-08, 11 December 2026) |
+| The venture envelope a case needs would go beyond the portfolio funding envelope or its conditions | `mgmt.not-ready.venture-envelope-beyond-portfolio-envelope` | Takes it back to Capital planning before the investment decision, which widens the portfolio envelope or returns the case with the room left (C-08; mgmt5-002) |
 
 ## Links
 
@@ -96,7 +99,7 @@ Whether Capital planning may return a case, ask for a change or ask for more tha
 
 ## Open questions
 
-1. "Investment case" and its five elements are not defined beyond their names. The context map's next steps ask for each published message, the investment case among them, to be defined as a knowledge-catalog entry; none exists.
-2. Whether Capital planning may return a case or ask for a change, and what happens when the cases together ask for more than is available.
+1. "Investment case" is in the Management glossary; its five elements are not defined beyond their names.
+2. Whether Capital planning may return a case or ask for a change, and what happens when the cases together ask for more than is available. Partly settled: when a venture's envelope would exceed the portfolio funding envelope, Capital planning widens it or returns the case with the room left (mgmt5-002).
 3. Whether a case is per product, per Product Team or both: the row says "for products and teams", its reason says "per product".
-4. Needs agreement from `mgmt-finance-investor-relations`: this contract states Capital planning's side only as the context map states it.
+4. Needs agreement from `mgmt-finance-investor-relations`: this contract states Capital planning's side only as the context map states it. `mgmt-finance-investor-relations` agrees it is stated as the capital allocation contract states it; no misstatement found (round 6).

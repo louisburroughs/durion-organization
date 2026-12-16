@@ -1,14 +1,15 @@
 ---
 id: bss:catalog/contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/legal-hold-requester
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
   from: bss:subdomain/regulatory-compliance-advisory
   to: bss:subdomain/records-management-retention
-  carries: "Legal hold requests"
+  carries: "Legal hold requests, and requests to lift a hold (by the requester that placed it)"
   maps:
     - ontologies/business-support/domain-models/context-map.md
 graph_nodes:
@@ -32,13 +33,13 @@ sources:
 
 # Legal hold requests (Legal domain): cross-domain contract
 
-Regulatory & compliance advisory (Legal domain) requests its own legal holds directly from Records management & retention (Data Management & Security domain), and asks for them to be lifted when the matter ends. It promises nothing about whether or what is placed: placing and lifting a hold sit in Records management & retention.
+The Legal domain's own legal holds are requested, from Regulatory & compliance advisory, directly from Records management & retention (Data Management & Security domain), and their lifting is asked for when the matter ends. It promises nothing about whether or what is placed: placing and lifting a hold sit in Records management & retention.
 
 ## Context-map link realized
 
 | From | To | What flows | Why |
 | --- | --- | --- | --- |
-| Regulatory & compliance advisory | Records management & retention | Legal hold requests | Legal may request a hold directly |
+| Regulatory & compliance advisory | Records management & retention | Legal hold requests, and requests to lift a hold (by the requester that placed it) | Legal may request a hold directly |
 
 Shown in one map only, [`ontologies/business-support/domain-models/context-map.md`](../../domain-models/context-map.md) (section 1): both ends are in the Business Support Team, in different domains (Legal; Data Management & Security), so only this agreed message crosses. The rows that carry Disputes & claims' and Compliance's own requests (section 4, Management Team) are different links; this contract does not cover them.
 
@@ -53,13 +54,13 @@ Source capability: `bss:capability/legal-hold-requests`. Receiving capability: `
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The legal hold request | That a matter the Legal domain advises on needs records preserved, and which records, systems and people a hold must cover. Open: what it must contain (open question 1) | Open: yes where it names people; once received, held in Records management & retention | When a person holding the Legal hold requester role has approved it (legal hold requests contract, guarantee 1) |
-| The request to lift the hold | That the matter has ended and the Legal domain asks for its hold to be lifted. Open: whether the row's "Legal hold requests" covers it; the capability's graph description includes "asking for them to be lifted" (open question 2) | no | When the matter has ended and the Legal hold requester has approved the request (legal hold requests contract, guarantee 6) |
+| The request to lift the hold | That the matter has ended and the Legal domain asks for its hold to be lifted. Carried by the row "Legal hold requests, and requests to lift a hold (by the requester that placed it)" (Data Management & Security 13; bss-048) | no | When the matter has ended and the Legal hold requester has approved the request (legal hold requests contract, guarantee 6) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as required | Open: whether Records management & retention tells the Legal domain that a hold was placed, narrowed, widened or lifted (open question 3) | no | Open |
+| *Proposed.* Nothing is recorded as required | Open: whether Records management & retention tells the Legal domain that a hold was placed, narrowed, widened or lifted (open question 3) | no | Open |
 
 ## Permitted interactions
 
@@ -68,7 +69,7 @@ Kind of interface: an agreed message between two domains of one team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Regulatory & compliance advisory | Request its own legal hold directly, with no agreement from Disputes & claims or Compliance (Decisions from review, "Who may request a legal hold?"); ask for its hold to be lifted when the matter ends | Request a hold on behalf of Disputes & claims, Compliance or Tax & statutory filings (graph: their requests are "not routed through Legal"); place a hold, or preserve or dispose of records itself |
-| Records management & retention | Set what the hold covers and approve its placing and release (legal hold handling contract, guarantees 1 and 6) | Treat the request as needing anyone else's agreement to be received. Open: whether it may place less than the request asks without telling the Legal domain (open question 3) |
+| Records management & retention | Set what the hold covers and approve its placing and release (legal hold handling contract, guarantees 1 and 6) | Treat the request as needing anyone else's agreement to be received. *Proposed:* Open: whether it may place less than the request asks without telling the Legal domain (open question 3) |
 
 ## Shared meaning
 
@@ -86,7 +87,7 @@ Kind of interface: an agreed message between two domains of one team.
 | --- | --- | --- |
 | A request reaches Records management & retention without the Legal hold requester's approval | `bss.not-permitted.hold-request-without-requester-approval` | It is not received as a legal hold request; the Legal domain puts it before the Legal hold requester |
 | A hold is asked for by someone the policy does not recognise | `bss.not-permitted.legal-hold-requester-not-recognised` | As the legal hold handling contract says: the need goes to Legal, Disputes & claims or Compliance |
-| Lifting is asked for a hold that is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed; the Legal domain checks which hold is meant |
+| *Proposed.* Lifting is asked for a hold that is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed; the Legal domain checks which hold is meant |
 | The Legal domain asks to lift a hold Disputes & claims or Compliance requested | `bss.not-permitted.lifting-hold-placed-by-another-requester` (replaces `bss.undecided.lifting-hold-placed-by-another-requester`; Data Management & Security 13, open register bss-048) | Records management & retention changes nothing; the Legal domain leaves the lifting to the requester that placed the hold |
 
 ## Links

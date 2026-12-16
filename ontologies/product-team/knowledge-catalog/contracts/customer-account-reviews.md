@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/customer-account-reviews
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/customer-account-reviews
@@ -36,26 +37,26 @@ Promises a customer and the Customer success partner that a review of the value 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The account | A customer with Customer success & accounts | Customer success & accounts (handed over as a new account; `pt:catalog/contract/account-health-monitoring`, precondition 1) | Open: yes where the customer is a person or a contact is named | always |
-| That a review is due or requested | An account review has fallen due or been requested | Open: how often reviews fall due and who may request one are not recorded (open question 1) | no | for a review |
-| The at-risk flag | That the account's recorded health shows it at risk, or that a risk was seen in a review (which counts as a flag; steward survey, Customer Experience 4) | Account health monitoring (same subdomain); Customer success partner | Open, as above | for a diagnosis |
+| The account | A customer with Customer success & accounts | Customer success & accounts (handed over as a new account; `pt:catalog/contract/account-health-monitoring`, precondition 1) | *Proposed:* Open: yes where the customer is a person or a contact is named | always |
+| *Proposed.* That a review is due or requested | An account review has fallen due or been requested | Open: how often reviews fall due and who may request one are not recorded (open question 1) | no | for a review |
+| The at-risk flag | That the account's recorded health shows it at risk, or that a risk was seen in a review (which counts as a flag; steward survey, Customer Experience 4) | Account health monitoring (same subdomain); Customer success partner | *Proposed:* Open, as above | for a diagnosis |
 | The customer's agreement to a support case | That the customer agrees a support case be opened for it | External party: customers (context map, section 3: "renewals, reviews") | yes; the customer's contact | to open a support case for the customer |
-| Account health and usage evidence | The account's health with the signals it rests on, usage insights and customer findings | Account health monitoring (same subdomain); Business analytics, Business analyst (*Customer account review cycle*, stage 1; *Recovering an at-risk account*, stage 1). Open: no context-map row from Business analytics (open question 4) | Open (`pt.undecided.customer-data-use-in-analysis`) | always |
-| What a contract obliges | The obligations in the customer's register entry | Sales & customer contracts (customer contract register; graph: read for account reviews). Open: no context-map row (open question 4) | Open, as above | when the review touches the terms |
-| The account's support history | Support cases bearing on the risk | Customer support; Support specialist (*Recovering an at-risk account*, stage 2; same domain) | Open, as above | for a diagnosis, when there is any |
+| *Proposed.* Account health and usage evidence | The account's health with the signals it rests on, usage insights and customer findings | Account health monitoring (same subdomain); Business analytics, Business analyst (*Customer account review cycle*, stage 1; *Recovering an at-risk account*, stage 1). Open: no context-map row from Business analytics (open question 4) | Open (`pt.undecided.customer-data-use-in-analysis`) | always |
+| *Proposed.* What a contract obliges | The obligations in the customer's register entry | Sales & customer contracts (customer contract register; graph: read for account reviews). Open: no context-map row (open question 4) | Open, as above | when the review touches the terms |
+| The account's support history | Support cases bearing on the risk | Customer support; Support specialist (*Recovering an at-risk account*, stage 2; same domain) | *Proposed:* Open, as above | for a diagnosis, when there is any |
 | What the customer says | The value it is getting, what it needs next, or why the account is at risk | External party: customers (context map, section 3: "renewals, reviews") | yes; the customer's contact; held in Customer success & accounts | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The review outcome | The value the customer is getting and what it needs next, as recorded after the review | Customer success & accounts (held there); Customer success partner | Open, as above |
-| The follow-up actions | Actions agreed with the customer after a review | Customer success partner; the customer (context map, "renewals, reviews") | Open, as above |
-| The diagnosed cause | Why the account is at risk, as diagnosed with the customer | Customer success partner, for the recovery actions (*Recovering an at-risk account*, stage 3); Customer feedback & discovery (stage 5) | Open, as above |
-| Review signals | What the customer values or needs, an expansion opportunity it shows, or the cause of a risk | Customer feedback & discovery; Customer insight steward (context map, section 1, "renewal & expansion signals"; same domain); Account expansion, Renewal management (same subdomain) | Open (`pt.undecided.customer-feedback-personal-data`) |
-| The recovery actions | Actions agreed with the customer to recover an at-risk account, recorded as review follow-ups | Customer success partner; the customer; Customer training delivery and Support request handling where an action calls on them (same domain) | Open, as above |
-| The result of the recovery actions | What the next review found of the recovery actions | Customer success partner (held with that review's outcome) | Open, as above |
-| A declined review or an accepted risk | That the customer declined a review or diagnosis, or that the team accepted the risk, with the reasons | Held in Customer account reviews; the team is told (steward survey, Customer Experience 3) | Open, as above |
+| The review outcome | The value the customer is getting and what it needs next, as recorded after the review | Customer success & accounts (held there); Customer success partner | *Proposed:* Open, as above |
+| The follow-up actions | Actions agreed with the customer after a review | Customer success partner; the customer (context map, "renewals, reviews") | *Proposed:* Open, as above |
+| The diagnosed cause | Why the account is at risk, as diagnosed with the customer | Customer success partner, for the recovery actions (*Recovering an at-risk account*, stage 3); Customer feedback & discovery (stage 5) | *Proposed:* Open, as above |
+| Review signals | What the customer values or needs, an expansion opportunity it shows, or the cause of a risk | Customer feedback & discovery; Customer insight steward (context map, section 1, "renewal & expansion signals"; same domain); Account expansion, Renewal management (same subdomain) | *Proposed:* Open (`pt.undecided.customer-feedback-personal-data`) |
+| The recovery actions | Actions agreed with the customer to recover an at-risk account, recorded as review follow-ups | Customer success partner; the customer; Customer training delivery and Support request handling where an action calls on them (same domain) | *Proposed:* Open, as above |
+| The result of the recovery actions | What the next review found of the recovery actions | Customer success partner (held with that review's outcome) | *Proposed:* Open, as above |
+| A declined review or an accepted risk | That the customer declined a review or diagnosis, or that the team accepted the risk, with the reasons | Held in Customer account reviews; the team is told (steward survey, Customer Experience 3) | *Proposed:* Open, as above |
 | A support case raised for the customer | A support case opened with the customer's agreement, marked as raised by Customer success & accounts | Customer support, Support request handling (same domain; Customer Experience 4) | yes; the customer's contact |
 
 ## Preconditions
@@ -68,7 +69,7 @@ Promises a customer and the Customer success partner that a review of the value 
 
 ## Guarantees
 
-1. A review is held with the customer by the Customer success partner; an outcome is recorded only on what was said in it, never from the prepared evidence alone ("A review is held with the customer by a person and its outcome is recorded"; graph mode reason).
+1. *Proposed.* A review is held with the customer by the Customer success partner; an outcome is recorded only on what was said in it, never from the prepared evidence alone ("A review is held with the customer by a person and its outcome is recorded"; graph mode reason).
 2. Follow-up actions agreed with the customer are recorded with the review's outcome ("Follow-up actions are agreed with the customer and recorded"; *Customer account review cycle*, stage 3).
 3. The cause of an at-risk account is recorded only as diagnosed with the customer, and the at-risk flag alone is never recorded as the cause ("The cause of an at-risk account is diagnosed with the customer"; `pt:catalog/contract/account-health-monitoring`, guarantee 3).
 4. A review agrees no terms, renews or expands nothing, grants no service credit or refund and changes no subscription; what bears on those is passed to the capability where the decision sits ("A review agrees no terms and decides nothing that sits in another capability"; `pt:catalog/contract/renewal-management`, guarantee 4; `pt:catalog/contract/account-expansion`).
@@ -82,23 +83,23 @@ It promises nothing about how often reviews are held or which data may be used (
 
 ## Error behaviour
 
-`pt.not-ready.account-not-with-customer-success`, `pt.declined.account-health-flag-is-not-a-decision`, `pt.not-found.customer-contract-not-in-register`, `pt.undecided.customer-data-use-in-analysis` and `pt.undecided.customer-feedback-personal-data` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` or `declined` rows; they stop and raise the open question.
+`pt.not-ready.account-not-with-customer-success`, `pt.declined.account-health-flag-is-not-a-decision`, `pt.not-found.customer-contract-not-in-register`, `pt.undecided.customer-data-use-in-analysis` and `pt.undecided.customer-feedback-personal-data` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A review or diagnosis is to be held for an account not handed to Customer success & accounts | `pt.not-ready.account-not-with-customer-success` | Nothing is recorded | Has the new account handed over from Sales & customer contracts |
 | An outcome, cause or follow-up action is to be recorded and no review or diagnosis has been held with the customer | `pt.not-ready.account-review-not-held` | Nothing is recorded (preconditions 2 to 4) | Has the Customer success partner hold the review with the customer |
-| An outcome is to be recorded from the prepared evidence alone | `pt.not-permitted.account-review-outcome-without-conversation` | No outcome is recorded (guarantee 1) | Has the Customer success partner hold the review |
+| *Proposed.* An outcome is to be recorded from the prepared evidence alone | `pt.not-permitted.account-review-outcome-without-conversation` | No outcome is recorded (guarantee 1) | Has the Customer success partner hold the review |
 | The at-risk flag is to be recorded as the cause of the risk | `pt.declined.account-health-flag-is-not-a-decision` | No cause is recorded from the flag (guarantee 3) | Diagnoses the cause with the customer |
 | A review is asked to agree terms, renew, expand, grant a credit or refund, or change a subscription | `pt.not-permitted.account-review-agrees-no-terms` | Nothing is agreed, granted or changed (guarantee 4) | Takes it to Renewal management, Account expansion, Service credit and refund decisions or Sales & customer contracts |
 | What a contract obliges is looked for and the register holds no entry | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about the terms | Has the register brought up to date in Sales & customer contracts |
-| A review, its outcome or a diagnosed cause is looked for and none is recorded | `pt.not-found.account-review-not-found` | Nothing is returned | Checks whether the review or diagnosis was held |
+| *Proposed.* A review, its outcome or a diagnosed cause is looked for and none is recorded | `pt.not-found.account-review-not-found` | Nothing is returned | Checks whether the review or diagnosis was held |
 | The customer declines to take part in a review or diagnosis | `pt.declined.customer-declined-account-review` | Nothing is recorded as an outcome or cause; the decline is recorded with its reasons and the team is told (guarantee 7) | The team decides whether to accept the risk, which is then recorded here with its reasons |
 | A support case is to be opened for the customer and the customer has not agreed (precondition 5) | `pt.not-ready.customer-agreement-to-support-case-missing` | No support case is opened for the customer (guarantee 8) | Asks the customer, or waits for it to raise a request itself |
-| It must be said when a review falls due, or who may request one | `pt.undecided.account-review-frequency` | No review is scheduled on an assumed period | Stops and raises the open question (open question 1) |
-| Usage or customer analysis, or what a contract obliges, is to come from another domain and no context-map row carries it | `pt.undecided.account-review-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 4) |
-| It must be known which data may be used to prepare a review | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is used on an assumed rule | Stops and raises the open question (open question 5) |
-| A recorded outcome, cause or signal would name a person | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is passed on | Stops and raises the open question (open question 5) |
+| *Proposed.* It must be said when a review falls due, or who may request one | `pt.undecided.account-review-frequency` | No review is scheduled on an assumed period | Stops and raises the open question (open question 1) |
+| *Proposed.* Usage or customer analysis, or what a contract obliges, is to come from another domain and no context-map row carries it | `pt.undecided.account-review-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (open question 4) |
+| *Proposed.* It must be known which data may be used to prepare a review | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is used on an assumed rule | Stops and raises the open question (open question 5) |
+| *Proposed.* A recorded outcome, cause or signal would name a person | `pt.undecided.customer-feedback-personal-data` | Nothing that names a person is passed on | Stops and raises the open question (open question 5) |
 
 ## Rules enforced
 

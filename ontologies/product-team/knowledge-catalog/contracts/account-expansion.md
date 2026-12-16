@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/account-expansion
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/account-expansion
@@ -32,8 +33,8 @@ Promises a customer that an opportunity to use more of the product is put to it 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| What shows the opportunity | An account review, a usage pattern or a customer request | Customer success & accounts (account reviews; same subdomain); Business analytics (usage and customer analysis; Open: no context-map row to this subdomain); external party: customers (context map, section 3, "renewals, reviews") | Open: yes where the customer is a person, a contact is named or usage is that of named users | always |
-| The current terms | What the customer's signed contract and subscription now cover | Sales & customer contracts (customer contract register). Open: no context-map row | Open, as above | to make a proposal |
+| What shows the opportunity | An account review, a usage pattern or a customer request | Customer success & accounts (account reviews; same subdomain); Business analytics (usage and customer analysis; Open: no context-map row to this subdomain); external party: customers (context map, section 3, "renewals, reviews") | *Proposed:* Open: yes where the customer is a person, a contact is named or usage is that of named users | always |
+| *Proposed.* The current terms | What the customer's signed contract and subscription now cover | Sales & customer contracts (customer contract register). Open: no context-map row | Open, as above | to make a proposal |
 | The plans and prices | The plans and prices the team has set | Pricing & subscriptions. Open: no context-map row to this subdomain | no | to make a proposal |
 | The decision to pursue | Pursue, or do not pursue | Customer success partner | no | always |
 | What the customer answers | Accepts or declines the proposal, and what more it needs or why it declines | External party: customers | yes; the customer's contact; held in Customer success & accounts | when a proposal was made |
@@ -42,12 +43,12 @@ Promises a customer that an opportunity to use more of the product is put to it 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The expansion opportunity | That a customer could use more of the product, and what shows it | Customer success partner | Open, as above |
-| The expansion proposal | What is proposed to the customer, on the set plans and prices; not agreed terms | External party: customers, through the Customer success partner | Open, as above |
-| The expansion to be agreed | That the customer accepts the proposal, and what was proposed | Sales & customer contracts (Account executive; Customer terms negotiation, input "The terms to agree"). Open: no context-map row carries it | Open, as above |
+| The expansion opportunity | That a customer could use more of the product, and what shows it | Customer success partner | *Proposed:* Open, as above |
+| The expansion proposal | What is proposed to the customer, on the set plans and prices; not agreed terms | External party: customers, through the Customer success partner | *Proposed:* Open, as above |
+| The expansion to be agreed | That the customer accepts the proposal, and what was proposed | Sales & customer contracts (Account executive; Customer terms negotiation, input "The terms to agree"). Open: no context-map row carries it | *Proposed:* Open, as above |
 | That the opportunity is closed | A fact about the opportunity, and whether it was not pursued or declined | Customer success & accounts | no |
-| Expansion signals | What more the customer needs, or why it declines | Customer feedback & discovery (context map, section 1: "renewal & expansion signals"; same domain) | Open: whether signals name a person is not recorded |
-| The request for setup on an expansion | That the changed subscription needs new configuration, data migration or integration | Customer onboarding & education, Onboarding specialist, who confirms the scope (same domain; steward survey, Customer Experience 2; `pt:catalog/contract/customer-onboarding`, precondition 5) | Open, as above |
+| Expansion signals | What more the customer needs, or why it declines | Customer feedback & discovery (context map, section 1: "renewal & expansion signals"; same domain) | *Proposed:* Open: whether signals name a person is not recorded |
+| The request for setup on an expansion | That the changed subscription needs new configuration, data migration or integration | Customer onboarding & education, Onboarding specialist, who confirms the scope (same domain; steward survey, Customer Experience 2; `pt:catalog/contract/customer-onboarding`, precondition 5) | *Proposed:* Open, as above |
 
 ## Preconditions
 
@@ -58,7 +59,7 @@ Promises a customer that an opportunity to use more of the product is put to it 
 
 ## Guarantees
 
-1. An opportunity is pursued with the customer only on the Customer success partner's decision; an opportunity identified from usage alone is put to no customer ("An identified opportunity is pursued only by a person's decision"; rests on the candidate mode).
+1. *Proposed.* An opportunity is pursued with the customer only on the Customer success partner's decision; an opportunity identified from usage alone is put to no customer ("An identified opportunity is pursued only by a person's decision"; rests on the candidate mode).
 2. A proposal is made on the plans and prices the team has set ("A proposal the customer accepts is brought to be agreed, and agrees nothing itself").
 3. An expansion the customer accepts is brought to Sales & customer contracts to be agreed (same scenario).
 4. Account expansion agrees no terms, signs no contract, sets no price and changes no subscription (same scenario).
@@ -77,17 +78,17 @@ Promises a customer that an opportunity to use more of the product is put to it 
 | --- | --- | --- | --- |
 | An opportunity is to be recorded for a customer with no signed contract in the register | `pt.not-found.customer-contract-not-in-register` | No expansion opportunity is recorded; a prospect is a sales opportunity | Takes a prospect to Opportunity management, or has the register brought up to date |
 | A decision, a proposal or an outcome is asked for and no opportunity is recorded | `pt.not-ready.no-expansion-opportunity` | Nothing is put to the customer | Records the opportunity and what shows it first |
-| A proposal is to be put to the customer and the Customer success partner has not decided to pursue the opportunity | `pt.not-ready.expansion-pursuit-not-decided` | Nothing is put to the customer (guarantee 1) | Has the Customer success partner decide |
+| *Proposed.* A proposal is to be put to the customer and the Customer success partner has not decided to pursue the opportunity | `pt.not-ready.expansion-pursuit-not-decided` | Nothing is put to the customer (guarantee 1) | Has the Customer success partner decide |
 | A proposal is to be made and the team has set no plans and prices | `pt.not-ready.prices-and-plans-not-set` | Nothing is proposed | Has the prices and plans set (Pricing & subscriptions) |
 | An expansion is to be brought to be agreed and the customer has not accepted a proposal | `pt.not-ready.expansion-proposal-not-accepted` | Nothing is brought to Sales & customer contracts (precondition 4) | Waits for the customer's answer, or closes the opportunity |
 | Something is asked of an opportunity that is closed | `pt.declined.expansion-opportunity-closed` | The opportunity stays closed (guarantee 5) | Records a new opportunity if one is shown again |
 | Account expansion is asked to agree terms, sign, set a price or change the subscription | `pt.not-permitted.expansion-agrees-no-terms` | No terms are agreed, nothing is signed, no price is set and no subscription changes (guarantee 4) | Takes terms to Customer terms negotiation, the contract to Contract signature routing, the subscription to Subscription order handling, a price to Price setting |
 | An accepted proposal is to be treated as agreed terms or a signed contract | `pt.not-permitted.agreed-terms-not-a-signed-contract` | Nobody is bound | Takes the final contract to Contract signature routing |
-| An opportunity is looked for and none is recorded | `pt.not-found.expansion-opportunity-not-found` | Nothing is returned | Checks whether an opportunity was recorded |
-| The opportunity needs something no set plan offers, and no rule says what follows | `pt.undecided.expansion-beyond-set-plans` | Nothing is proposed on an assumed plan or price | Stops and raises the open question (open question 3) |
-| It must be said what use of a customer's usage data to propose an expansion is permitted, and no rule says | `pt.undecided.usage-data-for-expansion` | Nothing is assumed permitted | Stops and raises the open question (open question 4) |
-| The expansion or the analysis behind it is to cross between subdomains of different domains and no agreed message carries it | `pt.undecided.expansion-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 1) |
-| The customer withdraws after accepting a proposal | `pt.withdrawn.customer-withdrew-expansion` | Nothing further is brought to be agreed. Open: what else follows | Open (open question 6) |
+| *Proposed.* An opportunity is looked for and none is recorded | `pt.not-found.expansion-opportunity-not-found` | Nothing is returned | Checks whether an opportunity was recorded |
+| *Proposed.* The opportunity needs something no set plan offers, and no rule says what follows | `pt.undecided.expansion-beyond-set-plans` | Nothing is proposed on an assumed plan or price | Stops and raises the open question (open question 3) |
+| *Proposed.* It must be said what use of a customer's usage data to propose an expansion is permitted, and no rule says | `pt.undecided.usage-data-for-expansion` | Nothing is assumed permitted | Stops and raises the open question (open question 4) |
+| *Proposed.* The expansion or the analysis behind it is to cross between subdomains of different domains and no agreed message carries it | `pt.undecided.expansion-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 1) |
+| *Proposed.* The customer withdraws after accepting a proposal | `pt.withdrawn.customer-withdrew-expansion` | Nothing further is brought to be agreed. Open: what else follows | Open (open question 6) |
 
 ## Rules enforced
 

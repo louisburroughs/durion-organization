@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/hiring-procedures
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/hiring-procedures
@@ -25,7 +26,7 @@ Promises every team that the corporate hiring procedures it must hire within are
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Employment rules | The rules that make hiring lawful, with their jurisdiction | Compliance (context map: "Employment rules", "Hiring must be lawful") | no | when a rule changes |
-| A lesson from a hire, or a team's request | What prompted a revision | Any team. Open: no capability collects it (entry, open question 5) | no | when a revision is asked for |
+| *Proposed.* A lesson from a hire, or a team's request | What prompted a revision | Any team. Open: no capability collects it (entry, open question 5) | no | when a revision is asked for |
 | A team's membership need | That a team has agreed by consensus it needs a new member | Membership & hiring (Product Team) | no | when the procedures are used to open a vacancy |
 
 ## Outputs
@@ -34,13 +35,13 @@ Promises every team that the corporate hiring procedures it must hire within are
 | --- | --- | --- | --- |
 | The published hiring procedures | The corporate procedures a team hires within. Their content is Open (entry, open question 1) | Every team's Membership & hiring | no |
 | The published conditions of employment, carried with the procedures | See [conditions of employment publication](conditions-of-employment-publication.md) | Every team's Membership & hiring | no |
-| The current procedures, for training and screening criteria | Same procedures | People Enablement (Business Support). Open: no context-map row or agreed message carries them (entry, open question 6) | no |
+| *Proposed.* The current procedures, for training and screening criteria | Same procedures | People Enablement (Business Support). Open: no context-map row or agreed message carries them (entry, open question 6) | no |
 
 ## Preconditions
 
 1. For use in a vacancy: the hiring procedures are published for every team (specification, "A team opens a vacancy within the published hiring procedures"). Made true by this capability.
 2. For use in a vacancy: the team has agreed by consensus that it needs a new member (same scenario; `pt:catalog/invariant/consensus-not-voting`).
-3. For a revision: Open. Which role approves the procedures is a candidate only (entry, open question 2).
+3. *Proposed.* For a revision: Open. Which role approves the procedures is a candidate only (entry, open question 2).
 
 ## Guarantees
 
@@ -53,8 +54,8 @@ Promises every team that the corporate hiring procedures it must hire within are
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No hiring procedures are published yet (operating model, "To define") | `mgmt.undecided.hiring-procedures-not-defined` | Open: what a team does meanwhile is not recorded | Stops and raises the open question (Product Team domain map, open question 3) |
-| A team's hire does not fit the procedures | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the handling is not recorded | Stops and raises the open question |
+| *Proposed.* No hiring procedures are published yet (operating model, "To define") | `mgmt.undecided.hiring-procedures-not-defined` | Open: what a team does meanwhile is not recorded | Stops and raises the open question (Product Team domain map, open question 3) |
+| *Proposed.* A team's hire does not fit the procedures | `mgmt.undecided.hire-outside-procedures-budget-or-rate` | Open: the handling is not recorded | Stops and raises the open question |
 
 ## Rules enforced
 

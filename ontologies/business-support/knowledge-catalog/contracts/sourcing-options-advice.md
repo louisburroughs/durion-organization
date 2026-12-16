@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/sourcing-options-advice
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/sourcing-options-advice
@@ -39,10 +40,10 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 | The need | What the team needs a good or an outside service for, as the team states it (specification, Background) | Purchasing & outside services (Product Team) | no. A vendor may be a sole trader, recorded by trading name only, with privacy requirements applying (C-02, bss5-061); whether that changes this flag is open (Open question 8) | always |
 | Partner requirements | What the team needs from a recruiting partner (Recruiting partner search contract, Outputs) | Recruiting partner sourcing (Business Support), over the row "partner requirements" | no | when the need is a recruiting partner |
 | The team's budget | Only the budget line and amount the team shares with its request; nothing of a team's budget passes automatically over the row "team budgets" (third open register bss3-034, 10 December 2026) | The team itself, with its request (Purchasing & outside services, Product Team) | no (subject to the "team budgets" contract's open question 4) | when the team shares it |
-| Vendors held for every product | Which vendors every product depends on are held in the Management Team's Procurement | Procurement (Management Team). No context-map row carries it (Open question 2) | no | when one may serve the need |
+| Vendors held for every product | Which vendors every product depends on are held in the Management Team's Procurement | *Proposed:* Procurement (Management Team). No context-map row carries it (Open question 2) | no | when one may serve the need |
 | Procurement's published list of shared vendors | Which providers are "used across teams": a provider is on the list once a second Durion team uses it or asks to use it for the same kind of service; Procurement adds it and keeps and publishes the list (The Board, fourth open register P-16, bss4-070, option A) | Procurement (Management Team), as the event `mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed` (fifth open register mgmt5-028) | no | when the need may be for something used across teams, including an AI model provider account |
-| Vendors already in use | Pointers to vendors already in use (graph, Vendor relationship advisor's contribution) | Vendor management advice (same domain). What is held is not recorded: "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap) | no | Open |
-| Guide to the open sourcing routes | The self-service guide (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
+| Vendors already in use | Pointers to vendors already in use (graph, Vendor relationship advisor's contribution) | Vendor management advice (same domain). What is held is not recorded: "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap) | no | *Proposed:* Open |
+| *Proposed.* Guide to the open sourcing routes | The self-service guide (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
 | Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record, which may hold personal data, does not cross | conditional: in `bss:journey/vendor-failure-advice`, when the failure was such an incident |
 
 ## Outputs
@@ -50,8 +51,8 @@ Promises a team that asks for it the sourcing routes open to it for the need it 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Sourcing options | The sourcing routes open to the team for its need, with a pointer to a vendor held for every product where one serves the need; advice the team may follow or not | Purchasing & outside services (Product Team). In this journey, through Recruiting partner sourcing in one hand-back with the fitting partners (guarantee 6; People Enablement 11). For Business Support's own outside help, the owning role that asked (Service Management 1) | no (subject to Open question 8) |
-| The vendors under consideration | Which vendors the options brought into view, for guidance on the team's choice | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 5) | no (subject to Open question 8) |
-| Record of the advice | Open (entry, open question 11) | Open | Open |
+| *Proposed.* The vendors under consideration | Which vendors the options brought into view, for guidance on the team's choice | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 5) | no (subject to Open question 8) |
+| *Proposed.* Record of the advice | Open (entry, open question 11) | Open | Open |
 
 ## Preconditions
 
@@ -79,13 +80,13 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | The need is not stated, or, for a recruiting partner, no partner requirements have arrived (precondition 2) | `bss.not-ready.sourcing-need-not-stated` | Nothing is set out; nothing is decided for the team | States the need, then asks again |
 | The capability is asked to choose the route or the vendor, or to place the order | `bss.declined.sourcing-decision-stays-with-team` | Nothing is chosen or ordered (guarantees 4 and 5) | The team decides and buys within its limits |
-| It must be known which vendors are held in the Management Team's Procurement | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2). Whether the team must use a held vendor is settled: it need not (guarantee 6) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
-| A route depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` (existing) | No limit is set, assumed or waived (guarantee 5) | Raises the open question; the routes are still set out |
-| The request comes from a team that is neither a Product Team nor Business Support buying outside coaching or legal help for its own services | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
-| It must be known whether a purchase is unusual or large enough for a person to join | `bss.undecided.person-joining-sourcing-advice` | Open | Open: Open question 9 |
-| The vendors under consideration are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` | Nothing is passed on by an unrecorded rule | The team states its vendors when it asks for selection guidance; the open question stays raised (Open question 5) |
-| The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
-| Sourcing options are looked for and none has been given | `bss.not-found.no-sourcing-options-given` | Nothing is returned as advice | Asks for the advice |
+| *Proposed.* It must be known which vendors are held in the Management Team's Procurement | `bss.undecided.shared-vendor-pointer-source` | No vendor is presented as held for every product on a guess (guarantee 2). Whether the team must use a held vendor is settled: it need not (guarantee 6) | Open: Open question 2; the team may ask the Management Team's Procurement itself |
+| *Proposed.* A route depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` (existing) | No limit is set, assumed or waived (guarantee 5) | Raises the open question; the routes are still set out |
+| *Proposed.* The request comes from a team that is neither a Product Team nor Business Support buying outside coaching or legal help for its own services | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 4 |
+| *Proposed.* It must be known whether a purchase is unusual or large enough for a person to join | `bss.undecided.person-joining-sourcing-advice` | Open | Open: Open question 9 |
+| *Proposed.* The vendors under consideration are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` | Nothing is passed on by an unrecorded rule | The team states its vendors when it asks for selection guidance; the open question stays raised (Open question 5) |
+| *Proposed.* The review afterwards finds advice already handed over to be wrong | `bss.undecided.sourcing-options-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 9 |
+| *Proposed.* Sourcing options are looked for and none has been given | `bss.not-found.no-sourcing-options-given` | Nothing is returned as advice | Asks for the advice |
 
 A need that is a technical component is no longer an error: it is pointed to a service request to the Technical Team (guarantee 7; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here; it is retired (second open register, point 16, confirmed 10 December 2026). A budget the team has not shared is not an error either: no budget is assumed, and `bss.undecided.team-budget-handover-to-sourcing` is retired (third open register bss3-034).
 

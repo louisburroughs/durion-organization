@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/membership-hiring-to-employment-separation-team-members-resignation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -33,13 +34,13 @@ Membership & hiring (Business Support Team, Team Management) owns what is expose
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The member's resignation | That a Business Support Team member has told the team the member is resigning. What else it holds is Open (open question 1) | yes; held in Membership & hiring, and in Employment & separation once passed on | Once a person holding the Business Support membership coordinator role has received it in the team. Any time limit is Open (open question 2) |
+| The member's resignation | That a Business Support Team member has told the team the member is resigning. *Proposed:* What else it holds is Open (open question 1) | yes; held in Membership & hiring, and in Employment & separation once passed on | Once a person holding the Business Support membership coordinator role has received it in the team. *Proposed:* Any time limit is Open (open question 2) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing recorded | No source says the team needs anything back from Employment & separation to pass a resignation on. What the team is told afterwards is Open (open question 3) | Open | Open |
+| *Proposed.* Nothing recorded | No source says the team needs anything back from Employment & separation to pass a resignation on. What the team is told afterwards is Open (open question 3) | Open | Open |
 
 ## Permitted interactions
 
@@ -48,14 +49,14 @@ This is an **agreed message** from the team to the Management Team. It is not an
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Membership & hiring (Business Support Team) | Receive the member's resignation; pass it to Employment & separation | End, settle or change anything of the member's employment (`mgmt:catalog/invariant/only-management-ends-employment`; Decisions from review, "Where is a team member's resignation handled?") |
-| Employment & separation (Management Team) | Take the resignation and handle the employment side (`mgmt:catalog/contract/offboarding`, inputs and guarantee 5) | Open: nothing recorded |
+| Employment & separation (Management Team) | Take the resignation and handle the employment side (`mgmt:catalog/contract/offboarding`, inputs and guarantee 5) | *Proposed:* Take over the team's side of the departure, which stays with the team (`mgmt:catalog/contract/offboarding`, guarantee 5) |
 
 ## Shared meaning
 
 | Term | Glossary | Note |
 | --- | --- | --- |
-| Resignation (of a team member) | Technical Team | In the Technical Team glossary (draft); not yet in the Business Support glossary. Whether one definition serves every team is open (open question 6) |
-| Employment side | Management Team | Proposed term; not yet in a glossary. The decision's wording: "passes to Employment & separation for the employment side" |
+| *Proposed.* Resignation (of a team member) | Technical Team | In the Technical Team glossary (draft); not yet in the Business Support glossary. Whether one definition serves every team is open (open question 6) |
+| *Proposed.* Employment side | Management Team | Proposed term; not yet in a glossary. The decision's wording: "passes to Employment & separation for the employment side" |
 | Offboarding | Management Team | In the Management glossary: closing out the employment of anyone who leaves, including "by resignation passed on by the member's team" |
 
 ## Error behaviour
@@ -65,7 +66,7 @@ This is an **agreed message** from the team to the Management Team. It is not an
 | A resignation is to be passed on and none has been received in the team | `bss.not-ready.resignation-not-received` | Nothing; nothing is passed |
 | The person concerned is not a member of the Business Support Team | `bss.not-found.person-not-a-team-member` | Nothing; the resignation comes from the person's own team |
 | The team is asked to handle the employment side | `bss.not-permitted.employment-side-outside-the-team` | Employment & separation handles it |
-| The member withdraws a resignation that has been passed on | `bss.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (open question 4) |
+| *Proposed.* The member withdraws a resignation that has been passed on | `bss.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded (open question 4) |
 
 ## Links
 
@@ -80,7 +81,7 @@ This is an **agreed message** from the team to the Management Team. It is not an
 2. Any time within which a resignation is passed on. None is recorded.
 3. What Employment & separation tells the team afterwards. No row carries anything back; the offboarding contract leaves "What the person's team is told" open.
 4. A resignation withdrawn after it has been passed on.
-5. Which Management capability takes the resignation in: `bss:journey/member-resignation` names Offboarding at stage 2, and the offboarding contract lists the resignation as an input. For the Management Team's side to confirm.
+5. Settled; no longer open: Offboarding takes the resignation in (`bss:journey/member-resignation`, stage 2; Management offboarding entry, Starts when; `offboarding.feature`).
 6. Whether the rows of the three teams (Product Team, Business Support, Technical) and the Management Team's own should be one contract written once, with one glossary term.
-7. Whether a member's retirement travels by this message: the row names a resignation only.
+7. Settled; no longer open: a retirement travels by the resignation route (Management offboarding entry, Exceptions; steward survey, Human Resources 2, as amended).
 8. Law on resignation: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

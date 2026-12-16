@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -22,7 +23,9 @@ sources:
   - mgmt:catalog/specification/aggregate-people-risk-reporting
   - mgmt:catalog/policy/people-risk-reported-in-aggregate-only
   - mgmt:catalog/contract/enterprise-risk-register
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles accepted, approval rounds 3 and 4a)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-15)
+  - ontologies/management/domain-models/reviews/open-register-4/FINAL-SET.md (mgmt4-048)
 ---
 
 # Aggregate people risk: cross-domain contract
@@ -47,13 +50,13 @@ Source capability: `mgmt:capability/aggregate-people-risk-reporting` (graph: "de
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The approved people-risk report | Aggregate people-risk signals, such as burnout, attrition or health and safety trends, in Human Resources' own terms. Open: which signals it must contain (open question 1) | no | When the Well-being and safety coordinator has approved it (capability contract, guarantee 2). Open: how often (open question 1) |
+| The approved people-risk report | Aggregate people-risk signals, such as burnout, attrition or health and safety trends, in Human Resources' own terms. *Proposed:* Open: which signals it must contain (open question 1) | no | When the Well-being and safety coordinator has approved it (capability contract, guarantee 2). *Proposed:* Open: how often (open question 1) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| That Enterprise risk's reporting cycle has opened | A fact about the cycle (`mgmt:journey/people-risk-reporting`, trigger) | no | At each cycle. Open: how Organizational well-being is told, and the period (open question 2) |
+| That Enterprise risk's reporting cycle has opened | A fact about the cycle (`mgmt:journey/people-risk-reporting`, trigger) | no | At each cycle. *Proposed:* Open: how Organizational well-being is told, and the period (open question 2) |
 
 No fact about a named person crosses this link in either direction.
 
@@ -63,7 +66,7 @@ Kind of interface: a report from one domain to Risk & Compliance in the reportin
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Organizational well-being | Report people risk in aggregate, in its own terms | Pass a fact about one person, or a report no person has approved (capability contract, guarantees 2 and 3) |
+| Organizational well-being | Report people risk in aggregate, in its own terms | Pass a fact about one person, or *Proposed:* a report no person has approved (capability contract, guarantees 2 and 3) |
 | Organizational well-being | | Be required to report in the risk taxonomy: "other domains never have to adopt it" (context map, section 2) |
 | Enterprise risk | Translate the report into its risk taxonomy, record it and treat it as risk | Ask for, or be given, the facts about one person behind a trend (capability contract, guarantee 5) |
 | Enterprise risk | | Decide a well-being programme, a pay and reward decision or any other response inside Human Resources on this link: those sit in Human Resources |
@@ -75,19 +78,19 @@ Whether Enterprise risk may ask for a report outside its cycle, or for a finer b
 | Term | Glossary | Note |
 | --- | --- | --- |
 | Aggregate people risk | none | The context-map row's words; in no glossary (reported for the Management glossary) |
-| People-risk report | none | *Proposed term* for what crosses; in no glossary (reported for the Management glossary) |
+| *Proposed.* People-risk report | none | *Proposed term* for what crosses; in no glossary (reported for the Management glossary) |
 | Risk report | Management | The receiving side's term for any report in the reporter's own terms |
 | Health and safety trends | Management | One kind of signal a people-risk report may carry |
-| Engagement signals | Management | They stay inside Human Resources; whether a people-risk report draws on them is open |
+| Engagement signals | Management | They stay inside Human Resources; a people-risk report may take in engagement figures in aggregate (fourth open register, mgmt4-048) |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A fact about one person is offered or asked for on this link | `mgmt.not-permitted.individual-data-in-risk-reporting` | Supplies, or asks for, the aggregate |
-| A report is asked for and none has been approved | `mgmt.not-ready.people-risk-report-not-approved` | Waits for the approved report |
+| *Proposed.* A report is asked for and none has been approved | `mgmt.not-ready.people-risk-report-not-approved` | Waits for the approved report |
 | A breakdown is asked for, or a report would show, a group so small it could point to one person (fewer than 5 people; third open register, P-15) | `mgmt.not-permitted.fact-identifies-a-person` (existing; replaces `mgmt.undecided.people-risk-aggregation-level`, second confirmation cycle, Q-044, 10 December 2026) | The group is merged with another or withheld, and the reason is given to Enterprise risk (Risk & Compliance 7); for the Management Team while it has fewer than 5 members, its figures are merged into the corporate group, then a company-wide total, else withheld, and role facts may still be reported at role level (fourth open register, mgmt4-048). Enterprise risk works from the merged figure or the stated reason |
-| What a report must contain, or when it is made, is needed and not defined | `mgmt.undecided.people-risk-report-content-and-timing` | Stops and raises the open question |
+| *Proposed.* What a report must contain, or when it is made, is needed and not defined | `mgmt.undecided.people-risk-report-content-and-timing` | Stops and raises the open question |
 
 ## Links
 
@@ -95,7 +98,7 @@ Whether Enterprise risk may ask for a report outside its cycle, or for a finer b
 - Specifications: [`../specifications/aggregate-people-risk-reporting.feature`](../specifications/aggregate-people-risk-reporting.feature)
 - Capability entry: [`../capabilities/aggregate-people-risk-reporting.md`](../capabilities/aggregate-people-risk-reporting.md)
 - Rules: [`../policies/people-risk-reported-in-aggregate-only.md`](../policies/people-risk-reported-in-aggregate-only.md)
-- Decisions: none recorded for this link.
+- Decisions: third open register, P-15; second confirmation cycle, Q-044; steward survey Risk & Compliance 7; fourth open register, mgmt4-048.
 
 ## Open questions
 
@@ -103,4 +106,4 @@ Whether Enterprise risk may ask for a report outside its cycle, or for a finer b
 2. Whether Enterprise risk needs to ask for anything beyond the opening of its cycle, and how the opening is made known. The row runs one way.
 3. Whether anything comes back on this link: risk insight sharing (`mgmt:capability/risk-insight-sharing`) returns insight to the reporting domains in `mgmt:journey/enterprise-risk-reporting-cycle`, stage 6, with no context-map row from Enterprise risk to Organizational well-being.
 4. Whether a team's own people-risk signal (for example a single-person dependency) crosses on this link or on the team's own, which no map records.
-5. That `mgmt:capability/enterprise-risk-register` is the receiving end is taken from its contract; it is for `mgmt-risk-compliance` to confirm.
+5. That `mgmt:capability/enterprise-risk-register` is the receiving end (operation `record-risk-report`) is taken from its contract, and `mgmt-risk-compliance` has confirmed it.

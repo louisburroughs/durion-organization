@@ -1,8 +1,9 @@
 ---
 id: bss:catalog/contract/external-coach-engagement
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: bss:capability/external-coach-engagement
@@ -46,7 +47,7 @@ The purchase, the contract and its signature are **not** outputs of this capabil
 2. The provider's terms are translated at the edge and do not become Business Support's own terms (same scenario; context map, section 3).
 3. The engagement signs nothing: the contract with the provider is signed under delegated authority within the limits, or by the Management Team above them (scenario "Engaging an outside coach signs no contract").
 4. No outside mediator is arranged; a team that wants one is told it may buy one itself within its limits (scenario "An outside mediator is not arranged").
-5. The need is scoped and the terms are translated by a person; AI helps with paperwork only, chooses no provider and agrees no terms (scenario "A person scopes the need and AI only helps with paperwork").
+5. *Proposed.* The need is scoped and the terms are translated by a person; AI helps with paperwork only, chooses no provider and agrees no terms (scenario "A person scopes the need and AI only helps with paperwork").
 6. Nothing that was said in an in-house Coaching & Advice engagement is passed on outside it beyond what the confidentiality wall lets cross (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). Only the coaching need the coached person has agreed goes to the provider, and only process history (sessions held, finished or not) comes back, never coaching content (scenarios "Only the coaching need the coached person has agreed goes to the outside coach" and "Only process history comes back from the outside coach"; steward survey, Service Management 3).
 7. The Self-management coach starts the engagement; the Business Support work coordinator only coordinates (scenario "The Self-management coach starts the engagement and the work coordinator only coordinates"; steward survey, Service Management 2).
 8. A provider that does not deliver returns the matter to the Business Support Team's choice of remedy (stage 3 of the shortfall journey), and the need is not recorded as met (scenario "A provider that does not deliver returns the matter to the choice of remedy"; steward survey, Service Management 2).
@@ -60,11 +61,11 @@ The purchase, the contract and its signature are **not** outputs of this capabil
 | The engagement is asked to sign, or to stand for, the contract with the provider | `bss.not-permitted.signing-outside-signature-authority` (exists) | Nothing is signed | The contract goes to signature under delegated authority or to the Management Team |
 | An outside mediator is asked for | `bss.declined.outside-mediator-not-arranged` | No mediator is arranged | The team buys one itself within its limits, or asks for conflict coaching |
 | The provider does not deliver the coaching | `bss.provider-unavailable.outside-coaching-provider-not-delivered` | The need is not recorded as met (guarantee 8) | The matter returns to the Business Support Team's choice of remedy, stage 3 of the shortfall journey |
-| The fee or the contract must be tested against the outside-buying or signature limit | `bss.undecided.delegated-limit-values` (exists) | As that code states | Raises the open question |
+| *Proposed.* The fee or the contract must be tested against the outside-buying or signature limit | `bss.undecided.delegated-limit-values` (exists) | As that code states | Raises the open question |
 | Something of the need beyond what the coached person has agreed, or anything said in coaching, is to be told to the provider, or the provider is to report back more than process history | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing beyond the agreed need goes to the provider, and nothing beyond process history comes back (guarantee 6) | Hands over only the agreed need; records only process history |
-| The confidentiality terms written into the provider's contract must be known | `bss.undecided.outside-coaching-confidentiality-terms` | Nothing said in coaching is passed to or from the provider | Raises the open question (open question 3) |
+| *Proposed.* The confidentiality terms written into the provider's contract must be known | `bss.undecided.outside-coaching-confidentiality-terms` | Nothing said in coaching is passed to or from the provider | Raises the open question (open question 3) |
 | Somebody outside the coaching asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken |
-| It must be known whether the engagement has ended, or what may be kept of it | `bss.undecided.team-coaching-engagement-end` (exists) | Nothing said is recorded as an outcome | Raises the open question (open question 6) |
+| *Proposed.* It must be known whether the engagement has ended, or what may be kept of it | `bss.undecided.team-coaching-engagement-end` (exists) | Nothing said is recorded as an outcome | Raises the open question (open question 6) |
 
 ## Rules enforced
 

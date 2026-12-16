@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/existing-investor-relations-to-strategy-investor-feedback
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -21,7 +22,8 @@ sources:
   - mgmt:catalog/capability/investor-feedback-handling
   - mgmt:catalog/specification/investor-feedback-handling
   - mgmt:catalog/contract/investor-feedback-handling
-  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/knowledge-graph/graph.yaml (capabilities and roles)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Investor feedback: cross-domain contract
@@ -46,15 +48,15 @@ Source capability: `mgmt:capability/investor-feedback-handling` (graph edge to S
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| Investor feedback | What investors and shareholders expect and have said, confirmed by the accountable role holder in Existing investor relations. Open: attributed to an investor, or themes only (open question 1) | Open; flagged yes until decided | When feedback has been gathered and confirmed (investor feedback handling contract, guarantees 1 and 2) |
+| Investor feedback | What investors and shareholders expect and have said, *Proposed:* confirmed by the accountable role holder in Existing investor relations. *Proposed:* Open: attributed to an investor, or themes only (open question 1) | *Proposed:* Open; flagged yes until decided | When feedback has been gathered and confirmed (investor feedback handling contract, guarantees 1 and 2) |
 
-An unconfirmed summary is never exposed as the investors' feedback (investor feedback handling contract, guarantee 2).
+*Proposed:* An unconfirmed summary is never exposed as the investors' feedback (investor feedback handling contract, guarantee 2).
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The wish to have investor feedback for the strategy | That the strategy is being renewed or questioned (trigger of `mgmt:journey/corporate-strategy-cycle`) | no | When Strategy asks. Open: whether feedback is also passed without being asked for, after each report (`mgmt:journey/investor-reporting-cycle`, stage 6, suggests so) |
+| The wish to have investor feedback for the strategy | That the strategy is being renewed or questioned (trigger of `mgmt:journey/corporate-strategy-cycle`) | no | When Strategy asks. *Proposed:* Open: whether feedback is also passed without being asked for, after each report (`mgmt:journey/investor-reporting-cycle`, stage 6, suggests so) |
 
 ## Permitted interactions
 
@@ -62,10 +64,10 @@ Kind of interface: an agreed message between two domains of one team.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Existing investor relations | Pass on feedback it has gathered and confirmed | Pass an unconfirmed summary as the investors' feedback |
+| Existing investor relations | Pass on feedback it has gathered and confirmed | *Proposed:* Pass an unconfirmed summary as the investors' feedback |
 | Existing investor relations | | Set or change a theme or goal, or promise an investor anything about the strategy: that sits in Strategy (domain map) |
 | Strategy | Read the feedback and weigh it in the strategy | Treat the feedback as an instruction: it informs the strategy |
-| Strategy | Ask for feedback when the strategy is renewed or questioned | Open: whether Strategy may gather feedback from investors directly. The context map connects investors to Existing investor relations only (open question 2) |
+| Strategy | Ask for feedback when the strategy is renewed or questioned | Gather feedback from investors directly: investors reach Strategy only through Existing investor relations (Strategy & Governance 2) |
 
 ## Shared meaning
 
@@ -79,20 +81,20 @@ Kind of interface: an agreed message between two domains of one team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| Feedback is asked for and none has been gathered | `mgmt.not-found.investor-feedback-not-gathered` | Strategy waits or asks that feedback be gathered; what it does meanwhile is open |
-| Feedback naming the investor who gave it is asked for | `mgmt.undecided.investor-feedback-attribution` | Stop and raise the open question |
-| Feedback that is not about strategy is to be passed on this link | `mgmt.undecided.investor-feedback-outside-strategy` | Stop and raise the open question |
+| *Proposed.* Feedback is asked for and none has been gathered | `mgmt.not-found.investor-feedback-not-gathered` | Strategy waits or asks that feedback be gathered; what it does meanwhile is open |
+| *Proposed.* Feedback naming the investor who gave it is asked for | `mgmt.undecided.investor-feedback-attribution` | Stop and raise the open question |
+| *Proposed.* Feedback that is not about strategy is to be passed on this link | `mgmt.undecided.investor-feedback-outside-strategy` | Stop and raise the open question |
 
 ## Links
 
-- Capability contracts on each side: Existing investor relations: [`investor-feedback-handling`](investor-feedback-handling.md). Strategy: `mgmt:catalog/contract/investor-feedback-intake` (written by Strategy & Governance).
+- Capability contracts on each side: Existing investor relations: [`investor-feedback-handling`](investor-feedback-handling.md). Strategy: [`investor-feedback-intake`](investor-feedback-intake.md).
 - Specifications: [`../specifications/investor-feedback-handling.feature`](../specifications/investor-feedback-handling.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md) (for what is said to investors; nothing on this link leaves the company).
-- Decisions: Management domain map, Decisions from review, "Is investor relations its own domain?"
+- Decisions: Management domain map, Decisions from review, "Is investor relations its own domain?"; steward survey, Strategy & Governance 2.
 
 ## Open questions
 
 1. Whether feedback crosses attributed to an investor or as themes only, and so whether personal data crosses this link.
-2. Whether Strategy may hear investors directly. Strategy's capability takes in investor "expectations and feedback"; the only external-party row for investors ends in Existing investor relations.
+2. Settled (Strategy & Governance 2): no; investor input reaches Strategy only through Existing investor relations.
 3. Whether Strategy returns anything on this link (for example what became of the feedback, for a reply to investors). Nothing records it; the row runs one way.
 4. Whether feedback passes on request, after every report, or both.

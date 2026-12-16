@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/government-inquiry-response
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/government-inquiry-response
@@ -14,6 +15,8 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - bss:catalog/policy/who-may-request-a-legal-hold
   - bss:catalog/contract/legal-hold-handling
+  - mgmt:catalog/contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  - mgmt:catalog/contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
@@ -37,30 +40,31 @@ Promises the corporation that an inquiry or audit a government agency opens, on 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The notice that opens an inquiry or audit | What the agency has opened, on which subject, and what it asks for | Regulators & government agencies (external party, through Compliance's anti-corruption layer); passed on inside Compliance by `mgmt:capability/regulatory-filings-and-inspections`. Open: how official mail received in Governance reaches Compliance (no context-map row) | Open: depends on the notice | always |
-| Facts and records for a government inquiry | What the subdomain that knows the subject supplies | Tax & statutory filings; Payroll & benefits (context-map rows). Open, no row: Employment & separation, Governance, Privacy & data protection (Business Support) | Open: yes where the subject is a person's employment, pay or data (entry, open question 8); the record stays with the subdomain that holds it | to prepare a response |
+| The notice that opens an inquiry or audit | What the agency has opened, on which subject, and what it asks for | Regulators & government agencies (external party, through Compliance's anti-corruption layer); passed on inside Compliance by `mgmt:capability/regulatory-filings-and-inspections`. *Proposed:* Open: how official mail received in Governance reaches Compliance (no context-map row) | Open: depends on the notice | always |
+| Facts and records for a government inquiry | What the subdomain that knows the subject supplies | Tax & statutory filings; Payroll & benefits (context-map rows). *Proposed:* Open, no row: Employment & separation, Governance, Privacy & data protection (Business Support) | *Proposed:* Open: yes where the subject is a person's employment, pay or data (entry, open question 8); the record stays with the subdomain that holds it | to prepare a response |
 | The facts for an authority's later inquiry into a breach | What Privacy & data protection knows of the breach and the notice it gave; the notice itself went from Privacy & data protection on the Data protection authorities row | Privacy & data protection (Business Support; `bss:capability/breach-notification`, guarantee 8; steward survey, Business Support, Data Management & Security 7). Open: no context-map row | Open (as that contract's output) | when a data protection authority follows a breach notice with an inquiry |
-| A securities regulator's inquiry on an offering filing or periodic disclosure | That the securities regulator has raised an inquiry on a filing or disclosure that New or Existing investor relations submitted; Compliance takes it over and those subdomains supply the facts | New investor relations; Existing investor relations (steward survey Finance & Investor Relations 14). Open: no context-map row | no | when the securities regulator raises an inquiry |
-| The records handed over | The company records the inquiry calls for, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when records are called for |
+| A securities regulator's inquiry on an offering filing or periodic disclosure | That the securities regulator has raised an inquiry on a filing or disclosure that New or Existing investor relations submitted; Compliance takes it over and those subdomains supply the facts | New investor relations; Existing investor relations (context-map rows New and Existing investor relations / Compliance, "regulator inquiries handed over"; steward survey Finance & Investor Relations 14) | no | when the securities regulator raises an inquiry |
+| A regulator inquiry on a financing | That a regulator has raised an inquiry on a financing; Compliance leads it and Capital planning supplies facts and records | Capital planning (context-map row "A regulator inquiry on a financing"; open point 5, 9 December 2026) | *Proposed:* Open | when a regulator raises an inquiry on a financing |
+| *Proposed.* The records handed over | The company records the inquiry calls for, as produced | Records management & retention (Business Support; `bss:capability/records-production`). Open: no context-map row | Open: depends on the records | when records are called for |
 | The need for a legal hold | That a tax matter makes it necessary to preserve records | Tax & statutory filings (context-map row "The need for a legal hold") | no | when Tax & statutory filings needs a hold |
 | The Compliance officer's judgement on implication | Whether Accounting & financial reporting may be implicated, recorded in the hold request; if it cannot be ruled out the Records manager places the hold, otherwise the Financial controller approves and places it (fourth open register, R-01, mgmt4-073; R-27) | Compliance officer | no | for a hold on finance records |
-| Advice on the legal position | The legal constraints that apply to the response | Regulatory & compliance advisory (Business Support; `bss:capability/legal-constraint-explanation`); outside counsel, instructed for the inquiry in Disputes & claims (`mgmt:capability/outside-counsel-instruction`; steward survey Risk & Compliance 14) | no | Open |
-| The privacy review | That the Privacy officer has reviewed records found to hold personal data before they go to Compliance | Privacy & data protection (Business Support; steward survey Risk & Compliance 11). Open: no context-map row | no | only when personal data is found in the records |
+| Advice on the legal position | The legal constraints that apply to the response | Regulatory & compliance advisory (Business Support; `bss:capability/legal-constraint-explanation`); outside counsel, instructed for the inquiry in Disputes & claims (`mgmt:capability/outside-counsel-instruction`; steward survey Risk & Compliance 14) | no | *Proposed:* Open |
+| The privacy review | That the Privacy officer has reviewed records found to hold personal data before they go to Compliance | Privacy & data protection (Business Support; steward survey Risk & Compliance 11; context-map row "Privacy review when personal data is found in an inquiry") | no | only when personal data is found in the records |
 | A penalty or settlement decision | That a penalty or settlement with the agency has been decided in Disputes & claims, within delegated limits, by the CEO above a limit, or by the board for a material matter, and signed in Governance | Disputes & claims (`mgmt:capability/dispute-settlement-and-resolution`; same domain; steward survey Risk & Compliance 13) | no | when the outcome is a penalty or settlement |
 | That the response has passed the check of what leaves the company | The outcome of Compliance's half of the disclosure gate | Compliance (`mgmt:capability/outbound-disclosure-compliance-check`). Open: whether Governance's half applies | no | before a response is given |
 | The decision that a response is given | That the accountable role holder has decided the response goes to the agency | Compliance officer | no | before a response is given |
-| The outcome of the inquiry | What the agency concluded or required | Regulators & government agencies (external party) | Open | to close |
+| *Proposed.* The outcome of the inquiry | What the agency concluded or required | Regulators & government agencies (external party) | Open | to close |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The record of the inquiry | That an inquiry is open, its subject, the agency, what was asked and answered, and its outcome | Held in Compliance; the history of dealings goes to `mgmt:capability/regulator-relationship-management` | Open: no more about a person than the notice requires |
+| *Proposed.* The record of the inquiry | That an inquiry is open, its subject, the agency, what was asked and answered, and its outcome | Held in Compliance; the history of dealings goes to `mgmt:capability/regulator-relationship-management` | Open: no more about a person than the notice requires |
 | The legal hold request | That the inquiry needs records preserved, and which; a widening of the hold while facts are gathered; the request to release it at closure | Records management & retention (Business Support; context-map row "Legal hold requests, also on behalf of Tax & statutory filings"; steward survey Risk & Compliance 10) | Open: yes where it names a person whose records are to be preserved |
 | The request for outside counsel | That the inquiry needs outside counsel, which Disputes & claims instructs while Compliance leads the inquiry | Disputes & claims (`mgmt:capability/outside-counsel-instruction`; same domain; steward survey Risk & Compliance 14) | no |
 | The request for facts and records | What the subject's owner is asked to supply | The subdomain that knows the subject | Open |
 | The response | What the corporation states and hands to the agency | Regulators & government agencies (external party, through Compliance's anti-corruption layer) | Open: depends on what the agency asks |
-| The outcome, for carrying out | The findings or requirements to be fixed, recorded and reported | Compliance (`mgmt:capability/control-remediation-follow-up`); Enterprise risk (`mgmt:capability/enterprise-risk-register`). Open, no context-map row: Accounting & financial reporting (provisions), Governance (board reporting) | no |
+| The outcome, for carrying out | The findings or requirements to be fixed, recorded and reported | Compliance (`mgmt:capability/control-remediation-follow-up`); Enterprise risk (`mgmt:capability/enterprise-risk-register`). *Proposed:* Open, no context-map row: Accounting & financial reporting (provisions), Governance (board reporting) | no |
 
 ## Preconditions
 
@@ -75,7 +79,7 @@ Promises the corporation that an inquiry or audit a government agency opens, on 
 2. The response states only the facts and records the subdomain that knows the subject supplied; nothing is made up to complete it ("Facts and records come from the subdomain that knows the subject"; policy, point 2).
 3. A legal hold the inquiry needs is requested directly from Records management & retention; what the hold covers is set there ("A legal hold is requested directly from Records management & retention"; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
 4. A need for a legal hold in Tax & statutory filings reaches Records management & retention as a request from Compliance ("A need for a legal hold in Tax & statutory filings is requested through Compliance"; policy, point 3).
-5. Nothing is given to the agency until the accountable role holder has decided it; a drafted response gives nothing ("A response goes to the agency only from the single point of contact"; rests on the capability's candidate mode).
+5. Nothing is given to the agency until the accountable role holder has decided it; a drafted response gives nothing ("A response goes to the agency only from the single point of contact").
 6. Every response given is recorded with the inquiry, and the inquiry's record goes to the history of dealings with the regulator (same scenario, last Then; `mgmt:journey/government-inquiry-response`, stage 7).
 7. No records are preserved, kept or produced here: they stay with the subdomain that holds them and with Records management & retention. No scenario; it follows from the entry, "Where it sits".
 8. Compliance may widen a hold it requested while facts are gathered, and requests the release of every hold it requested when the inquiry closes ("A legal hold is widened while gathering and released at closure"; steward survey Risk & Compliance 10).
@@ -98,11 +102,11 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | A response is to be given and the role holder has not decided it | `mgmt.not-ready.inquiry-response-not-decided` (*new*) | Nothing is given to the agency (guarantee 5) | Takes the drafted response to the Compliance officer |
 | A response is to be given and it has not passed the check of what leaves the company | `mgmt.not-ready.disclosure-gate-not-passed` | The response does not leave the company | Takes it through the check |
 | Someone other than the single point of contact is to answer the agency | `mgmt.not-permitted.agency-contact-outside-compliance` (*new*) | Nothing is given to the agency from elsewhere (guarantee 1) | Passes what they have to Compliance |
-| It cannot be told whether a notice is routine or opens an inquiry or audit | `mgmt.undecided.routine-notice-or-inquiry` | The notice is not taken up as an inquiry on an assumption | Stops and raises the open question (entry, open question 1) |
-| Facts or records are needed from a subdomain and no agreed link carries them | `mgmt.undecided.inquiry-facts-handover-not-agreed` (*new*) | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 5) |
-| The inquiry turns into litigation | `mgmt.undecided.inquiry-turned-litigation` (*new*) | The inquiry stays recorded in Compliance | Stops and raises the open question with Disputes & claims (entry, open question 7) |
-| A response depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
-| It must be known whether Governance's half of the disclosure gate applies to a response | `mgmt.undecided.disclosure-gate-scope` | Open | Stops and raises the open question |
+| *Proposed.* It cannot be told whether a notice is routine or opens an inquiry or audit | `mgmt.undecided.routine-notice-or-inquiry` | The notice is not taken up as an inquiry on an assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* Facts or records are needed from a subdomain and no agreed link carries them | `mgmt.undecided.inquiry-facts-handover-not-agreed` (*new*) | Nothing is taken over an assumed link | Stops and raises the open question (entry, open question 5) |
+| *Proposed.* The inquiry turns into litigation | `mgmt.undecided.inquiry-turned-litigation` (*new*) | The inquiry stays recorded in Compliance | Stops and raises the open question with Disputes & claims (entry, open question 7) |
+| *Proposed.* A response depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
+| *Proposed.* It must be known whether Governance's half of the disclosure gate applies to a response | `mgmt.undecided.disclosure-gate-scope` | Open | Stops and raises the open question |
 
 Records management & retention raises its own codes on a legal hold request (`bss.not-ready.legal-hold-scope-not-approved`, `bss.declined.legal-hold-scope-not-accepted` and others in the Business Support Team's `errors.md`); they are not raised here.
 
@@ -111,7 +115,7 @@ Records management & retention raises its own codes on a legal hold request (`bs
 - `mgmt:catalog/policy/compliance-leads-every-government-inquiry`: guarantees 1, 2 and 4, and the `not-permitted` error.
 - `bss:catalog/policy/who-may-request-a-legal-hold`: guarantees 3 and 4 (Compliance is a direct requester; Tax goes through Compliance).
 - `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: precondition 4 and its `not-ready` error.
-- Guarantee 5 rests on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 5 rests on the decided scenario "A response goes to the agency only from the single point of contact", not on a catalog rule.
 - No external constraint is enforced: no law on a response, a deadline or preservation is in the RAG.
 
 ## Related capabilities
@@ -135,7 +139,7 @@ Not reported, because the sources do not show it: `requires` edges to Tax assess
 - Specification: [`../specifications/government-inquiry-response.feature`](../specifications/government-inquiry-response.feature)
 - Rules: [`../policies/compliance-leads-every-government-inquiry.md`](../policies/compliance-leads-every-government-inquiry.md), [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`who-may-request-a-legal-hold`](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md)
 - Decisions: Management domain map, Decisions from review, "Who leads when a government agency opens an inquiry or audit?" and "Who may request a legal hold?"
-- Cross-domain contracts it relies on: none written. The rows "Tax & statutory filings to Compliance" and "Payroll & benefits to Compliance" (facts and records; the need for a legal hold) are owned on the supplying side. The row "Business Support Team, Compliance, Legal hold requests, also on behalf of Tax & statutory filings" has no contract: which side writes it is open (`bss:catalog/contract/legal-hold-handling`, open question 7), and none was written here.
+- Cross-domain contracts it relies on: [`tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry`](tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry.md) and [`tax-statutory-filings-to-compliance-the-need-for-a-legal-hold`](tax-statutory-filings-to-compliance-the-need-for-a-legal-hold.md) (Tax & statutory filings). The row "Payroll & benefits to Compliance" (facts and records) is owned on the supplying side and has no contract yet. The row "Business Support Team, Compliance, Legal hold requests, also on behalf of Tax & statutory filings" has no contract: which side writes it is open (`bss:catalog/contract/legal-hold-handling`, open question 7), and none was written here.
 
 ## Open questions
 
@@ -144,7 +148,7 @@ Not reported, because the sources do not show it: `requires` edges to Tax assess
 3. *Decided (steward survey Risk & Compliance 13):* a penalty or settlement is decided in Disputes & claims, not here (guarantee 11). No operation here takes in that decision yet.
 4. *Decided (steward survey Risk & Compliance 10):* Compliance requests the release at closure, and may widen a hold while gathering (guarantee 8). The operations `request-legal-hold-widening` and `request-legal-hold-release` widen and release a hold (open register, mgmt-041). The codes this contract used for these four undecided points are no longer raised; refusals for them have no codes yet (steward-survey knock-on notes).
 5. The hand-overs with no context-map row (entry, open question 5): official mail from Governance; facts and records from Employment & separation, Governance and Privacy & data protection; the records Records production hands over; the outcome to Accounting & financial reporting and to Governance for board reporting.
-6. Personal data in facts and records for an inquiry (entry, open question 8). *Decided (steward survey Risk & Compliance 11):* a privacy review only when personal data is found (guarantee 9); the row from Privacy & data protection is not yet in the context map.
+6. Personal data in facts and records for an inquiry (entry, open question 8). *Decided (steward survey Risk & Compliance 11):* a privacy review only when personal data is found (guarantee 9).
 7. Which side writes the cross-domain contract for the legal hold request row.
 8. Whether the disclosure gate applies to every response and how its two halves combine (entry, open question 11).
-9. Guarantee 7 has no scenario; guarantee 5 rests on a candidate mode.
+9. Guarantee 7 has no scenario.

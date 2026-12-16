@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/build-or-buy-evaluation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/build-or-buy-evaluation
@@ -42,9 +43,9 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
 | Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
 | Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
-| Recorded licence advice | The licence advice on an option to source, as recorded on receipt in Business Support's licence clearance record (steward survey, Architecture & Standards 7) | Intellectual property support, Business Support. No context-map row yet | no | when advice was given |
+| Recorded licence advice | The licence advice on an option to source, as recorded on receipt in Business Support's licence clearance record (steward survey, Architecture & Standards 7) | Intellectual property support, Business Support, on the context-map row "Licence advice, and a pointer to the licence clearance record" | no | when advice was given |
 | A watch finding | A vulnerability, licence change, end of support, vendor failure or unmet requirement found on a recommended component (steward survey, Architecture & Standards 13) | Recommended component watch, same subdomain | no | for a review of a recommendation |
-| A comparison of the options | How the options to source and to build compare, prepared with AI. Open: against what (entry, open question 6) | Component sourcing (build or buy), same subdomain | no | always |
+| A comparison of the options | How the options to source and to build compare, *Proposed:* prepared with AI. Open: against what (entry, open question 6) | Component sourcing (build or buy), same subdomain | no | always |
 | The Sourcing analyst's decision | Whether the component is to be sourced or built | Sourcing analyst (`tech:role/sourcing-analyst`) | no | always |
 
 ## Outputs
@@ -54,7 +55,7 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 | The build-or-buy outcome | Whether the component is to be sourced or built, with the options compared | Component sourcing (build or buy) | no |
 | The outcome, for the destination of the component | That a sourced or built component is to come | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
 | The build-or-buy result for a mandatory change | Whether the replacement is to be sourced or built, with the options compared | Technology portability & migration methods, back on the same two-way row (tech4-073 link 2) | no |
-| That no outcome stands | That nothing is decided, or that the request was not one this capability takes | Whoever asked | no |
+| *Proposed.* That no outcome stands | That nothing is decided, or that the request was not one this capability takes | Whoever asked | no |
 | A withdrawn outcome | That an outcome no longer stands, so pending intake stops and a review of components already in starts (steward survey, Architecture & Standards 8) | Reusable frameworks & components (Component intake; Component maintainer) | no |
 | A changed recommendation | A recommendation the Sourcing analyst approved after a watch finding (steward survey, Architecture & Standards 13) | Component sourcing (build or buy); Reusable frameworks & components | no |
 
@@ -81,16 +82,16 @@ Promises whoever acts on it (Shared vendor selection, Reusable frameworks & comp
 
 ## Error behaviour
 
-The codes are proposed in this run's notes. No scenario covers the `undecided` and `withdrawn` rows. Guarantees 9 to 11 replace three undecided rows (Procurement Advisory 4; Coaching & Advice 15); no code is defined for a request to weigh building the billing service.
+The codes are proposed in this run's notes. No scenario covers the `undecided` rows. Guarantees 9 to 11 replace three undecided rows (Procurement Advisory 4; Coaching & Advice 15); no code is defined for a request to weigh building the billing service.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An evaluation is asked for and no component need is stated | `tech.not-ready.component-need-not-stated` | Nothing is compared or decided | States the need |
+| *Proposed.* An evaluation is asked for and no component need is stated | `tech.not-ready.component-need-not-stated` | Nothing is compared or decided | States the need |
 | An outcome is to be recorded, read as standing or acted on, and the Sourcing analyst has not decided | `tech.not-ready.build-or-buy-not-decided` | No outcome stands (guarantee 1) | Puts the comparison to the Sourcing analyst |
-| An outcome is asked about and none is recorded for the component | `tech.not-found.no-build-or-buy-outcome` | Nothing is returned as an outcome; a comparison is not returned in its place | Asks for an evaluation |
+| *Proposed.* An outcome is asked about and none is recorded for the component | `tech.not-found.no-build-or-buy-outcome` | Nothing is returned as an outcome; a comparison is not returned in its place | Asks for an evaluation |
 | The capability is asked to buy, to draft, sign or hold a contract, to select a vendor, or to build the component | `tech.declined.evaluation-buys-and-builds-nothing` | None of it is done here (guarantees 3 and 9) | Shared vendor selection for a vendor every product depends on; Procurement for a component used across teams, or the team within its limits for its own buying; Reusable frameworks & components for a built component |
-| An outcome is to be acted on and it is needed whether it is a decision or needs agreement elsewhere when money is spent | `tech.undecided.build-or-buy-outcome-standing` | The outcome stays as recorded; nothing is bought on it by assumption | Stops and raises the open question (entry, open question 1) |
-| A comparison needs criteria, weights or thresholds and none is recorded | `tech.undecided.build-or-buy-criteria-not-defined` | No option is ranked by an invented criterion | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* An outcome is to be acted on and it is needed whether it is a decision or needs agreement elsewhere when money is spent | `tech.undecided.build-or-buy-outcome-standing` | The outcome stays as recorded; nothing is bought on it by assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* A comparison needs criteria, weights or thresholds and none is recorded | `tech.undecided.build-or-buy-criteria-not-defined` | No option is ranked by an invented criterion | Stops and raises the open question (entry, open question 6) |
 | An outcome is withdrawn, for example when the need falls away or a recommended component is reviewed | `tech.withdrawn.build-or-buy-outcome-withdrawn` | The outcome no longer stands; Reusable frameworks & components is told, pending intake stops and a review of components already in starts, without automatic removal (guarantee 7) | Asks for a new evaluation if the need remains |
 
 ## Rules enforced
@@ -106,8 +107,7 @@ Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`, and tho
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | precedes | Build-or-buy evaluation | Order only, from `tech:journey/build-or-buy-decision` (stage 2 before stage 3); in this journey both are in stage 1. Not `requires`: an evaluation with no option to source needs no assessment |
-
+| *Proposed.* Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | precedes | Build-or-buy evaluation | Order only, from `tech:journey/build-or-buy-decision` (stage 2 before stage 3); in this journey both are in stage 1. Not `requires`: an evaluation with no option to source needs no assessment |
 | Recommended component watch (`tech:capability/recommended-component-watch`) | triggers | Build-or-buy evaluation | The watch's finding triggers this capability, which approves a changed recommendation (steward survey, Architecture & Standards 13). In `tech:journey/recommended-component-watch` and `tech:journey/shared-vendor-reselection` |
 | Component intake (`tech:capability/component-intake`) | requires | Build-or-buy evaluation | Intake requires a standing build-or-buy outcome, and a withdrawal stops pending intake (steward survey, Architecture & Standards 8). Replaces the earlier `precedes` |
 
@@ -126,7 +126,7 @@ No edge to Shared vendor selection or Billing service sourcing (same stage) is r
 1. Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent (entry, open question 1): guarantee 1 and the first scenario rest on the graph description.
 2. Settled: Procurement buys a component used across teams (Procurement Advisory 4; guarantee 9).
 3. Settled: building the billing service is not weighed (Coaching & Advice 15; guarantee 11).
-4. Settled in part: a Product Team or Business Support reaches this capability by service request (Procurement Advisory 4; guarantee 10). No context-map row yet carries the request.
+4. Settled in part: a Product Team or Business Support reaches this capability by service request (Procurement Advisory 4; guarantee 10). A Product Team's request travels on the two-way row with the Product Teams; no row carries a request from Business Support.
 5. The graph relates the capability to Business Support's Sourcing & purchasing; no context-map row runs there (entry, open question 5).
 6. What the options are weighed against (entry, open question 6).
 7. The order of the four Technical Team capabilities in stage 1 (entry, open question 7).

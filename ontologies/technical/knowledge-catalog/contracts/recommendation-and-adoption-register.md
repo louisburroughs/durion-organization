@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/recommendation-and-adoption-register
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/recommendation-and-adoption-register
@@ -44,15 +45,15 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`), on the row Product engineering to Reusable frameworks & components, "Shipped-component records, read for adoption; component adoptions recorded in the recommendation and adoption register by the adopting team's Product engineer (R-28)" (Technical context map; widened, fourth open register, pt4-061: one row carries both records), under the cross-domain contract [`pt:catalog/contract/product-engineering-to-reusable-frameworks-components-shipped-components-and-adoptions`](../../../product-team/knowledge-catalog/contracts/product-engineering-to-reusable-frameworks-components-shipped-components-and-adoptions.md) (pt5-027, tech5-033 A); a team's own purchase of a recommended component reaches the register on this row too, and on no other (open register 2, pt2-018) | no | always, to record a Product Team's adoption. The adopting team's Product engineer records it from this record (The Board, R-28; fourth open register, tech4-048) |
 | A corporate adoption of a recommended item | That the corporation has adopted a recommended item | Workplace technology & support, Management Team, on the row Workplace technology & support to Reusable frameworks & components, "Corporate adoption of a recommended item, recorded in the register (R-28)" (fourth open register, mgmt4-055), sent by `mgmt:capability/workplace-technology-planning` from `approve-system-requirements` (fifth open register, mgmt5-040), under the cross-domain contract [`mgmt:catalog/contract/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption`](../../../management/knowledge-catalog/contracts/workplace-technology-support-to-reusable-frameworks-components-corporate-adoption.md) (mgmt5-080, tech5-033 A); entered directly by the Workplace technology administrator (`mgmt:role/workplace-technology-administrator`), because a corporate adoption has no shipped-component record (The Board, R-28; tech4-048) | no | for a corporate adoption |
 | A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
-| The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
+| *Proposed.* The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The register entry | What is recommended, the standing of the recommendation, and the teams recorded as having adopted it | Reusable frameworks & components; Component sourcing (build or buy) | no |
-| The adopting teams of an item | Which teams the register shows as having adopted a recommended item | Reusable frameworks & components (Component advisory and withdrawal, to reach them; `tech:journey/component-fault-advisory`, stage 2). Open: readers in other teams (entry, open question 4) | no |
-| That an entry has been disposed of | That the retention rules were carried out | Reusable frameworks & components. Open: whether Records management & retention is told | no |
+| The adopting teams of an item | Which teams the register shows as having adopted a recommended item | Reusable frameworks & components (Component advisory and withdrawal, to reach them; `tech:journey/component-fault-advisory`, stage 2). *Proposed:* Open: readers in other teams (entry, open question 4) | no |
+| *Proposed.* That an entry has been disposed of | That the retention rules were carried out | Reusable frameworks & components. Open: whether Records management & retention is told | no |
 
 The register names teams, never a person.
 
@@ -78,8 +79,8 @@ The register names teams, never a person.
 11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
 12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
 13. Ontology quality tooling is entered as a component, and its adoption is shown by the adopting team's own dependency record, with no report asked of the team ("Ontology quality tooling is entered as a component"; Technical steward-survey decisions, Knowledge Engineering 4).
-15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026). The adoption is read from the product's shipped-component record on the row "Shipped-component records, read for adoption"; the team's purchase order sends no adoption to Component sourcing, and no row from Purchasing & outside services carries one, so an adoption is never counted twice (open register 2, pt2-018).
 14. The register owns only what the Technical Team recommended and who adopted it. It refers to, and does not own, a product's shipped-component record, a shared semantic model or a data asset; for a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Business Support steward-survey decisions, Data Management & Security 6 and 17). No scenario states it.
+15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026). The adoption is read from the product's shipped-component record on the row "Shipped-component records, read for adoption"; the team's purchase order sends no adoption to Component sourcing, and no row from Purchasing & outside services carries one, so an adoption is never counted twice (open register 2, pt2-018).
 
 It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).
 
@@ -97,12 +98,12 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A second register of recommendations or adoptions is asked for, or an entry is to be kept apart from the register | `tech.declined.one-register-only` | No second register is kept (guarantee 1) | Has the recommendation or adoption entered in the one register |
 | The register is asked to require a team to adopt something, or to treat a recommendation as binding | `tech.declined.recommendation-is-not-a-requirement` | Nothing is required of any team (guarantee 7) | A requirement on every team comes only from a standard approved in Standards |
 | An entry is to be disposed of and a legal hold covers it | `tech.declined.register-entry-under-legal-hold` | The entry is kept (guarantee 6) | Waits until the hold is lifted |
-| An entry is to be disposed of and it is needed how long the register's entries are kept | `tech.undecided.register-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 6) |
-| It is needed whether something is a recommendation the register holds (a release of a component, a reference architecture, a design system, the Technical Team's own tooling) | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 1) |
+| *Proposed.* An entry is to be disposed of and it is needed how long the register's entries are kept | `tech.undecided.register-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* It is needed whether something is a recommendation the register holds (a release of a component, a reference architecture, a design system, the Technical Team's own tooling) | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 1) |
 | An adoption is to be recorded and no shipped-component record shows it | `tech.not-ready.adoption-report-incomplete` | Nothing is recorded (precondition 3; guarantee 9) | Waits for the product's shipped-component record to show the item |
 | A product's AI model dependencies are put forward for the register | `tech.declined.register-is-not-the-shipped-component-record` | They are not entered (guarantee 11) | Model provider watch reads them from the shipped-component record |
-| It is needed when, or against what, the register is reconciled with what products ship | `tech.undecided.register-reconciliation` | The register is not treated as complete | Stops and raises the open question (entry, open question 3) |
-| A reading is asked from outside the Technical Team and it is needed whether that team may read the register | `tech.undecided.register-access-from-other-teams` | Nothing is given on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* It is needed when, or against what, the register is reconciled with what products ship | `tech.undecided.register-reconciliation` | The register is not treated as complete | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A reading is asked from outside the Technical Team and it is needed whether that team may read the register | `tech.undecided.register-access-from-other-teams` | Nothing is given on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 

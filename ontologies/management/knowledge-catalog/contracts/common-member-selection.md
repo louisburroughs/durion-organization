@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/common-member-selection
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/common-member-selection
@@ -18,6 +19,7 @@ sources:
   - mgmt:catalog/policy/hire-approval-on-published-conditions
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Member selection (common): capability contract
@@ -60,9 +62,9 @@ Promises the team that the choice of its new member is its own, made by consensu
 | --- | --- | --- | --- |
 | No vacancy of the team has been opened within corporate hiring procedures | `mgmt.not-ready.vacancy-not-opened` | No selection is made | Have the vacancy agreed, defined and opened (stage 3 of the shape) |
 | The team has no candidates for the vacancy | `mgmt.not-ready.no-candidates-for-vacancy` | No selection is made | Source candidates (stage 4 of the shape), then start again |
-| The team does not reach consensus on any candidate | `mgmt.declined.consensus-not-reached` | No candidate is selected; nothing passes to the hand-over (guarantee 3) | Decided 5 December 2026 (Management domain map, Decisions from review): the matter goes first to Business Support's consensus facilitation, then, if still unresolved, by escalation to the Management Team; the same route for a Product Team, the Technical Team and the Business Support Team. For the Management Team's own hires: Business Support coaches the team through it and, if that does not resolve it, the matter goes to the CEO or the CTO. In every team the outcome only returns the matter to the team: it is direction, not the team's selection (for the Management Team's own hires, what the CEO or the CTO decides is direction to the team), and the team must then reach consensus on a candidate itself before anything passes to the hand-over. See the Consensus decision-making (common) contract, guarantee 8. How facilitation and escalation work, what happens if the team still cannot reach consensus, and whether the team may keep looking instead, are not recorded (open questions 2 and 10) |
+| The team does not reach consensus on any candidate | `mgmt.declined.consensus-not-reached` | No candidate is selected; nothing passes to the hand-over (guarantee 3) | Decided 5 December 2026 (Management domain map, Decisions from review): the matter goes first to Business Support's consensus facilitation, then, if still unresolved, by escalation to the Management Team; the same route for a Product Team, the Technical Team and the Business Support Team. For the Management Team's own hires: Business Support coaches the team through it and, if that does not resolve it, the matter goes to the CEO or the CTO. In every team the outcome only returns the matter to the team: it is direction, not the team's selection (for the Management Team's own hires, what the CEO or the CTO decides is direction to the team), and the team must then reach consensus on a candidate itself before anything passes to the hand-over. See the Consensus decision-making (common) contract, guarantee 8. If the team still cannot reach consensus, nobody is selected until it agrees, and the team may withdraw the need (K-04; mgmt5-021). *Proposed:* How facilitation and escalation work, and whether the team may keep looking instead, are not recorded (open question 2) |
 | A selection is put forward that the team did not reach by consensus (one member's choice, a screening result or a vote) | `mgmt.declined.selection-not-by-consensus` | Nothing stands as the team's selection (guarantees 2 and 3) | Take the candidates to the team's consensus decision |
-| A member has a personal stake in a candidate | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the selection | Stop and raise the open question |
+| A member has a personal stake in a candidate | `mgmt.undecided.personal-stake-in-decision` | The member stands aside and the other members select by consensus; if too few remain to reach consensus, the selection goes the route of a selection the team cannot reach by consensus | Declare the stake and stand aside (Team Management 10) |
 
 A hire declined at intake on a published condition, or a selected person's withdrawal, comes back to Hiring within corporate procedures (common), not here. Whether the team then selects again from the same candidates is Open.
 
@@ -100,10 +102,10 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only, and only wher
 1. Who interviews, what record of interviews and of the selection the team keeps, and for how long.
 2. Settled; no longer open: where a failed consensus on a candidate goes. Business Support's consensus facilitation first, then escalation to the Management Team, for a Product Team, the Technical Team and the Business Support Team; for the Management Team's own hires, coaching by Business Support and then the CEO or the CTO, whose decision is direction returned to the team (question 9) (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making (common) contract, guarantee 8). The number is kept so that references to the questions still hold. Still open here: whether the team may keep looking or give up the vacancy instead, and whether it selects again after a decline or a withdrawal.
 3. Which selection criteria are lawful and what AI may do: no rule is in a catalog (US federal first, then the states involved, not listed; Canada differs by province).
-4. Whether a member with a personal stake in a candidate takes part.
+4. *Settled (Team Management 10; Management other 18; Team Management 7):* a member with a personal stake in a candidate declares it and stands aside; if too few remain, the failed-hiring route applies.
 5. Who tells the candidates not selected.
 6. Whether the team may delegate the selection to one member under agreed delegated authority.
 7. No context-map row carries candidates, screened candidates or training into the non-Product teams' own Membership & hiring.
 8. Parked, not decided (decision of 5 December 2026): for the Business Support Team's own hires the decided route has Business Support facilitating its own disagreement on a candidate.
 9. Settled; no longer open: the outcome of an escalation to the Management Team, or what the CEO or the CTO decides on a Management Team deadlock, does not stand as the team's selection. It only returns the matter to the team, as direction; the team must then reach consensus on a candidate itself, and nobody is handed over for employment on the outcome of an escalation alone (guarantee 3; decision of 5 December 2026, Management domain map, Decisions from review, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"; Consensus decision-making (common) contract, guarantee 8 and open question 11). The number is kept so that references to the questions still hold.
-10. What happens if the team still cannot reach consensus on a candidate after the matter has returned to it with direction is not recorded (Consensus decision-making (common) contract, open question 12).
+10. *Settled (K-04; mgmt5-021 for the Management Team):* nobody is selected or handed over until the team agrees, and the team may withdraw the need.

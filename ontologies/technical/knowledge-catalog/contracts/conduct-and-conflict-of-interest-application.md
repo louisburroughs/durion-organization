@@ -1,8 +1,9 @@
 ---
 id: tech:catalog/contract/conduct-and-conflict-of-interest-application
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: tech:capability/conduct-and-conflict-of-interest-application
@@ -48,7 +49,7 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 | The declared interests in the matter | Which members have declared an interest in the matter | The team's members; Consensus facilitator | yes; held in Consensus decisions & escalation |
 | Who has stood aside | Which members take no part in the decision | Consensus decisions & escalation (Consensus decision-making); in hiring also Membership & hiring (Member selection) | yes; held as above |
 | That no interest was declared | A fact about the matter | Consensus facilitator | no |
-| A conduct complaint | Open: what is passed on, and by whom | Employment & separation, Management Team (graph, "intake of conduct complaints"). No context-map row (open question 3) | yes |
+| *Proposed.* A conduct complaint | Open: what is passed on, and by whom | Employment & separation, Management Team (graph, "intake of conduct complaints"). No context-map row (open question 3) | yes |
 
 ## Preconditions
 
@@ -61,10 +62,10 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 1. The code and the rule applied are the ones Governance sets; the team sets none of its own ("The team applies the code and the rule that Governance sets"; Management domain map, Decisions from review).
 2. A declared interest is known to the team before it deliberates on the matter; in hiring, before it selects ("A member declares an interest in a matter the team is deciding"; "An interest in a candidate is declared when the team selects a new member").
 3. Where the rule requires a member to stand aside and the member does, the decision is completed without that member, and it is still reached by consensus, never by a vote ("A member stands aside where the rule requires it"; `pt:catalog/invariant/consensus-not-voting`). Outside a selection, until Governance's rule exists, a member who declares an interest stands aside under the one shape of guarantee 8 (Board answer 9: Technical Team Management 8 is superseded by Management Team Management 10); what counts as an interest stays open (open question 1).
-7. In a selection, until Governance's conflict-of-interest rule is recorded, a member who declares an interest stands aside and the other members select; if too few remain to reach consensus, the matter goes to Business Support's consensus facilitation, then to Governance, and returns to the team, which must then agree itself ("Until Governance's rule is recorded, a member who declares an interest in a selection stands aside"; "Too few members remain to select after standing aside"; Team Management 7).
-4. Declaring an interest and standing aside are the member's own acts: nobody, and no AI agent, declares or stands aside for a member ("No AI agent declares an interest or stands aside for a member"; graph mode, candidate).
+4. Declaring an interest and standing aside are the member's own acts: nobody, and no AI agent, declares or stands aside for a member ("No AI agent declares an interest or stands aside for a member").
 5. It never decides the matter, and in hiring it never selects, ranks or rejects a candidate: the decision stays with the team's consensus and the selection stays the team's own ("An interest in a candidate is declared when the team selects a new member"; entry, Ends when).
 6. It never investigates a conduct complaint and never decides its outcome: both sit in Human Resources, mainly Employment & separation (entry, Exceptions; Management domain map, Decisions from review; no scenario).
+7. In a selection, until Governance's conflict-of-interest rule is recorded, a member who declares an interest stands aside and the other members select; if too few remain to reach consensus, the matter goes to Business Support's consensus facilitation, then to the Management Team, whose decision is input that returns the matter to the team, which must then agree itself ("Until Governance's rule is recorded, a member who declares an interest in a selection stands aside"; "Too few members remain to select after standing aside"; Team Management 7).
 8. The shape is the same as the Management Team's decision conflict handling: anyone may raise a stake, the member declares it and stands aside, and the handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake ("Anyone may raise a member's interest; the member declares it and stands aside"; "Handling of a stake is judged and recorded only if the stake is disputed"; "A disputed stake goes to Governance's intake"; Management steward survey, Team Management 10 and Team Management 9 as amended; open register 2, tech2-012; the rule itself is Governance's). Every team uses this one shape until Governance's rule exists: Technical Team Management 8 (each team keeps its own shape) is superseded by Management Team Management 10 (Board answer 9).
 
 ## Error behaviour
@@ -75,19 +76,19 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | --- | --- | --- | --- |
 | A declaration or a standing-aside is offered and no matter is before the team for a consensus decision | `tech.not-ready.no-matter-under-decision` | Nothing is recorded | Bring the matter to the team's consensus decision first (Consensus decision-making) |
 | The code of conduct or the conflict-of-interest rule has not reached the team | `tech.not-found.conduct-code-or-rule-not-available` | Nothing is applied; the team makes up no rule of its own (guarantee 1) | Ask Governance (Management Team) for the code and the rule |
-| A member has declared an interest in a matter other than a selection (in a selection, guarantee 7 applies) | No code: no refusal arises | The member stands aside and the others decide, under the one shape every team uses until Governance's rule exists (guarantee 8; Board answer 9); a disputed stake goes to Governance's intake (Management Team Management 9, amended) | The member stands aside. Whether the member may still inform the discussion, and what counts as an interest, wait on Governance's conflict-of-interest rule (open question 1) |
+| A member has declared an interest in a matter other than a selection (in a selection, guarantee 7 applies) | No code: no refusal arises | The member stands aside and the others decide, under the one shape every team uses until Governance's rule exists (guarantee 8; Board answer 9); a disputed stake goes to Governance's intake (Management Team Management 9, amended) | The member may give facts when asked, then leaves the discussion and takes no part in consensus (P-40). What counts as an interest waits on Governance's conflict-of-interest rule (open question 1) |
 | A standing-aside is recorded for a member who has declared no interest | `tech.not-ready.interest-not-declared` | Nobody is recorded as having stood aside | The member declares the interest first |
 | A declaration or a standing-aside is made by an AI agent, or by anyone other than the member concerned | `tech.not-permitted.declaration-not-by-the-member` | Nothing is declared and nobody has stood aside (guarantee 4) | The member acts personally |
 | An interest of a member is raised by someone else and the member has not declared it | No code: no refusal arises; anyone may raise the interest, the member declares it and stands aside (guarantee 8) | The handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake (Management Team Management 9, amended) | The member declares the interest and stands aside (Management Team Management 10; open register 2, tech2-012) |
-| A conduct concern in the matter is to be passed on as a complaint | `tech.undecided.conduct-complaint-hand-over-not-defined` | Open: no context-map row carries it; this capability does not investigate it (guarantee 6) | Stop and raise the open question (open question 3). Complaint intake sits in Employment & separation, Management Team |
-| So many members have stood aside from a selection that it cannot be completed | `tech.not-ready.too-few-members-to-decide` (open register 2, tech2-034; *Proposal*, defined in `errors.md`) | The selection is not made; the matter goes to Business Support's consensus facilitation, then the Management Team, whose input on a hiring decision goes back to the team (guarantee 7; E-0 and E-2) | Take the failed-hiring route |
-| So many members have stood aside from a matter other than a selection that the decision cannot be completed, or an interest comes to light after the decision | Open: no code is defined | Open | Stop and raise the open question (entry, open question 5) |
+| *Proposed.* A conduct concern in the matter is to be passed on as a complaint | `tech.undecided.conduct-complaint-hand-over-not-defined` | Open: no context-map row carries it; this capability does not investigate it (guarantee 6) | Stop and raise the open question (open question 3). Complaint intake sits in Employment & separation, Management Team |
+| So many members have stood aside from a selection that it cannot be completed | *Proposed:* `tech.not-ready.too-few-members-to-decide` (open register 2, tech2-034; *Proposal*, defined in `errors.md`) | The selection is not made; the matter goes to Business Support's consensus facilitation, then the Management Team, whose input on a hiring decision goes back to the team (guarantee 7; E-0 and E-2) | Take the failed-hiring route |
+| *Proposed.* So many members have stood aside from a matter other than a selection that the decision cannot be completed, or an interest comes to light after the decision | Open: no code is defined | Open | Stop and raise the open question (entry, open question 5) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting` (as far as the sources extend it to the Technical Team): guarantee 3.
 - Guarantees 1 and 6 and precondition 2 rest on decisions in the Management domain map ("Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?"; "Who owns employee relations ...?"); no policy or invariant in a catalog states them yet.
-- Guarantee 4 rests on the graph's mode and mode reason, which are candidates; no rule in a catalog stands behind it.
+- Guarantee 4 rests on the specification's scenario "No AI agent declares an interest or stands aside for a member"; no rule in a catalog stands behind it.
 
 ## Related capabilities
 
@@ -110,7 +111,7 @@ Not reported as an edge: in `tech:journey/team-consensus-decision` the declarati
 
 ## Open questions
 
-1. The content of the code of conduct and of the conflict-of-interest rule: what counts as an interest, and whether a member who has stood aside may still inform the discussion. Until it is recorded, every team uses the one shape (guarantee 8; Board answer 9): the member declares the interest and stands aside, and a disputed stake goes to Governance's intake.
+1. The content of the code of conduct and of the conflict-of-interest rule: what counts as an interest. A member who has stood aside may give facts when asked, then leaves the discussion and takes no part in consensus (P-40). Until it is recorded, every team uses the one shape (guarantee 8; Board answer 9): the member declares the interest and stands aside, and a disputed stake goes to Governance's intake.
 2. No cross-domain contract carries the code and the rule from Governance to the team's Consensus decisions & escalation, although both context maps have the row. It is the Management Team's to write.
 3. No context-map row carries a conduct complaint from Consensus decisions & escalation to Employment & separation; who decides that a concern has become a complaint, and what is passed on, are not recorded.
 4. Where declarations and standings-aside are held, who may see them and for how long. *Proposed:* in the team's own records in Consensus decisions & escalation. In hiring they may bear on a candidate, whose applicant record sits in Business Support.

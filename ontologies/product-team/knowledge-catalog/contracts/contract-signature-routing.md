@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/contract-signature-routing
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/contract-signature-routing
@@ -40,7 +41,7 @@ Promises the Product Team that each customer contract with agreed terms, and wit
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The contract for signature | The final contract, carrying the terms agreed with the customer | Sales & customer contracts (the agreed terms); Contract support (Business Support Team; the approved draft, checked by Signature routing and returned, context-map row "contract drafts for deals") | Open: yes where the customer or a named signatory is a person | always |
+| The contract for signature | The final contract, carrying the terms agreed with the customer | Sales & customer contracts (the agreed terms); Contract support (Business Support Team; the approved draft, checked by Signature routing and returned, context-map row "contract drafts for deals") | *Proposed:* Open: yes where the customer or a named signatory is a person | always |
 | The team's own approval of the contract | That the contract was approved inside Sales & customer contracts as P-41 requires: by the Account executive alone on standard terms at published prices or within the agreed discount range, or by the team's consensus for a discount beyond that range within the team pricing limit or a plan exception (fourth open register P-41; `pt:capability/customer-terms-negotiation`) | Sales & customer contracts (Customer terms negotiation); for consensus, the Team decision record | no | always |
 | The customer's trade-screening result | Clear, pending or blocked, as recorded by Customer screening referral | Sales & customer contracts (Customer screening referral) | yes where the customer is a person | always |
 | The result of the one check | Whether the team's approval is on record, and whether any term lies outside the published standard terms, as returned by `bss:capability/signature-routing` (conflict 10; C-01). No value is tested | Business Support Team (Signature routing) | no | always |
@@ -52,8 +53,8 @@ Promises the Product Team that each customer contract with agreed terms, and wit
 | --- | --- | --- | --- |
 | The team's own approval, for the one check | That the team's approval required by P-41 is on record, with the contract it approves, passed on as the input Signature routing checks for a customer contract (C-01; `bss:catalog/contract/signature-routing`, guarantee 15). Carried by the draft cross-domain contract [`sales-customer-contracts-to-contract-support-customer-contract-approval`](sales-customer-contracts-to-contract-support-customer-contract-approval.md) on the row "contract drafts for deals" (fifth open register pt5-025) | Business Support Team (Signature routing) | no |
 | The route | Delegated authority (standard terms) or the Management Team (a term outside the standard terms) | Account executive; Sales & customer contracts (held there) | no |
-| The contract passed on for signature under delegated authority | The contract, that it is on standard terms and that the team's approval is on record | A Contract support role on Governance's list of delegated signatories (conflict 10); the signed result returns to Sales & customer contracts | Open, as the contract |
-| The signature request to the Management Team | The contract and the terms that lie outside the published standard terms | Governance (Management Team), sent by this capability (decision). The row exists in the Product Team context map (the above-limit contract row between Sales & customer contracts and the Management Team, Strategy & governance; open register pt-021, bss-017) | Open, as the contract |
+| The contract passed on for signature under delegated authority | The contract, that it is on standard terms and that the team's approval is on record | A Contract support role on Governance's list of delegated signatories (conflict 10); the signed result returns to Sales & customer contracts | *Proposed:* Open, as the contract |
+| The signature request to the Management Team | The contract and the terms that lie outside the published standard terms | Governance (Management Team), sent by this capability (decision). The row exists in the Product Team context map (the above-limit contract row between Sales & customer contracts and the Management Team, Strategy & governance; open register pt-021, bss-017) | *Proposed:* Open, as the contract |
 | The result made known to the team | Signed, or returned with reasons | Account executive; for a signed contract, the Customer contract register | yes: who signed |
 
 ## Preconditions
@@ -88,9 +89,9 @@ Promises the Product Team that each customer contract with agreed terms, and wit
 | A contract is to be signed or sent to Governance and the customer's trade-screening result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed or sent (guarantee 6) | Waits for Compliance's result |
 | A contract is to be signed and Compliance's result for the customer is blocked | `pt.declined.prospect-blocked-by-screening` | Nothing is signed; the opportunity is closed (guarantee 6) | Closes the opportunity (Opportunity management) |
 | A listed signer declines a contract on standard terms on the merits, or no listed holder of the Contract support signing role can sign (an unavailable signer is first replaced by another holder on the list) | `bss.declined.within-limit-signature-declined` (Business Support; open register 2 bss2-026) | The contract is not signed and is not recorded as signed; it returns to the team with the reason and is never sent to Governance for that reason (guarantee 7) | Revises the contract and asks again, through routing |
-| The Management Team returns the contract with reasons | `mgmt.declined.contract-returned-with-reasons` (Management Team) | The contract is not signed and is not recorded as signed (guarantee 5). Open: what the team may then do | Open |
-| A result is to be recorded for a contract that was not routed, or a route is looked for and none is recorded | `pt.not-found.signature-route-not-found` | Nothing is recorded | Routes the contract first |
-| The customer withdraws before signature | `pt.withdrawn.customer-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
+| The Management Team returns the contract with reasons | `mgmt.declined.contract-returned-with-reasons` (Management Team) | The contract is not signed and is not recorded as signed (guarantee 5). *Proposed:* Open: what the team may then do | *Proposed:* Open |
+| *Proposed.* A result is to be recorded for a contract that was not routed, or a route is looked for and none is recorded | `pt.not-found.signature-route-not-found` | Nothing is recorded | Routes the contract first |
+| *Proposed.* The customer withdraws before signature | `pt.withdrawn.customer-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
 
 ## Rules enforced
 
@@ -98,7 +99,7 @@ Promises the Product Team that each customer contract with agreed terms, and wit
 - `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`: guarantee 3 and the not-permitted error for non-standard terms. Whether that policy's wording ("above delegated limits") is to be read, for a customer contract, as "with non-standard terms" after C-01 is `mgmt-strategy-governance`'s to say (open question 4).
 - `mgmt:catalog/policy/signing-authority-kept-in-governance`: guarantee 4 for the Management Team's signature.
 - The Board's answers C-01 and P-41 (fourth open register, draft): precondition 2 and guarantees 1, 3 and 8. Not yet catalog rules.
-- Guarantee 1 rests on the graph's mode (candidate). No external constraint is enforced: no law on signature is in the RAG.
+- Guarantee 1 rests on decided scenarios and conflict 10. No external constraint is enforced: no law on signature is in the RAG.
 
 ## Related capabilities
 
@@ -119,8 +120,8 @@ No edge to Delegated limits publication (`bss:capability/delegated-limits-public
 - Capability entry: [`../capabilities/contract-signature-routing.md`](../capabilities/contract-signature-routing.md)
 - Specification: [`../specifications/contract-signature-routing.feature`](../specifications/contract-signature-routing.feature)
 - Rules: [`../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md); [`../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md`](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md); [`../../../management/knowledge-catalog/policies/signing-authority-kept-in-governance.md`](../../../management/knowledge-catalog/policies/signing-authority-kept-in-governance.md)
-- Decisions: Product Team domain map, "What the team decides, and what is reserved" (sign external contracts above delegated limits: reserved); fourth open register C-01 and P-41 (`ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md`).
-- Cross-domain contracts it relies on: [`sales-customer-contracts-to-contract-support-customer-contract-approval`](sales-customer-contracts-to-contract-support-customer-contract-approval.md) (the team's approval, to Signature routing; draft, pt5-025). For the row to Governance, none exists. The row that carries a contract to Governance and the result back ("Consensus decisions & escalation | limits, contract signature, escalations | Two-way"; Management map: "Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in") starts in Consensus decisions & escalation and mixes three flows; none was written here (open question 2).
+- Decisions: Product Team domain map, "What the team decides, and what is reserved" (sign external contracts above delegated limits: reserved); fourth open register C-01 and P-41 (`ontologies/management/domain-models/reviews/open-register-4/BOARD-ANSWERS.md`); Product Team steward survey, Go-to-Market 1 and 2; conflict 10; open registers pt-021, bss-017, bss2-026, bss2-027, pt2-007, pt5-050.
+- Cross-domain contracts it relies on: [`sales-customer-contracts-to-contract-support-customer-contract-approval`](sales-customer-contracts-to-contract-support-customer-contract-approval.md) (the team's approval, to Signature routing; draft, pt5-025); [`contract-support-to-sales-customer-contracts-signed-contract-within-limit`](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-signed-contract-within-limit.md) (the signed result under delegated authority, back to Sales & customer contracts). For the row to Governance, none exists. The row that carries a contract to Governance and the result back ("Consensus decisions & escalation | limits, contract signature, escalations | Two-way"; Management map: "Pricing, spending, outside-buying and signature limits out; contracts above delegated limits and escalated deadlocks in") starts in Consensus decisions & escalation and mixes three flows; none was written here (open question 2).
 
 ## Open questions
 

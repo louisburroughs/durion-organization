@@ -1,8 +1,9 @@
 ---
 id: pt:catalog/contract/sales-readiness-confirmation
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: pt:capability/sales-readiness-confirmation
@@ -32,8 +33,8 @@ Promises Product launch coordination, and the team that decides a launch, that s
 | The request for readiness | That a launch is taken in and sales is asked to confirm its readiness | Marketing (`pt:capability/product-launch-coordination`, same domain) | no | always |
 | The plans and prices for the release | That the team has agreed the plans and prices | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/price-setting`; same domain, shared kernel) | no | always |
 | The acceptance of the hand-over | That Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans: configured, or returned with reasons. It is that the prices and plans are configured, not a re-check of the price (Go-to-Market 5) | Pricing & subscriptions (`pt:capability/billing-service-configuration`, same domain), which receives it from Revenue collection & billing operations (Management Team) on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030) | no | for a launch that sells |
-| Whether the launch sells | **Proposal** (open register 2 pt2-030, part 3): a launch sells when its release puts a new or changed plan or price on sale, marked when `pt:capability/product-launch-coordination` takes the launch in; any other launch has no billing condition | Marketing (`pt:capability/product-launch-coordination`, same domain) | no | always |
-| Sales' confirmation | That the Account executive judges sales ready | Account executive (candidate role) | no | always |
+| *Proposed.* Whether the launch sells | **Proposal** (open register 2 pt2-030, part 3): a launch sells when its release puts a new or changed plan or price on sale, marked when `pt:capability/product-launch-coordination` takes the launch in; any other launch has no billing condition | Marketing (`pt:capability/product-launch-coordination`, same domain) | no | always |
+| Sales' confirmation | That the Account executive judges sales ready | Account executive (`pt:role/account-executive`) | no | always |
 
 ## Outputs
 
@@ -55,7 +56,7 @@ Promises Product launch coordination, and the team that decides a launch, that s
 
 ## Error behaviour
 
-`pt.not-ready.launch-area-readiness-not-confirmed` exists; `pt.not-ready.billing-handover-not-accepted` is new with this contract and is listed as an error code needed.
+`pt.not-ready.launch-area-readiness-not-confirmed` exists; `pt.not-ready.billing-handover-not-accepted` is new with this contract and is defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -81,12 +82,12 @@ Promises Product launch coordination, and the team that decides a launch, that s
 - Capability entry: [`../capabilities/sales-readiness-confirmation.md`](../capabilities/sales-readiness-confirmation.md)
 - Specification: [`../specifications/sales-readiness-confirmation.feature`](../specifications/sales-readiness-confirmation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`../policies/launch-ready-means-minimum-lists-met.md`](../policies/launch-ready-means-minimum-lists-met.md)
-- Decisions: `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` (pt-109)
+- Decisions: `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` (pt-109); Product Team `decisions-steward-survey.md` (Go-to-Market 5 and 10); open register CONFIRMATIONS point 18; open register 2 pt2-003, pt2-030; open register 3 P-51, pt3-056; open register 4 pt4-047
 - Cross-domain contracts it relies on: none directly. The acceptance of the hand-over crosses from Revenue collection & billing operations to Agreed price and plan handover on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030; the row is the cartographer's to redraw); this capability reads it inside Go-to-Market.
 
 ## Open questions
 
-1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (guarantee 4). Written as the draft policy `pt:catalog/policy/launch-ready-means-minimum-lists-met` (fourth open register pt4-047, 11 December 2026); the `governed_by` edge is a graph change for the steward.
-2. Which role confirms sales readiness (candidate: Account executive; a role question, parked).
+1. Settled (third open register P-51, pt3-056, The Board, 10 December 2026, draft): the minimum list for sales readiness (guarantee 4). Written as the draft policy `pt:catalog/policy/launch-ready-means-minimum-lists-met` (fourth open register pt4-047, 11 December 2026); the `governed_by` edge is in the graph.
+2. Settled (open register CONFIRMATIONS, point 18): the Account executive confirms sales readiness.
 3. Settled (open register 2 pt2-030, part 1): the row Pricing & subscriptions to Revenue collection & billing operations is widened to two-way, carrying the acceptance of the hand-over (configured, or returned with reasons) back to `pt:capability/billing-service-configuration`, from which this capability reads it. No event is defined yet.
 4. How a launch that does not sell is recognised: **Proposal** (open register 2 pt2-030, part 3), not a decision: a launch sells when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.

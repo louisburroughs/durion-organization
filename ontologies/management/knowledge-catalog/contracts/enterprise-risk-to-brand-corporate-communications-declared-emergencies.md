@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: cross-domain
 context_map_link:
@@ -28,7 +29,7 @@ sources:
 
 # Declared emergencies: cross-domain contract
 
-Promises Brand & corporate communications that it is told when Enterprise risk declares an emergency, so that it can coordinate and approve what Durion says outside during it. It carries the fact of the declaration, not the messages.
+Promises Brand & corporate communications that it is told when an emergency is declared in Enterprise risk, so that it can coordinate and approve what Durion says outside during it. It carries the fact of the declaration, not the messages.
 
 ## Context-map link realized
 
@@ -47,13 +48,13 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. It owns th
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | That an emergency is declared | The declaration, its scope as known and that it is coordinated from Enterprise risk | no | When the emergency is declared and recorded (capability contract, guarantee 2) |
-| The closure of the emergency | That the emergency is no longer declared, closed in Enterprise risk (`mgmt:capability/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`) | no | When Enterprise risk closes the emergency (steward survey Risk & Compliance 1) |
+| The closure of the emergency | That the emergency is no longer declared, closed in Enterprise risk (`mgmt:capability/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`) | no | When the emergency is closed in Enterprise risk (steward survey Risk & Compliance 1) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as needed from Brand & corporate communications on this link | Open: whether what was said outside comes back for the record of the emergency (open question 2) | no | Open |
+| *Proposed.* Nothing is recorded as needed from Brand & corporate communications on this link | Open: whether what was said outside comes back for the record of the emergency (open question 2) | no | Open |
 
 ## Permitted interactions
 
@@ -62,7 +63,7 @@ Kind of interface: an agreed message between two domains of the Management Team.
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Enterprise risk | Tell Brand & corporate communications that an emergency is declared, and of its scope as known | Approve or release what Durion says outside (capability contract, guarantee 5) |
-| Brand & corporate communications | Coordinate and approve what Durion says outside during the declared emergency, for every outside audience | Treat a message as an emergency message when no emergency is declared (`mgmt.not-ready.emergency-not-declared`) |
+| Brand & corporate communications | Coordinate and approve what Durion says outside during the declared emergency, for every outside audience | *Proposed:* Treat a message as an emergency message when no emergency is declared (`mgmt.not-ready.emergency-not-declared`) |
 
 ## Shared meaning
 
@@ -75,10 +76,10 @@ Kind of interface: an agreed message between two domains of the Management Team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| An emergency message is asked for and no emergency is declared | `mgmt.not-ready.emergency-not-declared` (existing) | Waits for the declaration |
+| *Proposed.* An emergency message is asked for and no emergency is declared | `mgmt.not-ready.emergency-not-declared` (existing) | Waits for the declaration |
 | Something is asked of an emergency that is not recorded | `mgmt.not-found.declared-emergency-not-found` (new, this run) | Checks which emergency is meant |
 | An outside message is to be approved in Enterprise risk | `mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk` (new, this run) | Approves it in Brand & corporate communications |
-| Something is asked of an emergency after it is closed | `mgmt.not-ready.emergency-not-declared` (existing) | Treats the emergency as no longer declared; an emergency message waits for a new declaration |
+| *Proposed.* Something is asked of an emergency after it is closed | `mgmt.not-ready.emergency-not-declared` (existing) | Treats the emergency as no longer declared; an emergency message waits for a new declaration |
 
 ## Links
 

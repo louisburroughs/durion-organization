@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/health-and-safety-obligation-tracking
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/health-and-safety-obligation-tracking
@@ -34,7 +35,7 @@ Promises the corporation that its workplace health and safety obligations are tr
 | The health and safety obligations | The published obligations and their required controls | Compliance (`mgmt:capability/obligations-register-publication`; the obligations register) | no | always |
 | The incident facts | The facts of a health and safety incident, as recorded in Organizational well-being | Organizational well-being (context-map row "Health and safety obligations; reporting back"; `mgmt:catalog/contract/workplace-health-and-safety`, Outputs) | no: trends and facts that identify no person; named records that law requires are kept and inspected inside Human Resources (steward survey Risk & Compliance 7) | for a report or for filing content |
 | That a filing needs health and safety content | Which routine compliance filing falls due and what it must state on health and safety | Compliance (`mgmt:capability/regulatory-filings-and-inspections`); same subdomain | no | for a routine filing |
-| Where people work | The places whose rules apply | Employment & separation (`mgmt:capability/employee-record-keeping`; journey stage 2). Open: no context-map row carries it to Compliance (entry, open question 4) | Open: the work location of a person is personal data; whether only places cross is not recorded | when an obligation depends on the place |
+| *Proposed.* Where people work | The places whose rules apply | Employment & separation (`mgmt:capability/employee-record-keeping`; journey stage 2). Open: no context-map row carries it to Compliance (entry, open question 4) | Open: the work location of a person is personal data; whether only places cross is not recorded | when an obligation depends on the place |
 | The approval | That the accountable role holder has approved the whole filing the health and safety content goes in, or not accepted it: one approval, given in Regulatory filings and inspections (steward survey Risk & Compliance 10) | Compliance officer | no | before the content is supplied as part of a filing |
 
 ## Outputs
@@ -58,8 +59,8 @@ Promises the corporation that its workplace health and safety obligations are tr
 2. The health and safety content of a filing is prepared only from the incident facts Organizational well-being reported back and is supplied for the filing in Compliance; nothing it did not record is stated ("The health and safety content of a routine filing comes only from what Organizational well-being has recorded"; `mgmt:catalog/contract/regulatory-filings-and-inspections`, precondition 2 and guarantee 7).
 3. Nothing is reported to an authority from here. A prepared report goes as a filing through Regulatory filings and inspections, which submits it after one approval of the whole filing; no separate approval is given here, and the approval is recorded with the tracking ("Nothing is reported to an authority until a role holder has approved it"; "A health and safety report goes through Regulatory filings and inspections"; steward survey Risk & Compliance 10; `mgmt:catalog/contract/regulatory-filings-and-inspections`, guarantee 8).
 4. The follow-up of a report and the support for a person stay in Organizational well-being; this capability follows up no report ("The day-to-day running of health and safety stays in Organizational well-being"; Decisions from review, "Who owns workplace health and safety?").
-5. No obligation is applied to a place that has not been identified; no state or province is assumed (entry, open question 3). No scenario.
-6. No incident fact that identifies a person is asked for or used; named health and safety records that law requires stay inside Human Resources (steward survey Risk & Compliance 7). No scenario yet.
+5. *Proposed.* No obligation is applied to a place that has not been identified; no state or province is assumed (entry, open question 3). No scenario.
+6. No incident fact that identifies a person is asked for or used; named health and safety records that law requires stay inside Human Resources ("Incident facts that reach Compliance identify no person"; steward survey Risk & Compliance 7).
 
 ## Error behaviour
 
@@ -72,16 +73,16 @@ Codes are *existing* unless marked *new*; new ones are proposed in this run's no
 | A report is to be made to an authority and the whole filing has not been approved in Regulatory filings and inspections | `mgmt.not-ready.filing-not-approved` | Nothing is reported (guarantee 3) | Takes the filing to the Compliance officer's one approval |
 | A report is to be made to an authority from here, not through Regulatory filings and inspections | `mgmt.declined.filing-kept-in-another-subdomain` | Nothing is reported from here (guarantee 3) | Takes the report to Regulatory filings and inspections |
 | The follow-up of a report, or support for a person, is asked of this capability | `mgmt.declined.health-and-safety-follow-up-kept-in-organizational-well-being` (*new*) | Nothing is followed up here (guarantee 4) | Takes it to Organizational well-being |
-| An obligation depends on a US state or a Canadian province and the places where people work are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed (guarantee 5) | Stops and raises the open question (entry, open question 3) |
-| A report or filing must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is made unsigned where a signature is needed | Stops and raises the open question with Governance, which keeps the list (entry, open question 5) |
-| A workers' compensation claim arises from what is reported back | `mgmt.undecided.workers-compensation-claim` | No claim is tracked, made or decided here | Stops and raises the open question (entry, open question 6) |
+| *Proposed.* An obligation depends on a US state or a Canadian province and the places where people work are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed (guarantee 5) | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* A report or filing must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is made unsigned where a signature is needed | Stops and raises the open question with Governance, which keeps the list (entry, open question 5) |
+| *Proposed.* A workers' compensation claim arises from what is reported back | `mgmt.undecided.workers-compensation-claim` | No claim is tracked, made or decided here | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/obligations-published-once-for-every-domain`: precondition 1 and guarantee 1 (points 1 and 2).
 - `mgmt:catalog/policy/signing-authority-kept-in-governance`: the `undecided` error on a signature; who signs is open.
 - The decision on workplace health and safety (Management domain map, Decisions from review; no catalog rule): guarantee 4.
-- Guarantee 3 rests on the steward survey decision (Risk & Compliance 10) and on the graph's mode (candidate), not on a catalog rule.
+- Guarantee 3 rests on the steward survey decision (Risk & Compliance 10) and its decided scenarios, not on a catalog rule.
 - No external constraint is enforced: no law on injury and illness recordkeeping or reporting is in the RAG.
 
 ## Related capabilities
@@ -112,4 +113,4 @@ Edges inside `mgmt:journey/regulatory-filing`, and only what the sources show.
 4. No context-map row for where people work (entry, open question 4).
 5. Who signs (entry, open question 5).
 6. *Settled by guarantee 3:* no report is made directly to an authority; each goes as a filing, which passes the disclosure gate as a routine filing does.
-7. Guarantee 5 has no scenario; guarantee 3 rests on a candidate mode.
+7. Guarantee 5 has no scenario.

@@ -1,8 +1,9 @@
 ---
 id: mgmt:catalog/contract/governance-report-handling
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 6 (contracts)"
 supersedes:
 contract_kind: capability
 capability: mgmt:capability/governance-report-handling
@@ -44,8 +45,8 @@ Promises the person who reports a concern about Governance that the report is re
 | The record that a report about Governance was received, and its route | That the report was received in Employment & separation, and whether it is for the board or for investigation here | Employment & separation; held there | yes |
 | The report passed on for investigation | The report, for investigation by someone who is not its subject | Employee relations investigator (Employment & separation), on `mgmt:catalog/contract/complaint-investigation` | yes |
 | The person reporting, needing protection and support | Who made the report, handed over for protection (graph edge "protection and support for the person who made the report") | Well-being and safety coordinator (Organizational well-being), on `mgmt:catalog/contract/complainant-protection-and-support` | yes |
-| A report about a C-level executive, for the board | The report, for the external investigator the board manages. Open: no route is decided (entry, open question 2) | Board member (external party, Board of directors & advisors) | yes |
-| The findings for the decision-maker | The findings, for the decision on the outcome. Open: no context-map row carries them, and for a report not about one Management Team member below C-level the decider is not recorded (entry, open questions 3 and 4) | Chief executive officer, Chief technology officer | yes |
+| *Proposed.* A report about a C-level executive, for the board | The report, for the external investigator the board manages. Open: no route is decided (entry, open question 2) | Board member (external party, Board of directors & advisors) | yes |
+| *Proposed.* The findings for the decision-maker | The findings, for the decision on the outcome. Open: no context-map row carries them, and for a report not about one Management Team member below C-level the decider is not recorded (entry, open questions 3 and 4) | Chief executive officer, Chief technology officer | yes |
 
 ## Preconditions
 
@@ -62,25 +63,25 @@ Promises the person who reports a concern about Governance that the report is re
 4. The person reporting is handed over for protection and support in Organizational well-being (same scenario; graph `relates_to` Organizational well-being).
 5. The findings decide nothing here; for a Management Team member below C-level they are for the C-level executives to decide ("The findings go to whoever decides, and decide nothing themselves"; Decisions from review, "Who decides the outcome ...?").
 6. Nothing about the individuals concerned leaves Human Resources, except the findings for the decision on the outcome (same scenario; context map, Human Resources shared kernel; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`).
-7. A person receives, routes and passes on the report; an AI agent at most helps prepare the record in a session that person drives ("A person handles the report, with AI help only for the record"; graph mode, AI-assisted, and mode reason).
+7. *Proposed.* A person receives, routes and passes on the report; an AI agent at most helps prepare the record in a session that person drives ("A person handles the report, with AI help only for the record"; graph mode, AI-assisted, and mode reason).
 8. A complaint about a member of Governance is received here as a report about Governance; the person reporting is handed over for protection at intake, once; and the outcome is decided by someone other than the investigator ("A complaint about a member of Governance is received here as a report about Governance"; "The outcome is decided by someone other than the investigator"; steward survey Human Resources 5).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A report is to be routed or passed on and its receipt in Employment & separation is not recorded | `mgmt.not-ready.governance-report-not-received` | Nothing is routed or passed on | Records the receipt first |
+| *Proposed.* A report is to be routed or passed on and its receipt in Employment & separation is not recorded | `mgmt.not-ready.governance-report-not-received` | Nothing is routed or passed on | Records the receipt first |
 | The matter is not a report about Governance | `mgmt.not-permitted.matter-not-a-report-about-governance` | It is not received here as a report about Governance | Brings a complaint about a Management Team member to Governance, and any other complaint to complaint intake |
 | Governance, or a person acting in it, is asked to receive, investigate or decide the report | `mgmt.not-permitted.governance-report-handled-in-governance` | Nothing is passed to Governance for that purpose (guarantee 1) | Keeps the report in Employment & separation |
 | An investigation here is asked for a report about a C-level executive | `mgmt.not-permitted.c-level-complaint-investigated-in-house` | No investigation is opened in Employment & separation (guarantee 2) | Leaves the report for the board |
-| A report about a C-level executive is to be taken to the board | `mgmt.undecided.governance-report-route-to-board` | The report stays recorded in Employment & separation; nothing is passed to the board or through Governance over an assumed route | Stops and raises the open question (entry, open question 2) |
+| *Proposed.* A report about a C-level executive is to be taken to the board | `mgmt.undecided.governance-report-route-to-board` | The report stays recorded in Employment & separation; nothing is passed to the board or through Governance over an assumed route | Stops and raises the open question (entry, open question 2) |
 | The person who would investigate is the person the report concerns, or is named in it | `mgmt.not-permitted.investigator-is-subject-of-complaint` | That person does not investigate it (guarantee 3) | A holder of the Employee relations investigator role who is not named investigates; if every holder is named, the outside employee relations investigator does, engaged through Procurement and reporting only to the deciding role ([complaint investigation](complaint-investigation.md), guarantee 9; fourth open register, R-02). `mgmt.undecided.substitute-investigator` is no longer used here |
-| Findings are to be passed on and none are recorded | `mgmt.not-found.investigation-findings-not-recorded` | Nothing is passed | Checks which report is meant, or waits for the investigation |
-| Findings about a Management Team member below C-level are to be passed to the C-level executives | `mgmt.undecided.findings-handover-to-executives-not-agreed` | The findings stay recorded in Employment & separation | Stops and raises the open question (entry, open question 3) |
-| The report is not about one Management Team member below C-level, and who decides its outcome is asked | `mgmt.undecided.governance-report-decider-not-defined` | The findings stay recorded in Employment & separation; nobody is treated as the decider on an assumption | Stops and raises the open question (entry, open question 4) |
+| *Proposed.* Findings are to be passed on and none are recorded | `mgmt.not-found.investigation-findings-not-recorded` | Nothing is passed | Checks which report is meant, or waits for the investigation |
+| *Proposed.* Findings about a Management Team member below C-level are to be passed to the C-level executives | `mgmt.undecided.findings-handover-to-executives-not-agreed` | The findings stay recorded in Employment & separation | Stops and raises the open question (entry, open question 3) |
+| *Proposed.* The report is not about one Management Team member below C-level, and who decides its outcome is asked | `mgmt.undecided.governance-report-decider-not-defined` | The findings stay recorded in Employment & separation; nobody is treated as the decider on an assumption | Stops and raises the open question (entry, open question 4) |
 | The report or the findings are asked for from outside Human Resources, other than for the decision on the outcome | `mgmt.not-permitted.investigation-findings-requested-outside-human-resources` | Nothing about the individuals is returned (guarantee 6) | Asks for complaint trends in aggregate |
-| An AI agent would receive, route or pass on the report without a person | `mgmt.not-permitted.governance-report-handled-by-ai-agent` | Nothing is received, routed or passed on (guarantee 7) | A person does it |
-| What the person reporting or the person concerned is told is asked | `mgmt.undecided.investigation-notice-to-people-concerned` | Nothing is passed to them on this contract | Stops and raises the open question (entry, open question 8) |
+| *Proposed.* An AI agent would receive, route or pass on the report without a person | `mgmt.not-permitted.governance-report-handled-by-ai-agent` | Nothing is received, routed or passed on (guarantee 7) | A person does it |
+| *Proposed.* What the person reporting or the person concerned is told is asked | `mgmt.undecided.investigation-notice-to-people-concerned` | Nothing is passed to them on this contract | Stops and raises the open question (entry, open question 8) |
 
 ## Rules enforced
 
