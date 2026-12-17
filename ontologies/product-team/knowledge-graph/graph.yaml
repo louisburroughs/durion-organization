@@ -5899,7 +5899,7 @@ nodes:
       trigger: "The team decides by consensus to build the ontology of the product it already runs"
       outcome: "A first agreed bundle (domain and context maps, glossary, actors, roles and journeys, capabilities and specifications, rules, decisions and state models, evidence, graph, contracts and tools, domain agents) passes its checks, the earlier documents are marked current, superseded or historical, and the team works from the bundle"
       hands_from: ["Consensus decisions & escalation: the team's decision to build its ontology (pt-management)", "Product engineering: the product's existing code, architecture decisions, stories and business-rule documents (pt-product-development)"]
-      hands_to: ["Changing product behavior through the catalog first (this domain)", "Checking the ontology before a release (this domain)", "Product engineering: building to the catalog and contracts (pt-product-development)", "Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)"]
+      hands_to: ["Changing product behavior through the catalog first (this domain)", "Checking the ontology before a release (this domain)", "Product engineering: building to the catalog and contracts (pt-product-development)", "Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)", "Rewriting a product on a new technology from its ontology (this domain), when the team decides to rebuild"]
       stages:
         - name: "Team decision to build the ontology"
           roles: ["pt:role/consensus-facilitator", "pt:role/catalog-steward", "pt:role/domain-modeler"]
@@ -5939,8 +5939,10 @@ nodes:
           gap: "The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema."
         - name: "Writing of contracts from the business side"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/catalog-steward", "pt:role/product-engineer", "tech:role/specification-practice-coach"]
-        - name: "Alignment of existing API documentation and permissions"
+        - name: "Generation of API documentation and permissions from the ontology"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/api-contract-steward"]
+          note: "Reworded by The Board, 17 December 2026 (Technical domain map, Decisions from review, point 4): contracts are written first, so the API documentation and permissions are generated from the published ontology revision; the old code's documentation and permissions are evidence, and each difference from them is a question for the steward, never an automatic failure."
+          gap: "Generating from the ontology is Proposed until Standards approves the replacement of guide 5 rule 8 and version 2 of EP-OPS-06 and EP-SEC-06; the Technical capability API description generation still describes generating from the code."
         - name: "Generation of the MCP tool catalog"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/mcp-generator-maintainer"]
         - name: "Rescoping of the product's domain agents"
@@ -5952,6 +5954,61 @@ nodes:
         - name: "Adoption of the bundle as the team's working source"
           roles: ["pt:role/catalog-steward", "pt:role/product-engineer", "pt:role/education-content-author", "pt:role/product-marketer"]
           gap: "Whether the bundle becomes the working source all at once or domain by domain, while the product keeps changing, is not decided."
+  - id: pt:journey/product-rewrite-from-ontology
+    type: Journey
+    label: "Rewriting a product on a new technology from its ontology"
+    description: "Takes a product whose ontology the team already works from and rebuilds it on a new technology from that ontology, with the old implementation as evidence only, pilot slices first, and old and new running side by side until the switch."
+    props:
+      status: draft
+      basis: proposal
+      kind: lifecycle
+      trigger: "The team decides by consensus to rebuild the product it runs on a new technology, from the ontology it already works from"
+      outcome: "The product runs on the new technology, built from a published ontology revision; every behaviour recovered from the old implementation has a disposition and the decision behind it; old and new ran side by side until the switch; and the old implementation is retired"
+      hands_from: ["Building the ontology of an existing product (this domain): the bundle the team works from", "Consensus decisions & escalation: the team's decision to rebuild its product (pt-management)", "Technology portability & migration methods: technology transfer support (Technical Team)"]
+      hands_to: ["Changing product behavior through the catalog first (this domain)", "Checking the ontology before a release (this domain)", "Releasing a product version to production (pt-product-development)"]
+      stages:
+        - name: "Team decision to rebuild on a new technology"
+          roles: ["pt:role/consensus-facilitator", "pt:role/catalog-steward", "pt:role/product-engineer"]
+          note: "A new Product Team journey that follows Building the ontology of an existing product (The Board, 17 December 2026, Technical domain map, Decisions from review, point 4; Experimentation & Innovation's round 1 answer, EXI-G16 to G18)."
+        - name: "Planning of the rewrite in the team's work"
+          roles: ["pt:role/work-coordinator", "pt:role/product-engineer", "pt:role/catalog-steward"]
+        - name: "Support in the technology transfer method"
+          roles: ["tech:role/portability-method-steward", "pt:role/product-engineer", "pt:role/domain-modeler"]
+        - name: "Choice and recording of the target architecture"
+          roles: ["pt:role/product-engineer", "tech:role/reference-architect"]
+          note: "The product adopts the Technical Team's reference architecture by its own architecture decision record; a binding version stays on trial until measured on SilverGraph and one pilot (The Board, 17 December 2026, Technical domain map, point 2)."
+        - name: "Masking of personal data and data-handling check before the old implementation is read"
+          roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer", "bss:role/privacy-officer"]
+          note: "The old implementation is read only inside the team's own environment, with personal data masked first, and nothing goes to a hosted AI provider without an approved data-handling entry (The Board, 17 December 2026, Technical domain map, point 3; bss:catalog/policy/data-sent-to-a-hosted-ai-provider)."
+          gap: "Which capability masks a product's personal data before its material is read, and which approves the data-handling entry a hosted AI provider needs, is not named in the graph."
+        - name: "Disposition of each behaviour recovered from the old implementation"
+          roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "pt:role/product-engineer", "tech:role/ontology-methodologist"]
+          note: "Each behaviour is kept, changed or dropped, with the decision behind it; a difference between old and new is a question for the steward, never an automatic failure (EXI-G17 and DPT-G20, confirmed by The Board, 17 December 2026)."
+          gap: "No capability in the graph compares the contracts generated from the ontology with the old implementation's descriptions (the parity check agreed in the round)."
+        - name: "Publication of the ontology revision the generators read"
+          roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
+          note: "Generators read a published revision only (rule 26)."
+        - name: "Generation of contracts, permissions and agent tools from the revision"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/api-contract-steward", "tech:role/mcp-generator-maintainer"]
+          gap: "Generating from the ontology is Proposed until Standards approves the replacement of guide 5 rule 8 and version 2 of EP-OPS-06 and EP-SEC-06; the Technical capability API description generation still describes generating from the code."
+        - name: "Building and measuring of pilot slices"
+          roles: ["pt:role/product-engineer", "pt:role/site-reliability-engineer", "tech:role/portability-method-steward"]
+          note: "Pilots run in the team's own sandbox under its data rule, chosen from capabilities whose records are approved and whose realization is build; each records what it tests, the revision, the measures, a baseline and the outcome (EXI guide 8 items, confirmed by The Board, 17 December 2026)."
+          gap: "No capability keeps the pilot record, and who sets the targets after the baseline is a role question not yet decided."
+        - name: "Generation and building of the whole product"
+          roles: ["pt:role/product-engineer", "pt:role/delivery-engineer", "tech:role/pipeline-tooling-engineer"]
+          note: "In a new repository the generation and contract checks block from the start; the rest start as warnings, and each team runs them in its own pipeline (The Board, 17 December 2026, Technical domain map, point 9)."
+          gap: "The code templates and platform foundation the Technical Team provides for the reference architecture (The Board, 17 December 2026, point 10) are not a capability in the graph."
+        - name: "Running of old and new side by side"
+          roles: ["pt:role/delivery-engineer", "pt:role/site-reliability-engineer", "pt:role/product-engineer"]
+          note: "Planned as a migration with a defined overlap (EP-ARC-07)."
+          gap: "No capability moves the product's own data from the old implementation to the new one; Customer environment and data migration covers a new customer's setup only."
+        - name: "Switch to the new implementation"
+          roles: ["pt:role/consensus-facilitator", "pt:role/delivery-engineer", "pt:role/product-engineer"]
+          gap: "Whether the switch is made all at once or domain by domain is not decided."
+        - name: "Retirement of the old implementation"
+          roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
+          gap: "No capability retires an implementation the team has replaced; Product retirement execution covers a product the Management Team retires."
   - id: pt:journey/initial-ontology-establishment
     type: Journey
     label: "Establishing a new product's ontology"
@@ -24736,6 +24793,193 @@ edges:
     type: uses
     props:
       stage: 13
+
+  # Rewriting a product on a new technology from its ontology (The Board, 17 December 2026, Technical domain map, point 4)
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/commitment-and-capacity-matching
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/technology-transfer-support
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/architecture-and-framework-selection
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/reference-architecture-publication
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/sandbox-environment-provisioning
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/product-rewrite-from-ontology
+    to: bss:capability/data-protection-impact-checks
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/reverse-engineer-existing-product
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/model-decision-record
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/meaning-approval
+    type: uses
+    props:
+      stage: 6
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/catalog-change-control
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/catalog-version-history
+    type: uses
+    props:
+      stage: 7
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/api-documentation
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/permissions-catalog-maintenance
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/mcp-catalog-generation
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/openapi-specification-generation
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/permissions-file-tooling
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/mcp-tool-catalog-generation
+    type: uses
+    props:
+      stage: 8
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/feature-implementation
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/automated-testing
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/sandbox-environment-provisioning
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/technology-transfer-support
+    type: uses
+    props:
+      stage: 9
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/feature-implementation
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/automated-testing
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/delivery-pipeline-operation
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/product-rewrite-from-ontology
+    to: tech:capability/pipeline-ontology-checks
+    type: uses
+    props:
+      stage: 10
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/release-planning-and-rollback
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/production-infrastructure-operation
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/reliability-monitoring
+    type: uses
+    props:
+      stage: 11
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/release-planning-and-rollback
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/release-deployment
+    type: uses
+    props:
+      stage: 12
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/production-infrastructure-operation
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:capability/shipped-component-inventory
+    type: uses
+    props:
+      stage: 13
+  - from: pt:journey/product-rewrite-from-ontology
+    to: pt:domain/product-ontology
+    type: relates_to
+    props:
+      home: true
 
   # Merged journeys and capabilities decided in review
   - from: pt:journey/tmlu-review

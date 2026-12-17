@@ -15,10 +15,34 @@
 # generated OpenAPI replaces this file as the source for the tool catalog
 # (guide 5) and this file becomes the thing it is checked against.
 #
+# Proposed (The Board, 17 December 2026, Technical domain map, points 4 and 11;
+# takes effect when Standards approves guide 5 rule 8's replacement and
+# EP-OPS-06 version 2): contracts are written first. This file is the source
+# from which the API description, the permissions file, the language bindings
+# and the MCP tool entries are generated, from one published ontology
+# revision. Never edit a generated artifact; change this file or the
+# contract. Until then, and for the designs already accepted (they stay as
+# they are until their product is rebuilt), the paragraph above stands.
+#
+# Proposed: every block marked "Proposed" below is optional for the designs
+# already written and is filled in when a product is generated from its
+# ontology. A block that does not apply says `not_applicable: "<reason>"`;
+# an absent block is a missing answer, not "not needed" (Knowledge
+# Engineering, round 1 P7; The Board, 17 December 2026).
+#
 # RULES
 # - Kinds of fact only. Never a field name, a data type, a value or an
 #   example record. The contract's Inputs and Outputs tables are the source.
+#   Proposed (The Board, 17 December 2026, point 6; Knowledge Engineering's
+#   wording): kinds of fact only, by data-record id (<prefix>:entity/<slug>,
+#   <prefix>:value-type/<slug>). Field names, data types, units and money
+#   live in the data layer; an input or output points to its data record.
 # - No personal data. No vendor, product or provider names.
+#   Proposed (The Board, 17 December 2026, point 3 as limited by the team):
+#   no personal data; no technology name (language, framework, database or
+#   library) and no vendor or product name for a bought product. Stack names
+#   go in the product's binding record, keyed by `operation_id`; vendor
+#   names in the build-or-buy record.
 # - Do not restate the contract. Point to its numbered preconditions and
 #   guarantees and to its error codes.
 # - Where the contract says "Open", write `open: true` and a note. Never
@@ -50,6 +74,17 @@ provider: "<props.provider>" # in-house | third-party
 #                      describe the hand-over and the hand-back, not the provider's work
 #   manual             a person does the work with no tool; the operations describe
 #                      what is recorded so others can rely on it
+#   open_source, buy_and_extend are also allowed (scripts/tool_models.py).
+#
+# Proposed (The Board, 17 December 2026; AI & Agent Engineering, round 2;
+# EP-ARC-09): what is generated follows the realization.
+#   build              a generated API, the bindings and extension seams
+#   buy, open_source   a generated API: the acceptance test for the adapter in
+#                      front of the product (EP-ARC-09)
+#   buy_and_extend     the same, plus bindings and seams for the extension only
+#   provider_handover  the hand-over and hand-back operations behind one adapter
+#   manual             no binding
+#   not_decided        nothing is generated; it blocks generation like an open question
 realization: not_decided
 realization_note: ""         # optional, one sentence; no vendor or product names
 
@@ -57,6 +92,63 @@ operations:
   - id: "<prefix>:operation/<capability-slug>/<action>"   # stable; <action> is verb-object, lower-case, hyphenated
     purpose: "<one line: what this operation does, in business words>"
     kind: command            # query (changes nothing) | command (changes something) | event (announces or notifies)
+
+    # Proposed (The Board, 17 December 2026; DPT and AST, rounds 2 and 3).
+    # The stable operation id every generated API, binding record and MCP
+    # tool uses. Derived once from `id`; never changed. Required before
+    # generation, for every realization that gets a generated API.
+    # operation_id: "<stable operationId>"
+
+    # Proposed (EP-ARC-11). Refines `kind`:
+    #   query | command | outcome-lookup | event-handler
+    # outcome-lookup answers "what happened to an earlier command" whose
+    # answer was lost.
+    # class: command
+
+    # Proposed (EP-SEC-13; AI & Agent Engineering and Data Management &
+    # Security). true marks a reveal operation: ai_agent must be none, it is
+    # never generated as an agent tool (left out by permission and by path,
+    # with no setting that puts it back), and a revealed value is never
+    # cached in the browser.
+    # reveal: false
+
+    # Proposed (Data Management & Security; EP-SEC-04; The Board, 17 December
+    # 2026, point 7). Whose records the call touches. The tenant comes from
+    # the verified identity only, never from the request or a tool input;
+    # none only where the operation holds no customer or personal data.
+    # scope: tenant              # tenant | tenant_and_place | none
+
+    # Proposed (Data Management & Security). The audit requirement the
+    # operation meets, and whether a refused attempt is recorded.
+    # audit:
+    #   requirement: "<audit requirement id>"
+    #   denied_attempt: recorded # recorded | not_recorded | open
+
+    # Proposed (EP-DOM-15, EP-ARC-06). Commands only; a query writes
+    # not_applicable with a reason. Ids are the data layer's.
+    # consistency:
+    #   aggregate: "<prefix>:entity/<slug>"   # an entity record of kind aggregate
+    #   reads: ["<prefix>:entity/<slug>"]
+    #   writes: ["<prefix>:entity/<slug>"]
+    #   transaction: required    # required | not_applicable
+    #   concurrency: expected-version   # expected-version | none | open
+    #   on_conflict: "<prefix>.conflict.<slug>"
+
+    # Proposed (EP-ARC-11). A retried change never repeats its effect.
+    # Required on a command a caller may retry after an unknown outcome.
+    # idempotency:
+    #   required: true           # true | false; false needs not_applicable with a reason
+    #   on_mismatch: "<prefix>.conflict.<slug>"   # same key, different request
+    #   outcome_lookup: "<prefix>:operation/<capability-slug>/<action>"   # the outcome-lookup operation
+
+    # Proposed (EP-OPS-03). Queries only.
+    # query:
+    #   paging: open             # required | not_applicable | open
+    #   freshness: authoritative # authoritative | may-lag (a lagging read answers "unavailable, retry after")
+
+    # Proposed (DPT, round 2). The non-functional requirements the operation
+    # must meet, by id.
+    # nfr: ["<requirement id>"]
 
     # Guide 5's documentation rule: together, up to eight sentences telling
     # people and models the business intent, how to choose this operation
@@ -73,10 +165,17 @@ operations:
         personal_data: false     # true | false
         required: always         # always | conditional | open
         note: ""                 # the condition, or the open point; optional
+        # Proposed (The Board, 17 December 2026, points 6 and 8): the data
+        # record the fact is, and its data class (Data Management & Security,
+        # the four classes). Personal data and class are two separate facts.
+        # record: "<prefix>:entity/<slug>"   # or <prefix>:value-type/<slug>
+        # class: internal          # public | internal | confidential | restricted
     outputs:
       - fact: "<kind of fact, as the contract's Outputs table names it>"
         to: "<subdomain id or role id the fact goes to>"
         personal_data: false
+        # record: "<prefix>:entity/<slug>"   # Proposed, as for inputs
+        # class: internal                    # Proposed, as for inputs
 
     # By reference to the contract's numbered items. Numbers only.
     preconditions: [1]           # contract "Preconditions" numbers that must hold before the call
@@ -85,6 +184,14 @@ operations:
     # Codes from the raising team's contracts/errors.md, in full.
     errors:
       - "<prefix>.<class>.<slug>"
+
+    # Proposed (EP-OPS-01, EP-OPS-02, EP-ARC-11). One row per error code
+    # above: whether and how the caller may retry. The transport answer for
+    # each class is written once per product in its error vocabulary, never
+    # here. An operation that raises an `undecided` code is not generated.
+    # outcomes:
+    #   - code: "<prefix>.<class>.<slug>"
+    #     retry: no              # no | same-key | after-change | after-delay
 
     # Exactly one permission. Defined once, in the team's permissions.yaml.
     permission: "<prefix>:permission/<capability-slug>/<action>"
@@ -97,6 +204,22 @@ operations:
                                  #   with_person  an agent may call it in a session a person is driving
                                  #   unattended   an agent may call it with no person present
       on_behalf_of: required     # required | not_applicable: whether the call must carry the role it acts for
+      # Proposed (round 7: every unattended operation acts for a person unless
+      # an exception is recorded; Data Management & Security, merged into this
+      # one field in round 2). Where ai_agent is unattended, or a system
+      # caller has no person behind it, write the field as a block:
+      # on_behalf_of:
+      #   acts_for: "<prefix>:role/<role-slug>"       # the accountable role it acts for, or
+      #   exception: "<exception record id>"          # the recorded exception
+      #
+      # Proposed (Data Management & Security; EP-SEC-09). Callers that are
+      # not people or AI agents: each has a registered identity, and one with
+      # no person behind it needs a recorded exception. The policy content is
+      # Business Support's.
+      # systems:
+      #   - identity: "<registered service identity id>"
+      #     kind: system           # system | event_consumer
+      #     exception: "<exception record id>"
 
     # The human approval point. Required on every command when mode is
     # ai-led-human-approved; see the validator's rules for the other modes.
@@ -107,8 +230,22 @@ operations:
       moment: before_effect      # before_effect (nothing changes until approved) | after_effect (reviewed afterwards)
       what_is_approved: "<one line: the result or decision the person approves>"
 
+    # Proposed (The Board, 17 December 2026, round 3 O1). Stack-free facts
+    # for a generated API; omit for manual and not_decided. No stack names:
+    # the product's binding record holds its version, its stack and the
+    # stack-specific names for each operation, keyed by operation_id. No
+    # fact is written in both.
+    # binding:
+    #   transport: { method: "<method>", path: "<path template>" }
+    #   extension_seam: "<name>"   # where written code plugs into generated code;
+    #                              # build, or the extension of buy_and_extend; empty when fully generated
+    #   ui_action: "<prefix>:ui-action/<slug>"   # the UI layer's action, when one exists
+
     open: false                  # true when the contract leaves this operation's behaviour open
     open_note: ""                # which contract open question; optional
+    # Proposed (The Board, 17 December 2026): an operation is not ready to
+    # generate while it is open: true, raises an `undecided` code, or an open
+    # question naming it has `blocks: generation`.
     # Set at approval (round 7), on an operation or an event no decision settles; it stays a proposal:
     # proposed: true
     # proposed_note: "<the term, code, row or open point it rests on>"

@@ -8,6 +8,8 @@ The order of the steps is the order in which the organization ontology in this r
 
 Every step is guidance on applying guides 1 to 6. Where this guide adds to them, the addition is marked **Proposed** and follows the same rules as any proposed rule: follow it unless your team has a reason not to, and record that reason.
 
+*Proposed:* **A product that generates its code from its ontology** adds two layers and a binding. The **data layer** describes the data each capability acts on (step 16a). The **UI layer** describes what people do on screens, linked to the business journeys and capabilities and never redefining them (step 13). A **binding** maps the approved ontology to one technology stack (step 22). Contracts come first: the API description, the permissions and the tools are generated from the published ontology, never the other way round. Technology names (Go, Angular, PostgreSQL and the like) may appear in these guides, in a binding, an ADR or a build-or-buy record, but never in the business, data or UI layers. *Source for every addition marked "17 December 2026" below: The Board, 17 December 2026 (Technical domain map, Decisions from review, "How do the backend and frontend ontology specifications enter the ontology?" and "What do the guidelines take from the backend and frontend ontology specifications?"); evidence: `tech:rag/backend-business-ontology-specification`, `tech:rag/frontend-ontology-specification`.*
+
 ## Contents
 
 - [The ontology as an OKF bundle](#the-ontology-as-an-okf-bundle) (read this first)
@@ -55,6 +57,7 @@ This is the layout from [guide 1](01-structure.md). Lines marked `+` are Propose
     actors/<actor>.md             + personas and external actors (step 13)
     roles/<role>.md               + roles: sets of responsibilities (step 13)
     journeys/<journey>.md         + journeys and their stages (step 13)
+    reviews/                      + working records, not concepts: the disposition register (step 3), reviews/pilots/ (step 22)
     diagrams/                       Graphviz sources and rendered SVGs
   rag/
     manifest.yaml                   every source, with provenance and licence
@@ -65,15 +68,23 @@ This is the layout from [guide 1](01-structure.md). Lines marked `+` are Propose
     glossary.md                     the ubiquitous language
     concepts/<slug>.md            + terms that need more than a glossary line
     entities/<slug>.md            + business entities
+    value-types/<slug>.md         + shared and product value types: money, quantity, date (step 16a)
+    events/<slug>.md              + business events and their payloads (step 16a)
     capabilities/<slug>.md        + one per capability: the traceability record (step 15)
     specifications/<slug>.md        one per capability, linking its .feature files
     specifications/<slug>/*.feature
+    specifications/quality-requirements/<slug>.md  + measurable requirements (step 22)
     policies/  invariants/  state-models/
     decisions/                      DDRs
+  ui/                             + the UI layer, linked to the business layer (step 13)
+    personas/  user-goals/  ui-journeys/  views/  ui-actions/
+    design-system.md              + tokens, archetypes, component contracts (step 15)
   contracts/
     <slug>.md                     + capability and cross-domain contracts (step 19)
     errors.md                     + the product's error vocabulary
   tools/                            OpenAPI.yaml, permissions.yaml, generated MCP catalog
+    operations/<capability>.yaml  + one tool design per capability (step 22)
+    bindings/                     + binding records: stack names per operation id (step 22)
     access-capabilities/          + job-shaped bundles of permissions (step 22)
   agents/<domain>.md              + one contract per domain agent (step 9)
 adr/                                architecture decisions, linked from the catalog
@@ -100,12 +111,18 @@ OKF identifies a concept by its path in the bundle, without `.md`. *Proposed:* t
 | `decision-definition` *(Proposed)* | `/knowledge-catalog/decision-definitions/<slug>.md` | `Decision Definition` (step 16) |
 | `contract` | `/contracts/<slug>.md` | `Capability Contract` or `Cross-Domain Contract` |
 | `rag` | `/rag/sources/<slug>.md` | `Reference` |
+| `value-type` *(Proposed)* | `/knowledge-catalog/value-types/<slug>.md` | `Value Type` (step 16a) |
+| `event` *(Proposed)* | `/knowledge-catalog/events/<slug>.md` | `Event` (step 16a) |
+| `quality-requirement` *(Proposed)* | `/knowledge-catalog/specifications/quality-requirements/<slug>.md` | `Quality Requirement` (step 22) |
+| `persona`, `user-goal`, `ui-journey`, `view`, `ui-action` *(Proposed)* | `/ui/personas/<slug>.md`, `/ui/user-goals/<slug>.md`, `/ui/ui-journeys/<slug>.md`, `/ui/views/<slug>.md`, `/ui/ui-actions/<slug>.md` | `Persona`, `User Goal`, `UI Journey`, `View`, `UI Action` (step 13) |
+
+*Proposed (17 December 2026):* an entity record (`entity`) describes an entity or an aggregate, with its attributes as rows (step 16a). An archetype is a graph node (`<prefix>:archetype/<slug>`) defined in `/ui/design-system.md`, and a scenario's id is a tag in its `.feature` file (step 15); neither has a concept file of its own.
 
 So `sg:decision/published-base-pay` **is** `/knowledge-catalog/decisions/published-base-pay.md`, and a reader or a script can go from one to the other without a lookup. The graph, contracts, tests and tool metadata use the `<prefix>:<kind>/<slug>` form; links inside the bundle use the path.
 
 Ids are still stable ([guide 1](01-structure.md)): rename the `title`, never the file. When a concept really must move, OKF's rule applies: leave a short concept at the old path with `status: deprecated` and `superseded_by` pointing at the new one, so old links and stored ids keep working.
 
-Graph nodes for things that are not knowledge documents (a single state, an API operation, a permission, an event) have no concept file. Their `sources` point at the concept or asset that defines them (step 18).
+Graph nodes for things that are not knowledge documents (a single state, an API operation, a permission, an event) have no concept file. Their `sources` point at the concept or asset that defines them (step 18). *Proposed (17 December 2026):* a business event that crosses a domain boundary does have a record in the data layer (step 16a); its node's `sources` point at it.
 
 ### Front matter
 
@@ -149,6 +166,13 @@ How OKF carries the record-keeping fields of [guide 6](06-quality.md):
 | Approval history | `verified`: each human confirmation, kept as history |
 | Freshness | `stale_after` (an absolute date; "check again", not "false") |
 
+*Proposed (17 December 2026):* three more extension keys, and one rule.
+
+- `x-durion-class`: the record's data class, one of Business Support's four classes (Public, Internal, Confidential, Restricted). The owning part proposes it and the Data steward approves it; an AI never sets it (EP-SEC-11).
+- `x-durion-retired: true`: the house status `retired` (below).
+- `x-durion-disposition: kept | changed`, with a `decision`: only on a record recovered from a product that is being rebuilt (step 3).
+- A record's dependencies are **graph edges, never front matter**. A generator that wants a `dependsOn` list builds it from the graph, so a relationship is written once (step 18).
+
 ### Status: how the house words map to OKF
 
 *Proposed, agreed for this guide; [guide 6](06-quality.md) and the [catalog-entry template](../../ontologies/_templates/catalog-entry.md) still use the house words and should be brought into line.* OKF has three status values and derives trust from `verified`. The four house statuses map to them like this:
@@ -159,6 +183,9 @@ How OKF carries the record-keeping fields of [guide 6](06-quality.md):
 | `proposed` (ready for the steward) | `status: draft`, with `sources` and no current human `verified` event | unverified or machine-confirmed |
 | `accepted` | `status: stable`, with a current `verified` event from the steward as `human:<id>` | human-reviewed |
 | `retired` | `status: deprecated`, with `superseded_by` when there is a replacement | — |
+| `deprecated` *(Proposed)*: still served, being replaced | `status: deprecated`, with `superseded_by` | as before it was deprecated |
+
+*Proposed (17 December 2026; replaces the `retired` row above when Standards approves):* the house status **`deprecated`** means still served but being replaced: an old contract version, operation, event, data record or route that callers may still use until a stated date. **`retired`** means no longer served. Both map to OKF `status: deprecated`; `deprecated` carries `superseded_by`, and `retired` carries `x-durion-retired: true` (and `superseded_by` when there is a replacement). Where a source uses other words, map them: *needs-review* is `proposed`, *approved* is `accepted`.
 
 Two OKF rules make this safe in a corpus that agents edit:
 
@@ -183,6 +210,8 @@ The four layers ([guide 1](01-structure.md)) are not built one after another. Ea
 | 6. Connect | – | Every concept a node; typed relationships | Contracts | – |
 | 7. Check and keep current | Review dates | Validated | Indexed and verified | – |
 | 8. Build the tools | – | – | – | API documentation, permissions, lexicon, MCP tool catalog |
+
+*Proposed (17 December 2026):* in a product that generates its code, phase 4 also starts the UI layer (step 13), phase 5 adds the data layer, formal rules and closed state models (steps 16 and 16a), phase 6 adds their nodes (step 18), and phase 8 generates the API description, permissions, bindings and MCP tools from one published revision (step 22).
 
 The domain models sit between the layers: a model is drafted and decided there, and only what is agreed moves into the graph and the catalog ([guide 3](03-knowledge-authority.md)). Candidates are the exception: they go into the graph early, marked `candidate`, so they can be counted, checked and linked while they are still being discussed.
 
@@ -249,8 +278,11 @@ Inventory columns:
 | Authority | Evidence, proposal, or accepted meaning? Who says so? |
 | Currency | Current, stale (names retired technology or structure), or historical |
 | Generated? | Its source and generator; you curate the source, never the output |
+| Disposition | *Proposed, rebuild only:* kept, changed or dropped, and the decision record that says so |
 
 Mark **currency** carefully. In OKF, a missing `status` means `stable`, so an unmarked historical document reads as current knowledge. Everything you bring in that is not current gets `status: deprecated` or stays out.
+
+*Proposed:* **When the product will be rebuilt on a new technology,** its code, generated contracts and screens are evidence of behaviour, never the target. Draft from them only at the team's request, from masked artifacts, inside the team's own environment, and with no values copied. Send nothing to a hosted AI provider without an approved data-handling entry. Give each behaviour and contract found a disposition (kept, changed or dropped) and the decision behind it: a recovered record carries `x-durion-disposition` and its `decision`, and a dropped behaviour, which has no record, goes in a disposition register in `domain-models/reviews/` with its source ids and its decision. Compare the recovered contracts with the old product's own API description: each difference is a question for the steward, never an automatic failure. List a conflict between code and documents as a gap for the steward. *Source: The Board, 17 December 2026 (points 1 and 3 of the second row: the reverse engineering may start, as evidence only); the accepted reverse-engineering entry `tech:capability/reverse-engineer-existing-product` (only at the team's request; masking first, C-05; the team's own environment and no values, P-69); Business Support's policy on data sent to a hosted AI provider; rules 2, 5 and 6 (Established). Evidence: backend specification section 17 step 1, frontend specification section 15.*
 
 > **From the evidence.** Typical findings: decision records that describe an architecture the product has since left; a domain model with a field that later decisions retired; generated references stored beside hand-written contracts. One habit worth keeping: a table saying what each historical report is still good for.
 
@@ -376,6 +408,8 @@ For each domain agent, write a contract that states:
 - **Batches:** when every agent is asked the same thing, each writes a structured file that a script applies ([guide 7](07-domain-agents.md#proposing-in-batches)).
 - **Escalation:** when knowledge is missing or contradictory, it adds a question to the domain's `# Open questions` and tells the steward. It never fills a gap with a plausible rule.
 
+*Proposed (17 December 2026; from AI & Agent Engineering):* **map every agent role the build uses to one kind.** A domain agent analyses and proposes meaning (the only kind that may invent, and only as a labelled proposal). The compiler and the checks are deterministic, not agents. An implementation agent writes only behind extension seams (step 22). A verification agent writes tests from the approved scenarios, not from the code. *Also rests on: EP-OPS-15; this repository's invention rule.*
+
 > **From the evidence.** Existing domain agents often have parts that transfer: a navigation-first step, a validation checklist and a duty to escalate missing guidance. An agent described as the "final authority" on its domain, free to author its own requirements, does not fit this step: the agent stays the expert, and the steward makes the choices and approves the documents.
 
 ### Step 10. Add the checks early
@@ -394,6 +428,8 @@ Add the automatic checks as soon as there is a graph and a generated file, not a
 6. *Proposed:* if the product will have a runtime that reads the ontology, decide now which checks the published revision must pass before the runtime may read it ([guide 5](05-contracts-and-tools.md#publish-the-ontology-as-a-revision-proposed)).
 
 *Source for items 5 and 6: The Board's decision of 14 December 2026 on the runtime orchestration proposal (Technical domain map, Decisions from review).*
+
+7. *Proposed:* if the product generates code from its ontology, add the reproducibility and hand-edit checks with the first generator, before any generated code is merged. In a new repository, the generation and contract checks block from the start; the other checks start as warnings and become errors after five clean runs. Each team runs them in its own pipeline, and an exception is decided by whoever decides the rule the check enforces ([guide 6](06-quality.md)). *Source: 17 December 2026 (point 9 of the second row); from Delivery Practices & Tooling; EP-ARC-04.*
 
 Step 20 adds the OKF and ontology checks once the catalog has content.
 
@@ -448,6 +484,16 @@ A first list of capabilities has holes. Look for them deliberately.
 3. Write one concept per **role** (`type: Role`): a named set of responsibilities, not a person or a position. Give it a home domain and the other domains it works in ([guide 9](09-capabilities-and-roles.md)). A role is neither a persona nor an access role.
 4. Write one concept per journey: its family, start, end, outcome, stages, and the capabilities each stage uses (links).
 5. Use journeys to find gaps, both ways: stages with no capability, capabilities in no journey. Add the missing journeys and capabilities, merge journeys that duplicate one another across domains, and put the questions the journeys raise to the steward as in step 6. [Guide 9](09-capabilities-and-roles.md#journeys) sets out how to build them and the steps this repository took.
+6. *Proposed (17 December 2026; from Architecture & Standards and Knowledge Engineering):* **a product with screens adds a UI layer**, in `ui/`, linked to the business layer and never redefining it:
+   - A **persona** (`<prefix>:persona/<slug>`) refers to one or more roles and never grants a permission.
+   - A **user goal** (`<prefix>:user-goal/<slug>`) refers to a capability.
+   - A **UI journey** (`<prefix>:ui-journey/<slug>`) refers to the business journey whose stages it serves. A business journey says how work flows; a UI journey says how a person moves through screens to do one stage of it.
+   - A **view** (`<prefix>:view/<slug>`) serves a user goal, and a **UI action** (`<prefix>:ui-action/<slug>`) on a view invokes one operation (step 22).
+   - A capability with no UI journey is marked headless.
+   - Screen states (loading, empty, saving) are not business states; they stay in the UI layer (step 16).
+   - A view takes the class of each field it shows from the data layer (step 16a). Browser and device storage follow EP-UX-12 and EP-SEC-13, and a revealed value is never cached. Nothing above Internal goes into a URL, an analytics event or telemetry unless a Security policy & risk rule allows it (*Proposed* until that rule is written). Route guards are for navigation only; the server decides (EP-SEC-08).
+
+   Example (SilverGraph): the view `sg:view/offer-of-employment-review` serves a user goal that refers to `sg:capability/offer-of-employment`, and its UI action `sg:ui-action/send-offer-of-employment` invokes the operation that sends the offer, carrying the expected version (EP-DOM-15) and a retry key (EP-ARC-11). *Source: 17 December 2026 (point 7 of the first row); from Data Management & Security for the last bullet; evidence: frontend specification sections 4, 5 and 7.*
 
 > **From the evidence.** Persona and journey drafts may already exist, for example a statement that a persona is never used to decide access, or definitions of journey family, journey and stage. Take the definitions, and re-derive the content from the capabilities.
 
@@ -519,8 +565,10 @@ Bought software is not a provider value. Build or buy is a separate question for
    ---
    ```
 
-3. Write acceptance criteria as Gherkin in `.feature` files (assets) under `specifications/<slug>/`. The specification concept (`type: Specification`) lists and links them, names the rules each scenario depends on, and records its `sources`. A scenario names the business outcome, not the click path.
+3. Write acceptance criteria as Gherkin in `.feature` files (assets) under `specifications/<slug>/`. The specification concept (`type: Specification`) lists and links them, names the rules each scenario depends on, and records its `sources`. A scenario names the business outcome, not the click path. *Proposed (17 December 2026):* give each scenario a stable id as a tag on the line above it, `@id:<slug>`, unique in its specification; rename the scenario, never the id. Its full id is `<prefix>:scenario/<capability-slug>/<slug>`, and each behaviour a program carries out names the scenario ids that test it.
 4. New terms go to the glossary; rules a scenario depends on go to step 16.
+5. *Proposed (17 December 2026):* **give each open question its weight.** An open question in an entry or a contract says what it `blocks` (`generation`, `release` or `nothing`), who decides it (a role, or the steward) and, where it blocks, the operations it blocks. A generator stops on a question that blocks generation (step 22).
+6. *Proposed (17 December 2026; from Architecture & Standards):* **a product with screens keeps its own design system as records** in `ui/design-system.md`: **design tokens** (a semantic purpose, a value per theme, checked foreground and background pairs: EP-UX-03); **archetypes** (repeatable screen patterns with required slots and an acceptance suite that covers EP-UX-07 and EP-UX-09's outcomes); and **component contracts** (inputs, outputs, keyboard behaviour, accessible name, focus policy and states: EP-UX-02). Tokens and component contracts are rows in the record; each archetype is also a graph node that views follow (step 18). The product may adopt the Technical Team's shared design system and archetype catalog, or keep its own. *Also rests on: EP-UX-13; point 10 of the second row.*
 
 > **From the evidence.** Delivery records often hold the traceability to keep: manifests that link issues, wireframes, rule documents and contract guides, and list the API operations per story. Acceptance criteria, by contrast, are often missing or written inline in prose, with no specification files that can be run.
 
