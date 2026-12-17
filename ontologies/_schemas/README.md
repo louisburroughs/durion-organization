@@ -24,7 +24,7 @@ edges:
 
 **Node ids** are `<prefix>:<kind>/<slug>` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>` and roles `<prefix>:role/<slug>`). Ids are stable: rename the `label`, not the id.
 
-**Node types:** `Team`, `Domain`, `Subdomain`, `Capability`, `Journey`, `Concept`, `Actor`, `Entity`, `Rule`, `Activity`, `Document`.
+**Node types:** `Team`, `Domain`, `Subdomain`, `Capability`, `Journey`, `Concept`, `Actor`, `Entity`, `Rule`, `Activity`, `Document`. *Proposed* for the data and UI layers (below; no graph here uses them yet): `ValueType`, `State`, `Event`, `AuditRequirement`, `Persona`, `UserGoal`, `View`, `UIAction`, `Archetype`.
 
 **Edge types:**
 
@@ -41,6 +41,11 @@ edges:
 | `governed_by` | Constrained by a rule or policy |
 | `uses` | Depends on a capability, tool or entity |
 | `documented_by` | Evidence or catalog entry for this node |
+| `transitions_to` *(Proposed)* | A state can move to the target state (data layer, below) |
+| `refers_to` *(Proposed)* | An entity refers to an entity in another aggregate (data layer) |
+| `serves` *(Proposed)* | A user goal serves a capability, or a view a user goal (UI layer) |
+| `follows_archetype` *(Proposed)* | A view follows a screen pattern (UI layer) |
+| `supersedes` *(Proposed)* | Replaces the target, which is `deprecated` or `retired` |
 
 No node or edge holds personal data in its label, description or `props`. A Concept names a kind of fact, never a fact about a person; an Actor is a role, never a person.
 
@@ -92,6 +97,31 @@ A capability is `owned_by` the one role of its team that is accountable for it, 
 
 A capability node lists its catalog entry and its contract in `sources`. Between capabilities, `requires` means a precondition of the source is true only because the target produced it (in any journey); `precedes` means the source merely comes first in a journey; `triggers` means finishing or starting the source starts the target with no separate request; `parallel_with` means neither needs the other's output. These edges carry `props.basis` and `props.note` and come from the contracts' "Related capabilities" tables.
 
+**Status `deprecated`** (*Proposed*: The Board, 17 December 2026, Technical domain map, Decisions from review, "What do the guidelines take from the backend and frontend ontology specifications?", point 5). Besides `candidate`, `draft`, `proposed`, `accepted` and `retired`, `props.status` may be `deprecated`: still served, but being replaced. `retired` means no longer served. In OKF front matter both are `status: deprecated`; `deprecated` carries `superseded_by`, and `retired` carries `x-durion-retired: true` (guide 8, "Status"). A `deprecated` or `retired` node keeps its id; its replacement `supersedes` it.
+
+**Data and UI layers** (*Proposed* by the Technical Team's Knowledge Engineering domain with the Technical agents' consensus; confirmed by The Board on 17 December 2026, Technical domain map, Decisions from review, both rows of that date; not yet an approved standard; no graph in this repository uses them yet). They are for a product that generates its code from its ontology. Records are written in the knowledge catalog (guide 8, steps 13, 15, 16 and 16a); the graph holds a node for each of the kinds below and the edges between them. Technology names never appear in these nodes.
+
+| Layer | Node | Id | Notes |
+| --- | --- | --- | --- |
+| data | `Entity` (existing type) | `<prefix>:entity/<slug>` | `props.kind`: `entity` or `aggregate`; an entity in an aggregate is `part_of` it |
+| data | `ValueType` | `<prefix>:value-type/<slug>` | money, quantity with unit, civil date, instant, effective-dated value, identifier, version token; a type shared through the Technical Team's shared semantic model registry is governed by the team that built it |
+| data | `State` | `<prefix>:state/<entity-slug>/<state-slug>` | `part_of` its entity; `props.initial` and `props.terminal` (booleans) |
+| data | `Event` | `<prefix>:event/<capability-slug>/<fact-slug>` | the tool designs' event id form; its record holds payload, version, ordering scope and consumers |
+| data | `AuditRequirement` | `<prefix>:audit-requirement/<slug>` | what an operation records for audit, and its retention-schedule entry id |
+| UI | `Persona` | `<prefix>:persona/<slug>` | `relates_to` one or more roles (`Actor`); grants nothing |
+| UI | `UserGoal` | `<prefix>:user-goal/<slug>` | `serves` a capability |
+| UI | `View` | `<prefix>:view/<slug>` | `serves` a user goal; `follows_archetype` an archetype; `governed_by` the accessibility rules |
+| UI | `UIAction` | `<prefix>:ui-action/<slug>` | `part_of` its view |
+| UI (design system) | `Archetype` | `<prefix>:archetype/<slug>` | a screen pattern from the product's design-system record |
+
+- **Attributes are rows, not nodes** (The Board, point 8). An entity's attributes, with each one's type, unit, data class (Business Support's four classes) and personal-data flag, are rows in its catalog record. So are routes, design tokens, component contracts and error outcomes. Where a query needs an attribute's class or personal-data flag, the RDF export expands the rows into a separate **generated** named graph; they are never authored in `graph.yaml`.
+- **Closed state models.** A lifecycle a program enforces is a state model record plus its `State` nodes. Each `transitions_to` edge carries `props.trigger` (the operation id) and `props.guards` (rule ids). A transition with no edge is forbidden. Screen states are not `State` nodes.
+- **Formal rules** (The Board, point 6). A rule a program enforces keeps its `Rule` node; its formal form (a decision table or a typed expression) is in its catalog entry, and its true, false, boundary and unknown examples in its specification. The graph needs no new key for it.
+- **References across aggregates** are `refers_to` edges with `props.cardinality` and `props.on_delete` (`restrict` or `transfer`; never cascade).
+- **Generated, never authored here:** `Operation` (`<prefix>:operation/<capability-slug>/<action>`) and `Permission` (`<prefix>:permission/<slug>`) nodes and the edges from an operation (`realized_by` from its capability, `reads`, `writes`, `emits`, `consumes`, `requires_permission`, `audited_by`) and to it (`invokes` from a UI action) come from the authored tool designs and UI action records, into a separate generated named graph released with the revision. In this repository the tool-design facts stay private and are never exported (Technical domain map, 13 December 2026).
+- **Bindings stay out of the graph.** A binding names a technology, so it is never a node in `graph.yaml`. Its versions are entries in the register of recommended components, and the link from each generated file to its semantic id is in the revision's traceability manifest. The export generates from those a separate **bindings** named graph per revision, holding only binding versions, their stack, `binds` edges to operations and views and `supersedes` edges between versions. A competency query reads it only when it names it.
+- These types are in [`scripts/models.py`](../../scripts/models.py) so that a graph may use them; `Operation`, `Permission` and the generated edges are not, because `graph.yaml` never holds them.
+
 **Property keys in use.** Every `props` key the four graphs use is listed below as it is (The Board, M2, 11 December 2026: listed with no change to the data). [`scripts/models.py`](../../scripts/models.py) gives each one a type; a key that is not listed still loads, and `scripts/validate_graphs.py` reports it as a warning. Keys this README did not describe before are marked *listed*.
 
 | On | Keys |
@@ -109,6 +139,12 @@ A capability node lists its catalog entry and its contract in `sources`. Between
 | `uses` edge | `stage`, `optional`, `branch`, `replaces`, `adds`, `basis` and `note` (*listed*) |
 | `requires`, `precedes`, `triggers`, `parallel_with` edges | `basis`, `note`, `condition` (*listed*: when the edge holds, in words), `branch` (*listed*, on one `precedes` edge) |
 | `owned_by`, `governed_by` edges | `basis` (*listed*) |
+| *Proposed (17 December 2026; none in use):* `Entity` | `status`, `decision`, `kind` (`entity` or `aggregate`) |
+| *Proposed:* `ValueType`, `Event`, `AuditRequirement`, `Persona`, `UserGoal`, `View`, `UIAction`, `Archetype` | `status`, `decision` |
+| *Proposed:* `State` | `status`, `decision`, `initial`, `terminal` |
+| *Proposed:* `Document` | `kind` also `threat-model` |
+| *Proposed:* `transitions_to` edge | `trigger` (an operation id), `guards` (rule ids), `basis`, `note` |
+| *Proposed:* `refers_to` edge | `cardinality`, `on_delete` (`restrict` or `transfer`), `basis`, `note` |
 
 Edges may point at nodes in other teams' graphs by full id. Add a new node or edge type here and to [`scripts/models.py`](../../scripts/models.py), then regenerate [`knowledge-graph.schema.json`](knowledge-graph.schema.json) with `python3 scripts/generate_schema.py`, before using it. The JSON Schema is generated from the models (The Board, decision 1, 11 December 2026): never edit it by hand. It types every listed `props` key; a key that is not listed is still allowed.
 

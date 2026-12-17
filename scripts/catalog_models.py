@@ -28,7 +28,7 @@ from models import NodeId, Record
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
 
-Status = Literal["draft", "proposed", "accepted", "retired"]
+Status = Literal["draft", "proposed", "accepted", "deprecated", "retired"]
 RuleKind = Literal["external-constraint", "invariant", "application-policy", "configurable-policy"]
 CatalogId = Annotated[StrictStr, Field(pattern=r"^[a-z]+:catalog/[a-z0-9/-]+$")]
 Version = Annotated[StrictStr, Field(pattern=r"^\d+\.\d+\.\d+$")]

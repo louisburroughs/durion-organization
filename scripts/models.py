@@ -25,7 +25,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GRAPHS = ROOT / "ontologies"
 
-Status = Literal["candidate", "draft", "proposed", "accepted", "retired"]
+# deprecated: still served, being replaced (Proposed; The Board, 17 December 2026, Technical domain map)
+Status = Literal["candidate", "draft", "proposed", "accepted", "deprecated", "retired"]
 Basis = Literal["map", "proposal"]
 Mode = Literal["deterministic", "ai-autonomous", "ai-led-human-approved", "ai-assisted", "human-only"]
 NodeId = Annotated[StrictStr, Field(pattern=r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$")]
@@ -134,13 +135,31 @@ class RuleProps(Props):
 
 class DocumentProps(Props):
     status: Status = None
-    kind: Literal["specification", "contract"] = None
+    kind: Literal["specification", "contract", "threat-model"] = None
     contract_kind: Literal["capability", "cross-domain"] = None
 
 
 class ConceptProps(Props):
     status: Status = None
     glossary: StrictStr = None
+
+
+# The data and UI layers (Proposed; The Board, 17 December 2026, Technical domain map; no graph in this
+# repository uses them yet). Attributes, routes, tokens and component contracts are rows in catalog
+# records, never nodes; operations and permissions are generated, never in a graph.yaml.
+
+class LayerProps(Props):
+    status: Status = None
+    decision: StrictStr = None  # the Decisions from review row that approved it
+
+
+class EntityProps(LayerProps):
+    kind: Literal["entity", "aggregate"] = None
+
+
+class StateProps(LayerProps):
+    initial: StrictBool = None
+    terminal: StrictBool = None
 
 
 # Nodes -------------------------------------------------------------------------------------------
@@ -166,12 +185,23 @@ CapabilityNode = node("Capability", CapabilityProps)
 JourneyNode = node("Journey", JourneyProps)
 ConceptNode = node("Concept", ConceptProps)
 ActorNode = node("Actor", ActorProps)
-EntityNode = node("Entity", Props)
+EntityNode = node("Entity", EntityProps)
 RuleNode = node("Rule", RuleProps)
 ActivityNode = node("Activity", Props)
 DocumentNode = node("Document", DocumentProps)
+ValueTypeNode = node("ValueType", LayerProps)
+StateNode = node("State", StateProps)
+EventNode = node("Event", LayerProps)
+AuditRequirementNode = node("AuditRequirement", LayerProps)
+PersonaNode = node("Persona", LayerProps)
+UserGoalNode = node("UserGoal", LayerProps)
+ViewNode = node("View", LayerProps)
+UIActionNode = node("UIAction", LayerProps)
+ArchetypeNode = node("Archetype", LayerProps)
 NODE_MODELS = [TeamNode, DomainNode, SubdomainNode, CapabilityNode, JourneyNode, ConceptNode,
-               ActorNode, EntityNode, RuleNode, ActivityNode, DocumentNode]
+               ActorNode, EntityNode, RuleNode, ActivityNode, DocumentNode,
+               ValueTypeNode, StateNode, EventNode, AuditRequirementNode,
+               PersonaNode, UserGoalNode, ViewNode, UIActionNode, ArchetypeNode]
 Node = Annotated[Union[tuple(NODE_MODELS)], Field(discriminator="type")]
 
 
@@ -202,6 +232,18 @@ class SequenceProps(EdgeProps):
     branch: StrictStr = None
 
 
+class TransitionProps(EdgeProps):
+    """transitions_to, between the states of a closed state model (Proposed, 17 December 2026)."""
+    trigger: NodeId = None          # the operation that triggers the transition
+    guards: list[NodeId] = None     # the rules that guard it
+
+
+class RefersToProps(EdgeProps):
+    """refers_to, a reference across aggregates (Proposed, 17 December 2026)."""
+    cardinality: StrictStr = None
+    on_delete: Literal["restrict", "transfer"] = None   # never cascade
+
+
 class EdgeBase(Record):
     from_: NodeId = Field(alias="from")
     to: NodeId
@@ -219,6 +261,9 @@ EDGE_MODELS = [
     edge("relates_to", RelatesToProps), edge("requires", SequenceProps), edge("triggers", SequenceProps),
     edge("precedes", SequenceProps), edge("parallel_with", SequenceProps), edge("governed_by", EdgeProps),
     edge("uses", UsesProps), edge("documented_by", EdgeProps),
+    # the data and UI layers (Proposed, 17 December 2026)
+    edge("transitions_to", TransitionProps), edge("refers_to", RefersToProps), edge("serves", EdgeProps),
+    edge("follows_archetype", EdgeProps), edge("supersedes", EdgeProps),
 ]
 Edge = Annotated[Union[tuple(EDGE_MODELS)], Field(discriminator="type")]
 
