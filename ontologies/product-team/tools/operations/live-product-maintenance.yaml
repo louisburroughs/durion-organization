@@ -1,4 +1,6 @@
-# Tool design for the capability "Live product maintenance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/live-product-maintenance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # restore operation (open register, bss-039).
 
 id: "pt:tools/operations/live-product-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/live-product-maintenance"
 contract: "pt:catalog/contract/live-product-maintenance"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/live-product-maintenance/propose-live-product-change"
+    proposed: true
+    proposed_note: "The code pt.undecided.vulnerability-notice-handover-not-agreed is draft, and how a vulnerability notice arrives is open (open question 5)."
     purpose: "Draft a fix, patch or dependency upgrade for the released product."
     kind: command
     when_to_use: >-
@@ -76,10 +81,12 @@ operations:
       approver_role: "pt:role/product-engineer"
       moment: before_effect
       what_is_approved: "The drafted fix, patch or upgrade, before it is passed on as a release."
-    open: false
-    open_note: ""
+    open: true
+    open_note: "Contract open question 5: no context-map row carries a vulnerability notice from Security operations & incident response into Product engineering."
 
   - id: "pt:operation/live-product-maintenance/approve-live-product-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.live-product-change-not-found is draft."
     purpose: "Approve a drafted change, so that it is passed to DevOps as a release."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/live-product-maintenance/decline-live-product-change"
+    proposed: true
+    proposed_note: "The code pt.not-found.live-product-change-not-found is draft."
     purpose: "Decline a drafted change, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/live-product-maintenance/read-live-product-changes"
+    proposed: true
+    proposed_note: "The code pt.not-found.live-product-change-not-found is draft."
     purpose: "Read the drafted, approved and declined changes for the product."
     kind: query
     when_to_use: >-
@@ -190,6 +201,8 @@ operations:
 
 events:
   - id: "tech:event/model-provider-watch/model-change-notice"
+    proposed: true
+    proposed_note: "The contract row \"The model change notice\" is proposed in its \"when it is available\" cell (how soon is open, its open question 3)."
     direction: consumes
     fact: "Which model is affected and what the provider announced"
     personal_data: false
@@ -212,5 +225,5 @@ events:
     operation: "pt:operation/live-product-maintenance/propose-live-product-change"
 
 open_questions:
-  - "The disposal operation was removed: the disposal of product records held in production sits in Backup and restore operation (open register, bss-039; contract open question 1)."
+  - "The disposal operation was removed: the disposal of product records held in production sits in Backup and restore operation (open register, bss-039; contract guarantee 3)."
   - "This capability passes the model change notice (open register, pt-054)."

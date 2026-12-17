@@ -1,4 +1,6 @@
-# Tool design for the capability "Product retirement execution". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-retirement-execution, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # legal hold or the retention schedule keeps is never deleted.
 
 id: "pt:tools/operations/product-retirement-execution"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/retirement-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-retirement-execution"
 contract: "pt:catalog/contract/product-retirement-execution"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-retirement-execution/propose-retirement-plan"
+    proposed: true
+    proposed_note: "Open (contract open question 1); the draft code pt.not-ready.contracts-to-end-not-listed."
     purpose: "Set out the steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted, for the Retirement coordinator to check."
     kind: command
     when_to_use: >-
@@ -31,7 +36,7 @@ operations:
       Nothing reaches a customer and nothing is deleted by this operation.
     when_not_to_use: >-
       Never use it before the Management Team's decision.
-      It plans and records the steps; Customer success & accounts, DevOps and Pricing & subscriptions carry them out (Legal 12).
+      It plans and records the steps; they are carried out in Customer success & accounts, DevOps and Pricing & subscriptions (Legal 12).
       It plans no sale, spin-off or transfer; use Product handover for those.
     inputs:
       - fact: "The Management Team's decision to retire the product"
@@ -41,7 +46,7 @@ operations:
         note: "The row that carries succession decisions ends in New product & ontology proposals (contract open question 1)."
       - fact: "The customer contracts to be ended"
         from: "pt:subdomain/sales-customer-contracts"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: whether a register entry names a person at the customer."
       - fact: "The prepared notices and terminations"
@@ -81,6 +86,8 @@ operations:
     open_note: "Contract open question 1: no agreed message carries the decision, the prepared documents or the data rules here. Open question 2 is settled: the plan is held here and Work planning schedules it only (Product Evolution 13); the steps are planned and recorded here and carried out in Customer success & accounts, DevOps and Pricing & subscriptions (Legal 12; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-retirement-execution/issue-customer-retirement-notice"
+    proposed: true
+    proposed_note: "Open (contract open question 3); precondition 2 is proposed in part and guarantee 2 is proposed; three draft codes."
     purpose: "Give a customer notice that the product is being retired, on the Retirement coordinator's confirmation."
     kind: command
     when_to_use: >-
@@ -92,7 +99,7 @@ operations:
     inputs:
       - fact: "The customer contracts to be ended"
         from: "pt:subdomain/sales-customer-contracts"
-        personal_data: false
+        personal_data: true
         required: always
         note: ""
       - fact: "The prepared notices and terminations"
@@ -128,6 +135,8 @@ operations:
     open_note: "Contract open question 3: content, timing and channel of a customer notice are not defined; the notice reaches the customer through the account relationship and no row inside the team carries it."
 
   - id: "pt:operation/product-retirement-execution/record-retirement-step"
+    proposed: true
+    proposed_note: "Open (contract open questions 4 and 7): the source of \"a step has been done\" is open; precondition 2 is proposed in part; two draft codes."
     purpose: "Record that a part of the retirement has been done (data returned or deleted, a contract ended, subscriptions ended, vendor arrangements ended, the harvest handed over), and order the switch-off that Production infrastructure operation carries out."
     kind: command
     when_to_use: >-
@@ -204,6 +213,8 @@ operations:
     open_note: "Contract open questions 4 and 7: what is returned, kept or deleted (method set by P-53 and stated in Backup and restore operation; the closure's confirmation is the record cited here, pt4-059); a decision changed after execution has begun. Settled here: the end of billing needs no row from here; each subscription's end travels from Pricing & subscriptions on the widened billing-data row (fourth open register pt4-042, pt4-043); the last step recorded sends retirement-steps-done to Product portfolio management (pt3-038); a contract waits for its signed notice and data for approved rules, nothing else waits (Product Evolution 12); the switch-off is ordered after the harvest (Product Evolution 10 and 13); one off-boarding case is opened per customer (Customer Experience 9); vendors are ended here, final invoices to Payables and paying cards to Company card administration (Finance & Investor Relations 8)."
 
   - id: "pt:operation/product-retirement-execution/record-retirement-complete"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.product-retirement-not-found."
     purpose: "Record that the retirement is complete, once Product portfolio management has confirmed it."
     kind: command
     when_to_use: >-
@@ -222,7 +233,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-        note: "Given by the Portfolio steward (R-43, pt3-083) in mgmt:operation/product-succession-and-retirement/record-succession-decision, which consumes retirement-steps-done (open register 2, Q-139; pt3-038). Carried by mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; Proposed id; consumed here under fifth open register pt5-028)."
+        note: "Given by the Portfolio steward (R-43, pt3-083) in mgmt:operation/product-succession-and-retirement/record-succession-decision, which consumes retirement-steps-done (open register 2, Q-139; pt3-038). Carried by mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; confirmed and consumed here under fifth open register pt5-028)."
     outputs:
       - fact: "That the retirement is complete"
         to: "pt:subdomain/product-succession-continuity"
@@ -239,9 +250,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Settled (Legal 12; open register 2, Q-139; third open register pt3-038 and R-43): the Portfolio steward in Product portfolio management confirms completion on the Retirement coordinator's report, before it is recorded here; no separate team consensus. The confirmation arrives as mgmt:event/product-succession-and-retirement/retirement-completion-confirmed (Management's Proposed id, pt4-030; pt5-028)."
+    open_note: "Settled (Legal 12; open register 2, Q-139; third open register pt3-038 and R-43): the Portfolio steward in Product portfolio management confirms completion on the Retirement coordinator's report, before it is recorded here; no separate team consensus. The confirmation arrives as mgmt:event/product-succession-and-retirement/retirement-completion-confirmed (the id Management named, pt4-030; confirmed under pt5-028)."
 
   - id: "pt:operation/product-retirement-execution/read-product-retirement"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.product-retirement-not-found."
     purpose: "Read where a retirement stands: whether it is decided, which parts are done and whether it is complete."
     kind: query
     when_to_use: >-
@@ -285,6 +298,8 @@ events:
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "pt:operation/product-retirement-execution/record-retirement-step"
   - id: "mgmt:event/product-succession-and-retirement/retirement-completion-confirmed"
+    proposed: true
+    proposed_note: "The second half of the fact, \"or which step it does not accept as done\", is proposed in the contract between domains (its open question 2)."
     direction: consumes
     fact: "Product portfolio management's confirmation that the retirement is complete (data kept under a legal hold or the retention schedule counted as complete), or which step it does not accept as done"
     personal_data: false
@@ -293,8 +308,8 @@ events:
     operation: "pt:operation/product-retirement-execution/record-retirement-complete"
 
 open_questions:
-  - "One event is written: retirement-steps-done to Product portfolio management (pt3-038), consumed by mgmt:operation/product-succession-and-retirement/record-succession-decision. No context-map row and no cross-domain contract yet carries the retirement decision in, or the notice to the registry out (contract open question 1); the end of billing travels from Pricing & subscriptions, not from here (pt4-043). The confirmation back is mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; still marked Proposed in Management's design); record-retirement-complete consumes it (fifth open register pt5-028)."
+  - "One event is written: retirement-steps-done to Product portfolio management (pt3-038), consumed by mgmt:operation/product-succession-and-retirement/record-succession-decision. No context-map row and no cross-domain contract yet carries the retirement decision in, or the notice to the registry out (contract open question 1); the end of billing travels from Pricing & subscriptions, not from here (pt4-043). The confirmation back is mgmt:event/product-succession-and-retirement/retirement-completion-confirmed, the id Management named (fourth open register pt4-030; confirmed under pt5-028); record-retirement-complete consumes it (fifth open register pt5-028)."
   - "The retirement decision, the prepared notices and terminations and the data rules are named as input facts only; their cross-domain contracts are the Management Team's and Business Support's to write once rows exist."
   - "No command carries an approval block: the mode is AI-assisted. The accountable person's confirmation is an input of issue-customer-retirement-notice, and record-retirement-complete may not be called by an AI agent."
   - "No operation deletes or returns data, ends a subscription or switches the product off: those steps are carried out in Customer success & accounts, DevOps and Pricing & subscriptions, and this capability plans and records them (Legal 12; contract open question 2, settled 10 December 2026)."
-  - "One output is personal data (the customer's contact in a notice); the flags have not been reviewed by Data Management & Security."
+  - "Facts marked personal data: the customer contracts to be ended, the notice of the retirement (the customer's contact in a notice), the off-boarding case per customer and the paying company cards. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

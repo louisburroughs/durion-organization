@@ -1,4 +1,6 @@
-# Tool design for the capability "Ambiguity criteria writing". Draft. Proposal of 9 December 2026 (FINAL-SET.md tech-040).
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ambiguity-criteria-writing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No operation resolves an ambiguity, changes a team's ontology or tests a method. No personal data.
 
 id: "tech:tools/operations/ambiguity-criteria-writing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ambiguity-criteria-writing"
 contract: "tech:catalog/contract/ambiguity-criteria-writing"
@@ -19,10 +22,12 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: open_source
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): published with the other methods on an open-source documentation publishing platform; Durion writes the criteria themselves. Role and mode stay Proposals as tech-040 set them (CONFIRMATIONS.md point 28)."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): published with the other methods on an open-source documentation publishing platform; Durion writes the criteria themselves. The mode stays a Proposal as tech-040 set it (CONFIRMATIONS.md point 28); the role was accepted in round 4a."
 
 operations:
   - id: "tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria"
+    proposed: true
+    proposed_note: "It relies on the proposed part of guarantee 1 (a drafted version goes nowhere)."
     purpose: "Draft criteria for ambiguous or conflicting terms and rules from the ontology engineering methods, and put them to the Ontology methodologist."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ambiguity-criteria-writing/approve-ambiguity-criteria"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part and two draft codes are cited; that the Ontology methodologist approves is decided (precondition 1)."
     purpose: "Approve a drafted version of the criteria so that the ambiguity-detection method can be tested against it."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ambiguity-criteria-writing/decline-ambiguity-criteria"
+    proposed: true
+    proposed_note: "It relies on the proposed part of guarantee 1 (a declined version goes nowhere) and cites two draft codes."
     purpose: "Decline a drafted version of the criteria, so that it goes nowhere."
     kind: command
     when_to_use: >-
@@ -139,6 +148,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ambiguity-criteria-writing/read-ambiguity-criteria"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part, two draft codes are cited, and the reader outside the two roles is open."
     purpose: "Read the approved version of the ambiguity criteria."
     kind: query
     when_to_use: >-
@@ -170,6 +181,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "Kinds of ambiguity beyond the three named are not recorded (contract open question 1)."
+  - "Kinds of ambiguity beyond the six set by P-84, and whether \"two maps that disagree\" is one of them, are not recorded (contract open question 1)."
   - "Whether a revision re-checks questions raised under an earlier version is not recorded (contract open question 2)."
-  - "The permissions and error codes are new: the steward adds them with generate_tools.py and errors.md (notes of 9 December 2026)."

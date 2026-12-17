@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/business-model-development.
 id: "mgmt:tools/operations/business-model-development"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/business-model-development"
 contract: "mgmt:catalog/contract/business-model-development"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/business-model-development/propose-business-model-revision"
+    proposed: true
+    proposed_note: "Open: what the business model holds; two rows it uses are Proposed and the code mgmt.undecided.product-business-model-fit is draft."
     purpose: "Draft a revision of the corporate business model from the evidence of how the model works in practice."
     kind: command
     when_to_use: >-
@@ -90,14 +95,20 @@ operations:
         personal_data: false
         required: always
         note: "The Management Team's consensus; the board does not approve the business model (Strategy & Governance 1; contract open question 1, settled)."
+      - fact: "The changed profit participation rule"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the revision needs a rule changed (Strategy & Governance 2)."
     outputs:
       - fact: "The corporate business model in force"
         to: "mgmt:subdomain/strategy"
         personal_data: false
-    preconditions: [2]
-    guarantees: [2, 3, 4]
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.business-model-revision-not-approved"
+      - "mgmt.not-ready.business-model-revision-awaits-profit-rule-change"
     permission: "mgmt:permission/business-model-development/record-approved-business-model"
     callers:
       roles:
@@ -108,6 +119,8 @@ operations:
     open_note: "Settled (Strategy & Governance 1 and 2; contract open question 1): the Management Team's consensus changes the business model, with no board approval of the model itself. mgmt.undecided.business-model-change-authority is no longer raised (retired, open register 3, mgmt3-048)."
 
   - id: "mgmt:operation/business-model-development/read-business-model"
+    proposed: true
+    proposed_note: "Open: no business model is recorded as such; the code mgmt.not-found.business-model-not-recorded is draft."
     purpose: "Read the corporate business model in force."
     kind: query
     when_to_use: >-
@@ -142,5 +155,5 @@ events: []
 
 open_questions:
   - "No event is defined: no cross-domain contract carries the business model, the evidence or a need to change a profit participation rule across a domain boundary."
-  - "No operation records the approval itself: who may change the business model, and whether the board must approve, are not decided."
+  - "No operation records the approval itself: it is the Management Team's consensus, recorded where it is taken, with no board approval of the model itself (Strategy & Governance 1 and 2; contract open question 1, settled)."
   - "Publication of the revised model is done by Internal corporate announcements and Operating procedure documentation; nothing here publishes."

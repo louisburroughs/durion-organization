@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/delegated-contract-signing (open register, bss-013;
 # open register 2, bss2-026 and bss2-027).
 #
@@ -6,9 +8,10 @@
 # No operation makes the limit check or signs above the limit.
 
 id: "bss:tools/operations/delegated-contract-signing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/delegated-contract-signatory
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/delegated-contract-signing"
 contract: "bss:catalog/contract/delegated-contract-signing"
@@ -21,12 +24,14 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/delegated-contract-signing/record-within-limit-signature"
+    proposed: true
+    proposed_note: "The limit has no dollar cap (draft code bss.undecided.delegated-limit-values); the retention period is not set."
     purpose: "Record that a person on Governance's list of signatories signed a final contract within the delegated signature limit."
     kind: command
     when_to_use: >-
       Use it when the check has recorded that a final contract is within the limit, each
-      required result is on record, and a person holding a Contract support role on
-      Governance's list has signed it under the delegated authority.
+      required result is on record, and a person holding the Delegated contract signatory role, on
+      Governance's list, has signed it under the delegated authority.
     when_not_to_use: >-
       Never for a contract found above the limit, and never for a sale's termination or
       assignment. It does not make the check and does not decide who may sign: that is
@@ -72,7 +77,9 @@ operations:
     open_note: "The Delegated contract signatory signs (The Board, R-02, bss3-070); who is on Governance's list is Governance's register. The limit's form is set (P-31) but not its dollar cap, so nothing can be signed under it yet. The record's retention period is not yet set by Records management & retention."
 
   - id: "bss:operation/delegated-contract-signing/hand-over-to-another-signatory"
-    purpose: "Pass a contract within the limit to another holder of the Contract support signing role on Governance's list when the listed person cannot sign because they are unavailable."
+    proposed: true
+    proposed_note: "Draft code bss.not-found.no-signature-routing-result."
+    purpose: "Pass a contract within the limit to another holder of the Delegated contract signatory role on Governance's list when the listed person cannot sign because they are unavailable."
     kind: command
     when_to_use: >-
       Use it when the check has found a final contract within the limit, each required result
@@ -113,15 +120,17 @@ operations:
         - "bss:role/contract-counsel"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who is on the list is Governance's register; which role signs is parked (bss2-025). If no listed holder can sign, the contract returns to the team through decline-within-limit-signature (bss2-026)."
+    open: false
+    open_note: "Who is on the list is Governance's register; the Delegated contract signatory signs (The Board, R-02, bss3-070). If no listed holder can sign, the contract returns to the team through decline-within-limit-signature (bss2-026)."
 
   - id: "bss:operation/delegated-contract-signing/decline-within-limit-signature"
+    proposed: true
+    proposed_note: "Draft code bss.undecided.contract-support-handover-message."
     purpose: "Return a contract within the limit, unsigned, to the team that asked with the reason, when a listed signer declines it on the merits or no listed holder can sign."
     kind: command
     when_to_use: >-
       Use it when a person on Governance's list declines to sign on the merits, or when no
-      holder of the Contract support signing role on the list can sign. The return states the
+      holder of the Delegated contract signatory role on the list can sign. The return states the
       reason; the team may revise the contract and ask again.
     when_not_to_use: >-
       Never to send the contract to Governance as above the limit: only the check sends a
@@ -153,9 +162,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The code bss.declined.within-limit-signature-declined is new (bss2-026) and to be defined in errors.md. Which role signs is parked (bss2-025)."
+    open_note: "The Delegated contract signatory signs (The Board, R-02, bss3-070). Other requesting teams have no cross-domain contract for the return."
 
   - id: "bss:operation/delegated-contract-signing/hand-over-signed-contract"
+    proposed: true
+    proposed_note: "Two draft codes; other requesting teams have no contract between domains."
     purpose: "Hand the signed contract within the limit to the team that asked."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "The hand-over to Sales & customer contracts is governed by bss:catalog/contract/contract-support-to-sales-customer-contracts-signed-contract-within-limit (bss2-028). Other requesting teams have no cross-domain contract for the signed result."
 
   - id: "bss:operation/delegated-contract-signing/read-signing-record"
+    proposed: true
+    proposed_note: "Draft code bss.not-found.no-signature-routing-result."
     purpose: "Read the record that a contract was signed within the limit."
     kind: query
     when_to_use: >-
@@ -200,7 +213,7 @@ operations:
     inputs:
       - fact: "The record of the signing"
         from: "bss:subdomain/contract-support"
-        personal_data: false
+        personal_data: true
         required: always
     outputs:
       - fact: "The record of the signing"
@@ -227,4 +240,4 @@ open_questions:
   - "Answered (bss2-027, 10 December 2026): the record of the signing is kept here; how long is set by Records management & retention, which has not set a period yet."
   - "Answered (bss2-026, 10 December 2026): an unavailable signer's contract passes to another listed holder (hand-over-to-another-signatory); a decline on the merits, or no holder able to sign, returns it to the team with the reason (decline-within-limit-signature); never to Governance as above the limit."
   - "The signed result reaches Sales & customer contracts under a cross-domain contract (bss2-028); other requesting teams are open."
-  - "Facts are marked personal data because a final contract may name a person and the record names who signed; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a final contract may name a person and the record names who signed. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

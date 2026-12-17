@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/delegated-limit-setting.
 id: "mgmt:tools/operations/delegated-limit-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/delegated-limit-setting"
 contract: "mgmt:catalog/contract/delegated-limit-setting"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/delegated-limit-setting/propose-limits"
+    proposed: true
+    proposed_note: "Open: the limits have draft values only and the dollar figures are still to be set."
     purpose: "Draft a limit for outside buying, delegated contract signature or team pricing, or a change to one, for people to decide."
     kind: command
     when_to_use: >-
@@ -66,9 +71,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The values, and whether a limit differs by team or kind of contract or purchase, are not defined (contract open question 2)."
+    open_note: "The limits have draft values only (P-31), none yet decided as in force and published (contract open question 2); whether a limit differs by team or kind of contract or purchase is not defined."
 
   - id: "mgmt:operation/delegated-limit-setting/record-decided-limits"
+    proposed: true
+    proposed_note: "Open: what a changed limit does to running commitments; the code mgmt.undecided.delegated-limit-change-effect is draft."
     purpose: "Record a limit the Management Team has decided, so that it is the limit in force and is passed on for publication as set."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Who decides is settled (Strategy & Governance 1). What a changed limit does to commitments already running is open (entry open question 6)."
 
   - id: "mgmt:operation/delegated-limit-setting/read-limits"
+    proposed: true
+    proposed_note: "Open: no limit is in force as published, a figure still to be set."
     purpose: "Read the delegated limits in force."
     kind: query
     when_to_use: >-
@@ -137,7 +146,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No limit has a value, so there is nothing to return yet (contract open question 2)."
+    open_note: "The limits have draft values only (P-31) and none is in force as published, so there is nothing to return yet (contract open question 2)."
 
 events:
   - id: "mgmt:event/delegated-limit-setting/limits-set"

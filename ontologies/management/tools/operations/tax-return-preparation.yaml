@@ -1,4 +1,6 @@
-# Tool design for the capability "Tax return preparation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/tax-return-preparation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # each return before it is filed; figures come only from the closed books; no tax is paid here.
 
 id: "mgmt:tools/operations/tax-return-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/tax-return-preparation"
 contract: "mgmt:catalog/contract/tax-return-preparation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/tax-return-preparation/hand-over-return-instruction"
+    proposed: true
+    proposed_note: "Precondition 3 and part of guarantee 7 are proposed; draft code mgmt.undecided.tax-return-requirements."
     purpose: "Hand a tax return that has fallen due, with the financial records for it, to the outside tax firm to prepare."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "One outside tax firm prepares the returns from the records Durion supplies, and a Finance role approves (Finance & Investor Relations 11). Which returns are due, and how the firm is engaged, are open (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/tax-return-preparation/record-prepared-return"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.provider-unavailable.tax-return-not-prepared."
     purpose: "Record the prepared return the outside tax firm hands back, for review."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/tax-return-preparation/approve-tax-return"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 2 are proposed; draft code mgmt.undecided.filing-before-audit-and-board-stage."
     purpose: "Approve a prepared tax return for filing."
     kind: command
     when_to_use: >-
@@ -140,6 +149,8 @@ operations:
     open_note: "Whether anyone beyond the Financial controller approves, and whether a return waits for the audit and the board stage, are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/tax-return-preparation/decline-tax-return"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 2 are proposed; draft code mgmt.declined.tax-return-not-approved."
     purpose: "Decline a prepared tax return."
     kind: command
     when_to_use: >-
@@ -175,6 +186,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/tax-return-preparation/issue-tax-return"
+    proposed: true
+    proposed_note: "Preconditions 4 and 6 and guarantees 1 and 2 are proposed; draft code mgmt.undecided.filing-signatory-not-named."
     purpose: "File an approved tax return with the tax authority, and record that it was filed."
     kind: command
     when_to_use: >-
@@ -227,6 +240,8 @@ operations:
     open_note: "Who signs, what follows a late, rejected or wrong return are open (contract open questions 3 and 5)."
 
   - id: "mgmt:operation/tax-return-preparation/hand-over-tax-due-or-refund"
+    proposed: true
+    proposed_note: "Precondition 4 is proposed; draft code mgmt.undecided.tax-payment-or-refund-handover (contract open question 6)."
     purpose: "Pass the tax a filed return shows as due, or the refund it claims, to Capital planning for the payment run and to Accounting & financial reporting for recording."
     kind: command
     when_to_use: >-
@@ -267,5 +282,5 @@ operations:
 
 open_questions:
   - "No event is defined: the return goes to an external party, and the records and the hand-on for payment stay inside Finance & Investor Relations; no cross-domain contract carries anything to or from this capability."
-  - "The outside tax firm is written as an external party; no context-map row links it to Tax & statutory filings, and whether one is used is not decided."
-  - "The personal-data flags on the prepared and filed return are set to true as a precaution until it is known whether a return names persons; Data Management & Security has not reviewed them."
+  - "The outside tax firm is written as an external party; no context-map row links it to Tax & statutory filings, that one outside tax firm prepares the returns is settled (Finance & Investor Relations 11); how it is engaged is open (contract open question 2)."
+  - "The personal-data flags on the prepared and filed return are set to true as a precaution until it is known whether a return names persons. No decision settles this flag; the round 7 review left it a proposal."

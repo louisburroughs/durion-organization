@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/access-revocation, for one journey only:
 # an employee who moves from one team to another
 # (mgmt:journey/employee-transfer-between-teams, stage 5).
 
 id: "bss:tools/operations/access-revocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/access-revocation"
 contract: "bss:catalog/contract/access-revocation"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/access-revocation/check-access-to-remove"
+    proposed: true
+    proposed_note: "The role input is a proposed row of the contract; no access policy is written (contract open question 4); two draft codes."
     purpose: "Tell which of the access an employee holds the access policy does not set for their role in the new team, and which it does."
     kind: query
     when_to_use: >-
@@ -32,7 +37,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "Open: which fact confirms the move and by what hand-over it arrives (contract open questions 1 and 2)."
+        note: "The hand-over is decided: Joiner and leaver setup's signal (contract open question 1, closed). Open: which fact confirms the move (contract open question 2)."
       - fact: "The employee's role in the new team"
         from: "open"
         personal_data: true
@@ -67,6 +72,8 @@ operations:
     open_note: "No access policy is written, so there is nothing to check against yet (contract open question 4)."
 
   - id: "bss:operation/access-revocation/withdraw-access"
+    proposed: true
+    proposed_note: "Guarantee 3 and the role input are proposed in the contract; three draft codes; which fact confirms a move and the length of the overlap are open."
     purpose: "Remove access on Joiner and leaver setup's signal for a leaver, a move or a hire that does not go ahead, or directly on a review finding or a system retirement, and change the shared secrets the team named."
     kind: command
     when_to_use: >-
@@ -85,7 +92,7 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: true
         required: conditional
-        note: "An input fact, not a request to be approved. Decided (Data Management & Security 8): Joiner and leaver setup triggers revocation; the context-map row that carries it is not yet added (contract open question 1)."
+        note: "An input fact, not a request to be approved. Decided (Data Management & Security 8): Joiner and leaver setup triggers revocation; the context-map row that carries it exists (open register bss-003; contract open question 1, closed)."
       - fact: "A review finding or a system retirement"
         from: "bss:subdomain/identity-access-management"
         personal_data: true
@@ -124,7 +131,7 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]
     errors:
       - "bss.not-ready.team-move-not-confirmed"
       - "bss.not-ready.handover-not-done"
@@ -142,6 +149,8 @@ operations:
     open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The signal's row is settled (open register bss-003, 9 December 2026; source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): Joiner and leaver setup is the one sender and Identity & access management's context-map row carries it. The order with access provisioning is decided (Product Evolution 15: both teams' access is held for an overlap, then the former team's is revoked; contract guarantee 11). Which fact confirms a move, the length of the overlap and who is told are open (contract open questions 2, 3 and 5)."
 
   - id: "bss:operation/access-revocation/read-access-removal"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; it cites the draft code bss.not-found.no-access-held-for-person."
     purpose: "Read what access revocation removed for an employee's move and what it left in place."
     kind: query
     when_to_use: >-
@@ -173,13 +182,14 @@ operations:
         - "mgmt:role/workplace-technology-administrator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who may read what was removed, beyond the two roles the journey names at stage 5, is not decided; nor is who is told (contract open question 5)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event is defined: Joiner and leaver setup's signal is decided (Data Management & Security 8) but no context-map row carries it yet, so no cross-domain contract exists for what starts the removal or for telling anyone it is done (contract open question 1)."
+  - "No event is defined: Joiner and leaver setup's signal is decided (Data Management & Security 8) and the context-map row that carries it exists (open register bss-003), but no cross-domain contract has been written for what starts the removal or for telling anyone it is done (contract Links)."
   - "The access policy is not written, so check-access-to-remove and withdraw-access have nothing to apply yet (contract open question 4)."
   - "The capability is rule-driven, but the template names only roles and AI agents as callers: whether removal runs by rule with nobody calling it is not expressible here."
-  - "The order with access provisioning at the same stage is not recorded (contract open question 3)."
+  - "Answered (Product Evolution 15; contract guarantee 11): both teams' access is held for an overlap, then the former team's is revoked. The length of the overlap is not recorded (contract open question 3)."
   - "No operation restores access when a move is reversed (contract open question 6)."
+  - "Who may read what was removed (read-access-removal), beyond the two roles the journey names at stage 5, is not decided; nor is who is told (contract open question 5)."
   - "withdraw-access now serves a leaver, a move, a hire that does not go ahead, a review finding and a system retirement (Data Management & Security 8); check-access-to-remove and read-access-removal were written for a move only."

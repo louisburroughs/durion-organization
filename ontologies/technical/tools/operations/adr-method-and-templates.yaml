@@ -1,4 +1,6 @@
-# Tool design for the capability "ADR method and templates". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/adr-method-and-templates, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # decision. No personal data.
 
 id: "tech:tools/operations/adr-method-and-templates"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/adr-method-and-templates"
 contract: "tech:catalog/contract/adr-method-and-templates"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/adr-method-and-templates/propose-adr-method"
+    proposed: true
+    proposed_note: "Guarantee 2 in part and guarantee 3 are Proposed, and the route of the guidelines input is Proposed."
     purpose: "Draft a new or revised ADR method, with its templates and guidance, for the Reference architect to adopt or set aside."
     kind: command
     when_to_use: >-
@@ -49,7 +54,7 @@ operations:
         from: "tech:subdomain/specification-contract-methods"
         personal_data: false
         required: conditional
-        note: "When aligning with the DDR practice, over the agreed link (Knowledge Engineering 10). What the link carries is not defined (contract open question 1)."
+        note: "When aligning with the DDR practice, over the agreed link (Knowledge Engineering 10). The link carries identifiers only, in both directions (tech-057, 9 December 2026)."
     outputs:
       - fact: "A drafted revision"
         to: "tech:role/reference-architect"
@@ -69,6 +74,8 @@ operations:
     open_note: "Closed by the steward survey (Knowledge Engineering 10): ADR practice sits here and DDR practice in Specification & contract methods, with an agreed link. A team's ADR links to its consensus record (Product Development 16)."
 
   - id: "tech:operation/adr-method-and-templates/approve-adr-method"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 2 in part and guarantee 3 are Proposed, the output has no agreed recipient, and three codes are draft."
     purpose: "Adopt a drafted ADR method so that it becomes the method teams read."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "Contract open questions 2 and 3: no route to Product Teams and no notice of a changed method are defined."
 
   - id: "tech:operation/adr-method-and-templates/decline-adr-method"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 2 in part and guarantee 3 are Proposed, and two codes are draft."
     purpose: "Set a drafted ADR method aside, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/adr-method-and-templates/read-adr-method"
+    proposed: true
+    proposed_note: "Precondition 4 is Proposed, the route to Product Teams is open (contract open question 2), and two codes are draft."
     purpose: "Read the adopted ADR method, with its templates and guidance."
     kind: query
     when_to_use: >-
@@ -176,7 +187,6 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the method to a Product Team, so the Product engineer's access is open."
 
 open_questions:
-  - "ADR practice sits here and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10); what the link carries is not defined (contract open question 1)."
   - "No context-map row carries the ADR method to Product Teams (contract open question 2)."
   - "No operation tells teams that the method changed (contract open question 3)."
   - "Other journeys use this capability (tech:journey/architecture-decision-recording, stage 1); those uses are outside this design."

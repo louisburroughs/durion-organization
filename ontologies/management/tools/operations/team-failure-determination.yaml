@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/team-failure-determination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-failure-determination"
 contract: "mgmt:catalog/contract/team-failure-determination"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-failure-determination/check-signals"
+    proposed: true
+    proposed_note: "The input row \"The criteria for failing\" and three codes are Proposed; the signs of a failing team are not settled."
     purpose: "Compare a product's results and risk signals with what is monitored, and say whether they suggest its team is failing."
     kind: query
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Which signals are monitored and against what is not recorded: the criteria for failing are not defined."
 
   - id: "mgmt:operation/team-failure-determination/propose-determination"
+    proposed: true
+    proposed_note: "The codes product-results-missing, failing-criteria-not-defined and team-hearing-before-determination are Proposed."
     purpose: "Prepare, for the people who determine, the case for and against a team being failing."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "Whether the team is heard before the determination is open (contract error behaviour; entry, open question 3)."
 
   - id: "mgmt:operation/team-failure-determination/record-determination"
+    proposed: true
+    proposed_note: "The codes failure-determination-as-termination-referral and failure-of-team-other-than-product-team and the referral output row are Proposed."
     purpose: "Record the determination people of the Management Team have made: the team is failing, or it is not."
     kind: command
     when_to_use: >-
@@ -113,7 +122,7 @@ operations:
       alone. It ends nobody's employment and chooses no response.
     inputs:
       - fact: "The determination made"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
         note: "Reached by the Management Team's consensus (Strategy & Governance 11)."
@@ -149,6 +158,8 @@ operations:
     open_note: "What the team is told and whether it refers a termination case are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/team-failure-determination/read-determination"
+    proposed: true
+    proposed_note: "The code team-failure-determination-not-found is Proposed; who may read a determination is open."
     purpose: "Read the recorded determination for a Product Team and what it rests on."
     kind: query
     when_to_use: >-

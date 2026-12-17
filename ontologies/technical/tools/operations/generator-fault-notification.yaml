@@ -1,4 +1,6 @@
-# Tool design for the capability "Generator fault notification". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/generator-fault-notification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # or tracks a vulnerability.
 
 id: "tech:tools/operations/generator-fault-notification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/generator-fault-notification"
 contract: "tech:catalog/contract/generator-fault-notification"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/generator-fault-notification/propose-generator-fault-warning"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; contract open question 3 is open; the fault-report-route and not-found codes are draft."
     purpose: "Draft a warning and a fix for a released MCP generator found to produce a wrong catalog or permission mapping, and put them forward for confirmation and approval."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Contract open question 3: how a fault report arrives."
 
   - id: "tech:operation/generator-fault-notification/approve-generator-fault-warning"
+    proposed: true
+    proposed_note: "Precondition 5 and guarantee 1 are proposed in part; contract open questions 4, 5 and 8 are open; four codes are draft."
     purpose: "Confirm the fault and approve the warning, so that it is sent to every adopting team the register shows."
     kind: command
     when_to_use: >-
@@ -97,7 +104,7 @@ operations:
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: always
-        note: "Every released generator version is in the register (decisions-steward-survey, AI & Agent Engineering 1); no context-map row between the domains yet (contract open question 5)."
+        note: "Every released generator version is in the register (decisions-steward-survey, AI & Agent Engineering 1); on the context-map row 'released versions for the one register; adopting teams back'."
     outputs:
       - fact: "The generator fault warning"
         to: "open"
@@ -131,6 +138,8 @@ operations:
     open_note: "Contract open questions 4, 5 and 8: the warning's route, the row from the register and adopters it does not show, and the faulty version. Settled: every security-relevant generator fault (P-14), an over-granting mapping among them, is referred once on the widened row and its cross-domain contract, as the event below (fourth open register, tech4-052); generators are in the register (AI & Agent Engineering 1); the warning goes at once and the fix follows (AI & Agent Engineering 2); an over-granting mapping is referred to Data Management & Security (AI & Agent Engineering 3)."
 
   - id: "tech:operation/generator-fault-notification/decline-generator-fault-warning"
+    proposed: true
+    proposed_note: "The code tech.not-found.generator-fault-warning-not-found is draft."
     purpose: "Record that the fault is not confirmed, or that the drafted warning is not accepted, so that nothing is sent."
     kind: command
     when_to_use: >-
@@ -172,6 +181,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/generator-fault-notification/list-generator-adopters"
+    proposed: true
+    proposed_note: "Contract open question 5 is open (adopters the register does not show); two undecided codes are draft."
     purpose: "List the teams the register shows as having adopted the faulty generator."
     kind: query
     when_to_use: >-
@@ -200,9 +211,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: no row from Reusable frameworks & components yet, and adopters the register does not show. Settled: generators are in the register (AI & Agent Engineering 1)."
+    open_note: "Contract open question 5: adopters the register does not show. Settled: generators are in the register (AI & Agent Engineering 1)."
 
   - id: "tech:operation/generator-fault-notification/read-generator-fault-warning"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; the not-approved and not-found codes are draft."
     purpose: "Read a drafted or issued generator fault warning, its standing and the teams it went to."
     kind: query
     when_to_use: >-
@@ -245,4 +258,4 @@ open_questions:
   - "Only the security-relevant referral is an event (tech4-052): the MCP generators cross-domain contract does not list a warning among what it exposes, and no row carries a fault report back."
   - "No operation releases the corrected generator: MCP tool catalog generation does, at stage 5, after the warning (AI & Agent Engineering 2 and 8)."
   - "No operation regenerates a catalog: each adopting team does, in its own pipeline."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

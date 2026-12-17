@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/outplacement-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/outplacement-support"
 contract: "mgmt:catalog/contract/outplacement-support"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/outplacement-support/propose-outplacement-arrangement"
+    proposed: true
+    proposed_note: "Scope of the arrangement is proposed; draft code mgmt.undecided.outplacement-eligibility-and-scope."
     purpose: "Prepare the arrangement of outplacement help for one departing employee."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Anyone Durion separates is offered the help, with a provider engaged in advance (steward survey Human Resources 4 and 18). Whether a resignation or retirement counts, the scope and the cost are open (contract error behaviour; entry, open questions 1 and 5)."
 
   - id: "mgmt:operation/outplacement-support/approve-outplacement-arrangement"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; one draft undecided code."
     purpose: "Approve the arrangement of outplacement help for one departure."
     kind: command
     when_to_use: >-
@@ -93,6 +100,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/outplacement-support/decline-outplacement-arrangement"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; draft code mgmt.declined.outplacement-arrangement-not-approved."
     purpose: "Decline a proposed arrangement, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -127,6 +136,8 @@ operations:
     open_note: "On what grounds an arrangement may be declined is not recorded (entry, open question 1)."
 
   - id: "mgmt:operation/outplacement-support/hand-over-departing-employee-to-provider"
+    proposed: true
+    proposed_note: "Guarantees 1 and 5 are proposed; three draft codes; which facts may go to the provider is open."
     purpose: "Hand a departing employee over to the contracted outplacement provider under an approved arrangement."
     kind: command
     when_to_use: >-
@@ -173,6 +184,8 @@ operations:
     open_note: "No outplacement provider is an external party in the context map, and which facts may be handed over is open (contract open question 1; entry, open question 3)."
 
   - id: "mgmt:operation/outplacement-support/record-provider-outcome"
+    proposed: true
+    proposed_note: "The Outputs row on what comes back from the provider is proposed; one draft code."
     purpose: "Record what comes back from the outplacement provider for one departing employee."
     kind: command
     when_to_use: >-

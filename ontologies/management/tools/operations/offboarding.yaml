@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/offboarding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/offboarding"
 contract: "mgmt:catalog/contract/offboarding"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/offboarding/record-departure"
+    proposed: true
+    proposed_note: "The Inputs row That the person has died is proposed: from whom a death reaches offboarding is open."
     purpose: "Record that a person is leaving, and by which way of leaving, so that offboarding starts."
     kind: command
     when_to_use: >-
@@ -24,7 +29,7 @@ operations:
       Do not use it on a team's removal of a member alone: that is not a departure from the company.
       It ends nobody's employment by decision and does not weigh a resignation.
     inputs:
-      - fact: "A team member's resignation, passed on for the employment side"
+      - fact: "A team member's resignation or retirement, passed on for the employment side"
         from: "open"
         personal_data: true
         required: conditional
@@ -34,7 +39,7 @@ operations:
         personal_data: true
         required: conditional
         note: "When the person leaves by termination."
-      - fact: "That the person retires, or has died"
+      - fact: "That the person has died"
         from: "open"
         personal_data: true
         required: conditional
@@ -68,6 +73,8 @@ operations:
     open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs). Each team's resignation arrives under that team's cross-domain contract (events below); the Employment and separation officer receives it (R-24)."
 
   - id: "mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.separation-obligations-by-work-location; the date of final pay is open."
     purpose: "Pass the ending of a leaving person's pay and benefits to Payroll & benefits."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "The overlap with termination execution is settled (steward survey Human Resources 2: offboarding hands over final pay for every leaver); the date and what is owed by work location remain open."
 
   - id: "mgmt:operation/offboarding/request-leaver-recovery"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.leaver-signal-not-defined; when the leaver signal is given is open (contract open question 2)."
     purpose: "Give the leaver signal, asking Workplace technology & support to recover devices and close accounts."
     kind: command
     when_to_use: >-
@@ -146,9 +155,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the leaver signal is given for this person, and when."
     open: true
-    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management (steward survey Human Resources 2 and 4; conflict 1); access is revoked when the departure takes effect (conflict 2) and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). No context-map row carries it, and its content is open, including whether it is given before a terminated person is told (contract open question 2)."
+    open_note: "Offboarding gives the leaver signal, after exit feedback has been asked, and it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management (steward survey Human Resources 2 and 4; conflict 1); access is revoked when the departure takes effect (conflict 2) and closures wait for the legal hold check (Shared Operations 14); Governance receives it to remove signing authority at once (Strategy & Governance 8). It carries the person reference and the leaving date only (fifth open register, mgmt5-009). No context-map row carries it to Workplace technology & support; the row to Governance is drawn (Strategy & Governance 8). When it is given is open, including whether before a terminated person is told (contract open question 2)."
 
   - id: "mgmt:operation/offboarding/propose-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; draft code mgmt.undecided.close-out-with-items-outstanding."
     purpose: "Prepare the close-out of a leaving person's employment for approval."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "Whether a close-out can be proposed with pay, benefits or equipment outstanding is open (contract open question 4)."
 
   - id: "mgmt:operation/offboarding/approve-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; two draft codes; contract open questions 4 and 5 are open."
     purpose: "Approve the close-out of a leaving person's employment."
     kind: command
     when_to_use: >-
@@ -221,9 +234,11 @@ operations:
       moment: before_effect
       what_is_approved: "That this person's employment is closed out."
     open: true
-    open_note: "What closing means for the employment record is open (contract open question 5). What the team is told is settled (Product Team Management 15; operation issue-departure-notice-to-team)."
+    open_note: "What closing means for the employment record is open (contract open question 5). Whether the close-out may be approved while a device is still out stays open (contract open question 4). What the team is told is settled (Product Team Management 15; operation issue-departure-notice-to-team)."
 
   - id: "mgmt:operation/offboarding/decline-close-out"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; draft code mgmt.declined.close-out-not-approved."
     purpose: "Decline a proposed close-out, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -289,8 +304,8 @@ operations:
       approver_role: "mgmt:role/employment-and-separation-officer"
       moment: before_effect
       what_is_approved: "That the member's team is told of this departure."
-    open: true
-    open_note: "The output names the Product Team's Membership & hiring; the same notice goes to the Business Support, Technical or Management Team's Membership & hiring for their members. No context-map row carries it yet (listed in the knock-on notes)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/offboarding/record-device-not-returned-decision"
     purpose: "Record Employment & separation's decision on what follows with the person when a leaver's device is not returned."
@@ -335,11 +350,13 @@ operations:
       approver_role: "mgmt:role/employment-and-separation-officer"
       moment: before_effect
       what_is_approved: "What follows with the person for the device not returned."
-    open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. When a device counts as not returned is set (P-45); how long it may stay 'still pending' is set (P-05: 30 calendar days, then Workplace technology & support flags it overdue and asks again). The two-way row has its cross-domain contract (workplace-technology-support-to-employment-separation-device-not-returned); the events entries below consume device-not-returned and emit device-asset-status-decided (fourth open register, mgmt4-010). The renewed request is consumed as mgmt:event/workplace-asset-register/overdue-device-decision-requested (Proposal; fifth open register, stage 2). US state wage-deduction law on an unreturned device is not checked (mgmt4-077, parked under E-02). Whether the close-out may be approved while the device is still out stays open (contract open question 4)."
+    open: false
+    open_note: "Added by The Board's answer D-05 (10 December 2026). When a device counts as not returned is set (P-45); how long it may stay 'still pending' is set (P-05: 30 calendar days, then Workplace technology & support flags it overdue and asks again). The two-way row has its cross-domain contract (workplace-technology-support-to-employment-separation-device-not-returned); the events entries below consume device-not-returned and emit device-asset-status-decided (fourth open register, mgmt4-010). The renewed request is consumed as mgmt:event/workplace-asset-register/overdue-device-decision-requested (Proposal; fifth open register, stage 2)."
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row \"The member's resignation\" is Proposed in part: what else it holds, and any time limit in its when-available cell."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -347,6 +364,8 @@ events:
     counterpart: "pt:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
   - id: "bss:event/resignation-receipt/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row for the resignation is Proposed in part (what else it holds, and any time limit in its when-available cell), and it names no event id."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -354,6 +373,8 @@ events:
     counterpart: "bss:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
   - id: "tech:event/membership-change-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The Technical Team's side holds it proposed: the contract names no event id and what the resignation holds is open."
     direction: consumes
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -383,6 +404,8 @@ events:
     operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
   # Fifth open register, mgmt5-034 and P-11: the event id is a Proposal of mgmt-shared-operations.
   - id: "mgmt:event/workplace-asset-register/overdue-device-decision-requested"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id a Proposal (fifth open register, stage 2)."
     direction: consumes
     fact: "The renewed request for a decision on an overdue device"
     personal_data: false
@@ -391,9 +414,9 @@ events:
     operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
 
 open_questions:
-  - "A resignation reaches record-departure from the member's own team under that team's cross-domain contract; the four consumed events are the teams' own ids (second open register, Confirmation 23, 10 December 2026). The leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2), so no event is written for them."
+  - "A resignation reaches record-departure from the member's own team under that team's cross-domain contract; the four consumed events are the teams' own ids (second open register, Confirmation 23, 10 December 2026). The leaver signal to Workplace technology & support and a signal to Payables have no context-map row (contract open question 2); the leaver signal to Governance has its row (Strategy & Governance 8) and no cross-domain contract yet. No event is written for them."
   - "The mode's rule puts an approval block on record-departure. A resignation passed on by a team is an input fact; the approval must not become a gate on it. Whether this step is better treated under the capability's secondary mode (deterministic) is for the Technical Team's method and the steward."
-  - "Which of offboarding and termination execution hands over final pay and gives the leaver signal is open (contract open question 1); both designs carry a hand-over to Payroll & benefits until it is decided."
-  - "issue-departure-notice-to-team tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open)."
+  - "issue-departure-notice-to-team tells the person's team, and request-leaver-recovery gives the leaver signal to Governance; no operation tells Payables of the departure (open). The output of issue-departure-notice-to-team names the Product Team's Membership & hiring; the same notice goes to the Business Support, Technical or Management Team's Membership & hiring for their members. No context-map row carries it yet (listed in the knock-on notes)."
   - "No operation records sensitive handling; the graph says sensitive cases need human contact and nothing records what counts as one."
+  - "US state wage-deduction law on an unreturned device is not checked (mgmt4-077, parked under E-02)."
   - "A leaver's device not returned: Employment & separation decides what follows with the person; a remote lock may follow at once, a remote wipe only after the legal hold check clears, both in Workplace technology & support (contract guarantee 14; Board answer C-20, second confirmation cycle, 10 December 2026). The fact arrives from device-provisioning-and-lifecycle's record-device-not-returned (Shared Operations); record-device-not-returned-decision (D-05) records the decision and sends back only the device id and its asset status (mgmt3-042 option B) as mgmt:event/offboarding/device-asset-status-decided (fourth open register, mgmt4-010). A device may stay 'still pending' for at most 30 calendar days; then Workplace technology & support asks again (P-05); the renewed request is consumed by the same operation as mgmt:event/workplace-asset-register/overdue-device-decision-requested (Proposal; fifth open register, stage 2)."

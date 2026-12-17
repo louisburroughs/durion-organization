@@ -1,4 +1,6 @@
-# Tool design for the capability "Usability testing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/usability-testing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # are not decided.
 
 id: "pt:tools/operations/usability-testing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-designer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/usability-testing"
 contract: "pt:catalog/contract/usability-testing"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/usability-testing/propose-usability-session-plan"
+    proposed: true
+    proposed_note: "The input row \"Customer needs and signals\" is proposed and contract open questions 2 and 5 are open."
     purpose: "Draft the plan for usability sessions on a design, prototype or feature."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open questions 2 and 5."
 
   - id: "pt:operation/usability-testing/record-usability-findings"
+    proposed: true
+    proposed_note: "Contract open question 3 (users as an external party) is open and the code pt.undecided.research-participation-shortfall-or-withdrawal is draft."
     purpose: "Record the usability problems found in sessions a person observed, against what was tried."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "Contract open question 3: users as an external party. The safeguards are settled (Product Development 15, conflict 24; open register 2, confirmation 16); the retention period is set in Records management & retention's schedule. The false flag on the output is Proposed."
 
   - id: "pt:operation/usability-testing/record-new-use-consent"
+    proposed: true
+    proposed_note: "The operation name in guarantee 8 is proposed (pt5-058)."
     # Proposal name (fifth open register, pt5-058).
     purpose: "Record a usability participant's fresh, separate consent to a new use of session material beyond the safeguards applied to it, with a reference to the team's consensus on that use."
     kind: command
@@ -155,9 +164,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal name). P-42 is draft and needs evidence (pt5-083). Open: the personal-data flag review by Data Management & Security."
+    open_note: "Added 11 December 2026 (fifth open register, pt5-058, Proposal name). P-42 is draft and needs evidence (pt5-083). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
 
   - id: "pt:operation/usability-testing/dispose-research-material"
+    proposed: true
+    proposed_note: "Its two error codes are draft and the periods still need evidence."
     # Name agreed in round 3 (fifth open register, pt5-061, X17).
     purpose: "Dispose of session material in the product research repository, including customer discovery material kept there, when its period in the schedule ends, after a fresh legal-hold check."
     kind: command
@@ -203,6 +214,8 @@ operations:
     open_note: "Added 11 December 2026 (fifth open register, pt5-061, X17). The two error codes are new and wait for the steward. The disposal method follows P-53 (backup-and-restore-operation guarantee 8); periods need evidence."
 
   - id: "pt:operation/usability-testing/read-usability-findings"
+    proposed: true
+    proposed_note: "The code pt.not-found.usability-findings-not-found is draft."
     purpose: "Read the usability findings recorded against a design, prototype or feature."
     kind: query
     when_to_use: >-
@@ -241,5 +254,5 @@ events: []
 
 open_questions:
   - "No operation recruits participants or records their first agreement. Session material is disposed of by dispose-research-material (pt5-061) to the schedule entry \"Research records\" (pt5-064); a new use needs record-new-use-consent (pt5-058)."
-  - "The personal-data flags assume findings identify no participant; a proposal not reviewed by Data Management & Security."
+  - "The personal-data flags assume findings identify no participant. No decision settles this flag; the round 7 review left it a proposal."
   - "No event is written: no cross-domain contract carries findings or needs between Product design & UX and Customer feedback & discovery."

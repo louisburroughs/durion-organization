@@ -1,4 +1,6 @@
-# Tool design for the capability "Component adoption support". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/component-adoption-support, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # maintainer's review AFTER the effect (mode ai-autonomous).
 
 id: "tech:tools/operations/component-adoption-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/component-adoption-support"
 contract: "tech:catalog/contract/component-adoption-support"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/component-adoption-support/publish-component-documentation"
+    proposed: true
+    proposed_note: "Precondition 1 in part and guarantee 1 are Proposed, one code is draft, and contract open questions 1 and 3 are open."
     purpose: "Publish documentation for embedding a published release of a shared component and for upgrading to it."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "Contract open questions 1 and 3: components outside the maintained set; whether the context-map row carries documentation to the Product Teams."
 
   - id: "tech:operation/component-adoption-support/read-upgrade-answer"
+    proposed: true
+    proposed_note: "Preconditions 1 and 3 are Proposed in part, three undecided codes are draft, and contract open questions 1, 2 and 3 are open."
     purpose: "Answer a Product Team's question about embedding a shared component, or about choosing or carrying out an upgrade or replacement."
     kind: query
     when_to_use: >-
@@ -118,6 +125,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 3: components outside the maintained set; which questions AI answers alone; the row a question comes in on."
 
   - id: "tech:operation/component-adoption-support/record-upgrade-help"
+    proposed: true
+    proposed_note: "Preconditions 1 and 3 in part and guarantee 5 are Proposed, one code is draft, and contract open question 6 is open."
     purpose: "Record the help given to a Product Team with embedding, upgrading or replacing a shared component."
     kind: command
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: "Contract open question 6: what the review afterwards covers."
 
   - id: "tech:operation/component-adoption-support/list-component-documentation"
+    proposed: true
+    proposed_note: "Guarantees 1 and 5 are Proposed, two codes are draft, and contract open question 6 is open."
     purpose: "List the documentation published and the help given, by shared component, release and team."
     kind: query
     when_to_use: >-

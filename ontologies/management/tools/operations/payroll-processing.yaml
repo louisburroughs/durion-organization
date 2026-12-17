@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/payroll-processing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/payroll-processing"
 contract: "mgmt:catalog/contract/payroll-processing"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/payroll-processing/record-employee-on-payroll"
+    proposed: true
+    proposed_note: "The Inputs row on how the employee is to be paid is proposed; two draft codes."
     purpose: "Set a new employee up on payroll at the published base pay rate for the role, against the employee's team."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Which facts the employee supplies, the pay cycle, and whether the withholding and the benefits deductions must be set up first are open (contract Inputs; contract open questions 1 and 3)."
 
   - id: "mgmt:operation/payroll-processing/check-payroll-set-up"
+    proposed: true
+    proposed_note: "Who receives the fact that the employee is on payroll is proposed; draft code mgmt.not-ready.payroll-set-up-facts-missing."
     purpose: "Say whether a new employee is on payroll."
     kind: query
     when_to_use: >-
@@ -106,4 +113,4 @@ open_questions:
   - "Everything in this journey's set-up stays inside Human Resources (one domain, shared model); no event is defined."
   - "The context-map row 'Payroll costs' to Accounting & financial reporting has no cross-domain contract; it belongs to the pay run, which is not designed here."
   - "The capability's secondary mode (AI-led and human-approved: a role holder approves each pay run before money moves) applies to the pay run; no operation here moves money."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/corporate-continuity-planning.
 # Scope: drafting, approving and reading the corporation's own continuity plan
 # (journey mgmt:journey/supplier-exit, stage 2).
 id: "mgmt:tools/operations/corporate-continuity-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/continuity-and-emergency-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-continuity-planning"
 contract: "mgmt:catalog/contract/corporate-continuity-planning"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-continuity-planning/propose-continuity-plan"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; draft code; what the plan holds and how often it is reviewed are open (contract open question 2)."
     purpose: "Draft the corporation's continuity plan, or a revision of it, from the inputs gathered."
     kind: command
     when_to_use: >-
@@ -91,6 +96,8 @@ operations:
     open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); the three inputs that crossed no row (Standards' backup and recovery requirements, emergency access, a Product Team's recovery results) now each have a row (fourth open register, mgmt4-056), so continuity-input-link-not-agreed is no longer raised here (open questions 3 and 7)."
 
   - id: "mgmt:operation/corporate-continuity-planning/approve-continuity-plan"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; two draft codes; who approves the plan is open (contract open question 1)."
     purpose: "Approve a drafted plan or revision so that it stands as the corporation's continuity plan."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: "Who approves the plan is a recorded gap (contract open question 1); the accountable role stands in until it is set."
 
   - id: "mgmt:operation/corporate-continuity-planning/decline-continuity-plan"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; two draft codes; who approves or declines the plan is open (contract open question 1)."
     purpose: "Decline a drafted plan or revision, so that it does not stand and the plan last approved remains."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "Who approves or declines the plan is a recorded gap (contract open question 1)."
 
   - id: "mgmt:operation/corporate-continuity-planning/read-continuity-plan"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are proposed; two draft codes."
     purpose: "Read the corporation's continuity plan as last approved."
     kind: query
     when_to_use: >-
@@ -192,8 +203,8 @@ operations:
         - "mgmt:role/corporate-buyer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether other domains and teams may read the plan, and in what form, is open (contract open question 4)."
+    open: false
+    open_note: ""
 
 events:
   - id: "pt:event/recovery-exercising/recovery-results-reported"
@@ -206,5 +217,6 @@ events:
 
 open_questions:
   - "Who approves the plan is a recorded gap (Keeping the corporate continuity plan ready, stage 3); every approval names the accountable role until it is set."
+  - "Whether other domains and teams may read the plan, and in what form, is open (contract open question 4; moved from read-continuity-plan in approval round 7)."
   - "The plan itself crosses no context-map row, so no event carries it to other domains or teams. One event is consumed: a Product Team's recovery results, on pt:catalog/contract/sre-to-enterprise-risk-recovery-results (fifth open register, pt5-030; the contract and event ids, proposed by pt-product-development, are agreed by mgmt-risk-compliance)."
-  - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the supplier risk assessment comes on the row Enterprise risk and Procurement, and each team's continuity input inside its approved risk report; the other three inputs have no row (contract open question 3)."
+  - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the supplier risk assessment comes on the row Enterprise risk and Procurement, and each team's continuity input inside its approved risk report; the other three inputs (Standards' backup and recovery requirements, emergency access, a Product Team's recovery results) each have a row (fourth open register, mgmt4-056; contract open question 3, decided)."

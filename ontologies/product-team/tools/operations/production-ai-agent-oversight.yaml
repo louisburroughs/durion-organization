@@ -1,4 +1,6 @@
-# Tool design for the capability "Production AI agent oversight". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/production-ai-agent-oversight, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # retention period or places or lifts a legal hold.
 
 id: "pt:tools/operations/production-ai-agent-oversight"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/production-ai-agent-oversight"
 contract: "pt:catalog/contract/production-ai-agent-oversight"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/production-ai-agent-oversight/propose-agent-control-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and contract open question 2 (automatic halt rules) is open."
     purpose: "Draft a restriction of the product's AI agent, or its restoration to service."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Contract open question 2: which actions halt the agent automatically. Who agrees a return to service is settled: the Security incident responder after a halt in a security incident (Data Management & Security 3), the Product engineer after any other halt (third open register, R-35)."
 
   - id: "pt:operation/production-ai-agent-oversight/approve-agent-control-change"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed and the code pt.not-found.agent-control-change-not-found is draft."
     purpose: "Approve a drafted restriction, restoration, trail disposal or risk report, so that it takes effect."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Settled: what must be in place first (Product Development 5); after a halt in a security incident the Security incident responder agrees (Data Management & Security 3); after any other halt the Product engineer agrees (third open register, R-35, pt3-075)."
 
   - id: "pt:operation/production-ai-agent-oversight/decline-agent-control-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.agent-control-change-not-found is draft."
     purpose: "Decline a drafted restriction, restoration, disposal or report, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/production-ai-agent-oversight/dispose-agent-action-trail"
+    proposed: true
+    proposed_note: "The retention periods are not yet in the published schedule and the evidence of disposal is not described (contract open question 5)."
     purpose: "Dispose of action-trail entries whose published period has passed and that no legal hold covers."
     kind: command
     when_to_use: >-
@@ -182,12 +193,12 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No context-map row carries it to SRE; none is published."
+        note: "Carried on the context-map row to SRE for retention periods for AI agent logs and legal holds (The Board, 14 December 2026); the periods are not yet in the published schedule."
       - fact: "Whether a legal hold covers the trail"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No context-map row carries it to SRE."
+        note: "Carried on the same context-map row (The Board, 14 December 2026)."
     outputs:
       - fact: "The disposal of trail entries"
         to: "pt:subdomain/sre"
@@ -202,7 +213,6 @@ operations:
       - "pt.not-ready.product-records-retention-period-not-passed"
       - "pt.declined.product-records-under-legal-hold"
       - "pt.undecided.product-records-retention-period"
-      - "bss.undecided.retention-schedule-handover-message"
       - "bss.undecided.disposal-evidence-from-holder"
     permission: "pt:permission/production-ai-agent-oversight/dispose-agent-action-trail"
     callers:
@@ -216,9 +226,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the trail entries named by period are disposed of."
     open: true
-    open_note: "Contract open questions 4 and 5: no row carries the schedule to SRE (hold notices reach every holder, Data Management & Security 14), the periods are not yet in the published schedule, the evidence is not described. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal. Decided (Business Support runtime policies, The Board, 14 December 2026): SRE deletes by age, pauses deletion for a legal hold and records each disposal; decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years)."
+    open_note: "Contract open question 5: the periods are not yet in the published schedule and the evidence is not described. Open question 4 is settled (The Board, 14 December 2026): a context-map row carries the schedule and holds to SRE. Decided (open register 2, pt2-047, Board answer 7): agent logs are disposed of here; evidence of disposal goes to bss:capability/records-disposal. Decided (Business Support runtime policies, The Board, 14 December 2026): SRE deletes by age, pauses deletion for a legal hold and records each disposal; decision logs 13 months, allowed request text 30 days, security-incident logs their own period (at least 2 years)."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
+    proposed: true
+    proposed_note: "Content and timing of the event report are open (contract open question 6) and the code pt.undecided.agent-risk-report-content is draft."
     purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."
     kind: command
     when_to_use: >-
@@ -259,6 +271,8 @@ operations:
     open_note: "Contract open question 6: content and timing of this event report to Enterprise risk (the periodic input is settled by P-32; this report is not)."
 
   - id: "pt:operation/production-ai-agent-oversight/issue-periodic-agent-risk-input"
+    proposed: true
+    proposed_note: "What the input draws on is not recorded, so the operation stays open."
     purpose: "Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report."
     kind: command
     when_to_use: >-
@@ -301,6 +315,8 @@ operations:
     open_note: "Content and frequency set by P-32 (third open register; quarterly, AI agent risk among the listed contents); what the input draws on is still not recorded. Carried on the row SRE -> Project management (open register pt-029) and the edge production-ai-agent-oversight precedes team-risk-reporting (open register 2, pt2-036)."
 
   - id: "pt:operation/production-ai-agent-oversight/read-agent-action-trail"
+    proposed: true
+    proposed_note: "The code pt.not-found.agent-action-trail-not-found is draft."
     purpose: "Read the agent's action trail and its current state."
     kind: query
     when_to_use: >-
@@ -341,6 +357,8 @@ operations:
 
 events:
   - id: "pt:event/production-ai-agent-oversight/ai-agent-risk-reported"
+    proposed: true
+    proposed_note: "The contract row's content and how often it is sent are marked Proposed (that contract's open question 1)."
     direction: emits
     fact: "The report of the agent's risk"
     personal_data: false
@@ -348,6 +366,8 @@ events:
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
   - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
+    proposed: true
+    proposed_note: "The contract's Exposed table has no row for offered agent observability tooling (B16)."
     direction: consumes
     fact: "Offered agent observability tooling"
     personal_data: false
@@ -357,5 +377,5 @@ events:
 
 open_questions:
   - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."
-  - "No event to or from Records management & retention: no cross-domain contract carries the schedule, holds or evidence of disposal to SRE."
-  - "Settled: the action trail holds record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026); the flags are set to false accordingly and have not been reviewed by Data Management & Security."
+  - "No event to or from Records management & retention: a context-map row carries the schedule and holds to SRE (The Board, 14 December 2026), but no cross-domain contract or event id is written for it or for the evidence of disposal."
+  - "Settled: the action trail holds record ids only, never names, contacts or request text (Business Support runtime policies, The Board, 14 December 2026); the flags are set to false accordingly. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

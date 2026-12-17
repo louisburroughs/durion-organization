@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/corporate-purchasing.
 # Scope: placing an order for the corporation and passing the purchase on for payment
 # (journey mgmt:journey/collective-separation, stage 7; mgmt:journey/corporate-purchase, stage 4).
 id: "mgmt:tools/operations/corporate-purchasing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-005, mgmt5-017).
 
 capability: "mgmt:capability/corporate-purchasing"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-purchasing/propose-purchase-order"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 5); the input \"That a contract with the supplier is in force\" is Proposed and two codes are draft."
     purpose: "Prepare an order for the corporation from a stated need and a chosen supplier, for the Corporate buyer to approve."
     kind: command
     when_to_use: >-
@@ -32,12 +37,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8), Finance & Investor Relations (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5) and other domains have none (contract open question 1). Never a fact about a person."
+        note: "From the subdomain that has the need. Context-map rows carry the need from Workplace technology & support, Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8) and the three Finance & Investor Relations subdomains (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5). Compliance's need (mgmt-065) has no row (contract open question 1). Never a fact about a person."
       - fact: "The engagement of the outside employee relations investigator"
         from: "mgmt:subdomain/employment-separation"
         personal_data: false
         required: conditional
-        note: "From stage 2 of mgmt:journey/management-member-complaint-investigation, when every holder of mgmt:role/employee-relations-investigator is the subject of the complaint or named in it (R-02; fifth open register, mgmt5-017). Never the complaint, its subject or the findings; the findings go to the deciding role only. On the new row 'Employment & separation | Procurement', for the cartographer to draw."
+        note: "From stage 2 of mgmt:journey/management-member-complaint-investigation, when every holder of mgmt:role/employee-relations-investigator is the subject of the complaint or named in it (R-02; fifth open register, mgmt5-017). Never the complaint, its subject or the findings; the findings go to the deciding role only. On the row 'Employment & separation | Procurement'."
       - fact: "The chosen supplier"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -51,7 +56,7 @@ operations:
         from: "mgmt:subdomain/team-budget"
         personal_data: false
         required: always
-        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending (an item in the board-approved annual budget); the board through Board reporting for anything outside that budget, any single commitment above 5% of the annual operating budget, or any commitment longer than 12 months (The Board, P-39, mgmt3-079). No context-map row carries either."
+        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending (an item in the board-approved annual budget); the board through Board reporting for anything outside that budget, any single commitment above 5% of the annual operating budget, or any commitment longer than 12 months (The Board, P-39, mgmt3-079). Both reach Procurement on their context-map rows (contract, Inputs)."
       - fact: "That a contract with the supplier is in force"
         from: "open"
         personal_data: false
@@ -85,6 +90,8 @@ operations:
     open_note: "A recorded capital decision is required (Shared Operations 9); the line between routine and board spending is set (The Board, P-39, third open register), so purchase-without-confirmed-budget is no longer raised here. Financing counsel: the Investor relations officer or the Treasurer instructs, by kind of financing (R-14); counsel holds the candidate role Outside financing counsel (R-19, a role not yet in the graph). P-31's team limit for outside buying does not bind a purchase for the corporation; P-39 governs it, and a purchase the Management Team makes as a team, for its own working needs and from its own team budget, is bound by P-31 as for every team (fourth open register, mgmt4-037; contract, note under precondition 4). Whether a contract in force is a condition of an order is open (contract open questions 1 and 5)."
 
   - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
+    proposed: true
+    proposed_note: "Cites the draft code mgmt.withdrawn.purchase-need-withdrawn; that the Corporate buyer approves every order is decided (guarantee 2, mgmt4-038)."
     purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "This approval remains beside the recorded capital decision. The capital decision allows the spending; this approval accepts the order and the supplier (fourth open register, mgmt4-038). The approver here is the capability's candidate owner."
 
   - id: "mgmt:operation/corporate-purchasing/decline-purchase-order"
+    proposed: true
+    proposed_note: "Its output \"The declined order\" is a Proposed row and mgmt.declined.purchase-order-not-accepted is draft."
     purpose: "Decline a proposed order, so that it is not placed."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/corporate-purchasing/issue-purchase-order"
+    proposed: true
+    proposed_note: "Open (entry open question 7); cites two draft codes, supplier-order-not-confirmed and purchase-need-withdrawn."
     purpose: "Place an approved order with the supplier, pass the purchase to Payables for payment and tell the subdomain that has the need."
     kind: command
     when_to_use: >-
@@ -198,6 +209,8 @@ operations:
     open_note: "What follows when the supplier does not confirm or deliver, or the need is withdrawn after the order is placed, is open (entry open question 7). The subdomain told is the one that has the need; only Workplace technology & support has a context-map row."
 
   - id: "mgmt:operation/corporate-purchasing/check-purchase-order"
+    proposed: true
+    proposed_note: "Its output, the status of an order, is not a row of the contract's Outputs table."
     purpose: "Tell where a purchase for the corporation stands: proposed, approved, declined, or placed and passed on for payment."
     kind: query
     when_to_use: >-
@@ -235,6 +248,8 @@ operations:
 
 events:
   - id: "mgmt:event/corporate-purchasing/purchase-passed-for-payment"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: what else the purchase for payment must carry is open (its open question 2)."
     direction: emits
     fact: "The purchase for payment"
     personal_data: false
@@ -245,7 +260,7 @@ events:
 open_questions:
   - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to buy is not approved or declined as a requester. From another domain (Employment & separation for outplacement) no context-map row or cross-domain contract carries it, so no event is defined for it."
   - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval. It is also the person's confirmation of an outward effect that Shared Operations 15 requires when the agent works unattended."
-  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables; whether it travels with the purchase for payment is to be agreed with mgmt-finance-investor-relations. The new code `mgmt.not-ready.receipt-not-confirmed` is to be defined in errors.md."
+  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables on its own row, 'Confirmation of receipt before an invoice is payable' (mgmt-074; contract, Inputs)."
   - "Telling Workplace technology & support that an order is placed stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The order to the supplier crosses to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
   - "The graph's secondary mode (deterministic) is not designed: no source says which orders could be placed by rule."

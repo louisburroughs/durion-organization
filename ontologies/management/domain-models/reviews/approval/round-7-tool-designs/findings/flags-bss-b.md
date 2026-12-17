@@ -1,0 +1,16 @@
+# Round 7 findings: flags-bss-b
+
+Tool designs reviewed: 50 (flag review only). Operations: 200 (proposed: not judged here). Events: not judged here. Other findings: 5 (kind 5: 5; kind 6: 0).
+
+How the rows were judged: each fact's mark was compared with the personal-data cell of the accepted contract. The tool designs in this list mark a fact `personal_data: true` where the contract cell says "yes" or "Open: yes where it names a person", and `false` where the cell says "no" or a bare "Open". The five rows below are the facts that depart from that reading of their own contract. A bare "Open" cell is not flagged: no decision covers it.
+
+Kind 6: no `ai_agent` value in the list breaks a recorded decision, an accepted policy or a decided contract term. Checked against `bss:catalog/policy/data-sent-to-a-hosted-ai-provider`, `runtime-access-to-a-published-ontology` (rules 7 and 8), `privacy-requirements-published-once-for-every-team` (rule 12: it covers a Management Team member's read of a TMLU, which no operation here does), `tmlu-facilitation-holds-no-tmlu-record` and `coaching-content-stays-behind-confidentiality-wall`. What an AI agent may be given of "Material for an agenda" (`quarterly-tmlu-review-facilitation/propose-review-agenda`, `with_person`) is open in the contract (input row, open question 5), so the value stays a proposal with the mode.
+
+## Findings
+| Operation, event or file id | Kind (1-6) | Source (file, row) | Proposal (why proposed, or exact old -> new text) |
+|---|---|---|---|
+| bss:operation/legal-hold-requests/request-hold-lifting | 5 | `ontologies/business-support/knowledge-catalog/contracts/legal-hold-requests.md`, Outputs, "The record of requests made": "Open: yes where a request names people"; the same fact is `personal_data: true` in `approve-hold-request` and `list-hold-requests` of the same file | Output "The record of requests made": `personal_data: false` -> `personal_data: true` |
+| bss:operation/ip-recording/record-ip-asset | 5 | `ontologies/business-support/knowledge-catalog/contracts/ip-recording.md`, Inputs, "The asset's origin": "Open: yes if it names a person who created the asset (entry, open question 6)" | Input "The asset's origin": `personal_data: false` -> `personal_data: true`. The output "The IP record entry" has a bare "Open" cell: open, no text |
+| bss:operation/ip-recording/check-ip-asset-origin | 5 | Same contract row as above | Input "The asset's origin": `personal_data: false` -> `personal_data: true` |
+| bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction | 5 | `ontologies/business-support/knowledge-catalog/contracts/ip-registration-preparation.md`, Inputs, "The IP record entry for the asset": "Open: yes if the origin names a person" | Input "The IP record entry for the asset": `personal_data: false` -> `personal_data: true` |
+| bss:operation/off-boarding-process-development/record-off-boarding-feedback | 5 | `ontologies/business-support/knowledge-catalog/contracts/off-boarding-process-development.md`, Inputs, "Feedback from teams that carried the process out": "Open: yes where the feedback names a customer or a person"; the two other "Open: yes where" inputs of the same contract are `true` in `propose-off-boarding-process` | Input "Feedback from teams that carried the process out": `personal_data: false` -> `personal_data: true` |

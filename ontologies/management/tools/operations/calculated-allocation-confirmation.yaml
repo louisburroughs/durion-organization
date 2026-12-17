@@ -1,4 +1,6 @@
-# Tool design for the capability "Calculated allocation confirmation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/calculated-allocation-confirmation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -6,9 +8,10 @@
 # Kept visible: nothing is issued until a person confirms; the figures are never changed here.
 
 id: "mgmt:tools/operations/calculated-allocation-confirmation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/calculated-allocation-confirmation"
 contract: "mgmt:catalog/contract/calculated-allocation-confirmation"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/calculated-allocation-confirmation/check-allocation-against-books"
+    proposed: true
+    proposed_note: "Its output, the result of the three tests, is no row of the contract's Outputs table; that the comparison runs by rule is the proposed mode."
     purpose: "Compare a returned calculated allocation with the books and show where they differ, for the person who confirms."
     kind: query
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "Added from open register items mgmt-077 and bss-027. What the comparison tests is settled: the three tests of contract guarantee 6 and nothing else (second open register, mgmt2-004)."
 
   - id: "mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation"
+    proposed: true
+    proposed_note: "Inputs row The decision to confirm or to decline is proposed in part: which role confirms is open."
     purpose: "Confirm a calculated allocation against the books, so that Business Support may issue the figures to the team."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Added from open register items mgmt-077 and bss-027. The Financial controller is accountable (open register confirmations, point 3, 9 December 2026); whether it also confirms each allocation is open."
 
   - id: "mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation"
+    proposed: true
+    proposed_note: "Inputs rows for the decision and the reason are proposed in part; what bounds repeated declines is open (contract open question 2)."
     purpose: "Decline to confirm a calculated allocation, so that nothing is issued and the calculation is made again."
     kind: command
     when_to_use: >-
@@ -167,4 +176,3 @@ events:
 open_questions:
   - "Settled (second open register, mgmt2-006, bss2-020): calculated-allocation-confirmed carries the confirmed outcome only and is consumed by bss:operation/profit-participation-calculation/issue-profit-participation; calculated-allocation-declined carries the decline and its reason and is consumed by bss:operation/profit-participation-calculation/propose-profit-participation to start the recalculation."
   - "No operation recalculates a figure or takes a team's dispute of an issued figure: the first is Business Support's and the second goes first to Product economics & profit participation (Financial Advisory 9)."
-  - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Reliability monitoring". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/reliability-monitoring, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # changes a promised service level or decides a service credit.
 
 id: "pt:tools/operations/reliability-monitoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/reliability-monitoring"
 contract: "pt:catalog/contract/reliability-monitoring"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/reliability-monitoring/record-reliability-measurement"
+    proposed: true
+    proposed_note: "Part of precondition 2 and of guarantee 1 are proposed and contract open questions 2, 4 and 5 are open."
     purpose: "Observe the running product and record its reliability against the team's own targets and the promised service levels."
     kind: command
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: "Contract open questions 2, 4 and 5: the team's own targets, what a promised service level holds, and what signals contain."
 
   - id: "pt:operation/reliability-monitoring/record-detected-degradation"
+    proposed: true
+    proposed_note: "The detection output row is proposed and contract open question 7 is open."
     purpose: "Record that the running product is failing or degraded, so the detection is available in SRE for incident handling."
     kind: command
     when_to_use: >-
@@ -127,9 +134,11 @@ operations:
       moment: after_effect
       what_is_approved: "The recorded detection, looked at afterwards."
     open: true
-    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its context-map rows are still to be added. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
+    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its two context-map rows are in place. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
 
   - id: "pt:operation/reliability-monitoring/record-reliability-review"
+    proposed: true
+    proposed_note: "Guarantee 2 and the review rows are proposed and contract open questions 2 and 3 are open."
     purpose: "Record that the accountable role has reviewed the recorded reliability measurements against the targets."
     kind: command
     when_to_use: >-
@@ -173,6 +182,8 @@ operations:
     open_note: "Contract open questions 2 and 3: how often the review happens, and whether its result is reported outside SRE."
 
   - id: "pt:operation/reliability-monitoring/read-reliability-record"
+    proposed: true
+    proposed_note: "Part of guarantee 1 and the detection output row are proposed and the code pt.not-found.reliability-record-not-found is draft."
     purpose: "Read recorded reliability measurements, detections and reviews for the product."
     kind: query
     when_to_use: >-
@@ -217,8 +228,10 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer"
     counterpart: "pt:subdomain/sales-customer-contracts"
-    operation: "pt:operation/reliability-monitoring/record-reliability-review"
+    operation: "pt:operation/reliability-monitoring/record-reliability-measurement"
   - id: "tech:event/monitoring-tooling-provision/monitoring-tooling-version-offered"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" is marked Proposed."
     direction: consumes
     fact: "An offered version of the monitoring tooling"
     personal_data: false
@@ -226,6 +239,8 @@ events:
     counterpart: "tech:subdomain/reliability-observability-practices"
     operation: "pt:operation/reliability-monitoring/record-reliability-review"
   - id: "tech:event/observability-pattern-adoption/observability-practice-offered"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" is marked Proposed."
     direction: consumes
     fact: "An offered observability practice"
     personal_data: false
@@ -234,6 +249,6 @@ events:
     operation: "pt:operation/reliability-monitoring/record-reliability-review"
 
 open_questions:
-  - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels). The vendor failure notice and the published vendor services were decided (Product Development 11), but no context-map row or cross-domain contract carries them yet, so no event is written for them."
+  - "No event is emitted: this capability is the receiving side of the cross-domain contracts it relies on (promised service levels; observability practices and tooling). The vendor failure notice and the published vendor services were decided (Product Development 11) and their two context-map rows are in place, but no cross-domain contract carries them yet, so no event is written for them."
   - "The team's own reliability targets have no recorded source (contract open question 2)."
-  - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person has not been reviewed by Data Management & Security."
+  - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person is open. No decision settles this flag; the round 7 review left it a proposal."

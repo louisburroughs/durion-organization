@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/technical-standards-approval"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/technical-standards-approval"
 contract: "mgmt:catalog/contract/technical-standards-approval"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/technical-standards-approval/propose-decision"
+    proposed: true
+    proposed_note: "The output row \"The review of the proposal, awaiting a decision\" is Proposed and four undecided codes are draft."
     purpose: "Prepare, with AI help, a review of a proposal the Technical Team submitted (conflicts with the standards in force and impact on teams) and a recommendation to approve or return it."
     kind: command
     when_to_use: >-
@@ -41,7 +46,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "The check against them is required before a decision (Shared Operations 2); no context-map row yet carries them to Standards (contract, open question 3)."
+        note: "The check against them is required before a decision (Shared Operations 2); they reach Standards on the row 'Published security policies, for the check before a decision' (contract, open question 3)."
       - fact: "Regulatory requirements"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -73,9 +78,11 @@ operations:
       moment: before_effect
       what_is_approved: "The review and its recommendation; nothing is approved, returned or published until the Standards steward decides."
     open: true
-    open_note: "Consultation is settled (no separate consultation; Shared Operations 2). How security policies reach Standards, and whether a security standard binds only once approved here, are open (contract open questions 3 and 4)."
+    open_note: "Consultation is settled (no separate consultation; Shared Operations 2). Whether a security standard binds only once approved here is open (contract open question 4)."
 
   - id: "mgmt:operation/technical-standards-approval/approve-standard"
+    proposed: true
+    proposed_note: "Guarantee 7 is Proposed in shape, the rows \"The review of the proposal\" and \"The decision record\" are Proposed and two undecided codes are draft; the approver is decided (Shared Operations 1; R-22)."
     purpose: "Approve a proposed standard, revision or retirement, so that it passes to Standards publication and versioning."
     kind: command
     when_to_use: >-
@@ -131,10 +138,12 @@ operations:
     open_note: "Who approves is settled (Management Team consensus with the CTO's agreement; Shared Operations 1); the Standards steward records the decision with the CTO's agreement and the consensus facilitator contributes the team record (The Board, R-22). When an approved standard starts to bind is open (contract open question 9)."
 
   - id: "mgmt:operation/technical-standards-approval/decline-proposal"
+    proposed: true
+    proposed_note: "Guarantee 7 is Proposed in shape and the code mgmt.undecided.retirement-decision-link-not-agreed is draft; the return with reasons is decided (guarantees 2 and 9)."
     purpose: "Return a proposed standard or revision to the Technical Team with reasons, or refuse a proposed retirement."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the review of a proposal and does not approve it.
+      Use it to record that the Management Team, by consensus, has not approved a proposal after its review (Shared Operations 1).
     when_not_to_use: >-
       Never called by an AI agent. It changes no standard in force; a refused retirement leaves the standard applying.
     inputs:
@@ -167,11 +176,13 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the proposal is returned with the reasons stated, or the retirement refused."
+      what_is_approved: "That the Management Team, by consensus, returned the proposal with the reasons stated, or refused the retirement."
     open: true
     open_note: "A returned proposal may be redrafted and put forward again as a new version, answering each recorded reason (third open register, tech3-046; guarantee 9). How a refused retirement reaches the Technical Team is open (contract open question 7)."
 
   - id: "mgmt:operation/technical-standards-approval/read-decision"
+    proposed: true
+    proposed_note: "Guarantee 7 and the output row \"The decision record\" are Proposed in name and shape."
     purpose: "Show Standards' decision on a proposal, with the reasons for a return."
     kind: query
     when_to_use: >-
@@ -205,6 +216,8 @@ operations:
 
 events:
   - id: "mgmt:event/technical-standards-approval/proposal-approved"
+    proposed: true
+    proposed_note: "The Technical contract row \"Standards' decision on the proposal\" is Proposed in its timing cell (by when Standards decides), which follows the strict reading."
     direction: emits
     fact: "Standards' decision on the proposal"
     personal_data: false
@@ -212,6 +225,8 @@ events:
     counterpart: "tech:subdomain/technical-standards"
     operation: "mgmt:operation/technical-standards-approval/approve-standard"
   - id: "mgmt:event/technical-standards-approval/proposal-returned"
+    proposed: true
+    proposed_note: "The Technical contract row \"Standards' decision on the proposal\" is Proposed in its timing cell (by when Standards decides), which follows the strict reading."
     direction: emits
     fact: "Standards' decision on the proposal"
     personal_data: false
@@ -219,6 +234,8 @@ events:
     counterpart: "tech:subdomain/technical-standards"
     operation: "mgmt:operation/technical-standards-approval/decline-proposal"
   - id: "tech:event/standards-proposal-drafting/standard-proposed"
+    proposed: true
+    proposed_note: "The Technical contract row \"A proposed standard or revision\" is Proposed in part (what a proposal holds)."
     direction: consumes
     fact: "A proposed standard or revision"
     personal_data: false
@@ -226,6 +243,8 @@ events:
     counterpart: "tech:subdomain/technical-standards"
     operation: "mgmt:operation/technical-standards-approval/propose-decision"
   - id: "tech:event/standards-proposal-drafting/retirement-proposed"
+    proposed: true
+    proposed_note: "The Technical contract row \"A proposal to retire a standard\" is Proposed in part (what it holds and whether it names a successor)."
     direction: consumes
     fact: "A proposal to retire a standard"
     personal_data: false

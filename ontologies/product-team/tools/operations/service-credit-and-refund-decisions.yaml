@@ -1,4 +1,6 @@
-# Tool design for the capability "Service credit and refund decisions". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/service-credit-and-refund-decisions, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 
 id: "pt:tools/operations/service-credit-and-refund-decisions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/service-credit-and-refund-decisions"
 contract: "pt:catalog/contract/service-credit-and-refund-decisions"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, guarantee 13 in part, four codes are draft and the team pricing limit's figure is still to be set."
     purpose: "Prepare the credit or refund case for a customer and recommend a decision: the request or case, what the contract obliges, any advice received and what is recommended."
     kind: command
     when_to_use: >-
@@ -52,7 +57,7 @@ operations:
         note: "When the team asks for it."
       - fact: "Advice on the financial effect"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
-        personal_data: false
+        personal_data: true
         required: conditional
         note: "When the team asks for it."
       - fact: "The team pricing limit"
@@ -96,6 +101,8 @@ operations:
     open_note: "The team pricing limit's value and measure are draft (P-31, P-64) and not yet published in the service catalog; no row brings the contract's terms or the limit to Customer success & accounts (contract open questions 1 and 3)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed, precondition 3 in part and four codes are draft (contract open questions 2, 6 and 7)."
     purpose: "Approve the decision on a case; a decided credit or refund is then passed to Revenue collection & billing operations to be issued through central billing."
     kind: command
     when_to_use: >-
@@ -152,6 +159,8 @@ operations:
 
   # Open register 3, pt3-025 (ROUND-2-OUTCOME 2.1): the command that sends an above-limit credit or refund to Governance.
   - id: "pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed, two codes are draft and the limit has no published figure."
     purpose: "Send a credit or refund the team plans above the team pricing limit to Governance, as a request for a recorded exception."
     kind: command
     when_to_use: >-
@@ -175,7 +184,7 @@ operations:
       - fact: "An above-limit credit or refund, for decision"
         to: "mgmt:subdomain/governance"
         personal_data: true
-        note: "Received by mgmt:operation/above-limit-price-decision/propose-price-review. Governance answers with mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed by approve-credit-or-refund-decision."
+        note: "Received by mgmt:operation/above-limit-price-decision/propose-price-review. The answer comes back from Governance as mgmt:event/above-limit-price-decision/price-exception-decided (approved or declined), consumed by approve-credit-or-refund-decision."
     preconditions: [1, 2]
     guarantees: [8]
     errors:
@@ -197,6 +206,8 @@ operations:
     open_note: "The request event id pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested is accepted (open register 5, pt5-053) and Governance's tool design consumes it (mgmt:operation/above-limit-price-decision). The draft limit (P-31, P-64, P-17; dollar-cap rule P-03) is not yet published in the service catalog. In pt:journey/service-credit-or-refund this is the branch above-limit-credit-or-refund at stage 4 (open register 4, pt4-057)."
 
   - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
+    proposed: true
+    proposed_note: "Its only guarantee, 2, is proposed and both codes are draft."
     purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
     kind: command
     when_to_use: >-
@@ -239,6 +250,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/service-credit-and-refund-decisions/read-credit-or-refund-case"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.credit-or-refund-case-not-found is draft."
     purpose: "Read a credit or refund case: the request, what the contract obliges, the recommendation, and whether a decision is approved and passed on."
     kind: query
     when_to_use: >-
@@ -274,6 +287,8 @@ operations:
 
 events:
   - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    proposed: true
+    proposed_note: "The contract row's kind of fact has a proposed part (what else it carries, open question 1)."
     direction: emits
     fact: "The decided credit or refund"
     personal_data: true
@@ -282,6 +297,8 @@ events:
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
   # Open register 4, pt4-023 and mgmt4-011: the above-limit request and Governance's answer. Request id accepted (open register 5, pt5-053).
   - id: "pt:event/service-credit-and-refund-decisions/above-limit-credit-or-refund-requested"
+    proposed: true
+    proposed_note: "The contract row marks the sending operation proposed; the fact and the event id are decided (pt5-053)."
     direction: emits
     fact: "An above-limit credit or refund, for decision"
     personal_data: true
@@ -289,6 +306,8 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "pt:operation/service-credit-and-refund-decisions/request-above-limit-credit-or-refund"
   - id: "mgmt:event/above-limit-price-decision/price-exception-decided"
+    proposed: true
+    proposed_note: "The contract row marks the consuming operation proposed; the fact and the event id are decided (pt3-025, mgmt3-047)."
     direction: consumes
     fact: "Governance's answer on an above-limit credit or refund"
     personal_data: true
@@ -303,6 +322,8 @@ events:
     counterpart: "bss:subdomain/contract-support"
     operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
   - id: "bss:event/credit-and-refund-advice/financial-effect-advice"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" cell has a proposed part (the service level is open)."
     direction: consumes
     fact: "Advice on the financial effect"
     personal_data: true
@@ -311,11 +332,11 @@ events:
     operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
 
 open_questions:
-  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
+  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data, and the input above is marked the same way (approval round 7, reading A8). No decision settles this flag; the round 7 review left it a proposal."
   - "The team pricing limit now has a draft value and measure (open register 3, P-31: up to one month's fees; P-64: the 12-month total for the customer, contractual credits excluded), a draft meaning of one month's fees (open register 4, P-17) and a draft rule for the dollar cap (open register 4, P-03; the Management Team sets it, K-18). Until they are published in the service catalog, and the cap has a dollar amount, no operation can check a credit or refund against them (contract open question 1). pt.undecided.credit-or-refund-against-pricing-limit retires then (open register 4, pt4-056)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
   - "The cost of an issued credit or refund reaches the team from the books, not from this capability (steward survey, Finance 10); no event carries it from here."
   - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
-  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; Governance answers with one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open register 4 (pt4-023, mgmt4-011): the cross-domain contract is written and both events are entered above; Governance must still add the matching consumes and emits entries in above-limit-price-decision.yaml."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Settled (open register 3, pt3-025, mgmt3-047): request-above-limit-credit-or-refund sends an above-limit credit or refund to Governance; the answer comes back from Governance as one event, mgmt:event/above-limit-price-decision/price-exception-decided, consumed by approve-credit-or-refund-decision; the recorded exception goes to Revenue collection with the credit or refund on the existing contract. Open register 4 (pt4-023, mgmt4-011): the cross-domain contract is written and both events are entered above; Governance's tool design carries the matching consumes and emits entries."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

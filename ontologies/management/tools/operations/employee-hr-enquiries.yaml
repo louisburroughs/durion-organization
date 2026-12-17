@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/employee-hr-enquiries"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/employee-hr-enquiries"
 contract: "mgmt:catalog/contract/employee-hr-enquiries"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/employee-hr-enquiries/record-enquiry"
+    proposed: true
+    proposed_note: "The enquiry record output is a proposed row and the cited undecided code is draft."
     purpose: "Record that an employee has asked a question about their pay, benefits, leave or employment."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Who may ask and about whom, and whether enquiries are kept, are open (contract open question 3; entry open question 8)."
 
   - id: "mgmt:operation/employee-hr-enquiries/issue-answer"
+    proposed: true
+    proposed_note: "The input \"The limits the AI agent answers within\" is a proposed row and four cited codes are draft."
     purpose: "Answer an employee's question from the employee's records and the published rules."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "What makes a question sensitive or disputed and the limits the AI agent answers within are open (contract open questions 1 and 2). The destination is the employee, who holds no role."
 
   - id: "mgmt:operation/employee-hr-enquiries/hand-over-enquiry"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed and four cited codes are draft."
     purpose: "Pass an enquiry to a person in Human Resources, or a notice to the capability that records it."
     kind: command
     when_to_use: >-
@@ -174,6 +183,8 @@ operations:
     open_note: "Health and leave questions go to a person first (steward survey Human Resources 16). Which role a question goes to, and what a notice must hold, are open (contract open questions 4 and 5). A privacy request has no route (entry open question 6)."
 
   - id: "mgmt:operation/employee-hr-enquiries/hand-over-complaint"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.enquiry-not-recorded is draft."
     purpose: "Pass an enquiry that is really a complaint about conduct or pay to complaint intake."
     kind: command
     when_to_use: >-
@@ -207,9 +218,11 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that every enquiry that was a complaint reached complaint intake and none was answered as an enquiry."
     open: true
-    open_note: "Complaint intake has no contract yet (contract open question 6). A complaint about a Management Team member is received in Governance; whether an enquiry holding one goes there directly is not stated."
+    open_note: "Complaint intake receives it under its own contract (mgmt:catalog/contract/complaint-intake). A complaint about a Management Team member is received in Governance; whether an enquiry holding one goes there directly is not stated."
 
   - id: "mgmt:operation/employee-hr-enquiries/read-enquiry"
+    proposed: true
+    proposed_note: "The enquiry record output is a proposed row and the code mgmt.not-found.enquiry-not-recorded is draft."
     purpose: "Read an enquiry and how it ended."
     kind: query
     when_to_use: >-
@@ -246,4 +259,4 @@ open_questions:
   - "The mode's rule makes every command unattended with review afterwards; the limits the AI agent answers within are not recorded, so the review has nothing yet to test against (contract open question 2)."
   - "A privacy request raised in an enquiry has no operation: no context-map row links Human Resources and Business Support's Privacy & data protection."
   - "The employee asks and is answered but holds no role in a graph; the accountable role is the only caller of the commands, on whose behalf the AI agent acts."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Budget spend tracking" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/budget-spend-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # What counts as drift is not set; no operation applies an assumed measure.
 
 id: "mgmt:tools/operations/budget-spend-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/budget-spend-tracking"
 contract: "mgmt:catalog/contract/budget-spend-tracking"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/budget-spend-tracking/record-spend-against-budget"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 to 5); the spend report and actuals inputs are proposed and two undecided codes are draft."
     purpose: "Set the Management Team's reported spend for a period against its operating budget and keep the resulting budget position."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 3 to 5: no row carries the report or the actuals, capital-plan spend, and what the report holds."
 
   - id: "mgmt:operation/budget-spend-tracking/read-budget-position"
+    proposed: true
+    proposed_note: "The contract's error row for mgmt.not-found.spend-report-not-issued is proposed."
     purpose: "Read the Management Team's spending for a period compared with its operating budget, and what is left."
     kind: query
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/budget-spend-tracking/check-budget-drift"
+    proposed: true
+    proposed_note: "Open (contract open question 2): what counts as drift is not set; mgmt.undecided.budget-drift-not-defined is draft."
     purpose: "Check whether the Management Team's spending has drifted from its operating budget, so that plans can be adjusted in work planning."
     kind: query
     when_to_use: >-
@@ -157,4 +166,4 @@ open_questions:
   - "No event is written for the spend report: the Management Team's own spend report and its actuals cross from Finance & Investor Relations with no context-map row and no cross-domain contract; Payables is the side that exposes the report. The usage report is consumed (fifth open register bss5-024)."
   - "The drift stays inside Team Management (Team budget & profit-share allocation to Project management), where subdomains may share a model."
   - "The secondary mode (AI-autonomous) has AI explain drift; no operation is designed for it while drift is undefined."
-  - "A Product Team's journeys use this capability (pt:journey/product-purchase-to-payment stage 7); no Product Team role is a caller here, since by the contract nothing is compared for another team."
+  - "Product Team journeys no longer use this capability (steward survey decision, Team Management 17); no Product Team role is a caller here, since by the contract nothing is compared for another team."

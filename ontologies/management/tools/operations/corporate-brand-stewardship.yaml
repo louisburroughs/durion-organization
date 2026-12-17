@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/corporate-brand-stewardship"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-brand-stewardship"
 contract: "mgmt:catalog/contract/corporate-brand-stewardship"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-brand-stewardship/propose-brand-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and the code mgmt.undecided.corporate-and-technical-design-system-relation is draft."
     purpose: "Draft a change to the corporate logos, design system or style guide from a change need."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "No row carries a team's change request in, and the relation to the Technical Team's design systems is open (entry open questions 2 and 3)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/approve-brand-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed: that AI drafts and approves nothing rests on the candidate mode."
     purpose: "Approve a drafted change as the corporate brand."
     kind: command
     when_to_use: >-
@@ -95,9 +102,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted change is the corporate brand from now on."
     open: true
-    open_note: "The brand role approves a brand refresh and the Management Team a new brand element by consensus (Strategy & Governance 10)."
+    open_note: "Settled: the brand role approves a brand refresh and the Management Team a new brand element by consensus (Strategy & Governance 10). Open: that AI drafts and approves nothing rests on the candidate mode (contract guarantee 2)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/decline-brand-change"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed in part, the Outputs row is Proposed and the code mgmt.declined.brand-change-declined is draft."
     purpose: "Decide not to make a drafted change to the corporate brand, with reasons."
     kind: command
     when_to_use: >-
@@ -130,9 +139,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the change is not made, and the reasons given."
     open: true
-    open_note: "Who decides is open, and the decision goes back to whoever asked, on no row (entry open questions 1 and 3)."
+    open_note: "Who approves a change is settled (Strategy & Governance 10; contract open question 1). Open: 'not made with reasons' has no scenario (contract open question 5), and the decision goes back to whoever asked, on no row (entry open question 3)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/publish-brand"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; the Outputs row \"The current corporate brand\" is Proposed in its \"To\" cell."
     purpose: "Publish an approved change as the current corporate logos, design system or style guide."
     kind: command
     when_to_use: >-
@@ -173,6 +184,8 @@ operations:
     open_note: "No context-map row carries the current corporate brand out to the other teams (entry open question 3)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/read-corporate-brand"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.corporate-brand-element-not-found is draft; the Outputs row is Proposed in its \"To\" cell."
     purpose: "Read the current corporate logos, design system and style guide."
     kind: query
     when_to_use: >-
@@ -197,7 +210,7 @@ operations:
         - "pt:role/product-marketer"
         - "bss:role/marketing-methods-steward"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

@@ -1,4 +1,6 @@
-# Tool design for the capability "Standards check definition". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/standards-check-definition, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # changes an approved standard or makes a check mandatory for any team.
 
 id: "tech:tools/operations/standards-check-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/standards-check-definition"
 contract: "tech:catalog/contract/standards-check-definition"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/standards-check-definition/propose-standards-check-definition"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the input on what the pipeline tooling can test is a Proposed row and one cited code is draft."
     purpose: "Draft, from an approved standard, the rules a pipeline check or API documentation tooling can test, and put them to the Standards proposer."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "What a definition holds, and definitions for revised standards, are open (entry, open questions 6 and 7)."
 
   - id: "tech:operation/standards-check-definition/approve-standards-check-definition"
+    proposed: true
+    proposed_note: "The output for API documentation is a Proposed row, two cited codes are draft, and contract open questions 1 and 4 are open."
     purpose: "Confirm a drafted definition, so that it is available to CI/CD practices & pipeline tooling to implement."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Whether Standards must also confirm, and which row carries a definition to API documentation & contract tooling, are open (contract open questions 1 and 4). The check definitions of the approved backup and recovery requirements go back to Reliability & observability practices on the existing row from that subdomain to Technical standards, widened to two-way (fourth open register, tech4-058 option B); this operation is the sender on the 'back' direction, the receiver reads them as an input fact, and no event is consumed."
 
   - id: "tech:operation/standards-check-definition/decline-standards-check-definition"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, its output is a Proposed row and the code tech.declined.standards-check-definition-not-accepted is draft."
     purpose: "Decline drafted rules that do not mean what Standards approved, so that they go nowhere."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/standards-check-definition/read-standards-check-definition"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the code mgmt.undecided.shortfall-report-link-not-agreed is draft, and who else may read is open."
     purpose: "Read the confirmed check definition for an approved standard, or learn that none is confirmed."
     kind: query
     when_to_use: >-
@@ -212,4 +223,4 @@ open_questions:
   - "No event goes to API documentation & contract tooling: no cross-domain contract was written for the row 'API documentation standards', whose ownership is unsettled (contract open question 4)."
   - "No operation reports a shortfall found by a check: the check runs in each team's pipeline and no row carries a report to Standards (contract open question 3)."
   - "No operation removes the definition of a retired standard (mgmt:journey/standard-retirement, stage 7; contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that a definition names a standard and its requirements only."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that a definition names a standard and its requirements only."

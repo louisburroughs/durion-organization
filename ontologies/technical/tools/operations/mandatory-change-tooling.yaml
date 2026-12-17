@@ -1,4 +1,6 @@
-# Tool design for the capability "Mandatory change tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/mandatory-change-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # production, or tracks any team to the fixed date. No vendor or product is named.
 
 id: "tech:tools/operations/mandatory-change-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mandatory-change-tooling"
 contract: "tech:catalog/contract/mandatory-change-tooling"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/mandatory-change-tooling/propose-change-tooling"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; that a declared change with a fixed date starts the tooling is decided."
     purpose: "Draft the pipeline tooling for a declared mandatory change, for the Pipeline tooling engineer to approve."
     kind: command
     when_to_use: >-
@@ -78,6 +83,8 @@ operations:
     # question 4 closed). The tooling includes a check whose result is accepted evidence (decision, Delivery Practices & Tooling 6).
 
   - id: "tech:operation/mandatory-change-tooling/approve-change-tooling"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and tech.not-found.mandatory-change-tooling-not-found is draft; the approver is decided."
     purpose: "Approve drafted tooling, so that it may be made available for the declared change."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/decline-change-tooling"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; two codes are draft."
     purpose: "Decline drafted tooling, so that no team receives it."
     kind: command
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/publish-change-tooling"
+    proposed: true
+    proposed_note: "Who receives the tooling is open (contract open question 5) and tech.undecided.mandatory-change-tooling-recipients is draft."
     purpose: "Make approved tooling for a declared mandatory change available to the affected Product Teams and to Shared services management."
     kind: command
     when_to_use: >-
@@ -206,6 +217,8 @@ operations:
     open: true
     open_note: "Whether every team or every Product Team receives it is open (contract open question 5). Use is optional (decision, Delivery Practices & Tooling 6)."
   - id: "tech:operation/mandatory-change-tooling/issue-late-tooling-notice"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; guarantees 9 and 11 are decided."
     purpose: "Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date, from CI/CD practices & pipeline tooling on the two-way row that brings what gives way back (third open register, mgmt3-040 option B)."
     kind: command
     when_to_use: >-
@@ -251,6 +264,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/issue-fault-warning"
+    proposed: true
+    proposed_note: "It cites tech.not-found.mandatory-change-tooling-not-found, a draft code on a proposed error row; guarantee 10 is decided."
     purpose: "Warn the adopters of released tooling for a mandatory change that it is faulty, using the one register of recommendations and adoptions."
     kind: command
     when_to_use: >-
@@ -293,6 +308,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/read-tooling-check-result"
+    proposed: true
+    proposed_note: "It cites tech.not-found.mandatory-change-tooling-not-found, a draft code on a proposed error row; guarantees 7 and 8 are decided."
     purpose: "Read the result of the tooling's check on a team's own product, which is accepted evidence that a declared mandatory change is made."
     kind: query
     when_to_use: >-
@@ -324,9 +341,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: false
-    open_note: "Whether Shared services management accepts the result as decided needs agreement from mgmt-shared-operations."
+    open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/read-change-tooling"
+    proposed: true
+    proposed_note: "It cites tech.not-found.mandatory-change-tooling-not-found, a draft code on a proposed error row."
     purpose: "Read the approved tooling for a declared mandatory change, and which change it is for."
     kind: query
     when_to_use: >-
@@ -374,10 +393,8 @@ events:
     operation: "tech:operation/mandatory-change-tooling/publish-change-tooling"
 
 open_questions:
-  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is query-tooling-check-result (open register tech-031); its permission and the permission of issue-late-tooling-notice are to be assembled by scripts/generate_tools.py."
-  - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
+  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is read-tooling-check-result (open register tech-031)."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "The declared change and the method are taken in by propose-change-tooling as input facts, on the tooling row widened to two-way and on the Technical-internal method row (fourth open register, tech4-060 and tech4-073); no event is consumed, because neither row's contract names one."
-  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."
   - "What gives way when the tooling is late (C-16; mgmt-shared-operations' record-what-gives-way) comes back to CI/CD practices & pipeline tooling on the two-way late-notice row (third open register, mgmt3-040 option B, A1, tech3-016) and is taken in by propose-change-tooling as an input fact. The row's cross-domain contract (fourth open register, tech4-059) names no event ids, so none is consumed or emitted."
   - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

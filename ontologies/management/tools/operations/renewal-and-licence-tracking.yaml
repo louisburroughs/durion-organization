@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/renewal-and-licence-tracking.
 # Scope: the licence side for a new employee
 # (journey mgmt:journey/workplace-joiner-equipping, stage 4).
 id: "mgmt:tools/operations/renewal-and-licence-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
 
 capability: "mgmt:capability/renewal-and-licence-tracking"
@@ -52,6 +55,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-use"
+    proposed: true
+    proposed_note: "Open (contract open question 1); the input \"The use of a licence\" is Proposed in part and one code is draft."
     purpose: "Record that a licence has been taken into use, so that it is no longer shown as available."
     kind: command
     when_to_use: >-
@@ -88,6 +93,8 @@ operations:
     open_note: "Whether a use is reported directly or read from the asset register, and whether the tracking names the person, are open (contract open question 1). A leaver's licence stays in use until the legal hold check clears (Shared Operations 14); its release is recorded by record-licence-release."
 
   - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-release"
+    proposed: true
+    proposed_note: "Open (contract open question 4): the source of the legal hold clearance is a Proposed part of its input row."
     purpose: "Record that a leaver's licence is released, once the legal hold check has cleared, checking holds again when the release takes effect."
     kind: command
     when_to_use: >-
@@ -127,6 +134,8 @@ operations:
     open_note: "Added by open register 2 (mgmt2-051) from guarantee 7. How the hold clearance reaches the tracking is not recorded (contract open question 4)."
 
   - id: "mgmt:operation/renewal-and-licence-tracking/record-licence-need"
+    proposed: true
+    proposed_note: "Open (contract open question 3): who states the need to purchasing is a Proposed part of its output row."
     purpose: "Record a reported need for a licence the corporation does not hold, and show it to the Corporate buyer for purchase."
     kind: command
     when_to_use: >-

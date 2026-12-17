@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/privileged-access-register, for one journey only:
 # a person who gains privileged access and later leaves
 # (bss:journey/person-access-lifecycle, stages 4 and 6).
 
 id: "bss:tools/operations/privileged-access-register"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/privileged-access-register"
 contract: "bss:catalog/contract/privileged-access-register"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/privileged-access-register/record-privileged-access"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 6 are Proposed, two inputs are Proposed rows and it cites two draft codes."
     purpose: "Bring the register up to date with who holds administrative access to critical systems, accounts and shared secrets, and flag what a single person or team holds."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "What the register covers is not defined, and how access it cannot see is declared is not recorded (contract open questions 1 and 2). Precondition 3 applies at stage 6 only. Proposed, not decided: an AI agent may bring the register up to date with no person present, because the graph's mode is deterministic."
 
   - id: "bss:operation/privileged-access-register/read-privileged-access"
+    proposed: true
+    proposed_note: "It cites the draft code bss.not-found.no-privileged-access-recorded and the holding team's reading roles are not recorded (contract open question 6)."
     purpose: "Read who holds administrative access to a critical system, account or shared secret, or what a person or team holds."
     kind: query
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "Decided (Data Management & Security 9): the holding team, for what it holds, and Workplace technology & support, for break-glass, may read the register. Which roles of the holding team read it is a role question not yet recorded, so no holding-team role is listed."
 
   - id: "bss:operation/privileged-access-register/list-single-holder-access"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed, it cites a draft code and who receives the pointer is open (contract open question 3)."
     purpose: "List the critical systems, accounts and shared secrets the register flags as held by a single person or a single team."
     kind: query
     when_to_use: >-
@@ -146,5 +155,5 @@ open_questions:
   - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management (contract open question 2), and the rows carrying a flag to each team's Membership & hiring are drawn but have no cross-domain contract (contract open question 3)."
   - "No operation here changes a shared secret: Identity & access management changes it at revocation (Data Management & Security 9), in access-revocation's withdraw-access."
   - "The capability is rule-driven and generated from access systems, but the template names only roles and AI agents as callers: whether the register is brought up to date with nobody calling it is not expressible here."
-  - "Every fact is marked as personal data because the register names who can reach critical systems; who may read it is to be decided (contract open question 6)."
+  - "Every fact is marked as personal data because the register names who can reach critical systems; outside Identity & access management only the holding team, for what it holds, and Workplace technology & support, for break-glass, read it (Data Management & Security 9; contract guarantee 9); which roles of the holding team is not recorded (contract open question 6)."
   - "Services and AI agents, the access review and the security risk assessment need their own reading of these operations when their journeys are written."

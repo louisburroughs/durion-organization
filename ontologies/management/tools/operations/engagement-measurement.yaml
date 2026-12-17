@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/engagement-measurement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/engagement-measurement"
 contract: "mgmt:catalog/contract/engagement-measurement"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/engagement-measurement/request-engagement-signals"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 5 are proposed and two cited codes are draft."
     purpose: "Start the gathering of engagement signals across the workforce."
     kind: command
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "How engagement is measured and the privacy limits are not recorded (contract precondition 1; entry open questions 1 and 2)."
 
   - id: "mgmt:operation/engagement-measurement/record-engagement-signals"
+    proposed: true
+    proposed_note: "Precondition 1, guarantees 2 and 5 and two input rows are proposed and four cited codes are draft."
     purpose: "Record the engagement signals gathered, in Organizational well-being."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Answers come from anonymous surveys (steward survey Human Resources 17). The output stays flagged as personal data because exit feedback and coaching patterns are aggregates whose level is not set (entry open question 4); what the survey asks is open (entry open question 1)."
 
   - id: "mgmt:operation/engagement-measurement/hand-over-engagement-signals"
+    proposed: true
+    proposed_note: "Two cited codes are draft and levels of aggregation other than the under-5 rule are open."
     purpose: "Share the engagement signals gathered with Talent retention."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: "Talent retention receives aggregates only (steward survey Human Resources 17). No aggregate covers a group of fewer than 5 people: it is merged or withheld, with the reason sent to Enterprise risk (contract guarantee 8; P-15; fourth open register, mgmt4-047). Other levels of aggregation (by team, period) are open (entry open question 4)."
 
   - id: "mgmt:operation/engagement-measurement/read-engagement-signals"
+    proposed: true
+    proposed_note: "Two cited codes are draft and levels of aggregation other than the under-5 rule are open."
     purpose: "Read engagement signals in aggregate, for work inside Human Resources that uses them."
     kind: query
     when_to_use: >-
@@ -200,4 +211,4 @@ open_questions:
   - "The mode's rule makes every command unattended with review afterwards; the privacy limits the AI agent works within are not recorded, so the review has nothing yet to test against (entry open question 2)."
   - "How engagement is measured is not decided, so request-engagement-signals and record-engagement-signals cannot be designed further (entry open question 1)."
   - "The Technical Team's journey tech:journey/talent-practice-review uses this capability to collect member feedback; no operation serves a team, because no context-map row carries engagement signals to a team (contract open question 4)."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

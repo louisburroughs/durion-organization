@@ -1,4 +1,6 @@
-# Tool design for the capability "Plan service level confirmation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/plan-service-level-confirmation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # reliability, sets a target or agrees a plan.
 
 id: "pt:tools/operations/plan-service-level-confirmation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/site-reliability-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/plan-service-level-confirmation"
 contract: "pt:catalog/contract/plan-service-level-confirmation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/plan-service-level-confirmation/propose-plan-service-level-confirmation"
+    proposed: true
+    proposed_note: "The source of the input \"The team's own reliability targets\" is marked Proposed in the contract."
     purpose: "Compare the service levels a drafted plan offers with measured reliability and the team's recorded targets, and draft a confirmation."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Mode and approver role confirmed by The Board (point 19). Route and content decided 10 December 2026 (open register 2, pt2-032): the confirmation reaches Pricing & subscriptions on the requires edge, with no context-map row."
 
   - id: "pt:operation/plan-service-level-confirmation/approve-plan-service-level-confirmation"
+    proposed: true
+    proposed_note: "The code pt.not-found.plan-service-level-confirmation-not-found is draft."
     purpose: "Approve a drafted confirmation so that the plan's service levels count as confirmed."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Approver role confirmed by The Board (point 19); what the confirmation holds decided in open register 2, pt2-032."
 
   - id: "pt:operation/plan-service-level-confirmation/decline-plan-service-level-confirmation"
+    proposed: true
+    proposed_note: "The code pt.not-found.plan-service-level-confirmation-not-found is draft."
     purpose: "Decline a drafted confirmation so that the plan's service levels are not confirmed."
     kind: command
     when_to_use: >-
@@ -144,6 +153,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/plan-service-level-confirmation/read-plan-service-level-confirmation"
+    proposed: true
+    proposed_note: "The code pt.not-found.plan-service-level-confirmation-not-found is draft."
     purpose: "Read a plan's service level confirmation and the basis it rests on."
     kind: query
     when_to_use: >-
@@ -178,4 +189,3 @@ events: []
 
 open_questions:
   - "No event is written: the confirmation reaches Pricing & subscriptions on the requires edge inside the Product Team, with no context-map row (FINAL-SET pt-052; open register 2, pt2-032)."
-  - "Mode, provider and roles confirmed by The Board on 9 December 2026 (point 19)."

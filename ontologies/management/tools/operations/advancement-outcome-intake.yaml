@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/advancement-outcome-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/advancement-outcome-intake"
 contract: "mgmt:catalog/contract/advancement-outcome-intake"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/advancement-outcome-intake/record-outcome"
+    proposed: true
+    proposed_note: "The input \"The team the employee has moved to\" is a proposed row and the source of the member's agreement is open."
     purpose: "Record that an agreed move between teams has been received, with the role the employee holds after it."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Every agreed move is received here (steward survey Human Resources 10). Where the member's agreement comes from, and how a skills level maps to a published role, are open (contract Inputs; open question 2). No cross-domain contract or context-map row exists for moves other than the Technical Team's."
 
   - id: "mgmt:operation/advancement-outcome-intake/hand-over-outcome"
+    proposed: true
+    proposed_note: "Whether the outcome also passes to Employment & separation is open."
     purpose: "Pass a received outcome into pay and reward decisions, as it was reported."
     kind: command
     when_to_use: >-
@@ -94,6 +101,8 @@ operations:
     open_note: "Whether the outcome also passes to Employment & separation for the agreement and the record of the change of team is open (contract open question 4)."
 
   - id: "mgmt:operation/advancement-outcome-intake/read-outcome"
+    proposed: true
+    proposed_note: "The output \"The outcome, for placement and workforce planning\" is a proposed row of the contract."
     purpose: "Read an advancement or transfer outcome that has been received."
     kind: query
     when_to_use: >-
@@ -129,6 +138,8 @@ operations:
     open_note: "What placement and workforce planning uses, and whether about one employee or in aggregate, is open (contract open question 5)."
 
   - id: "mgmt:operation/advancement-outcome-intake/withdraw-move"
+    proposed: true
+    proposed_note: "No error code covers a withdrawn move and withdrawals from other teams have no context-map row."
     purpose: "Withdraw a received move that is withdrawn before it takes effect, so that nothing is passed on for it."
     kind: command
     when_to_use: >-
@@ -161,6 +172,8 @@ operations:
 
 events:
   - id: "tech:event/advancement-and-transfer-reporting/advancement-or-transfer-outcome-reported"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row whose \"when it is available\" cell and role-after-the-move part are proposed."
     direction: consumes
     fact: "An advancement or transfer outcome"
     personal_data: true
@@ -172,4 +185,4 @@ open_questions:
   - "The Technical Team's outcome crosses under its cross-domain contract tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes; record-outcome consumes its event under the Technical Team's own id (second open register, Confirmation 23, 10 December 2026). Moves from other teams' Membership & hiring have no row or contract yet."
   - "The hand-over to Pay and reward decisions stays inside Talent retention (one subdomain); no event is needed."
   - "This capability receives every agreed move between teams (steward survey Human Resources 10); record-outcome takes them all, but only the Technical Team's moves have a context-map row."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

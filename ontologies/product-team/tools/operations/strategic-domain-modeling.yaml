@@ -1,4 +1,6 @@
-# Tool design for the capability "Strategic domain modeling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/strategic-domain-modeling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # authorizes a venture.
 
 id: "pt:tools/operations/strategic-domain-modeling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/strategic-domain-modeling"
 contract: "pt:catalog/contract/strategic-domain-modeling"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
+    proposed: true
+    proposed_note: "Two input rows and the destination of the output row \"A draft division for a new product idea\" are proposed in whole or in part (contract open question 4), and pt.undecided.domain-model-content is a draft code."
     purpose: "Puts a drafted model of the domain and its division into subdomains forward, for the team to consider or, for a new product idea, for the outline of the proposed ontology."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Evolution 2): this capability drafts a proposed ontology's outline, kept as a draft in the proposing team's repository (contract guarantee 7). Decided 10 December 2026 (third open register, pt3-043.1): a draft division for a new product idea needs no team consensus while it stays a draft (contract open question 2). Still open (contract open question 4): no context-map row carries the draft to New product & ontology proposals."
 
   - id: "pt:operation/strategic-domain-modeling/record-domain-model-agreed"
+    proposed: true
+    proposed_note: "What a model must contain is not recorded (contract open question 3), the source of the input row \"The team's agreement\" is proposed in part, and pt.undecided.domain-model-content is a draft code."
     purpose: "Records that the team has agreed a division of the domain by consensus, which makes it the agreed model and makes it available to Catalog stewardship & change control."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Contract open questions 3 and 5: what a model must contain and what consensus on it requires are not recorded, and no context-map row carries the team's agreement into Domain modeling & context mapping."
 
   - id: "pt:operation/strategic-domain-modeling/read-domain-model"
+    proposed: true
+    proposed_note: "The destination of the output row \"A draft division for a new product idea\" is proposed in part (contract open question 4), and the contract's error row for pt.not-found.domain-model-not-found is proposed."
     purpose: "Gives the model of a product's or a new product idea's domain, and says whether it is the agreed model or a draft."
     kind: query
     when_to_use: >-
@@ -168,6 +177,8 @@ operations:
 
 events:
   - id: "pt:event/proposed-ontology-drafting/proposed-ontology-approved"
+    proposed: true
+    proposed_note: "The Exposed row \"The proposed ontology\" of the contract between domains is proposed in part: what the proposed ontology contains is open."
     direction: consumes
     fact: "The proposed ontology: the approved outline of the ontology a new product would start from"
     personal_data: false
@@ -184,7 +195,7 @@ events:
 
 open_questions:
   - "Decided 7 December 2026 (Product Evolution 2): stage 3 of pt:journey/new-product-proposal uses this capability; Scope change modeling stays for changes to an existing product."
-  - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
+  - "Decided 10 December 2026 (third open register, pt3-043.1; contract open question 2): a draft division for a new product idea needs no team consensus before it supports the outline; it needs consensus only when it becomes the first model of an authorized product."
   - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
   - "No event is emitted: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side. Two events are consumed (added 10 December 2026 under point 23 of The Board's confirmations): the approved proposed ontology, where what Domain modeling does with it before a venture is authorized stays open (cross-domain contract, question 1); and the Technical Team's domain modeling and context mapping method, an optional input (Product Development 3)."
   - "No operation covers a model whose proposal is declined or withdrawn: nothing is recorded about it (contract open question 7)."

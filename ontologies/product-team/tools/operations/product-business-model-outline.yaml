@@ -1,4 +1,6 @@
-# Tool design for the capability "Product business model outline". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-business-model-outline, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # requests funding, sets a price or sends anything to Capital planning.
 
 id: "pt:tools/operations/product-business-model-outline"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-business-model-outline"
 contract: "pt:catalog/contract/product-business-model-outline"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-business-model-outline/propose-business-model-outline"
+    proposed: true
+    proposed_note: "Open (contract open question 4); precondition 2 and guarantees 3 and 5 are proposed; one draft code."
     purpose: "Draft how the proposed product would earn and what it would need before it pays for itself, from the stated assumptions."
     kind: command
     when_to_use: >-
@@ -89,6 +94,8 @@ operations:
     open_note: "Contract open question 4: the inputs no context-map row carries. Settled: funding of a product not yet profitable (P-01: its own envelope, set by the Management Team at the investment decision); the incubation figures are set per venture at authorization, with a standing default review, and the outline sets none of them (fourth open register P-36, C-08; guarantee 7)."
 
   - id: "pt:operation/product-business-model-outline/approve-business-model-outline"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3 and guarantees 2, 3 and 5 are proposed; two draft codes."
     purpose: "Approve the drafted outline and its assumptions so that it is part of the venture proposal."
     kind: command
     when_to_use: >-
@@ -131,6 +138,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-business-model-outline/read-business-model-outline"
+    proposed: true
+    proposed_note: "Open (contract open question 4); guarantee 3 is proposed; two draft codes."
     purpose: "Read the business model outline for a proposed product and whether it is approved."
     kind: query
     when_to_use: >-
@@ -167,6 +176,8 @@ operations:
 
 events:
   - id: "pt:event/product-business-model-outline/proposed-product-pricing-advice-requested"
+    proposed: true
+    proposed_note: "The Required row The pricing question is Proposed in part (whether the business model outline is what is handed over)."
     direction: emits
     fact: "A request for pricing advice for the proposed product, with the pricing question; sent only when the team chooses to ask"
     personal_data: false
@@ -174,6 +185,8 @@ events:
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/product-business-model-outline/propose-business-model-outline"
   - id: "bss:event/pricing-advice/proposed-product-pricing-options-given"
+    proposed: true
+    proposed_note: "The contract row for the pricing options is proposed in part: that the accountable role has approved the options first (\"when it is available\")."
     direction: consumes
     fact: "Pricing options and the effect of each for the proposed product, as advice; a conditional input, never a precondition"
     personal_data: false

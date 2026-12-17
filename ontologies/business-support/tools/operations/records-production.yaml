@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/records-production, for one journey only:
 # responding to a government inquiry or audit (mgmt:journey/government-inquiry-response, stage 3).
 #
@@ -7,9 +9,10 @@
 # whether Compliance may ask.
 
 id: "bss:tools/operations/records-production"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/records-production"
 contract: "bss:catalog/contract/records-production"
@@ -22,10 +25,12 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/records-production/propose-records-hand-over"
+    proposed: true
+    proposed_note: "Guarantees 1 and 6 and two rows it uses are Proposed, and it cites three draft codes."
     purpose: "Search the retained records and restricted repositories for the records a production request calls for and assemble a proposed hand-over."
     kind: command
     when_to_use: >-
-      Use it when Compliance, leading a government inquiry or audit, has asked for company
+      Use it when the Compliance officer, leading a government inquiry or audit, has asked for company
       records. It puts forward what was found and what was not. Nothing is handed over
       until a person approves the proposal.
     when_not_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Which records come through this capability, and how records held by other holders are collected, are open (contract open questions 2 and 3). What a request contains is open (6)."
 
   - id: "bss:operation/records-production/approve-records-hand-over"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 1 are Proposed, the approval input is a Proposed row and it cites three draft codes."
     purpose: "Approve a proposed hand-over, so that the records are handed to Compliance and the hand-over is recorded."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "No context-map row carries the records to Compliance (contract open question 1). Whether a review for personal data or legal advice must come first is open (4, 5). Whether more than this role's approval is needed is open (8)."
 
   - id: "bss:operation/records-production/read-hand-over-record"
+    proposed: true
+    proposed_note: "The output row is Proposed in part (who may read it) and it cites the draft code bss.not-ready.records-hand-over-not-approved."
     purpose: "Read the record of exactly what was handed over for a production request."
     kind: query
     when_to_use: >-

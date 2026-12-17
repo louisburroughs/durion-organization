@@ -1,4 +1,6 @@
-# Tool design for the capability "Usage analysis". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/usage-analysis, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # team judges them when it uses them for the roadmap.
 
 id: "pt:tools/operations/usage-analysis"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/usage-analysis"
 contract: "pt:catalog/contract/usage-analysis"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/usage-analysis/record-usage-insights"
+    proposed: true
+    proposed_note: "Open: what usage data may be analysed (contract open question 1); two draft undecided codes."
     purpose: "Analyse prepared usage data, record the usage insights and report them for the roadmap."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Settled: method and version recorded (Go-to-Market 8); routine insights reviewed afterwards, insights for a decision approved before use (Go-to-Market 9). Still open: what usage data may be analysed (contract open question 1)."
 
   - id: "pt:operation/usage-analysis/approve-insight-for-decision"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.usage-insights-not-found, on an error row the contract marks Proposed."
     mode: ai-led-human-approved
     purpose: "Record the Business analyst role's approval of a usage insight before it is used to inform a decision (a price or a plan, positioning, an opportunity assessment)."
     kind: command
@@ -101,7 +108,7 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1]
-    guarantees: [3]
+    guarantees: [3, 5]
     errors:
       - "pt.not-found.usage-insights-not-found"
       - "pt.not-ready.analysis-not-approved-for-decision"
@@ -120,6 +127,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/usage-analysis/read-usage-insights"
+    proposed: true
+    proposed_note: "The output row \"Usage insights\" is Proposed in part (SRE, Customer success & accounts and Customer feedback & discovery have no row); draft codes pt.not-found.usage-insights-not-found and pt.undecided.analysis-findings-handover-not-agreed."
     purpose: "Read recorded usage insights."
     kind: query
     when_to_use: >-
@@ -157,8 +166,8 @@ operations:
         - "pt:role/customer-success-partner"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Reading by roles of Product Development and Customer Experience rests on the journeys and the graph alone; no context-map row carries the insights there (contract open question 3)."
+    open: false
+    open_note: ""
 
 events:
   - id: "pt:event/usage-analysis/usage-insights-reported"
@@ -172,4 +181,5 @@ events:
 open_questions:
   - "Settled (Go-to-Market 9): routine insights are reviewed after the effect; insights read for a decision must first be approved. The operation approve-insight-for-decision records that approval (open register pt-070). It is a before-effect approval on an AI-autonomous capability: whether the capability needs the secondary mode ai-led-human-approved for it is for the steward (listed in the notes)."
   - "No operation delivers findings or keeps a shared record of analyses: no capability covers it (journey gap)."
-  - "The personal-data flags assume insights are about usage across customers; not reviewed by Data Management & Security."
+  - "Reading of usage insights by roles of Product Development and Customer Experience rests on the journeys and the graph alone; no context-map row carries the insights there (contract open question 3)."
+  - "The personal-data flags assume insights are about usage across customers. No decision settles this flag; the round 7 review left it a proposal."

@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/contract-template-maintenance.
 
 id: "bss:tools/operations/contract-template-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/contract-template-maintenance"
 contract: "bss:catalog/contract/contract-template-maintenance"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/contract-template-maintenance/read-standard-template"
+    proposed: true
+    proposed_note: "Where templates are published is open (draft code bss.undecided.standard-template-publication)."
     purpose: "Read the current standard template or clause for a kind of contract."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "Which roles of a Product Team may read a template, and whether a team may use one with no contract drafting, are open (contract open questions 2 and 4)."
 
   - id: "bss:operation/contract-template-maintenance/hand-over-template-drafting-instruction"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; contract open question 6."
     purpose: "Instruct the third-party expert service to draft or change a standard template or clause."
     kind: command
     when_to_use: >-
@@ -93,6 +100,8 @@ operations:
     open_note: "Whether the service is the context map's External law firms party, and how this relates to Outside counsel engagement, is open (contract open question 6)."
 
   - id: "bss:operation/contract-template-maintenance/record-service-template-wording"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Record the template or clause wording the third-party expert service drafted for an instruction that was handed over."
     kind: command
     when_to_use: >-
@@ -128,6 +137,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/contract-template-maintenance/propose-template-change"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put a changed template or clause, in Durion's own terms and checked against the regulatory terms, before the Contract counsel."
     kind: command
     when_to_use: >-
@@ -170,6 +181,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/contract-template-maintenance/approve-template-change"
+    proposed: true
+    proposed_note: "What the approval covers and where the template is published are open; two draft codes."
     purpose: "Approve a proposed change so that it becomes the current standard template or clause, and its IP ownership clauses are made known to Intellectual property support."
     kind: command
     when_to_use: >-
@@ -215,7 +228,7 @@ operations:
     open_note: "What the approval covers, and where the approved template is published, are open (contract open questions 4 and 5)."
 
 open_questions:
-  - "Keeping standard templates is part of drafting in Contract support (Legal 4, 7 December 2026); a template carrying regulatory terms is held until the law change behind it is assessed (precondition 5). The error code for that hold is not yet defined (survey knock-on notes, bss-legal)."
+  - "Keeping standard templates is part of drafting in Contract support (Legal 4, 7 December 2026); a template carrying regulatory terms is held until the law change behind it is assessed (precondition 5). The error code for that hold is not yet defined."
   - "No cross-domain contract carries a template to a Product Team, so no event is defined."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "When no template fits, drafting goes ahead without one (Legal 4). What happens when the service cannot deliver or a change is not accepted is open; no decline or withdraw operation is designed."

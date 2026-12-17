@@ -1,4 +1,6 @@
-# Tool design for the capability "Semantic model registration". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/semantic-model-registration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # model, a team's ontology, the data catalog or the recommendation and adoption register.
 
 id: "tech:tools/operations/semantic-model-registration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/semantic-registry-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/semantic-model-registration"
 contract: "tech:catalog/contract/semantic-model-registration"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/semantic-model-registration/record-model-registration"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the version and criteria inputs are proposed, three draft codes are cited, and contract open questions 1, 2 and 4 are open."
     purpose: "Enter an offered model in the shared semantic model registry with the team that built it as its governing team, and its scope of meaning."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "Registration criteria, the versioning convention and what stage 4 registers for an asset with no model offered are open (contract open questions 1, 2 and 4)."
 
   - id: "tech:operation/semantic-model-registration/record-building-team-referral"
+    proposed: true
+    proposed_note: "The draft code tech.undecided.registration-without-a-model-offer is cited and an offer from a team that is not a Product Team is open (contract open question 5)."
     purpose: "Record that a model put forward by a team that did not build it was not registered under that team, and which team to ask."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Offers from teams that are not Product Teams have no context-map row (contract open question 5)."
 
   - id: "tech:operation/semantic-model-registration/request-entry-check"
+    proposed: true
+    proposed_note: "It exists only for the secondary mode, no rule says when a person checks an unclear entry (contract open question 3), and both its codes sit on proposed error rows."
     purpose: "Hand an entry whose description is unclear to the Semantic registry curator for a check (the secondary mode)."
     kind: command
     when_to_use: >-
@@ -178,6 +187,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/semantic-model-registration/read-registry-entry"
+    proposed: true
+    proposed_note: "Both its codes sit on proposed error rows of the contract, and entry statuses are not defined (contract open question 4)."
     purpose: "Read a registry entry: the model, its governing team and its scope of meaning."
     kind: query
     when_to_use: >-
@@ -216,6 +227,8 @@ operations:
 
 events:
   - id: "tech:event/semantic-model-registration/model-registered"
+    proposed: true
+    proposed_note: "In the contract between domains the row \"The registry entries\" is proposed in part (the entry's version)."
     direction: emits
     fact: "That a model is in the registry with its governing team and scope of meaning"
     personal_data: false
@@ -226,5 +239,5 @@ events:
 open_questions:
   - "What stage 4 registers for a business data asset declared with no model offered (contract open question 1)."
   - "Registration criteria, the versioning convention and entry statuses are not defined (contract open questions 2 and 4)."
-  - "The Data steward's read of registry entries has a context-map row (data catalog, stewardship) but no cross-domain contract."
+  - "The Data steward's read of registry entries is carried by the contract between the two domains for the row data catalog, stewardship (tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship)."
   - "Other journeys use this capability (status updates, new versions, re-homing); those uses are outside this design."

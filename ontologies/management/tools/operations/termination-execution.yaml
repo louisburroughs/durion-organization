@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/termination-execution"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/termination-execution"
 contract: "mgmt:catalog/contract/termination-execution"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/termination-execution/propose-termination-documents"
+    proposed: true
+    proposed_note: "Two Inputs rows and the Outputs row on the documents are proposed; two draft undecided codes."
     purpose: "Prepare the documents and the checklist for carrying out a decided termination."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "The content of the documents, and what is owed at the end of employment, are open (contract open question 1)."
 
   - id: "mgmt:operation/termination-execution/record-employee-told"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part; draft code mgmt.undecided.access-revocation-before-telling."
     purpose: "Record that a person has told the employee that the employment is ended."
     kind: command
     when_to_use: >-
@@ -89,6 +96,8 @@ operations:
     open_note: "Whether access is revoked before the person is told is open (entry, open question 4), as is what happens when the person cannot be reached."
 
   - id: "mgmt:operation/termination-execution/hand-over-to-offboarding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part: the order rests on candidate journeys (contract open question 2)."
     purpose: "Record that the termination has been carried out and pass the person on to offboarding."
     kind: command
     when_to_use: >-

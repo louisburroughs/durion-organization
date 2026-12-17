@@ -1,4 +1,6 @@
-# Tool design for the capability "Conflict of interest handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/conflict-of-interest-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # unattended.
 
 id: "pt:tools/operations/conflict-of-interest-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/conflict-of-interest-handling"
 contract: "pt:catalog/contract/conflict-of-interest-handling"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/conflict-of-interest-handling/check-known-stakes"
+    proposed: true
+    proposed_note: "Open (contract open question 4); guarantee 3 and the known-stakes input row are proposed and pt.undecided.known-stakes-not-defined is draft."
     purpose: "Check a matter before the team against known stakes and show which members may have a stake in it."
     kind: query
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open question 4: what known stakes are; until then every call stops on pt.undecided.known-stakes-not-defined."
 
   - id: "pt:operation/conflict-of-interest-handling/record-declared-interest"
+    proposed: true
+    proposed_note: "Open (contract open question 6); guarantee 3 is proposed and pt.undecided.undeclared-or-late-stake is draft."
     purpose: "Record that a member has declared a personal stake in a matter before the team, so the team knows of it before deciding."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Contract open question 6: a stake declared late or not at all. A stake every decider shares was settled by the steward survey, Management other 18 (7 December 2026)."
 
   - id: "pt:operation/conflict-of-interest-handling/record-rule-applied"
+    proposed: true
+    proposed_note: "The error rows for pt.not-found.declared-interest-not-found and pt.not-ready.interest-not-declared-by-member are proposed."
     purpose: "Record how the conflict-of-interest rule was applied to the declared interests in a matter."
     kind: command
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/conflict-of-interest-handling/read-declared-interests"
+    proposed: true
+    proposed_note: "pt.not-found.declared-interest-not-found is draft and its error row is proposed."
     purpose: "Read the interests members have declared in a matter before the team."
     kind: query
     when_to_use: >-
@@ -199,6 +210,6 @@ events:
 open_questions:
   - "Settled (Q-052, 10 December 2026): the rule in force arrives as mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-product-teams on Governance's cross-domain contract for the row 'Code of conduct and conflict-of-interest rule', consumed by record-rule-applied (its input 'The conflict-of-interest rule the team applies'). The code of conduct is consumed by Consensus decision-making's request-team-decision."
   - "The graph has no role id for a team member as such, so a member's own declaration cannot be expressed in callers.roles; the Consensus facilitator records it. Settled (R-34, The Board's choice, third open register): no such role is added; 'any member' is written in the notes and the callers stay the existing roles."
-  - "P-27 (third open register, Governance's conflict-of-interest rule, draft): a member's own TMLU is a stake; the member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party (contract guarantee 8)."
+  - "P-27 (third open register; mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance, accepted): a member's own TMLU is a stake; the member declares it, may give facts and views, does not count when the team consents on its side, but still agrees or declines as a party (contract guarantee 8)."
   - "Where declared interests are kept and for how long is not recorded (contract open question 4); no dispose operation is designed."
-  - "The facts here are personal data about members; no review of the personal-data and AI-agent flags by Data Management & Security has been done."
+  - "The facts here are personal data about members. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

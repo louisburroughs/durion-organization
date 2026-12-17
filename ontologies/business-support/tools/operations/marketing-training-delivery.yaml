@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/marketing-training-delivery.
 
 id: "bss:tools/operations/marketing-training-delivery"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/marketing-analytics-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/marketing-training-delivery"
 contract: "bss:catalog/contract/marketing-training-delivery"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/marketing-training-delivery/propose-training-release"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2, 3 and 7 are *Proposed*, an input row is *Proposed*, and five codes are draft (contract open questions 1 to 4)."
     purpose: "Prepare new, revised or adapted marketing training for approval."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "The shared training approach (contract open question 2), accessibility (open question 3) and outside programmes (open question 4) are open. Who approves the method content is decided (Marketing & Analytics Enablement 7)."
 
   - id: "bss:operation/marketing-training-delivery/approve-training-release"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3 and guarantees 2, 3 and 7 are *Proposed*, and two codes are draft."
     purpose: "Approve a proposed marketing training release so that teams can take it."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/marketing-training-delivery/read-approved-training"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are *Proposed*, and the not-approved code is draft."
     purpose: "Take approved self-paced marketing training, or look up which approved training exists."
     kind: query
     when_to_use: >-
@@ -168,6 +177,8 @@ operations:
     open_note: "No context-map row carries marketing training to the Technical Team, so none of its roles is a caller."
 
   - id: "bss:operation/marketing-training-delivery/record-training-delivered"
+    proposed: true
+    proposed_note: "Precondition 2 is *Proposed*, and two codes are draft (an outside programme that is not delivered, contract open question 4)."
     purpose: "Record that approved marketing training was delivered to the requesting team, live or self-paced."
     kind: command
     when_to_use: >-
@@ -217,6 +228,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/marketing-training-delivery/propose-review-outcome"
+    proposed: true
+    proposed_note: "An input and the output are not rows of the contract's tables."
     purpose: "At the library's scheduled review, mark the marketing training offer to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
@@ -234,7 +247,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Counts and summaries only; nothing about an individual. No context-map row carries it to this subdomain."
+        note: "Counts and summaries only; nothing about an individual. It crosses on the row 'Service usage & demand reporting to Marketing methods & training, usage evidence for the review' (Business Support context map, section 1)."
       - fact: "Delivery evidence for the training offer"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -259,10 +272,12 @@ operations:
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for the marketing training offer at the scheduled review."
-    open: true
+    open: false
     open_note: "Settled in the third open register: the notice period is 90 days, then the archive (P-02); the review point is yearly, early if unused for six months (P-03); the Marketing methods steward proposes and approves the marks for the marketing training offer, and the trainer supplies the delivery evidence (R-04; the trainer is no longer a caller). Settled in the fourth open register: the Marketing methods steward records the offer's review date at publication and brings it forward on six months without use; the trainer contributes the delivery evidence (R-04, bss4-077). Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
 
   - id: "bss:operation/marketing-training-delivery/approve-review-outcome"
+    proposed: true
+    proposed_note: "The decline code is draft, and its input is not a row of the contract."
     purpose: "Approve the proposed marks for the marketing training offer at the scheduled review."
     kind: command
     when_to_use: >-
@@ -280,10 +295,10 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/marketing-methods-training"
         personal_data: false
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [4]
@@ -302,9 +317,11 @@ operations:
       moment: before_effect
       what_is_approved: "The marks to keep, to revise or to retire for the marketing training offer at the scheduled review."
     open: true
-    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet, so no event is written."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), on the row 'Marketing methods & training to Service catalog & service levels, review marks (keep, revise, retire)' (contract open question 6, closed). No event is written for it."
 
   - id: "bss:operation/marketing-training-delivery/withdraw-retired-training-offer"
+    proposed: true
+    proposed_note: "The archive's retention figure is not yet set (contract open question 7)."
     purpose: "Move a retired marketing training offer from the approved training to the archive when its 90-day notice period ends."
     kind: command
     when_to_use: >-
@@ -316,7 +333,7 @@ operations:
       (approve-review-outcome). It never moves an offer before its notice period has ended,
       and it deletes nothing; how long the archive keeps an offer is set by the retention schedule.
     inputs:
-      - fact: "Approved review outcome"
+      - fact: "Review marks"
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
         required: always
@@ -344,6 +361,8 @@ operations:
     open_note: "Added in the fourth open register (bss4-035; P-02 sets the 90 days and the archive). The capability's mode asks for approval before effect, so the steward confirms the move; the retirement itself was approved at the review. Retention (fifth open register, bss5-036 A and P-15 A): Records management & retention's retention schedule covers the archive, and this subdomain keeps it; the archive keeps an offer for one retention period for retired reference material, counted from the date it is withdrawn. The figure is not yet set. The steward's confirmation before effect stays (bss5-038). A move asked for before the notice period ends is refused with bss.not-ready.notice-period-not-ended (bss5-039)."
 
   - id: "bss:operation/marketing-training-delivery/read-archived-training-offer"
+    proposed: true
+    proposed_note: "The archive's retention figure is not yet set (contract open question 7)."
     purpose: "Read a retired marketing training offer from the archive, for reference only."
     kind: query
     when_to_use: >-

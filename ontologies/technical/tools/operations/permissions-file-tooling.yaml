@@ -1,4 +1,6 @@
-# Tool design for the capability "Permissions file tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/permissions-file-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # checks' (CI/CD practices & pipeline tooling), and is not decided.
 
 id: "tech:tools/operations/permissions-file-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/api-contract-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/permissions-file-tooling"
 contract: "tech:catalog/contract/permissions-file-tooling"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/permissions-file-tooling/publish-permissions-file-tooling"
+    proposed: true
+    proposed_note: "The input row \"The MCP generators' expected format of the permissions file\" is proposed in the contract and tech.undecided.permissions-file-format-not-agreed is draft."
     purpose: "Make a release of the permissions file tooling available, saying what it checks and the file format it expects."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open question 2: the file format the MCP generators expect. The route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, Q-126, extending tech2-032)."
 
   - id: "tech:operation/permissions-file-tooling/check-permissions-file"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract and tech.undecided.out-of-step-permissions-file-rejection is draft (contract open question 4)."
     purpose: "Find where a product's permissions file and its OpenAPI document are out of step, in the team's own pipeline."
     kind: query
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open question 4: whether an out-of-step file is rejected in the team's pipeline."
 
   - id: "tech:operation/permissions-file-tooling/propose-permissions-file-entries"
+    proposed: true
+    proposed_note: "The output row \"Proposed entries\" is proposed in part and tech.undecided.proposed-permission-entry-content is draft: what an entry holds is open (contract open question 3)."
     purpose: "Propose an entry in the permissions file for each operation of the OpenAPI document that has none, for the team to complete and approve."
     kind: command
     when_to_use: >-
@@ -190,6 +199,8 @@ operations:
 
 events:
   - id: "tech:event/permissions-file-tooling/permissions-file-tooling-released"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: the file format is open."
     direction: emits
     fact: "That a release of the permissions file tooling is available, with what it checks and the file format it expects"
     personal_data: false
@@ -198,7 +209,7 @@ events:
     operation: "tech:operation/permissions-file-tooling/publish-permissions-file-tooling"
 
 open_questions:
-  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
+  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract lists this tooling in its Exposed table (third open register, tech3-011) and names no event for it. No event goes to Business Support: no context-map row carries API documentation & contract tooling there (contract open question 1)."
   - "No operation checks the permission mapping against Business Support's security policy; no capability does (contract open question 5)."
   - "Access capabilities and a generated lexicon (guide 8, Proposed) are not designed here; no capability covers them (contract open question 5)."
   - "Other journeys use this capability (agent tool exposure, agent and service identity, generator release, catalog refresh set-up); only their shared needs are designed here."

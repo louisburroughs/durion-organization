@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-technology-planning.
 # Scope: stating the requirements for a new or replacement internal system the workplace
 # technology plan calls for (journey mgmt:journey/internal-system-lifecycle, stage 1).
 id: "mgmt:tools/operations/workplace-technology-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-planner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-040, mgmt5-080).
 
 capability: "mgmt:capability/workplace-technology-planning"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workplace-technology-planning/propose-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The drafted system requirements\" are Proposed and six codes are draft; guarantees 4 and 5 are decided."
     purpose: "Draft the requirements for an internal system the plan calls for, from the owning function's needs, for the Workplace technology planner to approve."
     kind: command
     when_to_use: >-
@@ -36,7 +41,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries the needs to Workplace technology & support; the owner of a system other than HR/payroll, finance and billing is not decided."
+        note: "From Payroll & benefits and Accounting & financial reporting on their two-way rows with Workplace technology & support. Open: no row for any other owning function, whose owner is not decided."
       - fact: "The state of the current systems"
         from: "mgmt:role/workplace-technology-administrator"
         personal_data: false
@@ -87,9 +92,11 @@ operations:
       moment: before_effect
       what_is_approved: "The system requirements: what is needed from the internal system."
     open: true
-    open_note: "How the owning function's needs cross, which function owns any other system, and what follows when needs conflict or do not fit the funding are open (contract open questions 2, 3 and 5)."
+    open_note: "How the needs of any other owning function cross, which function owns any other system, and what follows when needs conflict or do not fit the funding are open (contract open questions 2, 3 and 5)."
 
   - id: "mgmt:operation/workplace-technology-planning/approve-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (whether the planner's approval stays beside the owning function's acceptance, contract open question 1); precondition 5 and guarantees 6 to 8 are decided (Shared Operations 12)."
     purpose: "Approve drafted system requirements, so that they stand for sourcing to work from."
     kind: command
     when_to_use: >-
@@ -106,7 +113,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "The owning function accepts the requirements before sourcing (Shared Operations 12); no context-map row carries it."
+        note: "The owning function accepts the requirements before sourcing (Shared Operations 12); on the same two-way rows for Payroll & benefits and Accounting & financial reporting; no row for any other owning function."
       - fact: "The security and data check"
         from: "open"
         personal_data: false
@@ -124,6 +131,9 @@ operations:
     guarantees: [1, 2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-found.system-requirements-not-stated"
+      - "mgmt.not-ready.owning-function-acceptance-not-given"
+      - "mgmt.not-ready.security-and-data-check-not-made"
+      - "mgmt.withdrawn.plan-changed-sourcing-stopped"
     permission: "mgmt:permission/workplace-technology-planning/approve-system-requirements"
     callers:
       roles:
@@ -136,9 +146,11 @@ operations:
       moment: before_effect
       what_is_approved: "That these system requirements stand for the internal system."
     open: true
-    open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1). The new codes `mgmt.not-ready.owning-function-acceptance-not-given`, `mgmt.not-ready.security-and-data-check-not-made` and `mgmt.withdrawn.plan-changed-sourcing-stopped` are to be defined in errors.md before they are listed here."
+    open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1)."
 
   - id: "mgmt:operation/workplace-technology-planning/decline-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.declined.system-requirements-not-accepted is draft."
     purpose: "Decline drafted system requirements, so that they do not stand."
     kind: command
     when_to_use: >-
@@ -174,6 +186,8 @@ operations:
     open_note: "On what grounds requirements are declined is not recorded (contract, error behaviour)."
 
   - id: "mgmt:operation/workplace-technology-planning/read-system-requirements"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.not-ready.system-requirements-not-approved is draft."
     purpose: "Give the approved requirements for an internal system, or tell that none stands yet."
     kind: query
     when_to_use: >-
@@ -213,6 +227,6 @@ events: []
 
 open_questions:
   - "Only the requirements for one internal system are designed. Making and agreeing the plan, the review of current systems, the refresh decision for a device and capital spending planning have no contract yet."
-  - "The owning functions' roles are callers of the read only. Their needs are an input fact; no context-map row carries them, so no event is defined."
+  - "The owning functions' roles are callers of the read only. Their needs are an input fact, on the two-way rows with Payroll & benefits and Accounting & financial reporting; no contract between domains is written for them, so no event is defined."
   - "No event is defined for the security policies either: they are to cross from Business Support by their own context-map row (Shared Operations 12), not yet in the maps."
-  - "Accepted system requirements are a condition of sourcing (Shared Operations 12; contract open question 6). No operation stops sourcing on a plan change: the stop is in Procurement once the new code exists."
+  - "Accepted system requirements are a condition of sourcing (Shared Operations 12; contract open question 6). No operation stops sourcing on a plan change: the stop is in Procurement (`mgmt.withdrawn.plan-changed-sourcing-stopped`)."

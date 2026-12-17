@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility allocation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/responsibility-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # operation is used, nothing is allocated and nothing is handed over.
 
 id: "mgmt:tools/operations/responsibility-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/responsibility-allocation"
 contract: "mgmt:catalog/contract/responsibility-allocation"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/responsibility-allocation/propose-allocation"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 5); guarantee 2 is proposed and two undecided codes are draft."
     purpose: "Propose a balanced allocation of the responsibilities set out for allocation among the Management Team's members."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Contract open questions 3 and 5: named authority and the return from a long absence. During an open complaint the input is only that the member's responsibilities need cover for a time (steward survey decision, Team Management 11); no context-map row carries it yet."
 
   - id: "mgmt:operation/responsibility-allocation/record-allocation"
+    proposed: true
+    proposed_note: "Open (contract open question 3); guarantee 2 is proposed and mgmt.undecided.allocation-touching-named-authority is draft."
     purpose: "Record that a member holds a responsibility, once the member has accepted it and the team has reached consensus."
     kind: command
     when_to_use: >-
@@ -127,6 +134,8 @@ operations:
     open_note: "Contract open question 3: an allocation touching the CEO's or the CTO's named authority. Who decides in a departure and where an unclosed gap goes are settled (steward survey decisions, Team Management 5 and 6)."
 
   - id: "mgmt:operation/responsibility-allocation/read-allocation"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed."
     purpose: "Read the Management Team's current allocation of responsibilities."
     kind: query
     when_to_use: >-
@@ -167,4 +176,4 @@ open_questions:
   - "The member's acceptance has no caller role: the graph has no role for a member as such."
   - "The team's consensus on an allocation is its decision record; there is no second record in Team decision recording (steward survey decision, Team Management 1)."
   - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026)."
-  - "The allocation is personal data about members; no review of the personal-data flags by Data Management & Security has been done."
+  - "The allocation is personal data about members. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Member resignation intake" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/member-resignation-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # declines a resignation, or reallocates a responsibility.
 
 id: "mgmt:tools/operations/member-resignation-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-membership-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/member-resignation-intake"
 contract: "mgmt:catalog/contract/member-resignation-intake"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/member-resignation-intake/record-resignation"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 4); guarantee 6 is proposed, guarantee 8 is proposed in part and two undecided codes are draft."
     purpose: "Record that a Management Team member's resignation has been received in the team."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Contract open questions 1 and 4: what a resignation holds, and who receives it when the role holder resigns. A retirement and a C-suite resignation are settled (steward survey decision, Human Resources 2)."
 
   - id: "mgmt:operation/member-resignation-intake/hand-over-resignation"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 3 and 5); guarantee 6 is proposed, guarantees 1 and 8 are proposed in part and two codes are draft."
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the responsibilities steward that the member's responsibilities need reallocating."
     kind: command
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: "Contract open questions 1, 3 and 5: what is passed on and when, a withdrawn resignation, and what the rest of the team is told."
 
   - id: "mgmt:operation/member-resignation-intake/read-resignation"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and mgmt.not-found.resignation-not-recorded is draft."
     purpose: "Read where a member's resignation stands in the team: received, passed on."
     kind: query
     when_to_use: >-
@@ -150,4 +159,4 @@ open_questions:
   - "The graph's secondary mode is deterministic ('only the hand-off to Employment & separation is routine'); no rule for an automatic hand-off is recorded, so the hand-over is designed as a person's act."
   - "No operation tells the rest of the team: when and by whom is open (contract open question 5)."
   - "What goes to Responsibilities & TMLUs is named as a fact only: it stays inside the Team Management domain and needs no cross-domain contract."
-  - "A resignation is personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "A resignation is personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

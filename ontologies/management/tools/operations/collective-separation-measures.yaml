@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/collective-separation-measures"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/collective-separation-measures"
 contract: "mgmt:catalog/contract/collective-separation-measures"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/collective-separation-measures/record-measure-plan"
+    proposed: true
+    proposed_note: "The plan output is a proposed row and two cited codes are draft."
     purpose: "Record the plan of a collective separation measure, with the cause it rests on."
     kind: command
     when_to_use: >-
@@ -51,6 +56,8 @@ operations:
     open_note: "Who must agree the plan is open (contract open question 5), as is what counts as many people at once."
 
   - id: "mgmt:operation/collective-separation-measures/record-people-affected"
+    proposed: true
+    proposed_note: "Two cited codes are draft and the criteria for who is affected are open."
     purpose: "Record who is affected by the measure, inside Employment & separation."
     kind: command
     when_to_use: >-
@@ -96,6 +103,8 @@ operations:
     open_note: "Who names the people and when is settled (steward survey Human Resources 3); the criteria, and how long teams have to offer places, are open (contract open question 4)."
 
   - id: "mgmt:operation/collective-separation-measures/check-notice-and-consultation-obligations"
+    proposed: true
+    proposed_note: "Two cited codes are draft and no context-map row carries the obligations from Compliance."
     purpose: "Check which notice and consultation obligations Compliance has published for each place an affected person works."
     kind: query
     when_to_use: >-
@@ -135,6 +144,8 @@ operations:
     open_note: "The law itself has no source in the RAG (contract open question 1); the check returns what Compliance has published and nothing else."
 
   - id: "mgmt:operation/collective-separation-measures/record-notices-and-consultation-done"
+    proposed: true
+    proposed_note: "Two cited codes are draft and the parties to consultation and the report back to Compliance are open."
     purpose: "Record that the notices and consultation that apply have been done, for each place an affected person works."
     kind: command
     when_to_use: >-
@@ -170,6 +181,8 @@ operations:
     open_note: "With whom consultation is held and who gives a notice outside the company are open; the reporting back to Compliance has no context-map row (contract open question 2)."
 
   - id: "mgmt:operation/collective-separation-measures/hand-over-people-affected"
+    proposed: true
+    proposed_note: "Whether the measure covers people who leave by agreement or by transfer to a buyer is open."
     purpose: "Pass the people affected on for the termination decision."
     kind: command
     when_to_use: >-

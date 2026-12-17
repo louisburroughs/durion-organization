@@ -1,4 +1,6 @@
-# Tool design for the capability "Scope change modeling" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/scope-change-modeling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # in the catalog.
 
 id: "pt:tools/operations/scope-change-modeling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/scope-change-modeling"
 contract: "pt:catalog/contract/scope-change-modeling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/scope-change-modeling/propose-reworked-model"
+    proposed: true
+    proposed_note: "The mandate boundary and what a confirmed scope change holds are open (contract open questions 1 and 6), and pt.undecided.new-product-scope-boundary is a draft code."
     purpose: "Puts forward a drafted reworked model: the product's domain model and its division into subdomains, revised for one confirmed scope change of an existing product."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Contract open questions 1 and 6: the mandate boundary, and what a confirmed scope change holds. The proposed-ontology input was removed (open register pt-078)."
 
   - id: "pt:operation/scope-change-modeling/record-reworked-model-agreed"
+    proposed: true
+    proposed_note: "The source of the input row \"The team's agreement\" is proposed in part (contract open question 5), and two draft codes are cited (contract open questions 3 and 4)."
     purpose: "Records that the team has agreed the reworked model, which makes it the product's agreed model for Catalog stewardship & change control."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Contract open questions 3 to 5: what agreement is needed, a declined reserved change, and no row carries the team's agreement in."
 
   - id: "pt:operation/scope-change-modeling/read-reworked-model"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.reworked-model-not-found, whose error row is proposed."
     purpose: "Gives the reworked model for a scope change and says whether it is agreed or a draft."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Channel performance analysis". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/channel-performance-analysis, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and choose no channel. Sales-partner channels are out of scope for now.
 
 id: "pt:tools/operations/channel-performance-analysis"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/channel-performance-analysis"
 contract: "pt:catalog/contract/channel-performance-analysis"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/channel-performance-analysis/record-channel-findings"
+    proposed: true
+    proposed_note: "Open: whether channel data about a person may be used (contract open questions 3 and 5); two draft undecided codes."
     purpose: "Measure how each sales and marketing channel performs against the agreed measures, or record baselines as starting values, and record the findings with the method and version used."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "Settled: baselines are starting values; every finding records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: whether channel data about a person may be used (contract open question 3)."
 
   - id: "pt:operation/channel-performance-analysis/read-channel-findings"
+    proposed: true
+    proposed_note: "Cites the draft codes pt.not-found.channel-findings-not-found and pt.undecided.analysis-findings-handover-not-agreed."
     purpose: "Read recorded findings on how each sales and marketing channel performs."
     kind: query
     when_to_use: >-
@@ -125,4 +132,4 @@ operations:
 
 open_questions:
   - "No event is defined: the findings stay inside Go-to-Market, which shares one model."
-  - "The personal-data flags assume findings are about channels, not a named person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume findings are about channels, not a named person. No decision settles this flag; the round 7 review left it a proposal."

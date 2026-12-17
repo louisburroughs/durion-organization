@@ -1,4 +1,6 @@
-# Tool design for the capability "Component maintenance and release". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/component-maintenance-and-release, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # operation requires a team to take a release. No vendor or product is named in this file.
 
 id: "tech:tools/operations/component-maintenance-and-release"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/component-maintenance-and-release"
 contract: "tech:catalog/contract/component-maintenance-and-release"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/component-maintenance-and-release/propose-component-release"
+    proposed: true
+    proposed_note: "The input \"A drafted release\" is Proposed in part, tech.undecided.component-versioning-scheme is draft, and contract open question 3 is open."
     purpose: "Draft a release of a shared component, with the version it is to carry, for the Component maintainer to approve."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). The one billing approval is the release approval given at approve-component-release (tech-048, 9 December 2026), and the design system is released here too. What is released here is what is in the maintained reusable set; an item not in it is refused with tech.not-found.component-not-in-reusable-set (tech.undecided.component-release-scope retired, open register 2 confirmations point 16). What a version means is open (contract open question 3)."
 
   - id: "tech:operation/component-maintenance-and-release/approve-component-release"
+    proposed: true
+    proposed_note: "Two codes are draft, and what must be checked before a release is approved is open (contract open question 2)."
     purpose: "Approve a drafted release, so that it may be made available to Product Teams."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "What must be checked before a release is approved is open (contract open question 2)."
 
   - id: "tech:operation/component-maintenance-and-release/decline-component-release"
+    proposed: true
+    proposed_note: "The output's recipient is Proposed and tech.not-found.component-release-draft-not-found is draft."
     purpose: "Decline a drafted release, so that it is available to no team."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/component-maintenance-and-release/publish-component-release"
+    proposed: true
+    proposed_note: "Three undecided codes are draft, and how teams are told of a release and whether they must take it are open (contract open question 4)."
     purpose: "Make an approved release of a shared component available, under its version, to every Product Team for embedding."
     kind: command
     when_to_use: >-
@@ -225,6 +236,8 @@ operations:
     open_note: "How adopting teams are told of a release, and whether a team must ever take one, are open (contract open question 4). For the standard billing integration: what is checked before release and its uptake are open (standard-billing-integration contract open questions 1 and 2), and tech.not-found.no-shared-vendor-selected applies when no billing provider has been selected."
 
   - id: "tech:operation/component-maintenance-and-release/read-component-release"
+    proposed: true
+    proposed_note: "The contract marks the error row for tech.not-found.no-component-release-published Proposed, though the code is accepted (reading A2)."
     purpose: "Read which releases of a shared component are available, with their versions, and which is the latest."
     kind: query
     when_to_use: >-
@@ -284,8 +297,7 @@ events:
     operation: "tech:operation/component-maintenance-and-release/publish-component-release"
 
 open_questions:
-  - "The cross-domain contract the event refers to still marks its 'Frameworks' row open; the event rests on the context-map row 'frameworks, standard billing integration' it realizes (contract open question 7)."
-  - "Standard billing integration keeps its propose, decline and read operations; its approve operation is removed (tech-048, 9 December 2026) and its publish operation and event billing-integration-released are folded in here (Q-122, confirmed 10 December 2026): a release of the integration emits billing-integration-released instead of component-release-published (guarantee 14). Removing the permissions needs permissions.yaml regenerated (generate_tools.py)."
-  - "No operation withdraws a release or warns adopters: that sits in Component advisory and withdrawal, which has no entry yet. No operation retires a healthy component (contract open question 6)."
+  - "Standard billing integration keeps its propose, decline and read operations; its approve operation is removed (tech-048, 9 December 2026) and its publish operation and event billing-integration-released are folded in here (Q-122, confirmed 10 December 2026): a release of the integration emits billing-integration-released instead of component-release-published (guarantee 14)."
+  - "No operation withdraws a release or warns adopters: that sits in Component advisory and withdrawal. No operation retires a healthy component (contract open question 6)."
   - "Every released version is entered in the register (Architecture & Standards 10): publish-component-release hands the version to record-recommendation in the register's tool design; no event is written because both sides are in the same subdomain."
   - "The secondary mode is deterministic (pipelines version and build); which steps run by rule alone is not recorded."

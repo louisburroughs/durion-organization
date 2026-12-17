@@ -1,4 +1,6 @@
-# Tool design for the capability "Campaign management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/campaign-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # outside services.
 
 id: "pt:tools/operations/campaign-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/campaign-management"
 contract: "pt:catalog/contract/campaign-management"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/campaign-management/propose-campaign-plan"
+    proposed: true
+    proposed_note: "Open: which advertising and marketing-consent rules apply (contract open question 3); draft code pt.undecided.marketing-compliance-check-before-release; the source of the input \"The agreed operating budget\" is Proposed."
     purpose: "Prepare a campaign plan: its goals, channels, materials and spend."
     kind: command
     when_to_use: >-
@@ -86,7 +91,6 @@ operations:
       - "pt.not-ready.campaign-funding-not-available"
       - "pt.declined.campaign-spend-beyond-marketing-fund"
       - "pt.undecided.marketing-compliance-check-before-release"
-      - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/campaign-management/propose-campaign-plan"
     callers:
       roles:
@@ -100,9 +104,11 @@ operations:
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
     open: true
-    open_note: "Settled: funding (Go-to-Market 13); published prices and channels as inputs (Go-to-Market 14); the Product marketer approves within the team's agreed approach and material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8). Still open, contract open questions 3 and 6: which advertising and consent rules apply, and the disclosure gate. Corporate brand rules are settled (pt-110)."
+    open_note: "Settled: funding (Go-to-Market 13); published prices and channels as inputs (Go-to-Market 14); the Product marketer approves within the team's agreed approach and material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8). Still open, contract open question 3: which advertising and marketing-consent rules apply for each channel. Settled (Marketing & Analytics Enablement 9; contract open question 6): a campaign passes no disclosure gate. Corporate brand rules are settled (pt-110)."
 
   - id: "pt:operation/campaign-management/approve-campaign-plan"
+    proposed: true
+    proposed_note: "The source of the input \"The team's agreed marketing approach\" is Proposed in the contract (no context-map row carries it to Marketing)."
     purpose: "Approve a proposed campaign plan and its spend after checking it; or decline it."
     kind: command
     when_to_use: >-
@@ -154,6 +160,8 @@ operations:
     open_note: "Settled (Marketing & Analytics Enablement 8): the Product marketer approves within the approach the team agreed by consensus; the plan needs no consensus of its own. The code for a plan outside the agreed approach, `pt.not-ready.marketing-approach-not-agreed`, is defined in errors.md."
 
   - id: "pt:operation/campaign-management/hand-over-campaign"
+    proposed: true
+    proposed_note: "Open: advertising and consent rules per channel and prospect data (contract open questions 3 and 7); Proposed input and output rows; draft code pt.provider-unavailable.marketing-channel-unavailable."
     purpose: "Run the approved campaign through the channels and agencies in the plan, within the approved spend."
     kind: command
     when_to_use: >-
@@ -202,6 +210,8 @@ operations:
     open_note: "Contract open questions 3 and 7: advertising and marketing-consent rules per channel, and prospect data."
 
   - id: "pt:operation/campaign-management/propose-campaign-review"
+    proposed: true
+    proposed_note: "Cites guarantee 6 (Proposed); open: contract open question 5."
     purpose: "Prepare the review of a campaign: what it did against its plan and spend."
     kind: command
     when_to_use: >-
@@ -249,6 +259,8 @@ operations:
     open_note: "Contract guarantee 6 rests on a Proposed shape with no scenario; contract open question 5 (results and spend to Team budget & P&L)."
 
   - id: "pt:operation/campaign-management/approve-campaign-review"
+    proposed: true
+    proposed_note: "Cites guarantee 6 (Proposed) and the draft code pt.not-ready.campaign-review-not-approved."
     purpose: "Approve a proposed campaign review after checking it; or decline it."
     kind: command
     when_to_use: >-
@@ -288,6 +300,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/campaign-management/read-campaign"
+    proposed: true
+    proposed_note: "Cites guarantee 6 (Proposed) and the draft code pt.not-found.campaign-not-found."
     purpose: "Read a campaign: its plan, whether the plan is approved, its spend so far and its review."
     kind: query
     when_to_use: >-
@@ -331,5 +345,5 @@ events:
 
 open_questions:
   - "No event is written for a campaign going out: no cross-domain contract carries a campaign to Finance or Purchasing & outside services, and no context-map row runs from Marketing to either (contract open questions 4 and 5). The committed marketing fund is consumed (open register 2, confirmation 23)."
-  - "The personal-data flags assume campaigns hold no prospect data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 7)."
+  - "The personal-data flags assume campaigns hold no prospect data; this is a proposal (contract open question 7). No decision settles this flag; the round 7 review left it a proposal."
   - "hand-over-campaign carries the plan's approval; the secondary AI-autonomous mode is honoured only within the approved spend."

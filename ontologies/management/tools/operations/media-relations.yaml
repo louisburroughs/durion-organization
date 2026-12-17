@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/media-relations"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/media-relations"
 contract: "mgmt:catalog/contract/media-relations"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/media-relations/record-enquiry"
+    proposed: true
+    proposed_note: "The codes media-enquiry-routing-from-member and media-enquiry-referral-link-not-agreed are Proposed; no row carries the referral."
     purpose: "Record a journalist's enquiry, and whether it is about the corporation or a product brand."
     kind: command
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "No row carries the referral to a Product Team or names the press; the route from a member approached directly is a journey gap (entry open questions 3 to 5)."
 
   - id: "mgmt:operation/media-relations/propose-answer"
+    proposed: true
+    proposed_note: "Guarantee 5, the rows for the spokesperson and the drafted answer, and the code spokesperson-assignment are Proposed."
     purpose: "Draft an answer to an enquiry and brief the spokesperson who will give it."
     kind: command
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Who is the spokesperson for which enquiry is not decided (entry open question 2)."
 
   - id: "mgmt:operation/media-relations/publish-answer"
+    proposed: true
+    proposed_note: "Guarantee 5, the drafted-answer row and the code communication-correction-or-withdrawal are Proposed."
     purpose: "Give a journalist the answer that has passed the disclosure gate, through the spokesperson, and record it."
     kind: command
     when_to_use: >-
@@ -175,6 +184,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/media-relations/list-enquiries"
+    proposed: true
+    proposed_note: "Its only code, media-enquiry-not-found, is Proposed; what the record holds and how long it is kept are open."
     purpose: "List the media enquiries received, their outcomes, and what was said to the press."
     kind: query
     when_to_use: >-

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/termination-decision"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/termination-decision"
 contract: "mgmt:catalog/contract/termination-decision"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/termination-decision/record-termination-case"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.termination-grounds-and-process; what a case holds is open (contract open question 1)."
     purpose: "Record that a termination case about an employee has been prepared and put for decision."
     kind: command
     when_to_use: >-
@@ -86,10 +91,12 @@ operations:
         - "mgmt:role/employment-and-separation-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Whether every case draws on the original TMLU is open (entry, open question 4). The request goes to Governance, which receives the original from the member's own team once the case starts (Confirmation 2, 10 December 2026); the original comes back under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus."
+    open: false
+    open_note: "The request goes to Governance, which receives the original from the member's own team once the case starts (Confirmation 2, 10 December 2026); the original comes back under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus."
 
   - id: "mgmt:operation/termination-decision/record-termination-decision"
+    proposed: true
+    proposed_note: "Proposed only through the draft code mgmt.undecided.termination-grounds-and-process; who decides is settled (Human Resources 1)."
     purpose: "Record the Management Team's decision about one employee: employment is to be terminated, or it is not."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "Settled by steward survey Human Resources 1: the CEO and the CTO decide together by consensus (the board for a C-level executive), and the calling role records their decision on their behalf; it is not thereby the decider."
 
   - id: "mgmt:operation/termination-decision/read-termination-decision"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.termination-decision-not-made on a proposed error row."
     purpose: "Read whether a termination decision is recorded for an employee, and what it is."
     kind: query
     when_to_use: >-
@@ -202,8 +211,8 @@ operations:
         - "mgmt:role/employment-and-separation-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from mgmt-human-resources' Proposal; draft name. One event, mgmt:event/termination-decision/case-start-notified, is emitted once per receiving team's cross-domain contract (third open register, mgmt3-015, pt3-013, bss3-015, tech3-015). What the team is told of the decision itself stays open (contract open question 6)."
+    open: false
+    open_note: "Added by The Board's answer D-05 (10 December 2026). One event, mgmt:event/termination-decision/case-start-notified, is emitted once per receiving team's cross-domain contract (third open register, mgmt3-015, pt3-013, bss3-015, tech3-015)."
 
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
@@ -246,5 +255,6 @@ open_questions:
   - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
   - "The original TMLU crosses from Governance under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus; the consumed event is Governance's own id (second open register, Confirmation 23, 10 December 2026). Governance receives the original from the member's own team only when a termination case starts, and the person covering the governance role stores it (Confirmation 2)."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
-  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). The operation that sends it, notify-team-of-case-start, was added by The Board's answer D-05 (10 December 2026); its event case-start-notified goes under one cross-domain contract per receiving team (third open register, mgmt3-015). What the team is told of the decision itself stays open."
+  - "When a case starts, Employment & separation tells the member's own team, after the member has been told, that a case under the TMLU procedures has started and the original is to be handed to Governance, never the grounds, on its own context-map row (contract guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026). The operation that sends it, notify-team-of-case-start, was added by The Board's answer D-05 (10 December 2026); its event case-start-notified goes under one cross-domain contract per receiving team (third open register, mgmt3-015). What the team is told of the decision itself stays open (contract open question 6)."
+  - "Whether every case draws on the original TMLU is open (entry, open question 4); request-original-tmlu is used only when a case rests on the TMLU."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

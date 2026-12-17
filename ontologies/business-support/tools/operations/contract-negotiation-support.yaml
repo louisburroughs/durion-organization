@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/contract-negotiation-support.
 
 id: "bss:tools/operations/contract-negotiation-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/contract-negotiation-support"
 contract: "bss:catalog/contract/contract-negotiation-support"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/contract-negotiation-support/hand-over-negotiation-question"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2 and 5); four draft codes."
     purpose: "Put the terms in question in a team's negotiation to the third-party expert service."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Whether the capability covers a sale's negotiation, that no context-map row carries the request, and what may go to the service when the counterparty is a person are open (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/contract-negotiation-support/record-service-position"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open."
     purpose: "Record the position the third-party expert service returns on the terms in question."
     kind: command
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "Whether positions are kept, where and for how long is open (entry open question 6)."
 
   - id: "bss:operation/contract-negotiation-support/issue-negotiation-position"
+    proposed: true
+    proposed_note: "What ends the support is open (draft code bss.undecided.negotiation-support-ending)."
     purpose: "Give the team the position on each term in question, why, and an alternative where a term runs against a legal constraint."
     kind: command
     when_to_use: >-
@@ -133,6 +142,8 @@ operations:
     open_note: "What ends the support, and whether the Contract counsel may deal with the counterparty directly, are open (contract open questions 3 and 4). The receiving subdomain is the one that asked."
 
   - id: "bss:operation/contract-negotiation-support/read-negotiation-positions"
+    proposed: true
+    proposed_note: "Draft code bss.not-ready.negotiation-terms-not-stated."
     purpose: "Read the positions given to a team in a negotiation."
     kind: query
     when_to_use: >-
@@ -171,4 +182,4 @@ open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Whether the capability covers the negotiation of a product's sale or spin-off (contract open question 1)."
   - "What ends the support is open; no operation closes it."
-  - "Facts are marked personal data because a counterparty may be a person; to be reviewed by Data Management & Security."
+  - "Facts are marked personal data because a counterparty may be a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

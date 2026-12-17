@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/outside-auditor-arrangement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/outside-auditor-arrangement"
 contract: "mgmt:catalog/contract/outside-auditor-arrangement"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/outside-auditor-arrangement/check-auditor-arranged"
+    proposed: true
+    proposed_note: "Its only output row, \"That an outside auditor is arranged\", is Proposed; contract open question 3 is open."
     purpose: "Check whether an outside auditor stands as arranged for the audit of Durion's books and controls."
     kind: query
     when_to_use: >-
@@ -50,6 +55,8 @@ operations:
     open_note: "No context-map row carries the fact to Accounting & financial reporting or Compliance (contract open question 3); the callers outside Governance are the candidate roles of the two contracts that depend on it."
 
   - id: "mgmt:operation/outside-auditor-arrangement/record-auditor-selection"
+    proposed: true
+    proposed_note: "The codes outside-auditor-independence-and-selection-criteria and outside-audit-scope-and-timing are Proposed."
     purpose: "Record which party outside Durion the accountable role holder has selected as the auditor."
     kind: command
     when_to_use: >-
@@ -92,6 +99,8 @@ operations:
     open_note: "Where the firm is chosen (Governance) and who appoints it (the board) are settled (Strategy & Governance 1 and 8). What a selection is measured against is open (contract open question 5)."
 
   - id: "mgmt:operation/outside-auditor-arrangement/hand-over-audit-engagement"
+    proposed: true
+    proposed_note: "The output row \"That an outside auditor is arranged\" and the codes purchase-contract-and-signature and outside-auditor-does-not-take-engagement are Proposed."
     purpose: "Hand the audit engagement to the selected outside auditor: an audit of Durion's books and controls, reported to the board."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "The board's appointment and ordering through Procurement are settled (Strategy & Governance 1 and 8). Who signs the engagement is open (contract open question 5); no row carries the arranged fact to Accounting & financial reporting or Compliance (open question 3)."
 
   - id: "mgmt:operation/outside-auditor-arrangement/record-auditor-report"
+    proposed: true
+    proposed_note: "The code outside-auditor-report-not-delivered is Proposed; what follows a late or missing report is open."
     purpose: "Record what the outside auditor reports, as coming from the outside auditor, so that it is available to board reporting for the board."
     kind: command
     when_to_use: >-

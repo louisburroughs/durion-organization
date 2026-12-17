@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/board-membership-changes"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/board-membership-changes"
 contract: "mgmt:catalog/contract/board-membership-changes"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/board-membership-changes/read-board-change"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.board-change-not-found is draft and \"The proposed change\" is no row of the contract's Outputs."
     purpose: "Read a proposed or recorded change to the board's membership and where it stands."
     kind: query
     when_to_use: >-
@@ -45,6 +50,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/board-membership-changes/propose-board-change"
+    proposed: true
+    proposed_note: "Open: who may propose a change and the composition rules; an Inputs row and the Outputs row are Proposed and two codes are draft."
     purpose: "Take up a nomination or proposal and prepare the resolution and the register update for it."
     kind: command
     when_to_use: >-
@@ -94,6 +101,8 @@ operations:
     open_note: "A change follows the stockholders' election or the investor agreement (contract open question 1, settled). Open: who may propose a change other than an investors' nomination, the board's composition rules and the check of a nominee against the conflict-of-interest rule (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/board-membership-changes/approve-board-change"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are Proposed (the approval of the papers rests on the mode); no context-map row carries the notice."
     purpose: "Approve the prepared resolution and register update of a decided change, and pass the change on for the register of directors."
     kind: command
     when_to_use: >-
@@ -139,6 +148,8 @@ operations:
     open_note: "No context-map row carries the fact of the change to Existing investor relations for notice (contract open question 3)."
 
   - id: "mgmt:operation/board-membership-changes/decline-board-change"
+    proposed: true
+    proposed_note: "The code mgmt.declined.board-change-papers-not-approved is draft; the operation exists because of the approval step, which rests on the mode."
     purpose: "Decline prepared papers that do not state the decided change."
     kind: command
     when_to_use: >-
@@ -179,5 +190,5 @@ events: []
 open_questions:
   - "The investors' board nomination arrives on a context-map row owned on the Existing investor relations side; no cross-domain contract exists for it, so it is an input fact and no event is defined."
   - "Passing the approved change to Corporate records keeping stays inside Governance; no cross-domain contract is needed."
-  - "No operation records the decision itself: how a change to the board is approved is not recorded (contract open question 1)."
+  - "No operation records the decision itself: it is the stockholders' election or the investor agreement, both in Existing investor relations, and Governance records it (contract open question 1, settled)."
   - "Corporate records keeping already drafts and approves register changes; whether the two approvals are one is contract open question 5."

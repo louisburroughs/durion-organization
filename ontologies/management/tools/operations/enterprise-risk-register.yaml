@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/enterprise-risk-register.
 id: "mgmt:tools/operations/enterprise-risk-register"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/enterprise-risk-register"
 contract: "mgmt:catalog/contract/enterprise-risk-register"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/enterprise-risk-register/record-risk-report"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; three draft codes; what the review tests is open (contract open question 4)."
     purpose: "Take a risk a domain or team reports in its own terms into the register, translated into the enterprise risk taxonomy."
     kind: command
     when_to_use: >-
@@ -67,7 +72,7 @@ operations:
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
         required: always
-        note: "Open: not defined (contract precondition 2)."
+        note: "Its six categories are set (fourth open register, P-02; contract precondition 2); what goes beyond them is open."
     outputs:
       - fact: "The risk entry"
         to: "mgmt:subdomain/enterprise-risk"
@@ -76,7 +81,7 @@ operations:
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     errors:
       - "mgmt.undecided.risk-taxonomy-not-defined"
       - "mgmt.not-ready.risk-report-source-not-stated"
@@ -107,7 +112,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was recorded stands as the reported risk in the right place in the taxonomy."
     open: true
-    open_note: "The taxonomy is not defined, so nothing can be translated today (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). A second periodic report from the same team for the same quarter is declined with mgmt.declined.team-risk-report-already-received and the first report stands; a correction is recorded as a note on that report; a new risk goes in the next quarterly report under 'changes since the last report', or, if it cannot wait, comes as a referral of a possible emergency (fourth open register, mgmt4-040 B, bss4-060; contract guarantee 14). A team risk is recorded against the shared definition (fourth open register, P-22; guarantee 15). A group of fewer than 5 arrives merged or withheld with its reason (P-15)."
+    open_note: "The taxonomy's six categories are set (fourth open register, P-02); what goes beyond them and where it is published are open (contract open question 1). What the review tests and the limits the AI works within are open (open question 4). The reporting roles are candidates from the journeys; a Product Team's report is sent by its Work coordinator (third open register, R-26, R-34) and the Management Team's by the Management work coordinator (R-30). A report that does not come is handled by record-team-report-overdue (P-32). A second periodic report from the same team for the same quarter is declined with mgmt.declined.team-risk-report-already-received and the first report stands; a correction is recorded as a note on that report; a new risk goes in the next quarterly report under 'changes since the last report', or, if it cannot wait, comes as a referral of a possible emergency (fourth open register, mgmt4-040 B, bss4-060; contract guarantee 14). A team risk is recorded against the shared definition (fourth open register, P-22; guarantee 15). A group of fewer than 5 arrives merged or withheld with its reason (P-15)."
 
   - id: "mgmt:operation/enterprise-risk-register/record-team-report-overdue"
     purpose: "Remind a team whose quarterly risk report has not arrived by its due date, and mark the team 'not reported' for the quarter when 10 more working days pass with no report."
@@ -146,10 +151,12 @@ operations:
       approver_role: "mgmt:role/enterprise-risk-officer"
       moment: after_effect
       what_is_approved: "Afterwards, that the reminder and the mark were given to the right teams for the right quarter."
-    open: true
-    open_note: "Added by the third open register (P-32, mgmt3-076), a Proposal of mgmt-risk-compliance for carrying the policy through; the permission is assembled by generate_tools.py. Whether the reminder is a cross-domain event on each team's row is not decided."
+    open: false
+    open_note: "Added by the third open register (P-32, mgmt3-076), a Proposal of mgmt-risk-compliance for carrying the policy through; the permission is assembled by generate_tools.py."
 
   - id: "mgmt:operation/enterprise-risk-register/read-risk-register"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.risk-not-in-register sits on a proposed error row; the output row \"The register summary\" is proposed in part (content and frequency)."
     purpose: "Read the risks in the enterprise risk register, in the enterprise risk taxonomy."
     kind: query
     when_to_use: >-
@@ -185,6 +192,8 @@ operations:
     open_note: "Who else may read the register is open (contract open question 6). The register summary reaches the portfolio review on its own row (Strategy & Governance 11); its content and frequency are open (contract open question 2)."
 
   - id: "mgmt:operation/enterprise-risk-register/list-entries-awaiting-review"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"Entries awaiting review\" are proposed; draft code mgmt.undecided.risk-register-review-not-defined."
     purpose: "List what was recorded in the register and has not yet been reviewed by the Enterprise risk officer."
     kind: query
     when_to_use: >-
@@ -211,6 +220,8 @@ operations:
 
 events:
   - id: "pt:event/customer-data-loss-handling/report-of-actions-taken"
+    proposed: true
+    proposed_note: "The contract row \"The report of the actions taken\" is proposed in part (what else it contains, open question 1)."
     direction: consumes
     fact: "The report of the actions taken after customer data was lost or corrupted without a security breach"
     personal_data: true
@@ -218,6 +229,8 @@ events:
     counterpart: "pt:subdomain/sre"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "pt:event/production-ai-agent-oversight/ai-agent-risk-reported"
+    proposed: true
+    proposed_note: "The contract row \"The report of the agent's risk\" is proposed in part (content and timing, open question 1)."
     direction: consumes
     fact: "A Product Team's report of its own AI agent's risk"
     personal_data: false
@@ -225,13 +238,17 @@ events:
     counterpart: "pt:subdomain/sre"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "tech:event/technical-risk-reporting/technical-risk-reported"
+    proposed: true
+    proposed_note: "The contract row \"The technical risk, reported\" is proposed in part (how a risk is described and rated, open question 2)."
     direction: consumes
-    fact: "The Technical Team's technical risk, reported"
+    fact: "The technical risk, reported"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"
     counterpart: "tech:subdomain/architecture-decision-practice-adrs"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
+    proposed: true
+    proposed_note: "The contract rows \"A funding gap\" and \"A commitment\" are proposed in part (content and timing, open question 1)."
     direction: consumes
     fact: "Financial exposure"
     personal_data: false
@@ -239,6 +256,8 @@ events:
     counterpart: "mgmt:subdomain/capital-planning"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "mgmt:event/aggregate-people-risk-reporting/aggregate-people-risk-reported"
+    proposed: true
+    proposed_note: "The contract row \"The approved people-risk report\" is proposed in part (which signals and how often, open question 1)."
     direction: consumes
     fact: "The approved people-risk report"
     personal_data: false
@@ -267,6 +286,8 @@ events:
     counterpart: "bss:subdomain/security-policy-risk"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    proposed: true
+    proposed_note: "The contract rows \"The loss\" and \"The risk entry\" are proposed in part (the area of the loss, what the risk entry holds)."
     direction: consumes
     fact: "The loss and the risk entry from a fraud investigation, for Enterprise risk"
     personal_data: false
@@ -288,6 +309,8 @@ events:
     counterpart: "mgmt:subdomain/standards"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "bss:event/team-risk-reporting/team-risk-report-approved"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed (Required row \"The team risk report\")."
     direction: consumes
     fact: "The approved report of the Business Support Team's delivery and budget risks for the quarter, or 'no risk', in the team's own terms"
     personal_data: false
@@ -295,13 +318,25 @@ events:
     counterpart: "bss:subdomain/project-management"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
   - id: "tech:event/team-risk-reporting/team-risk-report-approved"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id a Proposal (Required row \"The team risk report\")."
     direction: consumes
     fact: "The approved report of the Technical Team's risks for the quarter, or 'no risk', in the team's own terms"
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-project-management-team-risk-report"
     counterpart: "tech:subdomain/project-management"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "pt:event/team-risk-reporting/team-risk-report-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains leaves the event id a Proposal (its open question 1); proposed on both sides (B5)."
+    direction: consumes
+    fact: "The Product Team's agreed risk report for the quarter, or 'no risk', in the team's own terms; key-person risk in aggregate only"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report"
+    counterpart: "pt:subdomain/project-management"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
-  - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
+  - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits `team-risk-report-handed-over` for its agreed report, consumed here. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."
-  - "Whether a risk entry may name a customer or a supplier is open; the personal-data flags need review by Data Management & Security (Business Support)."
+  - "Whether a risk entry may name a customer or a supplier is open. No decision settles this flag; the round 7 review left it a proposal."
+  - "Whether the reminder of a team report due is a cross-domain event on each team's row is not decided (moved from record-team-report-overdue in approval round 7)."

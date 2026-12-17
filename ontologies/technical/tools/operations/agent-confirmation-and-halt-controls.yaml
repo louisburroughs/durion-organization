@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent confirmation and halt controls". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-confirmation-and-halt-controls, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # revokes an identity: the Product Team and Business Support do that. AI helps; a person verifies.
 
 id: "tech:tools/operations/agent-confirmation-and-halt-controls"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-confirmation-and-halt-controls"
 contract: "tech:catalog/contract/agent-confirmation-and-halt-controls"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-confirmation-and-halt-controls/propose-agent-controls"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed; contract open questions 1, 3 and 4 are open; two undecided codes are draft."
     purpose: "Design confirmation and halt controls with AI help in a tools-development sandbox and put them forward for verification."
     kind: command
     when_to_use: >-
@@ -57,7 +62,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built controls, awaiting verification"
         to: "tech:role/agent-tooling-engineer"
@@ -87,6 +92,8 @@ operations:
     open_note: "Contract open questions 1, 3 and 4: route of a team's need, automatic halts, autonomy levels. Settled: confirmation needs in permissions.yaml, corporate agents get the same controls, halt first and restore on the Security incident responder's agreement (Data Management & Security 3)."
 
   - id: "tech:operation/agent-confirmation-and-halt-controls/approve-agent-controls"
+    proposed: true
+    proposed_note: "Contract open question 1 is open; the not-found code and the route-to-teams code are draft."
     purpose: "Verify built controls, so that Product Teams can rely on them as safeguards over their agents."
     kind: command
     when_to_use: >-
@@ -123,6 +130,8 @@ operations:
     open_note: "Contract open question 1: no context-map row carries the verified controls to a Product Team."
 
   - id: "tech:operation/agent-confirmation-and-halt-controls/decline-agent-controls"
+    proposed: true
+    proposed_note: "The code tech.not-found.agent-controls-not-found is draft."
     purpose: "Decline built controls, so that they do not stand."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-confirmation-and-halt-controls/read-agent-controls"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the caller and the input source); the not-found code is draft."
     purpose: "Read the verified controls and what they let a team do."
     kind: query
     when_to_use: >-
@@ -191,4 +202,4 @@ operations:
 open_questions:
   - "No event is emitted: no cross-domain contract carries the controls to a Product Team."
   - "No operation sets, confirms, halts or restores: the owning team operates its controls on its own agent, halting first in an incident and restoring once the Security incident responder agrees; Identity & access management suspends the identity (Data Management & Security 3)."
-  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

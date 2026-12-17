@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/external-coach-engagement, for
 # bss:journey/capacity-shortfall-response, stage 4.
 # Kept visible: the operations describe the hand-over to an outside coaching provider and what
 # comes back, not the provider's work. No operation buys, signs, or stores anything said in coaching.
 
 id: "bss:tools/operations/external-coach-engagement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/external-coach-engagement"
 contract: "bss:catalog/contract/external-coach-engagement"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/external-coach-engagement/record-need-scope"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract."
     purpose: "Record the coaching need that in-house coaching cannot meet, as a Durion role holder scoped it."
     kind: command
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "Settled by the steward survey, Service Management 1 to 3: capacity as well as expertise; only the need the coached person has agreed goes to the provider; the Self-management coach starts the engagement."
 
   - id: "bss:operation/external-coach-engagement/hand-over-coaching-need"
+    proposed: true
+    proposed_note: "The limit values are a figure still to be set and the provider's confidentiality terms are open (contract open question 3; two draft codes)."
     purpose: "Hand the scoped coaching need to the outside coaching provider under contract."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "The buyer, budget and what may be handed over are settled (steward survey, Service Management 1 and 3). The confidentiality terms in the provider's contract and the limit values are still open (contract open question 3)."
 
   - id: "bss:operation/external-coach-engagement/record-translated-terms"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract."
     purpose: "Record the provider's terms as translated into Business Support's own terms at the edge."
     kind: command
     when_to_use: >-
@@ -131,6 +140,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/external-coach-engagement/record-outside-coaching-given"
+    proposed: true
+    proposed_note: "When the engagement ends is open (contract open question 6) and two draft codes are cited."
     purpose: "Record what comes back from the provider: process history only (sessions held, finished or not), and nothing of its content; or that the provider did not deliver."
     kind: command
     when_to_use: >-
@@ -169,6 +180,8 @@ operations:
     open_note: "What the provider reports back is settled (process history only; steward survey, Service Management 3). When the engagement ends is open (contract open question 6)."
 
   - id: "bss:operation/external-coach-engagement/read-engagement-status"
+    proposed: true
+    proposed_note: "What the work coordinator may see of an engagement is open (contract open question 8)."
     purpose: "See where an outside coaching engagement stands: scoped, handed over, or coaching given."
     kind: query
     when_to_use: >-
@@ -210,4 +223,4 @@ open_questions:
   - "Business Support buys the outside coaching from its own team budget, within its limits; no operation here buys or signs (steward survey, Service Management 1)."
   - "Confidentiality terms in the provider's contract are not written; no operation passes or stores anything said in coaching (contract open question 3)."
   - "When the engagement ends is open; no operation closes it (contract open question 6)."
-  - "Facts about the need are marked personal data because they concern a named team or colleague; to be reviewed by Data Management & Security."
+  - "Facts about the need are marked personal data because they concern a named team or colleague. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

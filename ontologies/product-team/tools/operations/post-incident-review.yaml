@@ -1,4 +1,6 @@
-# Tool design for the capability "Post-incident review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/post-incident-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # changes a binding decision of a declared emergency.
 
 id: "pt:tools/operations/post-incident-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/incident-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/post-incident-review"
 contract: "pt:catalog/contract/post-incident-review"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/post-incident-review/propose-review-findings"
+    proposed: true
+    proposed_note: "Guarantee 2 and the drafted output row are proposed and contract open questions 4 and 5 are open."
     purpose: "Assemble a handled incident's timeline and draft findings for the people taking part in the review."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 4 and 5: which incidents are reviewed, and what the record holds about people."
 
   - id: "pt:operation/post-incident-review/record-review-findings"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed and contract open question 3 (who commits to fixes) is open."
     purpose: "Record the causes the people taking part have agreed and the fixes they commit to."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Contract open question 3: whether committing to fixes is a decision of the team by consensus."
 
   - id: "pt:operation/post-incident-review/hand-over-committed-fixes"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed and contract open question 1 (lessons to Enterprise risk) is open."
     purpose: "Pass the committed fixes to Product engineering, the lessons for the runbooks to On-call and operating procedures, and lessons for reliability practice to Incident practice guidance."
     kind: command
     when_to_use: >-
@@ -145,9 +154,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: no context-map row carries lessons from SRE to Enterprise risk. Question 2 is settled (Delivery Practices & Tooling 3): lessons go directly to Incident practice guidance; its context-map row is still to be confirmed."
+    open_note: "Contract open question 1: no context-map row carries lessons from SRE to Enterprise risk. Question 2 is settled (Delivery Practices & Tooling 3): lessons go directly to Incident practice guidance, on the context-map row from SRE to reliability and observability practices & tooling (\"lessons from incidents back\")."
 
   - id: "pt:operation/post-incident-review/read-reviews"
+    proposed: true
+    proposed_note: "The code pt.not-found.post-incident-review-not-found is draft."
     purpose: "Read the product's post-incident reviews, their agreed findings and the fixes committed."
     kind: query
     when_to_use: >-
@@ -183,4 +194,4 @@ events: []
 
 open_questions:
   - "No event is written: the fixes go to Product engineering inside the same domain (shared model), and no context-map row or cross-domain contract carries lessons from SRE to Enterprise risk; lessons to Incident practice guidance (Delivery Practices & Tooling 3) have no event id agreed on both sides."
-  - "The personal-data flags on the drafted timeline and the incident inputs have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

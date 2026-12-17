@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility allocation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/responsibility-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # or a gap goes to the team's consensus decision.
 
 id: "pt:tools/operations/responsibility-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/responsibility-allocation"
 contract: "pt:catalog/contract/responsibility-allocation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/responsibility-allocation/read-allocation"
+    proposed: true
+    proposed_note: "Open: where the allocation is recorded, and for how long (contract open question 3)."
     purpose: "Read which member holds which responsibility, for planning the team's work."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Contract open question 3: where the allocation is recorded, and for how long, is not stated."
 
   - id: "pt:operation/responsibility-allocation/check-allocation-coverage"
+    proposed: true
+    proposed_note: "Open: what an AI agent may read to surface gaps (contract open question 6)."
     purpose: "Check the allocation for gaps, overlaps and responsibilities held by one member only."
     kind: query
     when_to_use: >-
@@ -97,6 +104,8 @@ operations:
     open_note: "Contract open question 6: what AI may read to surface gaps unprompted (the candidate secondary mode, ai-autonomous) is undecided, so the call is not unattended here."
 
   - id: "pt:operation/responsibility-allocation/record-allocation"
+    proposed: true
+    proposed_note: "Open: how an allocation is agreed (contract open question 1)."
     purpose: "Record that a member holds a responsibility the member agreed to take."
     kind: command
     when_to_use: >-
@@ -139,6 +148,8 @@ operations:
     open_note: "Contract open question 1: how an allocation is agreed (the member and the team by consensus, or the member alone) is not recorded. No approval block is written until it is."
 
   - id: "pt:operation/responsibility-allocation/hand-over-allocation-finding"
+    proposed: true
+    proposed_note: "Open: what makes a gap a membership need (contract open question 2)."
     purpose: "Hand a gap, an overlap or a single-holder responsibility to where it is dealt with."
     kind: command
     when_to_use: >-
@@ -180,6 +191,8 @@ operations:
 
   # Fourth open register, pt4-039 and pt4-040 (FINAL-SET, 11 December 2026); The Board, R-06 and R-32.
   - id: "pt:operation/responsibility-allocation/request-emergency-access"
+    proposed: true
+    proposed_note: "Its code mgmt.not-found.critical-account-not-registered sits in a Proposed row of the contract between domains; whether a holder who has resigned counts is open."
     purpose: "Ask Workplace technology & support to use emergency (break-glass) access to a registered critical account whose holder is unavailable."
     kind: command
     when_to_use: >-
@@ -225,6 +238,8 @@ operations:
     open_note: "Added by pt4-039 (fourth open register, 11 December 2026) as worded; caller decided by R-06. The row's cross-domain contract is written (mgmt:catalog/contract/workplace-technology-support-to-pt-responsibilities-tmlus-emergency-access) and the events entries follow (fifth open register, mgmt5-008). Open: whether a member who has resigned and is still at work counts as unavailable (Management's)."
 
   - id: "pt:operation/responsibility-allocation/record-emergency-access-use"
+    proposed: true
+    proposed_note: "Guarantee 8 is Proposed; the operation and its caller are named by no source."
     purpose: "Record, with the team's own records, that emergency (break-glass) access was used for the team's critical account and the account handed to an authorised holder."
     kind: command
     when_to_use: >-

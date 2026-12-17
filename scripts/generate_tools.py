@@ -17,7 +17,10 @@ from tools_common import ONT, ROOT, assembled, load_assembled, load_graphs, load
 
 NOTE = ("# {what} Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.\n"
         "# {edit}\n"
-        "# Draft: nothing here is implemented, and a permission listed here grants nothing.\n")
+        "# {state}: nothing here is implemented, and a permission listed here grants nothing.\n")
+DRAFT = "Draft"
+ACCEPTED = ("Accepted with the team's tool designs (approval round 7), for the decided operations only; "
+            "a proposed operation's permission stays a proposal")
 prefixes, nodes, edges = load_graphs()
 owner = {e["from"]: e["to"] for e in edges if e["type"] == "owned_by" and ":capability/" in e["from"]}
 check = "--check" in sys.argv
@@ -44,6 +47,9 @@ def write(path, text):
 
 for team, prefix in sorted(prefixes.items()):
     files = [d for _, d, _, _ in load_operations(team) if isinstance(d, dict)]
+    # the assembled files follow the operations files: accepted once every one of them is
+    status = "accepted" if files and all(f.get("status") == "accepted" for f in files) else "draft"
+    state = ACCEPTED if status == "accepted" else DRAFT
     if not files:
         continue
     tools = ONT / team / "tools"
@@ -66,9 +72,9 @@ for team, prefix in sorted(prefixes.items()):
                 "description": old.get("description", "TODO"), "described": bool(old),
             })
     write(tools / "permissions.yaml", dump(
-        NOTE.format(what="Every permission this team's tool design defines.",
+        NOTE.format(state=state, what="Every permission this team's tool design defines.",
                     edit="Edit only `description`, and set `described: true` to keep it."),
-        assembled("permissions.yaml", {"id": f"{prefix}:tools/permissions", "status": "draft", "generated_from": ["operations/*.yaml"],
+        assembled("permissions.yaml", {"id": f"{prefix}:tools/permissions", "status": status, "generated_from": ["operations/*.yaml"],
          "permissions": perms})))
 
     # access-capabilities.yaml: hand-described bundles are kept; the rest are drafted per capability
@@ -106,9 +112,9 @@ for team, prefix in sorted(prefixes.items()):
                                                                      for r in (op.get("callers") or {}).get("roles") or []})})})
     bundles.sort(key=lambda b: b["id"])
     write(tools / "access-capabilities.yaml", dump(
-        NOTE.format(what="Job-shaped bundles of permissions, each described as work a role does.",
+        NOTE.format(state=state, what="Job-shaped bundles of permissions, each described as work a role does.",
                     edit="A bundle marked `described: true` is kept as written; the others are drafts."),
-        assembled("access-capabilities.yaml", {"id": f"{prefix}:tools/access-capabilities", "status": "draft", "access_capabilities": bundles})))
+        assembled("access-capabilities.yaml", {"id": f"{prefix}:tools/access-capabilities", "status": status, "access_capabilities": bundles})))
 
     # lexicon.yaml: each glossary term and what it leads to
     ops_by_cap = {}
@@ -129,9 +135,9 @@ for team, prefix in sorted(prefixes.items()):
                  "related": kind("term") + kind("journey")}
         entries.append(entry)
     write(tools / "lexicon.yaml", dump(
-        NOTE.format(what="For each glossary term: the capabilities, rules, operations and documents it leads to.",
+        NOTE.format(state=state, what="For each glossary term: the capabilities, rules, operations and documents it leads to.",
                     edit="Generated whole. Never edit by hand: change the glossary, the graph or operations/."),
-        assembled("lexicon.yaml", {"id": f"{prefix}:tools/lexicon", "status": "draft", "language_default": "en", "entries": entries})))
+        assembled("lexicon.yaml", {"id": f"{prefix}:tools/lexicon", "status": status, "language_default": "en", "entries": entries})))
 
 if stale:
     print("Out of date (run python3 scripts/generate_tools.py):\n  " + "\n  ".join(stale))

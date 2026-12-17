@@ -1,4 +1,6 @@
-# Tool design for the capability "Portability pattern capture". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/portability-pattern-capture, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # pattern binding on any team.
 
 id: "tech:tools/operations/portability-pattern-capture"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/portability-pattern-capture"
 contract: "tech:catalog/contract/portability-pattern-capture"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/portability-pattern-capture/propose-portability-pattern"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"A drafted pattern, awaiting approval\" are Proposed; how the ontology check results arrive is open (contract open question 4); one draft code."
     purpose: "Draft a portability pattern from transfer records and put it to the Portability method steward for approval."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "Contract open question 4: how ontology check results arrive. A pattern on a sample application is marked 'ontology check missing' (open register, tech-053)."
 
   - id: "tech:operation/portability-pattern-capture/approve-portability-pattern"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 1 and 2 are Proposed; the route of the ontology check results is open (contract open question 4)."
     purpose: "Approve a drafted pattern, so that it is available to Reference architectures & patterns with the transfer records it draws on."
     kind: command
     when_to_use: >-
@@ -131,6 +138,8 @@ operations:
     open_note: "Experimentation & Innovation 10 decides the gate: offered for the pattern catalog only once generalized beyond one team and used in a product, marked 'ontology check missing' until the measure is in use. Use in a product is shown by the adopting team's record in the innovation adoption register (open register, tech-054); the pattern is generalized in Innovation generalization (open register 2, tech2-042). The route of the ontology check results stays open (contract open question 4)."
 
   - id: "tech:operation/portability-pattern-capture/decline-portability-pattern"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; its output \"That the draft was declined\" is no row of the contract's Outputs table; its code is draft."
     purpose: "Decline a drafted pattern, so that it never becomes a pattern."
     kind: command
     when_to_use: >-
@@ -171,6 +180,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/portability-pattern-capture/read-portability-pattern"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are Proposed; its code is draft."
     purpose: "Read an approved portability pattern with the transfer records it draws on, or learn that none is approved."
     kind: query
     when_to_use: >-
@@ -204,6 +215,8 @@ operations:
 
 events:
   - id: "tech:event/portability-pattern-capture/portability-pattern-approved"
+    proposed: true
+    proposed_note: "The contract between domains marks when the pattern is available Proposed, and \"with the transfer records it draws on\" is a Proposed part."
     direction: emits
     fact: "An approved portability pattern, with the transfer records it draws on"
     personal_data: false

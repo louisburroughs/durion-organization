@@ -1,4 +1,6 @@
-# Tool design for the capability "New product idea referral". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/new-product-idea-referral, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # No operation here makes a venture proposal, starts a venture or commits funding or people.
 
 id: "pt:tools/operations/new-product-idea-referral"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/new-product-idea-referral"
 contract: "pt:catalog/contract/new-product-idea-referral"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/new-product-idea-referral/propose-new-product-idea-referral"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 4); the draft code pt.undecided.new-product-scope-boundary."
     purpose: "Draft the referral of an innovation that points beyond the existing product's scope as a new product idea."
     kind: command
     when_to_use: >-
@@ -51,6 +56,7 @@ operations:
     errors:
       - "pt.not-found.innovation-not-found"
       - "pt.declined.idea-within-existing-product-scope"
+      - "pt.not-permitted.new-product-idea-not-from-innovation"
       - "pt.undecided.new-product-scope-boundary"
     permission: "pt:permission/new-product-idea-referral/propose-new-product-idea-referral"
     callers:
@@ -64,9 +70,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the innovation is passed on as a new product idea, before anything reaches New product & ontology proposals."
     open: true
-    open_note: "Contract open questions 3 and 4: where the scope line falls and what a referral must contain. Other origins are settled (Product Evolution 7); the code refusing a non-innovation idea, `pt.not-permitted.new-product-idea-not-from-innovation`, is defined in errors.md."
+    open_note: "Contract open questions 3 and 4: where the scope line falls and what a referral must contain. Other origins are settled (Product Evolution 7); the code refusing a non-innovation idea is `pt.not-permitted.new-product-idea-not-from-innovation`."
 
   - id: "pt:operation/new-product-idea-referral/approve-new-product-idea-referral"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in part (where the reasons of a decline are kept); the draft code pt.undecided.new-product-scope-boundary."
     purpose: "Decide to pass the drafted referral on, so that the new product idea is with New product & ontology proposals."
     kind: command
     when_to_use: >-
@@ -113,6 +121,8 @@ operations:
     open_note: "Settled: the Innovation liaison refers alone (Product Evolution 1); the referral ends at take-up or a reasoned decline by the Venture proposer (Product Evolution 7)."
 
   - id: "pt:operation/new-product-idea-referral/read-new-product-idea-referral"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.new-product-idea-referral-not-found."
     purpose: "Read the referral of an innovation as a new product idea and whether it has been approved."
     kind: query
     when_to_use: >-
@@ -151,4 +161,4 @@ open_questions:
   - "No event is written: the idea passes inside the Product Evolution domain (context map, 'new product ideas'), where the model is shared."
   - "No operation yet records the Venture proposer taking a referred idea up or declining it with reasons, which ends the referral (Product Evolution 7): its error code, `pt.declined.new-product-idea-declined-with-reasons`, is defined in errors.md, and the step may sit with New product & ontology proposals' own capabilities."
   - "No operation passes an innovation found to be within the existing scope to Product roadmap & improvement: no row carries it (contract open question 5)."
-  - "The personal-data flags assume a referral names no person; this is a proposal and has not been reviewed by Data Management & Security."
+  - "The personal-data flags assume a referral names no person; this is a proposal. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

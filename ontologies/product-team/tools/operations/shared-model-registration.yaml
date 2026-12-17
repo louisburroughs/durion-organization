@@ -1,4 +1,6 @@
-# Tool design for the capability "Shared model registration" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/shared-model-registration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # operations are the team's side of it.
 
 id: "pt:tools/operations/shared-model-registration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/shared-model-registration"
 contract: "pt:catalog/contract/shared-model-registration"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/shared-model-registration/list-reusable-models"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.registered-model-not-found, whose error row is proposed."
     purpose: "List registered models that may serve part of the product's domain, with their governing team, version and scope of meaning."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/shared-model-registration/propose-model-adoption"
+    proposed: true
+    proposed_note: "The versioning convention waits on Standards (contract open question 5), and two draft codes are cited."
     purpose: "Propose adopting a registered model into the product's model, with the compatibility judgement behind it."
     kind: command
     when_to_use: >-
@@ -140,6 +147,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/shared-model-registration/propose-model-offer"
+    proposed: true
+    proposed_note: "What makes a model registrable is open (contract open question 3), and pt.undecided.shared-model-registrability-not-defined is a draft code."
     purpose: "Prepare the offer of a model the team built to the shared semantic model registry, naming the team as its governing team."
     kind: command
     when_to_use: >-
@@ -183,6 +192,8 @@ operations:
     open_note: "Offers wait for approved meaning (Product Ontology 2) and reuse inside Durion is authorized by the governing team (Product Ontology 15). Still open: what makes a model registrable (contract open question 3)."
 
   - id: "pt:operation/shared-model-registration/approve-model-offer"
+    proposed: true
+    proposed_note: "Whether generalization may change an offered model is open (contract open question 4), and pt.undecided.shared-model-generalization is a draft code."
     purpose: "Approve the offer of a model the team built, so it is handed to the Technical Team's registry with the team as its governing team."
     kind: command
     when_to_use: >-
@@ -217,7 +228,7 @@ operations:
       moment: before_effect
       what_is_approved: "The offer of the model, with this team named as its governing team."
     open: true
-    open_note: "No cross-domain contract carries the offer to the registry, and whether generalization may change the model is not decided (contract open questions 4 and 6)."
+    open_note: "The offer travels on the registry's cross-domain contract, which covers both directions and names no event for it (contract open question 6, settled). Still open: whether generalization may change the model (contract open question 4)."
 
   - id: "pt:operation/shared-model-registration/decline-shared-model-proposal"
     purpose: "Decline a proposed adoption, offer or change; nothing is adopted, offered or changed."
@@ -254,6 +265,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/shared-model-registration/record-model-change-decision"
+    proposed: true
+    proposed_note: "The versioning convention is open (contract open question 5), and pt.undecided.shared-model-versioning-convention is a draft code."
     purpose: "Record the team's decision, as governing team, on a change put forward to a model it built, and the new version if it changes."
     kind: command
     when_to_use: >-
@@ -294,6 +307,8 @@ operations:
     open_note: "Decided 10 December 2026 (third open register, pt3-043.9): adopters are notified through the registry before a new version; comments are advice (contract guarantee 9). Still open: the versioning convention (contract open question 5, kept by pt3-043.11)."
 
   - id: "pt:operation/shared-model-registration/record-reuse-authorization"
+    proposed: true
+    proposed_note: "The destination of the output row \"The governing team's authorization of reuse\" is proposed: no row names it (contract open question 1)."
     purpose: "Record the governing team's authorization, or refusal, of reuse of a model it governs by another Durion product."
     kind: command
     when_to_use: >-
@@ -328,6 +343,8 @@ operations:
     open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 15)."
 
   - id: "pt:operation/shared-model-registration/record-adoption-decline"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.registered-model-not-found, whose error row is proposed."
     purpose: "Record, when the team chooses to share it, a decision not to adopt a registered model, with its reason."
     kind: command
     when_to_use: >-
@@ -363,6 +380,8 @@ operations:
 
 events:
   - id: "tech:event/semantic-model-registration/model-registered"
+    proposed: true
+    proposed_note: "In the contract between domains the row \"The registry entries\" is proposed in part (the entry's version)."
     direction: consumes
     fact: "That a model is in the registry with its governing team and scope of meaning"
     personal_data: false
@@ -370,6 +389,8 @@ events:
     counterpart: "tech:subdomain/shared-semantic-model-registry"
     operation: "pt:operation/shared-model-registration/list-reusable-models"
   - id: "tech:event/shared-model-adoption-support/candidate-models-found"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact only in a proposed row (\"The candidate models for a search\")."
     direction: consumes
     fact: "Which registered models may fit a part of a team's domain, each with its governing team"
     personal_data: false
@@ -392,7 +413,7 @@ events:
     operation: "pt:operation/shared-model-registration/propose-model-adoption"
 
 open_questions:
-  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations); a fourth, the proposed-version notice, was added on 11 December 2026 (fourth open register, tech4-063). The team-to-registry direction (offers, change decisions, reuse authorizations, adoption declines) has no cross-domain contract and so emits no event; which side owns one is not recorded (contract open question 6)."
-  - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
-  - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
-  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."
+  - "The registry-to-team direction of the row 'shared model registry; originating team governs' is carried by the Technical Team's cross-domain contract, and three of its events are consumed (added 10 December 2026 under point 23 of The Board's confirmations); a fourth, the proposed-version notice, was added on 11 December 2026 (fourth open register, tech4-063). The team-to-registry direction is covered by the same contract, which the registry governs (contract open question 6, settled); its Required table names no event, so none is emitted, and it has no row for a reuse authorization or an adoption decline."
+  - "Decided (Product Ontology 2; contract open question 7): a model is offered only after its meaning is approved (precondition 2)."
+  - "The personal-data flags (none) assume a registered model names no person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
+  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102)."

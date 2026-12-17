@@ -175,6 +175,8 @@ Open questions parked by the fourth open register (11 December 2026), as the fif
 
 2. The number of reporting periods after which a merged confidential-service line is withheld (P-16 A, bss5-065; C15). The fifth open register settled the rule, and a reason goes to Enterprise risk only when the line is withheld; that number is a figure still open.
 
+3. *Parked by approval round 7* (16 December 2026): the Business Support service-level contract says no delegated limit has a value, while the Management contract says the limits have draft values (P-31). The two texts differ; which is right needs Strategy & Governance's agreement.
+
 There are no other open questions left from review. New ones will be added here as the model is used.
 
 

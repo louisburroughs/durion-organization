@@ -1,4 +1,6 @@
-# Tool design for the capability "Work planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/work-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # planned work only once it is approved.
 
 id: "pt:tools/operations/work-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/work-planning"
 contract: "pt:catalog/contract/work-planning"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/work-planning/read-planned-work"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; draft code pt.undecided.planned-work-handover-not-agreed; open question 2."
     purpose: "Read the team's planned work."
     kind: query
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "No context-map row carries planned retirement work to the Retirement coordinator or beyond Product engineering (contract open question 2)."
 
   - id: "pt:operation/work-planning/propose-work-plan"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; two draft undecided codes on retirement work; open question 4."
     purpose: "Draft a work plan from roadmap items, or from the steps of a decided retirement, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -132,6 +139,8 @@ operations:
     open_note: "What happens to roadmap work when a retirement is planned is open (contract open question 4). Settled by the steward survey, Management 17 (7 December 2026): work that lands from another journey is planned here before it is matched to commitments."
 
   - id: "pt:operation/work-planning/approve-work-plan"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 to 3 are Proposed; three draft codes; how the members approve is open (contract open question 3)."
     purpose: "Approve a drafted work plan, so that the work in it becomes the team's planned work."
     kind: command
     when_to_use: >-
@@ -202,4 +211,4 @@ open_questions:
   - "Closed (open register 2, confirmation 23): the roadmap items arrive under pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items, consumed by propose-work-plan."
   - "The graph has no role id for a team member as such, so 'members approve each plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal."
   - "No operation records what follows when a plan is not approved: it is not recorded (contract open question 3)."
-  - "Planned work is flagged as not personal data on the proposal that it names work and not a member; no review by Data Management & Security has been done."
+  - "Planned work is flagged as not personal data on the proposal that it names work and not a member. No decision settles this flag; the round 7 review left it a proposal."

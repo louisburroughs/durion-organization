@@ -1,4 +1,6 @@
-# Tool design for the capability "AI agent standards proposal". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ai-agent-standards-proposal, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # binds AI standards, or oversees, halts or changes a product's agent.
 
 id: "tech:tools/operations/ai-agent-standards-proposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ai-agent-standards-proposal"
 contract: "tech:catalog/contract/ai-agent-standards-proposal"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ai-agent-standards-proposal/propose-agent-requirements-draft"
+    proposed: true
+    proposed_note: "Precondition 3 and the input \"The approved AI standards in force\" are Proposed, and the error row for mgmt.not-found.standard-not-published is Proposed."
     purpose: "Take the finished draft of product AI agent requirements from Agent requirements drafting, ready it with AI help as a proposal, and put it to the Standards proposer."
     kind: command
     when_to_use: >-
@@ -37,7 +42,7 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: always
-        note: "Decided (Architecture & Standards 4; AI & Agent Engineering 5). No context-map row carries it yet."
+        note: "Decided (Architecture & Standards 4; AI & Agent Engineering 5). It crosses on the context-map row \"finished AI agent requirements draft, for submission\"."
       - fact: "Security and privacy policies built into the draft"
         from: "tech:subdomain/technical-standards"
         personal_data: false
@@ -70,6 +75,8 @@ operations:
     open_note: "Closed by the steward survey (Architecture & Standards 4; AI & Agent Engineering 5): the draft comes from Agent requirements drafting. Whether Domain agent methods feeds this capability directly stays open (contract open question 2)."
 
   - id: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed, tech.undecided.standard-proposal-content-not-defined is draft, and contract open question 3 is open."
     purpose: "Approve handed-over AI agent requirements as the Technical Team's proposal and submit them to Standards."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open question 3: content. Resubmission after a return is settled (tech3-046, third open register): a new version answering each of Standards' recorded reasons, no limit. Open question 4 (consultation first) is settled: the hearing of binding teams sits in tech:capability/standards-proposal-drafting (tech.not-ready.binding-teams-not-heard, tech2-034); tech.undecided.standards-consultation-before-submission removed with no replacement (Q-004, second confirmation cycle, 10 December 2026)."
 
   - id: "tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and tech.declined.standard-proposal-draft-not-accepted is draft."
     purpose: "Decline handed-over AI agent requirements, so that nothing is submitted to Standards."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ai-agent-standards-proposal/read-agent-requirements-proposal"
+    proposed: true
+    proposed_note: "By when Standards decides is open, and the error row for tech.not-found.standard-proposal-not-found is Proposed."
     purpose: "Read submitted AI agent requirements and the decision Standards returned on them."
     kind: query
     when_to_use: >-
@@ -195,6 +206,8 @@ operations:
 
 events:
   - id: "tech:event/ai-agent-standards-proposal/ai-agent-requirements-proposed"
+    proposed: true
+    proposed_note: "The Exposed row is Proposed in part: what the requirements hold is open (open question 2 of the contract between domains)."
     direction: emits
     fact: "Proposed AI agent requirements"
     personal_data: false
@@ -203,8 +216,8 @@ events:
     operation: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
 
 open_questions:
-  - "The draft now comes from Agent requirements drafting (steward survey, Architecture & Standards 4); no context-map row or event carries it into Technical standards yet."
+  - "The draft now comes from Agent requirements drafting (steward survey, Architecture & Standards 4); it crosses on the context-map row \"finished AI agent requirements draft, for submission\"; no event carries it."
   - "Whether Domain agent methods feeds this capability directly is not recorded (contract open question 2)."
-  - "The Management side decides in Standards' one approval capability (Architecture & Standards 4); which node that is (mgmt:capability/ai-agent-standards-approval or mgmt:capability/technical-standards-approval) is for mgmt-shared-operations, and the event ids are to be aligned by the main session."
+  - "Settled (Shared Operations 1): the two approval capabilities prepare the review; the decision is made in Technical standards approval by Management Team consensus with the CTO's agreement. The Management side consumes this file's event id."
   - "Other journeys use this capability; those uses are outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

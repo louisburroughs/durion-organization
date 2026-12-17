@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/break-glass-access-custody.
 # Scope: a critical account a departing Technical Team member holds alone
 # (journey tech:journey/member-resignation, stage 4).
 id: "mgmt:tools/operations/break-glass-access-custody"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-17).
 # Changed by ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-32, mgmt3-041, mgmt3-110).
 # Changed by ontologies/management/domain-models/reviews/open-register-5/FINAL-SET.md (mgmt5-007, mgmt5-008, mgmt5-009, mgmt5-033).
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/break-glass-access-custody/record-critical-account-registration"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 5); cites guarantee 6 (Proposed), a Proposed input source and output, and three draft codes."
     purpose: "Record that a critical account held by one person or one team is registered, and that emergency access to it is now held in Workplace technology & support."
     kind: command
     when_to_use: >-
@@ -40,7 +45,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries it to the Management Team."
+        note: "On the context-map row 'Security and access policies' into Workplace technology & support; the policy's content is not in the repository."
       - fact: "A sole-held account for custody"
         from: "mgmt:capability/joiner-and-leaver-setup"
         personal_data: false
@@ -66,6 +71,8 @@ operations:
     open_note: "What makes an account critical, who registers a Technical Team account and what is lodged are open (contract open question 3); the registration crosses a team boundary with no context-map row (open question 5)."
 
   - id: "mgmt:operation/break-glass-access-custody/request-emergency-access-use"
+    proposed: true
+    proposed_note: "Open; cites guarantee 6 (Proposed) and two draft codes; whether a departing holder still at work counts is open."
     purpose: "Record a request, from the team that depends on a registered critical account, to use emergency access to it."
     kind: command
     when_to_use: >-
@@ -123,9 +130,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who asks is decided (The Board, R-32, mgmt3-110): the team's responsibilities role, or for a corporate system the owning function's role (named in words: no role id is recorded for each corporate system's owning function). The request travels on one two-way row per team, from its Responsibilities & TMLUs (mgmt3-041). The three cross-domain contracts are written (fourth open register, mgmt4-018). This capability holds the request (fifth open register, mgmt5-007); Identity & access management does not. The Product Team's (pt4-039) and the Business Support Team's request events are named and consumed here; the Technical Team's event id is only Proposed on its side (tech:event/responsibility-cover-planning/emergency-access-requested), so it is not consumed yet (mgmt5-071). The use goes back on mgmt:event/break-glass-access-custody/emergency-access-used (mgmt5-008)."
+    open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who asks is decided (The Board, R-32, mgmt3-110): the team's responsibilities role, or for a corporate system the owning function's role (named in words: no role id is recorded for each corporate system's owning function). The request travels on one two-way row per team, from its Responsibilities & TMLUs (mgmt3-041). The three cross-domain contracts are written (fourth open register, mgmt4-018). This capability holds the request (fifth open register, mgmt5-007); Identity & access management does not. The Product Team's (pt4-039) and the Business Support Team's request events are named and consumed here; the Technical Team's event (tech:event/responsibility-cover-planning/emergency-access-requested) is consumed here too; its id is a Proposal of tech-team-management (mgmt5-071). The use goes back on mgmt:event/break-glass-access-custody/emergency-access-used (mgmt5-008)."
 
   - id: "mgmt:operation/break-glass-access-custody/approve-emergency-access-use"
+    proposed: true
+    proposed_note: "Open; cites guarantee 6 (Proposed) and the draft code mgmt.not-permitted.emergency-access-only-by-accountable-person."
     purpose: "Authorise a requested use of emergency access, by a holder of a role different from the requester's, before anything is recovered."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "Added by the second confirmation cycle (The Board, C-17, 10 December 2026); draft name. Who authorises is decided (The Board, R-32, mgmt3-110): the team's consensus, recorded by its consensus facilitator (Business Support: its consensus steward), or for a corporate system the owning function (named in words; no role id per system). Any listed role may authorise only a request it did not make. bss-data-management-security's agreement to C-17 is recorded (mgmt3-038)."
 
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-use"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 4); cites guarantee 6 (Proposed), two inputs with a Proposed source and three draft codes."
     purpose: "Record that a person used emergency access to recover a critical account, and that the account was handed to an authorised holder."
     kind: command
     when_to_use: >-
@@ -227,6 +238,8 @@ operations:
     open_note: "The use needs a recorded authorisation by a holder of a role different from the requester's (two-person rule, The Board, C-17, 10 December 2026). A Workplace technology & support role, the Workplace technology administrator, carries out and records the use, not Business Support's Access administrator (The Board, K-13, 10 December 2026, replacing R-32 on this point; it matches the capability's place and its accountable role in the graph). Whether it is used for a departing holder who is still available, and who the authorised holder is, are open (contract open questions 2 and 4). The event back to the requesting team is decided (fifth open register, mgmt5-008, option (a)); each team names its own consuming operation (Proposals: bss:operation/responsibility-allocation/record-emergency-access-use, pt:operation/responsibility-allocation/record-emergency-access-use)."
 
   - id: "mgmt:operation/break-glass-access-custody/record-emergency-access-reset"
+    proposed: true
+    proposed_note: "Open (contract open question 6: what a reset consists of); cites guarantee 6 (Proposed) and a draft code."
     purpose: "Record that the emergency access to a critical account was reset after a use."
     kind: command
     when_to_use: >-
@@ -258,6 +271,8 @@ operations:
     open_note: "What a reset consists of is open (contract open question 6). The requesting team is told of a use (mgmt5-008); who else is told is open."
 
   - id: "mgmt:operation/break-glass-access-custody/hand-over-emergency-access-custody"
+    proposed: true
+    proposed_note: "Open; cites guarantee 6 (Proposed) and the draft code mgmt.not-permitted.emergency-access-only-by-accountable-person."
     purpose: "Change the stored emergency credentials of every critical account in custody when a holder of the Workplace technology administrator role leaves, and record the remaining or new holder of the role as the custodian."
     kind: command
     when_to_use: >-
@@ -296,9 +311,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the fifth open register (mgmt5-009; mgmt-shared-operations' Proposal as written, agreed by consent). Named with the allowed verb hand-over (it was reassign-, which the tool check does not accept; fifth open register, stage 2). If no other holder of the role remains, it raises mgmt.not-ready.emergency-access-custodian-not-named (new code, for the steward to add to errors.md). Who names a new holder of the role is not recorded here. The caller is a remaining holder of the role, never the leaver."
+    open_note: "Added by the fifth open register (mgmt5-009; mgmt-shared-operations' Proposal as written, agreed by consent). Named with the allowed verb hand-over (it was reassign-, which the tool check does not accept; fifth open register, stage 2). If no other holder of the role remains, it raises mgmt.not-ready.emergency-access-custodian-not-named. Who names a new holder of the role is not recorded here. The caller is a remaining holder of the role, never the leaver."
 
   - id: "mgmt:operation/break-glass-access-custody/check-emergency-access-custody"
+    proposed: true
+    proposed_note: "Its input has a Proposed source and its only output, \"That emergency access is held\", is a Proposed row."
     purpose: "Tell whether a critical account is registered and emergency access to it is held, and whether a recorded use has been reset."
     kind: query
     when_to_use: >-
@@ -331,6 +348,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/break-glass-access-custody/list-held-critical-accounts"
+    proposed: true
+    proposed_note: "Open: whether the list goes on a cycle or on request is not recorded."
     purpose: "List which critical accounts have emergency access held, for Enterprise risk's corporate continuity planning; never the credentials."
     kind: query
     when_to_use: >-
@@ -378,6 +397,8 @@ events:
     counterpart: "bss:subdomain/responsibilities-tmlus"
     operation: "mgmt:operation/break-glass-access-custody/request-emergency-access-use"
   - id: "tech:event/responsibility-cover-planning/emergency-access-requested"
+    proposed: true
+    proposed_note: "The contract between domains carries this event id only as a Proposed part (mgmt5-071)."
     direction: consumes
     fact: "The request to use emergency access"
     personal_data: true
@@ -408,6 +429,6 @@ events:
 
 open_questions:
   - "Two-person rule (The Board, C-17, 10 December 2026): request-emergency-access-use and approve-emergency-access-use come before record-emergency-access-use; the approver holds a role different from the requester's, and the administrator who carries out the use never authorises their own request. Roles (The Board, R-32, third open register): the team's responsibilities role or the owning function requests; the team's consensus (recorded by its facilitator) or the owning function authorises; the Workplace technology administrator carries out and records the use (K-13: not Business Support's Access administrator)."
-  - "mgmt3-041 decides one two-way row per team (Product Team, Business Support and Technical Team Responsibilities & TMLUs to Workplace technology & support: the request, with authorisation by a holder of a different role; the record of the use back). The three cross-domain contracts are written (fourth open register, mgmt4-018). The three teams' request events are named and consumed: the Product Team's (pt4-039), the Business Support Team's and the Technical Team's (tech:event/responsibility-cover-planning/emergency-access-requested, a Proposal of tech-team-management; mgmt5-071). The use goes back on mgmt:event/break-glass-access-custody/emergency-access-used, which carries only the account id, the date and the hand-over to an authorised holder (fifth open register, mgmt5-008); the full record stays here. The hand-over with Identity & access management and the access policy have no row."
+  - "mgmt3-041 decides one two-way row per team (Product Team, Business Support and Technical Team Responsibilities & TMLUs to Workplace technology & support: the request, with authorisation by a holder of a different role; the record of the use back). The three cross-domain contracts are written (fourth open register, mgmt4-018). The three teams' request events are named and consumed: the Product Team's (pt4-039), the Business Support Team's and the Technical Team's (tech:event/responsibility-cover-planning/emergency-access-requested, a Proposal of tech-team-management; mgmt5-071). The use goes back on mgmt:event/break-glass-access-custody/emergency-access-used, which carries only the account id, the date and the hand-over to an authorised holder (fifth open register, mgmt5-008); the full record stays here. The hand-over with Identity & access management has no row; the access policy arrives on the row 'Security and access policies'."
   - "The graph's secondary mode (deterministic) covers storage and logging only; no separate operation is designed for it."
   - "The mode is human-only, so no AI agent may call any operation, the query included."

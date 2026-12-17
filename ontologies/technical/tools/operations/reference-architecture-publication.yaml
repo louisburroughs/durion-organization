@@ -1,4 +1,6 @@
-# Tool design for the capability "Reference architecture publication". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/reference-architecture-publication, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Reference architect BEFORE it takes effect.
 
 id: "tech:tools/operations/reference-architecture-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/reference-architecture-publication"
 contract: "tech:catalog/contract/reference-architecture-publication"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/reference-architecture-publication/propose-reference-architecture"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, the input on the proven work is Proposed in part, and contract open questions 4 and 6 are open."
     purpose: "Draft and assemble, with AI, a reference architecture from proven work, with its observability pattern, and put it to the Reference architect."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "What must exist before publication is decided (Architecture & Standards 11: an approved observability pattern and a confirmed demonstration). Open: what an architecture contains and whether it must draw on catalogued patterns (contract open questions 4 and 6)."
 
   - id: "tech:operation/reference-architecture-publication/approve-reference-architecture"
+    proposed: true
+    proposed_note: "Three cited codes are draft and what counts as proven is open (contract open questions 1 and 5); the approver is decided."
     purpose: "Vouch that a drafted reference architecture is proven, so that it is published with its observability pattern for every Product Team."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open questions 1 and 5: what counts as proven; whether the architecture is a recommendation the register holds."
 
   - id: "tech:operation/reference-architecture-publication/decline-reference-architecture"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, its output is a Proposed row and the code tech.declined.reference-architecture-not-accepted is draft."
     purpose: "Decline a drafted reference architecture, so that nothing is published."
     kind: command
     when_to_use: >-
@@ -217,10 +226,12 @@ operations:
       approver_role: "tech:role/reference-architect"
       moment: before_effect
       what_is_approved: "That the retired architecture is withdrawn from publication and its adopting teams are told."
-    open: true
-    open_note: "Added by open register 2, tech2-020 (Architecture & Standards 12; tech-049; tech-050). The parked role question (tech-095) is answered for the pattern by R-50 (third open register, 10 December 2026): the Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing; this operation's approver is unchanged. Whether the row 'observability patterns' also carries the notice to Reliability & observability practices is open (contract open question 3)."
+    open: false
+    open_note: "Added by open register 2, tech2-020 (Architecture & Standards 12; tech-049; tech-050). The parked role question (tech-095) is answered for the pattern by R-50 (third open register, 10 December 2026): the Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing; this operation's approver is unchanged."
 
   - id: "tech:operation/reference-architecture-publication/list-reference-architectures"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.no-reference-architecture-published."
     purpose: "List the published reference architectures, each with its observability pattern."
     kind: query
     when_to_use: >-
@@ -267,6 +278,7 @@ events:
     operation: "tech:operation/reference-architecture-publication/approve-reference-architecture"
 
 open_questions:
-  - "Retirement is decided (Architecture & Standards 12; contract guarantee 6): this capability withdraws a retired architecture, tells adopters from the register, has its observability pattern revised or withdrawn and tells Reliability & observability practices. The withdraw operation withdraw-reference-architecture is added (open register 2, tech2-020); its permission needs permissions.yaml and access-capabilities.yaml reassembled (generate_tools.py). No event is written for the withdrawal: the cross-domain contract for the row 'reference architectures' names none yet. Decided (tech-049, 9 December 2026): an architecture is retired when it is no longer proven in use, a published replacement supersedes it, or a component or vendor it depends on is withdrawn, and this capability decides to withdraw it; which role decides between revising and withdrawing the pattern is answered by R-50 (third open register): the Reference architect, with the Observability tooling engineer and the Component maintainer contributing. Decided (tech-050): the read of the register at retirement is the edge `uses` on Recommendation and adoption register."
+  - "Retirement is decided (Architecture & Standards 12; contract guarantee 6): this capability withdraws a retired architecture, tells adopters from the register, has its observability pattern revised or withdrawn and tells Reliability & observability practices. The withdraw operation withdraw-reference-architecture is added (open register 2, tech2-020). No event is written for the withdrawal: the cross-domain contract for the row 'reference architectures' names none yet. Decided (tech-049, 9 December 2026): an architecture is retired when it is no longer proven in use, a published replacement supersedes it, or a component or vendor it depends on is withdrawn, and this capability decides to withdraw it; which role decides between revising and withdrawing the pattern is answered by R-50 (third open register): the Reference architect, with the Observability tooling engineer and the Component maintainer contributing. Decided (tech-050): the read of the register at retirement is the edge `uses` on Recommendation and adoption register."
+  - "Whether the row 'observability patterns' also carries the notice of a withdrawal to Reliability & observability practices is open (contract open question 3). It is a point about the row, not about withdraw-reference-architecture, and was moved here from that operation's open note in approval round 7."
   - "No operation enters a published architecture in the Recommendation and adoption register: whether it is a recommendation is undecided (contract open question 5)."
   - "Other journeys use this capability (tech:journey/technical-risk-reporting, pt:journey/architecture-decision); those uses are outside this design."

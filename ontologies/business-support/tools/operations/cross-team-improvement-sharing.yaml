@@ -1,4 +1,6 @@
-# Tool design for the capability "Cross-team improvement sharing" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/cross-team-improvement-sharing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # improvement brought back, or lets anyone outside the team direct what it adopts.
 
 id: "bss:tools/operations/cross-team-improvement-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/cross-team-improvement-sharing"
 contract: "bss:catalog/contract/cross-team-improvement-sharing"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/cross-team-improvement-sharing/list-improvements-to-show"
+    proposed: true
+    proposed_note: "Its only error is the draft code own-process-change-not-found, on a Proposed error row."
     purpose: "List the process changes the team adopted and carried out, which it may offer to show at a walk."
     kind: query
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/cross-team-improvement-sharing/propose-improvement-for-walk"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed, the code own-walk-participation-by-ai-agent is draft, and no code exists for guarantee 5."
     purpose: "Offer a carried-out process change of the team that is in use to show at a kaizen and gemba walk; the offer starts a walk."
     kind: command
     when_to_use: >-
@@ -88,6 +95,8 @@ operations:
     open_note: "The route to Team & individual coaching is decided (steward survey, open register bss-066; contract open question 1, settled). Settled by the steward survey: showing needs no consensus of its own (Team Management 4), only the process is shown (Team Management 14), and the offer, saying the change is in use, starts an optional walk (Coaching & Advice 9 and 10); no error code is yet defined for a showing that would break guarantee 5."
 
   - id: "bss:operation/cross-team-improvement-sharing/record-improvement-brought-back"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed, the code own-walk-participation-by-ai-agent is draft, and open question 4 is open."
     purpose: "Record an improvement another team showed at a walk as brought back, and pass it to team process improvement."
     kind: command
     when_to_use: >-
@@ -123,6 +132,8 @@ operations:
     open_note: "Whether an AI agent may record is open (contract open question 4). The route from Team & individual coaching into Project management is decided (steward survey, open register bss-066)."
 
   - id: "bss:operation/cross-team-improvement-sharing/list-improvements-brought-back"
+    proposed: true
+    proposed_note: "Its only error is the draft code own-improvement-brought-back-not-found, on a Proposed error row."
     purpose: "List the improvements of other teams the team brought back from walks, as starting points for proposals."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Management member complaint intake" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/management-member-complaint-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # or takes a complaint to the Management Team's consensus.
 
 id: "mgmt:tools/operations/management-member-complaint-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/management-member-complaint-intake"
 contract: "mgmt:catalog/contract/management-member-complaint-intake"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/management-member-complaint-intake/record-complaint"
+    proposed: true
+    proposed_note: "The output row \"Where a received complaint stands in Governance\" and the code management-member-complaint-content are Proposed; contract open question 2 is open."
     purpose: "Record that a complaint about a Management Team member has been received in Governance."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "The Corporate secretary role receives a complaint (Strategy & Governance 14). What a complaint holds is open (contract open question 2)."
 
   - id: "mgmt:operation/management-member-complaint-intake/check-complaint-route"
+    proposed: true
+    proposed_note: "The codes management-member-complaint-not-found and listed-decider-party-to-matter are Proposed; contract open question 4 is open."
     purpose: "Check which route a received complaint takes: Employment & separation with the C-level executives as deciders, or the board."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "A complaint about members at several levels goes wholly to the board, and a coordinator or investigator who is party is replaced (Strategy & Governance 14); how a decider who is party steps out is open (contract open question 4)."
 
   - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
+    proposed: true
+    proposed_note: "The codes management-member-complaint-withdrawn and listed-decider-party-to-matter are Proposed."
     purpose: "Pass a received complaint about a member below C-level to Employment & separation for investigation, naming the C-level executives as deciders."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "Protection of the complainant starts at intake on a new Governance to Organizational well-being row (Strategy & Governance 14; row not yet in the maps). What the complaint holds and a withdrawn complaint are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint-to-board"
+    proposed: true
+    proposed_note: "The code management-member-complaint-withdrawn is Proposed; contract open question 5 is open."
     purpose: "Take a received complaint about a C-level executive to the board, which manages an external investigator and decides the outcome."
     kind: command
     when_to_use: >-
@@ -179,6 +190,8 @@ operations:
     open_note: "Contract open question 5: how a complaint reaches the board and what it hands the external investigator."
 
   - id: "mgmt:operation/management-member-complaint-intake/read-complaint"
+    proposed: true
+    proposed_note: "Its only output row and its only code, management-member-complaint-not-found, are Proposed."
     purpose: "Read where a complaint about a Management Team member stands in Governance: received, passed to Employment & separation, taken to the board."
     kind: query
     when_to_use: >-
@@ -220,9 +233,9 @@ events:
     operation: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
 
 open_questions:
-  - "Who receives a complaint is a parked role question; the Corporate secretary is the graph's candidate owner and the only caller named."
+  - "The Corporate secretary receives a complaint (Strategy & Governance 14) and is the only caller named."
   - "No operation starts the complainant's protection: no context-map row carries anything from Governance to Organizational well-being."
   - "No operation withdraws a complaint: the handling is open (contract, error mgmt.undecided.management-member-complaint-withdrawn). The withdraw verb is not used."
   - "The graph's secondary mode is deterministic (routing follows fixed rules); the route check is a query a person runs, and no automatic routing is designed."
   - "The board is an external party; no cross-domain contract carries the hand-over to it, so no event is emitted for it."
-  - "A complaint is personal data about at least two people; where it is kept in Governance and for how long is open, and no review of the personal-data flags by Data Management & Security has been done."
+  - "A complaint is personal data about at least two people; where it is kept in Governance and for how long is open. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Investor pitching" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/investor-pitching, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # gate is presented; presenting agrees no term.
 
 id: "mgmt:tools/operations/investor-pitching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/investor-pitching"
 contract: "mgmt:catalog/contract/investor-pitching"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/investor-pitching/propose-pitch-material"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract; where the decision to raise sits is open (contract open question 1)."
     purpose: "Prepare the case for investment, sized to the funding need in the capital plan, for the accountable role holder."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "Where the decision to raise sits is a recorded gap (contract open question 1)."
 
   - id: "mgmt:operation/investor-pitching/check-pitch-material-clearance"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.disclosure-clearance-for-due-diligence is draft; contract open questions 2 and 3 are open."
     purpose: "Check whether the pitch material has passed the disclosure gate."
     kind: query
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "What the disclosure policy allows a prospective investor to see, and whether an undertaking of confidence comes first, are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/investor-pitching/record-pitch-presented"
+    proposed: true
+    proposed_note: "Guarantees 3 and 5 (in part) are proposed in the contract and two undecided codes are draft."
     purpose: "Record that a person presented the case, with cleared material, to a prospective investor."
     kind: command
     when_to_use: >-

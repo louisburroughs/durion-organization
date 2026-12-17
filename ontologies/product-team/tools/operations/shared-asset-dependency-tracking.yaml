@@ -1,4 +1,6 @@
-# Tool design for the capability "Shared asset dependency tracking" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/shared-asset-dependency-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # a shared asset, the registry or the MCP catalog.
 
 id: "pt:tools/operations/shared-asset-dependency-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/shared-asset-dependency-tracking"
 contract: "pt:catalog/contract/shared-asset-dependency-tracking"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/shared-asset-dependency-tracking/record-asset-dependency"
+    proposed: true
+    proposed_note: "No versioning convention is defined (contract open question 2), and pt.undecided.shared-model-versioning-convention is a draft code."
     purpose: "Record, or update after an approved response, a shared model, generator or validation tooling version the product ontology depends on."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "No versioning convention is defined for shared models, generators or tooling (contract open question 2)."
 
   - id: "pt:operation/shared-asset-dependency-tracking/check-asset-notice"
+    proposed: true
+    proposed_note: "The registry statuses are not defined (contract open question 1), two sources of the input row \"A notice about a shared asset\" are proposed, and two draft codes are cited."
     purpose: "Match a notice of a changed, withdrawn or faulty shared asset, or of a new version, to the dependency record and list the parts of the ontology affected."
     kind: query
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 16): every new version, fault or withdrawal is notified and faulty or withdrawn models stay findable with a warning. Still open: the registry statuses, and whether generator notices travel on the row 'MCP generators' (contract open questions 1 and 6)."
 
   - id: "pt:operation/shared-asset-dependency-tracking/propose-dependency-response"
+    proposed: true
+    proposed_note: "How code-side effects reach Product engineering is open (contract open question 5), and two draft codes are cited."
     purpose: "Propose how the team responds to a notice: move to a version, adapt the model, regenerate, or stay."
     kind: command
     when_to_use: >-
@@ -210,6 +219,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/shared-asset-dependency-tracking/list-asset-dependencies"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.shared-asset-dependency-not-found, whose error row is proposed."
     purpose: "List the shared assets the product ontology depends on, with their versions."
     kind: query
     when_to_use: >-
@@ -244,6 +255,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/shared-asset-dependency-tracking/record-dependency-risk"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.shared-asset-dependency-not-found, whose error row is proposed."
     purpose: "Record the risk when the team stays, for now, on a faulty or withdrawn shared asset."
     kind: command
     when_to_use: >-
@@ -284,5 +297,5 @@ events:
 open_questions:
   - "One event is consumed, the fault or withdrawal warning for an adopted shared model (added 10 December 2026 under point 23 of The Board's confirmations), on the Technical Team's 'shared model registry' cross-domain contract. Notices about a generator version reach MCP catalog generation, which consumes the release event; no event is emitted, and no row carries code-side effects to Product engineering (contract, Links)."
   - "What the dependency record owes a handover of the ontology is open (contract open question 7)."
-  - "record-dependency-risk records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); added 9 December 2026 (open register pt-102); permissions are to be reassembled."
-  - "The personal-data flags (none) assume shared assets and notices name no person; not reviewed by Data Management & Security."
+  - "record-dependency-risk records the risk when the team stays on a faulty or withdrawn asset (guarantee 8, Product Ontology 16); added 9 December 2026 (open register pt-102)."
+  - "The personal-data flags (none) assume shared assets and notices name no person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

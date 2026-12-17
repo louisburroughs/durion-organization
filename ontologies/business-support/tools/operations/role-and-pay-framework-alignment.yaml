@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/role-and-pay-framework-alignment.
 
 id: "bss:tools/operations/role-and-pay-framework-alignment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/role-and-pay-framework-alignment"
 contract: "bss:catalog/contract/role-and-pay-framework-alignment"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/role-and-pay-framework-alignment/check-materials-alignment"
+    proposed: true
+    proposed_note: "The input \"Notice of a framework change\" is a Proposed row of the contract (contract open question 1)."
     purpose: "Compare what the people-practice training and materials say about roles and pay with the published frameworks."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/role-and-pay-framework-alignment/propose-materials-correction"
+    proposed: true
+    proposed_note: "Draft code framework-change-during-open-vacancy, on a Proposed error row; the approver is decided (Outputs, \"Approved corrections\")."
     purpose: "Prepare a correction that brings the materials' role and pay wording into line with the published frameworks."
     kind: command
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/role-and-pay-framework-alignment/approve-materials-correction"
+    proposed: true
+    proposed_note: "Draft code framework-change-during-open-vacancy, on a Proposed error row; the approver is decided (Outputs, \"Approved corrections\")."
     purpose: "Approve a proposed correction so that the materials carry it."
     kind: command
     when_to_use: >-

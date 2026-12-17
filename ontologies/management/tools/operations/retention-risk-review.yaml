@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/retention-risk-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/reward-and-retention-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/retention-risk-review"
 contract: "mgmt:catalog/contract/retention-risk-review"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/retention-risk-review/propose-retention-risk-review"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed; one draft code."
     purpose: "Compile a retention-risk review from the signals available, with suggested actions, for a person to approve."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "The response to a ready member long unselected is noting, a suggestion, or action within published rates, and engagement signals come in aggregate only (steward survey Human Resources 17). The Technical Team's report counts and names nobody (contract open question 2, settled). Which signals a review draws on is open (contract open question 4)."
 
   - id: "mgmt:operation/retention-risk-review/approve-retention-risk-review"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3 and guarantee 2 are proposed; one draft code."
     purpose: "Approve a compiled retention-risk review, pass its suggested actions to where retention actions are decided and its trends, in aggregate, to people-risk reporting."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Whether the approved review holds personal data, and the level of aggregation for trends, are open (contract open questions 2 and 4; entry, open question 4). What the fairness judgement requires is not recorded."
 
   - id: "mgmt:operation/retention-risk-review/decline-retention-risk-review"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; two draft codes."
     purpose: "Record that a compiled retention-risk review is not approved, and why, so that nothing from it is passed on."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/retention-risk-review/read-retention-risk-review"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; three draft codes; who may read a review is open."
     purpose: "Read a retention-risk review inside Human Resources: an approved one, or inside Talent retention one awaiting approval."
     kind: query
     when_to_use: >-
@@ -196,6 +207,6 @@ operations:
 
 open_questions:
   - "Every hand-over out of this capability stays inside Human Resources (shared kernel), so no event is defined; the Technical Team's report arrives on a cross-domain contract the Technical Team emits on."
-  - "Whether the Technical Team's report names members decides whether propose-retention-risk-review touches personal data from outside Human Resources; flagged true until decided."
-  - "What the Management Team may do about a ready member long unselected is undecided; no operation acts on it."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Settled (steward survey Human Resources 9; Technical Talent Development 5): the Technical Team's report gives counts and names nobody, so that input is not personal data."
+  - "The response to a ready member long unselected is noting, a suggestion, or action within published rates (steward survey Human Resources 17); no operation here acts on it."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Proposed ontology drafting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/proposed-ontology-drafting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # proposed ontology is a draft model and a proposal only.
 
 id: "pt:tools/operations/proposed-ontology-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/proposed-ontology-drafting"
 contract: "pt:catalog/contract/proposed-ontology-drafting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/proposed-ontology-drafting/propose-ontology-outline"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 2 and 4): the guidelines' source is open; two undecided codes."
     purpose: "Puts a drafted outline of the ontology a new product would start from to the Venture proposer for review."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 4: what an outline must contain, where the scope line falls, and how the guidelines and the Domain modeler's modelling reach the capability are not recorded."
 
   - id: "pt:operation/proposed-ontology-drafting/approve-ontology-outline"
+    proposed: true
+    proposed_note: "It cites the draft code pt.undecided.proposed-ontology-content; the output row \"The proposed ontology\" is proposed in part (what it contains)."
     purpose: "Approves a reviewed outline as the proposed ontology and makes it available to Domain modeling & context mapping and to the proposal."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "Settled: the Venture proposer's approval is enough, consensus is for submitting the proposal (Product Evolution 1); the proposing team's Domain modeling & context mapping receives it and keeps it as a draft until authorization (Product Evolution 2)."
 
   - id: "pt:operation/proposed-ontology-drafting/decline-ontology-outline"
+    proposed: true
+    proposed_note: "Its only output, \"An outline returned for change\", is a proposed row of the contract."
     purpose: "Returns an outline that is not approved, with what is to change."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/proposed-ontology-drafting/read-proposed-ontology"
+    proposed: true
+    proposed_note: "Open (who outside the team reads it); the output row \"The proposed ontology\" is proposed in part (what it contains)."
     purpose: "Gives the proposed ontology the Venture proposer has approved."
     kind: query
     when_to_use: >-
@@ -203,6 +214,8 @@ operations:
 
 events:
   - id: "pt:event/proposed-ontology-drafting/proposed-ontology-approved"
+    proposed: true
+    proposed_note: "The contract row \"The proposed ontology\" is proposed in part: what the proposed ontology contains is open."
     direction: emits
     fact: "The proposed ontology: the approved outline of the ontology a new product would start from"
     personal_data: false

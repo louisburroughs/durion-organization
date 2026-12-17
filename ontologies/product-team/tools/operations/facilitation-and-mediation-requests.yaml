@@ -1,4 +1,6 @@
-# Tool design for the capability "Facilitation, coaching and advice requests". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/facilitation-and-mediation-requests, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # approval block.
 
 id: "pt:tools/operations/facilitation-and-mediation-requests"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/facilitation-and-mediation-requests"
 contract: "pt:catalog/contract/facilitation-and-mediation-requests"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/facilitation-and-mediation-requests/read-help-request"
+    proposed: true
+    proposed_note: "pt.not-found.help-request-not-found is draft."
     purpose: "Read whether the team has asked Business Support for help, and for which service."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/facilitation-and-mediation-requests/request-help"
+    proposed: true
+    proposed_note: "Open (contract open question 3): what the request says; pt.undecided.help-request-content is draft."
     purpose: "Ask Business Support for consensus facilitation, conflict coaching or advice."
     kind: command
     when_to_use: >-
@@ -117,6 +124,8 @@ operations:
     open_note: "Contract open question 3 (what the request says). The outputs are marked personal data until it is settled. Settled: who may ask (any member, alone; steward survey, Management 11); the route (Service request intake, on the row 'Requests for consensus facilitation on any matter ...'; Coaching & Advice 4; contract open question 2); facilitation before every escalation (Strategy & Governance 7; open question 5). Second-register confirmation 16."
 
   - id: "pt:operation/facilitation-and-mediation-requests/withdraw-help-request"
+    proposed: true
+    proposed_note: "Open (contract open question 6); pt.not-found.help-request-not-found and bss.undecided.service-request-withdrawn-or-changed are draft."
     purpose: "Withdraw a request the team has made of Business Support."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Contract open question 6: withdrawing or changing a request is not recorded on either side."
 
   - id: "pt:operation/facilitation-and-mediation-requests/record-help-request-closed"
+    proposed: true
+    proposed_note: "pt.not-found.help-request-not-found is draft."
     purpose: "Close the team's record of a request when Business Support reports that the help has ended."
     kind: command
     when_to_use: >-

@@ -1,8 +1,8 @@
 # Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # A bundle marked `described: true` is kept as written; the others are drafts.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: bss:tools/access-capabilities
-status: draft
+status: accepted
 access_capabilities:
 - id: bss:access/access-exception-decision
   label: Deciding access outside the policy's rules
@@ -122,7 +122,7 @@ access_capabilities:
   - bss:role/analytics-methods-steward
 - id: bss:access/analytics-training-content-contributor
   label: Analytics training content contributor
-  description: Put forward the method and reporting-standard content of analytics training for the trainer's approval.
+  description: Put forward and approve the method and reporting-standard content of analytics training, before the trainer approves its delivery.
   described: true
   permissions:
   - bss:permission/analytics-training-delivery/propose-training-release
@@ -576,7 +576,7 @@ access_capabilities:
   - bss:role/contract-counsel
 - id: bss:access/contract-obligations-contribution
   label: Contributing obligations that arise from signed contracts
-  description: Putting forward obligations a signed contract places on Durion, helping draft the change to the view and reading the approved view when revising templates.
+  description: Putting forward obligations a signed contract places on Durion, and helping state the assessed change for Compliance.
   described: true
   permissions:
   - bss:permission/legal-obligation-tracking/hand-over-obligation-change
@@ -1018,7 +1018,6 @@ access_capabilities:
   description: Give teams expense advice, pass a team's budget on for sourcing advice, and review the advice given afterwards.
   described: true
   permissions:
-  - bss:permission/expense-advice/hand-over-team-budget
   - bss:permission/expense-advice/list-expense-advice
   basis: owned_by
   roles:
@@ -1397,7 +1396,7 @@ access_capabilities:
   - bss:role/contract-counsel
 - id: bss:access/legal-obligation-tracking
   label: Tracking the legal obligations that bind Durion
-  description: Putting changes in the law to the outside legal expert service, recording its assessment, bringing the view up to date and approving each change so that Compliance, privacy and contract work receive it.
+  description: Putting changes in the law to the outside legal expert service, recording its assessment and approving each assessed change so that it is passed to Compliance and, for a template's regulatory terms, to Contract support.
   described: true
   permissions:
   - bss:permission/legal-obligation-tracking/hand-over-obligation-change
@@ -1584,7 +1583,7 @@ access_capabilities:
   - bss:role/marketing-analytics-trainer
 - id: bss:access/marketing-training-content-contributor
   label: Marketing training content contributor
-  description: Put forward the method content of marketing training for the trainer's approval.
+  description: Put forward and approve the method content of marketing training, before the trainer approves its delivery.
   described: true
   permissions:
   - bss:permission/marketing-training-delivery/propose-training-release
@@ -3061,14 +3060,13 @@ access_capabilities:
   - bss:role/service-request-coordinator
 - id: bss:access/satisfaction-result-reading
   label: Read satisfaction results for a review
-  description: Reading the reported satisfaction result for a service, to review the catalog and service levels or the people-practice materials. The People-practice trainer's reading rests on the journey map only; no context-map row carries the result to People Enablement.
+  description: Reading the reported satisfaction result for a service, to review the catalog and service levels.
   described: true
   permissions:
   - bss:permission/service-satisfaction-measurement/read-satisfaction-result
   basis: contributes
   roles:
   - bss:role/service-catalog-owner
-  - bss:role/people-practice-trainer
 - id: bss:access/screening-criteria-and-shortlist
   label: Agree screening criteria and hand over the shortlist
   description: Draws up screening criteria with the requesting team, records the team's agreement, and prepares and approves the shortlist with reasons that the team receives.

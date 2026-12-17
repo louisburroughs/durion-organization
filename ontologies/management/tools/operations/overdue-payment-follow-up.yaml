@@ -1,4 +1,6 @@
-# Tool design for the capability "Failed payment follow-up" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/overdue-payment-follow-up, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # stops no service; the retry schedule is not decided.
 
 id: "mgmt:tools/operations/overdue-payment-follow-up"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/billing-operations-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/overdue-payment-follow-up"
 contract: "mgmt:catalog/contract/overdue-payment-follow-up"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/overdue-payment-follow-up/record-payment-retry"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; draft code mgmt.undecided.payment-retry-schedule-not-defined; the retry schedule is open (contract open question 1)."
     purpose: "Retry a failed card payment or prepayment draw-down and record whether the overdue fee was collected."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The retry schedule is not decided (contract open question 1)."
 
   - id: "mgmt:operation/overdue-payment-follow-up/record-follow-up-outcome"
+    proposed: true
+    proposed_note: "Draft codes mgmt.not-found.failed-payment-not-found and mgmt.undecided.failed-payment-resolution-not-defined; when follow-up ends is open (contract open questions 1 and 2)."
     purpose: "Record that follow-up of a failed payment has ended, paid or unpaid, and pass an unpaid one to the non-payment service stop."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "When follow-up ends, and what resolves it beside payment, are not decided (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/overdue-payment-follow-up/issue-payment-reminder"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.payment-reminder-not-defined; whether a reminder is sent is open (contract open question 3)."
     purpose: "Remind a customer that a fee is overdue while it is followed up."
     kind: command
     when_to_use: >-
@@ -134,6 +143,8 @@ operations:
     open_note: "Whether a reminder is sent, its content, channel and timing are open (contract open question 3)."
 
   - id: "mgmt:operation/overdue-payment-follow-up/read-failed-payment"
+    proposed: true
+    proposed_note: "Draft codes mgmt.not-found.failed-payment-not-found and mgmt.undecided.payment-question-answer-limits; the limits on AI answers are open (contract open question 4)."
     purpose: "Read where the follow-up of a subscription's failed payment stands."
     kind: query
     when_to_use: >-

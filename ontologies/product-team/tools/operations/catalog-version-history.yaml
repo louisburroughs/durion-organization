@@ -1,4 +1,6 @@
-# Tool design for the capability "Catalog version history" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/catalog-version-history, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # decided (Product Evolution 16; R-39, 10 December 2026).
 
 id: "pt:tools/operations/catalog-version-history"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/catalog-version-history"
 contract: "pt:catalog/contract/catalog-version-history"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/catalog-version-history/record-approved-version"
+    proposed: true
+    proposed_note: "Input row \"When the version came into force\" (From, in part) is proposed in the contract; no row carries the release."
     purpose: "Record an approved version of a term or rule in the history, with when it came into force and who approved it."
     kind: command
     when_to_use: >-
@@ -67,9 +72,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "The moment in force was decided 7 December 2026 (Product Evolution 16: from release). What is recorded as the approver was decided 10 December 2026 (third open register, R-39; contract open question 4 and guarantee 10)."
+    open_note: "The moment in force was decided 7 December 2026 (Product Evolution 16: from release). What is recorded as the approver was decided 10 December 2026 (third open register, R-39; contract guarantee 10)."
 
   - id: "pt:operation/catalog-version-history/record-source-withdrawal-note"
+    proposed: true
+    proposed_note: "The code pt.not-found.evidence-package-not-found is draft and is not in this contract's error table."
     purpose: "Record that a source behind evidence already handed over was withdrawn, as a note on the evidence's provenance."
     kind: command
     when_to_use: >-
@@ -99,9 +106,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Decided 9 December 2026 (open register pt-006). The permission is to be added when permissions are regenerated."
+    open_note: "Decided 9 December 2026 (open register pt-006)."
 
   - id: "pt:operation/catalog-version-history/read-version-in-force"
+    proposed: true
+    proposed_note: "The code pt.not-found.catalog-version-not-found is draft."
     purpose: "Establish which version of a term or rule was in force at a given time, and who approved it."
     kind: query
     when_to_use: >-
@@ -134,10 +143,12 @@ operations:
         - "pt:role/continuity-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "A version is in force from release (Product Evolution 16). The approver is a team decision record id or a role id, never a person (R-39, 10 December 2026), so the output is no longer flagged as personal data. Still open: the output's receiver is not fixed ('open')."
+    open: false
+    open_note: "A version is in force from release (Product Evolution 16). The approver is a team decision record id or a role id, never a person (R-39, 10 December 2026), so the output is no longer flagged as personal data. The output goes to the calling role (contract output row)."
 
   - id: "pt:operation/catalog-version-history/record-generated-version-tie"
+    proposed: true
+    proposed_note: "Where the tie is recorded, and for which generated things, is open (contract open question 2)."
     purpose: "Record which catalog version contracts, API documentation, permissions and the MCP catalog were generated from."
     kind: command
     when_to_use: >-
@@ -168,9 +179,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the tie is recorded here or in Contracts & MCP tool catalog, and for which generated things, is not recorded (contract open question 5)."
+    open_note: "Whether the tie is recorded here or in Contracts & MCP tool catalog, and for which generated things, is not recorded (contract open question 2)."
 
   - id: "pt:operation/catalog-version-history/check-history-completeness"
+    proposed: true
+    proposed_note: "Output row \"The whole catalog history, with its holds, for a transfer\" (To) is proposed in the contract; whether evidence is part of the history is open (contract open question 3)."
     purpose: "Tell whether the whole history, with its holds, is ready to pass on a transfer of the ontology."
     kind: query
     when_to_use: >-
@@ -200,13 +213,15 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided 7 December 2026 (Product Evolution 15, confirmed as settling contract open question 1 on 10 December 2026): the whole history passes to the receiving team, which holds it, with its holds. The approver recorded is never a person (R-39, 10 December 2026). Still open: whether evidence behind a version is part of the history (contract open question 6)."
+    open_note: "Decided 7 December 2026 (Product Evolution 15, confirmed 10 December 2026; contract guarantee 8): the whole history passes to the receiving team, which holds it, with its holds. The approver recorded is never a person (R-39, 10 December 2026). Still open: whether evidence behind a version is part of the history (contract open question 3)."
 
   - id: "pt:operation/catalog-version-history/record-legal-hold"
+    proposed: true
+    proposed_note: "Input row \"That a legal hold covers catalog history the team holds, or no longer does\" (From) is proposed and the code pt.not-found.catalog-version-not-found is draft; how a hold reaches the team is open (contract open question 1)."
     purpose: "Record that a legal hold is applied to, or lifted from, catalog history the team holds."
     kind: command
     when_to_use: >-
-      Use it when Records management & retention tells the team that a legal hold covers catalog history it
+      Use it when the team is told, from Records management & retention, that a legal hold covers catalog history it
       holds, or that the hold is lifted.
     when_not_to_use: >-
       The team sets no hold of its own and lifts none by itself. It produces no record for whoever asked
@@ -216,7 +231,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No context-map row carries it to Catalog stewardship & change control (contract open question 3). Whether a hold names a person is not recorded."
+        note: "No context-map row carries it to Catalog stewardship & change control (contract open question 1). Whether a hold names a person is not recorded."
     outputs:
       - fact: "That a legal hold is applied or lifted on the catalog history"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -232,9 +247,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a hold reaches the team and how the team confirms it are not recorded (contract open question 3)."
+    open_note: "How a hold reaches the team and how the team confirms it are not recorded (contract open question 1)."
 
   - id: "pt:operation/catalog-version-history/dispose-catalog-history"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in part, input row \"How long catalog history is kept\" is proposed and two codes are draft; no retention period is set (contract open question 1)."
     purpose: "Dispose of catalog history when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-
@@ -248,7 +265,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "No period is recorded and no context-map row carries the schedule to the team (contract open question 3)."
+        note: "No period is recorded and no context-map row carries the schedule to the team (contract open question 1)."
       - fact: "That a legal hold covers catalog history the team holds, or no longer does"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -271,13 +288,13 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No retention period is set for catalog history and whether it is ever disposed of is not recorded, so every call stops on pt.undecided.catalog-history-retention-period (contract open question 3)."
+    open_note: "No retention period is set for catalog history and whether it is ever disposed of is not recorded, so every call stops on pt.undecided.catalog-history-retention-period (contract open question 1)."
 
 events: []
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Catalog stewardship & change control with Records management & retention or with Product succession & continuity (contract, Links)."
-  - "No operation passes the history to a receiving team or successors, or changes who holds it: the whole history passes with its holds (Product Evolution 15), but who holds it afterwards is not recorded (contract open question 1)."
+  - "No operation passes the history to a receiving team or successors, or changes who holds it: the whole history passes with its holds (Product Evolution 15), and the receiving team holds it from then on (contract guarantee 8)."
   - "No operation produces records for a dispute or a request: that is Records production in the Business Support Team (pt:journey/ontology-records-request, stage 4)."
-  - "No operation records the evidence behind a version: whether it is part of the history is not recorded (contract open question 6)."
-  - "The approver is recorded as a team decision record id or a role id, never a person's name (R-39, 10 December 2026), so the approver flags were set to no personal data; the flags have not been reviewed by Data Management & Security."
+  - "No operation records the evidence behind a version: whether it is part of the history is not recorded (contract open question 3)."
+  - "The approver is recorded as a team decision record id or a role id, never a person's name (R-39, 10 December 2026), so the approver flags were set to no personal data. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

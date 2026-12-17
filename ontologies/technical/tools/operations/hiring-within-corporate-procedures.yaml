@@ -1,4 +1,6 @@
-# Tool design for the capability "Hiring within corporate procedures". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/hiring-within-corporate-procedures, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # Management Team.
 
 id: "tech:tools/operations/hiring-within-corporate-procedures"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/hiring-within-corporate-procedures"
 contract: "tech:catalog/contract/hiring-within-corporate-procedures"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/hiring-within-corporate-procedures/check-hire-readiness"
+    proposed: true
+    proposed_note: "The content of the input row \"The hiring procedures\" is proposed; it cites the draft code mgmt.undecided.hiring-procedures-not-defined."
     purpose: "Check what a hire still lacks before it can be handed over: the team's selection, the published role and the hiring procedures."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
   # is the hiring team's own check, a check and not an approval, and is not part of this capability.
 
   - id: "tech:operation/hiring-within-corporate-procedures/propose-hire-hand-over"
+    proposed: true
+    proposed_note: "It cites the draft code mgmt.undecided.hiring-procedures-not-defined; what is handed over is open (contract open question 5)."
     purpose: "Prepare the hand-over of the team's selected hire from the selection and the published role."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "What is handed over beyond the selected person's identity and the published role is open (contract open question 5); the procedures to check against are not defined (open question 2)."
 
   - id: "tech:operation/hiring-within-corporate-procedures/approve-hire-hand-over"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; whether the approval stays at all is open (contract open question 4)."
     purpose: "Approve the prepared hand-over of the team's selected hire."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "What the approval covers, on what grounds it may be withheld, and whether it stays at all (the common version leaves it out) are open (contract open question 4)."
 
   - id: "tech:operation/hiring-within-corporate-procedures/hand-over-selected-hire"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are proposed; it cites the draft code tech.not-ready.hand-over-not-approved."
     purpose: "Hand the team's selected hire over to the Management Team for employment."
     kind: command
     when_to_use: >-

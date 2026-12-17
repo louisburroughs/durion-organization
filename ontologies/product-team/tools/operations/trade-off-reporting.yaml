@@ -1,4 +1,6 @@
-# Tool design for the capability "Trade-off reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/trade-off-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # coordinator has checked it is fair and complete and approved it.
 
 id: "pt:tools/operations/trade-off-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/trade-off-reporting"
 contract: "pt:catalog/contract/trade-off-reporting"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/trade-off-reporting/propose-trade-off-report"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; three draft undecided codes; contract open questions 1 to 3."
     purpose: "Draft a report that sets out the options in a trade-off and their consequences in scope, time and capacity."
     kind: command
     when_to_use: >-
@@ -88,6 +93,8 @@ operations:
     open_note: "Contract open questions 1 (what a report contains), 2 (capacity) and 3 (how the budget effect reaches the report)."
 
   - id: "pt:operation/trade-off-reporting/approve-trade-off-report"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 1 and 2 are Proposed; who approves is open (contract open question 4)."
     purpose: "Approve a drafted trade-off report as fair and complete, so that it is put to the team for its consensus decision."
     kind: command
     when_to_use: >-
@@ -131,6 +138,8 @@ operations:
     open_note: "Contract open question 4: who approves; the approver here is the capability's candidate owner."
 
   - id: "pt:operation/trade-off-reporting/read-trade-off-report"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are Proposed; draft code pt.not-ready.trade-off-report-not-approved."
     purpose: "Read the approved trade-off report for a trade-off before the team."
     kind: query
     when_to_use: >-
@@ -172,4 +181,4 @@ open_questions:
   - "No event is written: the row 'progress & trade-offs' runs inside the Management domain (Project management to Consensus decisions & escalation), so no cross-domain contract carries it; the approved report is an output fact."
   - "No context-map row links Project management with Team budget & P&L, so the budget effect is named as an input fact from the Team finance steward (contract open question 3)."
   - "The graph has no role id for a team member as such, so 'the members read the report' cannot be expressed in callers.roles. Settled (R-34, The Board's choice, third open register): no such role is added; the callers stay the existing roles."
-  - "Whether a report holds personal data depends on whether it names a member's capacity; the outputs are flagged false until capacity is defined (contract open question 2). No review by Data Management & Security has been done."
+  - "Whether a report holds personal data depends on whether it names a member's capacity; the outputs are flagged false until capacity is defined (contract open question 2). No decision settles this flag; the round 7 review left it a proposal."

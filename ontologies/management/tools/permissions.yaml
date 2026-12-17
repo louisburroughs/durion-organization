@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: mgmt:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:
@@ -531,7 +531,7 @@ permissions:
   kind: query
   operations:
   - mgmt:operation/board-reporting/read-board-decision
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Lets the holder see what the board decided on a matter that was put to it, including that it has not decided or did not approve.
@@ -551,7 +551,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/board-reporting/approve-board-pack
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: none
   description: Lets the holder approve an assembled board pack as what the board will receive; a person only, never an AI agent.
@@ -561,7 +561,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/board-reporting/issue-board-pack
-  personal_data: false
+  personal_data: true
   approval: true
   ai_agent: none
   description: Lets the holder pass the approved board pack to the board; a person only, never an AI agent.
@@ -1601,7 +1601,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/control-testing/propose-control-test-result
-  personal_data: true
+  personal_data: false
   approval: true
   ai_agent: unattended
   description: Lets the holder, or an AI agent acting for them, draft the result of a test of whether a required control works; the draft counts for nothing until the Compliance officer approves it.
@@ -3076,16 +3076,6 @@ permissions:
   ai_agent: with_person
   description: Assemble a handed-back chargeback's evidence and history, which may identify the cardholder, into a claim file and put the takeover to the Disputes and claims coordinator.
   described: true
-- id: mgmt:permission/escalated-chargeback-takeover/approve-takeover
-  capability: mgmt:capability/escalated-chargeback-takeover
-  kind: command
-  operations:
-  - mgmt:operation/escalated-chargeback-takeover/approve-takeover
-  personal_data: true
-  approval: true
-  ai_agent: none
-  description: Accept a handed-back chargeback as a legal claim of the corporation, so that it is handled from then on in Disputes & claims.
-  described: true
 - id: mgmt:permission/escalated-chargeback-takeover/decline-takeover
   capability: mgmt:capability/escalated-chargeback-takeover
   kind: command
@@ -3765,16 +3755,6 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Prepare, from the incident facts Organizational well-being reported back, the health and safety content of a filing or a report to an authority, for approval; it may hold facts about a person's health.
-  described: true
-- id: mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
-  capability: mgmt:capability/health-and-safety-obligation-tracking
-  kind: command
-  operations:
-  - mgmt:operation/health-and-safety-obligation-tracking/approve-health-and-safety-content
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Approve prepared health and safety content or a report so that it is supplied for a filing or released to be made to an authority.
   described: true
 - id: mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
   capability: mgmt:capability/health-and-safety-obligation-tracking
@@ -5721,7 +5701,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/own-deadlock-handling/record-coaching-outcome
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: none
   description: Record whether the Management Team reached consensus after coaching or the coaching did not resolve the matter, never what was said in coaching.
@@ -5731,7 +5711,7 @@ permissions:
   kind: command
   operations:
   - mgmt:operation/own-deadlock-handling/request-steps-already-taken
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: none
   description: TODO

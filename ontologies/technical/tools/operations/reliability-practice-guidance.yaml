@@ -1,4 +1,6 @@
-# Tool design for the capability "Reliability practice guidance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/reliability-practice-guidance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/reliability-practice-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reliability-practice-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/reliability-practice-guidance"
 contract: "tech:catalog/contract/reliability-practice-guidance"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/reliability-practice-guidance/propose-reliability-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 and the rows \"Measurement tooling view\" and \"The drafted practice, awaiting acceptance\" are proposed in the contract; tech.undecided.reliability-targets-and-customer-commitments is draft."
     purpose: "Draft a reliability practice on service-level targets or runbooks, new or revised, for the Reliability practice engineer to accept or decline."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "Targets against customer commitments are open (contract open question 4)."
 
   - id: "tech:operation/reliability-practice-guidance/publish-reliability-practice"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are proposed in the contract; three codes are draft; what is checked before acceptance is open (contract open question 5)."
     purpose: "Accept a drafted reliability practice and offer it to every Product Team."
     kind: command
     when_to_use: >-
@@ -108,9 +115,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "What is checked before acceptance is open (contract open question 5). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
+    open_note: "What is checked before acceptance is open (contract open question 5). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE (open register tech-074)."
 
   - id: "tech:operation/reliability-practice-guidance/decline-reliability-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; two codes are draft."
     purpose: "Decline a drafted reliability practice, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/reliability-practice-guidance/list-reliability-practices"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are proposed in the contract; tech.not-found.no-reliability-practice-offered is draft."
     purpose: "List the reliability practices on service-level targets and runbooks offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -192,4 +203,4 @@ open_questions:
   - "A lesson from a team's post-incident review reaches propose-reliability-practice through Incident practice guidance (decision, Delivery Practices & Tooling 3)."
   - "No operation hands a practice to Adoption documentation: no context-map row carries it (contract open question 6)."
   - "No operation withdraws a superseded practice (contract open question 7)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the capability offers practices and runs nothing in a product."

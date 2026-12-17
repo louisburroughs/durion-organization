@@ -4,6 +4,7 @@ Structural changes to this catalog, newest first: entries added, moved, retired 
 
 ## 2026-12-16
 
+- Approval round 7: this team's 156 tool designs (`tools/operations/`) accepted (`status: accepted`, `version: 1.0.0`, the capability entry's steward and a `decision` field naming the Management domain map row of 16 December 2026), covering only the operations and events a decision settles: 636 of 677 operations and 45 of 139 events carry `proposed: true` and stay proposals, as do mode, provider and realization. `permissions.yaml`, `access-capabilities.yaml` and `lexicon.yaml` were reassembled and follow. Nothing is implemented. Ledger: `ontologies/management/domain-models/reviews/approval/round-7-tool-designs/ROUND-7.md`.
 - Approval round 6: this catalog's 218 contracts accepted (`status: accepted`, `version: 1.0.0`, a steward role and a `decision` field naming the Management domain map row of 16 December 2026), covering only the terms a decision settles; 1,815 terms or parts of terms are marked *Proposed* and stay proposals. 508 error codes in `contracts/errors.md` accepted (Status column); `undecided` codes and codes used only by proposed rows stay draft. Ledger: `ontologies/management/domain-models/reviews/approval/round-6-contracts/ROUND-6.md`.
 
 ## 2026-12-15

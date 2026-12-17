@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/payroll-tax-withholding"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/payroll-tax-withholding"
 contract: "mgmt:catalog/contract/payroll-tax-withholding"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/payroll-tax-withholding/record-withholding-set-up"
+    proposed: true
+    proposed_note: "The Inputs row on the facts the employee supplies is proposed; draft code mgmt.undecided.withholding-facts-not-given."
     purpose: "Set up a new employee's tax withholding under the rules published for where the person works."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "What must be collected for a new employee beyond the federal certificate is state law that is not in the RAG (contract open questions 1 and 3); nothing is built in beyond 'the published rules'."
 
   - id: "mgmt:operation/payroll-tax-withholding/record-payroll-tax-registration"
+    proposed: true
+    proposed_note: "The Outputs row is proposed in part; which states apply and what each requires is not in the RAG."
     purpose: "Register for a state's payroll tax withholding and unemployment accounts where Durion has none yet."
     kind: command
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "Which states apply, and what each requires, is state law not in the RAG; no context-map row connects state authorities to Payroll & benefits."
 
   - id: "mgmt:operation/payroll-tax-withholding/record-new-hire-report"
+    proposed: true
+    proposed_note: "Content, timing and party of the state new-hire report are proposed in the Outputs row."
     purpose: "Report a new employee to the state where the person works, as Compliance has published the obligation."
     kind: command
     when_to_use: >-
@@ -131,6 +140,8 @@ operations:
     open_note: "What a report holds and by when it is due is state law not in the RAG; no context-map row connects the state agency to Payroll & benefits."
 
   - id: "mgmt:operation/payroll-tax-withholding/check-withholding-set-up"
+    proposed: true
+    proposed_note: "It cites mgmt.not-ready.payroll-rules-not-published-for-work-location on an error row the contract marks proposed."
     purpose: "Say whether a new employee's tax withholding is set up."
     kind: query
     when_to_use: >-
@@ -164,4 +175,4 @@ operations:
 open_questions:
   - "The rules come from Compliance across a domain boundary; the context-map row has no cross-domain contract and Compliance owns what is exposed, so the rules are an input fact and no event is defined."
   - "Payroll tax registration and state new-hire reporting sit here (steward survey Human Resources 7): record-payroll-tax-registration and record-new-hire-report go to external parties that no context-map row yet connects to Payroll & benefits."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

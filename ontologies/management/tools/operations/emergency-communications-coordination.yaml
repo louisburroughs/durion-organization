@@ -1,4 +1,6 @@
-# Tool design for the capability "Emergency communications coordination". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/emergency-communications-coordination, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -6,9 +8,10 @@
 # no command runs unattended, and no AI agent approves or withholds a message.
 
 id: "mgmt:tools/operations/emergency-communications-coordination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/emergency-communications-coordination"
 contract: "mgmt:catalog/contract/emergency-communications-coordination"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed in part and the Inputs row \"The facts of the emergency\" is Proposed; one code is draft."
     purpose: "Draft, with AI help, the messages each outside audience needs during a declared emergency, from the facts and any prepared breach notice."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "No row brings the facts or the prepared notices into Brand & corporate communications (contract open question 3)."
 
   - id: "mgmt:operation/emergency-communications-coordination/approve-emergency-message"
+    proposed: true
+    proposed_note: "Open: who approves which message; guarantee 3 is Proposed in part and the code mgmt.undecided.communication-approver-by-kind is draft."
     purpose: "Record a role holder's approval of one emergency message for one audience, once it has passed the disclosure gate."
     kind: command
     when_to_use: >-
@@ -73,10 +80,10 @@ operations:
         personal_data: false
         required: always
       - fact: "That the message has passed the disclosure gate"
-        from: "mgmt:subdomain/compliance"
+        from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "With the Governance half, the check against the disclosure policy. Open: how the halves combine; no row to Compliance."
+        note: "The gate gives one decision in Disclosure policy, with Compliance's check as an input to it (Strategy & Governance 10)."
       - fact: "The approval, or the decision to withhold"
         from: "mgmt:role/brand-communications-steward"
         personal_data: false
@@ -103,6 +110,8 @@ operations:
     open_note: "Who approves which message is open (contract open question 2). A breach notice is not approved here (Data Management & Security 7)."
 
   - id: "mgmt:operation/emergency-communications-coordination/decline-emergency-message"
+    proposed: true
+    proposed_note: "The Outputs row \"The withholding with reasons\" is Proposed and the code mgmt.undecided.communication-approver-by-kind is draft."
     purpose: "Record that a role holder withholds an emergency message, with the reasons."
     kind: command
     when_to_use: >-
@@ -134,6 +143,8 @@ operations:
     open_note: "Who is told of a withholding (the role or subdomain that brought the message) is not recorded on any row."
 
   - id: "mgmt:operation/emergency-communications-coordination/publish-emergency-message"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed in part and the code mgmt.undecided.communication-correction-or-withdrawal is draft."
     purpose: "Release an approved emergency message to its outside audience, or pass it to the Product Team that delivers it to its own customers, and record what was said."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
     open_note: "Which other outside audiences and channels have no row (contract open question 3)."
 
   - id: "mgmt:operation/emergency-communications-coordination/read-emergency-message-record"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.emergency-message-record-not-found is draft; what the record holds and who reads it are open."
     purpose: "Read which messages were approved and sent to which audience during a declared emergency."
     kind: query
     when_to_use: >-
@@ -222,4 +235,4 @@ events:
 open_questions:
   - "Settled (The Board, second confirmation cycle, C-24; Q-141): this capability is the one emitter of the approved emergency message; corporate communications no longer emits it. It is consumed by pt:operation/incident-intake-and-reporting/issue-emergency-message; support-request-handling no longer delivers it."
   - "No event carries messages to and from Compliance's check: no context-map row. Breach notices are approved in Privacy & data protection (Data Management & Security 7)."
-  - "No operation receives the declaration as an event: the row from Enterprise risk is owned on that side and has no contract yet."
+  - "The declaration comes in as an event on Enterprise risk's contract (listed above), consumed by propose-emergency-messages."

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/service-performance-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/service-performance-review"
 contract: "mgmt:catalog/contract/service-performance-review"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/service-performance-review/check-performance-against-agreement"
+    proposed: true
+    proposed_note: "Precondition 3 and the input row \"The usage reports issued\" are Proposed and three undecided codes are draft; when a review falls due and how the reports arrive are open."
     purpose: "Compare a service's reported performance and usage for the period with its agreement in force and published service levels, by rule."
     kind: query
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "How the reports reach Shared services management, and when a review falls due, are open (contract open questions 1 and 4)."
 
   - id: "mgmt:operation/service-performance-review/propose-review"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 3, the input \"The satisfaction result\" and the output \"The drafted service performance review\" are Proposed; two undecided codes are draft."
     purpose: "Draft the review of a service against its agreement and published service levels, and at a follow-up whether the improvements agreed last time were made."
     kind: command
     when_to_use: >-
@@ -87,7 +94,7 @@ operations:
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: open
-        note: "Whether a review needs it is open (entry, open question 6); personal data pending Privacy & data protection's review."
+        note: "Whether a review needs it is open (entry, open question 6). No decision settles this flag; the round 7 review left it a proposal."
       - fact: "The improvements agreed at the previous review"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
@@ -119,6 +126,8 @@ operations:
     open_note: "Technical Team services and a review with no satisfaction result are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/service-performance-review/approve-review"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and two undecided codes are draft; guarantees 7 and 8 (Shared Operations 11) are decided."
     purpose: "Approve a drafted review, making it the service performance review result for the service and period."
     kind: command
     when_to_use: >-
@@ -148,6 +157,7 @@ operations:
       - "mgmt.not-ready.service-performance-review-not-approved"
       - "mgmt.undecided.service-review-without-satisfaction-result"
       - "mgmt.undecided.service-review-publication-to-product-teams"
+      - "mgmt.not-permitted.review-improvement-binds-providing-team"
     permission: "mgmt:permission/service-performance-review/approve-review"
     callers:
       roles:
@@ -160,9 +170,11 @@ operations:
       moment: before_effect
       what_is_approved: "The review result for the service and period."
     open: true
-    open_note: "Improvements are proposals the providing team adopts or declines, and lasting shortfalls feed an agreement change (Shared Operations 11). What makes a shortfall lasting, the context-map row to the providing team, and publication to Product Teams are open (contract open questions 2 and 4). The providing team's answer to a proposal is an input at the next review, not a command here; the new code `mgmt.not-permitted.review-improvement-binds-providing-team` is to be defined in errors.md."
+    open_note: "Improvements are proposals the providing team adopts or declines, and lasting shortfalls feed an agreement change (Shared Operations 11). What makes a shortfall lasting, the context-map row to the providing team, and publication to Product Teams are open (contract open questions 2 and 4). The providing team's answer to a proposal is an input at the next review, not a command here."
 
   - id: "mgmt:operation/service-performance-review/decline-review"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.declined.service-performance-review-declined is draft."
     purpose: "Decline a drafted review, so that no result is recorded for it."
     kind: command
     when_to_use: >-
@@ -202,6 +214,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/service-performance-review/read-review-result"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and two codes are draft; publication to Product Teams is open (contract open question 4)."
     purpose: "Read the approved service performance review result for a service and period."
     kind: query
     when_to_use: >-
@@ -233,6 +247,6 @@ operations:
     open_note: "Whether Business Support's or the Technical Team's roles may read the result, and over which row, is open (contract open question 4)."
 
 open_questions:
-  - "Written for mgmt:journey/service-performance-review, stages 3 and 6, and Business Support services only; Technical Team services have no measurement."
+  - "Written for mgmt:journey/service-performance-review, stages 3 and 6, and Business Support services only; Technical Team services are reviewed on simple measures (Shared Operations 10), which are not yet named."
   - "The reports are input facts from Business Support's Service usage & demand reporting; no context-map row or cross-domain contract carries them, so no event is defined."
-  - "The review result crosses to no other team over a row, so no event is emitted."
+  - "The review result goes to the providing team over its own context-map row (Shared Operations 11; mgmt-075); no event is written for it yet."

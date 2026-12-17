@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/post-incident-review, for one journey only:
 # declaring and coordinating an emergency (mgmt:journey/cross-team-emergency, stage 7).
 #
@@ -7,9 +9,10 @@
 # policy, sets a team's practice or reviews the Management Team's coordination of an emergency.
 
 id: "bss:tools/operations/post-incident-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/post-incident-review"
 contract: "bss:catalog/contract/post-incident-review"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/post-incident-review/propose-post-incident-findings"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed in the contract; whether the review covers a declared emergency's coordination is open (contract open question 1); one draft code."
     purpose: "Draft the timeline, findings and lessons of a contained and recovered security incident, for approval."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Whether the review covers a declared emergency's coordination, and what the record holds about people, are open (contract open questions 1 and 4)."
 
   - id: "bss:operation/post-incident-review/approve-post-incident-findings"
+    proposed: true
+    proposed_note: "Part of guarantee 1 and guarantee 5 are proposed in the contract; what approving with the affected team requires is open (contract open question 3); one draft code."
     purpose: "Approve or decline the draft findings and lessons of a review, with the affected team."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "What approving 'with the affected team' requires of the team is open (contract open question 3)."
 
   - id: "bss:operation/post-incident-review/hand-over-post-incident-lessons"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract; no route to Enterprise risk for lessons (contract open question 2); two draft codes."
     purpose: "Hand approved lessons to Security policy & risk and, as advice, to the affected team."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: "No route to Enterprise risk for lessons, and lessons are not listed in the incident-handling cross-domain contract (contract open questions 2 and 5)."
 
   - id: "bss:operation/post-incident-review/read-post-incident-review"
+    proposed: true
+    proposed_note: "Precondition 4, part of guarantee 1 and guarantee 5 are proposed in the contract; who may read which part is open (contract open question 4); two draft codes."
     purpose: "Read the approved findings and lessons of a review."
     kind: query
     when_to_use: >-
@@ -195,4 +206,4 @@ open_questions:
   - "No context-map row carries lessons from Security operations & incident response to Enterprise risk (continuity plan, risk register), so no event or output is defined there (contract open question 2)."
   - "The incident-handling cross-domain contract does not list lessons, so no event to the Product Team's SRE is defined (contract open question 5)."
   - "Whether a corporate review of a declared emergency exists is open (contract open question 1); no operation reviews the Management Team's coordination."
-  - "Personal data is marked true for the incident record, drafts and review record because they may name people or accounts; to be reviewed against a privacy requirement, none of which is written."
+  - "Personal data is marked true for the incident record, drafts and review record because they may name people or accounts; to be reviewed against the privacy requirements, whose text is in the accepted policy (points 7 to 17) and is not yet published."

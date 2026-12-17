@@ -1,4 +1,6 @@
-# Tool design for the capability "Placed person admission" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/placed-person-admission, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # and pass it on. No operation compares people or keeps a count or profile.
 
 id: "tech:tools/operations/placed-person-admission"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/placed-person-admission"
 contract: "tech:catalog/contract/placed-person-admission"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/placed-person-admission/record-admission"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part: the clause that AI never consents for a member."
     purpose: "Record that the Technical Team has decided by consensus to admit a placed person, and hand the person on."
     kind: command
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/placed-person-admission/record-decline"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part: the clause that AI never consents for a member."
     purpose: "Record that the Technical Team has decided by consensus to decline a placed person, and give the decline to Technical team placement."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
   # Proposal (fourth open register, tech4-036; designed by tech-talent-development, adopted by
   # tech-team-management on the tmlu-record-keeping pattern). Rests on P-74 and P-29 (drafts).
   - id: "tech:operation/placed-person-admission/record-decline-record-legal-hold"
+    proposed: true
+    proposed_note: "A Proposal (tech4-036): how the hold reaches the team is not described and no context-map row carries it."
     purpose: "Record that a legal hold is applied to, or lifted from, a decline record the team keeps."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: "A Proposal. How the hold reaches the team and how the team confirms it is applied are not described. P-29 is a draft the agent flags as needing evidence."
 
   - id: "tech:operation/placed-person-admission/dispose-decline-record"
+    proposed: true
+    proposed_note: "It cites two draft codes on error rows the contract marks proposed."
     purpose: "Dispose of a decline record when its keeping period has passed and no legal hold covers it."
     kind: command
     when_to_use: >-
@@ -214,9 +225,11 @@ operations:
 
 events:
   # Fifth open register, tech5-018: the contract for the decline exists (open register tech-019).
-  # The event id is a Proposal of tech-team-management; Talent acquisition's consuming entry
-  # (record-placement-decline) is for mgmt-human-resources.
+  # The event id is a Proposal of tech-team-management; Talent acquisition consumes it in
+  # technical-team-placement.yaml.
   - id: "tech:event/placed-person-admission/placement-declined"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id a Proposal (tech5-018)."
     direction: emits
     fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
     personal_data: true
@@ -227,4 +240,4 @@ events:
 open_questions:
   - "Corrected (tech5-018, fifth open register): the decline's crossing to Talent acquisition has its cross-domain contract, tech:catalog/contract/membership-hiring-to-talent-acquisition-declined-placement (open register tech-019); the event placement-declined is a Proposal."
   - "Settled (tech5-041): Team Management keeps the decline record in this capability, and Talent Development keeps no copy; how long it is kept is decided by P-74 (10 December 2026), a legal hold overrides disposal (P-29, fourth open register); record-decline-record-legal-hold and dispose-decline-record are Proposals (tech4-036)."
-  - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Placements and declines are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

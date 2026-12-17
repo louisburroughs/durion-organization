@@ -1,4 +1,6 @@
-# Tool design for the capability "Analytics data preparation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/analytics-data-preparation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # what customer data may be prepared is open.
 
 id: "pt:tools/operations/analytics-data-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/business-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/analytics-data-preparation"
 contract: "pt:catalog/contract/analytics-data-preparation"
@@ -56,13 +59,15 @@ operations:
     open_note: ""
 
   - id: "pt:operation/analytics-data-preparation/record-prepared-data"
+    proposed: true
+    proposed_note: "Open: which states and provinces apply (contract open question 1); two draft undecided codes; the input \"The privacy requirements for customer data\" is Proposed."
     purpose: "Collect and prepare the usage, customer and commercial data a recorded question needs, and record it for that question."
     kind: command
     when_to_use: >-
       Use it once the question is recorded, to make the data ready for the analysis capabilities.
     when_not_to_use: >-
       Never use it for a question no person has framed.
-      It records no finding and prepares nothing that names a person while the rule on that is open.
+      It records no finding. It prepares data de-identified by default, and identifiable customer data only where the customer contract and the applicable state or provincial law allow (contract guarantee 7).
     inputs:
       - fact: "The analysis question"
         from: "pt:subdomain/business-analytics"
@@ -93,7 +98,7 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analysis-question-not-framed"
@@ -106,9 +111,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: what customer data may be prepared (contract open question 1)."
+    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Settled in part (Marketing & Analytics Enablement 11; contract guarantee 7): data is prepared de-identified by default, and identifiable customer data only where the customer contract and the applicable state or provincial law allow. Still open: which US states and Canadian provinces apply (contract open question 1)."
 
   - id: "pt:operation/analytics-data-preparation/check-prepared-data"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.analysis-question-not-found, on an error row the contract marks Proposed."
     purpose: "Tell whether data has been prepared for a question, and what it includes and leaves out."
     kind: query
     when_to_use: >-
@@ -143,6 +150,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/analytics-data-preparation/request-data-quality-review"
+    proposed: true
+    proposed_note: "Open: the destination of the output \"A data quality problem found\" is Proposed (contract open question 5); draft code pt.undecided.data-quality-report-handover-not-agreed."
     purpose: "Report a data quality problem found while preparing data, for the data's owner to fix at source."
     kind: command
     when_to_use: >-
@@ -174,6 +183,8 @@ operations:
 
 events:
   - id: "mgmt:event/billing-operations/billing-and-revenue-data-made-available"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id and the receiving capabilities Proposed."
     direction: consumes
     fact: "Billing and revenue data"
     personal_data: true
@@ -182,5 +193,5 @@ events:
     operation: "pt:operation/analytics-data-preparation/record-prepared-data"
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries prepared data, a data quality report or a method need out of Business analytics."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "No event is emitted: no cross-domain contract carries prepared data, a data quality report or a method need out of Business analytics. Billing and revenue data are consumed on the event listed above."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

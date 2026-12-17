@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/data-protection-impact-checks.
 
 id: "bss:tools/operations/data-protection-impact-checks"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/privacy-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/data-protection-impact-checks"
 contract: "bss:catalog/contract/data-protection-impact-checks"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/data-protection-impact-checks/propose-privacy-check-result"
+    proposed: true
+    proposed_note: "Guarantee 2 and the request input are proposed in the contract; whether the policy's text counts as published is open (contract open question 4); one draft code."
     purpose: "Check a described plan or vendor against the published privacy requirements and prepare the result, with a compliant path where it falls short, for approval."
     kind: command
     when_to_use: >-
@@ -43,7 +48,7 @@ operations:
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
         required: always
-        note: "None is published yet (contract open question 4)."
+        note: "Requirement text is in the accepted policy (points 7 to 17), to be published by the Privacy officer; whether that text counts as published is open (contract open question 4)."
       - fact: "Data inventory facts"
         from: "bss:subdomain/data-governance-stewardship"
         personal_data: false
@@ -83,9 +88,11 @@ operations:
       moment: before_effect
       what_is_approved: "The result of the check and the compliant path, before they are passed to the team that asked."
     open: true
-    open_note: "No privacy requirement is published (contract open question 4), and how a request and a description arrive is open (open questions 1 and 5)."
+    open_note: "Whether the requirement text in the accepted policy counts as published is open (contract open question 4), and how a request and a description arrive is open (open questions 1 and 5)."
 
   - id: "bss:operation/data-protection-impact-checks/approve-privacy-check-result"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; what follows when no compliant path is found is open (contract open question 3); three draft codes."
     purpose: "Approve a proposed result of a check so that it, and any compliant path, is passed to the team that asked."
     kind: command
     when_to_use: >-
@@ -141,6 +148,8 @@ operations:
     open_note: "Decided (Data Management & Security 12, 18): for a vendor the result comes before the choice and reaches contract drafting as recommended terms; a referral of research or assessment work stops nothing. No context-map row carries a result to the team that asked or to Contract support (contract open question 1); what follows when no compliant path is found is open (open question 3)."
 
   - id: "bss:operation/data-protection-impact-checks/read-privacy-check-result"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; whether a check is required is not decided (contract open question 2); three draft codes."
     purpose: "Read the approved result of a check and its compliant path."
     kind: query
     when_to_use: >-
@@ -186,6 +195,8 @@ operations:
 events:
   # Fourth open register, bss4-054: read-only by Recruiting partner sourcing, citing this capability contract (as bss4-055 does for the vendor check); no second contract.
   - id: "bss:event/data-protection-impact-checks/privacy-check-result-approved"
+    proposed: true
+    proposed_note: "It cites the capability contract, not a contract between domains (fourth open register, bss4-054: no second contract)."
     direction: emits
     fact: "That a privacy impact check on a recruiting partner has been approved: the partner (for a sole trader, the firm's trading name only), the result (passed or not passed) and the date"
     personal_data: false
@@ -197,5 +208,5 @@ open_questions:
   - "No context-map row and no cross-domain contract carries a request, a description or a result between Privacy & data protection and a Product Team or Vendor management advice (contract open question 1), so the asking team is 'open'. For Recruiting partner sourcing the result is the event privacy-check-result-approved (fourth open register, bss4-054), read on the existing row."
   - "When a check is required rather than optional is open (contract open question 2); no check operation that a purchase or a signature could depend on is designed."
   - "What follows when no compliant path is found is open (contract open question 3); no exception, decline or withdraw operation is designed."
-  - "The description of a plan is marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
+  - "The description of a plan is marked as holding no personal data on an assumption (contract open question 6). No decision settles this flag; the round 7 review left it a proposal."
   - "The design was written for the recruiting-partner journey; the capability is used by other journeys whose asking roles are not listed here."

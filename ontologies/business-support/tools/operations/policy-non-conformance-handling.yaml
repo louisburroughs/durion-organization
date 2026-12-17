@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/policy-non-conformance-handling, for
 # bss:journey/security-risk-assessment-cycle, stage 4.
 #
@@ -6,9 +8,10 @@
 # here; no operation grants an exception, sets a policy aside or carries out the team's path.
 
 id: "bss:tools/operations/policy-non-conformance-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-risk-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/policy-non-conformance-handling"
 contract: "bss:catalog/contract/policy-non-conformance-handling"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/policy-non-conformance-handling/record-shortfall"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in the contract; how a team's report arrives is open (contract open question 1); three draft codes."
     purpose: "Record a team's shortfall against a published security or privacy policy."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "How a team's report reaches Security policy & risk is open (contract open question 1). A vendor's 'not met' is recorded here as a shortfall the owning team handles by an exception, a compensating control or not buying (Legal 3; contract open question 3)."
 
   - id: "bss:operation/policy-non-conformance-handling/propose-path"
+    proposed: true
+    proposed_note: "Precondition 2 and part of precondition 3 are proposed in the contract; no rating scale is defined and the risk appetite is not set; three draft codes."
     purpose: "Draft, with the team, a path to meeting the policy, from the approved assessment of the risk the shortfall leaves open."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "No rating scale is defined, so precondition 3 cannot hold today; the risk appetite is not set (contract open question 2)."
 
   - id: "bss:operation/policy-non-conformance-handling/record-agreed-path"
+    proposed: true
+    proposed_note: "Precondition 2 and part of precondition 3 are proposed in the contract; whether every open risk goes to Enterprise risk is open (guarantee 4); two draft codes."
     purpose: "Record the path agreed with the team and pass the open risk to Enterprise risk."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: "No context-map row carries the agreed path back to the team (contract open question 1); whether every open risk goes to Enterprise risk is open (guarantee 4)."
 
   - id: "bss:operation/policy-non-conformance-handling/record-policy-met"
+    proposed: true
+    proposed_note: "Whether Enterprise risk is told when a shortfall closes is not recorded; it cites the draft code bss.not-found.no-policy-non-conformance-recorded."
     purpose: "Record, at follow-up, that the team now meets the policy and the shortfall is closed."
     kind: command
     when_to_use: >-
@@ -189,6 +200,8 @@ operations:
     open_note: "Whether Enterprise risk is told when a shortfall closes is not recorded."
 
   - id: "bss:operation/policy-non-conformance-handling/record-risk-acceptance"
+    proposed: true
+    proposed_note: "Part of precondition 3 is proposed in the contract; the risk appetite is a figure still to be set (draft code mgmt.undecided.risk-appetite-not-set)."
     purpose: "Record an owning team's written, time-limited acceptance of a security risk, within the risk appetite and where the policy allows."
     kind: command
     when_to_use: >-
@@ -226,6 +239,8 @@ operations:
     open_note: "Decided who accepts and where it is recorded (Data Management & Security 11). Still open: the risk appetite and which policies allow an exception (contract open question 2); no context-map row carries the team's acceptance in (contract open question 1)."
 
   - id: "bss:operation/policy-non-conformance-handling/hand-over-unfollowed-path"
+    proposed: true
+    proposed_note: "No contract between domains is written for the row \"an unfollowed path\"; two draft codes, one on an error row the contract marks proposed."
     purpose: "Hand a team's unfollowed path to consensus facilitation, with the steps already taken, so that it can go on to the Management Team for a decision if needed (E-0 to E-3, 10 December 2026)."
     kind: command
     when_to_use: >-
@@ -256,9 +271,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The route is decided (Data Management & Security 11); no context-map row yet links Security policy & risk to Consensus facilitation & escalation support."
+    open_note: "The route is decided (Data Management & Security 11); the context-map row 'an unfollowed path' links Security policy & risk to Consensus facilitation & escalation support; no contract between domains is written for it."
 
   - id: "bss:operation/policy-non-conformance-handling/read-non-conformance"
+    proposed: true
+    proposed_note: "No row carries the record to a team and which team role reads it is parked (contract open question 1); two draft codes."
     purpose: "Read a recorded shortfall: the policy concerned, the risk left open, the agreed path and whether it is open or met."
     kind: query
     when_to_use: >-
@@ -306,6 +323,6 @@ events:
 open_questions:
   - "No context-map row carries a team's report of a shortfall in, or the agreed path back (contract open question 1), so no event is defined for either and the team side is 'open'."
   - "Who accepts a risk and where an exception is recorded are decided (Data Management & Security 11); record-risk-acceptance stays open until the risk appetite is set."
-  - "An unfollowed path goes to consensus facilitation, then, sent by the team's Consensus facilitator, to the Management Team for a decision that binds the team (Data Management & Security 11; E-0 to E-3, The Board, 10 December 2026, superseding 'then Governance'); hand-over-unfollowed-path stays open until a row carries it."
+  - "An unfollowed path goes to consensus facilitation, then, sent by the team's Consensus facilitator, to the Management Team for a decision that binds the team (Data Management & Security 11; E-0 to E-3, The Board, 10 December 2026, superseding 'then Governance'); hand-over-unfollowed-path stays open until a contract between domains is written for the row."
   - "The rating scale is not defined, so the risk left open cannot be rated today."
   - "Where a shortfall also concerns an approved technical standard, no row links Security policy & risk to Standards; no referral operation is designed."

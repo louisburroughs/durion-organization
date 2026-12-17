@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/insurance-programme-management.
 id: "mgmt:tools/operations/insurance-programme-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/insurance-programme-management"
 contract: "mgmt:catalog/contract/insurance-programme-management"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/insurance-programme-management/hand-over-claim-notification"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are proposed; four draft codes; when and how the insurer is notified is open (contract open questions 4, 6 and 7)."
     purpose: "Hand over the notification of a claim made against the corporation for the insurer, by the Enterprise risk officer's decision, and record it."
     kind: command
     when_to_use: >-
@@ -36,7 +41,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "From any incident or team (steward survey Risk & Compliance 3); no context-map row from the other teams yet."
+        note: "From any incident or team (steward survey Risk & Compliance 3); on the teams' rows 'Notice of a loss that may be insured' (Management context map)."
       - fact: "The coverage in force"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -49,7 +54,7 @@ operations:
         from: "mgmt:subdomain/disputes-claims"
         personal_data: true
         required: open
-        note: "Open: what may be passed when the other party is a person (contract open question 6)."
+        note: "Open: what may be passed when the other party is a person (contract open question 7)."
     outputs:
       - fact: "The notification of the claim"
         to: "external party: insurers"
@@ -74,10 +79,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "When and how an insurer must be notified, whether a broker stands in between, and what personal data may pass are open (contract open questions 3, 5 and 6)."
+    open_note: "When and how an insurer must be notified, whether a broker stands in between, and what personal data may pass are open (contract open questions 4, 6 and 7)."
 
   - id: "mgmt:operation/insurance-programme-management/record-insurer-answer"
-    purpose: "Record what the insurer answers on a notified claim and make it known to the Disputes and claims coordinator."
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed; two draft codes; the policy's consent terms are not recorded."
+    purpose: "Record what the insurer answers on a notified claim and make it known to the Disputes and claims lead."
     kind: command
     when_to_use: >-
       Use it when the insurer's answer on a notified claim comes back: whether it accepts the
@@ -110,9 +117,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows an answer that declines the claim is open (contract open question 4). Counsel and settlement on an insured claim follow the policy's consent terms, checked here (steward survey Risk & Compliance 14; contract guarantee 8), but the terms are not recorded (contract open question 1)."
+    open_note: "What follows an answer that declines the claim is open (contract open question 5). Counsel and settlement on an insured claim follow the policy's consent terms, checked here (steward survey Risk & Compliance 14; contract guarantee 8), but the terms are not recorded (contract open question 1)."
 
   - id: "mgmt:operation/insurance-programme-management/record-coverage-in-force"
+    proposed: true
+    proposed_note: "Its only guarantee, 5, is proposed; draft code; who may bind cover is open (contract open question 3)."
     purpose: "Record the cover the corporation holds as it has been arranged with insurers."
     kind: command
     when_to_use: >-
@@ -140,9 +149,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The contract covers claims in one journey; placing and renewing cover has no scenario, and who may bind cover is open (contract open questions 2 and 7)."
+    open_note: "The contract covers claims in one journey; placing and renewing cover has no scenario, and who may bind cover is open (contract open questions 3 and 8)."
 
   - id: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
+    proposed: true
+    proposed_note: "How a changed or withdrawn condition is handed over is open (the proposed row of the contract between domains, its open question 3)."
     purpose: "Pass to Talent acquisition a condition of employment an insurer requires, with its source, for it to be kept and published with the other conditions of employment."
     kind: command
     when_to_use: >-
@@ -187,6 +198,8 @@ operations:
     open_note: "Confirmed as a command by The Board (second confirmation cycle, C-06 item 4, Q-031, 10 December 2026). How a changed or withdrawn condition is handed over is open, and no insurer's condition is recorded yet (cross-domain contract enterprise-risk-to-talent-acquisition-conditions-required, open questions 3 and 7)."
 
   - id: "mgmt:operation/insurance-programme-management/read-insurance-claim"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5, the only ones it cites, are proposed."
     purpose: "Read the coverage in force and where an insurance claim stands: notified or not, and what the insurer answered."
     kind: query
     when_to_use: >-
@@ -232,6 +245,8 @@ events:
     counterpart: "mgmt:subdomain/talent-acquisition"
     operation: "mgmt:operation/insurance-programme-management/hand-over-condition-required"
   - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    proposed: true
+    proposed_note: "The contract rows \"The loss\" and \"The risk entry\" are proposed in part (the area of the loss, what the risk entry holds)."
     direction: consumes
     fact: "The loss and the risk entry from a fraud investigation; a loss that may be insured is also notice to Insurance programme management"
     personal_data: false
@@ -242,7 +257,7 @@ events:
 open_questions:
   - "The event id keeps the consumer's prefix (conditions-of-employment-publication), as agreed (Q-031: no rename; third open register mgmt3-050: ids never change, a neutral id format for shared events is a method proposal to Standards that renames nothing). It has two emitters, listed here and in risk-assessment-and-treatment.yaml: this operation for insurers' conditions and mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment for the risk position's. Contract tooling reads the emitters from the operations files, never from the id prefix (mgmt3-050 condition)."
   - "The edge insurance-programme-management precedes conditions-of-employment-publication is drawn with the condition 'only where an insurer or the risk position requires a condition of employment' (third open register, mgmt3-027); no hire is approved until the conditions of employment are published (mgmt3-064 A)."
-  - "No operation binds, changes or renews cover, or answers an insurer's risk survey: the contract was written for one journey and who may bind cover is open (contract open questions 2 and 7)."
+  - "No operation binds, changes or renews cover, or answers an insurer's risk survey: the contract was written for one journey and who may bind cover is open (contract open questions 3 and 8)."
   - "Insurers are an external party on the Management context map; a broker is not on it. No contract covers either link, so no event is defined."
   - "The notice of a claim from Disputes & claims is an input fact inside Risk & Compliance, not a command with an approval."
   - "How much control the insurer takes over the defence is open; no operation passes direction of the defence to an insurer (contract open question 1)."

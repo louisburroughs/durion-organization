@@ -1,17 +1,20 @@
-# Tool design for the capability "Purchase requirements definition". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/purchase-requirements-definition, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: bss:journey/contract-request-to-signature, stage 4, and the capability contract only.
+# Scope: the capability contract only. The capability is not at stage 4 of bss:journey/contract-request-to-signature (round 4b; contract open question 1).
 # Kept visible: the help is a service to the team and never an approval gate. The team's
 # request is an input fact. The approval blocks below are the Sourcing advisor's review AFTER
 # the effect, of the drafts only, never of the team's requirements, request, vendor or purchase.
 
 id: "bss:tools/operations/purchase-requirements-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/purchase-requirements-definition"
 contract: "bss:catalog/contract/purchase-requirements-definition"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/purchase-requirements-definition/issue-purchase-requirements-drafts"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.undecided.request-without-vendor-security-requirements and bss.undecided.advice-for-other-teams; the templates input and the record output are Proposed rows (contract open questions 3 and 4)."
     purpose: "Give a team draft requirements drawn from its stated need and a draft request it can send to vendors."
     kind: command
     when_to_use: >-
@@ -77,7 +82,6 @@ operations:
       - "bss.not-ready.purchase-need-not-stated"
       - "bss.declined.vendor-request-stays-with-team"
       - "bss.undecided.request-without-vendor-security-requirements"
-      - "bss.undecided.requirements-definition-at-contract-drafting"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts"
     callers:
@@ -91,9 +95,11 @@ operations:
       moment: after_effect
       what_is_approved: "That the draft requirements and the draft request handed to the team were sound; never the team's requirements, request, choice of vendor or purchase."
     open: true
-    open_note: "Contract open questions 1, 3 and 4: whether the capability is used at the drafting of a contract at all, which teams may ask, and a request drafted when no vendor security requirements are published. A technical component is settled (Procurement Advisory 4)."
+    open_note: "Contract open questions 3 and 4: which teams may ask, and a request drafted when no vendor security requirements are published. Settled: the capability is not at stage 4 of the contract journey (contract open question 1; round 4b). A technical component is settled (Procurement Advisory 4)."
 
   - id: "bss:operation/purchase-requirements-definition/hand-over-vendor-contract-facts"
+    proposed: true
+    proposed_note: "The whole hand-over is open (contract open question 2); both its codes are draft and its output is a Proposed row."
     purpose: "Make known to Contract support what the purchase requirements establish, for the drafting of a vendor contract."
     kind: command
     when_to_use: >-
@@ -134,6 +140,8 @@ operations:
     open_note: "Contract open question 2 and the cross-domain contract's open questions 1 and 2: the whole hand-over is open. Whether it may run with no person present is for the steward once the hand-over is decided."
 
   - id: "bss:operation/purchase-requirements-definition/list-purchase-requirements-drafts"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-found.no-purchase-requirements-drafted and bss.undecided.purchase-requirements-found-wrong-at-review; the record it reads is open (contract open questions 8 and 9)."
     purpose: "List the draft requirements and draft requests handed to teams, for the review afterwards."
     kind: query
     when_to_use: >-
@@ -170,6 +178,8 @@ operations:
 
 events:
   - id: "bss:event/purchase-requirements-definition/purchase-requirements-drafts"
+    proposed: true
+    proposed_note: "The contract between domains carries sourcing advice only in a Proposed row (Exposed, \"Sourcing options, quote comparison and other sourcing advice\")."
     direction: emits
     fact: "Draft purchase requirements and a draft request the team can send to vendors"
     personal_data: false
@@ -177,6 +187,8 @@ events:
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "bss:operation/purchase-requirements-definition/issue-purchase-requirements-drafts"
   - id: "bss:event/purchase-requirements-definition/vendor-contract-facts"
+    proposed: true
+    proposed_note: "The contract between domains marks when the facts pass as Proposed (Exposed row 1; open question 2)."
     direction: emits
     fact: "What the purchase requirements establish about the purchase, for the drafting of a vendor contract"
     personal_data: false
@@ -185,7 +197,7 @@ events:
     operation: "bss:operation/purchase-requirements-definition/hand-over-vendor-contract-facts"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The mode's rule puts a review after the effect on each command. It must not be built as a step the team waits on."
   - "The cross-domain contract for 'sourcing and vendor advice' does not yet list the drafts in its Exposed table; the first event refers to it all the same."
   - "The hand-over to Contract support is wholly open; it is designed so that a builder sees the gap, not so that it is built as written."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Accessibility practice guidance". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/accessibility-practice-guidance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # the Design system steward BEFORE it takes effect.
 
 id: "tech:tools/operations/accessibility-practice-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/design-system-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/accessibility-practice-guidance"
 contract: "tech:catalog/contract/accessibility-practice-guidance"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/accessibility-practice-guidance/propose-accessibility-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 and the input on the rules drawn on are Proposed, two codes are draft, and contract open questions 2 and 6 are open."
     purpose: "Draft accessibility practice with AI from published accessibility standards and put it to the Design system steward."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Contract open questions 2 and 6: the rules drawn on and their jurisdictions, practice involving testing with people."
 
   - id: "tech:operation/accessibility-practice-guidance/approve-accessibility-practice"
+    proposed: true
+    proposed_note: "Two cited codes are draft and contract open questions 2, 3 and 5 are open; the steward's approval before practice is offered is decided."
     purpose: "Approve drafted accessibility practice and offer it to every Product Team's Product design & UX."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: the rules drawn on, the row it travels on, the one register."
 
   - id: "tech:operation/accessibility-practice-guidance/decline-accessibility-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output \"That practice is offered to no team\" are Proposed, and two codes are draft."
     purpose: "Decline drafted accessibility practice, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/accessibility-practice-guidance/hand-over-accessibility-requirement"
+    proposed: true
+    proposed_note: "tech.undecided.accessibility-rules-and-jurisdictions is draft, and what the hand-over holds and returns is not recorded."
     purpose: "Pass an accessibility requirement judged to be needed by every team to the Standards proposer, for the standards path."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "What the hand-over holds and what the Standards proposer returns are not recorded; the rules drawn on are open (contract open question 2)."
 
   - id: "tech:operation/accessibility-practice-guidance/list-accessibility-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed and tech.not-found.no-accessibility-practice-offered is draft."
     purpose: "List the accessibility practice offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -238,6 +251,8 @@ operations:
 
 events:
   - id: "tech:event/accessibility-practice-guidance/accessibility-practice-offered"
+    proposed: true
+    proposed_note: "The contract between domains has no Exposed row for offered accessibility practice (its open question 1)."
     direction: emits
     fact: "Offered accessibility practice"
     personal_data: false
@@ -246,6 +261,6 @@ events:
     operation: "tech:operation/accessibility-practice-guidance/approve-accessibility-practice"
 
 open_questions:
-  - "The cross-domain contract for 'design methods & systems' exposes design methods only; accessibility practice is not yet in its Exposed table (contract open question 3)."
+  - "The cross-domain contract for 'design methods & systems' exposes design methods and released design system versions; accessibility practice is not yet in its Exposed table (contract open question 3)."
   - "No operation demonstrates practice on a team's own work, records an adoption in the one register, or withdraws superseded practice (contract open questions 4, 5 and 7)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practice and handles no user's data."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The personal-data flags are false on the footing that the capability offers practice and handles no user's data."

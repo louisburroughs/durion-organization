@@ -1,4 +1,6 @@
-# Tool design for the capability "Practitioner research safeguards". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/practitioner-research-safeguards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # research records, or approves or stops a team's research. No operation touches personal data.
 
 id: "tech:tools/operations/practitioner-research-safeguards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/practitioner-research-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/practitioner-research-safeguards"
 contract: "tech:catalog/contract/practitioner-research-safeguards"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/practitioner-research-safeguards/check-safeguards-against-requirements"
+    proposed: true
+    proposed_note: "The output \"A comparison with the published rules\" is a proposed row, draft codes are cited, and contract open questions 3 and 4 are open."
     purpose: "Compare the current safeguards with the published privacy requirements and retention rules, and show where they differ."
     kind: query
     when_to_use: >-
@@ -44,7 +49,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "For the retention safeguard; no period is set for research records (contract open question 3)."
+        note: "For the retention safeguard; draft periods are set as policy content (P-12, C-03) but are not yet in the published retention schedule (contract open question 3)."
       - fact: "The practitioner research safeguards"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
@@ -72,6 +77,8 @@ operations:
     open_note: "How a changed rule reaches Practitioner research methods, and the retention period, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/practitioner-research-safeguards/propose-research-safeguards"
+    proposed: true
+    proposed_note: "It takes the proposed comparison, cites the draft consent and jurisdiction codes, and contract open questions 1 and 2 are open."
     purpose: "Draft new or revised safeguards for practitioner interviews and observation, stating the published requirements and retention rules each follows."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "How consent is obtained and recorded, and which jurisdictions apply, are open (contract open questions 1 and 2)."
 
   - id: "tech:operation/practitioner-research-safeguards/publish-research-safeguards"
+    proposed: true
+    proposed_note: "The draft code tech.undecided.safeguard-change-notice-not-defined is cited and telling teams of a change is open (contract open question 5)."
     purpose: "Set the drafted safeguards as the practitioner research safeguards and offer them to Product Teams with the practitioner research methods."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "Telling teams that a safeguard changed has no capability (contract open question 5)."
 
   - id: "tech:operation/practitioner-research-safeguards/read-research-safeguards"
+    proposed: true
+    proposed_note: "The draft code tech.not-found.research-safeguards-not-found sits on a proposed error row."
     purpose: "Read the practitioner research safeguards that have been set, with the published requirements and retention rules each follows."
     kind: query
     when_to_use: >-

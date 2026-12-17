@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer environment and data migration". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/customer-environment-and-data-migration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # Sources (added): ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 23)
 
 id: "pt:tools/operations/customer-environment-and-data-migration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-environment-and-data-migration"
 contract: "pt:catalog/contract/customer-environment-and-data-migration"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-environment-and-data-migration/propose-migration-result"
+    proposed: true
+    proposed_note: "The input rows \"Migration tooling\" and \"The data handling rules for migrated customer data\" are proposed, and the codes pt.provider-unavailable.cloud-or-technology-provider-unavailable and pt.undecided.migrated-customer-data-handling-rules are draft (open question 2)."
     purpose: "Set up a new customer's environment, map and migrate the customer's data into it, and put the result to the accountable role."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "Contract open question 2: the data handling rules. Customer user accounts at setup are created here (guarantee 9; fourth open register pt4-060). A failed migration is rolled back and nothing goes live (guarantee 8; third open register pt3-047); an unaccepted environment is disposed of under P-18 (guarantee 10, dispose-unaccepted-environment). A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
 
   - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
+    proposed: true
+    proposed_note: "What exactly the Delivery engineer approves is open (open question 4), and the code pt.not-found.customer-environment-not-found sits on a proposed error row."
     purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."
     kind: command
     when_to_use: >-
@@ -141,9 +148,11 @@ operations:
       moment: before_effect
       what_is_approved: "The migration result."
     open: true
-    open_note: "Contract open questions 4 and 6: what exactly is approved, and no cross-domain contract carries the hand-back."
+    open_note: "Contract open question 4: what exactly is approved. The hand-back travels on pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment, Required row 'The migration result, approved'."
 
   - id: "pt:operation/customer-environment-and-data-migration/decline-migration-result"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-environment-not-found is accepted but sits on an error row the contract marks proposed."
     purpose: "Decline a migration result, so that it does not stand and nothing is handed back."
     kind: command
     when_to_use: >-
@@ -188,6 +197,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-environment-and-data-migration/dispose-unaccepted-environment"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-environment-not-found is accepted but sits on an error row the contract marks proposed."
     purpose: "Dispose of an environment whose migration failed or was declined, and any customer data copied into it, once P-18's period has passed and a fresh legal-hold check shows no hold."
     kind: command
     when_to_use: >-
@@ -239,9 +250,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the unaccepted environment and the customer data copied into it are disposed of."
     open: false
-    open_note: "P-18 is draft policy and needs evidence. The code pt.not-ready.unaccepted-environment-period-not-passed is proposed (fourth open register apply notes, pt-product-development); the approver role is a Proposal."
+    open_note: "P-18 is draft policy and needs evidence. The approver role is a Proposal."
 
   - id: "pt:operation/customer-environment-and-data-migration/read-customer-environment-setup"
+    proposed: true
+    proposed_note: "The code pt.not-found.customer-environment-not-found is accepted but sits on an error row the contract marks proposed."
     purpose: "Read whether a customer's environment is in place, how far its migration has come and whether the result is approved."
     kind: query
     when_to_use: >-
@@ -288,5 +301,5 @@ events:
     operation: "pt:operation/customer-environment-and-data-migration/propose-migration-result"
 
 open_questions:
-  - "The setup request is consumed from Customer onboarding's event on the row 'Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup' (open register 2, confirmation 23); the contract's Links still says no cross-domain contract was written for the row (open question 6)."
-  - "The customer's data may hold personal data of any kind; the data handling rules are not linked, and the personal-data flags have not been reviewed by Data Management & Security."
+  - "The setup request is consumed from Customer onboarding's event on the row 'Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup' (open register 2, confirmation 23). What the setup request must hold stays open (contract open question 6)."
+  - "The customer's data may hold personal data of any kind; the data handling rules are not linked. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Cross-team improvement sharing" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/cross-team-improvement-sharing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # or lets an AI agent decide what is shown.
 
 id: "mgmt:tools/operations/cross-team-improvement-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/cross-team-improvement-sharing"
 contract: "mgmt:catalog/contract/cross-team-improvement-sharing"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/cross-team-improvement-sharing/propose-improvement-to-show"
+    proposed: true
+    proposed_note: "Open (contract open question 3); guarantee 5 is proposed and mgmt.undecided.shared-improvement-shows-member-work is draft."
     purpose: "Prepare an improvement the Management Team agreed and has in use, so that it can be shown at a kaizen and gemba walk."
     kind: command
     when_to_use: >-
@@ -55,9 +60,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: members' work. Who decides and what may be shown are settled (steward survey decision, Team Management 4); no error code is defined yet for confidential content."
+    open_note: "Contract open question 3: members' work. Who decides and what may be shown are settled (steward survey decision, Team Management 4)."
 
   - id: "mgmt:operation/cross-team-improvement-sharing/hand-over-improvement-to-walk"
+    proposed: true
+    proposed_note: "Open (contract open question 3): whether what is offered may show an individual member's work."
     purpose: "Offer a prepared improvement of the Management Team to the kaizen and gemba walk organized in Business Support's Team & individual coaching."
     kind: command
     when_to_use: >-
@@ -83,7 +90,7 @@ operations:
         from: "bss:subdomain/team-individual-coaching"
         personal_data: false
         required: conditional
-        note: "When a walk is already organized; otherwise the offer starts one (steward survey decision, Coaching & Advice 9). Over the context-map row 'Kaizen and gemba walks for sharing process improvements between teams'; no cross-domain contract yet (contract open question 6)."
+        note: "When a walk is already organized; otherwise the offer starts one (steward survey decision, Coaching & Advice 9). Under bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks."
     outputs:
       - fact: "The Management Team's agreed improvement, prepared to be shown at a walk, with the team's statement that it is in use"
         to: "bss:subdomain/team-individual-coaching"
@@ -102,9 +109,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: no cross-domain contract for the walk row. Who decides and what may be shown are settled (steward survey decision, Team Management 4)."
+    open_note: "Contract open question 3: whether what is offered may show an individual member's work. Who decides and what may be shown are settled (steward survey decision, Team Management 4)."
 
   - id: "mgmt:operation/cross-team-improvement-sharing/record-improvement-taken-back"
+    proposed: true
+    proposed_note: "Open (contract open question 3); guarantee 5 is proposed and mgmt.undecided.shared-improvement-shows-member-work is draft."
     purpose: "Record an improvement another team showed at a walk and pass it to the Management Team's process improvement as a candidate for the team's own decision."
     kind: command
     when_to_use: >-
@@ -138,9 +147,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: Team process improvement (Management Team) has no contract, so what it receives is not settled."
+    open_note: "Contract open question 3: whether what is taken back may show an individual member's work."
 
   - id: "mgmt:operation/cross-team-improvement-sharing/list-shared-improvements"
+    proposed: true
+    proposed_note: "The output row is proposed and mgmt.not-found.shared-improvement-not-found is draft."
     purpose: "List which improvements the Management Team showed and which it took back, from which walk."
     kind: query
     when_to_use: >-
@@ -181,7 +192,7 @@ events:
     counterpart: "bss:subdomain/team-individual-coaching"
     operation: "mgmt:operation/cross-team-improvement-sharing/hand-over-improvement-to-walk"
 open_questions:
-  - "No event is written: the row 'Kaizen and gemba walks for sharing process improvements between teams' has no cross-domain contract, and the walk is Team & individual coaching's to expose (contract open question 6)."
+  - "The walk invitation is consumed under bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks. No event is written for the team's offer of an improvement or its request for a walk."
   - "No operation shares directly with another team's Project management: no context-map row carries it (contract open question 5)."
   - "The graph has no role id for a member as such, so members who read what was shared have no caller role here."
   - "Other journeys use this capability (mgmt-process-improvement, kaizen-gemba-walk); those uses are outside this design."

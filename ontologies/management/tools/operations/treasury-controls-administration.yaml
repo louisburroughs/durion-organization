@@ -1,4 +1,6 @@
-# Tool design for the capability "Treasury controls administration" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/treasury-controls-administration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # controls are changed only by authorised people; no operation here releases a payment.
 
 id: "mgmt:tools/operations/treasury-controls-administration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/treasury-controls-administration"
 contract: "mgmt:catalog/contract/treasury-controls-administration"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/treasury-controls-administration/check-bank-controls-against-authority"
+    proposed: true
+    proposed_note: "Draft codes mgmt.undecided.signing-authority-not-defined and mgmt.undecided.treasury-controls-link-not-recorded; what the bank mandate holds is open."
     purpose: "Check whether the bank accounts and release controls match the signing authority and the bank mandate Governance records."
     kind: query
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "What the bank mandate holds is not defined (cross-domain contract, open question 1). Compliance's testing has no context-map row, so the Compliance officer is not a caller."
 
   - id: "mgmt:operation/treasury-controls-administration/propose-control-change"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; draft code mgmt.undecided.treasury-procedures-not-defined (contract open question 1)."
     purpose: "Prepare a change to a treasury procedure, a bank account or a payment-release control for an authorised person."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "What the procedures and release controls are is open (contract open question 1)."
 
   - id: "mgmt:operation/treasury-controls-administration/record-control-change"
+    proposed: true
+    proposed_note: "Draft codes mgmt.undecided.signing-authority-not-defined and mgmt.provider-unavailable.bank-change-not-confirmed (contract open question 3)."
     purpose: "Record that an authorised person has opened, changed or closed a bank account or a payment-release control, and what the bank confirmed."
     kind: command
     when_to_use: >-
@@ -148,9 +157,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who tells the bank of a change of authority, and whether a removal takes effect before approval are open (contract open question 3). A payroll's funding is released like any approved run and Payables pays it (Human Resources 14), so Payroll & benefits needs no controls of its own here. The caller is the candidate accountable role, not a statement of who is on the list."
+    open_note: "Who tells the bank of a change of authority, and whether a removal takes effect before approval are open (contract open question 3). A payroll's funding is released like any approved run and Payables pays it (Human Resources 14), so Payroll & benefits needs no controls of its own here. The caller is the Treasurer, a contributing role (R-02), not a statement of who is on the list."
 
   - id: "mgmt:operation/treasury-controls-administration/record-capital-receipt"
+    proposed: true
+    proposed_note: "Part of precondition 4 is proposed; draft code mgmt.undecided.capital-receipt-not-matched (contract open questions 5 and 6)."
     purpose: "Record that capital from a raise has been received into a bank account operated under the bank mandate."
     kind: command
     when_to_use: >-
@@ -190,6 +201,8 @@ operations:
     open_note: "New investor relations is told of the receipt, and keeps an investor whose capital falls short (Finance & Investor Relations 15). How a receipt is matched to an investor and made known to Governance is open (contract open questions 5 and 6)."
 
   - id: "mgmt:operation/treasury-controls-administration/issue-payment-run-release"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.signing-authority-not-defined; whether the mandate needs two authorizations is not recorded."
     purpose: "Release an approved payment run under the bank mandate, by a role that neither scheduled the run nor pays from it."
     kind: command
     when_to_use: >-
@@ -228,7 +241,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role is the Financial controller, provided the holder has no payables or scheduling duty (The Board, R-13, third open register, 10 December 2026; The Board's own choice; confirmed as K-10 on 10 December 2026: R-13 replaces Finance & Investor Relations 4 and 9 on releasing the payment run, and the bank mandate stays as set); the role is a candidate and not agreed. A holder who scheduled the run or pays from it is stopped by mgmt.not-permitted.release-by-scheduler-or-payer. Whether the mandate needs two authorizations is Governance's to record; until the mandate in Governance's list says, the release stops on mgmt.undecided.signing-authority-not-defined (mgmt.undecided.cash-movement-authority-not-defined retired, open register 2 Confirmation 16). The Financial controller owns the capability and its release access, and the Treasurer contributes (The Board, R-02, fifth open register, 11 December 2026)."
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role is the Financial controller, provided the holder has no payables or scheduling duty (The Board, R-13, third open register, 10 December 2026; The Board's own choice; confirmed as K-10 on 10 December 2026: R-13 replaces Finance & Investor Relations 4 and 9 on releasing the payment run, and the bank mandate stays as set). A holder who scheduled the run or pays from it is stopped by mgmt.not-permitted.release-by-scheduler-or-payer. Whether the mandate needs two authorizations is Governance's to record; until the mandate in Governance's list says, the release stops on mgmt.undecided.signing-authority-not-defined (mgmt.undecided.cash-movement-authority-not-defined retired, open register 2 Confirmation 16). The Financial controller owns the capability and its release access, and the Treasurer contributes (The Board, R-02, fifth open register, 11 December 2026)."
 
 events:
   - id: "mgmt:event/signing-authority-register/signing-authority-changed"
@@ -243,4 +256,4 @@ open_questions:
   - "Governance's change of the signing authority or the bank mandate is consumed by propose-control-change, on its input \"That the authority has changed\" (second confirmation cycle, Q-050, 10 December 2026), not by capital-allocation. The other outputs stay inside Finance & Investor Relations or go to an external party, so no other event is defined."
   - "The release of an approved payment run sits here, by a role separate from scheduling and paying (Finance & Investor Relations 4), the release is the operation issue-payment-run-release (open register item mgmt-040), whose permission is added with scripts/generate_tools.py, and the code for a releaser who scheduled or pays the run is mgmt.not-permitted.release-by-scheduler-or-payer. Whether the mandate needs two authorizations is Governance's to record."
   - "No operation serves Compliance: no context-map row links it to Capital planning for these controls. A payroll's funding is released through the same release operation as any approved run (Human Resources 14)."
-  - "The personal-data flags follow the cross-domain contract (the authority names people); Data Management & Security has not reviewed them."
+  - "The personal-data flags follow the cross-domain contract (the authority names people). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

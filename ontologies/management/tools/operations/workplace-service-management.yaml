@@ -1,12 +1,15 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-service-management.
 # Scope: measuring the performance and cost of workplace technology support for the review of
 # current systems and service performance, and the approval that makes how support is offered
 # stand (journey mgmt:journey/workplace-technology-planning-cycle, stage 2).
 id: "mgmt:tools/operations/workplace-service-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-support-agent
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/workplace-service-management"
 contract: "mgmt:catalog/contract/workplace-service-management"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workplace-service-management/read-support-performance"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3, guarantee 3 and the input rows \"The cost of support\" and \"The measures of performance\" are Proposed; five codes are draft."
     purpose: "Give the support performance summary for a period: the performance and cost of workplace technology support against the support offering, and recurring problems and needs by kind."
     kind: query
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "The measures, the period and the source of the cost are not defined (contract open questions 2 and 3), so what the summary holds cannot be designed yet."
 
   - id: "mgmt:operation/workplace-service-management/propose-support-offering"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The drafted support offering\" are Proposed and three undecided codes are draft; what the limits set for AI are is still to be set."
     purpose: "Draft how workplace technology support is offered, requested and resolved, or a change to it, for the Workplace support agent to approve."
     kind: command
     when_to_use: >-
@@ -117,9 +124,11 @@ operations:
       moment: before_effect
       what_is_approved: "The support offering: how workplace technology support is offered, requested and resolved."
     open: true
-    open_note: "What the support offering contains, and whether the limits set for AI are part of it, are open (contract open question 1)."
+    open_note: "What the support offering contains is open (contract open question 1). The limits set for AI are part of it (guarantee 6; Shared Operations 15); what they are is open."
 
   - id: "mgmt:operation/workplace-service-management/approve-support-offering"
+    proposed: true
+    proposed_note: "Guarantee 3 and the rows \"The drafted support offering\" and \"The support offering\" are Proposed; two codes are draft."
     purpose: "Approve a drafted support offering, so that it stands and support is measured against it."
     kind: command
     when_to_use: >-
@@ -162,6 +171,8 @@ operations:
     open_note: "Whether the approver is the Workplace support agent, and whether the Workplace technology planner must accept the fit with the plan, are open (contract open question 4); the approver is the capability's candidate owner."
 
   - id: "mgmt:operation/workplace-service-management/decline-support-offering"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and two codes are draft; the grounds for a decline are not recorded."
     purpose: "Decline a drafted support offering, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -198,6 +209,8 @@ operations:
     open_note: "On what grounds a support offering is declined is not recorded (contract, error behaviour)."
 
   - id: "mgmt:operation/workplace-service-management/read-support-offering"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 3 and the output row \"The support offering\" are Proposed; two codes are draft."
     purpose: "Give the approved support offering, or tell that none stands yet."
     kind: query
     when_to_use: >-

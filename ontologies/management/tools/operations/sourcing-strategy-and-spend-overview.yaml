@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/sourcing-strategy-and-spend-overview.
 # Scope: keeping a company-wide view of what is spent with which vendors and setting how the corporation
 # approaches its buying categories (journey mgmt:journey/corporate-vendor-lifecycle, stage 1).
 id: "mgmt:tools/operations/sourcing-strategy-and-spend-overview"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/sourcing-strategy-and-spend-overview"
 contract: "mgmt:catalog/contract/sourcing-strategy-and-spend-overview"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/read-spend-overview"
+    proposed: true
+    proposed_note: "Guarantee 1 and the output rows \"The spend overview\" and \"A team vendor's risk\" are Proposed in part; two undecided codes are draft."
     purpose: "Give the company-wide view of what is spent with which vendors, compiled by rule from what was paid."
     kind: query
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Proposed shape: the overview is compiled by rule when read (the candidate secondary mode), so no command records it. Payments and team purchases come from Payables' records on an agreed context-map row (Shared Operations 8); no row carries a team vendor's risk to Enterprise risk; the period and readers are open (contract open questions 1 and 6); the personal-data flag is set until it is decided whether a payee can be a person. A query that passes a risk on is a Proposed shape; a command for it may be needed once the row exists."
 
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/propose-category-approach"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.undecided.buying-categories-not-defined is draft."
     purpose: "Draft how the corporation approaches a buying category, from the spend overview, for the Corporate buyer to approve."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "What the buying categories are is open (contract open question 6). The output named 'The approved category approach' is only drafted until approve-category-approach."
 
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/approve-category-approach"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 and the output row \"The overview and approach, for advice\" are Proposed; two codes are draft."
     purpose: "Approve a drafted category approach, so that it stands for the corporation's own buying in the category."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "Who approves is the capability's candidate owner (contract open question 3); how the approach reaches Business Support's procurement advice has no context-map row (contract open question 1)."
 
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/decline-category-approach"
+    proposed: true
+    proposed_note: "Guarantee 3 and the output row \"The declined category approach\" are Proposed; two codes are draft."
     purpose: "Decline a drafted category approach, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -186,6 +197,8 @@ operations:
     open_note: "Whether an earlier approved approach still stands after a later draft is declined is open (contract open question 4)."
 
   - id: "mgmt:operation/sourcing-strategy-and-spend-overview/read-category-approach"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are Proposed and four codes are draft; whether sourcing must follow the approach is open."
     purpose: "Tell what category approach stands for a buying category of the corporation, or what it is waiting for."
     kind: query
     when_to_use: >-

@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/corporate-vendor-management.
 # Scope: taking a vendor of the corporation into management and reviewing its performance
 # (journey mgmt:journey/benefits-programme-renewal, stage 4; mgmt:journey/corporate-vendor-lifecycle, stage 4).
 id: "mgmt:tools/operations/corporate-vendor-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-buyer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-18, C-19).
 
 capability: "mgmt:capability/corporate-vendor-management"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-relationship"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 4); the input \"That a contract or an order is in place\" is Proposed and two codes are draft."
     purpose: "Record that a vendor of the corporation is managed in Procurement, with the Corporate buyer answering for the relationship."
     kind: command
     when_to_use: >-
@@ -59,6 +64,8 @@ operations:
     open_note: "When a relationship starts, and which subdomain holds the relationship with a benefits or other outside expert provider, are open (contract open questions 1 and 4)."
 
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-experience"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the input \"Experience of the vendor's service\" is Proposed and mgmt.undecided.vendor-matter-about-a-person is draft."
     purpose: "Record day-to-day experience of a managed vendor's service, for its performance review."
     kind: command
     when_to_use: >-
@@ -72,7 +79,7 @@ operations:
         from: "mgmt:role/workplace-technology-administrator"
         personal_data: false
         required: always
-        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no row carries them yet."
+        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement on their context-map row (Shared Operations 8)."
     outputs:
       - fact: "That the vendor is managed"
         to: "mgmt:subdomain/procurement"
@@ -95,6 +102,8 @@ operations:
     open_note: "The billing operations role reports the billing provider's performance matters (Shared Operations 8). Which other roles outside Shared Operations may report experience, and what follows a reported failure, are open (contract open question 2; entry open question 6)."
 
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-review"
+    proposed: true
+    proposed_note: "Open (contract open question 3); cites precondition 3 and guarantee 2 (Proposed) and three draft codes."
     purpose: "Record a vendor's performance review, prepared from the experience reported and discussed with the vendor by a person."
     kind: command
     when_to_use: >-
@@ -141,6 +150,8 @@ operations:
     open_note: "What performance is measured against and what a review leads to are open (contract open question 3)."
 
   - id: "mgmt:operation/corporate-vendor-management/read-vendor-record"
+    proposed: true
+    proposed_note: "The output \"The performance review\" is a Proposed row and mgmt.undecided.vendor-exit-data-return is draft."
     purpose: "Tell whether a vendor is managed in Procurement, and give its relationship and performance record."
     kind: query
     when_to_use: >-
@@ -181,6 +192,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-escalation"
+    proposed: true
+    proposed_note: "Open (contract open question 3: what performance is measured against); two inputs are Proposed rows and two codes are draft."
     purpose: "Record a performance or contract issue raised with a managed vendor, and its outcome."
     kind: command
     when_to_use: >-
@@ -228,9 +241,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name, a Proposal (mgmt3-037). Escalation with a vendor every product depends on is decided by Management Team consensus with the CTO taking part (third open register, mgmt3-037; the CTO's part awaits durion-cto's consent). The new code vendor-escalation-not-decided is to be defined in errors.md (apply-3 notes). What performance is measured against stays open (contract open question 3)."
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name, a Proposal (mgmt3-037). Escalation with a vendor every product depends on is decided by Management Team consensus with the CTO taking part (third open register, mgmt3-037; the CTO's part awaits durion-cto's consent). What performance is measured against stays open (contract open question 3)."
 
   - id: "mgmt:operation/corporate-vendor-management/propose-vendor-exit"
+    proposed: true
+    proposed_note: "Open: the return of data is open; the input \"The performance review\" is Proposed and mgmt.undecided.vendor-exit-data-return is draft."
     purpose: "Prepare the exit from a vendor of the corporation, and the return of Durion's data, for the decision where it sits."
     kind: command
     when_to_use: >-
@@ -271,6 +286,8 @@ operations:
     open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. How Durion's data comes back or is destroyed stays open (vendor-exit-data-return)."
 
   - id: "mgmt:operation/corporate-vendor-management/record-vendor-exit"
+    proposed: true
+    proposed_note: "Open: the return of data is open; cites the draft code mgmt.undecided.vendor-exit-data-return."
     purpose: "Record the decided exit from a vendor of the corporation."
     kind: command
     when_to_use: >-
@@ -308,9 +325,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. The code vendor-exit-not-decided is to be widened to this capability (apply-2 notes). The data return stays open."
+    open_note: "Added by the second confirmation cycle (The Board, C-18, 10 December 2026); draft name. The data return stays open."
 
   - id: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
+    proposed: true
+    proposed_note: "Open (mgmt3-044: when an issue becomes a claim); the input \"That a contract or an order is in place\" is a Proposed row."
     purpose: "Hand the contract, its terms and the record of the issue to Disputes & claims when a vendor issue becomes a claim."
     kind: command
     when_to_use: >-
@@ -356,7 +375,7 @@ events:
     operation: "mgmt:operation/corporate-vendor-management/hand-over-contract-facts"
 
 open_questions:
-  - "The contract facts for a vendor claim go to Disputes & claims under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record, for mgmt-risk-compliance to add. No event carries experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
+  - "The contract facts for a vendor claim go to Disputes & claims under mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim (third open register, mgmt3-018); the event is consumed by mgmt:operation/lawsuit-and-claim-intake/propose-claim-record. No event carries experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
   - "Exchanges with a vendor cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so the conversation with a vendor is recorded, not operated."
   - "Escalation and exit (The Board, C-18, 10 December 2026): record-vendor-escalation, propose-vendor-exit and record-vendor-exit. A single-subdomain vendor's exit is decided by the subdomain with the need with the Corporate buyer; a vendor used more widely, by Management Team consensus; no new gate on Product Teams. The data return keeps vendor-exit-data-return."
   - "Contract facts for a claim go to Disputes & claims by hand-over-contract-facts (The Board, C-19, 10 December 2026)."

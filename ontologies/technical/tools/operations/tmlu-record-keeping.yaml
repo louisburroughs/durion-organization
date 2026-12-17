@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU record keeping" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # no AI agent may call an operation that reads or changes a record's content.
 
 id: "tech:tools/operations/tmlu-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tmlu-record-keeping"
 contract: "tech:catalog/contract/tmlu-record-keeping"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/tmlu-record-keeping/record-agreed-tmlu"
+    proposed: true
+    proposed_note: "Open: what a record holds depends on the TMLU procedures, which are in no catalog (contract open questions 2 and 4)."
     purpose: "Record a TMLU those affected have agreed as the member's current TMLU in the team's own TMLU records."
     kind: command
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "What a record holds, how agreement is shown and whether earlier versions are kept depend on the TMLU procedures, which are not in a catalog (contract open questions 2 and 4)."
 
   - id: "tech:operation/tmlu-record-keeping/read-tmlu-record"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.tmlu-record-not-found, on a failure row the contract marks proposed."
     purpose: "Read the content of a member's current TMLU from the team's own TMLU records."
     kind: query
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. A reader outside those three, an AI agent for gap and dependency analysis included, gets tech.not-permitted.tmlu-content-stays-in-the-team; tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/tmlu-record-keeping/check-tmlu-record"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.tmlu-record-not-found, on a failure row the contract marks proposed."
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."
     kind: query
     when_to_use: >-
@@ -134,6 +143,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/tmlu-record-keeping/record-tmlu-record-closed"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.tmlu-record-not-found; what closing does on a resignation is not stated (contract open questions 1 and 5)."
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
     kind: command
     when_to_use: >-
@@ -172,6 +183,8 @@ operations:
     open_note: "Closing on a transfer is decided (Talent Development 4: the record stays closed in the team and closing comes before the outcome report). What closing does on a resignation is not stated, and no context-map row inside the team carries the closure to Advancement & transfer pathways yet (contract open questions 1 and 5)."
 
   - id: "tech:operation/tmlu-record-keeping/record-legal-hold"
+    proposed: true
+    proposed_note: "The output row \"That a record is held, kept or disposed of\" is proposed; it cites the draft code tech.not-found.tmlu-record-not-found."
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
     kind: command
     when_to_use: >-
@@ -204,6 +217,8 @@ operations:
     open_note: "No approval from the TMLU steward is needed for a hold (Coaching & Advice 12). How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
 
   - id: "tech:operation/tmlu-record-keeping/dispose-tmlu-record"
+    proposed: true
+    proposed_note: "The same output row is proposed; it cites the same draft code; the period (P-24) is a draft marked needs evidence."
     purpose: "Dispose of a TMLU record 3 years after the member left or a new TMLU replaced it, with the TMLU steward's approval, when no legal hold covers it."
     kind: command
     when_to_use: >-
@@ -245,6 +260,8 @@ operations:
   # Proposal (open register 2, confirmation 2, 10 December 2026; confirm-apply notes of tech-team-management).
   # Kept as a draft Proposal by The Board's answer C-05 (second confirmation cycle, 10 December 2026).
   - id: "tech:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    proposed: true
+    proposed_note: "Kept as a Proposal by C-05; the contract between domains marks its sending operation proposed; it cites a draft code."
     purpose: "Hand the original of a member's TMLU over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
     kind: command
     when_to_use: >-
@@ -284,7 +301,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route is decided (Team Management 10; confirmation 2); the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, under tech:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu (fourth open register, tech4-022), with the Proposed event tmlu-original-handed-over. The case-start notice from Employment & separation is consumed (third open register, tech3-015); its Technical contract is not yet in the Management catalog. Settled for every team (fourth open register, tech4-043): who covers the role keeping TMLU originals when its holder is the member concerned is the Corporate secretary; if one person holds both roles, the team names another member by consensus (R-41); nobody keeps the record of their own TMLU. The caller role is a candidate."
+    open_note: "The route is decided (Team Management 10; confirmation 2); the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, under tech:catalog/contract/responsibilities-tmlus-to-governance-original-tmlu (fourth open register, tech4-022), with the Proposed event tmlu-original-handed-over. The case-start notice from Employment & separation is consumed (third open register, tech3-015); its contract is mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice. Settled for every team (fourth open register, tech4-043): who covers the role keeping TMLU originals when its holder is the member concerned is the Corporate secretary; if one person holds both roles, the team names another member by consensus (R-41); nobody keeps the record of their own TMLU. The caller role is a candidate."
 
 events:
   # Third open register (10 December 2026), tech3-015: the case-start notice from Employment & separation,
@@ -298,6 +315,8 @@ events:
     operation: "tech:operation/tmlu-record-keeping/hand-over-tmlu-original"
   # Fourth open register, tech4-022 (11 December 2026): the original out to Governance (Proposed event id).
   - id: "tech:event/tmlu-record-keeping/tmlu-original-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains marks the event and its sending operation proposed (C-05)."
     direction: emits
     fact: "The original of the member's TMLU, handed over when a termination case concerning the member has started; the team keeps a marked copy"
     personal_data: true
@@ -307,8 +326,8 @@ events:
 
 open_questions:
   - "No context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with Records management & retention or with Membership & hiring (contract open question 1). The retention schedule, a legal hold and the membership change are named as input facts only."
-  - "hand-over-tmlu-original (a Proposal) hands an original to Governance for a termination case, from the team, as confirmation 2 states; Governance's receiving operation is mgmt:operation/tmlu-procedure-stewardship/record-original-custody, whose consumes entry for tmlu-original-handed-over is for mgmt-strategy-governance to add. The case-start notice's cross-domain contract named above (employment-separation-to-tech-responsibilities-tmlus-case-start-notice) is not in the Management catalog; for mgmt-human-resources."
+  - "hand-over-tmlu-original (a Proposal) hands an original to Governance for a termination case, from the team, as confirmation 2 states; Governance's receiving operation is mgmt:operation/tmlu-procedure-stewardship/record-original-custody, whose file tmlu-procedure-stewardship.yaml consumes tmlu-original-handed-over."
   - "No operation passes a record to a receiving team when a member transfers: the record stays closed in the team (Talent Development 4)."
   - "The mode is deterministic, yet every command is closed to AI agents and called by the TMLU steward role: the rules that would let it run by rule alone (retention period, access, the TMLU procedures) are not recorded. Whether disposal and holds run unattended once they are is not decided."
   - "The member's own access, and that of affected colleagues, to the member's TMLU record is decided (Talent Development other 12) but not designed: the graph has no role id for a team member as such."
-  - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "TMLU records are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

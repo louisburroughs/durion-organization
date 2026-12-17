@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/hiring-and-interviewing-training.
 
 id: "bss:tools/operations/hiring-and-interviewing-training"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/hiring-and-interviewing-training"
 contract: "bss:catalog/contract/hiring-and-interviewing-training"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/hiring-and-interviewing-training/propose-materials-release"
+    proposed: true
+    proposed_note: "Open: what the materials must say about lawful interviewing and selection, and the corporate hiring procedures, are not defined (contract open questions 3 and 4)."
     purpose: "Prepare a release of the hiring and interviewing materials, and of the screening guides that follow the same practices."
     kind: command
     when_to_use: >-
@@ -130,6 +135,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/hiring-and-interviewing-training/read-current-materials"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part (training offered, not required), and it cites the draft code materials-release-under-revision."
     purpose: "Pick up the current released hiring and interviewing materials or screening guides."
     kind: query
     when_to_use: >-
@@ -177,6 +184,8 @@ operations:
     open_note: "bss.not-ready.materials-release-under-revision is a notice, not a refusal: on every read of a release marked 'under revision' the read succeeds and returns the release with its mark (open register bss2-047)."
 
   - id: "bss:operation/hiring-and-interviewing-training/record-training-delivered"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part, and the error row for an outside provider that cannot deliver is Proposed and open."
     purpose: "Record that a team that asked for hiring and interviewing training has been trained."
     kind: command
     when_to_use: >-
@@ -196,7 +205,7 @@ operations:
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "The Business Support Team's event `bss:event/member-selection/training-requested`, from `bss:operation/member-selection/request-training` (id named in bss4-014, a Proposal until bss-team-management emits it)."
+        note: "The Business Support Team's event `bss:event/member-selection/training-requested`, from `bss:operation/member-selection/request-training` (id named in bss4-014; emitted in the Business Support Team's `member-selection.yaml`)."
       - fact: "Request for training or materials"
         from: "mgmt:subdomain/membership-hiring"
         personal_data: false
@@ -206,7 +215,7 @@ operations:
         from: "tech:subdomain/membership-hiring"
         personal_data: false
         required: conditional
-        note: "The Technical Team's own event `tech:event/member-selection/hiring-practice-training-requested`, from its own selection capability (fifth open register, tech5-044 A and bss5-026; a Proposal id until tech-team-management emits it). Sent by tech:role/membership-coordinator after the team's consensus to ask (The Board, R-04, 11 December 2026)."
+        note: "The Technical Team's own event `tech:event/member-selection/hiring-practice-training-requested`, from its own selection capability (fifth open register, tech5-044 A and bss5-026; emitted in the Technical Team's `member-selection.yaml`). Sent by tech:role/membership-coordinator after the team's consensus to ask (The Board, R-04, 11 December 2026)."
       - fact: "Outside programmes and materials"
         from: "external party: training provider"
         personal_data: false
@@ -372,11 +381,11 @@ events:
     operation: "bss:operation/hiring-and-interviewing-training/approve-materials-release"
 
 open_questions:
-  - "The team's request for training arrives as the team's own event, `pt:event/member-selection-and-hiring/training-requested`, emitted by `pt:operation/member-selection-and-hiring/request-training` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-training` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/training-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/training-requested`, mgmt4-043); each warns 'consumed, not emitted' until its team writes the `emits`. The Technical Team's event is `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A, bss5-026), with its `consumes` entry; it warns the same way until tech-team-management emits it."
+  - "The team's request for training arrives as the team's own event, `pt:event/member-selection-and-hiring/training-requested`, emitted by `pt:operation/member-selection-and-hiring/request-training` (second confirmation cycle, Q-112, 10 December 2026). The team records its own request; Business Support approves nothing about it, so it is no gate on the team. The Business Support, Technical and Management Teams ask the same way, from their own selection capability with their own `request-training` event, on new rows from each team's Membership & hiring (third open register, bss3-028). The rows are drawn and the fourth open register writes their cross-domain contracts (bss4-014). `consumes` entries are written for the Business Support event (`bss:event/member-selection/training-requested`, id named in bss4-014) and the Management event (`mgmt:event/member-selection/training-requested`, mgmt4-043). The Technical Team's event is `tech:event/member-selection/hiring-practice-training-requested` (fifth open register, tech5-044 A, bss5-026), with its `consumes` entry."
   - "The notice of what changed and the 'under revision' mark are listed to the Product Team and to Candidate screening support only; whether the other three teams get the same notice is not stated on their rows (bss3-028 names the training and materials only)."
   - "No error code exists for an outside training provider that cannot deliver a programme (contract error behaviour: Open)."
   - "The published frameworks arrive from Talent acquisition under `mgmt:catalog/contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks`; the event is consumed in Role & pay framework alignment (`check-materials-alignment`, Q-051 (3)). This capability reads the published frameworks as a standing input and consumes no event."
   - "Screening guides pass to Candidate screening support inside People Enablement; no event is defined, as subdomains of one domain may share a model."
   - "Whether the people-practice trainer takes part at stage 5 or equips the team beforehand is to confirm (contract open question 1); this design follows the contract's reading."
-  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 6; People Enablement 5; open register bss-090). Its permission waits for generate_tools.py."
+  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 6; People Enablement 5; open register bss-090)."
   - "No cross-domain contract carries the published obligations register in from Compliance or privacy requirements in from Privacy & data protection; no event is defined."

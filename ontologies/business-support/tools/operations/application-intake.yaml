@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/application-intake.
 
 id: "bss:tools/operations/application-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/application-intake"
 contract: "bss:catalog/contract/application-intake"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/application-intake/record-application"
+    proposed: true
+    proposed_note: "The input \"Privacy requirements for candidate data\" is Proposed in the contract; it cites draft codes and the Proposed error row for a role that is not open."
     purpose: "File a candidate's application against the team's open role it was sent for."
     kind: command
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "For the Business Support Team's own roles intake runs from the first application without a screening request (guarantee 4; steward survey Team Management 1); for other teams' roles that is still open (contract open question 3). What happens to an application for a role that is not open (4) and the privacy requirements (5) are open."
 
   - id: "bss:operation/application-intake/record-partner-shortlist"
+    proposed: true
+    proposed_note: "Open: no rule covers a shortlist from a partner the team has not engaged (contract open question 4); three draft codes."
     purpose: "File a recruiting partner's candidate shortlist against the team's open role, recorded as coming from that partner."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "A shortlist from a partner not engaged has no rule (contract open question 4); no cross-domain contract carries the shortlist (1)."
 
   - id: "bss:operation/application-intake/list-filed-applications"
+    proposed: true
+    proposed_note: "Its only error, bss.not-ready.role-not-open, sits on an error row the contract marks Proposed."
     purpose: "List what has been received and filed against a team's open role, with the origin of each."
     kind: query
     when_to_use: >-

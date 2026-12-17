@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/subscription-end-data-handling, for one journey only:
 # deciding the succession, transfer or retirement of a product
 # (mgmt:journey/product-succession-or-retirement, stage 3).
@@ -8,9 +10,10 @@
 # the rules is a query, not a request that waits on an approval.
 
 id: "bss:tools/operations/subscription-end-data-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/subscription-end-data-handling"
 contract: "bss:catalog/contract/subscription-end-data-handling"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/subscription-end-data-handling/read-data-rules"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1, 2 and 7 and the approval record are Proposed, and it cites two draft codes."
     purpose: "Read the approved data rules for a product: what customer data is returned, kept as a company record or deleted."
     kind: query
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The context-map row carries the rules to Customer success & accounts only; the Retirement coordinator and the Contract counsel are listed although no row carries the rules to Product succession & continuity or Contract support (contract open question 1). No data rule is written yet (6)."
 
   - id: "bss:operation/subscription-end-data-handling/propose-data-rules"
+    proposed: true
+    proposed_note: "Precondition 2, guarantees 1 and 6 and two rows it uses are Proposed, and it cites five draft codes."
     purpose: "Draft the data rules for a product: for each identified kind of customer data, returned, kept as a company record or deleted."
     kind: command
     when_to_use: >-
@@ -140,6 +147,8 @@ operations:
     open_note: "What the data rules contain and whether they are per product is open (contract open question 6); the inputs they rest on are not published; what is kept as a company record once the product is switched off is open (5)."
 
   - id: "bss:operation/subscription-end-data-handling/approve-data-rules"
+    proposed: true
+    proposed_note: "Preconditions 2 and 3, guarantees 1, 2 and 7 and the approval rows are Proposed, and it cites three draft codes."
     purpose: "Approve the drafted data rules for a product, so that they are supplied to the Product Team that carries out the off-boarding."
     kind: command
     when_to_use: >-
@@ -191,6 +200,8 @@ operations:
 
 events:
   - id: "bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding"
+    proposed: true
+    proposed_note: "The contract row's \"when it is available\" cell is Proposed (once the Records manager has approved them)."
     direction: emits
     fact: "The approved data rules: what customer data is returned, kept as a company record or deleted"
     personal_data: false

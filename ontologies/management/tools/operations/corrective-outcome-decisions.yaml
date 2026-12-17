@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/corrective-outcome-decisions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corrective-outcome-decisions"
 contract: "mgmt:catalog/contract/corrective-outcome-decisions"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corrective-outcome-decisions/record-corrective-outcome"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed, two cited codes are draft and no row carries the executives' or the board's decision."
     purpose: "Record the outcome a person has decided on an investigated complaint, short of termination."
     kind: command
     when_to_use: >-
@@ -39,7 +44,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: conditional
-        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Its cross-domain contract is not yet written, so no consumed event is named."
+        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Consumed as mgmt:event/financial-fraud-investigation/employee-findings-handed-over, on the cross-domain contract mgmt:catalog/contract/accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee."
       - fact: "Whom the complaint is about"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
@@ -82,6 +87,8 @@ operations:
     open_note: "Someone other than the investigator decides (steward survey Human Resources 5; contract guarantee 7): the Employment and separation officer, never on a case it investigated or is named in; for Management Team members the CEO and CTO or the board (third open register, R-21; guarantee 9). When every holder of that officer role is named in the complaint, the complaint concerns Management Team members and the CEO and the CTO decide jointly, or the board where either is named (fourth open register, R-02; guarantee 9). 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049; guarantee 10). Which outcomes exist and what the people concerned are told are open (entry open questions 2 and 5). The Employee relations investigator may record a decision made by another; it is not thereby the decider."
 
   - id: "mgmt:operation/corrective-outcome-decisions/hand-over-pay-correction"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.pay-correction-content-and-timing is draft."
     purpose: "Pass the correction of pay from an upheld wage complaint to Payroll & benefits for a pay run."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "What a correction holds, how it is calculated and by when it is paid are open (entry open question 3). Payroll processing's design has no input for a correction yet (contract open question 4)."
 
   - id: "mgmt:operation/corrective-outcome-decisions/hand-over-case-for-termination-decision"
+    proposed: true
+    proposed_note: "Whether the referral is the termination decision's findings input is not stated (contract open question 6)."
     purpose: "Refer a case whose findings may warrant ending employment for a termination decision."
     kind: command
     when_to_use: >-
@@ -145,6 +154,8 @@ operations:
     open_note: "Whether the referral is the 'Investigation findings' input of the termination decision contract is not stated (contract open question 6)."
 
   - id: "mgmt:operation/corrective-outcome-decisions/read-corrective-outcome"
+    proposed: true
+    proposed_note: "It cites guarantee 1, which is proposed in part (\"never by an AI agent\", resting on the mode)."
     purpose: "Read the outcome recorded for a complaint."
     kind: query
     when_to_use: >-
@@ -187,7 +198,7 @@ events:
 
 open_questions:
   - "No operation makes the decision: it is made by a person. For a complaint not about a Management Team member it is the Employment and separation officer (third open register, R-21); record-corrective-outcome records it."
-  - "No event is defined. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
+  - "One event is consumed: the fraud findings about an employee from Accounting & financial reporting. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
   - "The hand-overs to Payroll & benefits, to Organizational well-being and to the termination decision stay inside Human Resources (one domain, shared model)."
   - "No operation tells the person who complained, the person complained about or a team anything: what they are told is open."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."

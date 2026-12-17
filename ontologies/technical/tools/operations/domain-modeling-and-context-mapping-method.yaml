@@ -1,4 +1,6 @@
-# Tool design for the capability "Domain modeling and context mapping method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/domain-modeling-and-context-mapping-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # approves or changes a team's maps, or requires a team to adopt the method. No personal data.
 
 id: "tech:tools/operations/domain-modeling-and-context-mapping-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/domain-modeling-and-context-mapping-method"
 contract: "tech:catalog/contract/domain-modeling-and-context-mapping-method"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/domain-modeling-and-context-mapping-method/propose-method-revision"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract (it rests on the mode)."
     purpose: "Draft a new or revised domain modeling and context mapping method, with a comparison of options against the method in use."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/domain-modeling-and-context-mapping-method/publish-method"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and tech.not-ready.ontology-method-not-set is a draft code; who sets the method (precondition 1) and the notice by event (guarantee 9) are decided."
     purpose: "Set a drafted revision as the domain modeling and context mapping method and make it available to Product Teams and Domain agent methods."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Settled 10 December 2026 (open-register-2 confirm-apply ROUND-3-OUTCOME.md Q-126, confirmed by The Board): Product Teams learn of a revised or withdrawn method from the ontology-method-set event, binding no team (contract guarantee 9); tech.undecided.ontology-method-change-notice-not-defined removed. Domain agent methods receive the 'method revised' message (Knowledge Engineering 11)."
 
   - id: "tech:operation/domain-modeling-and-context-mapping-method/read-method"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and tech.not-found.ontology-method-not-found is a draft code."
     purpose: "Read the domain modeling and context mapping method that has been set."
     kind: query
     when_to_use: >-

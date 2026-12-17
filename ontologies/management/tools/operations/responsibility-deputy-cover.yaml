@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility deputy cover" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/responsibility-deputy-cover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # leave, holds the reason for an absence or grants access.
 
 id: "mgmt:tools/operations/responsibility-deputy-cover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/responsibility-deputy-cover"
 contract: "mgmt:catalog/contract/responsibility-deputy-cover"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/responsibility-deputy-cover/check-deputy-cover"
+    proposed: true
+    proposed_note: "Open (contract open questions 3 and 7); mgmt.undecided.stale-deputy-cover is draft."
     purpose: "Check which responsibilities held by Management Team members have no named deputy."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "Contract open question 3: when cover is stale. Open question 7: whether a deputy is named per responsibility, per subdomain or per role."
 
   - id: "mgmt:operation/responsibility-deputy-cover/record-deputy"
+    proposed: true
+    proposed_note: "Open (contract open question 4); mgmt.undecided.no-deputy-available is draft."
     purpose: "Record the member who has agreed to step in for a responsibility another member holds."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: "Contract open question 4: what happens when no member agrees or is able to deputise."
 
   - id: "mgmt:operation/responsibility-deputy-cover/read-deputy-cover"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 6); mgmt.not-found.deputy-not-named and mgmt.undecided.long-absence-not-defined are draft."
     purpose: "Read, for the responsibilities a member holds, the named deputy or the lack of one."
     kind: query
     when_to_use: >-
@@ -145,6 +154,8 @@ operations:
     open_note: "Contract open question 1: how the notice of a long absence reaches the team. Open question 6: what counts as a long absence."
 
   - id: "mgmt:operation/responsibility-deputy-cover/record-deputy-activation"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 5); three codes are draft."
     purpose: "Record that the named deputies have stepped in for the responsibilities of a member who is suddenly unavailable."
     kind: command
     when_to_use: >-

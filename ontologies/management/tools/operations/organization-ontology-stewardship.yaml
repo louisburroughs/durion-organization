@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/organization-ontology-stewardship.
 id: "mgmt:tools/operations/organization-ontology-stewardship"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/organization-ontology-stewardship"
 contract: "mgmt:catalog/contract/organization-ontology-stewardship"
@@ -50,6 +53,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/organization-ontology-stewardship/propose-ontology-change"
+    proposed: true
+    proposed_note: "Guarantee 6 and the code responsibility-move-between-teams are Proposed; who the steward is that a question goes to is open."
     purpose: "Draft a change to the organization ontology, with its knock-on effects, and put it forward for approval."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU negotiation" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/tmlu-negotiation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # and none agrees or records the TMLU itself.
 
 id: "tech:tools/operations/tmlu-negotiation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/tmlu-negotiation"
 contract: "tech:catalog/contract/tmlu-negotiation"
@@ -61,6 +64,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-opened"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; it cites the draft code tech.not-permitted.tmlu-negotiation-by-ai-agent."
     purpose: "Record that the negotiation of a member's TMLU has been opened between the member and the team."
     kind: command
     when_to_use: >-
@@ -112,6 +117,8 @@ operations:
     open_note: "Closed by Talent Development 7 (a placed person is a member only once admitted by consensus) and 9 (the plan and the mentor match are inputs to the first TMLU). A plan not agreed or no mentor matched raises the reused codes of Mentoring & skill growth (open register 2, tech2-034)."
 
   - id: "tech:operation/tmlu-negotiation/record-negotiation-concluded"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; it cites the same draft code; what the TMLU procedures require is open (contract open question 4)."
     purpose: "Record that the member and the team have negotiated the member's commitments, ready for the agreement of the member and the affected colleagues."
     kind: command
     when_to_use: >-
@@ -138,7 +145,7 @@ operations:
         from: "bss:subdomain/tmlu-facilitation"
         personal_data: false
         required: conditional
-        note: "When the team asks for it. Decided to serve the Technical Team, with a row in both maps (Team Management 9); the row is not yet added (contract open question 3)."
+        note: "When the team asks for it. Decided to serve the Technical Team, with a row in both maps (Team Management 9); the row is in the Technical context map."
     outputs:
       - fact: "What the member and the team have negotiated as the member's commitments"
         to: "tech:subdomain/responsibilities-tmlus"
@@ -161,7 +168,7 @@ operations:
     open_note: "Contract open question 4: what the TMLU procedures require of a negotiation. Who agrees is settled: the member and affected colleagues, whole-team consensus only for a dispute (Team Management 1; conflict 20). Open question 5 is closed (open register 2, tech2-017): a dispute the team cannot settle follows the Technical route (Business Support's consensus facilitation, then the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03); the decision cannot stand in for a member's own agreement to a TMLU, which is not agreed until the member agrees (K-05); The Board's escalation answers E-0 to E-3, open-register-3/REVISIT.md); the Technical Team keeps its own rule, not bss-118 (Board answer 8). tech.undecided.tmlu-negotiation-not-concluded is retired; the operation raises tech.not-ready.tmlu-not-agreed-by-team instead (second confirmation cycle, Q-005)."
 
 open_questions:
-  - "No event is written and no operation asks Business Support for facilitation: the row is decided (Team Management 9) but not yet on the context maps, and no cross-domain contract links Responsibilities & TMLUs (Technical Team) with TMLU facilitation (contract open question 3)."
+  - "No event is written and no operation asks Business Support for facilitation: the row is decided (Team Management 9) and on the Technical context map, and no cross-domain contract links Responsibilities & TMLUs (Technical Team) with TMLU facilitation (contract open question 3)."
   - "No operation reads the TMLU procedures: they are not yet in a catalog; Governance will tell the team directly (Team Management 10; contract open question 4)."
   - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only. Settled by R-53 (10 December 2026): the approval stays with the member and those affected; the recording role is the capability's accountable role in the role map; no new role."
   - "Every operation is closed to AI agents because the mode is human-only; whether an agent may prepare wording options for the team's side is not recorded (Business Support's facilitation capability is AI-assisted)."

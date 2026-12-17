@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/data-loss-recovery-support, first for preparing a team for
 # the loss of a critical vendor (bss:journey/vendor-dependency-preparation, stage 4). The
 # capability leaves that stage (Business Support steward survey, Procurement Advisory 8). The
@@ -7,9 +9,10 @@
 # data and makes the report; a person takes part in every step.
 
 id: "bss:tools/operations/data-loss-recovery-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/data-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/data-loss-recovery-support"
 contract: "bss:catalog/contract/data-loss-recovery-support"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/data-loss-recovery-support/record-loss-establishment"
+    proposed: true
+    proposed_note: "The AI-help half of guarantee 1 is proposed in the contract; what starts the help is open (contract open questions 3 and 4)."
     purpose: "Record, with the Product Team, what customer data was lost or corrupted, who owns it and the state to restore it to."
     kind: command
     when_to_use: >-
@@ -103,6 +108,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/data-loss-recovery-support/propose-actions-account"
+    proposed: true
+    proposed_note: "Its output is a proposed row of the contract; it cites the draft code bss.undecided.data-loss-account-route."
     purpose: "Draft, with the Product Team, its account of the actions taken on the loss, for its report to the Management Team's Enterprise risk."
     kind: command
     when_to_use: >-
@@ -134,6 +141,8 @@ operations:
     open_note: "No context-map row carries the account to Enterprise risk (contract open question 2)."
 
   - id: "bss:operation/data-loss-recovery-support/read-loss-record"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed in the contract; what the record holds is open (contract open question 7); one draft code."
     purpose: "Read what was established for a loss and whether a security cause moved the case."
     kind: query
     when_to_use: >-
@@ -172,4 +181,4 @@ events: []
 open_questions:
   - "Answered (Procurement Advisory 8): the capability leaves stage 4 of bss:journey/vendor-dependency-preparation, so no operation is designed for it."
   - "No event is defined: no cross-domain contract exists for the row 'Data governance & stewardship | Help when customer data is lost or corrupted without a security breach', and none carries the account to Enterprise risk."
-  - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data; to be reviewed with Privacy & data protection."
+  - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data. No decision settles this flag; the round 7 review left it a proposal."

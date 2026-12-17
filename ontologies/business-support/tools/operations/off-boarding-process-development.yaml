@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/off-boarding-process-development.
 
 id: "bss:tools/operations/off-boarding-process-development"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/off-boarding-process-development"
 contract: "bss:catalog/contract/off-boarding-process-development"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/off-boarding-process-development/propose-off-boarding-process"
+    proposed: true
+    proposed_note: "Three draft codes; no row carries the ending terms or the data rules in."
     purpose: "Put a drafted or revised off-boarding process before the Contract counsel."
     kind: command
     when_to_use: >-
@@ -79,6 +84,8 @@ operations:
     open_note: "No context-map row carries the ending terms or the data rules to Contract support, and whether one process serves every product is open (contract open questions 1 and 2)."
 
   - id: "bss:operation/off-boarding-process-development/publish-off-boarding-process"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in part; three draft codes."
     purpose: "Make a drafted or revised off-boarding process the current one for Product Teams and for those who build the tools."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Where the process is published (the journey uses service catalog publication; no row), who besides the Contract counsel releases it, and the process reaching DevOps and Pricing & subscriptions are open (contract open questions 1 and 7)."
 
   - id: "bss:operation/off-boarding-process-development/record-off-boarding-feedback"
+    proposed: true
+    proposed_note: "Draft code bss.undecided.contract-support-handover-message; the feedback row between domains is Proposed."
     purpose: "Record what a team that carried the process out says about how it works in use."
     kind: command
     when_to_use: >-
@@ -142,7 +151,7 @@ operations:
     inputs:
       - fact: "Feedback from teams that carried the process out"
         from: "pt:subdomain/customer-success-accounts"
-        personal_data: false
+        personal_data: true
         required: always
         note: "Open: the context-map row runs out to the team only. Recorded without what identifies a customer or a person."
     outputs:
@@ -163,6 +172,8 @@ operations:
     open_note: "No context-map row carries feedback back from Customer success & accounts (contract open question 1). A team's departure from a non-binding part of the process, with its recorded reason, is feedback of this kind (Legal 13); where the reason is kept is open."
 
   - id: "bss:operation/off-boarding-process-development/read-off-boarding-process"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed in the contract; draft code bss.not-found.no-off-boarding-process-published."
     purpose: "Read the current off-boarding process and the record of its publication."
     kind: query
     when_to_use: >-
@@ -222,6 +233,6 @@ events:
 
 open_questions:
   - "No context-map row carries the contract ending terms, the data rules or feedback to Contract support, or the process to DevOps and Pricing & subscriptions (contract open question 1); the two events are for the two rows that exist."
-  - "Whether the published process binds a Product Team, and whether a team may depart from it, is open (contract open question 7); no operation grants or refuses a departure."
+  - "Partly closed by Legal 13 (contract open question 7): the data rules, legal holds and contract obligations inside the process bind; the rest is a service, and a team that departs from it records its reason. Where the reason is kept is open; no operation grants or refuses a departure."
   - "Whether one process serves every product, and how it covers a product's retirement or a subscription stopped for non-payment, is open (contract open questions 2 and 5)."
   - "Publication is designed here as this capability's own operation; the journey also uses service catalog publication at the same stage and no source says which publishes."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Approved knowledge publishing" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/approved-knowledge-publishing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # team.
 
 id: "pt:tools/operations/approved-knowledge-publishing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/approved-knowledge-publishing"
 contract: "pt:catalog/contract/approved-knowledge-publishing"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
+    proposed: true
+    proposed_note: "Guarantee 4, input row \"That approved meaning has changed\" and output row \"That the published language has changed\" are proposed in the contract."
     purpose: "Make the approved entries of the catalog available as the product's published language."
     kind: command
     when_to_use: >-
@@ -44,7 +49,7 @@ operations:
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
         required: always
-        note: "From Catalog version history. Whether it is needed in every journey is contract open question 3."
+        note: "From Catalog version history; needed in every journey (contract precondition 2; Product Evolution 16)."
       - fact: "That approved meaning has changed"
         from: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
@@ -81,6 +86,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/approved-knowledge-publishing/read-published-language"
+    proposed: true
+    proposed_note: "The error row for pt.not-found.published-language-entry-not-found is proposed in the contract."
     purpose: "Read what the published language says about a term or rule of the product."
     kind: query
     when_to_use: >-
@@ -112,10 +119,12 @@ operations:
         - "pt:role/education-content-author"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether the product's own AI agent reads the published language unattended when it answers customers is not examined (contract open question 5)."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/approved-knowledge-publishing/check-published-language"
+    proposed: true
+    proposed_note: "Guarantee 4 and output row \"That the published language has changed\" are proposed in the contract."
     purpose: "Tell whether the published language matches the approved catalog, and which catalog version it was published from."
     kind: query
     when_to_use: >-
@@ -153,6 +162,8 @@ operations:
 
 events:
   - id: "pt:event/approved-knowledge-publishing/published-language-for-grounded-answers"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false
@@ -160,6 +171,8 @@ events:
     counterpart: "pt:subdomain/customer-support"
     operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
   - id: "pt:event/approved-knowledge-publishing/published-language-for-accurate-positioning"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false
@@ -167,6 +180,8 @@ events:
     counterpart: "pt:subdomain/marketing"
     operation: "pt:operation/approved-knowledge-publishing/publish-approved-catalog"
   - id: "pt:event/approved-knowledge-publishing/published-language-as-approved-knowledge"
+    proposed: true
+    proposed_note: "The contract between domains carries \"that it has changed\" only in a proposed row; \"The published language\" is a decided row."
     direction: emits
     fact: "The published language, and that it has changed"
     personal_data: false
@@ -176,8 +191,9 @@ events:
 
 open_questions:
   - "No operation makes the published language available to a receiving team or successors, by design: in a product transfer the capability does nothing of its own; the bundle passes by Product handover and the version history on the row to Product succession & continuity (third open register, pt3-043.3, 10 December 2026; contract guarantee 7)."
-  - "No operation publishes catalog content outside the team. Decided (third open register, pt3-045 open question 7; fourth open register, pt4-063): a publication outside the team is the team's consensus decision on row 130, and licensing stays reserved outside the team; publish-approved-catalog stops with pt.not-ready.publication-not-decided-by-team or pt.not-permitted.catalog-licensing-reserved (both proposed, for the steward) (contract guarantee 5, open question 2)."
-  - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 4)."
-  - "The three events have no consuming side yet: the receiving capabilities have no tool design."
+  - "No operation publishes catalog content outside the team. Decided (third open register, pt3-045 open question 7; fourth open register, pt4-063): a publication outside the team is the team's consensus decision on row 130, and licensing stays reserved outside the team; publish-approved-catalog stops with pt.not-ready.publication-not-decided-by-team or pt.not-permitted.catalog-licensing-reserved (contract guarantee 5, open question 1)."
+  - "No operation withdraws an entry from the published language: what happens when an entry is corrected or retired is open (contract open question 2)."
+  - "The three events are consumed by Ontology-grounded answering, Product positioning, and User guide and help content authoring."
   - "Decided 7 December 2026 (Product Evolution 16): the version is recorded at approval, before publishing, and the change is in force from release (contract precondition 2, guarantee 6)."
-  - "The published language is flagged as holding no personal data; nothing states that the catalog holds none, and the flag has not been reviewed by Data Management & Security."
+  - "The published language is flagged as holding no personal data; nothing states that the catalog holds none. No decision settles this flag; the round 7 review left it a proposal."
+  - "Whether the product's own AI agent reads the published language unattended when it answers customers is not examined (contract open question 3)."

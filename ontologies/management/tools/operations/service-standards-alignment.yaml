@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/service-standards-alignment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/shared-services-agreement-owner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/service-standards-alignment"
 contract: "mgmt:catalog/contract/service-standards-alignment"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/service-standards-alignment/check-agreement-against-standards"
+    proposed: true
+    proposed_note: "The input row \"The described service and its service level\" is Proposed and the code mgmt.undecided.service-standard-cannot-be-met is draft."
     purpose: "Compare the agreement for a new Business Support service with the published service standards that apply, and show where it is in step and where it is not."
     kind: query
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Which service standards apply to which service, and what follows a gap the service cannot close, are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/service-standards-alignment/propose-alignment-amendment"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part and the code mgmt.undecided.service-standard-cannot-be-met is draft."
     purpose: "Draft an amendment that would bring the agreement for a new service in step with the service standards it does not yet meet."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "A gap the service cannot close by amending its agreement is open (contract open question 2)."
 
   - id: "mgmt:operation/service-standards-alignment/approve-alignment-amendment"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part and two codes are draft; the first part of guarantee 4 and guarantee 8 (Service Management 5) are decided."
     purpose: "Approve a drafted alignment amendment and pass it to Service agreement management, to be agreed by both sides."
     kind: command
     when_to_use: >-
@@ -145,6 +154,8 @@ operations:
     open_note: "Decided (Service Management 5): the check is finished before a new service's agreement is made (guarantee 8); its code mgmt.not-ready.service-standards-check-not-finished is raised in service agreement management when the agreement is made. Whether an agreement may be made with a gap open is still open (contract open question 2)."
 
   - id: "mgmt:operation/service-standards-alignment/decline-alignment-amendment"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part and two codes are draft; what follows a declined amendment when the gap remains is open (contract open question 2)."
     purpose: "Decline a drafted alignment amendment, so that nothing passes on and the agreement stays as it was."
     kind: command
     when_to_use: >-
@@ -226,6 +237,8 @@ operations:
 
 events:
   - id: "mgmt:event/service-agreement-management/agreement-realigned"
+    proposed: true
+    proposed_note: "The contract marks the event id Proposed (service agreement management, guarantee 14) and no contract between domains carries the fact."
     direction: consumes
     fact: "The realigned service agreement: the agreement id, its version and the service standard that caused the realignment"
     personal_data: false

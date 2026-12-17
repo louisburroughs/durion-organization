@@ -1,4 +1,6 @@
-# Tool design for the capability "Technical Team member selection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/technical-team-member-selection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # team's selection. Nobody approves the team's selection: no approval block.
 
 id: "pt:tools/operations/technical-team-member-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/technical-team-member-selection"
 contract: "pt:catalog/contract/technical-team-member-selection"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/technical-team-member-selection/list-members-available"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed; contract open questions 3 and 6."
     purpose: "List the people the Technical Team has made available for selection, for the members' own deliberation."
     kind: query
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Contract open question 3 (what the team is told about each person and what it may keep) and open question 6 (what AI may do in summarizing or comparing the people available)."
 
   - id: "pt:operation/technical-team-member-selection/record-team-selection"
+    proposed: true
+    proposed_note: "Guarantee 6 and the input row for the membership need are Proposed; draft code pt.undecided.transfer-selection-procedure."
     purpose: "Record the person the team reached consensus on as the team's selection, or that nobody was selected."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "Contract open question 1 (the transfer annex of P-48 is not written). Settled (pt4-037, fourth open register, 11 December 2026): a transfer selection is a hiring decision, so an escalated selection returns to the team with the Management Team's input (contract open question 4, guarantee 8). Settled (tech4-071): a member who declines ends the selection (guarantee 9)."
 
   - id: "pt:operation/technical-team-member-selection/hand-over-team-selection"
+    proposed: true
+    proposed_note: "Outputs row 1 is Proposed in part (how the selection reaches the Technical Team); draft code pt.undecided.transfer-selection-procedure."
     purpose: "Tell the Technical Team which person the team has selected, so that the transfer hand-over can start."
     kind: command
     when_to_use: >-

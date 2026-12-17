@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/standards-publication-and-versioning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/standards-publication-and-versioning"
 contract: "mgmt:catalog/contract/standards-publication-and-versioning"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/standards-publication-and-versioning/publish-standard"
+    proposed: true
+    proposed_note: "The codes mgmt.undecided.standard-version-and-transition-rules and mgmt.undecided.standards-route-to-business-support are draft, on Proposed error rows."
     purpose: "Publish an approved standard, or an approved change to one as a new version."
     kind: command
     when_to_use: >-
@@ -109,6 +114,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/standards-publication-and-versioning/list-standards-in-force"
+    proposed: true
+    proposed_note: "Its output row \"The standards in force\" is Proposed; guarantees 1, 2 and 4 are decided."
     purpose: "Show which approved standards and versions are published, and which are retired."
     kind: query
     when_to_use: >-
@@ -133,7 +140,7 @@ operations:
         - "tech:role/standards-proposer"
         - "bss:role/analytics-methods-steward"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: false
     open_note: ""
 

@@ -1,0 +1,64 @@
+# Round 7 apply worklist: mgmt-finance-investor-relations-b
+
+Your own rows are in `../findings/mgmt-finance-investor-relations-b.md`: apply every one. Below are the rows other reviewers wrote on your tool designs (the other side of an event, another part of your own domain, and the flag review by Data Management & Security). A row reads `findings file:line`, then the row. Apply them as `CHANGES.md` says.
+
+Your files:
+
+- `ontologies/management/tools/operations/offering-filings.yaml`
+- `ontologies/management/tools/operations/overdue-payment-follow-up.yaml`
+- `ontologies/management/tools/operations/payment-dispute-handling.yaml`
+- `ontologies/management/tools/operations/payment-run-planning.yaml`
+- `ontologies/management/tools/operations/period-close.yaml`
+- `ontologies/management/tools/operations/periodic-regulatory-disclosure.yaml`
+- `ontologies/management/tools/operations/profit-participation-rule-setting.yaml`
+- `ontologies/management/tools/operations/provision-and-liability-accounting.yaml`
+- `ontologies/management/tools/operations/refund-and-credit-issuance.yaml`
+- `ontologies/management/tools/operations/sales-tax-oversight.yaml`
+- `ontologies/management/tools/operations/shareholder-vote-administration.yaml`
+- `ontologies/management/tools/operations/statutory-financial-filing.yaml`
+- `ontologies/management/tools/operations/supplier-invoice-processing.yaml`
+- `ontologies/management/tools/operations/supplier-payment.yaml`
+- `ontologies/management/tools/operations/tax-assessment-handling.yaml`
+- `ontologies/management/tools/operations/tax-planning.yaml`
+- `ontologies/management/tools/operations/tax-return-preparation.yaml`
+- `ontologies/management/tools/operations/team-and-consolidated-bookkeeping.yaml`
+- `ontologies/management/tools/operations/team-purchase-payment.yaml`
+- `ontologies/management/tools/operations/team-spend-reporting.yaml`
+- `ontologies/management/tools/operations/term-sheet-negotiation.yaml`
+- `ontologies/management/tools/operations/treasury-controls-administration.yaml`
+
+## `ontologies/management/tools/operations/payment-dispute-handling.yaml`
+
+- `flags-mgmt-c:15` | mgmt:operation/payment-dispute-handling/issue-chargeback-response | 6 | `ontologies/management/domain-models/decisions-steward-survey.md`, Shared Operations 15 ("When AI works with no person present, a person confirms each irreversible or outward effect (such as a disposal or a payment); otherwise AI acts within the limits set in the capability's approved offering"); `ontologies/management/knowledge-catalog/contracts/payment-dispute-handling.md`, precondition 5 (*Proposed*), open question 3 (no limit is set) | Open. `ai_agent: unattended` with `moment: after_effect` sends a response, with customer personal data, to an external party (the billing service provider) before any person confirms it, and the limits the decision relies on are not set. The fix (a person in the session, or confirmation before the effect) turns on the mode, which this round leaves a proposal, so no text is given. Needs agreement from `mgmt-shared-operations`. The operation is already `open: true`; its `open_note` should name Shared Operations 15. |
+
+## `ontologies/management/tools/operations/profit-participation-rule-setting.yaml`
+
+- `bss-financial-advisory:66` | `bss:tools/operations/profit-participation-calculation`, `events` (not mirrored: `mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force`) | 3 | `ontologies/management/tools/operations/profit-participation-rule-setting.yaml`, events (emits); Management contract `accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules`, Exposed rows 1 and 2 (decided) | The Management side emits the rules to this subdomain and this design takes them only as an input fact. Add a `consumes` entry: id `mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force`; fact "The profit participation rules in force, or a change to them"; personal_data false; cross_domain_contract `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules`; counterpart `mgmt:subdomain/accounting-financial-reporting`; operation `bss:operation/profit-participation-calculation/propose-profit-participation`. In `open_questions` item 4, old: "The profit participation rules arrive as an input fact over the Management Team's cross-domain contract;" -> New: "The profit participation rules arrive on the Management Team's event `profit-participation-rules-in-force`, under its cross-domain contract;". |
+- `bss-financial-advisory:69` | `mgmt:event/profit-participation-rule-setting/profit-participation-rules-in-force` (other side; home `ontologies/management/tools/operations/profit-participation-rule-setting.yaml`) | 2 | this file, row for `profit-participation-calculation` `events` | Does not misstate Financial Advisory's side. Not mirrored on this side yet: see the row above that adds the `consumes` entry. |
+
+## `ontologies/management/tools/operations/refund-and-credit-issuance.yaml`
+
+- `flags-mgmt-c:16` | mgmt:operation/refund-and-credit-issuance/issue-credit-or-refund | 6 | `ontologies/management/domain-models/decisions-steward-survey.md`, Shared Operations 15 (as above; a payment is its example); `ontologies/management/knowledge-catalog/contracts/refund-and-credit-issuance.md`, preconditions 1, 2 and 4, guarantees 4 and 6 | Open, narrow. `ai_agent: unattended` with no approval pays money out. For a credit or refund a Product Team decided, the person's confirmation is the team's own decision (preconditions 1 and 2), and guarantee 4 bars a second approval here: no flag. For a refund of an unused prepayment issued by rule at a wind-down (precondition 4, guarantee 6), the record names no person who confirms each refund. Whether the retirement decision counts as that confirmation is not recorded. No text given. Needs agreement from `mgmt-shared-operations`. |
+
+## `ontologies/management/tools/operations/tax-assessment-handling.yaml`
+
+- `mgmt-risk-compliance-a:98` | mgmt:event/tax-assessment-handling/need-for-a-legal-hold (consumed in government-inquiry-response) | 2 | contract Inputs row "The need for a legal hold" (personal data: no); the operation's own input (`personal_data: false`) | The event says `personal_data: true`; the operation's input and the contract row say no. Fix: open; for Data Management & Security's flag review and `mgmt-finance-investor-relations` (the emitting side). |
+
+## `ontologies/management/tools/operations/team-and-consolidated-bookkeeping.yaml`
+
+- `bss-financial-advisory:50` | `bss:tools/operations/product-p-l-reporting`, `events` (not mirrored: `mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals`) | 3 | `ontologies/management/tools/operations/team-and-consolidated-bookkeeping.yaml`, events (emits); Management contract `accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals`, Exposed rows 1 and 2; contract `product-p-l-reporting`, precondition 1 | No Financial Advisory design consumes the event the Management side emits to this subdomain. Add a `consumes` entry: id `mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals`; fact "Team books and actuals, for a closed period"; cross_domain_contract `mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals`; counterpart `mgmt:subdomain/accounting-financial-reporting`; operation `bss:operation/product-p-l-reporting/record-product-p-l-view`. The new entry is proposed: the row's personal-data column is *Proposed*, and the two sides differ (the Management contract flags it yes until decided; the Business Support contracts treat it as no until then). `personal_data` value: open. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`. |
+- `bss-financial-advisory:68` | `mgmt:event/team-and-consolidated-bookkeeping/team-books-and-actuals` (other side; home `ontologies/management/tools/operations/team-and-consolidated-bookkeeping.yaml`) | 2 | this file, row for `product-p-l-reporting` `events` | Does not misstate Financial Advisory's side. Not mirrored on this side yet: see the row above that adds the `consumes` entry. |
+- `flags-mgmt-d:12` | mgmt:operation/team-and-consolidated-bookkeeping/check-team-accounts | 6 | Same policy, rule 8. `ontologies/management/tools/operations/team-and-consolidated-bookkeeping.yaml`, callers of the operation | Same. `on_behalf_of: not_applicable` -> `on_behalf_of: required` |
+
+## `ontologies/management/tools/operations/team-purchase-payment.yaml`
+
+- `pt-finance:85` | pt:event/purchase-submission-for-payment/purchase-for-payment | 1 | `pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment`, Exposed, rows "The purchase for payment" (decided) and "*Proposed.* That what was ordered was received" | Proposed in part: "and received it" is a *Proposed* row. The purchase, the supplier, the amount and the team are decided. |
+- `pt-finance:86` | pt:event/purchase-submission-for-payment/purchase-for-payment | 2 | same contract, Exposed, row "The purchase for payment" (Q-024; C-15) | `fact`: "that the team made a purchase within its limits and received it" -> "that the team made a purchase within its limits, or above them with the Management Team's recorded decision, and received it". The same words are missing in the Management side's fact (`ontologies/management/tools/operations/team-purchase-payment.yaml`); for `mgmt-finance-investor-relations`. |
+
+## Rows on your team's assembled files (note the ones in your own domain in `notes/`; do not edit the assembled files)
+
+- `mgmt-team-management-b:46` | `mgmt:access/own-deadlock-handling` (access-capabilities.yaml, description) | 3 | access-capabilities.yaml, the bundle's permissions (hand-over-matter-to-board, record-board-answer, request-steps-already-taken); contract own-deadlock-handling, Outputs row "The referral" ("The matter and the steps already taken, never coaching content") | "Handing a matter the Management Team still cannot agree on to the board of directors, with each member's position and whose matter it is, and recording the board's answer." -> "Handing a matter the Management Team still cannot agree on to the board of directors, saying whose matter it is, and recording the board's answer; and asking Business Support for the steps already taken before a referral to the CEO or the CTO." ("each member's position" is in no term of the contract; the third permission was not described.) |
+- `mgmt-team-management-b:60` | `mgmt:access/management-decision-record-keeping` (access-capabilities.yaml, description) | 3 | its permissions (read-team-decision, dispose-decision-record); contract, guarantee 1 (the consensus outcome is the entry; no separate recording act; conflict 8, A) | "Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold." -> "Reading the Management Team's decision record, and disposing of it under the retention schedule and any legal hold." |
+- `mgmt-team-management-b:61` | `mgmt:access/team-decision-recording` (access-capabilities.yaml, label and description) | 3 | its permissions (record-received-decision, record-decision-correction, propose-decision-reopening); contract, guarantees 1 and 3 | Label "Recording the Management Team's own decisions" -> "Keeping the entries of the Management Team's decision record". Description "Recording a decision the Management Team reached, recording a correction to it, and proposing that a recorded decision be reopened." -> "Entering a binding decision received from outside the team, shown as received, correcting an entry that was wrongly recorded, and reopening a recorded decision once the team has agreed by consensus to reopen it." |
+- `mgmt-team-management-b:70` | `mgmt:access/team-hiring-within-procedures` (access-capabilities.yaml, label and description `TODO`) | 3 | its permissions (request-partner-search, request-partner-engagement-help); contract, guarantee 6 | Label "TODO" -> "Asking for outside help with the Management Team's own hiring". Description "TODO" -> "Asking Business Support's Recruiting partner sourcing to find recruiting partners for a hiring need of the Management Team, or to help engage a partner the team has chosen; never with candidate data." Then `described: true`. |
+- `mgmt-team-management-b:81` | `mgmt:access/team-risk-reporting` (access-capabilities.yaml, description) | 3 | its permissions (the sixth is record-risk-insight) | "...handing it over to Enterprise risk and reading it afterwards." -> "...handing it over to Enterprise risk, reading it afterwards, and taking in the risk insight Enterprise risk shares back." |

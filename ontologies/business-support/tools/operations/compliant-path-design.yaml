@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/compliant-path-design, for bss:journey/method-application-help, stage 4.
 #
 # Kept visible: the team's request is an input fact, and the team's choice of a path is
 # its own. No operation approves, refuses or chooses the team's plan.
 
 id: "bss:tools/operations/compliant-path-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/compliant-path-design"
 contract: "bss:catalog/contract/compliant-path-design"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/compliant-path-design/hand-over-path-question"
+    proposed: true
+    proposed_note: "Open (who asks and what may go to the service); two draft codes; the jurisdictions input is a Proposed row."
     purpose: "Put a team's blocked plan, and what blocks it, to the third-party expert service, asking what would be compliant."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "Which subdomain asks in this journey, and by which link, is open (contract open question 1); what may go to the service when a plan involves personal data is open (5)."
 
   - id: "bss:operation/compliant-path-design/record-path-advice"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; what follows non-delivery is open."
     purpose: "Record what the third-party expert service returns on what would be compliant."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "What follows when the service cannot deliver is open (contract open question 6). Where it finds no compliant alternative, the advice is recorded and the team decides with it on record (Marketing & Analytics Enablement 15); the error code for that case is still to be defined."
 
   - id: "bss:operation/compliant-path-design/propose-compliant-alternatives"
+    proposed: true
+    proposed_note: "Guarantees 4 and 6 are proposed in the contract."
     purpose: "Give the team the compliant alternatives worked out with it, each naming the constraints it meets, their jurisdictions and any open point."
     kind: command
     when_to_use: >-
@@ -136,7 +145,7 @@ operations:
       - fact: "That the matter is reserved, and to whom it goes"
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
-        note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); Legal makes no referral and keeps no gate (third open register, bss3-039). The receiver is mgmt:capability/obligations-register-publication; a sanctions or export-control matter passes on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049). The team refers it on one team-level row to Compliance, taken in by mgmt:operation/obligations-register-publication/record-reserved-matter-referral; a trade matter by mgmt:operation/trade-compliance-programme/record-referred-trade-matter (both Management Proposals; fifth open register, mgmt5-015, mgmt5-016)."
+        note: "Only where a constraint can be settled only by the Management Team's Compliance. The team that asked refers the reserved matter itself (Q-046: referred, not escalated); no referral is made from the Legal domain, which keeps no gate (third open register, bss3-039). The receiver is mgmt:capability/obligations-register-publication; a sanctions or export-control matter passes on inside Compliance to mgmt:capability/trade-compliance-programme (fourth open register, bss4-049). The team refers it on one team-level row to Compliance, taken in by mgmt:operation/obligations-register-publication/record-reserved-matter-referral; a trade matter by mgmt:operation/trade-compliance-programme/record-referred-trade-matter (both Management Proposals; fifth open register, mgmt5-015, mgmt5-016)."
     preconditions: [1, 2]
     guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
@@ -154,6 +163,8 @@ operations:
     open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the compliant-path design row's subdomain; in method help the asker is the team's Marketing or Business analytics, or a Management Team subdomain, reached on the one team-level row that names the asking subdomain in the message (open register bss-064; bss.undecided.compliant-path-handover-message retired, second open register confirmation 16)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; how long the record is kept is open."
     purpose: "Read the compliant alternatives given to a team."
     kind: query
     when_to_use: >-
@@ -205,4 +216,4 @@ open_questions:
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The context-map row names Product roadmap & improvement; in method help the asker is Marketing or Business analytics (or a Management Team subdomain), reached on the team-level row of open register bss-064, which has no cross-domain contract yet, so no event is defined for it."
   - "Closed (fourth open register, bss4-049): a reserved matter is referred by the team that asked, not escalated and not referred by Legal (Q-046; bss3-039); propose-compliant-alternatives says that the matter is reserved and that it goes to mgmt:capability/obligations-register-publication (sanctions or export control passes on inside Compliance to trade-compliance-programme). bss.undecided.reserved-matter-referral is retired, no replacement."
-  - "Facts are marked not personal data for this journey; to be reviewed by Data Management & Security for journeys where a plan concerns a named customer or person."
+  - "Facts are marked not personal data for this journey; whether that holds for journeys where a plan concerns a named customer or person is open. No decision settles this flag; the round 7 review left it a proposal."

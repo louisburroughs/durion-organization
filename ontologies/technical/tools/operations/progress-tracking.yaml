@@ -1,4 +1,6 @@
-# Tool design for the capability "Progress tracking". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/progress-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # review AFTER the effect; they must not be built as a step the progress waits on.
 
 id: "tech:tools/operations/progress-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/progress-tracking"
 contract: "tech:catalog/contract/progress-tracking"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/progress-tracking/record-work-status"
+    proposed: true
+    proposed_note: "Precondition 3, guarantees 2 and 3 and the input row \"The status of planned work\" are proposed; it cites three draft codes."
     purpose: "Record how each piece of the team's planned work stands, from status gathered from work systems."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 1 and 3: which work systems, and what follows when the review finds status wrong."
 
   - id: "tech:operation/progress-tracking/publish-team-progress"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 to 3 are proposed; it cites the draft code tech.undecided.member-progress-visibility-not-defined."
     purpose: "Make the progress of the team's work visible to the team's members."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Contract open question 4: whether the progress names members."
 
   - id: "tech:operation/progress-tracking/list-team-progress"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are proposed; it cites the draft code tech.undecided.member-progress-visibility-not-defined."
     purpose: "List how the team's planned work stands, including work shown as not known."
     kind: query
     when_to_use: >-
@@ -142,6 +151,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/progress-tracking/check-delivered-work-against-commitments"
+    proposed: true
+    proposed_note: "It cites two draft codes; who may read a member's evidence and what counts as delivered are open (contract open questions 4 and 5)."
     purpose: "Give the evidence of a member's delivered work, set against the work matched to the member's confirmed commitments, for a TMLU review."
     kind: query
     when_to_use: >-

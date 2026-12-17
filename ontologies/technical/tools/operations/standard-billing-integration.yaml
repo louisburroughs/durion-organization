@@ -1,4 +1,6 @@
-# Tool design for the capability "Standard billing integration". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/standard-billing-integration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # configures the billing service or collects revenue. No provider is named anywhere in this file.
 
 id: "tech:tools/operations/standard-billing-integration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/component-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/standard-billing-integration"
 contract: "tech:catalog/contract/standard-billing-integration"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/standard-billing-integration/propose-integration-change"
+    proposed: true
+    proposed_note: "The input on the billing requirements is a Proposed row, two cited codes are draft, and contract open questions 3 and 4 are open."
     purpose: "Draft a change to the standard billing integration, for the Component maintainer to approve."
     kind: command
     when_to_use: >-
@@ -130,6 +135,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/standard-billing-integration/read-integration-release"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.no-billing-integration-released, and its input is not a row of the contract."
     purpose: "Read which release of the standard billing integration is current, and what it contains."
     kind: query
     when_to_use: >-
@@ -170,4 +177,4 @@ open_questions:
   - "The Product Team's Billing integration operation sits in DevOps; the row, and the release event emitted in Component maintenance and release (billing-integration-released), end in Product engineering (cross-domain contract open question 2)."
   - "No operation withdraws or corrects a faulty release: Component advisory and withdrawal has no entry yet (contract open question 6)."
   - "No operation takes in the billing requirements: no context-map row brings them to Reusable frameworks & components (contract open question 5)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs the integration nowhere."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the Technical Team runs the integration nowhere."

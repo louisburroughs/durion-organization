@@ -1,8 +1,8 @@
 # Job-shaped bundles of permissions, each described as work a role does. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # A bundle marked `described: true` is kept as written; the others are drafts.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: mgmt:tools/access-capabilities
-status: draft
+status: accepted
 access_capabilities:
 - id: mgmt:access/above-limit-contract-review
   label: Reviewing a contract above a delegated limit
@@ -591,7 +591,6 @@ access_capabilities:
   described: true
   permissions:
   - mgmt:permission/escalated-chargeback-takeover/propose-takeover
-  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
   - mgmt:permission/escalated-chargeback-takeover/decline-takeover
   - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
   basis: owned_by
@@ -2217,7 +2216,6 @@ access_capabilities:
   permissions:
   - mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
   - mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
-  - mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
   - mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
   basis: owned_by
   roles:
@@ -2771,7 +2769,7 @@ access_capabilities:
   - mgmt:role/management-work-coordinator
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
-  description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
+  description: Reading the Management Team's decision record, and disposing of it under the retention schedule and any legal hold.
   described: true
   permissions:
   - mgmt:permission/team-decision-recording/read-team-decision
@@ -3461,7 +3459,7 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
 - id: mgmt:access/own-deadlock-handling
   label: Taking the Management Team's own deadlock to the board of directors
-  description: Handing a matter the Management Team still cannot agree on to the board of directors, with each member's position and whose matter it is, and recording the board's answer.
+  description: Handing a matter the Management Team still cannot agree on to the board of directors, saying whose matter it is, and recording the board's answer; and asking Business Support for the steps already taken before a referral to the CEO or the CTO.
   described: true
   permissions:
   - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
@@ -4850,7 +4848,7 @@ access_capabilities:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-decision-recording
   label: Recording the Management Team's own decisions
-  description: Recording a decision the Management Team reached, recording a correction to it, and proposing that a recorded decision be reopened.
+  description: Entering a binding decision received from outside the team, shown as received, correcting an entry that was wrongly recorded, and reopening a recorded decision once the team has agreed by consensus to reopen it.
   described: true
   permissions:
   - mgmt:permission/team-decision-recording/record-received-decision
@@ -4975,7 +4973,7 @@ access_capabilities:
   - mgmt:role/treasurer
 - id: mgmt:access/team-risk-reporting
   label: Reporting the Management Team's own risks
-  description: Gathering the inputs for the team's risk report, proposing the report, recording the team's agreement to it, handing it over to Enterprise risk and reading it afterwards.
+  description: Gathering the inputs for the team's risk report, proposing the report, recording the team's agreement to it, handing it over to Enterprise risk, reading it afterwards, and taking in the risk insight Enterprise risk shares back.
   described: true
   permissions:
   - mgmt:permission/team-risk-reporting/list-team-risk-inputs

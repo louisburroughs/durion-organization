@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer contract register". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/customer-contract-register, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # customers and shows who signed.
 
 id: "pt:tools/operations/customer-contract-register"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/account-executive
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-contract-register"
 contract: "pt:catalog/contract/customer-contract-register"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-contract-register/propose-register-entry"
+    proposed: true
+    proposed_note: "Cites guarantee 2 (Proposed); open: contract open questions 1 and 5; three draft undecided codes."
     purpose: "Prepare a register entry from a signed customer contract: what it obliges the team to do and the service levels promised to the customer."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "What an entry and a promised service level hold is not defined (contract open question 1); self-service customers and partner contracts are open (open question 5)."
 
   - id: "pt:operation/customer-contract-register/approve-register-entry"
+    proposed: true
+    proposed_note: "Cites precondition 2 (Proposed; it rests on the mode, contract open question 6)."
     purpose: "Confirm a proposed entry so that it stands as the contract's entry in the register."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-contract-register/decline-register-entry"
+    proposed: true
+    proposed_note: "Cites guarantee 2 (Proposed) and the draft code pt.declined.register-entry-not-accepted."
     purpose: "Decline a proposed entry that does not state what the signed contract says."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-contract-register/read-promised-service-levels"
+    proposed: true
+    proposed_note: "Cites precondition 2 and guarantee 2 (Proposed); open: what a promised service level holds (contract open question 1); draft code pt.undecided.register-entry-content."
     purpose: "Read the service levels promised to a customer, or to each customer, from confirmed entries."
     kind: query
     when_to_use: >-
@@ -198,6 +209,8 @@ operations:
     open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed). Customer support reads the promised service levels by decision (steward survey, Customer Experience 6), on the row Sales & customer contracts to Customer support, to which Go-to-Market agrees (open register 2 pt2-023)."
 
   - id: "pt:operation/customer-contract-register/read-register-entry"
+    proposed: true
+    proposed_note: "Cites precondition 2 and guarantee 2 (Proposed); open: contract open question 4; draft code pt.undecided.register-reading-not-agreed."
     purpose: "Read a confirmed entry: the signed contract and what it obliges the team to do."
     kind: query
     when_to_use: >-
@@ -237,6 +250,8 @@ operations:
     open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4). The notice contact is read by the Customer success partner to deliver an approved breach notice (open register 2 pt2-019)."
 
   - id: "pt:operation/customer-contract-register/check-contract-record-disposal"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed in part; open: no retention period is written (contract open question 3); draft code pt.undecided.contract-record-retention-period."
     purpose: "Tell whether a contract record may be disposed of: its retention period has passed and no legal hold covers it."
     kind: query
     when_to_use: >-
@@ -269,6 +284,8 @@ operations:
     open_note: "No retention period is written and no row carries the schedule or a hold notice (contract open question 3)."
 
   - id: "pt:operation/customer-contract-register/hand-over-chargeback-evidence"
+    proposed: true
+    proposed_note: "Cites precondition 2 and guarantee 2 (Proposed); the evidence step itself is decided (guarantee 7; Go-to-Market 16)."
     purpose: "Supply evidence for a card chargeback from the confirmed register entries, for central billing's response through the billing provider."
     kind: command
     when_to_use: >-
@@ -319,4 +336,4 @@ open_questions:
   - "A change to an entry (amendment, renewal, ending) goes through the same propose and approve pair; whether an ended contract needs its own operation waits for a state model."
   - "The secondary mode (deterministic) would fit entries taken straight from a standard form; no rule says when an entry needs no confirmation, so every entry is approved."
   - "The reading by Customer success & accounts rests on the graph alone; no cross-domain contract or event is written for it."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

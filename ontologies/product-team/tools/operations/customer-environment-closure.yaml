@@ -1,4 +1,6 @@
-# Tool design for the capability "Customer environment closure". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/customer-environment-closure, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # off the product.
 
 id: "pt:tools/operations/customer-environment-closure"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/customer-environment-closure"
 contract: "pt:catalog/contract/customer-environment-closure"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/customer-environment-closure/propose-environment-closure"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, three codes are draft (closure-call-withdrawn, off-boarding-handover-not-agreed, customer-data-return-terms), and what is returned and by when is open (open questions 1 and 4)."
     purpose: "Prepare the closure of a departing customer's environment: what will be returned, kept and deleted, and what will be closed."
     kind: command
     when_to_use: >-
@@ -39,7 +44,7 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "Personal data where the customer is a person or a contact person is named. In a retirement, where the call comes from is open (contract open question 2)."
+        note: "Personal data where the customer is a person or a contact person is named. In a retirement the call comes from that customer's off-boarding case (Customer Experience 9)."
       - fact: "The data rules"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -85,6 +90,8 @@ operations:
     open_note: "Contract open questions 1 and 4: no agreed message reaches DevOps, and what is returned, in what form and by when. Question 2 is settled (Customer Experience 9): in a retirement each closure is called for from one off-boarding case per customer and approved per customer."
 
   - id: "pt:operation/customer-environment-closure/approve-environment-closure"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the input row \"The tools that automate off-boarding\" are proposed, four codes are draft, and one approval or several is open (open question 6)."
     purpose: "Approve a prepared closure, so that the customer's data is returned, kept or deleted as the data rules say and its environment and access are closed."
     kind: command
     when_to_use: >-
@@ -142,6 +149,8 @@ operations:
     open_note: "Contract open question 6: one approval or several. Deletion from backups is settled (fourth open register pt4-059 option A, guarantee 7): P-53's method as Backup and restore operation states it. Customer user accounts are settled (third open register pt3-047, guarantee 6): closed here; the request to remove access to Identity & access management covers Durion people's access only."
 
   - id: "pt:operation/customer-environment-closure/decline-environment-closure"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed, and the codes pt.declined.environment-closure-not-accepted and pt.not-found.environment-closure-not-found are draft."
     purpose: "Decline a prepared closure, so that it does not stand and nothing changes for the customer."
     kind: command
     when_to_use: >-
@@ -184,6 +193,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/customer-environment-closure/record-closure-confirmation"
+    proposed: true
+    proposed_note: "Precondition 3 and part of the output row \"Confirmation of the closure\" are proposed, three codes are draft, and no agreed message carries the confirmation (open question 1)."
     purpose: "Record that an approved closure has been carried out and confirm it to Customer success: what was closed, and which data was returned, kept or deleted."
     kind: command
     when_to_use: >-
@@ -229,6 +240,8 @@ operations:
     open_note: "Contract open question 1: no agreed message carries the confirmation to Customer success & accounts. The disposal confirmation (deletion from production done, backup expiry date) goes to Product retirement execution in a retirement (pt4-059 option A)."
 
   - id: "pt:operation/customer-environment-closure/read-environment-closure"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.environment-closure-not-found is draft."
     purpose: "Read how far the closure of a customer's environment has come: called for, prepared, approved, carried out, confirmed."
     kind: query
     when_to_use: >-
@@ -268,7 +281,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row ends in DevOps for off-boarding, so no cross-domain contract carries the closure call, the data rules or the confirmation (contract open question 1)."
-  - "Who calls for closure in a retirement, and whether closures are approved one by one, is open (contract open question 2)."
+  - "No event is written: the context-map row 'Per-customer environment closure call' has no cross-domain contract yet, and no context-map row carries the data rules or the confirmation to or from DevOps (contract open question 1)."
   - "How deletion reaches backups is settled (contract guarantee 7, fourth open register pt4-059 option A): P-53's method as Backup and restore operation states it; no operation here alters a backup."
-  - "A closure names a customer and returns its data, which may hold personal data; the personal-data flags have not been reviewed by Data Management & Security."
+  - "A closure names a customer and returns its data, which may hold personal data. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

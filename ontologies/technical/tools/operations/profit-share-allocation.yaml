@@ -1,4 +1,6 @@
-# Tool design for the capability "Profit-share allocation" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/profit-share-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # calculates the team's share or pays anybody.
 
 id: "tech:tools/operations/profit-share-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/team-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/profit-share-allocation"
 contract: "tech:catalog/contract/profit-share-allocation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/profit-share-allocation/read-allocation-status"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.no-profit-share-allocation, on a failure row the contract marks proposed."
     purpose: "Read whether, for a period, the team's calculated share has been received, a proposal prepared and an allocation agreed."
     kind: query
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/profit-share-allocation/record-allocation-proposal"
+    proposed: true
+    proposed_note: "Guarantee 4 and the input row \"The basis for allocating among members\" are proposed; it cites five draft codes."
     purpose: "Record the allocation proposal the Team budget steward has prepared for the team's members to weigh."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "Contract open questions 1, 3, 4 and 7: the basis for allocating, uses other than the members, coverage when membership changed, and the rule for the arithmetic."
 
   - id: "tech:operation/profit-share-allocation/record-agreed-allocation"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed; it cites two draft codes; a stake every member has is open (contract open question 8)."
     purpose: "Record that the team's members have agreed, by consensus, how the team's share is allocated among them."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: "Contract open question 8: how a personal stake that every member has is handled (parked as open by The Board, open register 2, confirmation 19). A failed consensus goes to facilitation, then to the Management Team for a decision, which binds the team only on a decision that belongs to it, once facilitation has also failed (The Board, K-03) (Team Management 3; The Board's escalation answers E-0 and E-2, open-register-3/REVISIT.md)."
 
   - id: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-permitted.profit-share-allocation-by-ai-agent, and mgmt.withdrawn.bonus-allocation-withdrawn on a row the contract marks proposed."
     purpose: "Pass the team's allocation on to be paid out through payroll, stating its basis: the team's consensus, or the Management Team's binding decision."
     kind: command
     when_to_use: >-
@@ -227,7 +238,7 @@ events:
     operation: "tech:operation/profit-share-allocation/record-allocation-proposal"
 
 open_questions:
-  - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists; Business Support adds the second emits entry with this subdomain as counterpart, bss4-044). Its base is company-wide distributable profit (P-12); it is paid once a year after the year-end close and the outside audit, and the percentage is set when the first audited yearly accounts are known (P-23, fifth open register; draft). The allocation to Payroll & benefits goes out on bonus-allocations-agreed (mgmt4-009); Bonus payout's consuming entry is mgmt-human-resources' to add."
+  - "The calculated share is consumed on bss:event/profit-participation-calculation/profit-participation-issued (second confirmation cycle, Q-054; the cross-domain contract now exists; Business Support's profit-participation-calculation.yaml emits it with this subdomain as counterpart (bss4-044)). Its base is company-wide distributable profit (P-12); it is paid once a year after the year-end close and the outside audit, and the percentage is set when the first audited yearly accounts are known (P-23, fifth open register; draft). The allocation to Payroll & benefits goes out on bonus-allocations-agreed (mgmt4-009); Bonus payout consumes it (bonus-payout.yaml)."
   - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
   - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it. Settled by R-53 (10 December 2026): the approval stays with the team; the recording role is the capability's accountable role in the role map; no new role."
   - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

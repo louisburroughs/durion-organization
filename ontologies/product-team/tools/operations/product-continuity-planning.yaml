@@ -1,4 +1,6 @@
-# Tool design for the capability "Product continuity planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-continuity-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # intentions is open.
 
 id: "pt:tools/operations/product-continuity-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-continuity-planning"
 contract: "pt:catalog/contract/product-continuity-planning"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-continuity-planning/propose-continuity-plan"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 5); three undecided codes."
     purpose: "Draft or bring up to date the product's continuity plan for the members to discuss."
     kind: command
     when_to_use: >-
@@ -58,7 +63,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5). What the plan does with a failure notice is settled: contract guarantee 8 (open register, pt-111)."
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is drawn (Product Development 11); no contract between domains is written for it yet. What the plan does with a failure notice is settled: contract guarantee 8 (open register, pt-111)."
       - fact: "Members' own intentions and circumstances"
         from: "open"
         personal_data: true
@@ -94,6 +99,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs. The transfer plan is held here (Product Evolution 14); the Continuity steward's update between reviews stands without consensus (Product Evolution 1)."
 
   - id: "pt:operation/product-continuity-planning/record-continuity-plan-agreed"
+    proposed: true
+    proposed_note: "Open (contract open question 5); two draft codes, one of them pt.undecided.team-side-without-members."
     purpose: "Record that the members have agreed, or not agreed, the proposed continuity plan."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "Contract open question 5: no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1); when the members cannot agree at a review the earlier plan stays and the matter follows the consensus-failure route (contract open question 4; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-continuity-planning/record-vendor-failure-notice"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.continuity-plan-not-found; its output's personal-data cell is open (contract open question 3)."
     purpose: "Record a vendor failure notice against the matching vendor dependency and mark the plan as needing review."
     kind: command
     when_to_use: >-
@@ -149,11 +158,11 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: always
-        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5)."
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is drawn (Product Development 11); no contract between domains is written for it yet."
     outputs:
       - fact: "The plan marked as needing review, with the notice recorded against the vendor dependency"
         to: "pt:role/continuity-steward"
-        personal_data: false
+        personal_data: true
     preconditions: []
     guarantees: [8]
     errors:
@@ -169,6 +178,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/product-continuity-planning/check-continuity-coverage"
+    proposed: true
+    proposed_note: "Open (contract open question 2); two draft codes, one of them pt.undecided.continuity-plan-content."
     purpose: "Check a proposed or agreed plan for places where support of the product is not covered."
     kind: query
     when_to_use: >-
@@ -203,6 +214,8 @@ operations:
     open_note: "Contract open question 2: what a plan must cover is not defined, so what counts as uncovered is open."
 
   - id: "pt:operation/product-continuity-planning/read-continuity-plan"
+    proposed: true
+    proposed_note: "Open (contract open question 3); the draft code pt.not-found.continuity-plan-not-found."
     purpose: "Read the team's agreed continuity plan, and whether a proposal is waiting for the members' agreement."
     kind: query
     when_to_use: >-
@@ -242,5 +255,5 @@ events: []
 open_questions:
   - "No event is written: the only rows that touch the subdomain are 'product health' (inside the domain) and the Management Team's cover; no cross-domain contract carries the plan out or its inputs in (contract open question 5)."
   - "No command carries an approval block: the mode is AI-assisted. The members' agreement is its own operation (record-continuity-plan-agreed), which no AI agent may call."
-  - "Personal-data flags on the plan are set to true as a precaution: it may hold what members have said of their own intentions and the key dependency findings. What may be recorded is open (contract open question 3); the flags have not been reviewed by Data Management & Security."
+  - "Personal-data flags on the plan are set to true as a precaution: it may hold what members have said of their own intentions and the key dependency findings. What may be recorded is open (contract open question 3). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "No operation reports to the Management Team that the team cannot run its product: no context-map row carries it and the journey stage has a gap (contract open questions 5 and 6)."

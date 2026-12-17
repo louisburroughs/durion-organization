@@ -1,4 +1,6 @@
-# Tool design for the capability "Build-or-buy evaluation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/build-or-buy-evaluation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and none obliges a Product Team. No vendor or product is named anywhere in this file.
 
 id: "tech:tools/operations/build-or-buy-evaluation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/build-or-buy-evaluation"
 contract: "tech:catalog/contract/build-or-buy-evaluation"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/build-or-buy-evaluation/check-build-or-buy-options"
+    proposed: true
+    proposed_note: "Two codes are draft, and what the options are weighed against is open (contract open question 6)."
     purpose: "Set the options to source and to build a technical component against each other, for the Sourcing analyst to decide."
     kind: query
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "What the options are weighed against is open (contract open question 6). Another team reaches this capability by service request (Procurement Advisory 4); building the billing service is not weighed (Coaching & Advice 15)."
 
   - id: "tech:operation/build-or-buy-evaluation/record-build-or-buy-outcome"
+    proposed: true
+    proposed_note: "Two codes are draft, and whether the outcome is a decision or a recommendation is open (contract open question 1)."
     purpose: "Record the Sourcing analyst's decision on whether a technical component is to be sourced or built, with the options compared."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent is open (contract open question 1)."
 
   - id: "tech:operation/build-or-buy-evaluation/read-build-or-buy-outcome"
+    proposed: true
+    proposed_note: "tech.not-found.no-build-or-buy-outcome is draft, and which other team's role may read an outcome is not named."
     purpose: "Read whether a technical component is to be sourced or built, and the options that were compared."
     kind: query
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: "A Product Team or Business Support reaches this capability by service request (Procurement Advisory 4), but which of their roles may read an outcome is not named; none is a caller yet."
 
   - id: "tech:operation/build-or-buy-evaluation/withdraw-build-or-buy-outcome"
+    proposed: true
+    proposed_note: "tech.not-found.no-build-or-buy-outcome is draft, and the output \"That no outcome stands\" names no recipient."
     purpose: "Record that a build-or-buy outcome no longer stands."
     kind: command
     when_to_use: >-
@@ -205,7 +216,7 @@ operations:
     open_note: "Closed by the steward survey (Architecture & Standards 8): Reusable frameworks & components is told; pending intake stops and a review starts, without automatic removal. Closed by tech-044 (9 December 2026): this capability holds the review; it re-evaluates the components in the maintained set that rest on the withdrawn outcome, and no new capability or operation is added."
 
 open_questions:
-  - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the answer, and no operation takes a service request (contract open question 4)."
+  - "Teams reach this capability by service request (Procurement Advisory 4), a Product Team's request travels on the two-way row with the Product Teams; no row carries a request from Business Support, and no operation takes a service request (contract open question 4)."
   - "No operation buys or hands a purchase to anyone: a component used across teams is bought in Procurement (Procurement Advisory 4; contract guarantee 9)."
   - "No events. Most hand-overs are inside the Architecture & Standards domain; the request for a replacement and the result back cross to Technology portability & migration methods on the tech4-073 link 2 row as input and output facts, under the cross-domain contract tech:catalog/contract/technology-portability-migration-methods-to-component-sourcing-build-or-buy-replacement-vendor-request (tech5-032 A, 11 December 2026), owned by the sending side; it does not set the method's timing (tech5-068, The Board's P-22). That contract names no event id."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

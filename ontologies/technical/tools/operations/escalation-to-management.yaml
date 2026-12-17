@@ -1,4 +1,6 @@
-# Tool design for the capability "Escalation to Management" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/escalation-to-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # team's decision.
 
 id: "tech:tools/operations/escalation-to-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/escalation-to-management"
 contract: "tech:catalog/contract/escalation-to-management"
@@ -98,6 +101,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/escalation-to-management/record-facilitation-request-closed"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.facilitation-request-not-recorded, on a failure row the contract marks proposed."
     purpose: "Close the team's record of a facilitation request when Business Support's notice that help has ended arrives."
     kind: command
     when_to_use: >-
@@ -165,7 +170,7 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "For every matter (Team Management 3). No test of being stuck: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place (P-17, 10 December 2026; P-34, 11 December 2026). Read from the team's closed facilitation request (close-facilitation-request; tech4-045); help ended is not a precondition of the team's own decision (bss3-042)."
+        note: "For every matter (Team Management 3). No test of being stuck: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place (P-17, 10 December 2026; P-34, 11 December 2026). Read from the team's closed facilitation request (record-facilitation-request-closed; tech4-045); help ended is not a precondition of the team's own decision (bss3-042)."
     outputs:
       - fact: "That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
@@ -254,6 +259,8 @@ operations:
 
   # Fifth open register, tech5-038 (11 December 2026): candidate wording, as the Product Team's pt4-038.
   - id: "tech:operation/escalation-to-management/withdraw-escalation"
+    proposed: true
+    proposed_note: "The output row \"The withdrawal\" is proposed in part: its event id is candidate wording (tech5-038)."
     purpose: "Withdraw an escalation because the team has reached consensus on the issue itself before the Management Team's decision came back, and tell Governance only that the matter is settled in the team, and when."
     kind: command
     when_to_use: >-
@@ -341,6 +348,8 @@ events:
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
   # Fourth open register, tech4-021: any other matter (Proposed event id).
   - id: "tech:event/escalation-to-management/matter-escalated"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed."
     direction: emits
     fact: "A matter other than a hiring decision that the team still cannot agree after Business Support's facilitation"
     personal_data: true
@@ -349,6 +358,8 @@ events:
     operation: "tech:operation/escalation-to-management/hand-over-escalation"
   # Fifth open register, tech5-038: the withdrawal (candidate wording).
   - id: "tech:event/escalation-to-management/escalation-withdrawn"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id proposed (candidate wording)."
     direction: emits
     fact: "That the escalated matter is settled in the team, and when; nothing more"
     personal_data: false
@@ -401,7 +412,7 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "tech:operation/escalation-to-management/record-escalation-outcome"
   # Third open register, bss3-042: Business Support's "help has ended", consumed by the receiving side.
-  # Fourth open register, tech4-045: moved from hand-over-escalation to close-facilitation-request.
+  # Fourth open register, tech4-045: moved from hand-over-escalation to record-facilitation-request-closed.
   - id: "bss:event/consensus-facilitation/help-ended"
     direction: consumes
     fact: "That the help has ended"
@@ -411,12 +422,12 @@ events:
     operation: "tech:operation/escalation-to-management/record-facilitation-request-closed"
 
 open_questions:
-  - "Settled (fourth open register, tech4-045): record-facilitation-request and close-facilitation-request hold the team's record of a facilitation request; help-ended is consumed by close-facilitation-request and is never a precondition of the team's own decision (bss3-042)."
+  - "Settled (fourth open register, tech4-045): record-facilitation-request and record-facilitation-request-closed hold the team's record of a facilitation request; help-ended is consumed by record-facilitation-request-closed and is never a precondition of the team's own decision (bss3-042)."
   - "Settled (fourth open register, tech4-021; fifth open register, tech5-037): the cross-domain contract for any other matter and the decision back is written, with the Proposed event matter-escalated going out and the Management events management-decision-returned, escalation-stalled and board-answer-returned coming back to record-escalation-outcome."
   - "When a hiring decision still has no consensus after the Management Team's input, no vacancy is opened and nobody is handed over until the team agrees, and the team may withdraw the need (K-04); the earlier route to the board of directors (open register tech-066) is superseded by E-0 (contract open question 9)."
-  - "The emitted event hiring-decision-escalated is consumed by mgmt:operation/escalated-deadlock-resolution/read-escalated-decision; the Proposed event matter-escalated has no consumer yet (for mgmt-strategy-governance)."
+  - "The emitted event hiring-decision-escalated is consumed by mgmt:operation/escalated-deadlock-resolution/read-escalated-decision; the Proposed event matter-escalated is consumed in escalated-deadlock-resolution.yaml."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact."
   - "The members' judgement that consensus has failed must come from the members, but the graph has no role id for a team member as such; the caller is the Consensus facilitator, who sends the matter and records the Management Team's decision (E-3; R-55; R-53: no new role)."
   - "Whether the event carries personal data depends on what an escalated hiring decision holds, which is open (cross-domain contract, open question 2); it is flagged true until decided."
-  - "Settled (tech5-038): withdraw-escalation withdraws an escalation the team settles itself; Management's consuming entry for escalation-withdrawn is for mgmt-strategy-governance."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Settled (tech5-038): withdraw-escalation withdraws an escalation the team settles itself; escalated-deadlock-resolution.yaml consumes escalation-withdrawn."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

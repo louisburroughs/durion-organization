@@ -1,11 +1,14 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/records-disposal, for one journey only:
 # the retirement of an internal system (mgmt:journey/internal-system-lifecycle, stage 6).
 
 id: "bss:tools/operations/records-disposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/records-disposal"
 contract: "bss:catalog/contract/records-disposal"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/records-disposal/check-disposal-allowed"
+    proposed: true
+    proposed_note: "It cites three draft codes; who holds an internal system's records and how the request arrives are open (contract open questions 1 and 2)."
     purpose: "Tell whether records of a kind may be disposed of: a period is published, it has passed, no legal hold covers them and a method is approved."
     kind: query
     when_to_use: >-
@@ -36,7 +41,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "None is published yet (contract open question 4)."
+        note: "Published for some kinds of record; none for the rest (contract open question 4)."
       - fact: "The legal holds in force"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -67,9 +72,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Decided (Data Management & Security 14): every holder calls it again when a disposal takes effect, and equipment is wiped only once its records are preserved. No period and no method is written (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
+    open_note: "Decided (Data Management & Security 14): every holder calls it again when a disposal takes effect, and equipment is wiped only once its records are preserved. A period is published for some kinds of record only, and a disposal method is written only for product records (P-53) (contract open question 4); the Workplace technology administrator is listed although no context-map row carries this to the Management Team (open question 1)."
 
   - id: "bss:operation/records-disposal/approve-disposal-method"
+    proposed: true
+    proposed_note: "All three of its error rows are Proposed (draft codes); no row carries an approved method to holders outside Business Support."
     purpose: "Approve how records of a kind are to be disposed of, so that the method may be used."
     kind: command
     when_to_use: >-
@@ -84,7 +91,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: always
-        note: "As proposed, before approval. No method is written yet."
+        note: "As proposed, before approval. A method is written only for product records (P-53)."
       - fact: "Privacy requirements for deletion"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -112,9 +119,11 @@ operations:
       moment: before_effect
       what_is_approved: "The disposal method for a kind of record, before it is used."
     open: true
-    open_note: "No disposal method is written, and no context-map row carries an approved method to holders outside Business Support (contract open questions 1 and 4)."
+    open_note: "A disposal method is written only for product records (P-53), and no context-map row carries an approved method to holders outside Business Support (contract open questions 1 and 4)."
 
   - id: "bss:operation/records-disposal/dispose-records-held"
+    proposed: true
+    proposed_note: "Open: which records Records management & retention holds itself is not named, and the personal-data cell of its output is open in the contract."
     purpose: "Dispose of records Records management & retention holds itself, by the approved method, and record the evidence."
     kind: command
     when_to_use: >-
@@ -161,6 +170,8 @@ operations:
     open_note: "Which records Records management & retention holds itself is not named (entry, open question 9); the records disposed of may hold personal data, and the flag is to be reviewed."
 
   - id: "bss:operation/records-disposal/record-disposal-evidence"
+    proposed: true
+    proposed_note: "The input row \"Evidence of disposal from a holder\" and both error rows are Proposed (contract open questions 1 and 5)."
     purpose: "Record evidence that a holder outside Records management & retention has disposed of records."
     kind: command
     when_to_use: >-
@@ -195,6 +206,8 @@ operations:
     open_note: "What evidence a holder returns and whether it is checked is a recorded gap (contract open question 5); no context-map row carries it (open question 1)."
 
   - id: "bss:operation/records-disposal/read-disposal-evidence"
+    proposed: true
+    proposed_note: "Both of its error rows are Proposed (draft codes)."
     purpose: "Read the evidence that records of a kind were disposed of."
     kind: query
     when_to_use: >-
@@ -234,4 +247,4 @@ open_questions:
   - "Who holds the records in an internal system being retired is open (contract open question 2); the holder's own disposal is not designed here."
   - "Where records that must still be kept go when their system is retired is open (contract open question 3); no hand-over operation is designed."
   - "What an exception is and who may ask for one is open (contract open question 6); no exception operation is designed."
-  - "No retention period and no disposal method is written (contract open question 4), so nothing can be disposed of by rule today."
+  - "Retention periods are published for some kinds of record, and a disposal method is written only for product records (P-53); for the rest, nothing can be disposed of by rule today (contract open question 4)."

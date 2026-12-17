@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/product-sale-and-spin-off"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/product-sale-and-spin-off"
 contract: "mgmt:catalog/contract/product-sale-and-spin-off"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/product-sale-and-spin-off/read-product-sale"
+    proposed: true
+    proposed_note: "Guarantee 3 and the code product-sale-not-found are Proposed; who may know of a sale in negotiation is open."
     purpose: "Read what is recorded about the sale or spin-off of a product: whether it is decided and whether it is closed."
     kind: query
     when_to_use: >-
@@ -51,6 +56,8 @@ operations:
     open_note: "Who may know of a sale in negotiation is not recorded (entry open question 8), so no unattended read is designed. No context-map row carries the facts to Capital planning or Employment & separation (contract open question 2)."
 
   - id: "mgmt:operation/product-sale-and-spin-off/propose-product-sale-case"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (it rests on the candidate mode)."
     purpose: "Put the case for selling or spinning off a product, with valuation and documents, before those who decide."
     kind: command
     when_to_use: >-
@@ -89,6 +96,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/product-sale-and-spin-off/record-product-sale-decision"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (it rests on the candidate mode)."
     purpose: "Record the decision to sell or spin off a product."
     kind: command
     when_to_use: >-
@@ -124,6 +133,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/product-sale-and-spin-off/issue-departure-signal"
+    proposed: true
+    proposed_note: "The codes departure-signal-not-agreed and redeployment-before-separation are Proposed; no row carries the signal."
     purpose: "Signal to Employment & separation that a decided sale or spin-off means people will leave."
     kind: command
     when_to_use: >-
@@ -158,6 +169,8 @@ operations:
     open_note: "No context-map row carries the signal from Product portfolio management to Employment & separation (contract open question 2)."
 
   - id: "mgmt:operation/product-sale-and-spin-off/record-product-sale-closing"
+    proposed: true
+    proposed_note: "The codes transaction-signatory-not-named and sale-proceeds-handover-not-agreed are Proposed; output row 4 is Proposed in part."
     purpose: "Record that the transaction is closed, or that the sale was abandoned."
     kind: command
     when_to_use: >-
@@ -203,6 +216,6 @@ operations:
     open_note: "An abandoned sale is recorded with its reasons and prepared items are withdrawn (Strategy & Governance 9). Who signs, and how the proceeds and the product's transfer are handed over, are open (contract open question 2)."
 
 open_questions:
-  - "No event is defined: no cross-domain contract carries the signal to Employment & separation, the closing to Capital planning or the transfer of the product to the Product Team."
+  - "No event is defined: no contract between domains carries the signal to Employment & separation or the closing to Capital planning. The terms of a sale or spin-off go to the Product Team under mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-sale-or-spin-off-terms (pt4-066), which names no event id."
   - "The capability is AI-assisted, so no approval block is set; the decision and the signature are taken by people outside this tool design."
   - "Negotiation is in confidence (graph mode reason); who may read a sale before it is decided is not recorded."

@@ -1,10 +1,13 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/joiner-and-leaver-setup.
-# Scope: the joiner side only (journey mgmt:journey/new-hire-employment, stage 8).
+# Scope: the joiner side (journey mgmt:journey/new-hire-employment, stage 8), and of the leaver side the request to revoke access and the closing of accounts (Shared Operations 14; The Board, C-23).
 id: "mgmt:tools/operations/joiner-and-leaver-setup"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-23).
 
 capability: "mgmt:capability/joiner-and-leaver-setup"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-signal"
+    proposed: true
+    proposed_note: "Open (contract open question 1: what the signal carries); mgmt.undecided.joiner-signal-not-defined is draft."
     purpose: "Record that Talent acquisition has signalled a new employee to equip, and start the joiner setup."
     kind: command
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "The joiner signal goes on signing (Human Resources 6). What it carries is open (contract open question 1), and no context-map row carries it (open question 3)."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/request-joiner-access"
+    proposed: true
+    proposed_note: "Open: what the request says about the access needed is a Proposed part of its output row; one code is draft."
     purpose: "Ask Identity & access management for the access a new employee needs."
     kind: command
     when_to_use: >-
@@ -70,7 +77,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries them to the Management Team."
+        note: "On the context-map row 'Security and access policies' into Workplace technology & support."
     outputs:
       - fact: "The request for access for a new employee"
         to: "bss:subdomain/identity-access-management"
@@ -87,9 +94,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Only payroll, finance or billing access needs an approval, given in Identity & access management (Shared Operations 13). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
+    open_note: "Where granting access sits was decided on 4 December 2026 (split: the joiner setup creates the accounts, Identity & access management grants the access; contract open question 2, answered). Only payroll, finance or billing access needs an approval: the owning function's role approves, and Identity & access management checks and grants it as a separate step (Shared Operations 13; The Board, R-16, K-08). Still open: what the request says about the access needed (entry open question 5), and the cross-domain contract for the request, which is not yet written (contract open question 3)."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/record-joiner-equipped"
+    proposed: true
+    proposed_note: "Open (contract open question 4); the output \"That the new employee is equipped\" is Proposed and two codes are draft."
     purpose: "Record that the new employee has a working device, the company software and the accounts, all within the policies."
     kind: command
     when_to_use: >-
@@ -163,10 +172,12 @@ operations:
         - "mgmt:role/workplace-technology-administrator"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Shared Operations 13. The new code `mgmt.not-ready.licence-not-bought` is to be defined in errors.md before it is listed here; the need names the licence, never the joiner."
+    open: false
+    open_note: "Settled by Shared Operations 13 (contract, guarantee 5): the need names the licence, never the joiner."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/request-leaver-access-revocation"
+    proposed: true
+    proposed_note: "Open (contract open question 6): which subdomain signals a move or a hire not going ahead is a Proposed part of that input row."
     purpose: "On a departure, a move between teams or a hire that does not go ahead, ask for the person's access to be revoked (for a leaver, at once), put any account only the leaver held into break-glass custody, and hold closing, releasing and wiping until the legal hold check clears."
     kind: command
     when_to_use: >-
@@ -180,7 +191,7 @@ operations:
         from: "mgmt:capability/offboarding"
         personal_data: true
         required: conditional
-        note: "For a departure (Human Resources 2). No context-map row carries it (contract open question 6)."
+        note: "For a departure, on the context-map row from Employment & separation, 'Leaver signal (device and account recovery)' (Human Resources 2)."
       - fact: "That a move or a hire not going ahead calls for revocation"
         from: "open"
         personal_data: true
@@ -195,7 +206,7 @@ operations:
         from: "bss:capability/legal-hold-handling"
         personal_data: false
         required: conditional
-        note: "Before anything is closed, released or wiped (Shared Operations 14). No context-map row carries it."
+        note: "Before anything is closed, released or wiped (Shared Operations 14), on the context-map row from the Business Support Team, 'the legal hold check cleared for a leaver'."
     outputs:
       - fact: "The request to revoke a leaver's access"
         to: "bss:subdomain/identity-access-management"
@@ -214,7 +225,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Only the order of steps from Shared Operations 14 and the triggers from Human Resources 2 and Data Management & Security 8 are designed. The signal for a move or a hire not going ahead, the legal hold check and the cross-domain contract for revoking access are open (contract open question 6); the new code `mgmt.not-ready.legal-hold-check-not-cleared` is to be defined in errors.md. The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
+    open_note: "Only the order of steps from Shared Operations 14 and the triggers from Human Resources 2 and Data Management & Security 8 are designed. Which subdomain signals a move or a hire not going ahead, and the cross-domain contract for revoking access, are open (contract open question 6). The graph's secondary mode has a role holder confirm a leaver's access is closed; that confirmation is not designed here."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/record-leaver-account-closure"
     purpose: "Close the accounts made for a leaver, after revocation, preservation and the legal hold check, checking holds again when the closure takes effect."
@@ -231,7 +242,7 @@ operations:
         from: "mgmt:capability/offboarding"
         personal_data: true
         required: always
-        note: "On the context-map row from Employment & separation, 'Leaver signal (device and account recovery)' (Human Resources 2); which facts it carries is open (contract open question 6)."
+        note: "On the context-map row from Employment & separation, 'Leaver signal (device and account recovery)' (Human Resources 2)."
       - fact: "That the legal hold check has cleared"
         from: "bss:capability/legal-hold-handling"
         personal_data: false
@@ -242,7 +253,7 @@ operations:
         to: "mgmt:role/workplace-technology-administrator"
         personal_data: true
     preconditions: []
-    guarantees: [6, 11]
+    guarantees: [6, 11, 12]
     errors:
       - "mgmt.not-ready.no-leaver-signal"
       - "mgmt.not-ready.legal-hold-check-not-cleared"
@@ -257,10 +268,12 @@ operations:
       approver_role: "mgmt:role/workplace-technology-administrator"
       moment: before_effect
       what_is_approved: "That the leaver's accounts are closed, after revocation, preservation and the cleared legal hold check. Closing an account cannot be undone (Shared Operations 15)."
-    open: true
+    open: false
     open_note: "Added by open register 2 (mgmt2-051) from guarantees 6 and 11. Closing a leaver's account counts as irreversible, so the Workplace technology administrator approves before it takes effect (The Board, C-23, 10 December 2026; Shared Operations 15). Recovering a leaver's device sits in Device provisioning and lifecycle (record-device-recovery, C-20); wiping and disposal in Equipment disposal."
 
   - id: "mgmt:operation/joiner-and-leaver-setup/check-joiner-setup"
+    proposed: true
+    proposed_note: "Cites the draft code mgmt.not-ready.access-not-granted, and its output is not a row of the contract."
     purpose: "Tell how far the setup of a new employee has got: device, company software and accounts."
     kind: query
     when_to_use: >-
@@ -296,8 +309,8 @@ operations:
 events: []
 
 open_questions:
-  - "Of the leaver side the order of steps from Shared Operations 14 (request-leaver-access-revocation) and the closing of accounts after the legal hold check (record-leaver-account-closure, open register 2 mgmt2-051) are designed. The role holder's confirmation of a leaver's account closure is an approval before effect (The Board, C-23, 10 December 2026); recovering devices is in Device provisioning and lifecycle (C-20). The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
-  - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. A context-map row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (contract open question 3). The joiner signal and the policies still have no context-map row."
+  - "Of the leaver side the order of steps from Shared Operations 14 (request-leaver-access-revocation) and the closing of accounts after the legal hold check (record-leaver-account-closure, open register 2 mgmt2-051) are designed. The role holder's confirmation of a leaver's account closure is an approval before effect (The Board, C-23, 10 December 2026); recovering devices is in Device provisioning and lifecycle (C-20)."
+  - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. The context-map row for the access hand-over (Workplace technology & support and Identity & access management) is drawn; its cross-domain contract is the next step (contract open question 3). The policies arrive on the row 'Security and access policies'."
   - "The decision of 4 December 2026 places creating the new employee's accounts in this capability. No operation is defined for it: the contract has no separate guarantee for creating the accounts."
   - "The joiner signal is an input fact from Talent acquisition, not a command with an approval: the setup never gates the hire."
   - "The capability is rule-driven, but the template can name only roles and AI agents as callers: whether the checklist runs on the signal with nobody calling it is not expressible here."

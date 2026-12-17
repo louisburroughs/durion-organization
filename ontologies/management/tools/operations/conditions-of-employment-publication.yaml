@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/conditions-of-employment-publication"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/conditions-of-employment-publication"
 contract: "mgmt:catalog/contract/conditions-of-employment-publication"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/conditions-of-employment-publication/list-published-conditions"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed, the code mgmt.undecided.conditions-not-defined is draft and the list itself is open."
     purpose: "List the published conditions of employment, each with its source."
     kind: query
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: "The list itself is open (contract Outputs), as is whether it is one list or part of the hiring procedures and where it is published (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/conditions-of-employment-publication/propose-condition"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed and two cited codes are draft."
     purpose: "Prepare a new or changed condition of employment from the source that calls for it."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Precondition 3 is open: which role approves a condition. Whether a condition the law requires is published here or in Compliance's obligations register is parked (contract open question 2)."
 
   - id: "mgmt:operation/conditions-of-employment-publication/approve-condition"
+    proposed: true
+    proposed_note: "Precondition 3 (which role approves) and guarantee 4 are proposed and two cited codes are draft."
     purpose: "Approve a proposed condition so that it joins the published conditions of employment."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Team decision recording". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-decision-recording, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -13,9 +15,10 @@
 # member's position.
 
 id: "mgmt:tools/operations/team-decision-recording"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-decision-recording"
 contract: "mgmt:catalog/contract/team-decision-recording"
@@ -31,6 +34,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-decision-recording/record-received-decision"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 to 3); the input's source is proposed and two undecided codes are draft."
     purpose: "Enter in the decision record a binding decision received from outside the team, with a stable id, shown as received."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 3: how an executive outcome is entered, which decisions the team receives, and a decision that names a person."
 
   - id: "mgmt:operation/team-decision-recording/record-decision-correction"
+    proposed: true
+    proposed_note: "Open (contract open question 4): what a correction leaves visible; the error row for mgmt.not-found.team-decision-not-recorded is proposed."
     purpose: "Correct an entry in the decision record that was wrongly recorded; the entry keeps its stable id."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "Contract open question 4: what a correction leaves visible."
 
   - id: "mgmt:operation/team-decision-recording/propose-decision-reopening"
+    proposed: true
+    proposed_note: "The contract's error row for mgmt.not-found.team-decision-not-recorded is proposed."
     purpose: "Reopen a recorded decision once the team has reached consensus to reopen it."
     kind: command
     when_to_use: >-
@@ -139,10 +148,12 @@ operations:
       approver_role: "mgmt:role/management-consensus-facilitator"
       moment: before_effect
       what_is_approved: "That the team's consensus to reopen exists."
-    open: true
-    open_note: "The error code is new and not yet in errors.md."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/team-decision-recording/read-team-decision"
+    proposed: true
+    proposed_note: "Open (contract open question 6); the output row is proposed in part (the subdomain whose matter was decided) and the error row for mgmt.not-found.team-decision-not-recorded is proposed."
     purpose: "Find a decision of the Management Team in its decision record and read it with its reasoning."
     kind: query
     when_to_use: >-
@@ -177,6 +188,8 @@ operations:
     open_note: "Which roles outside Team Management may read the team's record (in this journey, the Human Resources roles that carry the plan out) is open: no context-map row carries the recorded decision (contract open question 6)."
 
   - id: "mgmt:operation/team-decision-recording/dispose-decision-record"
+    proposed: true
+    proposed_note: "Open (contract open question 5); the retention schedule input, the source of the hold and the output row are proposed and mgmt.undecided.decision-record-retention-period is draft."
     purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
     kind: command
     when_to_use: >-
@@ -223,5 +236,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, or the recorded decision to the domain whose matter was decided (contract open questions 5 and 6). They are named here as input and output facts."
   - "No operation enters an outcome the CEO or the CTO decided: whether and how it is entered is open (contract open question 1); mgmt.undecided.executive-outcome-recording is raised instead."
-  - "Conflict 8 (A): the operations that drafted and confirmed an own-outcome record (propose-decision-record, approve-decision-record) are removed, since the consensus outcome is the entry. permissions.yaml and access-capabilities.yaml still list them until generate_tools.py is run."
+  - "Conflict 8 (A): the operations that drafted and confirmed an own-outcome record (propose-decision-record, approve-decision-record) are removed, since the consensus outcome is the entry."
   - "The own-outcome entry is made by Consensus decision-making; the graph edge from it to this capability is to be added (contract open question 7)."

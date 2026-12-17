@@ -1,11 +1,14 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/access-provisioning, for one journey only:
 # a new employee getting access (mgmt:journey/new-hire-employment, stage 8).
 
 id: "bss:tools/operations/access-provisioning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/access-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/access-provisioning"
 contract: "bss:catalog/contract/access-provisioning"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/access-provisioning/check-standard-access"
+    proposed: true
+    proposed_note: "No access policy is written (contract open question 3); it cites the draft code bss.undecided.access-policy-not-defined."
     purpose: "Tell which access the access policy sets for a role, and whether a requested access is inside the policy's rules, outside them, privileged or emergency access."
     kind: query
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "No access policy is written, so there is nothing to check against yet (contract open question 3)."
 
   - id: "bss:operation/access-provisioning/request-access"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in the contract; what the joiner trigger carries and who may ask for further access are open; two draft codes."
     purpose: "Record a request for a new employee's access."
     kind: command
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Joiner setup triggers access provisioning (Decisions from review, 4 December 2026), but what the trigger carries has no cross-domain contract yet. Who may ask for further access is not decided; the callers listed are the roles the journey names at stage 8, not a rule (contract open question 1)."
 
   - id: "bss:operation/access-provisioning/issue-access"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are proposed in the contract; no access policy is written; three draft codes."
     purpose: "Grant a new employee the access the access policy sets, or the access a role has approved."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "Proposed: no AI agent grants a person's access with no person present; no source decides it (entry open question 8). Who is told that the access is granted is open, as is the moment from which access may be granted (contract precondition 1)."
 
   - id: "bss:operation/access-provisioning/approve-access-exception"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are proposed in the contract; what counts as privileged access is open (contract open question 3)."
     purpose: "Approve a request for a new employee's access that is outside the access policy's rules or is for privileged access."
     kind: command
     when_to_use: >-
@@ -186,9 +197,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the access asked for, outside the policy's rules or privileged, is granted to the new employee."
     open: true
-    open_note: "What counts as privileged access, and whether the role that approves may be the role that asked, are not written (contract open question 3). For payroll, finance or billing access (contract guarantee 6), R-16 (The Board, 10 December 2026) has the owning function's role approve and the Access administrator check it against policy; no role id is named for the owning function's approver, so this operation is unchanged (R-16 stands against mgmt-081, The Board, K-08, 10 December 2026; Identity & access management still checks and grants as a separate step)."
+    open_note: "What counts as privileged access, and whether the role that approves may be the role that asked, are not written (contract open question 3). For payroll, finance or billing access (contract guarantee 6), R-16 (The Board, 10 December 2026) has the owning function's role approve and the Access administrator check it against policy; no role id is named for the owning function's approver, so this operation is unchanged (R-16 stands against mgmt-081, The Board, K-08, 10 December 2026; checking against policy and granting stay a separate step in Identity & access management)."
 
   - id: "bss:operation/access-provisioning/decline-access-request"
+    proposed: true
+    proposed_note: "Who receives the decline is open, because the requester is (contract open question 1)."
     purpose: "Decline a request outside the access policy's rules, naming the policy and offering a path within it."
     kind: command
     when_to_use: >-

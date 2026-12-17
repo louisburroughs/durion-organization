@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology method coaching". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ontology-method-coaching, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # command with an approval.
 
 id: "tech:tools/operations/ontology-method-coaching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-methodologist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ontology-method-coaching"
 contract: "tech:catalog/contract/ontology-method-coaching"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ontology-method-coaching/record-coaching-engagement"
+    proposed: true
+    proposed_note: "Precondition 1 is proposed in part (intake) and tech.undecided.coaching-request-intake-not-defined is a draft code."
     purpose: "Record that a Product Team has asked to be coached, on which approved method and which problem."
     kind: command
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "Contract open question 1: how a coaching request is taken in."
 
   - id: "tech:operation/ontology-method-coaching/read-method-guidance"
+    proposed: true
+    proposed_note: "tech.undecided.unattended-method-answer-limits-not-set is a draft code and the limits of unattended answers are open (contract open question 3)."
     purpose: "Give what an approved method says about a team's method question, for the coach or the team to apply."
     kind: query
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Contract open question 3: the limits within which an AI agent may answer unattended (the graph's secondary mode)."
 
   - id: "tech:operation/ontology-method-coaching/record-method-lesson"
+    proposed: true
+    proposed_note: "Two draft codes are cited and what a lesson may hold is open (contract open question 2)."
     purpose: "Record what a coaching engagement showed about the method itself, for method improvement."
     kind: command
     when_to_use: >-
@@ -143,6 +152,8 @@ operations:
     open_note: "Contract open question 2: what of a team's ontology a lesson may hold, and on whose consent."
 
   - id: "tech:operation/ontology-method-coaching/read-coaching-engagement"
+    proposed: true
+    proposed_note: "tech.not-found.coaching-engagement-not-found is a draft code."
     purpose: "Read a coaching engagement record and its method lessons."
     kind: query
     when_to_use: >-

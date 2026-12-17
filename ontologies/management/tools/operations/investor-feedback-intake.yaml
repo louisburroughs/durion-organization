@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/investor-feedback-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/investor-feedback-intake"
 contract: "mgmt:catalog/contract/investor-feedback-intake"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/investor-feedback-intake/record-investor-feedback"
+    proposed: true
+    proposed_note: "Guarantee 4 and the codes investor-feedback-not-handed-over and investor-named-in-feedback are Proposed; whether feedback names an investor is open."
     purpose: "Record investor feedback handed over by Existing investor relations as taken into Strategy, with a summary."
     kind: command
     when_to_use: >-
@@ -50,6 +55,8 @@ operations:
     open_note: "Whether feedback crosses with the investor's identity is open (entry, open question 4); feedback comes only through Existing investor relations (Strategy & Governance 2)."
 
   - id: "mgmt:operation/investor-feedback-intake/record-feedback-weighing"
+    proposed: true
+    proposed_note: "Guarantee 4, the input row \"The weighing of the feedback\" and the code investor-feedback-not-handed-over are Proposed."
     purpose: "Record an accountable person's judgement of what the investor feedback means for the strategy."
     kind: command
     when_to_use: >-
@@ -85,6 +92,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/investor-feedback-intake/check-reply-against-disclosure-policy"
+    proposed: true
+    proposed_note: "The output row \"What is proposed to be said in reply\" is Proposed; contract open question 1 is open."
     purpose: "Check whether something proposed to be said to investors in reply stays within the disclosure policy and goes through Existing investor relations."
     kind: query
     when_to_use: >-
@@ -123,6 +132,8 @@ operations:
     open_note: "No context-map row carries a reply from Strategy to Existing investor relations (contract open question 1); the content of the disclosure policy is not recorded."
 
   - id: "mgmt:operation/investor-feedback-intake/read-investor-feedback"
+    proposed: true
+    proposed_note: "Guarantee 4 and the codes investor-feedback-not-handed-over and investor-feedback-not-weighed are Proposed."
     purpose: "See the investor feedback taken into Strategy, and whether a person has weighed it."
     kind: query
     when_to_use: >-
@@ -154,6 +165,8 @@ operations:
 
 events:
   - id: "mgmt:event/investor-feedback-handling/investor-feedback"
+    proposed: true
+    proposed_note: "The Exposed row \"Investor feedback\" is Proposed in part: the role holder's confirmation and whether it names an investor."
     direction: consumes
     fact: "Investor feedback"
     personal_data: true
@@ -161,6 +174,6 @@ events:
     counterpart: "mgmt:subdomain/existing-investor-relations"
     operation: "mgmt:operation/investor-feedback-intake/record-investor-feedback"
 open_questions:
-  - "No event is defined: the row from Existing investor relations to Strategy is owned on the other side and has no cross-domain contract; nothing is emitted from Strategy on a row."
+  - "The row from Existing investor relations to Strategy has a contract between domains (mgmt:catalog/contract/existing-investor-relations-to-strategy-investor-feedback) and its event is consumed above; nothing is emitted from Strategy on a row."
   - "The hand-over of investor feedback is an input fact from another domain, not a command with an approval."
   - "Whether these operations touch personal data depends on whether feedback can name an investor (entry, open question 4)."

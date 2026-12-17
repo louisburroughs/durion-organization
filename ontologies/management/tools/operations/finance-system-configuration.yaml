@@ -1,4 +1,6 @@
-# Tool design for the capability "Finance system configuration" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/finance-system-configuration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # never sets or alters a funding envelope, and platform work is not done here.
 
 id: "mgmt:tools/operations/finance-system-configuration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/finance-system-configuration"
 contract: "mgmt:catalog/contract/finance-system-configuration"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/finance-system-configuration/check-envelope-configuration"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; the code mgmt.undecided.funding-envelope-content-not-defined is draft."
     purpose: "Check whether the finance system can hold a funding envelope against a product and team."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "What is configured for an envelope follows what a funding envelope contains, which is not defined (contract open question 3)."
 
   - id: "mgmt:operation/finance-system-configuration/propose-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; the code mgmt.undecided.funding-envelope-content-not-defined is draft."
     purpose: "Prepare a change to the finance system's configuration so that it can hold funding envelopes against the products and teams concerned."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "A change is prepared only after the allocation is approved and when an envelope needs new accounts or forms (Finance & Investor Relations 3). What is configured for an envelope is open (contract open question 3)."
 
   - id: "mgmt:operation/finance-system-configuration/approve-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; how a test is recorded is open (contract open question 1)."
     purpose: "Approve a prepared change so that it takes effect in the finance system."
     kind: command
     when_to_use: >-
@@ -159,9 +168,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the finance system is to hold the changed configuration."
     open: true
-    open_note: "Testing, reversal and segregation are settled (Finance & Investor Relations 3); the error codes for an untested change and for a configurer who posts entries are still to be added, and how a test is recorded is open (contract open question 1). A role holder who configures holds no permission to post entries."
+    open_note: "Testing, reversal and segregation are settled (Finance & Investor Relations 3); how a test is recorded is open (contract open question 1). A role holder who configures holds no permission to post entries."
 
   - id: "mgmt:operation/finance-system-configuration/decline-configuration-change"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and its only code is draft."
     purpose: "Decline a prepared change, so that the finance system keeps the configuration it held."
     kind: command
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/finance-system-configuration/record-configuration-change-test"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; how a test is run is open (contract open question 1)."
     purpose: "Record that a prepared change has been tested and with what result, so that the approver can read it before the change takes effect."
     kind: command
     when_to_use: >-
@@ -242,6 +255,8 @@ operations:
     open_note: "How a test is run is open (contract open question 1). Added from open register item mgmt-040 (Finance & Investor Relations 3)."
 
   - id: "mgmt:operation/finance-system-configuration/withdraw-configuration-change"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.finance-system-change-not-approved is draft, on a proposed error row."
     purpose: "Reverse a change in effect, so that the finance system holds the configuration it held before the change."
     kind: command
     when_to_use: >-
@@ -325,21 +340,15 @@ operations:
       approver: "The Financial controller (mgmt:role/financial-controller), who also carries out the preservation, only where the Compliance officer has judged that Accounting is not implicated (R-27; R-01). Where it is not ruled out, the Records manager (bss:role/records-manager) places the hold and the records-to-preserve instruction goes to Records management & retention, not here (The Board, C-06, fourth open register, 11 December 2026)"
       moment: before_effect
       what_is_approved: "That exactly the records Compliance named are kept from change and disposal, and nothing else is taken in."
-    open: true
-    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges it: the Compliance officer, recorded in the hold request (The Board, R-01, fourth open register, 11 December 2026). Where the Records manager places the hold, the instruction goes to Records management & retention (C-06), so bss:role/records-manager is no longer a caller here; that receiving operation is bss-data-management-security's. The error code for a request that does not rule out implication is proposed and not yet in errors.md. The Board confirmed R-27 as K-11 (10 December 2026): it stands together with Compliance's request for the hold (Risk & Compliance 10, mgmt2-034); Compliance requests, and on finance records these roles place the hold. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
+    open: false
+    open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges it: the Compliance officer, recorded in the hold request (The Board, R-01, fourth open register, 11 December 2026). Where the Records manager places the hold, the instruction goes to Records management & retention (C-06), so bss:role/records-manager is no longer a caller here; that receiving operation is bss-data-management-security's. The Board confirmed R-27 as K-11 (10 December 2026): it stands together with Compliance's request for the hold (Risk & Compliance 10, mgmt2-034); Compliance requests, and on finance records these roles place the hold. The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
 
-events:
-  - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"
-    direction: consumes
-    fact: "Which records Accounting & financial reporting must preserve under the legal hold Compliance requested"
-    personal_data: false
-    cross_domain_contract: "mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve"
-    counterpart: "mgmt:subdomain/compliance"
-    operation: "mgmt:operation/finance-system-configuration/record-preservation-instruction"
+events: []
 
 open_questions:
   - "Besides the funding-envelope change, the capability receives Compliance's instruction on which records to preserve under a legal hold (record-preservation-instruction; Q-028, C-06). The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use) have no contract yet."
   - "The context-map row Workplace technology & support to Accounting & financial reporting has no cross-domain contract, so no event carries platform work; that contract belongs to Workplace technology & support."
-  - "Every change is tested and reversible, and whoever configures does not post entries (Finance & Investor Relations 3). The test is recorded by record-configuration-change-test and a change in effect is reversed by withdraw-configuration-change (open register item mgmt-040); each needs a permission added through scripts/generate_tools.py, and how a test is run is open."
+  - "Every change is tested and reversible, and whoever configures does not post entries (Finance & Investor Relations 3). The test is recorded by record-configuration-change-test and a change in effect is reversed by withdraw-configuration-change (open register item mgmt-040); how a test is run is open."
+  - "No accepted contract between domains carries Compliance's instruction on what to preserve to Accounting & financial reporting where Accounting is not implicated: mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve is retired (C-06), so record-preservation-instruction takes the instruction as an input fact under contract precondition 6 and no event is consumed (moved from the operation's open point in approval round 7)."
   - "The same candidate role prepares, approves and declines. Whether the approver may be the role holder the change was prepared for is a role question and is not recorded."
   - "Notice to teams in stage 6 of the journey is given by no operation here: envelopes reach teams through Product portfolio management (Finance & Investor Relations 1)."

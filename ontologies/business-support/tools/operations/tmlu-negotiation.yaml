@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU negotiation" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/tmlu-negotiation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # and none records the TMLU itself.
 
 id: "bss:tools/operations/tmlu-negotiation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/tmlu-negotiation"
 contract: "bss:catalog/contract/tmlu-negotiation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/tmlu-negotiation/read-negotiation-status"
+    proposed: true
+    proposed_note: "It rests on the Proposed half of guarantee 2, a fact only and never the content."
     purpose: "Read whether a member's TMLU negotiation is not yet opened, open or concluded."
     kind: query
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/tmlu-negotiation/record-negotiation-opened"
+    proposed: true
+    proposed_note: "Guarantee 4 and two input rows are Proposed and three codes are draft (contract open questions 1 and 4)."
     purpose: "Record that the negotiation of a member's TMLU has been opened between the member and the rest of the team."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open questions 1 and 4: a transferred member's earlier TMLU, and what the TMLU procedures require. Open question 2 is settled: first responsibilities come first (steward survey, Team Management 5)."
 
   - id: "bss:operation/tmlu-negotiation/record-negotiation-concluded"
+    proposed: true
+    proposed_note: "Guarantee 2 in part and guarantee 4 are Proposed and the code bss.not-permitted.own-tmlu-negotiation-by-ai-agent is draft."
     purpose: "Record that the member and the rest of the team have negotiated the member's commitments and the team has agreed them, and pass them on to be recorded in the team's own TMLU records."
     kind: command
     when_to_use: >-
@@ -182,16 +191,19 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed goes to facilitation, then to the Management Team for a decision, which binds the team (The Board, E-0 to E-3, 10 December 2026, replacing 'then Governance, then back to the team'). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
+    open_note: "Settled by the steward survey: a first TMLU is agreed by the team's consensus (Team Management 5), and the team's own negotiation may be facilitated by a member not party to it (Team Management 16). Settled by the open register (FINAL-SET.md, bss-118): a renegotiation needs the consensus of the member and the team, and one that cannot be agreed goes to facilitation, then to the Management Team for a decision, which does not stand in for the member's own agreement: the TMLU is recorded only once the member and the team agree it by consensus (The Board, E-0 to E-3 and K-05; contract guarantee 11). A new hire's first TMLU that is not agreed follows the same route (contract guarantee 12; open register 2, CONFIRMATIONS point 16). Still open: what the TMLU procedures require (contract open question 4)."
 
   - id: "bss:operation/tmlu-negotiation/record-first-tmlu-pending"
+    proposed: true
+    proposed_note: "Guarantee 2 in part and guarantee 4 are Proposed, one code is draft and no code is defined for a first TMLU marked pending."
     purpose: "Record that a transferred member's first TMLU is not yet agreed and is pending, so that the transfer can be reported with the TMLU marked pending."
     kind: command
     when_to_use: >-
       Use it when a member who has moved from the Technical Team and the rest of the Business Support Team cannot agree the
       member's first TMLU (steward survey, Team Management 6). The transfer stands; the first TMLU goes to facilitation by a
-      Coaching & Advice member who steps outside the debate, then to the Management Team for a decision, which binds the
-      team (The Board, E-0 to E-3, 10 December 2026).
+      Coaching & Advice member who steps outside the debate, then to the Management Team for a decision, which does not
+      stand in for the member's own agreement: the first TMLU is recorded only once the member and the team agree it by
+      consensus (The Board, E-0 to E-3 and K-05; contract guarantee 7).
     when_not_to_use: >-
       Never use it to reverse or suspend the transfer, and never to record a first TMLU on the outcome of mediation alone.
       It carries no content of the TMLU. Never by or for an AI agent.
@@ -220,7 +232,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "New from the steward survey, Team Management 6. No error code is defined for a first TMLU marked pending, and no context-map row carries the pending mark to the Technical Team's report of the transfer or to Consensus facilitation & escalation support for the team's own TMLU."
+    open_note: "New from the steward survey, Team Management 6. No error code is defined for a first TMLU marked pending, and no context-map row carries the pending mark to the Technical Team's report of the transfer; the internal row \"Responsibilities & TMLUs / Consensus facilitation & escalation support\" carries a first TMLU not agreed to facilitation."
 
 events:
   - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
@@ -234,6 +246,6 @@ events:
 open_questions:
   - "No operation asks TMLU facilitation for facilitation and no event is written for it: the internal row 'TMLU facilitation | Responsibilities & TMLUs' (Business Support context map) carries it inside one team, where a model may be shared, so no cross-domain contract applies (contract open question 3, settled; bss3-017)."
   - "record-negotiation-opened consumes the TMLU procedures (Q-051 option B; events entry written in the third open register, bss3-012). bss.undecided.own-tmlu-procedures-not-available was reviewed for retirement and is kept, narrowed to the procedures' content not being recorded (contract open question 4)."
-  - "Whether a Management Team decision can stand in for the member's own agreement to a TMLU (contract guarantees 7, 11 and 12, as changed by E-0 to E-3) is a point to confirm (contract open question 10)."
+  - "Settled: a Management Team decision does not stand in for the member's own agreement; the TMLU is not agreed until the member agrees (The Board, K-05; contract guarantees 7, 11 and 12)."
   - "No operation receives a transferred member or the Technical Team's hand-over: no context-map row carries either to the Business Support Team (contract open question 7)."
-  - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "The member's own proposals and acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers are the accepted roles only."

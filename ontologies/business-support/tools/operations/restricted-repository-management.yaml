@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/restricted-repository-management, for one journey only:
 # keeping and disposing of applicant records (bss:journey/applicant-record-lifecycle, stage 1).
 #
@@ -9,9 +11,10 @@
 # Identity & access management.
 
 id: "bss:tools/operations/restricted-repository-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/restricted-repository-management"
 contract: "bss:catalog/contract/restricted-repository-management"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/restricted-repository-management/check-repository-for-record-kind"
+    proposed: true
+    proposed_note: "Guarantee 6 and its output row are Proposed and it cites three draft codes."
     purpose: "Tell whether a restricted repository is provided for a kind of record, and under which rules."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Applicant records are not kept here (People Enablement 2). The Candidate screener is still listed as a caller; whether to remove it is left to the next tool review. No context-map row links Candidate screening support (contract open question 2)."
 
   - id: "bss:operation/restricted-repository-management/record-repository-rules"
+    proposed: true
+    proposed_note: "Guarantees 5 and 6 and one input row are Proposed and it cites two draft codes; no repository rule is written."
     purpose: "Record the rules for a restricted repository: the kind of record it is provided for, and how records in it are organised and controlled."
     kind: command
     when_to_use: >-
@@ -106,6 +113,8 @@ operations:
     open_note: "No repository rule is written, which kinds of record are sensitive is not defined, and which system provides a repository is not decided (contract open questions 3, 4 and 6)."
 
   - id: "bss:operation/restricted-repository-management/record-deposit"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 5, the deposit input and two output rows are Proposed, and it cites three draft codes."
     purpose: "Place a record of a covered kind in its restricted repository, organised as the rules say, and record the deposit."
     kind: command
     when_to_use: >-
@@ -158,6 +167,8 @@ operations:
     open_note: "No applicant record is deposited here (People Enablement 2); what the record of a deposit records about a person is open (contract open question 7). The Candidate screener is listed for this journey although no context-map row carries the record (2)."
 
   - id: "bss:operation/restricted-repository-management/read-deposit-record"
+    proposed: true
+    proposed_note: "Guarantee 6 and its output row are Proposed and it cites two draft codes; who may read a deposit record is open (contract open question 7)."
     purpose: "Read the record of what was placed in a restricted repository: which kind of record, when and under which rules."
     kind: query
     when_to_use: >-
@@ -198,5 +209,5 @@ open_questions:
   - "No operation grants, reviews or removes access to a restricted repository: that is access provisioning, access review and access revocation in Identity & access management. How the access held reaches this capability inside the domain is a shared model, not designed here."
   - "No operation takes a record out of a restricted repository: release, production and disposal belong to other capabilities, and this journey does not use them at stage 1."
   - "No operation records the Records manager's decision on a case the rules do not cover as its own step: what may be decided is open (contract open question 3). Today it shows only as a new rule (record-repository-rules)."
-  - "Which system provides a restricted repository is not decided (contract open question 6), so realization stays not_decided."
+  - "Which system provides a restricted repository is not decided (contract open question 6); the realization named above is a proposal."
   - "The personal-data flags follow the contract's Inputs and Outputs and have not been reviewed against a privacy requirement; none is published."

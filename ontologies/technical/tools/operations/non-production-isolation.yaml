@@ -1,13 +1,16 @@
-# Tool design for the capability "Non-production isolation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/non-production-isolation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: tech:journey/off-boarding-automation-release, stage 3, and the capability contract only.
 id: "tech:tools/operations/non-production-isolation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/non-production-isolation"
 contract: "tech:catalog/contract/non-production-isolation"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/non-production-isolation/record-sandbox-isolated"
+    proposed: true
+    proposed_note: "The input \"The isolation rules\" and the output row \"The isolated sandbox\" are Proposed; what the rules hold is open (contract open question 2); two draft codes."
     purpose: "Apply the isolation rules to a provisioned tools-development sandbox and record that it is kept separate from production and from Product Teams' sandboxes."
     kind: command
     when_to_use: >-
@@ -62,9 +67,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78; public data that relates to no person and Durion's own non-personal artifacts confirmed, K-21). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting' (AI & Agent Engineering 11 and 12)."
 
   - id: "tech:operation/non-production-isolation/record-isolation-breach"
+    proposed: true
+    proposed_note: "How a breach is found, whether work stops and how it reaches Business Support are open (contract open questions 3 to 5); two draft codes."
     purpose: "Record that a tools-development sandbox was found to reach a production system or a Product Team's sandbox, or to hold customer or personal data Business Support's policy does not allow, so that the Sandbox steward knows of the breach and the roles that tested tools in it are told to test them again."
     kind: command
     when_to_use: >-
@@ -105,9 +112,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "How a breach is found, whether work stops, and how it reaches Business Support are open (contract open questions 3, 4 and 5). The retest notice goes to the roles that tested in the sandbox; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "How a breach is found, whether work stops, and how it reaches Business Support are open (contract open questions 3, 4 and 5). The retest notice goes to the roles that tested in the sandbox; to the Off-boarding automation engineer in Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting'; other domains that test in the sandboxes have no row."
 
   - id: "tech:operation/non-production-isolation/check-sandbox-isolation"
+    proposed: true
+    proposed_note: "The output row \"The isolated sandbox\" is Proposed; draft code tech.not-found.sandbox-not-found."
     purpose: "Tell whether a tools-development sandbox is recorded as isolated, or has an isolation breach recorded against it."
     kind: query
     when_to_use: >-
@@ -147,8 +156,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: the isolated sandbox reaches Automation & agent tooling, and a breach would reach Business Support, with no context-map row and so no cross-domain contract."
+  - "No event is defined: the isolated sandbox and the retest notice reach Automation & agent tooling on the row 'a ready sandbox; notice of a breach that requires retesting', for which no cross-domain contract is written; a breach would reach Business Support with no context-map row."
   - "No operation records or changes the isolation rules: the graph says a role owns them, and no source says whether keeping them is part of this capability (contract open question 2)."
-  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78) except public data that relates to no person and Durion's own non-personal artifacts (contract open question 1)."
+  - "No operation tests a sandbox for data it may not hold: a finding is recorded as a breach (AI & Agent Engineering 12). What may be held is decided (P-78; K-21)."
   - "The capability is rule-driven; whether isolation is applied on provisioning with nobody calling it is not expressible here (contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

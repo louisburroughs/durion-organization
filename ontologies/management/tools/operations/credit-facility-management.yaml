@@ -1,4 +1,6 @@
-# Tool design for the capability "Credit facility management" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/credit-facility-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # the company unapproved or outside the disclosure gate.
 
 id: "mgmt:tools/operations/credit-facility-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/credit-facility-management"
 contract: "mgmt:catalog/contract/credit-facility-management"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/credit-facility-management/read-facilities"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.cash-forecast-content-not-defined is draft."
     purpose: "Read the credit facilities in place and the borrowing capacity available under each."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "How the borrowing capacity enters the forecast of available cash and funding sources is open (contract error behaviour; entry open question 2)."
 
   - id: "mgmt:operation/credit-facility-management/record-facility"
+    proposed: true
+    proposed_note: "The code mgmt.declined.board-approval-not-given is draft; what follows a board refusal is not recorded."
     purpose: "Record a facility as in place, renewed or closed, in Durion's own terms."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "Approval settled by Finance & Investor Relations 2. Still open: what follows a board refusal, and an error code for borrowing without consensus (the route to outside counsel is settled by point 5); the link from Governance has no cross-domain contract."
 
   - id: "mgmt:operation/credit-facility-management/propose-covenant-report"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract and two undecided codes are draft."
     purpose: "Draft a covenant report for a facility from the financial figures supplied."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "What follows a covenant at risk or not met, and whether open-period figures may be used, are open (contract open question 3; entry open question 5)."
 
   - id: "mgmt:operation/credit-facility-management/approve-covenant-report"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract; who may approve is not recorded."
     purpose: "Approve a drafted covenant report so that it may be issued to the lender."
     kind: command
     when_to_use: >-
@@ -195,6 +206,8 @@ operations:
     open_note: "Who may approve a covenant report is a role question and is not recorded (entry open question 6)."
 
   - id: "mgmt:operation/credit-facility-management/issue-covenant-report"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed in the contract; the code mgmt.undecided.disclosure-gate-for-lender-reporting is draft."
     purpose: "Issue an approved covenant report to the lender once it has passed the disclosure gate."
     kind: command
     when_to_use: >-
@@ -237,5 +250,5 @@ events: []
 open_questions:
   - "No operation arranges a facility or approves borrowing: borrowing is agreed by Management Team consensus and approved by the board (Finance & Investor Relations 2), outside this capability."
   - "The interface with banks and lenders is external and goes through an anti-corruption layer; no event is defined for it because it is not a link between domains."
-  - "The links from Governance (signing authority) and to the disclosure gate have no cross-domain contract, so their facts are input facts only."
+  - "The link to the disclosure gate has no cross-domain contract. Signing authority has one (mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate), consumed in treasury controls administration; here both stay input facts."
   - "Whether a covenant at risk is reported to Enterprise risk as financial exposure is open; no operation reports it."

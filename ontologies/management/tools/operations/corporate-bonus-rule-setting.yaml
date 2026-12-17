@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/corporate-bonus-rule-setting (open register item pt-050).
 id: "mgmt:tools/operations/corporate-bonus-rule-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-bonus-rule-setting"
 contract: "mgmt:catalog/contract/corporate-bonus-rule-setting"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-bonus-rule-setting/propose-bonus-rules"
+    proposed: true
+    proposed_note: "Open: the content is policy with draft content only; the drafted rules are no row of the contract's Outputs."
     purpose: "Draft the corporate bonus rules, or a change to them, with the modelled effect on teams, for people to decide."
     kind: command
     when_to_use: >-
@@ -42,7 +47,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The content of the rules is policy (pt-051)."
+    open_note: "The content of the rules is policy (pt-051); The Board set draft content (open register 3, P-58 with P-47 and P-59; contract open question 1). The tool supplies none of it."
 
   - id: "mgmt:operation/corporate-bonus-rule-setting/record-decided-bonus-rules"
     purpose: "Record the bonus rules as decided, so that they are the rules in force."
@@ -79,6 +84,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/corporate-bonus-rule-setting/read-bonus-rules"
+    proposed: true
+    proposed_note: "Open: no bonus rules are in force yet, which is the operation's own point."
     purpose: "Read the corporate bonus rules in force."
     kind: query
     when_to_use: >-
@@ -102,9 +109,8 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No rules exist yet."
+    open_note: "Draft content is set (open register 3, P-58 with P-47 and P-59; contract open question 1); no rules are in force yet."
 
 events: []
 
-open_questions:
-  - "Permissions, access capabilities and lexicon need assembling (generate_tools.py)."
+open_questions: []

@@ -1,4 +1,7 @@
-# Tool design for the capability "Advancement and transfer reporting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
+# Tool design for the capability "Advancement and transfer reporting".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/advancement-and-transfer-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -6,9 +9,10 @@
 # Kept visible: no operation here decides an advancement, a transfer or pay, or has a member selected.
 
 id: "tech:tools/operations/advancement-and-transfer-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/advancement-and-transfer-reporting"
 contract: "tech:catalog/contract/advancement-and-transfer-reporting"
@@ -21,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/advancement-and-transfer-reporting/list-outcomes-to-report"
+    proposed: true
+    proposed_note: "When reporting happens is open (contract open question 5); code tech.not-found.nothing-to-report is draft."
     purpose: "List the advancement and transfer outcomes not yet reported and the ready members still available and unselected."
     kind: query
     when_to_use: >-
@@ -67,6 +73,8 @@ operations:
     open_note: "A long time unselected is 12 months (P-80, third open register, draft); when reporting happens is open (contract open question 5)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/propose-outcome-report"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed; the input \"A reporting point\" is open; code tech.not-found.nothing-to-report is draft."
     purpose: "Compile a report of advancement and transfer outcomes and of ready members long unselected, for the Talent pathway steward to approve."
     kind: command
     when_to_use: >-
@@ -142,6 +150,7 @@ operations:
       - "tech.not-ready.outcome-not-reached"
       - "tech.not-found.nothing-to-report"
       - "tech.declined.outside-advancement-and-transfer-reporting"
+      - "tech.not-ready.tmlu-not-closed-before-transfer-report"
     permission: "tech:permission/advancement-and-transfer-reporting/propose-outcome-report"
     callers:
       roles:
@@ -157,6 +166,8 @@ operations:
     open_note: "The measure of a long time is 12 months (P-80, third open register), and the code for a transfer whose TMLU is not closed is `tech.not-ready.tmlu-not-closed-before-transfer-report`. Named or counted, who decides an advancement and the mentor shortfall are decided (Talent Development 1, 5 and 6)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/approve-outcome-report"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 1 are proposed; two draft codes; what a transfer outcome says about role and pay is open (contract open question 6)."
     purpose: "Approve a compiled report, so that the advancement and transfer outcomes in it are reported to the Management Team."
     kind: command
     when_to_use: >-
@@ -213,9 +224,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the compiled report is reported to the Management Team as it stands."
     open: true
-    open_note: "Named only for an advancement or a transfer, counts otherwise (Talent Development 5); the outputs' personal-data flags follow it. Still open: the measure of a long time (contract open question 2) and what a transfer outcome says about role and pay (contract open question 6)."
+    open_note: "Named only for an advancement or a transfer, counts otherwise (Talent Development 5); the outputs' personal-data flags follow it. Still open: what a transfer outcome says about role and pay (contract open question 6)."
 
   - id: "tech:operation/advancement-and-transfer-reporting/read-outcome-report"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 1 are proposed; code tech.not-ready.outcome-report-not-approved is draft; who on the Management side may read is open (contract open question 7)."
     purpose: "Read an approved report of advancement and transfer outcomes."
     kind: query
     when_to_use: >-
@@ -254,6 +267,8 @@ operations:
 
 events:
   - id: "tech:event/advancement-and-transfer-reporting/advancement-or-transfer-outcome-reported"
+    proposed: true
+    proposed_note: "The contract row's \"When it is available\" cell is proposed, and whether the outcome names the role held afterwards is open."
     direction: emits
     fact: "An advancement or transfer outcome"
     personal_data: true
@@ -272,8 +287,6 @@ open_questions:
   - "tech:journey/mentor-capacity, stage 5: a persistent shortfall is now reported here (Talent Development 6); the context-map row 'advancement & transfer outcomes' does not yet name it, and no event of its own is defined."
   - "The event carries named advancement and transfer outcomes only (Talent Development 5), so its personal-data flag stays true; counts cross in the approved report."
   - "No operation records the team's consensus on an advancement: it sits in Consensus decisions & escalation (Talent Development 1), and no context-map row carries it here yet (contract open question 4)."
-  - "The code for a transfer whose TMLU is not closed (`tech.not-ready.tmlu-not-closed-before-transfer-report`) is in the error vocabulary and is still to be added to propose-outcome-report."
   - "No operation sets the period that makes a wait long; it is policy content, set at 12 months (P-80, third open register, 10 December 2026, draft). The definition of a long-unselected ready member is decided (tech-064); tech.undecided.long-unselected-not-defined is no longer raised."
   - "The report is also sent to Talent acquisition's role and pay frameworks (tech-063): event advancement-criteria-reported under the cross-domain contract advancement-transfer-pathways-to-talent-acquisition-agreed-advancement-criteria (tech2-056); its context-map row is proposed for the cartographer and not yet drawn. The Management side's role-and-pay-frameworks.yaml now consumes it."
-  - "The Management side's intake (mgmt:capability/advancement-outcome-intake, Talent retention) consumes no event yet, so advancement-or-transfer-outcome-reported has no other side (CONFIRMATIONS.md point 23): the consuming event, with this id and the cross-domain contract advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes, is for mgmt-human-resources to add to advancement-outcome-intake.yaml."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

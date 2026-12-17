@@ -1,4 +1,6 @@
-# Tool design for the capability "Research agenda setting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/research-agenda-setting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # consensus. No operation recommends, approves, buys, runs or plans anything.
 
 id: "tech:tools/operations/research-agenda-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/research-agenda-setting"
 contract: "tech:catalog/contract/research-agenda-setting"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/research-agenda-setting/list-candidate-topics"
+    proposed: true
+    proposed_note: "Guarantee 2 and the input \"A signal from AI & Agent Engineering\" are Proposed; ranking is open (contract open question 2); three draft codes."
     purpose: "List the candidate topics available to be chosen for the research agenda, with where each came from."
     kind: query
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: "Ranking is not decided and model-change signals have no context-map row (contract open questions 2 and 5). MCP specification changes are not taken in (Experimentation & Innovation 13)."
 
   - id: "tech:operation/research-agenda-setting/propose-agenda-topic"
+    proposed: true
+    proposed_note: "Precondition 2, guarantees 1 and 2, the input \"Strategic themes and technical priorities\" and the output row \"The agenda draft\" are Proposed; four draft codes."
     purpose: "Put a candidate topic the Technology researcher has chosen on the agenda draft, with where it came from."
     kind: command
     when_to_use: >-
@@ -128,6 +135,8 @@ operations:
     open_note: "What happens to a candidate not chosen, and how strategic themes and technical priorities come in, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/research-agenda-setting/record-agreed-research-agenda"
+    proposed: true
+    proposed_note: "How the agreed agenda reaches Team work planning is open (contract open question 4); draft code tech.undecided.research-agenda-link-not-agreed."
     purpose: "Record that the Technical Team has reached consensus on the agenda draft, so that it stands as the agreed research agenda."
     kind: command
     when_to_use: >-
@@ -150,7 +159,7 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "When consensus on a new agenda fails: the previous agenda stands; after Business Support's consensus facilitation the Consensus facilitator sends the matter to the Management Team, whose decision, taken in Escalated deadlock resolution, binds the team on this decision once facilitation has also failed (The Board, K-03) and is recorded by the Consensus facilitator (E-0 to E-3, third open register; supersedes the escalation route of Experimentation & Innovation 12 only, tech4-041 and tech4-042). The context-map rows carry facilitation and escalation for hiring only (contract open question 7)."
+        note: "When consensus on a new agenda fails: the previous agenda stands; after Business Support's consensus facilitation the Consensus facilitator sends the matter to the Management Team, whose decision, taken in Escalated deadlock resolution, binds the team on this decision once facilitation has also failed (The Board, K-03) and is recorded by the Consensus facilitator (E-0 to E-3, third open register; supersedes the escalation route of Experimentation & Innovation 12 only, tech4-041 and tech4-042). The context-map rows carry facilitation and escalation for any matter (E-0 to E-3; contract open question 7)."
     outputs:
       - fact: "The agreed research agenda"
         to: "tech:subdomain/technology-research-experiments"
@@ -168,9 +177,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the agreed agenda reaches Team work planning has no context-map row (contract open question 4); facilitation and escalation for a failed agenda consensus are carried by hiring-only rows (contract open question 7)."
+    open_note: "How the agreed agenda reaches Team work planning has no context-map row (contract open question 4); facilitation and escalation for a failed agenda consensus are carried by the rows for any matter (E-0 to E-3)."
 
   - id: "tech:operation/research-agenda-setting/hand-over-topic-to-experiment"
+    proposed: true
+    proposed_note: "Draft code tech.not-found.candidate-topic-not-found; everything else it cites is decided."
     purpose: "Pass a topic on the agreed research agenda, or a scouted topic within the reserved share, to Practical experimentation as the item to investigate."
     kind: command
     when_to_use: >-
@@ -206,10 +217,12 @@ operations:
         - "tech:role/technology-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), which is 20% of planned research capacity (The Board, P-75), counted in planned person-days from the team's work plan (The Board, P-25); no context-map row carries the work plan here (contract open question 1). A used-up share, or a topic that is not scouted work, raises tech.not-ready.scouted-work-share-used-up (open register 2, tech2-035)."
+    open: false
+    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), which is 20% of planned research capacity (The Board, P-75), counted in planned person-days from the team's work plan (The Board, P-25); the planned and scouted person-days come on the row from Project management (tech5-048). A used-up share, or a topic that is not scouted work, raises tech.not-ready.scouted-work-share-used-up (open register 2, tech2-035)."
 
   - id: "tech:operation/research-agenda-setting/read-research-agenda"
+    proposed: true
+    proposed_note: "The output row \"The agenda draft\" is Proposed; its code is draft."
     purpose: "Read the agreed research agenda, or the agenda draft marked as a draft."
     kind: query
     when_to_use: >-

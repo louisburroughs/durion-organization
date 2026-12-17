@@ -1,4 +1,6 @@
-# Tool design for the capability "Licence clearance recording" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/licence-clearance-recording, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # record approves nothing. Reading by other teams and disposal are open.
 
 id: "bss:tools/operations/licence-clearance-recording"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/licence-clearance-recording"
 contract: "bss:catalog/contract/licence-clearance-recording"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/licence-clearance-recording/record-licence-clearance"
+    proposed: true
+    proposed_note: "Whether the team's decision is recorded is open (contract open question 2); two draft codes."
     purpose: "Keep the third-party expert service's licence advice, with its question and the team that asked, as a licence clearance record."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Contract open question 2: whether the team's decision is recorded. Which record is authoritative is decided: this one on the licence, the Technical Team's on the sourcing decision (Procurement Advisory 6)."
 
   - id: "bss:operation/licence-clearance-recording/read-licence-clearance"
+    proposed: true
+    proposed_note: "Who may read a record and on which link is open (contract open question 3); three draft codes."
     purpose: "Show the licence clearance record for a component and an intended use."
     kind: query
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Contract open question 3: who other than the team that asked may read a record, and on which link a record reaches a Product Team or the Technical Team."
 
   - id: "bss:operation/licence-clearance-recording/dispose-licence-clearance-record"
+    proposed: true
+    proposed_note: "No retention period is set (contract open question 4); two draft codes."
     purpose: "Dispose of a licence clearance record when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-

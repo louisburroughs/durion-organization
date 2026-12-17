@@ -1,4 +1,6 @@
-# Tool design for the capability "Sourcing options advice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/sourcing-options-advice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # the effect, of the advice only, never of what the team buys, how, or from whom.
 
 id: "bss:tools/operations/sourcing-options-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/sourcing-options-advice"
 contract: "bss:catalog/contract/sourcing-options-advice"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/sourcing-options-advice/issue-sourcing-options"
+    proposed: true
+    proposed_note: "Cites four draft codes, among them bss.undecided.shared-vendor-pointer-source; three inputs and the record output rest on Proposed rows (contract open questions 1, 2, 4 and 9)."
     purpose: "Give a team the sourcing routes open to it for its stated need, pointing to a vendor already held for every product where one serves it."
     kind: command
     when_to_use: >-
@@ -118,6 +123,8 @@ operations:
     open_note: "Contract open questions 1, 2, 4 and 9: which routes exist in full, how held vendors reach this subdomain (the list of shared vendors arrives as an event, mgmt5-028), which teams may ask, and when a person joins. What counts as used across teams is settled (P-16: on Procurement's published list). A technical component and the recruiting-partner hand-back are settled (Procurement Advisory 4; People Enablement 11), and so is Business Support buying outside coaching or legal help for its own services, whose owning roles call the operation (guarantee 10; Service Management 1)."
 
   - id: "bss:operation/sourcing-options-advice/hand-over-vendors-under-consideration"
+    proposed: true
+    proposed_note: "The whole hand-over is open (contract open question 5); its output is a Proposed row and both its codes are draft."
     purpose: "Make known to Vendor management advice the vendors the sourcing options brought into view, for guidance on the team's choice."
     kind: command
     when_to_use: >-
@@ -156,6 +163,8 @@ operations:
     open_note: "Contract open question 5: the row says 'vendors chosen' and the graph 'vendors under consideration'; what passes and when is open. Both subdomains are in one domain, so no cross-domain contract and no event applies."
 
   - id: "bss:operation/sourcing-options-advice/list-sourcing-options"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-found.no-sourcing-options-given and bss.undecided.sourcing-options-found-wrong-at-review; the record it reads is open (contract open questions 9 and 10)."
     purpose: "List the sourcing options handed to teams, for the review afterwards."
     kind: query
     when_to_use: >-
@@ -192,6 +201,8 @@ operations:
 
 events:
   - id: "bss:event/sourcing-options-advice/sourcing-options"
+    proposed: true
+    proposed_note: "The contract between domains carries sourcing options only in a Proposed row (Exposed, \"Sourcing options, quote comparison and other sourcing advice\")."
     direction: emits
     fact: "The sourcing routes open to the team for its need, as advice"
     personal_data: false
@@ -199,6 +210,8 @@ events:
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "bss:operation/sourcing-options-advice/issue-sourcing-options"
   - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed"
+    proposed: true
+    proposed_note: "It cites a capability contract; no contract between domains is written for the row from Procurement to Sourcing & purchasing advice."
     direction: consumes
     fact: "That Procurement has listed a provider as used across teams: the vendor and the kind of service, no personal data"
     personal_data: false
@@ -207,7 +220,7 @@ events:
     operation: "bss:operation/sourcing-options-advice/issue-sourcing-options"
 
 open_questions:
-  - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request: the request and the need arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The partner requirements arrive as an input fact; the cross-domain contract for the row 'partner requirements' is not written (it would be owned in Recruiting partner sourcing)."
   - "The mode's rule puts a review after the effect on each command. It must not be built as a step the team waits on. The secondary mode (a person joining for unusual or large purchases) has no operation: what makes a purchase unusual or large is not recorded."
   - "Procurement's published list of shared vendors (P-16) arrives as mgmt:event/shared-vendor-contract-ownership/shared-vendor-listed (fifth open register mgmt5-028), consumed by issue-sourcing-options. No cross-domain contract is written for the row from Procurement to Sourcing & purchasing advice, so the event refers to the emitting capability's contract. The vendors held in Procurement for every product still reach this subdomain on no row."

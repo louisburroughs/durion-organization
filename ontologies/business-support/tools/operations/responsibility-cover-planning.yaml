@@ -1,4 +1,6 @@
-# Tool design for the capability "Responsibility cover planning" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/responsibility-cover-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # states a staffing need, opens a vacancy, changes an employment or grants access.
 
 id: "bss:tools/operations/responsibility-cover-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-tmlu-record-keeper
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/responsibility-cover-planning"
 contract: "bss:catalog/contract/responsibility-cover-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/responsibility-cover-planning/list-single-member-dependencies"
+    proposed: true
+    proposed_note: "Its third input, the service levels that cover protects, is a Proposed contract row with no context-map row (contract open question 1)."
     purpose: "List the responsibilities of the Business Support Team that only one member can carry."
     kind: query
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/responsibility-cover-planning/propose-cover-arrangement"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are Proposed and three undecided codes are draft; what a long absence is and the split with Member departure handover are open."
     purpose: "Propose which member could cover a responsibility only one member can carry, for good or for a long absence."
     kind: command
     when_to_use: >-
@@ -87,7 +94,7 @@ operations:
         from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: conditional
-        note: "When a long absence starts the work. No context-map row carries it; what the team is told is open (contract open question 1)."
+        note: "When a long absence starts the work. On the context-map row \"The fact of a long absence, of the return and of a non-return, from Payroll & benefits\"; what the team is told beyond the fact, by whom and when is open (contract open question 1)."
     outputs:
       - fact: "The proposed cover arrangement"
         to: "bss:role/bss-tmlu-record-keeper"
@@ -116,6 +123,8 @@ operations:
     open_note: "What counts as a long absence, how its notice reaches the team, and the split with Member departure handover are open (contract open questions 1, 2 and 4)."
 
   - id: "bss:operation/responsibility-cover-planning/approve-cover-arrangement"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 and the inputs for the member's agreement and the approval are Proposed; three codes are draft (contract open question 3)."
     purpose: "Approve a proposed cover arrangement that the covering member has agreed to, so that it is recorded."
     kind: command
     when_to_use: >-
@@ -164,6 +173,8 @@ operations:
     open_note: "What the approval covers beyond the member's agreement, and whether it is wanted at all, are open (contract open question 3)."
 
   - id: "bss:operation/responsibility-cover-planning/record-dependency-without-cover"
+    proposed: true
+    proposed_note: "Guarantees 3 and 5 are Proposed and the code bss.not-ready.own-cover-not-approved is draft."
     purpose: "Record that a responsibility only one member can carry has no member able to cover it, so that it stays visible."
     kind: command
     when_to_use: >-
@@ -209,8 +220,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract or context-map row carries the notice of a long absence from Payroll & benefits, the service levels from Service catalog & service levels, or the view of single-member work (contract open question 1)."
+  - "No event is written: the fact of a long absence has a context-map row from Payroll & benefits but no cross-domain contract; no row carries the service levels from Service catalog & service levels or the view of single-member work (contract open question 1)."
   - "The mode's rule asks that approving be its own approve- operation; record-dependency-without-cover carries its approval in its own block only, as the Technical Team's record-cover-gap does. Whether a propose and approve pair is wanted is for the method and the steward."
   - "No operation ends a cover arrangement on the member's return or revises a TMLU: neither is in the contract (open questions 6 and 7)."
   - "No operation records that the member asked did not agree, or that approval was withheld: the grounds and the consequence are open (contract open questions 3 and 5)."
-  - "That a member is on long absence is personal data that crosses a team boundary with no agreed message; no review of the personal-data flags by Data Management & Security has been done."
+  - "That a member is on long absence is personal data that crosses a team boundary on a context-map row with no cross-domain contract. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

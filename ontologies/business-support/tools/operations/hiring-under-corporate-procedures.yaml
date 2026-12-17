@@ -1,4 +1,6 @@
-# Tool design for the capability "Hiring under corporate procedures". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/hiring-under-corporate-procedures, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # Nobody is handed over on the outcome of an escalation alone.
 
 id: "bss:tools/operations/hiring-under-corporate-procedures"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/hiring-under-corporate-procedures"
 contract: "bss:catalog/contract/hiring-under-corporate-procedures"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/hiring-under-corporate-procedures/check-hire-readiness"
+    proposed: true
+    proposed_note: "The hiring procedures input row is Proposed (none published), and the code mgmt.undecided.hiring-procedures-not-defined is draft."
     purpose: "Check that the team's hire can be handed over: the selection, and the vacancy and its published role."
     kind: query
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Corporate procedures bind at intake only once published as conditions (Product Team Management 2); this operation no longer reports a fit with them. No hiring procedures are published yet."
 
   - id: "bss:operation/hiring-under-corporate-procedures/hand-over-selected-hire"
+    proposed: true
+    proposed_note: "The output row for the selected hire is Proposed in part (what else is handed over), and the same draft code is cited."
     purpose: "Hand the team's selected hire over to the Management Team for employment."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "The route is decided: the team hands its selected hire to Talent acquisition (steward survey, Team Management other 18; open register bss-067 (b); contract open question 1, settled in part), so bss.undecided.own-hire-handover-message is no longer raised here. Still open: what else is handed over, the hiring procedures, and the event (no cross-domain contract, so no event id)."
 
   - id: "bss:operation/hiring-under-corporate-procedures/record-hire-outcome"
+    proposed: true
+    proposed_note: "The next step on the decline and withdrawal error rows is Proposed, and open questions 5, 6 and 7 are open."
     purpose: "Record how the hire ended: the person handed back as an employee and placed in the team, or the hire ended without a new member."
     kind: command
     when_to_use: >-

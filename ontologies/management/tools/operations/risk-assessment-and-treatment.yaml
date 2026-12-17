@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/risk-assessment-and-treatment.
 id: "mgmt:tools/operations/risk-assessment-and-treatment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/enterprise-risk-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/risk-assessment-and-treatment"
 contract: "mgmt:catalog/contract/risk-assessment-and-treatment"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/risk-assessment-and-treatment/record-risk-assessment"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed; open (contract open question 4); draft codes risk-appetite-not-set and risk-ranking-method-not-defined."
     purpose: "Record the assessment and rank of a risk in the register, set against the risk appetite."
     kind: command
     when_to_use: >-
@@ -34,7 +39,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: conditional
-        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Its form is per category: six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062): delivery and product; financial; technology and AI; security and privacy; legal and compliance; people and continuity. Each category's sentence, level and tolerances are not yet set."
+        note: "To measure against the appetite. It arrives over the context-map row Governance to Enterprise risk (open register 2, mgmt2-037). Its form is per category: six categories, each a plain sentence, a level (averse, cautious or open) and up to two measurable tolerances (third open register, P-22). The six categories (fourth open register, P-02, mgmt4-062): delivery and product; financial; technology and AI; security and privacy; legal and compliance; people and continuity. Each category's sentence, level and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046); the thresholds are not set."
       - fact: "Control status"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -59,9 +64,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No scoring or ranking method is recorded (contract open question 4); the appetite is approved by the board (domain map, 7 December 2026) but its content is not recorded. A risk not in the register is not assessed (contract guarantee 7; steward survey Risk & Compliance 6)."
+    open_note: "No scoring or ranking method is recorded (contract open question 4); the appetite is approved by the board (domain map, 7 December 2026); its categories, sentences, levels and tolerance measures are set in draft (fifth open register, P-06, mgmt5-046) and its thresholds are not set. A risk not in the register is not assessed (contract guarantee 7; steward survey Risk & Compliance 6)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/propose-risk-treatment"
+    proposed: true
+    proposed_note: "Open (contract open question 5); draft code risk-owner-not-identified."
     purpose: "Put a proposed treatment of a risk to the domain or team that owns it."
     kind: command
     when_to_use: >-
@@ -94,6 +101,8 @@ operations:
     open_note: "No context-map row carries a proposed treatment to an owning domain or team (contract open question 5)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed; open: how the owner's agreement arrives (contract open question 5)."
     purpose: "Record the treatment the owning domain or team has agreed, and any obligation it creates."
     kind: command
     when_to_use: >-
@@ -138,6 +147,8 @@ operations:
     open_note: "A disagreement goes to Governance on the row Enterprise risk to Governance (widened; The Board, second confirmation cycle, C-11 item 4); Governance's direction returns the matter to the team on the row between the Product Teams and Governance, and the team agrees its treatment by consensus; no treatment is imposed (Q-030 option A). Two limits stay binding: a treatment that meets a legal obligation (Strategy & Governance other 18; contract guarantee 9), and no acceptance of a risk above the appetite (guarantee 10); a risk above appetite the team still does not treat stays open and goes at once to Governance and the board (risk appetite reporting, guarantee 7). Open: how the owner's agreement arrives (contract open question 5)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/record-treatment-progress"
+    proposed: true
+    proposed_note: "Open: how progress comes back from the owner (contract open question 5)."
     purpose: "Record the progress of an agreed treatment until it is done, so the register shows the risk's current state."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
     open_note: "How progress comes back from the owner is not carried by any context-map row (contract open question 5)."
 
   - id: "mgmt:operation/risk-assessment-and-treatment/read-risk-assessment"
+    proposed: true
+    proposed_note: "Open (which owners may read which risks); draft code risk-input-to-delegated-limits."
     purpose: "Read a risk's assessment, rank, agreed treatment and current state."
     kind: query
     when_to_use: >-

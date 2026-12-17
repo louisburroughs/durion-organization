@@ -1,4 +1,6 @@
-# Tool design for the capability "Local innovation trials". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/local-innovation-trials, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # records or assigns intellectual property.
 
 id: "pt:tools/operations/local-innovation-trials"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/innovation-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/local-innovation-trials"
 contract: "pt:catalog/contract/local-innovation-trials"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/local-innovation-trials/record-local-innovation-trial"
+    proposed: true
+    proposed_note: "Precondition 6 and guarantee 7 are proposed; the draft code pt.not-permitted.local-innovation-trial-beyond-small-scale."
     purpose: "Record that the Innovation liaison has chosen to try an innovation held in Local innovation, what is tried and at what scale."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "Who chooses (Product Evolution 1; pt3-042), who pays (Product Evolution 6), where a trial runs (Experimentation & Innovation 14, widened by P-66) and what bounds small scale (P-66) are settled. `pt.not-permitted.local-innovation-trial-beyond-small-scale` is a proposed new code (third open register)."
 
   - id: "pt:operation/local-innovation-trials/record-trial-result"
+    proposed: true
+    proposed_note: "Open (contract open questions 6 and 7); the draft code pt.not-found.local-innovation-trial-not-found."
     purpose: "Record the Innovation liaison's judgement of whether a trial showed the innovation has value, with the innovation."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "Contract open questions 6 and 7: what a trial result holds, and what happens to an innovation whose trial shows no value."
 
   - id: "pt:operation/local-innovation-trials/list-local-innovation-trials"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.local-innovation-trial-not-found."
     purpose: "List the trials of innovations held in Local innovation, whether each is under way or judged, and the trial results."
     kind: query
     when_to_use: >-
@@ -158,4 +167,4 @@ open_questions:
   - "No event is written: the trial result stays inside Local innovation; nothing a trial produces crosses a domain boundary by itself."
   - "No operation asks SRE for a sandbox or Profit participation allocation for funds: no context-map row carries either into Local innovation (contract open question 3). Where a trial runs (the team's own sandbox, Experimentation & Innovation 14) and who pays (Product Evolution 6) are settled."
   - "No operation closes an innovation whose trial shows no value (contract open question 7)."
-  - "The personal-data flags assume a trial result names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."
+  - "The personal-data flags assume a trial result names no person and no customer; this is a proposal. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

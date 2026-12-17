@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/product-ontology-guideline-approval.
 id: "mgmt:tools/operations/product-ontology-guideline-approval"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/product-ontology-guideline-approval"
 contract: "mgmt:catalog/contract/product-ontology-guideline-approval"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/product-ontology-guideline-approval/check-guideline-proposal"
+    proposed: true
+    proposed_note: "Its only output, \"The review findings\", is a Proposed row and both of its codes are draft."
     purpose: "Review a proposed product-ontology guideline against the existing guidelines and recorded decisions."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Settled by Architecture & Standards 4: the proposal comes through Technical standards. The listed route code is to be reworded or retired."
 
   - id: "mgmt:operation/product-ontology-guideline-approval/propose-guideline-decision"
+    proposed: true
+    proposed_note: "One input, \"The review findings\", is a Proposed row of the contract."
     purpose: "Draft a recommended decision on a reviewed guideline, with the reasons, for the Standards steward."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Settled by Shared Operations 1 and 2: Product Teams are heard through the Technical Team's proposal, the check against security policies and obligations is required, and the CTO's agreement is a condition of approval."
 
   - id: "mgmt:operation/product-ontology-guideline-approval/approve-guideline"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the output to Governance is a Proposed part and two codes are draft."
     purpose: "Approve a proposed guideline as a standard every product ontology follows, and pass it to publication."
     kind: command
     when_to_use: >-
@@ -137,6 +146,7 @@ operations:
       - "mgmt.not-found.guideline-proposal-not-found"
       - "mgmt.not-ready.guideline-review-not-done"
       - "mgmt.not-ready.guideline-not-approved-in-standards"
+      - "mgmt.not-ready.cto-agreement-not-given"
       - "mgmt.undecided.guideline-decision-recording-handoff"
     permission: "mgmt:permission/product-ontology-guideline-approval/approve-guideline"
     callers:
@@ -153,6 +163,8 @@ operations:
     open_note: "How the decision reaches a Decisions from review table is open (contract open question 2)."
 
   - id: "mgmt:operation/product-ontology-guideline-approval/decline-guideline"
+    proposed: true
+    proposed_note: "Open (contract open question 3); cites the draft code mgmt.undecided.guideline-proposal-route."
     purpose: "Leave a proposed guideline Proposed, with the reasons for the Technical Team."
     kind: command
     when_to_use: >-

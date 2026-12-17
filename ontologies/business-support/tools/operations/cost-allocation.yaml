@@ -1,4 +1,6 @@
-# Tool design for the capability "Cost allocation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/cost-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Management Team keeps them; no operation sets a pay rate or decides anything for a team.
 
 id: "bss:tools/operations/cost-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/product-economics-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/cost-allocation"
 contract: "bss:catalog/contract/cost-allocation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/cost-allocation/record-cost-allocation"
+    proposed: true
+    proposed_note: "Cites the draft code bss.not-ready.team-books-and-actuals-not-received and the interim method is not written down (contract open question 2)."
     purpose: "Apply the agreed cost allocation method to the costs handed over and hold the allocated costs for each product."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
+      - "bss.declined.planned-cost-not-allocated"
+      - "bss.not-ready.period-not-closed"
     permission: "bss:permission/cost-allocation/record-cost-allocation"
     callers:
       roles:
@@ -67,9 +74,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). Still open: the content of the interim and agreed methods (contract open question 2; where the method is set is decided, Management Finance & Investor Relations 10), and the new error codes for a planned cost and an open period (proposed bss.declined.planned-cost-not-allocated and bss.not-ready.period-not-closed), which must be defined before they can be listed here."
+    open_note: "Planned costs and open periods are settled (not allocated) and an interim method may be used (survey decisions, Financial Advisory 1 and 2). The agreed method's content is decided (fifth open register, P-29 A: direct costs only) and where it is set is decided (Management Finance & Investor Relations 10). Still open: what the interim method is, which has not been written down (contract open question 2), and whether the costs handed over show one person's pay (contract open question 4)."
 
   - id: "bss:operation/cost-allocation/read-cost-allocation"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-found.no-cost-allocation-made and bss.undecided.cost-allocation-readers."
     purpose: "Read the costs allocated to each product."
     kind: query
     when_to_use: >-
@@ -105,8 +114,8 @@ operations:
         - "bss:role/profit-participation-calculator"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Who may read allocated costs outside Financial Advisory is not decided (contract open question 5). The Treasurer in the yearly pay adjustment no longer reads them there: the adjustment is costed in Pricing, budgeting & expense advisory (survey decision, Financial Advisory 1)."
+    open: false
+    open_note: "The Treasurer in the yearly pay adjustment no longer reads allocated costs here: the adjustment is costed in Pricing, budgeting & expense advisory (survey decision, Financial Advisory 1)."
 
 events: []
 
@@ -115,3 +124,4 @@ open_questions:
   - "The interim method can be configured once it is written down. The method itself is decided (fifth open register, P-29 A, direct costs only); it takes effect when Accounting & financial reporting sets it out as an accounting policy (X6). Lost card chargebacks and their fees are a direct cost of the product that made the sale (P-09 A)."
   - "No operation revises the method: the revision is the journey bss:journey/cost-allocation-method-upkeep, where the capability's secondary mode (AI-assisted) applies; it is outside this design."
   - "Other journeys use this capability (period close, payroll run, product P&L explanation, expense advice); those uses are outside this design."
+  - "Who may read allocated costs outside Financial Advisory is not decided (contract open question 5)."

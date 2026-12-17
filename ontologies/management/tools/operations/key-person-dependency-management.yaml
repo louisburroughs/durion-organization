@@ -1,4 +1,6 @@
-# Tool design for the capability "Key-person dependency management" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/key-person-dependency-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # vacancy, holds or grants access, or assembles a view of another team's dependencies.
 
 id: "mgmt:tools/operations/key-person-dependency-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/key-person-dependency-management"
 contract: "mgmt:catalog/contract/key-person-dependency-management"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/key-person-dependency-management/check-key-person-dependency"
+    proposed: true
+    proposed_note: "Open (contract open questions 4 and 7); two undecided codes are draft and one input row is proposed in part."
     purpose: "Check where the Management Team's work depends on a single member's knowledge, access or relationships, from the team's records."
     kind: query
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 4 and 7: how often the review is held, and what counts as a key-person dependency or a critical account."
 
   - id: "mgmt:operation/key-person-dependency-management/record-key-person-dependency"
+    proposed: true
+    proposed_note: "Open (contract open question 6): who confirms a listed dependency is not decided."
     purpose: "Record the team's key-person dependency findings in Responsibilities & TMLUs."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open question 6: who confirms a listed dependency."
 
   - id: "mgmt:operation/key-person-dependency-management/hand-over-dependency"
+    proposed: true
+    proposed_note: "Open (contract open question 5); precondition 3 is proposed in part and two codes are draft."
     purpose: "Pass an identified dependency to the capability that can reduce it: deputy cover, reallocation, or Membership & hiring."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: "Contract open question 5: who finds that only a new member can relieve a dependency."
 
   - id: "mgmt:operation/key-person-dependency-management/issue-continuity-input"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 2); guarantee 6 is proposed and two codes are draft."
     purpose: "Give Corporate continuity planning which of the Management Team's responsibilities depend on a single member."
     kind: command
     when_to_use: >-

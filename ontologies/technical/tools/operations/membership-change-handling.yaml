@@ -1,4 +1,6 @@
-# Tool design for the capability "Membership change handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/membership-change-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # or changes a member's role, pay, employment record, profit-share eligibility or access.
 
 id: "tech:tools/operations/membership-change-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/membership-change-handling"
 contract: "tech:catalog/contract/membership-change-handling"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/membership-change-handling/record-resignation"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; it cites the draft code tech.undecided.membership-change-route-not-defined."
     purpose: "Record that a Technical Team member's resignation has been received in the team."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "What a resignation holds, and whether the member's reason is ever taken in, are open (contract open question 4)."
 
   - id: "tech:operation/membership-change-handling/hand-over-resignation"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; it cites the draft code tech.withdrawn.resignation-withdrawn-by-member."
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Any time within which a resignation is passed on, and the handling of a withdrawn resignation, are open (contract open questions 4 and 5)."
 
   - id: "tech:operation/membership-change-handling/record-membership-change"
+    proposed: true
+    proposed_note: "The input row \"The move date\" and guarantees 3 (in part) and 7 are proposed; it cites two draft undecided codes."
     purpose: "Record that a member is no longer, or will no longer be, a member of the Technical Team."
     kind: command
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: "The move date, whether the team can delay a move, departures other than by resignation or selection, and arrivals are open (contract open questions 2, 5 and 7). Preconditions 3 and 4 apply to a transfer only."
 
   - id: "tech:operation/membership-change-handling/read-membership-change"
+    proposed: true
+    proposed_note: "The input row \"The team's membership\" is proposed in part: where the membership is recorded is open (contract open question 6)."
     purpose: "Read where a member's resignation or move stands in the team: received, passed on, membership adjusted."
     kind: query
     when_to_use: >-
@@ -195,6 +206,8 @@ operations:
 
   # Fourth open register bss4-056; fifth open register tech5-028 (W) and R-01 (The Board, 11 December 2026).
   - id: "tech:operation/membership-change-handling/issue-member-count"
+    proposed: true
+    proposed_note: "The input row \"The team's membership\" is proposed in part: where the membership is recorded is open (contract open question 6)."
     purpose: "Give the Technical Team's member count at the end of a reporting period, as a number only with no names, for the small-group rule in a usage report."
     kind: command
     when_to_use: >-
@@ -228,6 +241,8 @@ operations:
 
 events:
   - id: "tech:event/membership-change-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row \"The member's resignation\" is proposed in part (what else it holds, any time limit), and the contract names no event id."
     direction: emits
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -242,4 +257,4 @@ open_questions:
   - "No operation withdraws a resignation or records an arrival in the team: the handling is open (contract open questions 5 and 7)."
   - "The graph's secondary mode is deterministic ('the hand-off to Employment & separation and membership updates can follow rules'); no such rule is recorded, so no command is designed to run without a person."
   - "Where the team's membership is recorded is open (contract open question 6); record-membership-change supposes such a record."
-  - "Resignations and membership are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Resignations and membership are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

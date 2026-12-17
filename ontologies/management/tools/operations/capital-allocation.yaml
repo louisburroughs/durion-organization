@@ -1,4 +1,6 @@
-# Tool design for the capability "Capital allocation" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/capital-allocation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # investment case is read as published and never changed.
 
 id: "mgmt:tools/operations/capital-allocation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/capital-allocation"
 contract: "mgmt:catalog/contract/capital-allocation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/capital-allocation/read-funding-envelopes"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.funding-envelope-recipient-not-agreed is draft; contract open questions 2 and 3 are open."
     purpose: "Read the decided capital allocation and the funding envelope set for the portfolio."
     kind: query
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Teams and Financial Advisory read envelopes through Product portfolio management (Finance & Investor Relations 1), so they are not callers here. No context-map row carries a funding envelope to Talent acquisition (contract open question 2). What an envelope contains is answered in part by C-08 (fourth open register, 11 December 2026): the portfolio envelope is the capital available for ventures and its conditions, and each venture's envelope is set in Product portfolio management. Fifth open register (draft): only Product Team ventures have a funding envelope; the other three teams work from their operating budgets (mgmt5-004 (b)). A venture envelope that comes back beyond the portfolio envelope is widened here or returned with the room left, never resized here (mgmt5-002); which role signs a widening and which operation records it are not named (contract open question 3)."
 
   - id: "mgmt:operation/capital-allocation/propose-allocation"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.capital-short-of-investment-cases is draft; no rule ranks investment cases when capital is short."
     purpose: "Prepare allocation scenarios and figures from the strategic priorities, the investment cases, the actuals and the forecast of available cash."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "No rule ranks investment cases when the capital available does not cover them (contract error behaviour)."
 
   - id: "mgmt:operation/capital-allocation/record-allocation-decision"
+    proposed: true
+    proposed_note: "The codes mgmt.declined.board-approval-not-given and mgmt.undecided.funding-envelope-change-between-rounds are draft."
     purpose: "Record the capital allocation the Management Team has agreed by consensus and the board has approved, which sets the funding envelope for the portfolio (C-08; each venture's envelope is set within it in Product portfolio management)."
     kind: command
     when_to_use: >-
@@ -175,6 +184,8 @@ operations:
     open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An allocation without consensus returns mgmt.not-ready.management-consensus-not-reached; what follows a board refusal is not recorded."
 
   - id: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.funding-envelope-recipient-not-agreed is draft."
     purpose: "Pass the funding envelopes of a decided allocation to Product portfolio management."
     kind: command
     when_to_use: >-
@@ -207,6 +218,8 @@ operations:
     open_note: "Envelopes reach teams and Financial Advisory only through Product portfolio management (Finance & Investor Relations 1). How Human Resources reads them stays open (contract open question 2) and is not sent from here."
 
   - id: "mgmt:operation/capital-allocation/hand-over-funding-request-part"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.funding-envelope-change-between-rounds is draft; what the part holds is open (contract open question 6)."
     purpose: "Give Capital planning's part in the answer on a team's funding request: whether, and how much, the funding envelopes allow."
     kind: command
     when_to_use: >-

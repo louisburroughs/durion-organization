@@ -1,4 +1,6 @@
-# Tool design for the capability "Cash flow and treasury management" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/cash-flow-and-treasury-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # and no operation here moves cash.
 
 id: "mgmt:tools/operations/cash-flow-and-treasury-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/cash-flow-and-treasury-management"
 contract: "mgmt:catalog/contract/cash-flow-and-treasury-management"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/cash-flow-and-treasury-management/read-cash-forecast"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; what the forecast contains is open."
     purpose: "Read the approved cash forecast and how the cash plan stands against cash receipts and actuals."
     kind: query
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "What the forecast contains is open (contract Outputs; entry open question 2). Roles outside Finance & Investor Relations are not callers: the forecast is an internal plan."
 
   - id: "mgmt:operation/cash-flow-and-treasury-management/propose-cash-forecast"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and two undecided codes are draft."
     purpose: "Build a cash forecast from the cash receipts and the actuals and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "The forecast tracks receipts, facility headroom and shortfalls (Finance & Investor Relations 4). Its other content, the form of the headroom and whether open-period figures may be used are open (contract open question 2; entry open question 5)."
 
   - id: "mgmt:operation/cash-flow-and-treasury-management/approve-cash-forecast"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; who may approve is open (contract open question 4)."
     purpose: "Approve a prepared forecast so that it stands as the cash forecast and is available to capital allocation."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
     open_note: "Who may approve, and whether the approver may be the role holder the forecast was prepared for, is open (contract open question 4)."
 
   - id: "mgmt:operation/cash-flow-and-treasury-management/decline-cash-forecast"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and both codes are draft."
     purpose: "Decline a prepared forecast, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -191,6 +202,8 @@ operations:
     open_note: "What a planning round does after a decline is not recorded (contract open question 4)."
 
   - id: "mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.financial-exposure-content-not-defined is draft; what counts as financial exposure is open."
     purpose: "Pass a funding gap or a commitment the approved cash forecast shows to Enterprise risk as financial exposure."
     kind: command
     when_to_use: >-
@@ -234,6 +247,8 @@ operations:
 
 events:
   - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
+    proposed: true
+    proposed_note: "The Exposed rows A funding gap and A commitment are proposed in part in the contract between domains."
     direction: emits
     fact: "Financial exposure"
     personal_data: false

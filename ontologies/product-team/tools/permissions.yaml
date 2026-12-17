@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: pt:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:
@@ -3704,7 +3704,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: See whether the team has agreed it needs a new member and whether a vacancy is open, before selection starts.
+  description: See whether a vacancy the team agreed by consensus to open is open, before selection starts.
   described: true
 - id: pt:permission/member-selection-and-hiring/list-candidates
   capability: pt:capability/member-selection-and-hiring
@@ -3734,8 +3734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support to find recruiting partners that fit a hiring need; it chooses no partner and buys nothing.
+  described: true
 - id: pt:permission/member-selection-and-hiring/request-partner-engagement-help
   capability: pt:capability/member-selection-and-hiring
   kind: command
@@ -3744,8 +3744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support for help engaging the recruiting partner the team chose by consensus; it signs nothing and commits no spending.
+  described: true
 - id: pt:permission/member-selection-and-hiring/record-team-selection
   capability: pt:capability/member-selection-and-hiring
   kind: command
@@ -4234,7 +4234,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: Record that a sales opportunity has ended as won or as lost.
+  description: Record that a sales opportunity has ended as won or as lost, or is closed on a blocked trade-screening result.
   described: true
 - id: pt:permission/opportunity-management/request-contract-for-deal
   capability: pt:capability/opportunity-management
@@ -4291,7 +4291,7 @@ permissions:
   kind: query
   operations:
   - pt:operation/outside-service-contracting/check-signature-limit
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Lets the holder see whether an agreed vendor contract is within or above the published delegated signature limit.
@@ -4721,7 +4721,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-continuity-planning/record-vendor-failure-notice
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: Record a vendor failure notice from SRE against the vendor the product depends on and mark the continuity plan for review; it starts no exit and changes no budget.
@@ -4924,7 +4924,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: Record a person's go or no-go judgement on a launch once every area has confirmed readiness.
+  description: Record the team's consensus that a launch goes, waits, or goes without an area that is not ready; no AI agent may record it.
   described: true
 - id: pt:permission/product-launch-coordination/record-launch-review
   capability: pt:capability/product-launch-coordination
@@ -5141,7 +5141,7 @@ permissions:
   kind: command
   operations:
   - pt:operation/product-retirement-execution/propose-retirement-plan
-  personal_data: false
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: 'Lets the holder draw up the plan for a retirement the Management Team has decided: the steps, the customer contracts to end and the data to return, keep or delete. Nothing reaches a customer.'
@@ -6214,7 +6214,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: Pass a rule found wrong, or one to be remodeled, with its evidence to Catalog error correction or to Domain modeling & context mapping.
+  description: Pass a rule found wrong, with its evidence, to Catalog error correction, or a rule to be remodeled, as a scope change, to Product roadmap & improvement.
   described: true
 - id: pt:permission/rule-correctness-review/read-review-outcome
   capability: pt:capability/rule-correctness-review
@@ -6804,7 +6804,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: Activate a customer's subscription from an agreed order, on the plan and price agreed; cannot set a price or a term.
+  description: Take an order on a signed contract confirmed in the register, as taken and not active; cannot set a price or a term.
   described: true
 - id: pt:permission/subscription-order-handling/record-subscription-activation
   capability: pt:capability/subscription-order-handling
@@ -6834,7 +6834,7 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: End a customer's subscription at off-boarding or product retirement.
+  description: End a customer's subscription at off-boarding or product retirement, or record the end central billing has already made.
   described: true
 - id: pt:permission/subscription-order-handling/read-subscription
   capability: pt:capability/subscription-order-handling

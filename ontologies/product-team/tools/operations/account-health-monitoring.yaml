@@ -1,4 +1,6 @@
-# Tool design for the capability "Account health monitoring". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/account-health-monitoring, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # and a flag decides nothing for the customer.
 
 id: "pt:tools/operations/account-health-monitoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-success-partner
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/account-health-monitoring"
 contract: "pt:catalog/contract/account-health-monitoring"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/account-health-monitoring/record-account-health"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 1 and 2 are proposed, the input row \"Usage and customer evidence\" is proposed and three undecided codes are draft."
     purpose: "Record an account's health from its usage and support signals, show any stop for non-payment, and flag the account if its health shows it at risk."
     kind: command
     when_to_use: >-
@@ -81,6 +86,8 @@ operations:
     open_note: "What makes an account at risk, which data may be used and how evidence arrives from Business analytics are open (contract open questions 1, 2 and 4)."
 
   - id: "pt:operation/account-health-monitoring/read-account-health"
+    proposed: true
+    proposed_note: "The codes pt.not-found.account-health-not-found and pt.not-found.subscription-payment-terms-not-found are draft."
     purpose: "Read an account's health, the signals it rests on, any stop for non-payment and any at-risk flag."
     kind: query
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/account-health-monitoring/list-account-health"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and two codes are draft; no row carries account health to Product succession & continuity (contract open question 3)."
     purpose: "List account health across the product's accounts, with the accounts flagged at risk, as a health signal for review."
     kind: query
     when_to_use: >-
@@ -166,4 +175,4 @@ events:
 open_questions:
   - "The new account is consumed from New account handover's event (open register 2, confirmation 23): an account is monitored once it has been handed to Customer success & accounts. No event is emitted: account health would cross to Product succession & continuity, and evidence would come from Business analytics, on no context-map row."
   - "The Continuity steward and the Business analyst read account health on the journeys' evidence; the graph gives neither role an edge to this capability."
-  - "The personal-data flags assume account health may name a customer contact; not reviewed by Data Management & Security."
+  - "The personal-data flags assume account health may name a customer contact. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

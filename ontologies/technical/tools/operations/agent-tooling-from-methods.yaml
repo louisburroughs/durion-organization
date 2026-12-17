@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent tooling from methods". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-tooling-from-methods, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # decides meaning, puts a rule into a catalog or requires a team to adopt anything.
 
 id: "tech:tools/operations/agent-tooling-from-methods"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-tooling-from-methods"
 contract: "tech:catalog/contract/agent-tooling-from-methods"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-tooling-from-methods/record-method-selection"
+    proposed: true
+    proposed_note: "The input row for teams' asks for tooling is proposed in the contract; contract open question 5 is open."
     purpose: "Record which published domain agent method is to be turned into tooling."
     kind: command
     when_to_use: >-
@@ -78,7 +83,8 @@ operations:
     when_not_to_use: >-
       Never build outside a tools-development sandbox or to an assumed method. Never reach a
       provider's model except through the model integration. Test only with synthetic or made-up
-      data and the Technical Team's own test accounts; never customer or personal data (P-78).
+      data, the Technical Team's own test accounts, public data that relates to no person and
+      Durion's own non-personal artifacts; never customer or personal data (P-78).
     inputs:
       - fact: "The method selected for tooling"
         from: "tech:subdomain/automation-agent-tooling"
@@ -93,7 +99,7 @@ operations:
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
         required: always
-        note: "No context-map row from that subdomain to this one (contract open question 5)."
+        note: "On the context-map row 'a ready sandbox; notice of a breach that requires retesting' (AI & Agent Engineering 11 and 12)."
       - fact: "Test data"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
@@ -125,10 +131,12 @@ operations:
       approver_role: "tech:role/agent-methods-engineer"
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method, before it goes on to validation."
-    open: true
-    open_note: "Contract open question 5: the routes into and out of this subdomain. Settled: test data (P-78, third open register)."
+    open: false
+    open_note: "Settled: test data (P-78, third open register); the ready sandbox arrives on the context-map row 'a ready sandbox; notice of a breach that requires retesting' (AI & Agent Engineering 11 and 12)."
 
   - id: "tech:operation/agent-tooling-from-methods/approve-method-tooling"
+    proposed: true
+    proposed_note: "Contract open question 5 is open; the not-found code and the handover-not-agreed code are draft."
     purpose: "Approve built tooling as still matching its method, so that it may go on to validation."
     kind: command
     when_to_use: >-
@@ -172,9 +180,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method and may go on to validation."
     open: true
-    open_note: "Contract open question 5: no context-map row carries the tooling to Generalization & validation or the register. Settled: this capability approves the build and the release (AI & Agent Engineering 8)."
+    open_note: "Contract open question 5: no context-map row carries the tooling to Generalization & validation; the released version goes to the register on the row 'released versions for the one register; adopting teams back' (AI & Agent Engineering 1). Settled: this capability approves the build and the release (AI & Agent Engineering 8)."
 
   - id: "tech:operation/agent-tooling-from-methods/decline-method-tooling"
+    proposed: true
+    proposed_note: "The code tech.not-found.method-tooling-not-found is draft."
     purpose: "Decline built tooling that departs from its method, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -215,6 +225,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-tooling-from-methods/withdraw-method-tooling-approval"
+    proposed: true
+    proposed_note: "The code tech.not-found.method-tooling-not-found is draft."
     purpose: "Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change."
     kind: command
     when_to_use: >-
@@ -252,6 +264,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-tooling-from-methods/read-method-tooling"
+    proposed: true
+    proposed_note: "Contract open questions 2 and 5 are open; the not-found code and the method-revision code are draft."
     purpose: "Read the approved tooling for a method and the method it implements."
     kind: query
     when_to_use: >-
@@ -287,4 +301,5 @@ operations:
 open_questions:
   - "No event is emitted: no cross-domain contract carries the tooling to Generalization & validation or Packaging & dissemination."
   - "No operation re-checks or withdraws tooling when its method is revised (contract open question 2)."
-  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."
+  - "The routes into and out of Automation & agent tooling are not all drawn: no context-map row carries teams' asks for tooling in, and the hand-over to Packaging & dissemination has no row (contract open question 5). Moved here from propose-method-tooling in approval round 7: the point is not that operation's own."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

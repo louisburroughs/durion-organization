@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from tech:catalog/contract/mentor-capacity-monitoring.
 id: "tech:tools/operations/mentor-capacity-monitoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mentor-capacity-monitoring"
 contract: "tech:catalog/contract/mentor-capacity-monitoring"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-availability"
+    proposed: true
+    proposed_note: "When a notice is out of date is open (contract open question 5); it cites no term."
     purpose: "Record a Mentor's notice of mentoring load and of availability to mentor more."
     kind: command
     when_to_use: >-
@@ -47,6 +52,8 @@ operations:
     open_note: "An experienced mentor holds the Mentor role by the team's consensus and is not in development (P-31, fourth open register); when a notice is out of date is open (contract open question 5). It makes precondition 1 true; it delivers no guarantee by itself."
 
   - id: "tech:operation/mentor-capacity-monitoring/check-mentor-capacity"
+    proposed: true
+    proposed_note: "The measure rests on P-81 and P-30 to P-32, draft policy content; whether it runs between quarterly checks is open (contract open question 5)."
     purpose: "Tell whether the team has enough experienced mentors for the people it is developing."
     kind: query
     when_to_use: >-
@@ -88,6 +95,8 @@ operations:
     open_note: "The measure is set (Talent Development 6; P-81) and its terms are defined (P-30 to P-32, fourth open register); a missing fact (who holds the Mentor role, whose plan is open, from which day a mentor was needed) stops the check on tech.not-ready.mentor-capacity-facts-not-noted. Persistence is judged at quarterly checks; whether the comparison also runs between them is open (contract open question 5)."
 
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-shortfall"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part and guarantee 3 is proposed; code tech.declined.no-mentor-shortfall-found is draft."
     purpose: "Record a mentor shortfall the comparison shows and raise it to where the staffing need is worked out; where it persists against the team's measure, state so for reporting."
     kind: command
     when_to_use: >-
@@ -134,4 +143,4 @@ open_questions:
   - "The deterministic mode rests on 'a set threshold' (graph mode reason). The team sets it, including when a shortfall persists (Talent Development 6); its value is P-81 (third open register, 10 December 2026, draft): a mentor within 4 weeks, no more than 3 members per mentor, persistent if missed at two quarterly checks in a row; P-30 to P-32 (fourth open register, 11 December 2026, draft) define when the 4 weeks start, an experienced mentor and a person in development, so tech.undecided.mentor-sufficiency-not-defined is no longer cited here. Nothing here supplies an operation to record it, since where the measure is recorded is not stated."
   - "No operation withdraws or closes a raised shortfall; what closes one is not recorded."
   - "The Membership coordinator is not a caller: the shortfall reaches that role as an output. Whether that role may also read the result of the comparison (as the placement journey's stage 2 suggests) is not decided."
-  - "Mentor load and availability and the people in development are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Mentor load and availability and the people in development are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

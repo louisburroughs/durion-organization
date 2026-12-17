@@ -1,4 +1,6 @@
-# Tool design for the capability "Member departure handling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/member-departure-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # changes or passes on a TMLU.
 
 id: "pt:tools/operations/member-departure-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/member-departure-handling"
 contract: "pt:catalog/contract/member-departure-handling"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/member-departure-handling/record-resignation"
+    proposed: true
+    proposed_note: "Open (contract open question 3); guarantee 8 is proposed and the resignation input row is proposed in part."
     purpose: "Record that a Product Team member's resignation has been received in the team."
     kind: command
     when_to_use: >-
@@ -65,7 +70,7 @@ operations:
     purpose: "Take in Employment & separation's notice of a departure that is not a resignation, and tell the roles who handle the team's side."
     kind: command
     when_to_use: >-
-      Use it when Employment & separation tells the team that a member is leaving by termination, retirement,
+      Use it when the team is told from Employment & separation that a member is leaving by termination, retirement,
       death or another departure that is not a resignation. In a termination the notice comes when the member
       is told, never before (steward survey, Management 15).
     when_not_to_use: >-
@@ -108,6 +113,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/member-departure-handling/hand-over-resignation"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 3 and 5); guarantee 8 is proposed and pt.withdrawn.resignation-withdrawn-by-member is draft."
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the roles who handle the team's side."
     kind: command
     when_to_use: >-
@@ -188,6 +195,8 @@ operations:
 
 events:
   - id: "pt:event/member-departure-handling/team-members-resignation"
+    proposed: true
+    proposed_note: "The contract row \"The member's resignation\" is Proposed in part: what else it holds, and any time limit in its when-available cell."
     direction: emits
     fact: "A team member's resignation, passed on for the employment side"
     personal_data: true
@@ -201,4 +210,4 @@ open_questions:
   - "No operation withdraws a resignation: the handling is open (contract open question 5)."
   - "No operation records that the person is no longer a member of the team: where the team's membership is recorded, and whether this capability records it, are open (contract open question 6)."
   - "The graph's secondary mode is deterministic ('Passing the resignation on is a fixed step'); no such rule is recorded, so no command is designed to run without a person."
-  - "Resignations are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "Resignations are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Product health assessment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-health-assessment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # passes the judgement to the Management Team: no agreed message carries it.
 
 id: "pt:tools/operations/product-health-assessment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-health-assessment"
 contract: "pt:catalog/contract/product-health-assessment"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-health-assessment/check-result-indicators"
+    proposed: true
+    proposed_note: "Open (contract open question 3); precondition 1 and guarantee 2 are proposed; three draft codes."
     purpose: "Compute the result indicators from the product's results, by rule."
     kind: query
     when_to_use: >-
@@ -65,6 +70,8 @@ operations:
     open_note: "Contract open question 3: which indicators are computed, from which results and for which period, is not defined."
 
   - id: "pt:operation/product-health-assessment/propose-health-assessment"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); precondition 1 and guarantee 2 are proposed; three draft codes."
     purpose: "Set out the indicators and the evidence of the product's health for the Continuity steward to judge."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "Contract open questions 2 and 3: no criteria for sustainable or failing; which signals are inputs."
 
   - id: "pt:operation/product-health-assessment/record-health-judgement"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 4 and 5); preconditions 1 and 2 and guarantees 1 and 2 are proposed; four draft codes."
     purpose: "Record the Continuity steward's judgement of whether the product and its team remain sustainable."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: "Contract open questions 1, 4 and 5: how the judgement reaches the Management Team; whether the team must agree it; what it may say about named members."
 
   - id: "pt:operation/product-health-assessment/read-health-judgement"
+    proposed: true
+    proposed_note: "Open (contract open question 5); guarantee 2 is proposed; two draft codes."
     purpose: "Read the product's current health judgement and the indicators it rests on."
     kind: query
     when_to_use: >-
@@ -187,5 +198,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row leaves Product succession & continuity for the Management Team, and whether the health judgement is part of the product results the existing cross-domain contract carries is open (contract open question 1). The Portfolio steward is therefore not a caller of any operation."
   - "No command carries an approval block: the mode is AI-assisted. The person's judgement is its own operation (record-health-judgement), which no AI agent may call."
-  - "The judgement is flagged as personal data as a precaution, because it is a judgement about people; the flags have not been reviewed by Data Management & Security."
+  - "The judgement is flagged as personal data as a precaution, because it is a judgement about people. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "check-result-indicators is the deterministic part (the graph's secondary mode); which indicators and rules it applies are not defined."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Periodic regulatory disclosure" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/periodic-regulatory-disclosure, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # gate; no duty to disclose is assumed where none is recorded.
 
 id: "mgmt:tools/operations/periodic-regulatory-disclosure"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/periodic-regulatory-disclosure"
 contract: "mgmt:catalog/contract/periodic-regulatory-disclosure"
@@ -19,10 +22,12 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): periodic disclosures under securities law need legal judgement that may shift, so securities counsel or a filing agent does the work, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): periodic disclosures under securities law need legal judgement that may shift, so securities counsel or a filing agent prepares the disclosure and Existing investor relations submits it (Finance & Investor Relations 14); how the service is engaged is open (contract open question 3); Durion keeps the hand-over and the filed result, and the duty stays with Durion."
 
 operations:
   - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-disclosure-instruction"
+    proposed: true
+    proposed_note: "Guarantees 6 and 7 are proposed; draft code mgmt.undecided.periodic-disclosure-requirements; whether any disclosure is due is open (contract open question 1)."
     purpose: "Hand what is to be disclosed, and the information for it, to the outside securities service with the instruction to prepare the periodic disclosure."
     kind: command
     when_to_use: >-
@@ -80,6 +85,8 @@ operations:
     open_note: "Whether any disclosure is due, and how the outside service is engaged, are open (contract open questions 1 and 3). The personal-data flag is a precaution (open question 5)."
 
   - id: "mgmt:operation/periodic-regulatory-disclosure/record-prepared-disclosure"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.provider-unavailable.periodic-disclosure-not-prepared."
     purpose: "Record the prepared disclosure the outside securities service hands back, for review."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/periodic-regulatory-disclosure/approve-periodic-disclosure"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.periodic-disclosure-signatory; who signs is open (contract open question 4)."
     purpose: "Approve a prepared periodic disclosure for submission."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: "Whether anyone beyond the accountable role holder approves, and who signs, are open (contract open question 4)."
 
   - id: "mgmt:operation/periodic-regulatory-disclosure/decline-periodic-disclosure"
+    proposed: true
+    proposed_note: "Guarantees 2 and 5 are proposed; draft code mgmt.declined.periodic-disclosure-not-approved."
     purpose: "Decline a prepared periodic disclosure."
     kind: command
     when_to_use: >-
@@ -187,6 +198,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/periodic-regulatory-disclosure/issue-periodic-disclosure"
+    proposed: true
+    proposed_note: "Guarantees 2 and 7 are proposed; draft code mgmt.undecided.periodic-disclosure-signatory; who signs is open (contract open question 4)."
     purpose: "Submit an approved periodic disclosure to the securities regulators."
     kind: command
     when_to_use: >-
@@ -231,6 +244,8 @@ operations:
     open_note: "Who submits and who answers the regulator are settled (Finance & Investor Relations 14). Who signs is open (contract open question 4)."
 
   - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-regulator-inquiry"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.periodic-disclosure-not-found."
     purpose: "Pass a regulator's inquiry about a periodic disclosure to Compliance, unanswered."
     kind: command
     when_to_use: >-
@@ -263,12 +278,12 @@ operations:
       approver_role: "mgmt:role/investor-relations-officer"
       moment: before_effect
       what_is_approved: "That the inquiry is passed to Compliance as received, with nothing answered."
-    open: true
-    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 14)."
+    open: false
+    open_note: "Settled (Finance & Investor Relations 14; open register item mgmt-040): the inquiry is passed to Compliance unanswered."
 
 open_questions:
   - "No event is defined: the disclosure goes to an external party, the financial content stays inside Finance & Investor Relations, and the only cross-domain contract touching this capability (the disclosure policy) is emitted on Governance's side."
   - "The outside securities service is written as an external party; no context-map row links an outside expert to Existing investor relations."
   - "No operation takes a regulator's response (Compliance takes over any inquiry: Finance & Investor Relations 14; the operation that passes it on is hand-over-regulator-inquiry, open register item mgmt-040) or records a signature (the undecided code is listed where it can surface)."
   - "No query is defined: the contract names no reader of a disclosure beyond the accountable role holder, who receives it for approval."
-  - "The personal-data flags on the disclosure are set to true as a precaution until it is known whether a disclosure names persons; Data Management & Security has not reviewed them."
+  - "The personal-data flags on the disclosure are set to true as a precaution until it is known whether a disclosure names persons. No decision settles this flag; the round 7 review left it a proposal."

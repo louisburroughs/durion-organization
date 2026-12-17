@@ -1,4 +1,6 @@
-# Tool design for the capability "TMLU review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/tmlu-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # The content of a TMLU stays in the team's own TMLU records.
 
 id: "pt:tools/operations/tmlu-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/tmlu-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/tmlu-review"
 contract: "pt:catalog/contract/tmlu-review"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/tmlu-review/read-review-status"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part, and the roles that receive the fact are a Proposed cell of Outputs row 4."
     purpose: "Read whether a member's TMLU has been reviewed, or a review is open, and which result it had."
     kind: query
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/tmlu-review/record-review-opened"
+    proposed: true
+    proposed_note: "Two draft undecided codes (the review interval, how a review is conducted); contract open question 2."
     purpose: "Record that a review of a member's TMLU is open, and on which occasion."
     kind: command
     when_to_use: >-
@@ -107,6 +114,8 @@ operations:
     open_note: "Contract open question 2 (the interval, who may ask and who takes part). Settled by the steward survey (7 December 2026): a review or direct renegotiation comes before a removal or an escalated unfulfilled commitment (Management 10); on a raised removal the review follows its recording, a member with no TMLU skips it with a recorded reason and an open review closes as overtaken (Management 12)."
 
   - id: "pt:operation/tmlu-review/propose-commitment-comparison"
+    proposed: true
+    proposed_note: "Guarantee 2 and both input rows are Proposed; how far the rule that no AI agent reads the content of a TMLU reaches is open."
     purpose: "Prepare, for the people who review, a comparison of the member's commitments with delivered work."
     kind: command
     when_to_use: >-
@@ -146,9 +155,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided."
+    open_note: "Contract open question 6: what an AI agent may read, and who in the team may see a member's TMLU, is not decided. How far the rule that no AI agent reads the content of a TMLU reaches (C-04; K-09) is open (approval round 7, 16 December 2026)."
 
   - id: "pt:operation/tmlu-review/request-review-facilitation"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed in part; what the facilitator or a coach is told is open (contract open question 9)."
     purpose: "Ask the Business Support Team to facilitate a member's open TMLU review, or pass on the member's own request for individual coaching."
     kind: command
     when_to_use: >-
@@ -161,7 +172,7 @@ operations:
     inputs:
       - fact: "That the team asks Business Support to facilitate a review"
         from: "pt:role/tmlu-steward"
-        personal_data: false
+        personal_data: true
         required: conditional
         note: "When facilitation is wanted."
       - fact: "That the member concerned asks for individual coaching"
@@ -192,13 +203,15 @@ operations:
     open_note: "Contract open question 9: what the TMLU facilitator or a coach is told about the member is not recorded; the outputs are marked personal data until it is."
 
   - id: "pt:operation/tmlu-review/record-review-result"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the input row for the review conversation are Proposed; two draft undecided codes."
     purpose: "Record the result the member and the team reached in the review: the TMLU is confirmed, or a revision is needed."
     kind: command
     when_to_use: >-
       Use it once the review conversation has been held between people and they have reached a result.
     when_not_to_use: >-
       Never use it for a comparison or other evidence that people have not reviewed.
-      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it; a revision is negotiated and agreed by the team's consensus with the member as a decider (steward survey, Management 8).
+      It does not revise the TMLU: the current TMLU stands until an agreed one replaces it; a revision is negotiated and agreed by the team's consensus and by the member as a party (steward survey, Management 8; P-27).
       It removes nobody from the team and ends no employment.
     inputs:
       - fact: "That the member and the team have held the review, and what they found"
@@ -232,9 +245,9 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 (how a result is reached), 4 (commitments not met) and 7 (where the result is kept). Settled by the steward survey (7 December 2026): a revision is agreed by team consensus with the member as a decider, and a member who disagrees follows the consensus-failure route (Management 8); a personal stake is declared and the member stands aside (Management other 18)."
+    open_note: "Contract open questions 2 (how a result is reached), 4 (commitments not met) and 7 (where the result is kept). Settled by the steward survey (7 December 2026): a revision is agreed by the team's consensus and by the member as a party (P-27), and a member who disagrees follows the consensus-failure route (Management 8); a personal stake is declared and the member stands aside (Management other 18)."
 
 open_questions:
   - "No event is written: the cross-domain contract bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews covers negotiation only and leaves the reviews outside its slice; the row 'coaching' has no cross-domain contract. Both are the Business Support Team's to write."
-  - "No operation records an agreed revision: that is TMLU negotiation, the team's consensus with the member as a decider, and TMLU record keeping (steward survey, Management 8)."
+  - "No operation records an agreed revision: that is TMLU negotiation, the team's consensus and the member's agreement as a party, and TMLU record keeping (steward survey, Management 8; P-27)."
   - "Contract open question 8: no output is designed for Profit share and bonus allocation."

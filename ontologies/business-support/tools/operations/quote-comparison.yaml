@@ -1,4 +1,6 @@
-# Tool design for the capability "Quote comparison". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/quote-comparison, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # sampling AFTER the effect, of the comparison only, never of the team's choice of vendor.
 
 id: "bss:tools/operations/quote-comparison"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/sourcing-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/quote-comparison"
 contract: "bss:catalog/contract/quote-comparison"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/quote-comparison/issue-quote-comparison"
+    proposed: true
+    proposed_note: "Cites four draft codes, among them bss.undecided.quote-content-handling; the outputs \"Compared quotes\" and \"Record of the comparison\" are Proposed rows (contract open question 6)."
     purpose: "Give a team a like-for-like comparison of the vendor quotes it provided."
     kind: command
     when_to_use: >-
@@ -101,6 +106,8 @@ operations:
     open_note: "Contract open question 6: what a quote may hold and who may see it. The basis, the eight elements of the fixed set (P-08), a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3; third open register P-08), and so is the layout, one fixed table (fourth open register P-15)."
 
   - id: "bss:operation/quote-comparison/issue-corrected-quote-comparison"
+    proposed: true
+    proposed_note: "Cites the draft code bss.not-found.no-quote-comparison-given; the record it reads the wrong comparison from is open (contract open question 6). What it does is decided (guarantee 9)."
     purpose: "Give a team a corrected comparison, with a notice, when a comparison already handed over was found wrong."
     kind: command
     when_to_use: >-
@@ -146,6 +153,8 @@ operations:
     open_note: "The record the corrected comparison is read from is open (contract open question 6). Whether a correction after an order has any further consequence for the order is the team's, not recorded here."
 
   - id: "bss:operation/quote-comparison/list-quote-comparisons"
+    proposed: true
+    proposed_note: "Cites the draft codes bss.not-found.no-quote-comparison-given and bss.undecided.quote-content-handling; the record and what the sampling covers are open (contract open questions 6 and 8)."
     purpose: "List the quote comparisons handed to teams, for the sampling afterwards."
     kind: query
     when_to_use: >-
@@ -181,6 +190,8 @@ operations:
     open_note: "What the sampling covers and how often is not recorded (contract open question 8); a comparison it finds wrong is corrected through the corrected-comparison operation (guarantee 9); the record it reads is open (6)."
 
   - id: "bss:operation/quote-comparison/publish-quote-comparison-template"
+    proposed: true
+    proposed_note: "Its output, the published template, is not a row of the contract's Outputs table, and where it is published is open (contract open question 9)."
     mode: deterministic
     purpose: "Publish the quote-comparison template: one fixed table, one column per quote and one row per element."
     kind: command
@@ -229,6 +240,8 @@ operations:
 
 events:
   - id: "bss:event/quote-comparison/quote-comparison"
+    proposed: true
+    proposed_note: "The contract between domains carries quote comparison only in a Proposed row (Exposed, \"Sourcing options, quote comparison and other sourcing advice\")."
     direction: emits
     fact: "A like-for-like comparison of the vendor quotes the team provided"
     personal_data: false
@@ -237,11 +250,11 @@ events:
     operation: "bss:operation/quote-comparison/issue-quote-comparison"
 
 open_questions:
-  - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as two-way, but only the team's request for budget and limit guidance travels in on it (fourth open register pt4-052); no request for this advice is carried."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose 'Exposed' table still marks quote comparison as open."
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
-  - "The quote-comparison template is published by publish-quote-comparison-template (fifth open register bss5-027), resting on The Board's layout and publisher (one fixed table, published by the Procurement guidance curator; fourth open register P-15, bss4-069; contract guarantee 10). The template itself is not written yet; its permission is added when the permissions are regenerated."
+  - "The quote-comparison template is published by publish-quote-comparison-template (fifth open register bss5-027), resting on The Board's layout and publisher (one fixed table, published by the Procurement guidance curator; fourth open register P-15, bss4-069; contract guarantee 10). The template itself is not written yet."
   - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
-  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091), and its permission is added when the permissions are regenerated."
+  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091)."
   - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
   - "Other journeys use this capability; those uses are outside this design."

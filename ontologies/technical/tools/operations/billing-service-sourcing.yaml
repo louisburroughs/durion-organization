@@ -1,4 +1,6 @@
-# Tool design for the capability "Billing service sourcing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/billing-service-sourcing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # service, runs billing or collects revenue. No provider is named anywhere in this file.
 
 id: "tech:tools/operations/billing-service-sourcing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/billing-service-sourcing"
 contract: "tech:catalog/contract/billing-service-sourcing"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/billing-service-sourcing/check-billing-service-candidates"
+    proposed: true
+    proposed_note: "Two codes are draft, and what the billing requirements hold and the sales-tax coverage are open (contract open questions 3 and 5)."
     purpose: "Set candidate billing services against the Management Team's billing requirements, for the Sourcing analyst to decide."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "What the billing requirements hold and which states' and provinces' sales-tax handling must be covered are open (contract open questions 3 and 5). Only bought products are compared (Coaching & Advice 15)."
 
   - id: "tech:operation/billing-service-sourcing/record-billing-sourcing-result"
+    proposed: true
+    proposed_note: "Guarantee 6 is Proposed, two undecided codes are draft, and contract open questions 1 and 4 are open."
     purpose: "Record the Sourcing analyst's decision on which candidate billing services meet the billing requirements and how they compare."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "The split with Shared vendor selection and whose agreement the result needs are open (contract open questions 1 and 4)."
 
   - id: "tech:operation/billing-service-sourcing/hand-over-standard-billing-service"
+    proposed: true
+    proposed_note: "Precondition 4 is Proposed, two codes are draft, and what is handed back and when is open (contract open question 3)."
     purpose: "Make the one standard billing service known to Revenue collection & billing operations once it is sourced."
     kind: command
     when_to_use: >-
@@ -144,6 +153,8 @@ operations:
     open_note: "What is handed back besides which service it is, and whether it waits for the signed contract, are open (contract open question 3)."
 
   - id: "tech:operation/billing-service-sourcing/read-billing-sourcing-result"
+    proposed: true
+    proposed_note: "tech.not-found.no-billing-service-sourced is draft, and one input names no source."
     purpose: "Read the billing sourcing result, or which service is the one standard billing service."
     kind: query
     when_to_use: >-
@@ -183,6 +194,8 @@ operations:
 
 events:
   - id: "tech:event/billing-service-sourcing/standard-billing-service-sourced"
+    proposed: true
+    proposed_note: "The Exposed row is Proposed in part: what else is handed back and when it is available (open question 2 of the contract between domains)."
     direction: emits
     fact: "The standard billing service, made known as sourced"
     personal_data: false
@@ -194,4 +207,4 @@ open_questions:
   - "The billing requirements are consumed as an input fact on the same cross-domain contract; the Management side has no contract that emits them yet (cross-domain contract open question 3)."
   - "No operation selects the provider or hands it to Procurement: Shared vendor selection does (contract open question 1)."
   - "No operation serves Pricing & subscriptions (Product Team) or takes in vendor security requirements: no context-map row carries either (contract open question 6)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

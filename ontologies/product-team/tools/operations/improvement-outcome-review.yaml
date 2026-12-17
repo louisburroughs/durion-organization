@@ -1,4 +1,6 @@
-# Tool design for the capability "Improvement outcome review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/improvement-outcome-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # No operation here reorders the roadmap; that is the team's consensus.
 
 id: "pt:tools/operations/improvement-outcome-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/roadmap-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/improvement-outcome-review"
 contract: "pt:catalog/contract/improvement-outcome-review"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/improvement-outcome-review/propose-outcome-conclusion"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 to 4); guarantee 2 is proposed; three draft codes."
     purpose: "Draft a conclusion comparing what a released improvement achieved with what the roadmap intended."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: "Contract open questions 2 to 4: the evidence required beyond the named measure, the release link and the feedback link. Settled: the result is stated and measurable, and kaizen walks are not reviewed here (Product Evolution 18); its form has five parts (P-55)."
 
   - id: "pt:operation/improvement-outcome-review/approve-outcome-conclusion"
+    proposed: true
+    proposed_note: "Open (contract open question 6); precondition 3 and guarantee 2 are proposed; one draft code."
     purpose: "Accept a drafted outcome conclusion so that it is recorded as the outcome judgement."
     kind: command
     when_to_use: >-
@@ -129,6 +136,8 @@ operations:
     open_note: "Contract open question 6: whether the team must also agree a judgement by consensus."
 
   - id: "pt:operation/improvement-outcome-review/decline-outcome-conclusion"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are proposed; two draft codes."
     purpose: "Decline a drafted outcome conclusion so that it does not stand."
     kind: command
     when_to_use: >-
@@ -171,6 +180,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/improvement-outcome-review/read-outcome-judgements"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; two draft codes."
     purpose: "Read the outcome judgements recorded for released improvements, and drafts awaiting acceptance."
     kind: query
     when_to_use: >-
@@ -208,6 +219,8 @@ operations:
 
 events:
   - id: "pt:event/feedback-collection-and-consolidation/improvement-feedback-evidence-issued"
+    proposed: true
+    proposed_note: "The contract row \"Feedback evidence on a delivered improvement\" is proposed in part: the sending operation and the minimum numbers (P-26, not yet set)."
     direction: consumes
     fact: "Feedback evidence on a delivered improvement"
     personal_data: false
@@ -218,4 +231,4 @@ events:
 open_questions:
   - "Every roadmap item states a measurable intended result (Product Evolution 18) in five parts: one named measure and its source, baseline at hand-off, target, when it is checked, no personal data (P-55, pt3-060, 10 December 2026); the comparison reads that measure against baseline and target."
   - "No context-map row carries the release from DevOps; the input is named, but no event or agreed message can be designed for it."
-  - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7); not reviewed by Data Management & Security."
+  - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

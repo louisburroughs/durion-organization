@@ -1,4 +1,6 @@
-# Tool design for the capability "Sandbox upkeep". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/sandbox-upkeep, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # blocks are the Sandbox steward's review AFTER the effect (AI-autonomous mode).
 
 id: "tech:tools/operations/sandbox-upkeep"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sandbox-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/sandbox-upkeep"
 contract: "tech:catalog/contract/sandbox-upkeep"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/sandbox-upkeep/issue-sandbox-update"
+    proposed: true
+    proposed_note: "The sandbox line is a figure still to be set at the first operating budget (P-19); what \"current\" means is not recorded; two draft codes."
     purpose: "Keep a tools-development sandbox in use usable and current."
     kind: command
     when_to_use: >-
@@ -47,7 +52,7 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: conditional
-        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). The team sets the amount by consensus at its first operating budget, and no figure is set now (The Board, P-19, fifth open register); no context-map row carries it to Tools-development sandboxes (contract open question 2)."
+        note: "For upkeep that costs money. A line of the Technical Team's operating budget, agreed by the team's consensus with the budget (fourth open register, tech4-067). The team sets the amount by consensus at its first operating budget, and no figure is set now (The Board, P-19, fifth open register); on the subdomain link from Team budget & profit-share allocation (tech5-048)."
     outputs:
       - fact: "The kept sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -78,6 +83,8 @@ operations:
     open_note: "The limits are set (The Board, P-76): only patches, minor updates and rebuilds run unattended here; a major version change, a new outside service, a data import, or going over the month's cap of 10% of the sandbox line (P-23) raises tech.declined.upkeep-outside-unattended-limits. Until a sandbox line is agreed with the team's operating budget, upkeep that costs money raises tech.undecided.sandbox-upkeep-limits-not-set (narrowed). What 'current' means is not recorded (entry, open question 7)."
 
   - id: "tech:operation/sandbox-upkeep/withdraw-sandbox"
+    proposed: true
+    proposed_note: "How the notice arrives is open (contract open question 3); the sandbox line is not set; three draft codes."
     purpose: "Retire a tools-development sandbox that is no longer needed, such as one kept for agent tooling the team has retired."
     kind: command
     when_to_use: >-
@@ -108,7 +115,7 @@ operations:
         from: "tech:subdomain/team-budget-profit-share-allocation"
         personal_data: false
         required: conditional
-        note: "For a retirement that costs money (tech4-067); no amount is set until the team agrees its operating budget; no context-map row (contract open question 2)."
+        note: "For a retirement that costs money (tech4-067); no amount is set until the team agrees its operating budget; on the subdomain link from Team budget & profit-share allocation (tech5-048)."
     outputs:
       - fact: "The retired sandbox"
         to: "tech:role/sandbox-steward"
@@ -144,6 +151,8 @@ operations:
     open_note: "How the notice arrives is open (contract open question 3). The record store is decided: Tools-development sandboxes (open register, tech-047); which records move and what is deleted is decided (The Board, P-24, 11 December 2026)."
 
   - id: "tech:operation/sandbox-upkeep/dispose-sandbox-records"
+    proposed: true
+    proposed_note: "Retention periods are set for two kinds only and need evidence (P-71); the other kinds have none (P-20); three draft codes."
     purpose: "Dispose of records a retiring sandbox holds whose published retention period has passed and which no legal hold covers."
     kind: command
     when_to_use: >-
@@ -164,7 +173,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "When one covers the record; no context-map row carries it (contract open question 4)."
+        note: "When one covers the record; on the row 'Notice to suspend disposal and the hold check at disposal' (Technical context map, Business Support Team)."
       - fact: "The limits of unattended upkeep"
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
@@ -197,6 +206,8 @@ operations:
     open_note: "Periods are set for write-ups and agent logs only (P-71, needs evidence); the other kinds P-24 names have none, and the schedule reaches the subdomain on no context-map row (contract open questions 4 and 5)."
 
   - id: "tech:operation/sandbox-upkeep/list-upkeep-record"
+    proposed: true
+    proposed_note: "Draft code tech.not-found.sandbox-not-found; everything else it cites is decided."
     purpose: "List what upkeep updated, retired, disposed of or kept, for the Sandbox steward's review afterwards."
     kind: query
     when_to_use: >-
@@ -230,8 +241,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is defined: the notice that agent tooling is retired, and the retention schedule and legal holds, cross a domain boundary on no context-map row, so no cross-domain contract exists; they are named as input facts only."
-  - "The limits of unattended upkeep are set by The Board (P-76, tech3-059, 10 December 2026): patches, minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap. The cap is 10% of the sandbox line (P-23, 11 December 2026), and the line is part of the Technical Team's operating budget, agreed by consensus with it (tech4-067); the sandbox line is a separate input from Team budget & profit-share allocation. Until a line is agreed, upkeep that costs money raises tech.undecided.sandbox-upkeep-limits-not-set (contract open question 2). No context-map row carries the line to Tools-development sandboxes."
+  - "No event is defined: the notice that agent tooling is retired and the retention schedule cross a domain boundary on no context-map row; a legal hold comes on the row 'Notice to suspend disposal and the hold check at disposal'; no event is named for any of them, and they are input facts only."
+  - "The limits of unattended upkeep are set by The Board (P-76, tech3-059, 10 December 2026): patches, minor updates, rebuilds and retirement of a sandbox idle 30 days with nothing linked, within a monthly spending cap. The cap is 10% of the sandbox line (P-23, 11 December 2026), and the line is part of the Technical Team's operating budget, agreed by consensus with it (tech4-067); the sandbox line is a separate input from Team budget & profit-share allocation. Until a line is agreed, upkeep that costs money raises tech.undecided.sandbox-upkeep-limits-not-set (contract open question 2). The line comes on the subdomain link from Team budget & profit-share allocation (tech5-048)."
   - "The deterministic secondary mode has no operation of its own: which part of upkeep is plain code is not recorded."
   - "Moving records still to be kept to the record store in Tools-development sandboxes is part of withdraw-sandbox (open register, tech-047); no separate operation is added."
   - "Other journeys use this capability (tech:journey/sandbox-lifecycle, tech:journey/sandbox-isolation-breach, tech:journey/documentation-and-permissions-check-rollout); those uses are outside this design."

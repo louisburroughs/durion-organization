@@ -1,16 +1,18 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/mediation-suitability-screening (label: Conflict coaching
-# suitability check), for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability
-# is a proposal in the graph.
+# suitability check), for mgmt:journey/escalated-deadlock-resolution, stage 2.
 # Kept visible: the capability is human-only, so no AI agent may call any operation. The
 # check is the Conflict coach's judgement in a confidential conversation; no operation
 # stores anything that was said, and nothing is reported to Human Resources or Governance.
-# Whether anything about a check is kept at all is open, so every operation is marked open.
+# Only the team, date and result of a check are kept (OUTCOME.md, conflict 3).
 
 id: "bss:tools/operations/mediation-suitability-screening"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/mediator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/mediation-suitability-screening"
 contract: "bss:catalog/contract/mediation-suitability-screening"
@@ -23,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/mediation-suitability-screening/record-kind-of-matter"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed and three draft codes are cited (contract open questions 2 and 3)."
     purpose: "Record the Conflict coach's judgement of whether a matter is a disagreement coaching can help with or a conduct or wage complaint."
     kind: command
     when_to_use: >-
@@ -111,6 +115,6 @@ events: []
 open_questions:
   - "Only the team, date and result of a check are kept, with no person, content or reasons, shown on escalation only (OUTCOME.md, conflict 3); record-kind-of-matter carries it. For a conduct or wage complaint the result reads only 'not the applicable step: referred to the complaint route' (FINAL-SET.md, bss-006; contract open question 7, closed)."
   - "No law is stated: what must be done with a complaint heard in conflict coaching, in the US (federal and the states involved) and in Canada, has no source in the RAG (contract open question 2)."
-  - "Telling the person the route is complaint route signposting, a candidate capability in Team & individual coaching with no contract; no operation here does it."
+  - "Telling the person the route is complaint route signposting (bss:capability/complaint-route-signposting, in Team & individual coaching; bss:catalog/contract/complaint-route-signposting); no operation here does it."
   - "No event is defined: no context-map row links Conflict coaching & advice with Human Resources or Governance, and nothing is announced (contract open question 4)."
   - "Callers for the Technical, Management and Business Support Teams' own members are the same Conflict coach; the inputs name the Product Team's subdomain only because the conflict coaching contract does."

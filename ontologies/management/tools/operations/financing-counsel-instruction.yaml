@@ -1,4 +1,6 @@
-# Tool design for the capability "Financing counsel instruction" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/financing-counsel-instruction, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # Disputes & claims instruct no financing counsel; the engagement is bought through Procurement.
 
 id: "mgmt:tools/operations/financing-counsel-instruction"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/treasurer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/financing-counsel-instruction"
 contract: "mgmt:catalog/contract/financing-counsel-instruction"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/financing-counsel-instruction/propose-financing-counsel-instruction"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract."
     purpose: "Compare firms for a financing and draft the instruction to counsel, for a role holder to choose and confirm."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "Which role instructs is answered by kind of financing (The Board, R-14, third open register, 10 December 2026): the Investor relations officer for a raise from new investors or a shareholder matter, the Treasurer for a credit facility or other planned capital; the output goes to the Treasurer here and to the Investor relations officer for its kinds. Added from open register item mgmt-056."
 
   - id: "mgmt:operation/financing-counsel-instruction/issue-financing-counsel-instruction"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed in the contract; who signs the engagement and the limits are open."
     purpose: "Instruct the firm a role holder has chosen to act for the corporation in a financing, record the engagement with its instructing subdomain, and hand the engagement to Procurement as a purchase."
     kind: command
     when_to_use: >-
@@ -134,11 +141,11 @@ operations:
         - "mgmt:role/investor-relations-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Added from conflict 26 as restated by open register item mgmt-056. No context-map row carries it from the instructing subdomain to Disputes & claims."
+    open: false
+    open_note: "Added from conflict 26 as restated by open register item mgmt-056."
 
 open_questions:
   - "No operation records a review of counsel's bill: who approves it and the route to Payables are open (entry, open question 4)."
   - "No event is defined: the engagement goes to Procurement on the existing Suppliers row, and External legal counsel is an external party."
   - "The capability is AI-assisted: no operation allows an AI agent without a person."
-  - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."
+  - "No context-map row carries the hand-over of a financing that has become a dispute from the instructing subdomain to Disputes & claims (moved from hand-over-financing-dispute's open point in approval round 7)."

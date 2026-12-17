@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/recruiting-partner-engagement-support.
 
 id: "bss:tools/operations/recruiting-partner-engagement-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/recruiting-partner-engagement-support"
 contract: "bss:catalog/contract/recruiting-partner-engagement-support"
@@ -30,7 +33,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: "Proposed in the contract: the sources name the team, not the subdomain."
+        note: "Arrives as `pt:event/member-selection-and-hiring/partner-engagement-help-requested` (bss3-025; bss5-054)."
       - fact: "The chosen partner"
         from: "pt:subdomain/membership-hiring"
         personal_data: false
@@ -55,6 +58,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/recruiting-partner-engagement-support/hand-over-contract-drafting-request"
+    proposed: true
+    proposed_note: "Open: the error row for the outside drafting service that cannot deliver the draft is Proposed, with no code yet."
     purpose: "Ask Contract support to draft and negotiate the partner contract."
     kind: command
     when_to_use: >-
@@ -90,6 +95,8 @@ operations:
     open_note: "What happens when Contract support's third-party expert service cannot deliver the draft is open, with a code for Legal to define (contract error behaviour; open question 5)."
 
   - id: "bss:operation/recruiting-partner-engagement-support/record-agreed-terms"
+    proposed: true
+    proposed_note: "Open: the error row for a partner that stops before terms are agreed is Proposed; no source covers it."
     purpose: "Record that terms have been agreed with the partner and give them to the requesting team."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "What happens when the partner stops before terms are agreed is open: no source covers it (contract error behaviour; open question 5)."
 
   - id: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
+    proposed: true
+    proposed_note: "A figure still to be set: the input \"Delegated signature and outside-buying limits\" is Proposed in part (the upper dollar cap, K-18); draft code delegated-limit-values."
     purpose: "Record that a contract within the delegated signature limits has been signed and is in place with the partner."
     kind: command
     when_to_use: >-
@@ -180,6 +189,8 @@ operations:
     open_note: "The limits have no values (contract open question 2), and the contracting party on Durion's side is open (contract open question 3). On record it emits partner-contract-signed to the team: a terms summary and the contract record's reference, not the contract text (fifth open register, bss5-054)."
 
   - id: "bss:operation/recruiting-partner-engagement-support/hand-over-contract-for-signature"
+    proposed: true
+    proposed_note: "A figure still to be set: the upper dollar cap of the delegated limits (K-18); draft code delegated-limit-values."
     purpose: "Send a contract above the delegated limits towards Management Team signature, by way of Contract support."
     kind: command
     when_to_use: >-
@@ -260,6 +271,8 @@ operations:
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    proposed: true
+    proposed_note: "The home design emits nothing to Recruiting partner sourcing and the cited contract's row names no such reader (B6); the emitting side is open."
     direction: consumes
     fact: "Vendor security check result"
     personal_data: false
@@ -268,6 +281,8 @@ events:
     operation: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
   # Fourth open register, bss4-054 (read-only citation, as bss4-055 A for the vendor check).
   - id: "bss:event/data-protection-impact-checks/privacy-check-result-approved"
+    proposed: true
+    proposed_note: "It cites the capability contract, not a contract between domains (fourth open register, bss4-054: no second contract)."
     direction: consumes
     fact: "Privacy impact check result"
     personal_data: false
@@ -291,11 +306,11 @@ events:
     operation: "bss:operation/recruiting-partner-engagement-support/record-signed-contract"
 
 open_questions:
-  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn (third open register, bss3-025) and its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, is written (fourth open register, bss4-014). It carries the team's request for engagement help in as `pt:event/member-selection-and-hiring/partner-engagement-help-requested`, and the agreed terms and the signed contract back as one notice, `bss:event/recruiting-partner-engagement-support/partner-contract-signed` (fifth open register, bss5-054). The request event warns 'consumed, not emitted' until the Product Team emits it."
+  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn (third open register, bss3-025) and its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, is written (fourth open register, bss4-014). It carries the team's request for engagement help in as `pt:event/member-selection-and-hiring/partner-engagement-help-requested`, and the agreed terms and the signed contract back as one notice, `bss:event/recruiting-partner-engagement-support/partner-contract-signed` (fifth open register, bss5-054)."
   - "The vendor and privacy check results are read from Security policy & risk's and Privacy & data protection's events, citing their capability contracts read-only (fourth open register, bss4-055 A and bss4-054); each warns 'consumed, not emitted' until its owner emits it."
   - "No cross-domain contract carries the drafting request to Contract support, the draft back, or a contract above the limits on to Governance; no event is defined for them."
   - "No error code exists for the partner stopping before terms are agreed, or for Contract support's third-party expert service not delivering the draft (the second is for Legal to define)."
   - "The outside-buying and delegated-signature limits are the Management Team's, with no separate Business Support limit (third open register, P-05); P-31 sets them relative to the team's approved yearly budget, but the upper dollar cap has no value yet (contract open question 2)."
   - "Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (contract open question 3)."
   - "What a partner contract must say about candidates' personal data is not written (contract open question 4)."
-  - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). The code for a failed check is defined (bss.declined.recruiting-partner-failed-checks) and request-partner-recheck starts the re-check when a requirement changes (contract guarantee 7); its permission waits for generate_tools.py (open register bss-074, bss-090)."
+  - "The privacy impact and vendor security checks are conditions of engaging a partner who handles personal data (People Enablement 10). The code for a failed check is defined (bss.declined.recruiting-partner-failed-checks) and request-partner-recheck starts the re-check when a requirement changes (contract guarantee 7) (open register bss-074, bss-090)."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Documentation and permissions checks". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/documentation-and-permissions-checks, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # capability's owning role. No vendor or product is named.
 
 id: "tech:tools/operations/documentation-and-permissions-checks"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/documentation-and-permissions-checks"
 contract: "tech:catalog/contract/documentation-and-permissions-checks"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/documentation-and-permissions-checks/propose-check-rules"
+    proposed: true
+    proposed_note: "Guarantee 4 and the rows \"What counts as stale\" and \"A drafted change to the check rules\" are proposed in the contract; tech.undecided.staleness-meaning-not-defined is draft."
     purpose: "Draft a new or changed rule for the documentation and permissions checks from a confirmed standards check definition."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "What counts as stale is not set, so no staleness rule can be drafted (contract open question 1)."
 
   - id: "tech:operation/documentation-and-permissions-checks/approve-check-rules"
+    proposed: true
+    proposed_note: "Guarantee 4 and its input and output rows are proposed in the contract; two codes are draft."
     purpose: "Approve or decline a drafted change to the rules of the documentation and permissions checks."
     kind: command
     when_to_use: >-
@@ -118,6 +125,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/documentation-and-permissions-checks/publish-checks"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 4 are proposed in the contract; two codes are draft (contract open questions 3 and 4)."
     purpose: "Make a release of the documentation and permissions checks available to the Product Teams, to run in their own pipelines."
     kind: command
     when_to_use: >-
@@ -156,6 +165,8 @@ operations:
     open_note: "Whether a sandbox trial comes first, and whether a check may be made mandatory, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/documentation-and-permissions-checks/check-documentation-and-permissions"
+    proposed: true
+    proposed_note: "Precondition 5 and guarantee 2 are proposed in the contract; two undecided codes are draft; what stale means is open (contract open question 1)."
     purpose: "Check a product's OpenAPI document and permissions file against the released rules and give a pass or a rejection naming what is missing."
     kind: query
     when_to_use: >-
@@ -225,5 +236,5 @@ events:
 open_questions:
   - "No staleness rule can be built or run until what stale means is set (contract open question 1)."
   - "Settled (open register 2, Q-006, 10 December 2026): a rejection is a finding the team weighs; it blocks only where the team or an approved standard makes the check blocking, and then the Product Team raises pt.declined.blocking-check-failed (contract guarantee 9)."
-  - "The cross-domain contract for the row \"pipeline tooling, CI checks\" lists only the dependency watch tooling in its Exposed table; these checks need a row there."
+  - "The cross-domain contract for the row \"pipeline tooling, CI checks\" lists these checks in its Exposed table (third open register, tech3-011)."
   - "Other journeys use this capability; those uses are outside this design."

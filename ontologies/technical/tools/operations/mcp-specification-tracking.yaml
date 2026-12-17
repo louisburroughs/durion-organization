@@ -1,4 +1,6 @@
-# Tool design for the capability "MCP specification tracking". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/mcp-specification-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # in MCP specification change uptake, not in scouting).
 
 id: "tech:tools/operations/mcp-specification-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/mcp-generator-maintainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mcp-specification-tracking"
 contract: "tech:catalog/contract/mcp-specification-tracking"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/mcp-specification-tracking/check-mcp-specification"
+    proposed: true
+    proposed_note: "Guarantees 3 and 6 are proposed; the limits of the watch are a figure still to be set (contract open question 2); two codes are draft."
     purpose: "Check whether the MCP specification body has published a new or changed version since the last recorded one."
     kind: query
     when_to_use: >-
@@ -64,6 +69,8 @@ operations:
     open_note: "Contract open questions 2 and 6: the limits of the watch, and how the specification is received."
 
   - id: "tech:operation/mcp-specification-tracking/propose-generator-update"
+    proposed: true
+    proposed_note: "Guarantees 3 and 6 are proposed; contract open questions 2 and 3 are open; three codes are draft."
     purpose: "Record a published specification change in Durion's own terms, with its effect on the generators and the generator update it calls for, for the MCP generator maintainer to approve."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "Contract open questions 2 and 3: the limits, and the boundary with generation. Settled: no change is passed to scouting (Experimentation & Innovation 13)."
 
   - id: "tech:operation/mcp-specification-tracking/approve-generator-update"
+    proposed: true
+    proposed_note: "Contract open question 3 is open (where tracking stops and generator update begins); the not-found code is draft."
     purpose: "Approve a proposed generator update so that it can be taken forward to release."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "Contract open question 3: where tracking stops and generator update begins."
 
   - id: "tech:operation/mcp-specification-tracking/decline-generator-update"
+    proposed: true
+    proposed_note: "Contract open question 5 is open (what follows a decline); the not-found and declined codes are draft."
     purpose: "Decline a proposed generator update, so that it does not go to release."
     kind: command
     when_to_use: >-
@@ -204,6 +215,8 @@ operations:
     open_note: "Contract open question 5: what follows a declined update."
 
   - id: "tech:operation/mcp-specification-tracking/list-specification-changes"
+    proposed: true
+    proposed_note: "The code tech.not-found.mcp-specification-change-not-found is draft."
     purpose: "List the specification changes recorded, with their effect assessments and whether each update was approved or declined."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Permissions catalog maintenance" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/permissions-catalog-maintenance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # no access.
 
 id: "pt:tools/operations/permissions-catalog-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/permissions-catalog-maintenance"
 contract: "pt:catalog/contract/permissions-catalog-maintenance"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/permissions-catalog-maintenance/propose-permissions-change"
+    proposed: true
+    proposed_note: "Whether permissions are derived from the contracts or the implementation is open (contract open question 4), the source of the input row \"The operations the product exposes\" is proposed, and pt.not-found.api-operation-not-found is a draft code."
     purpose: "Derive, from an approved contract, the permissions each of its operations requires, or a change to them, with a description a person can review."
     kind: command
     when_to_use: >-
@@ -63,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the derived permissions, and their descriptions, are what the operations require."
     open: true
-    open_note: "Access capabilities sit here and permissions come before exposure (decided 7 December 2026, Product Ontology 7); no operation records an access capability yet. Still open: whether permissions are derived from the contracts or the implementation (contract open question 4)."
+    open_note: "Access capabilities sit here and permissions come before exposure (decided 7 December 2026, Product Ontology 7); record-access-capability records an access capability (open register pt-102). Still open: whether permissions are derived from the contracts or the implementation (contract open question 4)."
 
   - id: "pt:operation/permissions-catalog-maintenance/approve-permissions-change"
     purpose: "Approve a proposed permissions change, so that permissions.yaml records it."
@@ -179,6 +184,8 @@ operations:
     open_note: "Added 9 December 2026 (open register pt-102)."
 
   - id: "pt:operation/permissions-catalog-maintenance/check-permission-entries"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.api-operation-not-found, whose error row is proposed."
     purpose: "List the operations of approved contracts that have no entry in permissions.yaml, or whose entry is out of step with a changed contract."
     kind: query
     when_to_use: >-
@@ -217,6 +224,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/permissions-catalog-maintenance/read-permissions"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.api-operation-not-found, whose error row is proposed."
     purpose: "Read the permissions an operation requires, with their descriptions."
     kind: query
     when_to_use: >-
@@ -249,5 +258,5 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event: permissions travel on the row to Product engineering (decided 10 December 2026, pt3-043.7), but its cross-domain contract does not yet list them as an output or name an event; no row links this subdomain with Identity & access management (contract open question 3)."
-  - "Access capabilities and the lexicon are not placed in any capability (contract open question 1)."
+  - "No event: permissions travel on the row to Product engineering (decided 10 December 2026, pt3-043.7), and its cross-domain contract lists the permissions record as exposed and names no event for it; no row links this subdomain with Identity & access management (contract open question 3)."
+  - "Decided (Product Ontology 7; contract open question 1): access capabilities sit here, recorded by record-access-capability, and the lexicon sits in MCP catalog generation."

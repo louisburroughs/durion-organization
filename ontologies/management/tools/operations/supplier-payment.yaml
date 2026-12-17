@@ -1,4 +1,6 @@
-# Tool design for the capability "Supplier payment" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/supplier-payment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # purchase that has not cleared its checks, and no cash is released here.
 
 id: "mgmt:tools/operations/supplier-payment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/supplier-payment"
 contract: "mgmt:catalog/contract/supplier-payment"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/supplier-payment/record-payment-due"
+    proposed: true
+    proposed_note: "The output row The payment due is proposed in part; whether this capability supplies the payments due is open (contract open question 2)."
     purpose: "Record a matched invoice for a purchase of the corporation as a payment due for a payment run."
     kind: command
     when_to_use: >-
@@ -60,6 +65,8 @@ operations:
     open_note: "Whether this capability or supplier invoice processing supplies the payments due is open (contract open question 2). Receipt is confirmed by the requester before payment, and invoice matching stays in Payables (Shared Operations 9); the confirmation is checked at payment."
 
   - id: "mgmt:operation/supplier-payment/issue-supplier-payment"
+    proposed: true
+    proposed_note: "Draft code mgmt.provider-unavailable.bank-payment-not-confirmed; no context-map row carries the confirmation of receipt (contract open question 3)."
     purpose: "Pay the supplier for a purchase of the corporation in an approved payment run."
     kind: command
     when_to_use: >-
@@ -102,6 +109,9 @@ operations:
     guarantees: [2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-ready.payment-run-not-approved"
+      - "mgmt.not-ready.payment-run-not-released"
+      - "mgmt.not-ready.purchase-checks-not-cleared"
+      - "mgmt.not-ready.receipt-not-confirmed"
       - "mgmt.not-ready.supplier-invoice-not-matched"
       - "mgmt.provider-unavailable.bank-payment-not-confirmed"
     permission: "mgmt:permission/supplier-payment/issue-supplier-payment"
@@ -111,9 +121,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Release and the checks are settled (Finance & Investor Relations 4 and 18); the Treasurer, who schedules runs, is no longer a caller. Receipt confirmed by the requester is settled too (Shared Operations 9). Error codes for an unreleased run, for a purchase whose checks are not cleared and for a receipt not confirmed are still to be added. The design keeps a person in the session although the mode is deterministic."
+    open_note: "Release and the checks are settled (Finance & Investor Relations 4 and 18); the Treasurer, who schedules runs, is no longer a caller. Receipt confirmed by the requester is settled too (Shared Operations 9). The design keeps a person in the session although the mode is deterministic."
 
   - id: "mgmt:operation/supplier-payment/record-payment-made"
+    proposed: true
+    proposed_note: "Draft codes mgmt.undecided.supplier-payment-returned-or-in-error and mgmt.undecided.corporate-purchase-accounts-not-defined (contract open question 4)."
     purpose: "Record that the bank has carried out a payment to a supplier, and pass the payment on for recording in the books."
     kind: command
     when_to_use: >-
@@ -146,6 +158,8 @@ operations:
     open_note: "Which accounts a corporate purchase is charged to, and what follows a returned or mistaken payment, are open (contract open question 4; entry open question 6)."
 
   - id: "mgmt:operation/supplier-payment/check-supplier-payment"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.supplier-payment-not-found; the output is a proposed shape (contract open question 6)."
     purpose: "Check what has become of a supplier's invoice for a purchase of the corporation: waiting for a run, paid, or stopped on an open question."
     kind: query
     when_to_use: >-
@@ -180,4 +194,4 @@ operations:
 open_questions:
   - "No event is defined: on the row Procurement to Payables, Procurement is the emitting side; the payment due and the payment for recording stay inside Finance & Investor Relations."
   - "No operation releases a payment at the bank: the release sits in Treasury controls administration, by a role separate from scheduling and paying (Finance & Investor Relations 4)."
-  - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set where a supplier may be an individual. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,16 +1,19 @@
-# Tool design for the capability "Corporate capital spending planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/corporate-capital-spending-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the line between routine and larger items is NOT set. No operation here
-# sorts an item by an assumed limit. A larger item is approved by the board, never here.
+# Kept visible: the line between routine and larger items is set (third open register, P-39;
+# contract guarantee 7). A larger item is approved by the board, never here.
 # No operation places an order or pays.
 
 id: "mgmt:tools/operations/corporate-capital-spending-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-capital-spending-planning"
 contract: "mgmt:catalog/contract/corporate-capital-spending-planning"
@@ -58,6 +61,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/corporate-capital-spending-planning/propose-capital-item-case"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 4); guarantee 6 and the funding-and-cash input are proposed and two undecided codes are draft."
     purpose: "Prepare the case for a capital item of the corporation's own and place it in the plan: the need, its expected cost and the options."
     kind: command
     when_to_use: >-
@@ -107,6 +112,8 @@ operations:
     open_note: "Contract open questions 2 and 4: what makes an item capital, and what follows when it does not fit the budget or the cash forecast."
 
   - id: "mgmt:operation/corporate-capital-spending-planning/record-routine-item-decision"
+    proposed: true
+    proposed_note: "Open (contract open question 6); mgmt.undecided.capital-item-beyond-budget-or-cash is draft."
     purpose: "Record what the Management Team has decided on a routine capital item and, where it decided to spend, pass what the plan provides for on to Procurement."
     kind: command
     when_to_use: >-
@@ -148,6 +155,8 @@ operations:
     open_note: "Contract open question 6: no context-map row carries what the plan provides for to Procurement. The recorded decision is what Corporate purchasing waits for (steward survey decision, Shared Operations 9). A member's personal stake is declared and the member stands aside in Decision conflict handling (Team Management 10; contract guarantee 9), so mgmt.undecided.personal-stake-in-decision is not raised here (second open register, Confirmation 16)."
 
   - id: "mgmt:operation/corporate-capital-spending-planning/request-board-approval"
+    proposed: true
+    proposed_note: "Open (contract open question 5): the route to the board of directors is not settled, so the output's destination is open."
     purpose: "Put a larger capital item, with its case, forward for the board's approval."
     kind: command
     when_to_use: >-
@@ -185,6 +194,8 @@ operations:
     open_note: "Contract open question 5: whether the item goes to the board directly (context map) or through Board reporting in Governance (journey map) is not settled, so the destination is open."
 
   - id: "mgmt:operation/corporate-capital-spending-planning/record-board-outcome"
+    proposed: true
+    proposed_note: "Open (contract open questions 5 and 6); mgmt.declined.board-approval-not-given is draft and what follows a refusal is proposed."
     purpose: "Record the board's decision on a larger capital item as the board gave it and, where approved, pass what the plan provides for on to Procurement."
     kind: command
     when_to_use: >-
@@ -224,5 +235,4 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract links Team budget & profit-share allocation with Procurement, Capital planning or Governance; the one context-map row is with the board, an external party."
-  - "No operation sorts an item into routine or larger: no line is set, and none may be assumed."
   - "The board acts as a group outside these operations; no board member is a caller here."

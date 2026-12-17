@@ -1,4 +1,6 @@
-# Tool design for the capability "Product launch coordination". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/product-launch-coordination, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # readiness, or record the review.
 
 id: "pt:tools/operations/product-launch-coordination"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/product-launch-coordination"
 contract: "pt:catalog/contract/product-launch-coordination"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/product-launch-coordination/record-launch"
+    proposed: true
+    proposed_note: "Open, and the operation's own point: the two-way row with Product roadmap & improvement has no contract between domains or event (contract open question 4)."
     purpose: "Take in a launch: what is released and when, from a confirmed roadmap item."
     kind: command
     when_to_use: >-
@@ -58,6 +63,8 @@ operations:
     open_note: "Settled: the row is drawn (pt3-048; pt4-020). Still open, contract open question 4: no cross-domain contract or event for the row."
 
   - id: "pt:operation/product-launch-coordination/request-launch-readiness"
+    proposed: true
+    proposed_note: "Open: no row carries what the release changes from DevOps; that input row is Proposed; draft code pt.not-found.launch-not-found."
     purpose: "Ask sales, support and education to prepare for the launch and confirm their readiness."
     kind: command
     when_to_use: >-
@@ -100,6 +107,8 @@ operations:
     open_note: "Settled: the requests travel on the rows 'Marketing / Customer support' and 'Marketing / Customer onboarding & education' (Go-to-Market 10; contract open question 4). Still open: no row carries what the release changes from DevOps to Marketing."
 
   - id: "pt:operation/product-launch-coordination/check-launch-readiness"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (AI tracks the checklists, the mode); draft code pt.not-found.launch-not-found on a Proposed error row."
     purpose: "Check, area by area, whether the launch is ready: positioning, material, plans, and the readiness each area has confirmed."
     kind: query
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10); sales readiness is given by `pt:capability/sales-readiness-confirmation`, and the billing setup is a condition of it for a launch that sells (open register pt-109); support and education readiness come back on the rows from Customer support and Customer onboarding & education (contract open question 4, settled in part)."
 
   - id: "pt:operation/product-launch-coordination/record-launch-decision"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed; open: whether the market launch may come before deployment (contract open question 5); draft code pt.undecided.launch-before-deployment."
     purpose: "Record the team's consensus that the launch goes, waits, or goes without an area that is not ready."
     kind: command
     when_to_use: >-
@@ -199,7 +210,6 @@ operations:
       - "pt.not-ready.launch-decision-not-agreed"
       - "pt.undecided.launch-before-deployment"
       - "pt.not-permitted.deployment-sits-in-devops"
-      - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/product-launch-coordination/record-launch-decision"
     callers:
       roles:
@@ -207,13 +217,15 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Settled: the team decides by consensus, and decides to wait or go without an area (Go-to-Market 10). Still open, contract open questions 5 and 6: order with deployment, disclosure gate."
+    open_note: "Settled: the team decides by consensus, and decides to wait or go without an area (Go-to-Market 10). Still open, contract open question 5: order with deployment. Settled: launch messages pass no disclosure gate (Marketing & Analytics Enablement 9; contract open question 6)."
 
   - id: "pt:operation/product-launch-coordination/record-launch-review"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed; open: no contract between domains for the review's return (contract open question 4); draft code pt.not-ready.launch-review-not-recorded."
     purpose: "Record the launch review, from a draft AI prepared and the post-launch results."
     kind: command
     when_to_use: >-
-      Use it after the launch has run and Business analytics has passed its post-launch results.
+      Use it after the launch has run and the post-launch results have arrived from Business analytics.
     when_not_to_use: >-
       Never called by an AI agent: a drafted review is not the review until a person records it.
       It changes no agreed roadmap.
@@ -250,6 +262,8 @@ operations:
     open_note: "Settled: the review is run by this capability on stage 6 (Go-to-Market 10) and goes back to Product roadmap & improvement on the two-way row (pt3-048; pt4-020). Still open, contract open question 4: no cross-domain contract or event for the row."
 
   - id: "pt:operation/product-launch-coordination/read-launch"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed; draft codes pt.not-found.launch-not-found and pt.not-ready.launch-review-not-recorded on Proposed error rows."
     purpose: "Read a launch: what is released and when, its readiness, the launch decision and the launch review."
     kind: query
     when_to_use: >-

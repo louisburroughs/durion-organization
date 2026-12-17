@@ -1,4 +1,6 @@
-# Tool design for the capability "Support performance measurement". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/support-performance-measurement, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # context-map row carries it.
 
 id: "pt:tools/operations/support-performance-measurement"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/support-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/support-performance-measurement"
 contract: "pt:catalog/contract/support-performance-measurement"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/support-performance-measurement/record-satisfaction-response"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-request-not-found is draft and the law on surveying customers is evidence still needed (pt5-089)."
     purpose: "Record a customer's satisfaction with the handling and resolution of a support request or complaint."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "What is asked is settled (P-39) and the channel too (open register 5, pt5-056: the case's own channel, once, no reminder, monthly totals only); pt.undecided.satisfaction-gathering-not-agreed is no longer raised. The law on surveying customers is not checked (pt5-089; contract open question 2)."
 
   - id: "pt:operation/support-performance-measurement/record-results"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in part (the answer scale and the hours are figures still to be set) and three codes are draft."
     purpose: "Compute the team's measures of support handling and satisfaction for a month from the support records, and record the results."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "The measures are set (open register 4, P-39) and the rule for each (open register 5, P-27, draft; the answer scale and business or calendar hours not yet set); open is whether a complaint's remedy or referral names a customer (open question 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
 
   - id: "pt:operation/support-performance-measurement/list-results"
+    proposed: true
+    proposed_note: "The code pt.not-found.support-performance-results-not-found is draft."
     purpose: "List the recorded support performance and satisfaction results, by measure or period."
     kind: query
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: "Settled by open register 4, P-39: results are totals and never name a customer contact."
 
   - id: "pt:operation/support-performance-measurement/propose-improvement"
+    proposed: true
+    proposed_note: "Two codes are draft and the analysis input has no recorded source (contract open question 4)."
     purpose: "Propose, from the results, what in support should improve, for the team to agree."
     kind: command
     when_to_use: >-
@@ -185,6 +196,6 @@ operations:
     open_note: "Analysis from Business analytics has no context-map row (contract open question 4)."
 
 open_questions:
-  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; open register 5, P-27 sets the rule for each (draft). pt.undecided.support-measures-undefined is no longer cited here and is for the steward to retire."
+  - "Measures are computed by rules (deterministic). Open register 4, P-39 (The Board, 11 December 2026; draft) sets the five handling measures and the one satisfaction measure, monthly; open register 5, P-27 sets the rule for each (draft). pt.undecided.support-measures-undefined is retired (P-39)."
   - "Proposing improvements follows the graph's secondary mode (ai-assisted); the validator checks the primary mode only."
-  - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. Not reviewed by Data Management & Security."
+  - "Satisfaction responses stay flagged personal data (an answer may come from a named contact); results are totals and flagged false under P-39. No decision settles this flag; the round 7 review left it a proposal."

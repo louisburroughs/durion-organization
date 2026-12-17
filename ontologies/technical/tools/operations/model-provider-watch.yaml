@@ -1,4 +1,6 @@
-# Tool design for the capability "Model provider watch". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/model-provider-watch, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # watcher's review AFTER the effect; they must not be built as a step a notice waits on.
 
 id: "tech:tools/operations/model-provider-watch"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/model-provider-watcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/model-provider-watch"
 contract: "tech:catalog/contract/model-provider-watch"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/model-provider-watch/record-provider-announcement"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; the limits of the watch are figures still to be set (contract open question 3); two codes are draft."
     purpose: "Record that an AI model provider has announced a change to a model, its deprecation or its end of support."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Contract open questions 3 and 7: the limits of the watch, and through whom announcements are received."
 
   - id: "tech:operation/model-provider-watch/list-teams-known-to-depend-on-model"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the row carrying the shipped-component records); two not-found codes are draft."
     purpose: "List the teams known to depend on the model an announcement affects."
     kind: query
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "Contract open question 1: where the records sit is decided (the products' shipped-component records); the context-map row that carries them to the watch is not."
 
   - id: "tech:operation/model-provider-watch/issue-model-change-notice"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; contract open questions 1, 3, 4 and 6 are open; five codes are draft; the migration guidance output is a proposed row."
     purpose: "Tell a team known to depend on a model which model is affected and what the provider announced."
     kind: command
     when_to_use: >-
@@ -117,7 +126,7 @@ operations:
     when_not_to_use: >-
       Do not use it on an assumed dependency. It changes nothing in the product, chooses no
       replacement and reports nobody's risk. It is not a mandatory change and not an approval
-      gate: the team decides what to do. Product engineering passes the notice to Purchasing &
+      gate: the team decides what to do. The notice is passed on from Product engineering to Purchasing &
       outside services and SRE inside the team; do not send it there from here. Where the notice
       is wanted in another subdomain, stop and raise the question.
     inputs:
@@ -164,6 +173,8 @@ operations:
     open_note: "Contract open questions 1, 3, 4 and 6: the row carrying the shipped-component records, the limits, timing and guidance, and receivers outside the Product Team."
 
   - id: "tech:operation/model-provider-watch/list-model-change-notices"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; contract open question 5 is open; two codes are draft."
     purpose: "List the announcements detected and the notices given, for the review afterwards or for a team asking what it was told."
     kind: query
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
 
 events:
   - id: "tech:event/model-provider-watch/model-change-notice"
+    proposed: true
+    proposed_note: "The contract row \"The model change notice\" is proposed in its \"when it is available\" cell (how soon is open, its open question 3)."
     direction: emits
     fact: "Which model is affected and what the provider announced"
     personal_data: false
@@ -209,7 +222,7 @@ events:
     operation: "tech:operation/model-provider-watch/issue-model-change-notice"
 
 open_questions:
-  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; decided that Product engineering passes the notice to them inside the team (Finance other 18), so no operation here serves those roles. The receiver is set by task (R-08, fourth open register, tech4-086): the Product engineer for a model change or end of support affecting the model integration; the Team purchasing coordinator, with the Site reliability engineer contributing, for a provider exit touching the team's vendor account."
+  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; decided that the notice is passed to them from Product engineering inside the team (Finance other 18), so no operation here serves those roles. The receiver is set by task (R-08, fourth open register, tech4-086): the Product engineer for a model change or end of support affecting the model integration; the Team purchasing coordinator, with the Site reliability engineer contributing, for a provider exit touching the team's vendor account."
   - "No operation records which products depend on which model: each Product Team records it with the components it ships, and the watch only reads it (Architecture & Standards 9; Finance other 18)."
   - "No operation corrects a notice found false at the review: what follows is not recorded (contract open question 5)."
   - "The secondary mode (deterministic) has no operation of its own: which part of the watch is plain code is not recorded."

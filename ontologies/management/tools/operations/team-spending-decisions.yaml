@@ -1,4 +1,6 @@
-# Tool design for the capability "Team spending decisions" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-spending-decisions, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # it is returned, to be taken to Capital planning.
 
 id: "mgmt:tools/operations/team-spending-decisions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-spending-decisions"
 contract: "mgmt:catalog/contract/team-spending-decisions"
@@ -57,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/team-spending-decisions/propose-spending-case"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the dollar figure of the short list is still to be set and mgmt.undecided.spending-beyond-operating-budget is draft."
     purpose: "Prepare the case for a spending item: the need, its expected cost, the options and the room in the operating budget."
     kind: command
     when_to_use: >-
@@ -107,6 +112,8 @@ operations:
     open_note: "Contract open question 1 is settled (P-07; guarantee 8), so mgmt.undecided.team-spending-limits-not-set is no longer raised. Still open, open question 2: what follows when an item does not fit the budget."
 
   - id: "mgmt:operation/team-spending-decisions/record-spending-decision"
+    proposed: true
+    proposed_note: "Open (contract open question 4): no contract between domains carries the purchase to Payables; mgmt.undecided.spending-beyond-operating-budget is draft."
     purpose: "Record what the Management Team has decided on a spending item and, where it decided to buy, pass its own team purchase on to Team purchase payment (Payables)."
     kind: command
     when_to_use: >-

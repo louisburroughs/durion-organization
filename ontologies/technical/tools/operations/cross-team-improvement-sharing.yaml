@@ -1,4 +1,6 @@
-# Tool design for the capability "Cross-team improvement sharing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/cross-team-improvement-sharing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # no cross-domain contract carries the walks row yet (contract open question 5).
 
 id: "tech:tools/operations/cross-team-improvement-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/cross-team-improvement-sharing"
 contract: "tech:catalog/contract/cross-team-improvement-sharing"
@@ -54,6 +57,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/cross-team-improvement-sharing/hand-over-improvements-for-walk"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 3 are proposed; it cites the draft code tech.undecided.improvement-sharing-limits-not-defined."
     purpose: "Show the Technical Team's agreed process changes at a planned kaizen and gemba walk, as the team's own improvements."
     kind: command
     when_to_use: >-
@@ -95,6 +100,8 @@ operations:
     open_note: "Contract open questions 4 and 5: what may not be shown, and no cross-domain contract for the walks row. Showing is the team's choice (Team Management 13)."
 
   - id: "tech:operation/cross-team-improvement-sharing/record-lesson-from-walk"
+    proposed: true
+    proposed_note: "Precondition 4 and guarantee 3 are proposed; it cites the draft code tech.undecided.improvement-sharing-limits-not-defined."
     purpose: "Record an improvement another team showed at a walk as a lesson for the Technical Team's own process improvement."
     kind: command
     when_to_use: >-

@@ -1,8 +1,8 @@
 # Every permission this team's tool design defines. Assembled by scripts/generate_tools.py from operations/*.yaml and the graphs.
 # Edit only `description`, and set `described: true` to keep it.
-# Draft: nothing here is implemented, and a permission listed here grants nothing.
+# Accepted with the team's tool designs (approval round 7), for the decided operations only; a proposed operation's permission stays a proposal: nothing here is implemented, and a permission listed here grants nothing.
 id: tech:tools/permissions
-status: draft
+status: accepted
 generated_from:
 - operations/*.yaml
 permissions:
@@ -194,7 +194,7 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Draft a new or revised practice for recording ADRs and DDRs, for the Specification practice coach to approve; a draft is offered to no team.
+  description: Draft a new or revised practice for recording DDRs, linked to ADR practice, for the Specification practice coach to approve; a draft is offered to no team.
   described: true
 - id: tech:permission/adr-and-ddr-practice/approve-decision-record-practice
   capability: tech:capability/adr-and-ddr-practice
@@ -224,7 +224,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: Read the approved practice for recording architecture and domain decisions, to record a product's decisions.
+  description: Read the approved DDR practice and its link to ADR practice, to record a product's domain decisions.
   described: true
 - id: tech:permission/adr-method-and-templates/propose-adr-method
   capability: tech:capability/adr-method-and-templates
@@ -4014,7 +4014,7 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: See which quality measurements and method lessons are available for an assessment of the ontology methods; takes nothing from a Product Team.
+  description: See which quality measurements and method lessons are available for an assessment of the ontology methods; takes nothing from a Product Team that has not chosen to share its results.
   described: true
 - id: tech:permission/ontology-practice-assessment/propose-assessment
   capability: tech:capability/ontology-practice-assessment

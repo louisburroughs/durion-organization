@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/complainant-protection-and-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/complainant-protection-and-support"
 contract: "mgmt:catalog/contract/complainant-protection-and-support"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/complainant-protection-and-support/record-protection-taken-up"
+    proposed: true
+    proposed_note: "Guarantee 1 and the record output row are proposed and three cited codes are draft."
     purpose: "Record that a person has taken up protection and support for someone who raised a complaint."
     kind: command
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "Which measures exist, how a complainant reaches Organizational well-being from Governance, and who protects when the protecting role is named in the complaint are open (entry open questions 1, 3 and 4)."
 
   - id: "mgmt:operation/complainant-protection-and-support/record-follow-up-after-outcome"
+    proposed: true
+    proposed_note: "Guarantee 1 and the record output row are proposed and two cited codes are draft."
     purpose: "Record the follow-up of protection and support once an outcome has been reached on the complaint."
     kind: command
     when_to_use: >-
@@ -88,6 +95,8 @@ operations:
     open_note: "What a follow-up consists of is open (entry open question 1)."
 
   - id: "mgmt:operation/complainant-protection-and-support/record-protection-ended"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed, when protection ends is not recorded and two cited codes are draft."
     purpose: "Record that protection and support for a complainant have ended."
     kind: command
     when_to_use: >-
@@ -120,6 +129,8 @@ operations:
     open_note: "When protection and support end is not recorded (entry open question 2)."
 
   - id: "mgmt:operation/complainant-protection-and-support/read-protection-record"
+    proposed: true
+    proposed_note: "Guarantee 1 and the record output row are proposed and the code mgmt.not-found.protection-record-not-found is draft."
     purpose: "Read the protection and support record for a complaint, inside Human Resources."
     kind: query
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Licence clearance record keeping". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/licence-clearance-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # vendor, component or licence is named in this file.
 
 id: "tech:tools/operations/licence-clearance-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/licence-clearance-record-keeping"
 contract: "tech:catalog/contract/licence-clearance-record-keeping"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/licence-clearance-record-keeping/record-licence-clearance"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, five cited codes are draft, and contract open questions 2 and 3 are open."
     purpose: "Keep an approved vendor and licence assessment and the sourcing decision against its component, pointing to Business Support's licence clearance record."
     kind: command
     when_to_use: >-
@@ -47,7 +52,7 @@ operations:
         from: "bss:subdomain/intellectual-property-support"
         personal_data: false
         required: conditional
-        note: "When advice was given; Business Support records it on receipt. No context-map row carries it (contract open question 4)."
+        note: "When advice was given; Business Support records it on receipt. It comes in on the context-map row 'Licence advice, and a pointer to the licence clearance record'; no cross-domain contract is written for it."
     outputs:
       - fact: "The licence record"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -71,6 +76,8 @@ operations:
     open_note: "Decided (tech-045, 9 December 2026): a packaged innovation entering the maintained set needs a record like any other component, whether or not advice was given (contract guarantee 7). Which other components a record is kept for, what happens to an earlier record, and how advice reaches the record are open (contract open questions 2 to 4)."
 
   - id: "tech:operation/licence-clearance-record-keeping/read-licence-record"
+    proposed: true
+    proposed_note: "It cites tech.not-found.licence-record-not-found, an accepted code on an error row the contract marks Proposed."
     purpose: "Show the basis for a recommended component: the approved assessment kept against it and the licence advice it cites."
     kind: query
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: "Closed by the steward survey (Architecture & Standards 7): two records, Business Support's authoritative on the licence."
 
   - id: "tech:operation/licence-clearance-record-keeping/check-licence-record"
+    proposed: true
+    proposed_note: "Whether a recommendation may be registered before its licence record exists is open (entry open question 6), and its one code sits on a Proposed error row."
     purpose: "Check whether a licence record is kept for a component."
     kind: query
     when_to_use: >-
@@ -136,6 +145,8 @@ operations:
     open_note: "Whether a recommendation may be registered before its licence record exists is not recorded (entry, open question 6). Intake needs one (Architecture & Standards 8)."
 
   - id: "tech:operation/licence-clearance-record-keeping/dispose-licence-record"
+    proposed: true
+    proposed_note: "Its input and output are Proposed rows, precondition 3 is Proposed in part (no period is set) and the retention-period code is draft."
     purpose: "Dispose of a licence record when the retention schedule allows it and no legal hold covers it."
     kind: command
     when_to_use: >-
@@ -172,7 +183,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract carries licence advice into the record, the record out to Business Support, or the retention rules and legal holds to it (contract open question 4)."
+  - "No event is written: licence advice comes in on the context-map row 'Licence advice, and a pointer to the licence clearance record', with no cross-domain contract written for it; no row carries the record out to Business Support, or the retention rules and legal holds to it (contract open question 4)."
   - "The mode is deterministic ('a system can do when the assessment is approved'); the record operation is still called by a role until the approval of an assessment is agreed to drive it by rule."
   - "Two records were decided (steward survey, Architecture & Standards 7): this one holds the sourcing decision and points to Business Support's, which is authoritative on the licence."
-  - "No review of the personal-data flags by Data Management & Security has been done; a sole trader or a named maintainer would make the first input's flag true."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. A sole trader or a named maintainer would make the first input's flag true."

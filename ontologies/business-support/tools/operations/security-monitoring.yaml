@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/security-monitoring, for one journey only:
 # responding to a security incident (bss:journey/security-incident-response, stage 1).
 #
@@ -7,9 +9,10 @@
 # operation (see open_questions). Nothing here decides an incident or sets a policy.
 
 id: "bss:tools/operations/security-monitoring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/security-incident-responder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/security-monitoring"
 contract: "bss:catalog/contract/security-monitoring"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/security-monitoring/record-security-alert"
+    proposed: true
+    proposed_note: "Precondition 1, guarantee 2, the monitoring limits and the triage outcomes rows are Proposed, and it cites two draft codes."
     purpose: "Triage a security event against the policies and limits, and raise an alert when it needs action."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "What is watched is decided (Data Management & Security 1); which events each holder sends, what needs action and what may be kept about people are open (contract open questions 1, 2 and 4)."
 
   - id: "bss:operation/security-monitoring/notify-security-alert"
+    proposed: true
+    proposed_note: "It cites the draft code bss.not-found.no-security-alert-recorded; working hours and who is reachable out of hours are not recorded."
     purpose: "Announce a raised alert to the Security incident responder, or out of working hours to Out-of-hours security response."
     kind: event
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "Working hours and who is reachable out of hours are not recorded (Out-of-hours security response, open)."
 
   - id: "bss:operation/security-monitoring/list-triage-outcomes"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and its triage outcomes row are Proposed and it cites a draft code."
     purpose: "List triaged events and whether each raised an alert, for review."
     kind: query
     when_to_use: >-
@@ -134,6 +143,6 @@ operations:
 events: []
 
 open_questions:
-  - "It is decided that holders forward agreed security events (Data Management & Security 1), but no row carries them yet from Product Teams or Workplace technology & support, so no event is consumed by agreed message (contract open question 1)."
+  - "It is decided that holders forward agreed security events (Data Management & Security 1), and the rows that carry them from each Product Team's SRE and from Workplace technology & support are drawn; which events each holder sends is open, so no event is consumed here (contract open question 1)."
   - "Tuning the limits is a person's work (mode reason); the AI-autonomous mode allows only unattended commands, so no operation for it is designed. The Technical Team should say whether limits are configuration outside the tool design."
-  - "Facts are marked as personal data where events and alerts may tie activity to a person's account; to be reviewed against a privacy requirement, none of which is written."
+  - "Facts are marked as personal data where events and alerts may tie activity to a person's account; to be reviewed against a privacy requirement, none of which is published yet."

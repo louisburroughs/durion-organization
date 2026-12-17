@@ -1,4 +1,6 @@
-# Tool design for the capability "Observability pattern design". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/observability-pattern-design, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # takes effect.
 
 id: "tech:tools/operations/observability-pattern-design"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/observability-pattern-design"
 contract: "tech:catalog/contract/observability-pattern-design"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/observability-pattern-design/propose-observability-pattern"
+    proposed: true
+    proposed_note: "The input on the confirmed demonstration is a Proposed row, two cited codes are draft, and contract open questions 1, 4 and 5 are open."
     purpose: "Draft, with AI, how a team can observe a reference architecture once it is running, and put it to the Reference architect."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open questions 1, 4 and 5: what a pattern contains, demonstration first, personal data in telemetry."
 
   - id: "tech:operation/observability-pattern-design/approve-observability-pattern"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed in part (what workable is checked against) and two cited codes are draft; the approver is decided."
     purpose: "Approve a drafted pattern as workable for a team that runs the architecture, so that it is made available to Reliability & observability practices."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "What workable is checked against is open (contract open question 2). The Observability tooling engineer's part is decided (Architecture & Standards 11)."
 
   - id: "tech:operation/observability-pattern-design/decline-observability-pattern"
+    proposed: true
+    proposed_note: "It cites the draft code tech.not-found.observability-pattern-draft-not-found."
     purpose: "Decline a drafted pattern, so that nothing is made available."
     kind: command
     when_to_use: >-
@@ -155,6 +164,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/observability-pattern-design/withdraw-observability-pattern"
+    proposed: true
+    proposed_note: "The output row is Proposed in part (whether the row carries the notice) and both cited codes sit on Proposed error rows."
     purpose: "Withdraw the observability pattern of a reference architecture withdrawn as retired, and tell Reliability & observability practices."
     kind: command
     when_to_use: >-
@@ -198,6 +209,8 @@ operations:
     open_note: "Added by open register 2, tech2-020 (Architecture & Standards 12). Who decides between revising and withdrawing is settled: the Reference architect, with the Observability tooling engineer and the Component maintainer contributing (R-50, third open register). Whether the row 'observability patterns' carries the notice is open (contract open question 6)."
 
   - id: "tech:operation/observability-pattern-design/read-observability-pattern"
+    proposed: true
+    proposed_note: "It cites tech.not-found.no-observability-pattern-described, an accepted code on an error row the contract marks Proposed."
     purpose: "Read the approved observability pattern of a reference architecture."
     kind: query
     when_to_use: >-
@@ -241,5 +254,5 @@ events:
     operation: "tech:operation/observability-pattern-design/approve-observability-pattern"
 
 open_questions:
-  - "At retirement of its architecture the pattern is revised or withdrawn and Reliability & observability practices is told (Architecture & Standards 12; contract guarantee 6). withdraw-observability-pattern carries the withdrawal (open register 2, tech2-020; its permission needs permissions.yaml and access-capabilities.yaml reassembled); a revision uses the propose and approve operations. The Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing (R-50, third open register, 10 December 2026)."
+  - "At retirement of its architecture the pattern is revised or withdrawn and Reliability & observability practices is told (Architecture & Standards 12; contract guarantee 6). withdraw-observability-pattern carries the withdrawal (open register 2, tech2-020); a revision uses the propose and approve operations. The Reference architect decides between revising and withdrawing, with the Observability tooling engineer and the Component maintainer contributing (R-50, third open register, 10 December 2026)."
   - "Other journeys use this capability (tech:journey/monitoring-tooling-lifecycle); those uses are outside this design."

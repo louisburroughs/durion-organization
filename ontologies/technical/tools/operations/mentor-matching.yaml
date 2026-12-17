@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Updated for the Technical steward survey decisions of 7 December 2026, Talent Development 8 and 10:
 # the match is made from the assessment, before the plan; the two acceptances are the approval;
 # a member a Product Team hired directly is matched only on that team's request.
 id: "tech:tools/operations/mentor-matching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mentor-matching"
 contract: "tech:catalog/contract/mentor-matching"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/mentor-matching/list-suited-mentors"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part (what makes a mentor suited); code tech.not-found.no-mentor-available is draft."
     purpose: "List the experienced mentors with availability who could suit a person, from the person's recorded assessment."
     kind: query
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "No measure of experienced or suited is recorded (contract open question 1); what happens when nobody is available is open (contract open question 2). A match for a member a Product Team hired directly is made from the team's request only (tech-060, FINAL-SET.md)."
 
   - id: "tech:operation/mentor-matching/propose-pairing"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part; two draft codes."
     purpose: "Propose a pairing of a person in development with a Mentor, for the acceptance of both."
     kind: command
     when_to_use: >-
@@ -97,6 +104,7 @@ operations:
       - "tech.not-ready.mentor-capacity-facts-not-noted"
       - "tech.not-found.no-mentor-available"
       - "tech.withdrawn.person-left-during-development"
+      - "tech.declined.mentoring-not-requested-by-product-team"
     permission: "tech:permission/mentor-matching/propose-pairing"
     callers:
       roles:
@@ -113,6 +121,8 @@ operations:
     open_note: "Decided that the two acceptances are the only approval (Talent Development 8); the person's acceptance has no role in a graph (entry, open question 8), so only the Mentor is named as approver here."
 
   - id: "tech:operation/mentor-matching/approve-pairing"
+    proposed: true
+    proposed_note: "How the person's acceptance is given and recorded is open; code tech.withdrawn.person-left-during-development is draft."
     purpose: "Record the Mentor's and the person's acceptance of a proposed pairing, so that it stands."
     kind: command
     when_to_use: >-
@@ -170,6 +180,8 @@ operations:
     open_note: "How the person's acceptance is given and recorded is not designed (no role in a graph); whether the pairing is recorded in the Mentor's TMLU is open (contract open question 5)."
 
   - id: "tech:operation/mentor-matching/read-pairing"
+    proposed: true
+    proposed_note: "Who else may read a pairing and how long it is kept are open (entry, Personal data)."
     purpose: "Read whether a person in development has a mentor, and which Mentor."
     kind: query
     when_to_use: >-
@@ -212,4 +224,4 @@ open_questions:
   - "No operation ends or changes a pairing or releases a mentor: only the first match is specified (contract open question 6)."
   - "A Product Team's request for a mentor is an input fact (Talent Development 10); no context-map row or cross-domain contract carries it yet, and the code for a match not requested (`tech.declined.mentoring-not-requested-by-product-team`) is in the error vocabulary (contract open question 4)."
   - "No role exists in a graph for the person in development, so the person's acceptance is an input fact with no caller."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

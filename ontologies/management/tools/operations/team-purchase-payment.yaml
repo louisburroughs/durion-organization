@@ -1,4 +1,6 @@
-# Tool design for the capability "Team purchase payment" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/team-purchase-payment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # to approve; no supplier is paid outside an approved payment run.
 
 id: "mgmt:tools/operations/team-purchase-payment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payables-specialist
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/team-purchase-payment"
 contract: "mgmt:catalog/contract/team-purchase-payment"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/team-purchase-payment/record-team-purchase-for-payment"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.outside-buying-limit-not-defined (a figure still to be set); a Technical Team purchase is open (contract open questions 1 to 3)."
     purpose: "Record a purchase a team has made within its limits and passed on, as a payment due."
     kind: command
     when_to_use: >-
@@ -37,7 +42,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "Carries the team's confirmation that what was bought was received (Shared Operations 9; Product Team contract purchasing-outside-services-to-payables-purchases-for-payment). Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Or from mgmt:subdomain/team-budget-profit-share-allocation for the Management Team's own team purchases, recorded in mgmt:capability/team-spending-decisions (fifth open register, mgmt5-005 and X13, 11 December 2026). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
+        note: "Carries the team's confirmation that what was bought was received (Shared Operations 9; Product Team contract purchasing-outside-services-to-payables-purchases-for-payment). Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Or from mgmt:subdomain/team-budget for the Management Team's own team purchases, recorded in mgmt:capability/team-spending-decisions (fifth open register, mgmt5-005 and X13, 11 December 2026). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
       - fact: "The team's limit"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -78,6 +83,8 @@ operations:
     open_note: "The Business Support Team's own purchases are paid as a Product Team's (Team Management 12), so its budget steward is a caller. Above the limit is settled: the purchase is recorded only with the Management Team's recorded decision (Q-024; mgmt.not-ready.above-limit-purchase-not-decided). The Management Team's own team purchases are paid here too, so its budget steward is a caller (mgmt5-005). Whether the Technical Team may pass a purchase on, the limit's value and what the purchase carries are open (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/team-purchase-payment/check-team-purchase-payment"
+    proposed: true
+    proposed_note: "The output row What became of the purchase is proposed in the contract (contract open question 4)."
     purpose: "Check what has become of a purchase a team passed on: waiting, paid, or stopped on an open question."
     kind: query
     when_to_use: >-
@@ -109,6 +116,8 @@ operations:
     open_note: "No context-map row carries the outcome back to the team; the output is Proposed shape (contract open question 4)."
 
   - id: "mgmt:operation/team-purchase-payment/issue-supplier-payment"
+    proposed: true
+    proposed_note: "Draft code mgmt.provider-unavailable.bank-payment-not-confirmed; how the checks' clearance reaches Payables is open (contract open question 6)."
     purpose: "Pay the supplier for a team's purchase in an approved payment run, and pass the payment on for recording."
     kind: command
     when_to_use: >-
@@ -176,8 +185,10 @@ operations:
 
 events:
   - id: "pt:event/purchase-submission-for-payment/purchase-for-payment"
+    proposed: true
+    proposed_note: "The fact includes receipt, and the contract row That what was ordered was received is proposed."
     direction: consumes
-    fact: "The purchase for payment: that the team made a purchase within its limits and received it, with the supplier, the amount and the team"
+    fact: "The purchase for payment: that the team made a purchase within its limits, or above them with the Management Team's recorded decision, and received it, with the supplier, the amount and the team"
     personal_data: true
     cross_domain_contract: "pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment"
     counterpart: "pt:subdomain/purchasing-outside-services"
@@ -186,4 +197,4 @@ events:
 open_questions:
   - "The purchase for payment arrives as the Product Team's event under its cross-domain contract (open register 2, Confirmation 23); the payment for recording stays inside Finance & Investor Relations."
   - "record-team-purchase-for-payment takes the Business Support Team's own purchases (Team Management 12), but no context-map row carries them to Payables yet. The Management Team's own team purchases arrive from Team spending decisions on the row Team budget & profit-share allocation to Payables (mgmt5-005, X13); no event is written for them. No operation takes a purchase from the Technical Team."
-  - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."
+  - "The personal-data flags are set where a supplier may be an individual. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

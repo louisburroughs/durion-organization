@@ -1,4 +1,7 @@
-# Tool design for the capability "Learning effectiveness review". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
+# Tool design for the capability "Learning effectiveness review".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/learning-effectiveness-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +13,10 @@
 # employment.
 
 id: "tech:tools/operations/learning-effectiveness-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/capability-assessor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/learning-effectiveness-review"
 contract: "tech:catalog/contract/learning-effectiveness-review"
@@ -25,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/learning-effectiveness-review/check-progress-against-plan"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; code tech.undecided.progress-review-measure-not-defined is draft."
     purpose: "Prepare a comparison of a member's evidence of growth with the agreed development plan, for the Capability assessor to judge."
     kind: query
     when_to_use: >-
@@ -73,6 +79,8 @@ operations:
     open_note: "What counts as showing the planned growth and when a check is due are open (contract open question 2)."
 
   - id: "tech:operation/learning-effectiveness-review/record-progress-finding"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed; three draft codes; what is recorded of why growth stalled is open (contract open question 4)."
     purpose: "Record the Capability assessor's finding of whether the member is showing the growth set out in the plan."
     kind: command
     when_to_use: >-
@@ -120,6 +128,8 @@ operations:
     open_note: "What is recorded of why growth stalled, and what follows a disputed finding, are open (contract open questions 4 and 5)."
 
   - id: "tech:operation/learning-effectiveness-review/propose-adjustment"
+    proposed: true
+    proposed_note: "How the member's agreement is given is open (no role for the member); code tech.withdrawn.person-left-during-development is draft."
     purpose: "Propose a change to a member's learning approach where the progress finding shows growth falls short."
     kind: command
     when_to_use: >-
@@ -159,6 +169,8 @@ operations:
     open_note: "Decided that the Mentor and the member agree an adjustment, with no other approval, and that a plan revision is agreed in Development planning (Talent Development 8). The member's agreement has no role in a graph."
 
   - id: "tech:operation/learning-effectiveness-review/approve-adjustment"
+    proposed: true
+    proposed_note: "How the member's agreement is given and recorded is open; code tech.withdrawn.person-left-during-development is draft."
     purpose: "Record the Mentor's and the member's agreement to, or refusal of, a proposed adjustment to the member's learning approach."
     kind: command
     when_to_use: >-
@@ -206,6 +218,8 @@ operations:
     open_note: "Decided that the Mentor and the member agree (Talent Development 8). How the member's agreement is given and recorded is not designed."
 
   - id: "tech:operation/learning-effectiveness-review/read-progress-finding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; code tech.not-ready.progress-not-judged-by-assessor is draft."
     purpose: "Read a member's progress finding and any approved adjustment."
     kind: query
     when_to_use: >-
@@ -242,6 +256,8 @@ operations:
     open_note: "Who else may read a finding, and for how long it is kept, is open (contract open question 4)."
 
   - id: "tech:operation/learning-effectiveness-review/record-member-feedback"
+    proposed: true
+    proposed_note: "It rests on P-72 and P-27, draft policy content that still needs evidence; its input comes from \"open\"."
     purpose: "Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices."
     kind: command
     when_to_use: >-
@@ -274,9 +290,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months; each piece is recorded with the day it was collected, from which its 12 months run (P-27, fourth open register). The summary and the deletion are written by write-feedback-summary and delete-raw-feedback (tech4-036). The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
+    open_note: "Decided (P-72, third open register, 10 December 2026, draft policy content): the raw feedback is read only by the Talent pathway steward and Capability assessor roles, kept apart from progress records, summarised without names after the review, and deleted within 12 months; each piece is recorded with the day it was collected, from which its 12 months run (P-27, fourth open register). The summary and the deletion are written by record-feedback-summary and dispose-raw-feedback (tech4-036). The stage 2 roles of tech:journey/talent-practice-review follow R-48 (Talent pathway steward accountable, Capability assessor contributing)."
 
   - id: "tech:operation/learning-effectiveness-review/record-feedback-summary"
+    proposed: true
+    proposed_note: "The file marks it a Proposal (tech4-036); how small a group may be before a summary could identify a member is a figure not set."
     purpose: "Write, after the review of the team's talent practices, a summary of the collected member feedback that names no member."
     kind: command
     when_to_use: >-
@@ -284,7 +302,7 @@ operations:
       used the collected member feedback. An AI agent may draft the summary in a session a person is driving.
     when_not_to_use: >-
       Never write a member's name, or anything from which a member is named, into the summary. It does not
-      delete the raw feedback (delete-raw-feedback does that), records no progress finding and hands nothing
+      delete the raw feedback (dispose-raw-feedback does that), records no progress finding and hands nothing
       to Business Support (hand-over-materials-feedback does that, aggregated).
     inputs:
       - fact: "The collected member feedback"
@@ -311,11 +329,14 @@ operations:
     open_note: "Proposal (tech-talent-development, fourth open register, tech4-036). P-72 says the summary is written after the review and names nobody; how small a group may be before a summary could identify a member is not stated."
 
   - id: "tech:operation/learning-effectiveness-review/record-feedback-legal-hold"
+    proposed: true
+    proposed_note: "The file marks it a Proposal (tech4-036); whether a hold names whose feedback it covers is not stated."
     purpose: "Record that a legal hold placed through Records management & retention covers raw member feedback, or has been lifted."
     kind: command
     when_to_use: >-
-      Use it when Records management & retention tells the team that a legal hold covers raw member
-      feedback it keeps, or that the hold is lifted, so that deletion is paused or goes ahead again (P-28).
+      Use it when the team is told, by the hold notice from Records management & retention, that a legal
+      hold covers raw member feedback it keeps, or that the hold is lifted, so that deletion is paused or
+      goes ahead again (P-28).
     when_not_to_use: >-
       The team places no hold of its own and lifts none by itself. It shows the feedback to nobody beyond the
       Talent pathway steward and the Capability assessor, and produces nothing for whoever placed the hold.
@@ -343,6 +364,8 @@ operations:
     open_note: "Proposal (tech4-036), on the pattern of tmlu-record-keeping's record-legal-hold. The hold reaches the team on Business Support's Technical hold-notice row (bss5-056, fifth open register); this operation is its consumer."
 
   - id: "tech:operation/learning-effectiveness-review/dispose-raw-feedback"
+    proposed: true
+    proposed_note: "The file marks it a Proposal (tech4-036); P-27 and P-28 still need evidence (E-05, E-02)."
     purpose: "Delete a piece of raw member feedback 12 months after it was collected, unless a legal hold covers it."
     kind: command
     when_to_use: >-
@@ -381,6 +404,8 @@ operations:
     open_note: "Proposal (tech4-036). P-27 and P-28 are draft and marked as needing evidence (E-05 waits for its licence check; state law parked, E-02). Whether deletion may later run unattended by rule is not decided; until then a person holding the Talent pathway steward role calls it."
 
   - id: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
+    proposed: true
+    proposed_note: "How small a group may be before aggregated feedback could identify a member is a figure not set."
     purpose: "Hand the part of the collected member feedback that is about Business Support's people-practice materials and training to People-practice training & materials, aggregated, with no member names."
     kind: command
     when_to_use: >-
@@ -424,8 +449,8 @@ events:
     operation: "tech:operation/learning-effectiveness-review/hand-over-materials-feedback"
 
 open_questions:
-  - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model. The Business Support side does not yet name a consumed event."
+  - "One event is defined, for the aggregated feedback on Business Support's materials (bss2-042); every other input and output stays inside Talent Development, whose subdomains may share a model."
   - "The review across members (talent practice review and other journeys) has no operation."
   - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
-  - "Member feedback on talent practices (P-72, third open register; P-27 and P-28, fourth open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; each piece of raw feedback deleted 12 months after it was collected; a legal hold pauses deletion. write-feedback-summary, record-feedback-legal-hold and delete-raw-feedback are Proposals (tech4-036); all three rules are marked as needing evidence. No event: the hold comes from Records management & retention with no context-map row (contract open question 10)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Member feedback on talent practices (P-72, third open register; P-27 and P-28, fourth open register): readable by the Talent pathway steward and Capability assessor roles only, apart from progress records; unnamed summaries after the review; each piece of raw feedback deleted 12 months after it was collected; a legal hold pauses deletion. record-feedback-summary, record-feedback-legal-hold and dispose-raw-feedback are Proposals (tech4-036); all three rules are marked as needing evidence. No event: the hold reaches the team on Business Support's Technical hold-notice row (bss5-056; contract open question 10)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

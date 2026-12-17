@@ -1,4 +1,6 @@
-# Tool design for the capability "Rule classification and state modeling" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/rule-classification-and-state-modeling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # Meaning approval.
 
 id: "pt:tools/operations/rule-classification-and-state-modeling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/rule-classification-and-state-modeling"
 contract: "pt:catalog/contract/rule-classification-and-state-modeling"
@@ -83,6 +86,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 3): rule decisions go to Model decision record as Domain Decision Records. Decided 10 December 2026 (third open register, pt3-043.6 and pt3-045): conflicting versions are listed as gaps, and a location-dependent rule has a variant per jurisdiction with no state assumed (contract guarantees 8 and 9)."
 
   - id: "pt:operation/rule-classification-and-state-modeling/approve-rule-draft"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.rule-draft-not-found, whose error row is proposed; the Catalog steward's acceptance is decided."
     purpose: "Accept a classified rule and its draft as fit to go forward for the team's agreement and approval of meaning."
     kind: command
     when_to_use: >-
@@ -125,6 +130,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is then approved under the team's decision rights, the first model by team consensus."
 
   - id: "pt:operation/rule-classification-and-state-modeling/decline-rule-draft"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.rule-draft-not-found, whose error row is proposed."
     purpose: "Decline a proposed classification or draft; it does not go forward."
     kind: command
     when_to_use: >-
@@ -160,6 +167,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/rule-classification-and-state-modeling/record-technical-choice"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.rule-draft-not-found, whose error row is proposed."
     purpose: "Set apart a rule found that states how the software is built, with the business decision it implements."
     kind: command
     when_to_use: >-
@@ -198,6 +207,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 3): technical choices go to Product engineering's ADR set. Decided 10 December 2026 (second confirmation cycle, Q-057): they pass inside the domain to Model decision record and reach Product engineering on the existing Domain Decision Record and ADR row; pt.undecided.technical-choice-destination is retired with no replacement."
 
   - id: "pt:operation/rule-classification-and-state-modeling/list-rules-needing-evidence"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.rule-draft-not-found, whose error row is proposed."
     purpose: "List the rules classified as external constraints or invariants that no held source supports."
     kind: query
     when_to_use: >-
@@ -230,6 +241,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/rule-classification-and-state-modeling/read-rule-draft"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.rule-draft-not-found, whose error row is proposed."
     purpose: "Read a classified rule or a draft policy, invariant or state model, with its kind, its sources and whether it has been accepted."
     kind: query
     when_to_use: >-
@@ -277,4 +290,4 @@ open_questions:
   - "No event is emitted: drafts pass to Meaning approval inside Catalog stewardship & change control, and technical choices pass inside the domain to Model decision record, which links them to Product engineering's ADR set on the existing row (second confirmation cycle, Q-057)."
   - "The rule-proposal method is consumed on the row 'domain agent methods', which lands in Knowledge acquisition & practitioner research; the receiving subdomain stays there and no row to Catalog stewardship & change control is added (second confirmation cycle, 10 December 2026, Q-055). Taking a method version stays the team's choice and is never a precondition of propose-rule-classification."
   - "Decided 7 December 2026 (Product Ontology 3): decisions behind business rules are recorded by Model decision record as Domain Decision Records; no operation here hands them over yet."
-  - "The personal-data flags (none) assume rules found name no person; not reviewed by Data Management & Security."
+  - "The personal-data flags (none) assume rules found name no person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

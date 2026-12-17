@@ -1,4 +1,6 @@
-# Tool design for the capability "Accounting policy maintenance" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/accounting-policy-maintenance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # the finance system, and no accounting standard is stated until that choice is decided.
 
 id: "mgmt:tools/operations/accounting-policy-maintenance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/accounting-policy-maintenance"
 contract: "mgmt:catalog/contract/accounting-policy-maintenance"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/accounting-policy-maintenance/propose-accounting-policy"
+    proposed: true
+    proposed_note: "Guarantees 2 and 5 are proposed in the contract; the accounting standards and the revenue recognition policy are open."
     purpose: "Prepare the draft of a new or changed accounting policy for a matter the books must treat."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "The standards the books follow and the revenue recognition policy are open (contract open questions 1 and 2). The cost allocation method is settled as a policy here (Finance & Investor Relations 10)."
 
   - id: "mgmt:operation/accounting-policy-maintenance/publish-accounting-policy"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantees 2 and 5 are proposed in the contract; what makes a policy material is open."
     purpose: "Set an accounting policy and publish it as the one the books follow."
     kind: command
     when_to_use: >-
@@ -118,6 +125,8 @@ operations:
     open_note: "Settled: a material policy needs the Management Team's consensus and goes to the outside auditor; the cost allocation method goes to Business Support (Finance & Investor Relations 10). Open: what makes a policy material, from when a changed policy applies, and the context-map rows for the auditor and Business Support (contract open questions 3 to 6)."
 
   - id: "mgmt:operation/accounting-policy-maintenance/record-finance-system-requirement"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in the contract and the code mgmt.not-ready.accounting-policy-not-set is draft."
     purpose: "State what the finance system must do to apply a published policy."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: "The finance system configuration contract does not yet take a policy change as its input (contract open question 7)."
 
   - id: "mgmt:operation/accounting-policy-maintenance/read-accounting-policy"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract and the code mgmt.undecided.revenue-recognition-policy-not-defined is draft."
     purpose: "Read the published accounting policy for a matter."
     kind: query
     when_to_use: >-
@@ -181,7 +192,7 @@ operations:
         - "mgmt:role/payables-specialist"
         - "mgmt:role/treasurer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Who outside Finance & Investor Relations may read the policies (Business Support, the teams, the outside auditor) has no context-map row (contract open question 6)."
 

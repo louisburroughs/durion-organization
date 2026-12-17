@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/screening-criteria-definition.
 
 id: "bss:tools/operations/screening-criteria-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/candidate-screener
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/screening-criteria-definition"
 contract: "bss:catalog/contract/screening-criteria-definition"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/screening-criteria-definition/propose-screening-criteria"
+    proposed: true
+    proposed_note: "Open: whether criteria must stay within published role competencies (contract open question 3)."
     purpose: "Draw up draft screening criteria for a team's open role from the role's requirements and the screening guides, for the team to discuss."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Whether criteria must stay within published role competencies is open (contract open question 3). The check against the published hiring practices and US federal equal-employment rules is made before the criteria are recorded as agreed (guarantee 5; Team Management 2)."
 
   - id: "bss:operation/screening-criteria-definition/record-agreed-criteria"
+    proposed: true
+    proposed_note: "The input \"Published hiring practices\" is a Proposed row of the contract; two draft codes (criteria-disagreement, criteria-change-during-screening)."
     purpose: "Record that the requesting team has agreed the screening criteria for its role, so screening may start against them."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Price setting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/price-setting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # outside the team pricing limit is not set; the limit has no value yet.
 
 id: "pt:tools/operations/price-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/price-setting"
 contract: "pt:catalog/contract/price-setting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/price-setting/record-price-proposal"
+    proposed: true
+    proposed_note: "Guarantees 4 and 5 are Proposed; open: no row lands the published team pricing limit (contract open question 4); draft code pt.undecided.pricing-inputs-handover-not-agreed."
     purpose: "Record a price proposal for the team: the proposed prices and what they rest on."
     kind: command
     when_to_use: >-
@@ -95,6 +100,8 @@ operations:
     open_note: "Settled (fourth open register pt4-051, option (a), 11 December 2026): the request has its own operation and event, on the two-way row Pricing, budgeting & expense advisory to Pricing & subscriptions (Q-089 b; bss3-032). The effect of a pricing option travels with this request and comes back inside pricing-options-given (pt4-050)."
 
   - id: "pt:operation/price-setting/check-price-against-limit"
+    proposed: true
+    proposed_note: "Open: the team pricing limit is not set or published and the dollar cap of guarantee 12 is a figure still to be set; draft codes bss.undecided.delegated-limit-values and pt.not-found.price-proposal-not-found."
     purpose: "Tell whether a proposed price is within the published team pricing limit: Price setting's own step at stage 4 (steward survey, Go-to-Market 7)."
     kind: query
     when_to_use: >-
@@ -133,6 +140,8 @@ operations:
     open_note: "Settled in content (third open register P-31, P-63, P-64): a discount counts as price; the limit allows a discount up to 20% off the published price and a credit or refund up to one month's fees. Fourth open register (draft): one month's fees is the customer's current recurring fee for one month (P-17); one discount's value is also capped by the P-03 dollar figure, not set until the first operating budget (contract guarantee 12). Still open: Governance has not set it and Business Support has not published it (contract open question 1). Settled: while it has no value prices stand and are re-checked once one is published; a price outside it may go to Governance as a request (steward survey, Go-to-Market 7)."
 
   - id: "pt:operation/price-setting/request-price-outside-limit"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.price-proposal-not-found, on an error row the contract marks Proposed."
     purpose: "Send a price the team prefers that falls outside the team pricing limit to Governance as a request."
     kind: command
     when_to_use: >-
@@ -163,13 +172,15 @@ operations:
     open_note: "Settled: a price outside the limit goes to Governance as a request (steward survey, Go-to-Market 7), and Governance's answer approves that one price as a recorded exception without changing the limit (open register pt-022; contract guarantee 9). The request travels on the existing two-way row Pricing & subscriptions to the Management Team, 'Requests for a price outside the team pricing limit; the answer back', to mgmt:capability/above-limit-price-decision (open register 2 pt2-028); Pricing & subscriptions records no count of exceptions (open register 2 mgmt2-058; guarantee 10)."
 
   - id: "pt:operation/price-setting/publish-agreed-prices"
+    proposed: true
+    proposed_note: "Guarantee 5 is Proposed; draft code pt.not-found.price-proposal-not-found on a Proposed error row."
     purpose: "Make the prices the team has agreed stand as the product's prices, for sales, the hand-over for billing configuration and revenue expectations."
     kind: command
     when_to_use: >-
       Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit, or the limit has no value (the prices are then marked for re-check).
     when_not_to_use: >-
       Never use it for a proposal the team has not agreed, or for a price outside the limit.
-      It sets nothing up in billing: the agreed prices are handed over (Agreed price and plan handover) and Revenue collection & billing operations configures them.
+      It sets nothing up in billing: the agreed prices are handed over (Agreed price and plan handover) and configured in Revenue collection & billing operations.
     inputs:
       - fact: "The price proposal"
         from: "pt:subdomain/pricing-subscriptions"
@@ -202,6 +213,8 @@ operations:
     open_note: "Settled: every new price and price change needs the team's consensus (steward survey, Go-to-Market 6); prices stand while the limit has no value (Go-to-Market 7)."
 
   - id: "pt:operation/price-setting/read-prices"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.price-proposal-not-found, on an error row the contract marks Proposed."
     purpose: "Read the product's prices as the team has agreed them, or a proposal marked as a proposal."
     kind: query
     when_to_use: >-
@@ -243,6 +256,8 @@ events:
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/price-setting/request-pricing-advice"
   - id: "bss:event/pricing-advice/pricing-options-given"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row whose \"when available\" cell is Proposed in part (the accountable role's approval of the options; the service level is open)."
     direction: consumes
     fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
     personal_data: false
@@ -251,7 +266,7 @@ events:
     operation: "pt:operation/price-setting/record-price-proposal"
 
 open_questions:
-  - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
+  - "No event carries the prices: they pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
   - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. Settled (fourth open register pt4-051, 11 December 2026): the request is pt:operation/price-setting/request-pricing-advice, emitting pt:event/price-setting/pricing-advice-requested; bss-financial-advisory adds the matching consumes entry in pricing-advice.yaml. Asking is never a gate (bss:catalog/policy/financial-advice-is-advisory)."
   - "Guarantee 12 (P-03): the dollar cap on one discount's value is not set until the first operating budget; check-price-against-limit cannot test it until then."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

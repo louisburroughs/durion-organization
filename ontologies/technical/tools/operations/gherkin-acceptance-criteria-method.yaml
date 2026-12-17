@@ -1,4 +1,6 @@
-# Tool design for the capability "Gherkin acceptance criteria method". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/gherkin-acceptance-criteria-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # practice. No personal data.
 
 id: "tech:tools/operations/gherkin-acceptance-criteria-method"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/specification-practice-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/gherkin-acceptance-criteria-method"
 contract: "tech:catalog/contract/gherkin-acceptance-criteria-method"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/gherkin-acceptance-criteria-method/propose-gherkin-practice"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and where the feature files sit is open (contract open question 3)."
     purpose: "Draft a new or revised Gherkin acceptance criteria practice or template for the Specification practice coach to approve or decline."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open question 3: where the .feature files sit is not decided, so a template cannot yet say it."
 
   - id: "tech:operation/gherkin-acceptance-criteria-method/approve-gherkin-practice"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantee 2 are proposed, two draft codes are cited, and the notice of a change is open (contract open question 1)."
     purpose: "Approve a drafted practice or template so that it is offered to every Product Team with the specification and contract templates."
     kind: command
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: "Contract open question 1: no notice to teams of a changed practice is defined."
 
   - id: "tech:operation/gherkin-acceptance-criteria-method/decline-gherkin-practice"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 3 are proposed and two draft codes are cited."
     purpose: "Decline a drafted practice or template, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -151,6 +160,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/gherkin-acceptance-criteria-method/read-gherkin-practice"
+    proposed: true
+    proposed_note: "Guarantees 2 and 3 are proposed and tech.not-found.specification-method-not-found is a draft code."
     purpose: "Read the approved Gherkin acceptance criteria practice and templates."
     kind: query
     when_to_use: >-

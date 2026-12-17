@@ -1,4 +1,6 @@
-# Tool design for the capability "Funding envelope accounting" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/funding-envelope-accounting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # changes an envelope or the actuals.
 
 id: "mgmt:tools/operations/funding-envelope-accounting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/financial-controller
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/funding-envelope-accounting"
 contract: "mgmt:catalog/contract/funding-envelope-accounting"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/funding-envelope-accounting/record-funding-envelope"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantees 1 and 4 are proposed in the contract; what an envelope contains is open."
     purpose: "Record in the books, against its product and team, a funding envelope set by a decided capital allocation."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "What a funding envelope contains is not defined, and no rule covers recording a changed, released or transferred envelope (contract open questions 1 and 4). A venture envelope reaches the books from Product portfolio management on the widened row (fifth open register, mgmt5-001 and pt5-040); only Product portfolio management sets or changes it (C-08)."
 
   - id: "mgmt:operation/funding-envelope-accounting/record-spend-against-envelopes"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 4 are proposed in the contract; the code mgmt.undecided.spend-beyond-funding-envelope is draft."
     purpose: "Set a closed period's spending and results of each product and team against its funding envelope, calculated from the books."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "No rule says what follows when spending goes beyond an envelope, or whether figures for an open period may be given (contract open questions 4 and 5)."
 
   - id: "mgmt:operation/funding-envelope-accounting/read-use-of-capital"
+    proposed: true
+    proposed_note: "Guarantee 4 is proposed in the contract; the code mgmt.undecided.funding-envelope-recipient-not-agreed is draft."
     purpose: "Read the use of capital and returns against the funding envelope of a product and team, for a closed period."
     kind: query
     when_to_use: >-

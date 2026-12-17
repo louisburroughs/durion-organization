@@ -1,15 +1,20 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Operating budget planning".
 #
 # Proposed method (Technical Team); a specification-first design. NOTHING HERE
 # IS IMPLEMENTED OR DEPLOYED. Written from the capability contract for
-# pt:journey/member-hiring, stage 2 only ("Check of the hire against the team
-# budget"). The capability's other eight journeys, including setting the
-# budget itself, are not designed here.
+# pt:journey/member-hiring, stage 2 ("Check of the hire against the team
+# budget"), with the hand-over of the agreed budget and the funding request
+# for a new product's first budget (Finance 8 and 9). Drafting the budget
+# itself is not designed here.
 
 id: "pt:tools/operations/operating-budget-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-finance-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/operating-budget-planning"
 contract: "pt:catalog/contract/operating-budget-planning"
@@ -22,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/operating-budget-planning/check-hire-budget-fit"
+    proposed: true
+    proposed_note: "Cites draft code pt.undecided.hire-budget-procedures-undefined on a Proposed error row."
     purpose: "Sets the cost of a planned hire against the team's operating budget and says whether the hire fits."
     kind: query
 
@@ -31,9 +38,10 @@ operations:
       binds: the vacancy can be opened only on a result of fits. Whether and
       when it may be asked again is Open (contract open question 8).
     when_not_to_use: >-
-      Do not use it to ask whether the hire fits the corporate personnel and
-      budget procedures: they are not defined, and only the result against the
-      team's own budget is given. It changes nothing. It is the team's own
+      Do not use it to ask whether the hire fits the corporate personnel
+      procedures: they are not written, and only the result against the
+      team's own budget, at full cost for the rest of the budget period, is
+      given (P-19). It changes nothing. It is the team's own
       check: never an approval, a confirmation or a refusal of the hire by any
       role or any other team.
 
@@ -52,7 +60,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Whether it must be the agreed budget for the current period is Open (contract open question 6)."
+        note: "The agreed budget in force at the time of the check (contract precondition 3; pt2-024); before a first operating budget, the product's funding envelope (bss4-046)."
     outputs:
       - fact: "The result of the check: whether the planned hire fits the team's operating budget (fits / does not fit)"
         to: "pt:subdomain/membership-hiring"
@@ -81,6 +89,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/operating-budget-planning/record-alternative-decision"
+    proposed: true
+    proposed_note: "Open; what the team does after a result of does not fit is not recorded (contract open question 8)."
     purpose: "Prepares the record of which funding, phasing, pricing or cost alternative the team takes, if any, after a result of does not fit."
     kind: command
 
@@ -130,6 +140,8 @@ operations:
     open_note: "Contract open question 8: which alternatives may still lead to a result of fits against the existing budget, and what the team does after a result of does not fit, are not recorded. Settled (contract open question 1): the vacancy is not opened, whether or not an alternative is taken."
 
   - id: "pt:operation/operating-budget-planning/propose-revised-budget"
+    proposed: true
+    proposed_note: "Open; whether it still has a use in the hiring journey, and the code for a failed consensus, are open (contract open question 2)."
     purpose: "Drafts the change to the team's operating budget that the planned hire, or the alternative taken, would make, for the team to agree."
     kind: command
 
@@ -189,6 +201,8 @@ operations:
     open_note: "Contract open question 2: the hire must fit the existing budget, and changing the budget first so that the hire fits was not chosen (decision of 5 December 2026); whether this operation still has a use in the hiring journey is for the steward. The code for a failed consensus is Open in the contract."
 
   - id: "pt:operation/operating-budget-planning/approve-budget-decision"
+    proposed: true
+    proposed_note: "Open; whether a single role may confirm the record is a role question no decision settles (contract open question 2)."
     purpose: "A person confirms that a prepared record (the alternative taken, or a revised budget) is what the team agreed by consensus, so that it takes effect."
     kind: command
 
@@ -257,7 +271,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Recorded through approve-budget-decision. Whether the budget must be the agreed one for the current period is Open (contract open question 6)."
+        note: "Recorded through approve-budget-decision. The agreed budget in force at the time of the check (contract precondition 3; pt2-024); before a first operating budget, the product's funding envelope (bss4-046)."
     outputs:
       - fact: "The agreed budget, as an agreed message"
         to: "mgmt:subdomain/accounting-financial-reporting"
@@ -283,8 +297,8 @@ operations:
       moment: before_effect
       what_is_approved: "That the budget handed over is the one the team agreed by consensus."
 
-    open: true
-    open_note: "Added from FINAL-SET.md (pt-089, a W row). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/agreed-budget-handed-over, consumed by mgmt:capability/team-and-consolidated-bookkeeping, under pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget. Open: the Management operation that consumes it is not designed."
+    open: false
+    open_note: "Added from FINAL-SET.md (pt-089, a W row). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/agreed-budget-handed-over, consumed by mgmt:capability/team-and-consolidated-bookkeeping, under pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget. The Management Team's Team and consolidated bookkeeping consumes it."
 
   - id: "pt:operation/operating-budget-planning/request-extra-funding"
     purpose: "Sends a funding request for a new product's first budget to Product portfolio management, which decides with Capital planning."
@@ -338,12 +352,16 @@ operations:
 
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
+    proposed: true
+    proposed_note: "No operation of the file emits it and the contract between domains does not name the event; which operation sends the request is open."
     direction: emits
     fact: "The team's request for advice with its draft operating budget, or the change to it, with the planned hire in it, and the product results, forecast and recorded spend the team has assembled (Financial Advisory 7)"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
   - id: "bss:event/budget-planning-advice/budget-advice"
+    proposed: true
+    proposed_note: "The contract between domains marks the service level in the row's \"when available\" cell as Proposed."
     direction: consumes
     fact: "Budget advice, and the offer of alternatives when the plan does not fit"
     personal_data: false
@@ -351,6 +369,8 @@ events:
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/operating-budget-planning/record-alternative-decision"
   - id: "bss:event/funding-and-phasing-options/alternatives-set-out"
+    proposed: true
+    proposed_note: "The contract between domains marks the service level in the row's \"when available\" cell as Proposed."
     direction: consumes
     fact: "Funding, phasing or lower-cost alternatives for a plan that does not fit, as advice (Q-053, 10 December 2026)"
     personal_data: false
@@ -358,6 +378,8 @@ events:
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/operating-budget-planning/record-alternative-decision"
   - id: "bss:event/expense-advice/expense-advice"
+    proposed: true
+    proposed_note: "The contract between domains marks the service level in the row's \"when available\" cell as Proposed."
     direction: consumes
     fact: "Advice on how an expense affects the team's product economics and budget and, when it does not fit, that alternatives are offered (Q-053, 10 December 2026)"
     personal_data: false
@@ -365,6 +387,8 @@ events:
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/operating-budget-planning/propose-revised-budget"
   - id: "pt:event/operating-budget-planning/agreed-budget-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains marks part of the row's \"when available\" cell as Proposed (the record approved as matching the agreement)."
     direction: emits
     fact: "The operating budget, or an agreed change to it, as the team recorded it after its consensus (Finance 8; pt2-027)"
     personal_data: false

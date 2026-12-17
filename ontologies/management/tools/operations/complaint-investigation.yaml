@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/complaint-investigation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/complaint-investigation"
 contract: "mgmt:catalog/contract/complaint-investigation"
@@ -49,10 +52,12 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). The engagement starts at journey stage 2 on the row Employment & separation to Procurement, and the findings go to the deciding role only (mgmt5-017); no operation or event id carries the engagement request yet."
+    open: false
+    open_note: "Who steps in when the investigator is the subject is settled (contract guarantee 9; fourth open register, R-02): a holder of the role who is not named; if every holder is named, the outside employee relations investigator (mgmt:role/outside-employee-relations-investigator, a candidate role), engaged through Procurement and reporting only to the deciding role. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049). The engagement starts at journey stage 2 on the row Employment & separation to Procurement, and the findings go to the deciding role only (mgmt5-017)."
 
   - id: "mgmt:operation/complaint-investigation/record-investigation-opened"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.investigation-of-own-work is draft."
     purpose: "Record that a complaint passed on for investigation is being investigated in Employment & separation."
     kind: command
     when_to_use: >-
@@ -87,6 +92,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/complaint-investigation/record-findings"
+    proposed: true
+    proposed_note: "Part of guarantee 2 and the employment-rules input row are proposed and four cited codes are draft."
     purpose: "Record the findings a person has made on an investigated complaint, including whether it is upheld."
     kind: command
     when_to_use: >-
@@ -137,6 +144,8 @@ operations:
     open_note: "What an investigation must contain, how employment rules reach it and what the people concerned are told are open (entry open questions 3, 5 and 6)."
 
   - id: "mgmt:operation/complaint-investigation/hand-over-findings-to-executives"
+    proposed: true
+    proposed_note: "Both cited codes are draft and no context-map row carries the findings to the C-level executives."
     purpose: "Pass the findings about a Management Team member below C-level to the C-level executives for their decision on the outcome."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: "No context-map row carries findings from Employment & separation to the C-level executives (entry open question 2)."
 
   - id: "mgmt:operation/complaint-investigation/read-findings"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.investigation-findings-not-recorded is draft on a proposed row."
     purpose: "Read the findings recorded for a complaint, inside Human Resources."
     kind: query
     when_to_use: >-
@@ -217,6 +228,6 @@ events:
     counterpart: "mgmt:subdomain/governance"
     operation: "mgmt:operation/complaint-investigation/record-findings"
 open_questions:
-  - "No event is defined. The complaint arrives from Governance on a context-map row whose cross-domain contract Governance has not written; the findings for the C-level executives have no row (contract open question 2)."
-  - "No operation chooses another investigator when the investigator is the subject (contract open question 1)."
+  - "Two events are consumed from Governance: the code of conduct in force, and a complaint about a Management Team member below C-level, each on its cross-domain contract. The findings for the C-level executives have no row (contract open question 2)."
+  - "Who steps in when the investigator is the subject is settled (contract guarantee 9; R-02); no operation or event carries the engagement request for the outside investigator yet (mgmt5-017)."
   - "The capability is AI-assisted: every command allows an AI agent only with a person, and no approval block is set; the person who records the findings is the one who makes them."

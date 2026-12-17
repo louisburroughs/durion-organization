@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/operating-procedure-documentation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/operating-procedure-documentation"
 contract: "mgmt:catalog/contract/operating-procedure-documentation"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/operating-procedure-documentation/read-operating-rule"
+    proposed: true
+    proposed_note: "Guarantee 2 and the code operating-rule-not-documented are Proposed."
     purpose: "Read a published operating rule or procedure and its named owner."
     kind: query
     when_to_use: >-
@@ -39,11 +44,13 @@ operations:
         - "mgmt:role/brand-communications-steward"
         - "mgmt:role/compliance-officer"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Every team reads the organization ontology; which roles in the other teams is for their domain agents."
 
   - id: "mgmt:operation/operating-procedure-documentation/propose-rule-text"
+    proposed: true
+    proposed_note: "Guarantee 2, the output row \"The written text, awaiting approval\" and the code operating-rule-contradicts-catalog are Proposed."
     purpose: "Write the catalog text of a decided operating rule or procedure from the recorded decision."
     kind: command
     when_to_use: >-
@@ -89,6 +96,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/operating-procedure-documentation/approve-rule-text"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the rows for the named owner are Proposed; no owner is named (contract open question 1)."
     purpose: "Approve the written text of a rule as its named owner, so that it is authoritative."
     kind: command
     when_to_use: >-
@@ -131,6 +140,8 @@ operations:
     open_note: "Who the named owner of each rule is, and whether the owner's and the catalog steward's approval are one act, are open (contract open question 1)."
 
   - id: "mgmt:operation/operating-procedure-documentation/decline-rule-text"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 2 and the codes operating-rule-text-not-approved-by-owner and operating-rule-owner-not-named are Proposed."
     purpose: "Decline a written text that does not state the decided rule."
     kind: command
     when_to_use: >-
@@ -167,6 +178,8 @@ operations:
     open_note: "Who the named owner of each rule is, is open (contract open question 1)."
 
   - id: "mgmt:operation/operating-procedure-documentation/publish-operating-rule"
+    proposed: true
+    proposed_note: "Preconditions 3 and 4, guarantee 2 and two codes are Proposed; what publication to every team requires is open."
     purpose: "Publish an approved rule or procedure in the knowledge catalog with its named owner."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Shareholder vote administration" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/shareholder-vote-administration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # until a person certifies it; the rules of a vote are not recorded, so no count decides here.
 
 id: "mgmt:tools/operations/shareholder-vote-administration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/shareholder-vote-administration"
 contract: "mgmt:catalog/contract/shareholder-vote-administration"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/shareholder-vote-administration/propose-voting-materials"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed; draft code mgmt.undecided.shareholder-vote-rules-not-recorded."
     purpose: "Prepare the notice and voting materials for a matter identified as needing a shareholder or investor vote, and put them to the accountable role holder."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "The rules of a vote are not recorded (contract open question 1). Whether a matter needs a vote is identified where it is led, not here (Strategy & Governance 9); the share register sits in Governance (Strategy & Governance 8)."
 
   - id: "mgmt:operation/shareholder-vote-administration/approve-voting-materials"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.undecided.shareholder-vote-rules-not-recorded."
     purpose: "Approve the notice and voting materials that have passed the disclosure gate."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "Whether and how the voting materials pass the disclosure gate is not recorded (entry open question 7)."
 
   - id: "mgmt:operation/shareholder-vote-administration/decline-voting-materials"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.declined.voting-materials-not-approved."
     purpose: "Decline the prepared notice and voting materials."
     kind: command
     when_to_use: >-
@@ -149,6 +158,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/shareholder-vote-administration/issue-vote-notice"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed; draft code mgmt.not-ready.voting-materials-not-approved."
     purpose: "Send the approved notice and voting materials to those entitled to vote."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: "The notice a vote needs and who is entitled to it are not recorded (contract open question 1)."
 
   - id: "mgmt:operation/shareholder-vote-administration/record-vote-count"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are proposed; draft code mgmt.not-found.shareholder-vote-not-found."
     purpose: "Record the votes cast by those entitled to vote, and the count."
     kind: command
     when_to_use: >-
@@ -239,6 +252,8 @@ operations:
     open_note: "Quorum, the majority needed and consent in writing are not recorded, so how a count decides is open (contract open question 1). The capability's secondary mode is deterministic; whether counting needs an approval step is for the Technical Team's method and the steward."
 
   - id: "mgmt:operation/shareholder-vote-administration/approve-vote-outcome"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 3 are proposed; draft code mgmt.undecided.vote-outcome-disputed; who certifies is open (contract open questions 2 to 4)."
     purpose: "Certify the outcome of a vote and pass it on to be recorded in the corporate records and reported to investors."
     kind: command
     when_to_use: >-
@@ -282,6 +297,8 @@ operations:
     open_note: "Who certifies (the Investor relations officer or the Corporate secretary), whether the outcome shows how a named investor voted, and the missing context-map rows to Governance and to the matter's lead are open (contract open questions 2, 3 and 4)."
 
   - id: "mgmt:operation/shareholder-vote-administration/read-vote-outcome"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed; draft code mgmt.not-found.shareholder-vote-not-found."
     purpose: "Read the certified outcome of a vote on a matter."
     kind: query
     when_to_use: >-

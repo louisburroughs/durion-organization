@@ -1,4 +1,6 @@
-# Tool design for the capability "Pipeline ontology checks". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/pipeline-ontology-checks, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Ontology check integration's (CI/CD practices & pipeline tooling), not an operation here.
 
 id: "tech:tools/operations/pipeline-ontology-checks"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/ontology-quality-toolsmith
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/pipeline-ontology-checks"
 contract: "tech:catalog/contract/pipeline-ontology-checks"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"
+    proposed: true
+    proposed_note: "The line with Ontology check integration is open (contract open question 3)."
     purpose: "Make a release of ontology checks, packaged from validated measurements, available to CI/CD practices & pipeline tooling."
     kind: command
     when_to_use: >-
@@ -66,6 +71,8 @@ operations:
     open_note: "Contract open question 3: the line with Ontology check integration. The onward route is settled (Knowledge Engineering 3). Coverage meaning settled (Experimentation & Innovation 9); tech.undecided.coverage-meaning-not-agreed removed (open-register-2 CONFIRMATIONS.md point 16)."
 
   - id: "tech:operation/pipeline-ontology-checks/check-ontology"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed and tech.not-ready.pipeline-ontology-checks-not-published sits on a proposed error row of the contract."
     purpose: "Run the released ontology checks on a team's own ontology in the team's pipeline and give the team the findings."
     kind: query
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-ontology-checks/list-pipeline-ontology-checks"
+    proposed: true
+    proposed_note: "Its one error, tech.not-ready.pipeline-ontology-checks-not-published, sits on a proposed error row of the contract."
     purpose: "List the released pipeline ontology checks and what each tests, or that none is released yet."
     kind: query
     when_to_use: >-

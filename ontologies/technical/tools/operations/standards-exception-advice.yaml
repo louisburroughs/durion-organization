@@ -1,4 +1,6 @@
-# Tool design for the capability "Standards exception advice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/standards-exception-advice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # Standards, never as a command that needs approval.
 
 id: "tech:tools/operations/standards-exception-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/standards-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/standards-exception-advice"
 contract: "tech:catalog/contract/standards-exception-advice"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/standards-exception-advice/check-exception-effect"
+    proposed: true
+    proposed_note: "Its only guarantee, 4, is Proposed, its output and one input are Proposed rows and three cited codes are draft."
     purpose: "Prepare an analysis of the technical effect of a requested exception to an approved standard, for the Standards proposer."
     kind: query
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "What the analysis covers is open, as is what the advice holds (contract open question 8)."
 
   - id: "tech:operation/standards-exception-advice/issue-exception-advice"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed, four cited codes are draft, and what the advice holds is open (contract open questions 6 to 8)."
     purpose: "Give Standards the Technical Team's advice on the technical effect of a team's requested exception to an approved standard."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "What the advice holds and by when, whether the team also receives it, and how it is kept for later revision are open (contract open questions 6 to 8). No advice is given on an exception to a security policy or a legal obligation (Shared Operations 3)."
 
   - id: "tech:operation/standards-exception-advice/read-exception-advice"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed, two cited codes are draft, and contract open question 6 is open."
     purpose: "Read the advice the Technical Team gave on a team's requested exception to an approved standard."
     kind: query
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
 
 events:
   - id: "tech:event/standards-exception-advice/exception-advice-given"
+    proposed: true
+    proposed_note: "The Exposed row for the exception advice is Proposed in part (what the advice holds)."
     direction: emits
     fact: "The exception advice"
     personal_data: false
@@ -181,5 +192,4 @@ open_questions:
   - "No operation gives advice to a team before it asks Standards, as pt:journey/standards-exception stages it (contract open question 2)."
   - "No operation advises on a shortfall, though the Management graph uses this capability for one (contract open question 3)."
   - "No operation keeps a register of advice or of granted exceptions; the kept advice is read through read-exception-advice only (contract open question 7)."
-  - "The Management side (mgmt:capability/standards-exception-and-non-conformance-handling) has no event id for receiving the advice; the two sides' ids are to be aligned by the main session."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

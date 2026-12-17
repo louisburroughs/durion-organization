@@ -1,4 +1,6 @@
-# Tool design for the capability "Succession case preparation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/succession-case-preparation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # the Management Team yet, so the hand-over operation is open and emits no event.
 
 id: "pt:tools/operations/succession-case-preparation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/continuity-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/succession-case-preparation"
 contract: "pt:catalog/contract/succession-case-preparation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/succession-case-preparation/propose-succession-case"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 4 and 7): the forecast's source is open; guarantee 2 is proposed; four draft codes."
     purpose: "Set out the team's situation, the options and the evidence as a draft for the members to write their succession case from."
     kind: command
     when_to_use: >-
@@ -88,6 +93,8 @@ operations:
     open_note: "Contract open questions 2, 4 and 7: what a case must hold; what it may say about named members; the forecast has no agreed route."
 
   - id: "pt:operation/succession-case-preparation/record-succession-case"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 4 and 5); guarantee 2 is proposed; three undecided codes."
     purpose: "Record the succession case the members have written: the team's situation and its options, and where it is so, that the team can no longer run its product."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "Contract open questions 2, 4 and 5: what a case must hold; what it may say about named members; whether it can be changed. The team's consensus is checked at hand-over, not here (pt3-040)."
 
   - id: "pt:operation/succession-case-preparation/hand-over-succession-case"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 4): no agreed message carries the case; precondition 3 is proposed; four draft codes."
     purpose: "Give the recorded succession case to the Management Team as a ground for its succession decision."
     kind: command
     when_to_use: >-
@@ -180,6 +189,8 @@ operations:
     open_note: "Contract open questions 1 and 4: no context-map row carries the case; what the Management Team may see about named members. The team's consensus is required first (pt3-040)."
 
   - id: "pt:operation/succession-case-preparation/read-succession-case"
+    proposed: true
+    proposed_note: "Open (contract open question 4); guarantee 2 is proposed; two draft codes."
     purpose: "Read the product's recorded succession case."
     kind: query
     when_to_use: >-
@@ -219,5 +230,5 @@ events: []
 open_questions:
   - "No event is written: no context-map row leaves Product succession & continuity for the Management Team and no cross-domain contract carries the succession case (contract open question 1). The hand-over operation names the graph's destination and stays open; the Portfolio steward is not a caller of any operation."
   - "No command carries an approval block: the mode is AI-assisted. Recording the case is its own operation, which no AI agent may call."
-  - "The case is flagged as personal data as a precaution, because it concerns members' futures; the Management Team's contract marks the ground for a decision as holding none. The flags have not been reviewed by Data Management & Security."
+  - "The case is flagged as personal data as a precaution, because it concerns members' futures; the Management Team's contract marks the ground for a decision as holding none. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "Settled (third open register pt3-040, 10 December 2026): the hand-over requires the team's consensus to submit the case, read from Consensus decisions & escalation; recording the case does not."

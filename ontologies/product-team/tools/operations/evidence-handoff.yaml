@@ -1,4 +1,6 @@
-# Tool design for the capability "Evidence handoff" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/evidence-handoff, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # the handoff waits on.
 
 id: "pt:tools/operations/evidence-handoff"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/practitioner-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/evidence-handoff"
 contract: "pt:catalog/contract/evidence-handoff"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/evidence-handoff/record-evidence-package"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part: that the Practitioner researcher is told what is missing."
     purpose: "Gather the held evidence for a rule, term or gap into one package, each piece with its provenance."
     kind: command
     when_to_use: >-
@@ -75,6 +80,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 4): provenance names a pseudonymous research record; names stay in the restricted research store. The error code for provenance that would name a practitioner is `pt.not-permitted.practitioner-named-in-provenance`, defined in errors.md."
 
   - id: "pt:operation/evidence-handoff/hand-over-evidence-package"
+    proposed: true
+    proposed_note: "Guarantee 5 is proposed and the code pt.not-found.evidence-package-not-found is draft; what follows an incomplete package is open (contract open question 3)."
     purpose: "Hand a recorded evidence package to Catalog stewardship & change control for the catalog to consider."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "What follows a review that finds a package incomplete is not recorded (contract open question 3)."
 
   - id: "pt:operation/evidence-handoff/read-evidence-package"
+    proposed: true
+    proposed_note: "Output row \"The review afterwards\" is proposed and the codes pt.not-found.evidence-package-not-found and pt.undecided.catalog-entries-on-withdrawn-source are draft."
     purpose: "Read an evidence package with the provenance of each piece and whether the Catalog steward has reviewed it."
     kind: query
     when_to_use: >-
@@ -157,5 +166,5 @@ events:
 
 open_questions:
   - "No event is emitted: the row 'evidence' runs inside the Product Ontology domain (shared kernel), so no cross-domain contract carries it. One method release is consumed on the row 'domain agent methods' (second confirmation cycle, 10 December 2026, Q-055): taking a method version stays the team's choice and is never a precondition of record-evidence-package."
-  - "The personal-data flags (none) assume provenance does not name a practitioner; that is open (contract open question 1) and not reviewed by Data Management & Security."
+  - "The personal-data flags (none) rest on Product Ontology 4 (contract guarantee 7): provenance names a pseudonymous research record, never the practitioner. Whether a pseudonymous reference is personal data under the applicable US state law is not in the RAG (contract open question 1). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "No operation records the outcome of the Catalog steward's review beyond the approval block; what the review decides is open (contract open question 3)."

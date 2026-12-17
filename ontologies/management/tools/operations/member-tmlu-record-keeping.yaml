@@ -1,4 +1,6 @@
-# Tool design for the capability "Member TMLU record keeping" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/member-tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -16,9 +18,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036); BOARD-ANSWERS.md (C-01)
 
 id: "mgmt:tools/operations/member-tmlu-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-responsibilities-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/member-tmlu-record-keeping"
 contract: "mgmt:catalog/contract/member-tmlu-record-keeping"
@@ -62,6 +65,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record"
+    proposed: true
+    proposed_note: "mgmt.not-found.member-tmlu-record-not-found is draft and its error row is proposed."
     purpose: "Tell the facts of a member's TMLU record (that it exists, its status and dates, whether it is closed, its retention status, any legal hold, and commitment facts: capacity and availability), never its content."
     kind: query
     when_to_use: >-
@@ -107,6 +112,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/read-member-tmlu-content"
+    proposed: true
+    proposed_note: "Open: no role stands for a member as such, so the caller is a candidate; mgmt.not-found.member-tmlu-record-not-found is draft."
     purpose: "Let a Management Team member read the content of any member's TMLU inside the team's own TMLU records."
     kind: query
     when_to_use: >-
@@ -137,9 +144,11 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "R-17 names every Management Team member, but the graph has no role for a team member as such, so the caller listed is a candidate only. The Board confirmed R-17 with safeguards (K-09, 10 December 2026): reads only for the team's own work, every read logged, no AI agent reads the content, no copies. Data Management & Security has not reviewed it."
+    open_note: "R-17 names every Management Team member, but the graph has no role for a team member as such, so the caller listed is a candidate only. The Board confirmed R-17 with safeguards (K-09, 10 December 2026): reads only for the team's own work, every read logged, no AI agent reads the content, no copies. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
+    proposed: true
+    proposed_note: "mgmt.not-found.member-tmlu-record-not-found is draft and its error row is proposed."
     purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open: false
 
   - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-legal-hold"
+    proposed: true
+    proposed_note: "Open (contract open question 3); the source of the hold is proposed and mgmt.not-found.member-tmlu-record-not-found is draft."
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
     kind: command
     when_to_use: >-
@@ -199,6 +210,8 @@ operations:
     open_note: "No context-map row carries the hold; how the team confirms it to Records management & retention is not described."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/dispose-member-tmlu-record"
+    proposed: true
+    proposed_note: "Open (contract open question 3; the period needs evidence); the source of the schedule and the hold is proposed and mgmt.not-found.member-tmlu-record-not-found is draft."
     purpose: "Dispose of a TMLU record, from a list prepared with AI help, when the retention schedule allows it, no legal hold covers it and a person has approved."
     kind: command
     when_to_use: >-
@@ -244,6 +257,8 @@ operations:
     open_note: "The period is set (P-29) and mgmt.undecided.member-tmlu-record-retention-period is no longer raised; P-29 is marked as needing evidence. Still open: no context-map row carries the schedule or a hold from Records management & retention."
 
   - id: "mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original"
+    proposed: true
+    proposed_note: "mgmt.not-found.member-tmlu-record-not-found is draft and its error row is proposed."
     purpose: "Hand the original of a Management TMLU record over to Governance when a termination case concerning the member opens; the team keeps a copy and records only the fact of the hand-over."
     kind: command
     when_to_use: >-
@@ -280,7 +295,7 @@ operations:
         - "mgmt:role/management-responsibilities-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Who covers the governance role when its holder is the member concerned: R-41 (pt3-081) names the Corporate secretary, or another member the team names by consensus if one person holds both roles; settled for every team (fourth open register tech4-043 (a)). The copy is kept as long as its record (P-44, mgmt3-085). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
 
 events:
@@ -293,8 +308,8 @@ events:
     operation: "mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original"
 
 open_questions:
-  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or Membership & hiring; the row to Governance for the original (open register mgmt2-065) is between two subdomains of the Management Team and has no cross-domain contract."
+  - "The case-start notice is consumed under mgmt:catalog/contract/employment-separation-to-responsibilities-tmlus-case-start-notice. No other event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or Membership & hiring; the row to Governance for the original (open register mgmt2-065) is between two subdomains of the Management Team and has no cross-domain contract."
   - "The mode is deterministic with a secondary ai-led-human-approved (graph); every command is closed to AI agents but disposal, which an AI-prepared list may start and a person approves. An AI agent may read only the facts listed on check-member-tmlu-record (open register mgmt2-064)."
-  - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."
+  - "TMLU records are personal data held in the team. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "The access grant for an AI agent on check-member-tmlu-record lists exactly the facts in its outputs (open register mgmt2-064); it is recorded in Identity & access management."
   - "mgmt.undecided.management-tmlu-not-ratified is no longer raised by any operation here (second confirmation cycle, Q-001)."

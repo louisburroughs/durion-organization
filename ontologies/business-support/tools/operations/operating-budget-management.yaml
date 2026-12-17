@@ -1,4 +1,6 @@
-# Tool design for the capability "Operating budget management". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/operating-budget-management, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # and the result is about a planned vacancy, never about a person.
 
 id: "bss:tools/operations/operating-budget-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-budget-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/operating-budget-management"
 contract: "bss:catalog/contract/operating-budget-management"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/operating-budget-management/check-vacancy-budget-fit"
+    proposed: true
+    proposed_note: "The input row for the cost of the planned vacancy is Proposed in part (how it is made up), and open questions 3 and 4 are open."
     purpose: "Set the cost of a planned vacancy against the team's operating budget and say whether it fits."
     kind: query
     when_to_use: >-
@@ -149,5 +154,5 @@ open_questions:
   - "The context-map row for spend reported against the team's budget (Management Team into Team budget & profit-share allocation) belongs to tracking spending, outside this journey."
   - "The operation record-vacancy-budget-confirmation was removed by the decision of 5 December 2026 (no budget confirmation), as was record-budget-confirmation in Hiring under corporate procedures. No operation records the result of the check: where it is recorded, and for how long a result of fits stands, is contract open question 3."
   - "Setting the operating budget and managing spending through the period (bss:journey/operating-budget-cycle) have no operation here."
-  - "Steward survey, Team Management 9, 11 and 12 (7 December 2026) are in the contract (guarantees 7, 9 and 10) but have no operation yet: the budget check before a staffing need or outside help, passing the agreed budget to the books as a fact the team owns (no context-map row to Bookkeeping, so no event), and confirming the team's own orders, claims and card spend (no capability holds it)."
+  - "Steward survey, Team Management 9, 11 and 12 (7 December 2026) are in the contract (guarantees 7, 9 and 10) but have no operation yet: the budget check before a staffing need or outside help, passing the agreed budget to the books as a fact the team owns (the context-map row to Accounting & financial reporting exists; no cross-domain contract yet, so no event), and confirming the team's own orders, claims and card spend (no capability holds it)."
   - "Steward survey, People Enablement 9 and Service Management 1 (7 December 2026) are in the contract (guarantees 11 and 12) but have no operation: a purchase by a service-owning role within the agreed budget and the Management Team's limits, with no consensus per purchase, and outside help in a coaching or legal shortfall bought from the team's own budget. No capability yet holds the team's own purchases (contract open question 11)."

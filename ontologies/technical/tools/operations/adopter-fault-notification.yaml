@@ -1,4 +1,6 @@
-# Tool design for the capability "Adopter fault notification". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/adopter-fault-notification, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # component, acts in a product, requires a team to act or handles a vulnerability.
 
 id: "tech:tools/operations/adopter-fault-notification"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/innovation-disseminator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/adopter-fault-notification"
 contract: "tech:catalog/contract/adopter-fault-notification"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/adopter-fault-notification/propose-adopter-fault-warning"
+    proposed: true
+    proposed_note: "Inputs \"The reported or found fault\" and \"The adopting teams\" and the output row are Proposed; the route of a fault report and what the guidance says are open; three draft codes."
     purpose: "Draft a warning, with guidance on what to do, to the teams that adopted a packaged innovation whose fault has been confirmed, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -82,6 +87,8 @@ operations:
     open_note: "Scope and the overlap with Component advisory and withdrawal are settled (Experimentation & Innovation 3 and 4); the route of a fault report and what the guidance says are open (contract open questions 5 and 6)."
 
   - id: "tech:operation/adopter-fault-notification/approve-adopter-fault-warning"
+    proposed: true
+    proposed_note: "Precondition 5 and guarantee 1 are Proposed; how teams not in the register are reached is open (contract open question 4); three draft codes."
     purpose: "Approve the drafted warning, so that it is sent to every adopting team the register shows."
     kind: command
     when_to_use: >-
@@ -105,7 +112,7 @@ operations:
         required: always
     outputs:
       - fact: "The adopter fault warning"
-        to: "open"
+        to: "pt:subdomain/product-engineering"
         personal_data: false
       - fact: "That a warning was issued, and to which teams"
         to: "tech:subdomain/packaging-dissemination"
@@ -113,7 +120,7 @@ operations:
       - fact: "A security-relevant finding"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: false
-        note: "Sent once, to Vulnerability tracking, which tells the owning team (Experimentation & Innovation 5); no context-map row yet."
+        note: "Sent once, to Vulnerability tracking, which tells the owning team (Experimentation & Innovation 5), on the row 'Security-relevant findings from adopters' fault reports, once, for vulnerability tracking'."
     preconditions: [3, 4, 5]
     guarantees: [1, 2, 3, 5, 8]
     errors:
@@ -134,9 +141,11 @@ operations:
       moment: before_effect
       what_is_approved: "The warning and guidance sent to the adopting teams."
     open: true
-    open_note: "Where a security-relevant finding goes is settled (Experimentation & Innovation 5); teams not in the register, and the missing rows to Product engineering and to Security operations & incident response, are open (contract open questions 3, 4 and 5)."
+    open_note: "Where a security-relevant finding goes is settled (Experimentation & Innovation 5); how teams not in the register are reached is open (contract open question 4); the warning goes out on the row 'packaged reusable assets' and the finding on its own row (contract open questions 3 and 5)."
 
   - id: "tech:operation/adopter-fault-notification/decline-adopter-fault-warning"
+    proposed: true
+    proposed_note: "Precondition 5 and guarantee 1 are Proposed; both codes are draft."
     purpose: "Record that the drafted warning is not accepted, so that nothing is sent."
     kind: command
     when_to_use: >-
@@ -178,6 +187,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/adopter-fault-notification/list-innovation-adopters"
+    proposed: true
+    proposed_note: "The output row \"The adopting teams\" is Proposed; contract open questions 4 and 5; three draft undecided codes."
     purpose: "List the teams the register shows as having adopted the faulty packaged innovation."
     kind: query
     when_to_use: >-
@@ -211,6 +222,8 @@ operations:
     open_note: "Contract open questions 4 and 5: teams not in the register, and no row from Reusable frameworks & components."
 
   - id: "tech:operation/adopter-fault-notification/read-adopter-fault-warning"
+    proposed: true
+    proposed_note: "Guarantee 1 and the output row \"That a warning was issued, and to which teams\" are Proposed; both codes are draft."
     purpose: "Read a drafted or issued warning, its standing and the teams it went to."
     kind: query
     when_to_use: >-
@@ -243,7 +256,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is emitted: no cross-domain contract carries a fault warning to a Product Team; the row 'packaged reusable assets' is not recorded as carrying it."
-  - "No operation corrects or withdraws the packaged innovation: by Experimentation & Innovation 3 that sits in Packaging & dissemination while the item is only a packaged innovation, but no capability of the subdomain is named for it (contract open question 1); for an item in the maintained reusable set it sits in Reusable frameworks & components."
+  - "No event is emitted yet: the cross-domain contract tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets carries the fault warning to Product engineering (Exposed, fourth row), and no event id is named for it."
+  - "No operation corrects or withdraws the packaged innovation: by Experimentation & Innovation 3 that sits in Packaging & dissemination while the item is only a packaged innovation, in Innovation packaging (open register, tech-046; The Board, R-47); for an item in the maintained reusable set it sits in Reusable frameworks & components."
   - "No event carries the security-relevant finding to Vulnerability tracking: no cross-domain contract exists for it yet."
-  - "No review of the personal-data flags by Data Management & Security has been done; whether a fault report carries customer or incident data is not recorded."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. Whether a fault report carries customer or incident data is not recorded."

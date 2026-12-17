@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/recruiting-partner-search.
 
 id: "bss:tools/operations/recruiting-partner-search"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/recruiting-partner-search"
 contract: "bss:catalog/contract/recruiting-partner-search"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/recruiting-partner-search/propose-partner-recommendation"
+    proposed: true
+    proposed_note: "Open: the input \"Hiring need\" is Proposed in part (what makes a partner fit); draft code delegated-limit-values."
     purpose: "Search for outside recruiting partners that fit a team's hiring need and prepare the recommendation, or the finding that none fits."
     kind: command
     when_to_use: >-
@@ -31,7 +36,7 @@ operations:
         from: "pt:subdomain/membership-hiring"
         personal_data: false
         required: always
-        note: "Proposed in the contract: the sources name the team, not the subdomain."
+        note: "Arrives as `pt:event/member-selection-and-hiring/partner-search-requested` (bss3-025; bss5-054)."
       - fact: "Hiring need"
         from: "pt:subdomain/membership-hiring"
         personal_data: false
@@ -71,6 +76,8 @@ operations:
     open_note: "What makes a partner fit a need is open (contract open question 2). The vendor security and privacy checks are conditions of engaging, not of the recommendation (People Enablement 10)."
 
   - id: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
+    proposed: true
+    proposed_note: "Guarantee 1 and the output \"Fitting recruiting partners, with the sourcing advice\" are Proposed in part (each recommendation approved); draft code delegated-limit-values."
     purpose: "Approve the recommendation, or the notice that no partner fits, so that the team receives it."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/recruiting-partner-search/hand-over-partner-requirements"
+    proposed: true
+    proposed_note: "Its only input row, \"Hiring need\", is Proposed in part in the contract (what makes a partner fit is open); the strict reading of a part-Proposed row applies."
     purpose: "Pass what the team needs from a partner to Sourcing & purchasing advice, so the team gets the same sourcing advice as for any other outside service."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/recruiting-partner-search/read-partner-recommendation"
+    proposed: true
+    proposed_note: "Guarantee 1 and the output \"Fitting recruiting partners, with the sourcing advice\" are Proposed in part."
     purpose: "Let the requesting team read the approved recommendation or the notice that no partner fits."
     kind: query
     when_to_use: >-
@@ -202,6 +213,8 @@ operations:
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    proposed: true
+    proposed_note: "The home design emits nothing to Recruiting partner sourcing and the cited contract's row names no such reader (B6); the emitting side is open."
     direction: consumes
     fact: "Check results for a partner who will handle personal data"
     personal_data: false
@@ -210,6 +223,8 @@ events:
     operation: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
   # Fourth open register, bss4-054: the privacy impact check result, read-only, as for the vendor check (bss4-055).
   - id: "bss:event/data-protection-impact-checks/privacy-check-result-approved"
+    proposed: true
+    proposed_note: "It cites the capability contract, not a contract between domains (fourth open register, bss4-054: no second contract)."
     direction: consumes
     fact: "Check results for a partner who will handle personal data"
     personal_data: false
@@ -218,8 +233,10 @@ events:
     operation: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
   # Fourth open register, pt4-041 and bss4-014: the hand-back to the team (Proposal id from pt4-041).
   - id: "bss:event/recruiting-partner-search/partner-recommendation-approved"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part, and marks the event id a Proposal (pt4-041; B7)."
     direction: emits
-    fact: "Fitting recruiting partners, with the sourcing advice"
+    fact: "Fitting recruiting partners, with the sourcing advice and the check results"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners"
     counterpart: "pt:subdomain/membership-hiring"
@@ -234,11 +251,11 @@ events:
     operation: "bss:operation/recruiting-partner-search/propose-partner-recommendation"
 
 open_questions:
-  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn on both maps (third open register, bss3-025). The fourth open register (bss4-014, pt4-041) writes its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, and emits the hand-back as `bss:event/recruiting-partner-search/partner-recommendation-approved` (a Proposal id), which the Product Team reads in `pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners`. The team's request for a search arrives as `pt:event/member-selection-and-hiring/partner-search-requested` (fifth open register, bss5-054; `pt-management`'s id); it warns 'consumed, not emitted' until the Product Team emits it."
+  - "The row \"Recruiting partner sourcing to Membership & hiring\" is drawn on both maps (third open register, bss3-025). The fourth open register (bss4-014, pt4-041) writes its cross-domain contract, `bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners`, and emits the hand-back as `bss:event/recruiting-partner-search/partner-recommendation-approved` (a Proposal id), which the Product Team reads in `pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners`. The team's request for a search arrives as `pt:event/member-selection-and-hiring/partner-search-requested` (fifth open register, bss5-054; `pt-management`'s id)."
   - "The vendor check result is read from `vendor-assessment-result-approved`, which the third open register (bss3-024) adds read-only to the vendor security requirements contract. The fourth open register (bss4-055 A) keeps that citation: no People Enablement to Security policy & risk contract is written. The event warns 'consumed, not emitted' until `approve-vendor-assessment-result` emits it."
   - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
   - "hand-over-partner-requirements has no error code: the contract names no failure for it."
-  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12) and their results go to the team in the same hand-back as the fitting partners (bss3-025). The privacy impact check result is read from `bss:event/data-protection-impact-checks/privacy-check-result-approved` (fourth open register, bss4-054), citing the data protection impact checks contract read-only (as bss4-055 does for the vendor check); it warns 'consumed, not emitted' until `approve-privacy-check-result` emits it. Still open: no error code covers a choice asked for before the results are known."
+  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12) and their results go to the team in the same hand-back as the fitting partners (bss3-025). The privacy impact check result is read from `bss:event/data-protection-impact-checks/privacy-check-result-approved` (fourth open register, bss4-054), citing the data protection impact checks contract read-only (as bss4-055 does for the vendor check). Still open: no error code covers a choice asked for before the results are known."
   - "The outside-buying limit has no value, so a partner's fee cannot be tested against it (bss.undecided.delegated-limit-values)."
   - "Whether a partner must hold a licence or registration to place candidates is open; US states and Canadian provinces not listed (contract open question 4)."

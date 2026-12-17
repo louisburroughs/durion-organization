@@ -1,4 +1,6 @@
-# Tool design for the capability "Authorized venture handover". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/authorized-venture-handover, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a team, moves a member, commits funding or assigns intellectual property.
 
 id: "pt:tools/operations/authorized-venture-handover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/venture-proposer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/authorized-venture-handover"
 contract: "pt:catalog/contract/authorized-venture-handover"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/authorized-venture-handover/propose-venture-handover-material"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 4); guarantee 5 is proposed in part; two draft codes, one of them pt.undecided.proposing-member-joining-venture."
     purpose: "Put together what passes with an authorized venture: the proposal, the drafted ontology and what the proposing team learned."
     kind: command
     when_to_use: >-
@@ -78,10 +83,12 @@ operations:
     open_note: "Contract open questions 1 and 4: members joining the venture; what the team's findings hold."
 
   - id: "pt:operation/authorized-venture-handover/hand-over-authorized-venture"
+    proposed: true
+    proposed_note: "Open (contract open questions 2, 3 and 5): the receiver is open; guarantee 5 is proposed in part; three draft codes."
     purpose: "Pass the venture material to whoever takes up the authorized venture."
     kind: command
     when_to_use: >-
-      Use it when the venture is authorized and those who take it up are known: for a new Product Team, the first members Product portfolio management has formed.
+      Use it when the venture is authorized and those who take it up are known: for a new Product Team, the first members formed in Product portfolio management.
     when_not_to_use: >-
       Never use it before authorization or before a receiver is known.
       It assigns no intellectual property, forms no team and moves no member: those sit in Product portfolio management.
@@ -102,7 +109,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: conditional
-        note: "When the venture needs IP from outside Durion; the hand-over waits for it (Strategy & Governance 13). The code for a missing assignment, `pt.not-ready.venture-ip-assignment-not-executed`, is defined in errors.md."
+        note: "When the venture needs IP from outside Durion; the hand-over waits for it (Strategy & Governance 13). The code for a missing assignment is `pt.not-ready.venture-ip-assignment-not-executed`."
     outputs:
       - fact: "The proposal, the drafted ontology and what the proposing team learned"
         to: "open"
@@ -115,6 +122,7 @@ operations:
     errors:
       - "pt.not-ready.venture-not-authorized"
       - "pt.not-ready.venture-receiver-not-known"
+      - "pt.not-ready.venture-ip-assignment-not-executed"
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.undecided.proposing-member-joining-venture"
       - "pt.undecided.venture-receiver-other-than-new-team"
@@ -129,6 +137,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: who the receiver is when it is not a new Product Team; no context-map row carries the hand-over, so the receiving subdomain is open; whether the receiver acknowledges it."
 
   - id: "pt:operation/authorized-venture-handover/read-venture-handover"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.venture-handover-not-found."
     purpose: "Read whether an authorized venture has been handed over and what passed with it."
     kind: query
     when_to_use: >-
@@ -167,4 +177,4 @@ open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the hand-over to a new Product Team or to Product portfolio management (contract open question 3). The receiver is 'open' in hand-over-authorized-venture."
   - "No operation records an acknowledgement by the receiver: whether one is needed is open (contract open question 5)."
   - "No command carries an approval block: the mode is AI-assisted. Whether the Portfolio steward must agree what passes before the hand-over is a stage of pt:journey/authorized-venture-handover with an undecided gap."
-  - "One input is personal data (the identity of the first members); the flag has not been reviewed by Data Management & Security."
+  - "One input is personal data (the identity of the first members). Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

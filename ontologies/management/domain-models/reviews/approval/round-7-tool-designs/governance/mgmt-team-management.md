@@ -1,0 +1,17 @@
+# Round 7 governance: mgmt-team-management
+
+**Agree.** No objection. Accepting the 695 tool designs as steps 1a and 1b leave them breaks no recorded decision or accepted policy that I can see from Team Management's side.
+
+- **Why it is safe.** Only operations a decision settles are approved; the rest carry `proposed: true` (BRIEF, "Decided or proposed"). Mode, provider and realization stay proposals, as The Board chose on 16 December 2026 and in round 5b. A1 to A9 as settled (CONSENT, "Round 1: outcome" and "Round 2: outcome") only ever move an operation toward "proposed", so none of them approves something no decision settles.
+- **Own deadlock path.** The designs of the Management Team's own decisions keep the round 5c path (Business Support coaching; the CEO or the CTO by subject; the board of directors) and L-29 and L-29a. "The board" in these files is the board of directors, never The Board.
+- **B31, Management side.** `member-tmlu-agreement/propose-tmlu-draft` stays proposed and `open: true`, with `ai_agent: with_person` unchanged as a proposal with the mode. It is not approved, so acceptance of the file does not approve an AI agent reading a TMLU. Privacy requirement 12 (K-09: no AI agent reads, every read logged, no copies) and guarantee 10 of the `member-tmlu-record-keeping` contract stand untouched.
+- **B31, other teams.** I do not object to the four Technical kind 6 rows held as "open, no text"; they are `tech-team-management`'s and `bss-data-management-security`'s to word.
+
+## Points to name for The Board
+
+1. **B31 is not settled by a recorded decision for the Management Team's drafting operation.** C-04 (AI agents are not allowed readers of a TMLU's content) is recorded in the Technical Team's `decisions-steward-survey.md` only. K-09 and privacy requirement 12 are worded for a Management Team member reading a member's TMLU (R-17). That they also bar an AI agent, in a session a person drives, from flagging a stale term in a TMLU is the agents' reading. How a stale term is flagged without reading the content is not recorded. A choice for The Board: does C-04 hold in every team, and does it reach drafting and stale-term flagging?
+2. **Data Management & Security's condition is a reading too:** "no AI agent call takes the content of a TMLU; facts about the record are allowed" (`consent/bss-data-management-security.md`, B31). No decision draws the line between content and facts about the record.
+3. **Raised, not flagged, left as proposals with the mode:** commitment matching read unattended (Technical, Product Team) and TMLU review `with_person` (Business Support, Product Team). The contracts leave them open; no decision covers them.
+4. **A1 to A9 are the agents' readings of the brief, not recorded decisions.** A3-M (moving a point that is not the operation's own to `open_questions` and setting `open: false`) and A9 broad (rule 8 of the runtime-access policy reaches every unattended operation) go furthest beyond the brief's words. I do not object to either.
+5. **Later work, not changed in this round (B37, B33, B24):** the cell "no" for members' commitments in the accepted `new-member-onboarding` contract against "yes" in `commitment-matching`; member work shown at a walk (bss-116 against the Management contract's open question 3). The long-absence input moving to Payroll & benefits (Human Resources 16) needs agreement from `mgmt-human-resources`.
+6. **B38:** the hand-written descriptions in `permissions.yaml` and `access-capabilities.yaml` were not read in full; the record should say so.

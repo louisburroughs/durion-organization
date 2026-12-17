@@ -1,13 +1,16 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/training-provider-review, modelled on recruiting-partner-performance-review.
 #
 # Kept visible: no operation adopts, renews, ends or chooses a training provider.
 # The people-practice trainer decides (contract guarantee 3).
 
 id: "bss:tools/operations/training-provider-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/people-practice-trainer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/training-provider-review"
 contract: "bss:catalog/contract/training-provider-review"
@@ -20,6 +23,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/training-provider-review/record-provider-results"
+    proposed: true
+    proposed_note: "The inputs \"Provider's results\" and \"Measures and collection rule\" are Proposed rows of the contract; draft code provider-performance-measures."
     purpose: "Collect the results of an outside training provider whose programme has been adopted and bought."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "The collection rule and what counts as a result are not defined (contract open question 1)."
 
   - id: "bss:operation/training-provider-review/record-provider-performance-summary"
+    proposed: true
+    proposed_note: "The input \"Measures and collection rule\" is a Proposed row of the contract; two draft codes."
     purpose: "Summarise a training provider's results within the set measures and keep the summary up to date."
     kind: command
     when_to_use: >-
@@ -112,6 +119,8 @@ operations:
     open_note: "The measures are not defined; how often summaries are reviewed is not decided (contract open question 3)."
 
   - id: "bss:operation/training-provider-review/read-provider-performance-summary"
+    proposed: true
+    proposed_note: "Guarantee 5 and the output \"Notice that no provider results are held\" are Proposed; draft code no-provider-results-held."
     purpose: "Read the performance summary held for a training provider, or learn that no results are held."
     kind: query
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: "No cross-domain contract carries the summary to Vendor management advice (contract open question 2)."
 
   - id: "bss:operation/training-provider-review/list-provider-performance-summaries"
+    proposed: true
+    proposed_note: "Its only code, no-provider-results-held, is draft."
     purpose: "List the performance summaries held, so that the trainer can review them periodically."
     kind: query
     when_to_use: >-
@@ -180,6 +191,5 @@ operations:
 events: []
 
 open_questions:
-  - "The four error codes this design uses (bss.not-ready.training-provider-not-engaged, bss.not-found.no-provider-results-held, bss.declined.provider-review-does-not-decide, bss.undecided.provider-performance-measures) are not yet defined; they are listed in the notes file of the open-register apply for the Business Support knowledge steward."
   - "No event is written: no cross-domain contract carries the advice row from Vendor management advice."
   - "The periodic review has no operation of its own; in this mode it shows only as the approval block."

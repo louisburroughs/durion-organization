@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/equipment-disposal"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-technology-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/equipment-disposal"
 contract: "mgmt:catalog/contract/equipment-disposal"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/equipment-disposal/check-legal-hold"
+    proposed: true
+    proposed_note: "Cites precondition 2 (Proposed: registration on purchase is not yet written) and a code on a Proposed error row."
     purpose: "Find out whether a legal hold covers company data on a piece of equipment due to leave use."
     kind: query
     when_to_use: >-
@@ -45,6 +50,8 @@ operations:
     open_note: "The hold check crosses on the context-map row from the Business Support Team to Workplace technology & support (Data Management & Security 14; open register bss-059; contract open question 2)."
 
   - id: "mgmt:operation/equipment-disposal/propose-disposal"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 4 and 6); cites precondition 2 (Proposed) and three draft codes."
     purpose: "Prepare the removal of company data and the disposal of a piece of equipment for a role holder to confirm."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Wiping is disposal of copies once records are preserved, with no retention period to pass (Data Management & Security 14); how preservation is confirmed, the removal method and the state rules are open (contract open questions 1, 4 and 6)."
 
   - id: "mgmt:operation/equipment-disposal/approve-data-removal"
+    proposed: true
+    proposed_note: "Open (contract open question 5); cites guarantee 2 (Proposed, rests on the mode) and the draft code mgmt.declined.data-removal-not-accepted."
     purpose: "Confirm that company data has been removed from a piece of equipment."
     kind: command
     when_to_use: >-
@@ -134,6 +143,8 @@ operations:
     open_note: "What follows when the role holder does not accept the removal is open (contract open question 5)."
 
   - id: "mgmt:operation/equipment-disposal/dispose-equipment"
+    proposed: true
+    proposed_note: "Open (contract open question 3); cites precondition 2 and guarantee 2 (Proposed), a Proposed output and four draft codes."
     purpose: "Take the equipment out of use, dispose of it by the confirmed route and record the disposal."
     kind: command
     when_to_use: >-
@@ -181,6 +192,8 @@ operations:
     open_note: "No context-map row carries the report for the books (contract open question 3); the state the register shows after disposal is not defined."
 
   - id: "mgmt:operation/equipment-disposal/read-disposal-record"
+    proposed: true
+    proposed_note: "Open (contract open question 2); the output \"Evidence of disposal\" is Proposed and bss.undecided.disposal-evidence-from-holder is draft."
     purpose: "Show that a piece of equipment was disposed of, when and by which route."
     kind: query
     when_to_use: >-

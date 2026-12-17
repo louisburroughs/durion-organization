@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/individual-management-coaching, for
 # bss:journey/quarterly-tmlu-review, stage 4. Coaching is a service a colleague asks for and
 # never a gate. No operation stores anything said in coaching or takes anything from a TMLU review.
 
 id: "bss:tools/operations/individual-management-coaching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/self-management-coach
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/individual-management-coaching"
 contract: "bss:catalog/contract/individual-management-coaching"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/individual-management-coaching/record-coaching-request"
+    proposed: true
+    proposed_note: "What intake may record is open (contract open question 1); two draft codes are cited and the output is no row of the contract's Outputs table."
     purpose: "Record that a colleague has asked for coaching on self-management."
     kind: command
     when_to_use: "Use it when a colleague's own request for coaching on self-management reaches the Self-management coach through Service request intake, for example after a TMLU review showed a self-management need."
@@ -49,6 +54,8 @@ operations:
     open_note: "What intake may record of a confidential service is open (contract open question 1)."
 
   - id: "bss:operation/individual-management-coaching/propose-session-plan"
+    proposed: true
+    proposed_note: "The output row \"Session plan and practice material\", guarantee 6 and part of guarantee 2 are proposed; bss.undecided.coaching-content-given-to-ai is a draft code."
     purpose: "Prepare a plan and practice material for a coaching session, for the coach to use or leave."
     kind: command
     when_to_use: "Use it when the Self-management coach prepares a session for a colleague who has asked for coaching and wants help with structure and practice material."
@@ -85,6 +92,8 @@ operations:
     open_note: "What AI may be given of what a colleague says is open (contract open question 5)."
 
   - id: "bss:operation/individual-management-coaching/record-coaching-given"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and what may be kept is open (contract open question 3; draft code bss.undecided.individual-coaching-engagement-end)."
     purpose: "Record that coaching was given to a colleague, as a fact about the engagement and nothing of its content."
     kind: command
     when_to_use: "Use it when the Self-management coach has coached the colleague who asked."

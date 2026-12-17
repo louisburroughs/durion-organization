@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/governance-report-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/governance-report-handling"
 contract: "mgmt:catalog/contract/governance-report-handling"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/governance-report-handling/record-report-received"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed (it rests on the mode) and the code for handling by an AI agent is draft."
     purpose: "Record that a report about Governance has been received in Employment & separation."
     kind: command
     when_to_use: >-
@@ -54,6 +59,8 @@ operations:
     open_note: "Settled by steward survey Human Resources 5: a complaint about a member of Governance is received here as a report about Governance."
 
   - id: "mgmt:operation/governance-report-handling/check-report-route"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.governance-report-not-received is draft."
     purpose: "Check whether a received report is for the board or for investigation here, and that the investigator is not its subject."
     kind: query
     when_to_use: >-
@@ -82,10 +89,12 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Who investigates when the investigator is the subject is settled (fourth open register, R-02; complaint investigation contract, guarantee 9): a holder of the role who is not named; if every holder is named, the outside employee relations investigator. 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049)."
 
   - id: "mgmt:operation/governance-report-handling/hand-over-report-for-investigation"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed and two cited codes are draft."
     purpose: "Pass a report not about a C-level executive on for investigation, and hand the person reporting over for protection."
     kind: command
     when_to_use: >-
@@ -124,6 +133,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/governance-report-handling/hand-over-report-to-board"
+    proposed: true
+    proposed_note: "Guarantee 7 and the output row are proposed, three cited codes are draft and the route to the board of directors is not decided."
     purpose: "Take a report about a C-level executive to the board, which manages an external investigator."
     kind: command
     when_to_use: >-
@@ -156,6 +167,8 @@ operations:
     open_note: "How a report reaches the board without passing through Governance is not decided (journey stage 2 gap; entry open question 2)."
 
   - id: "mgmt:operation/governance-report-handling/hand-over-findings-to-decider"
+    proposed: true
+    proposed_note: "Guarantee 7 and the output row are proposed, four cited codes are draft and the route and the decider are open."
     purpose: "Pass the findings on a report about Governance to whoever decides the outcome."
     kind: command
     when_to_use: >-

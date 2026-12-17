@@ -1,4 +1,6 @@
-# Tool design for the capability "Change impact tracing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/change-impact-tracing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # the report waits on.
 
 id: "pt:tools/operations/change-impact-tracing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/catalog-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/change-impact-tracing"
 contract: "pt:catalog/contract/change-impact-tracing"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/change-impact-tracing/record-impact-report"
+    proposed: true
+    proposed_note: "Input row \"The text references\" (From) is proposed and the code pt.provider-unavailable.trace-source-not-readable is draft; parts that cannot be read are open (contract open question 3)."
     purpose: "Trace a change of meaning through the knowledge graph and text references, and record the impact report of what it reaches."
     kind: command
     when_to_use: >-
@@ -35,7 +40,7 @@ operations:
     when_not_to_use: >-
       It changes nothing it finds, approves nothing and orders nothing on the
       roadmap. Do not use it for an imposed change that changes no catalog
-      meaning: Product engineering assesses that (Product Evolution 3).
+      meaning: that is assessed in Product engineering (Product Evolution 3).
     inputs:
       - fact: "The change to trace"
         from: "pt:subdomain/catalog-stewardship-change-control"
@@ -51,7 +56,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Held in Contracts & MCP tool catalog, Product engineering, Customer onboarding & education and Marketing; no context-map row brings them in (contract open question 4)."
+        note: "Held in Contracts & MCP tool catalog, Product engineering, Customer onboarding & education and Marketing; no context-map row brings them in (contract open question 2)."
     outputs:
       - fact: "The impact report"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -74,9 +79,11 @@ operations:
       moment: after_effect
       what_is_approved: "That the report's links are right and none was missed; never a change to what the report names."
     open: true
-    open_note: "Imposed changes and tracing before approval were decided 7 December 2026 (Product Evolution 3 and 16). Still open (contract open questions 4 and 5): the missing context-map rows, and parts that cannot be read."
+    open_note: "Imposed changes and tracing before approval were decided 7 December 2026 (Product Evolution 3 and 16). Still open (contract open questions 2 and 3): the missing context-map rows, and parts that cannot be read."
 
   - id: "pt:operation/change-impact-tracing/publish-impact-report"
+    proposed: true
+    proposed_note: "The code pt.not-found.impact-report-not-found is draft."
     purpose: "Make the impact report available to the roles who keep the contracts, help content and positioning it names."
     kind: command
     when_to_use: >-
@@ -124,10 +131,12 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: after_effect
       what_is_approved: "That the report reached the roles it should have reached."
-    open: true
-    open_note: "Contract open question 4: no context-map row carries the report out of Product Ontology to Product engineering, and the rows to Marketing and Customer onboarding & education carry the published language. The report no longer goes to the Roadmap steward for re-prioritization (Product Evolution 3)."
+    open: false
+    open_note: "The report no longer goes to the Roadmap steward for re-prioritization (Product Evolution 3)."
 
   - id: "pt:operation/change-impact-tracing/read-impact-report"
+    proposed: true
+    proposed_note: "The codes pt.not-found.impact-report-not-found and pt.undecided.missed-link-follow-up are draft; what follows a missed link is open (contract open question 1)."
     purpose: "Give the impact report of a change, and whether the Catalog steward has reviewed it yet."
     kind: query
     when_to_use: >-
@@ -166,12 +175,13 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: what follows a review that finds a missed link, and the Roadmap steward reads across a domain boundary no context-map row carries."
+    open_note: "Contract open questions 1 and 2: what follows a review that finds a missed link, and the Roadmap steward reads across a domain boundary no context-map row carries."
 
 events: []
 
 open_questions:
   - "Decided 7 December 2026 (Product Evolution 3): an imposed change is assessed in Product engineering, not here; stage 2 of pt:journey/external-change-into-roadmap still uses this capability in the graph."
-  - "No operation records the outcome of the review afterwards or reissues a report: what follows a missed link is not recorded (contract open question 2)."
+  - "No operation records the outcome of the review afterwards or reissues a report: what follows a missed link is not recorded (contract open question 1)."
   - "No event is declared: no cross-domain contract carries the impact report."
+  - "No context-map row carries the report out of Product Ontology to Product engineering, and the rows to Marketing and Customer onboarding & education carry the published language (contract open question 2)."
   - "The secondary mode (deterministic) has no operation of its own: which part of tracing is plain rule-following is not recorded."

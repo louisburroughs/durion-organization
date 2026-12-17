@@ -1,12 +1,15 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/retention-schedule-management, for one journey only:
 # the close-out of a resignation or retirement
 # (mgmt:journey/voluntary-separation, stage 7).
 
 id: "bss:tools/operations/retention-schedule-management"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/records-manager
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/retention-schedule-management"
 contract: "bss:catalog/contract/retention-schedule-management"
@@ -19,6 +22,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/retention-schedule-management/propose-retention-period"
+    proposed: true
+    proposed_note: "Guarantee 6, three inputs and the output row are Proposed and it cites three draft codes."
     purpose: "Draft a new or changed retention period for a kind of record from the legal requirements and the retention rules for personal data."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "Where the legal requirements come from, the jurisdictions in scope and the retention rules for personal data are open (contract open questions 3, 4 and 5). Precondition 3 applies only where the kind of record holds personal data."
 
   - id: "bss:operation/retention-schedule-management/approve-retention-period"
+    proposed: true
+    proposed_note: "Guarantees 1 and 6, the approval input and the approval record are Proposed and it cites two draft codes."
     purpose: "Approve a proposed retention period so that it is published in the retention schedule."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "No context-map row carries the published period to Employment & separation; the receiving subdomain is the one this journey names (contract open question 2). Whether more than this role's approval is needed, and how the schedule is published, are open (contract open questions 6 and 7)."
 
   - id: "bss:operation/retention-schedule-management/read-retention-period"
+    proposed: true
+    proposed_note: "Guarantees 6 and 7 and its input row are Proposed and it cites two draft codes."
     purpose: "Read the published retention period for a kind of record, with the jurisdiction of each requirement behind it."
     kind: query
     when_to_use: >-

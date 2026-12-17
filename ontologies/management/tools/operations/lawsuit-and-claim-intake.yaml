@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/lawsuit-and-claim-intake.
 id: "mgmt:tools/operations/lawsuit-and-claim-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/lawsuit-and-claim-intake"
 contract: "mgmt:catalog/contract/lawsuit-and-claim-intake"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+    proposed: true
+    proposed_note: "Open (when a vendor issue becomes a claim, contract open question 8); draft codes vendor-issue-to-claim-handover and jurisdictions-not-listed."
     purpose: "Prepare the record of a lawsuit, claim or legal demand by or against the corporation, for a role holder to confirm."
     kind: command
     when_to_use: >-
@@ -45,17 +50,17 @@ operations:
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the Management context map's row Product Teams to Disputes & claims, 'A customer dispute that has become a claim' (steward survey Risk & Compliance 15)."
       - fact: "A claim by an employee or former employee"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the row Employment & separation to Disputes & claims (steward survey Risk & Compliance 15)."
       - fact: "A fraud finding that caused a loss"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
         required: conditional
-        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+        note: "Straight to Disputes & claims, on the row Accounting & financial reporting to Disputes & claims (steward survey Risk & Compliance 15)."
       - fact: "A first legal reading of the claim"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
@@ -87,6 +92,8 @@ operations:
     open_note: "Served papers come on the row Governance to Disputes & claims, passed on the day received (third open register, mgmt3-043); the old code retires. When a vendor issue or a supplier's debt becomes a claim is not defined, so vendor-issue-to-claim-handover is raised here, narrowed (mgmt3-044; contract open question 8)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/approve-claim-record"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 and 3); the output row to Accounting & financial reporting is Proposed; two draft codes."
     purpose: "Confirm a prepared claim record, which records the claim, tells Enterprise risk and starts its handling."
     kind: command
     when_to_use: >-
@@ -135,6 +142,8 @@ operations:
     open_note: "No context-map row carries the claim to Accounting & financial reporting, and what passes back to Employment & separation for a claim by an employee or former employee is open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/propose-legal-hold-request"
+    proposed: true
+    proposed_note: "Open: what a legal hold request must hold is not recorded (contract open question 5)."
     purpose: "Prepare the legal hold request for a recorded claim, for a role holder to confirm."
     kind: command
     when_to_use: >-
@@ -169,6 +178,8 @@ operations:
     open_note: "What a legal hold request must hold is not recorded (contract open question 5)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/approve-legal-hold-request"
+    proposed: true
+    proposed_note: "Open (contract open questions 4 and 5); draft code legal-hold-release-not-defined."
     purpose: "Confirm a prepared legal hold request, which sends it directly to Records management & retention."
     kind: command
     when_to_use: >-
@@ -245,11 +256,13 @@ operations:
         - "mgmt:role/enterprise-risk-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9)."
+    open: false
+    open_note: ""
 
 events:
   - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
+    proposed: true
+    proposed_note: "Part B point B3 is open: the accepted contract names Escalated chargeback takeover as the receiving capability."
     direction: consumes
     fact: "A chargeback handed back, with its evidence"
     personal_data: true
@@ -274,6 +287,7 @@ events:
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
   - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."
-  - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open."
-  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19); if Shared Operations gives that command an event, propose-claim-record consumes it. mgmt.undecided.vendor-issue-to-claim-handover is raised again, narrowed to when a vendor issue becomes a claim (third open register, mgmt3-044)."
+  - "No event is defined for the legal hold request: no cross-domain contract exists for that row, and which side writes it is open."
+  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval. The contract facts for a vendor claim come from Procurement's hand-over-contract-facts (C-19), whose two events propose-claim-record consumes. mgmt.undecided.vendor-issue-to-claim-handover is raised again, narrowed to when a vendor issue becomes a claim (third open register, mgmt3-044)."
   - "The hand-overs to Enterprise risk stay inside Risk & Compliance; the one to Accounting & financial reporting has no context-map row."
+  - "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9). Moved here from read-claim in approval round 7 (reading A3): the point is not the operation's own."

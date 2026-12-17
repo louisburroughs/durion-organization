@@ -1,4 +1,6 @@
-# Tool design for the capability "Ontology check integration". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/ontology-check-integration, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # Engineering 2 and 3; Product Development 8). No vendor or product is named.
 
 id: "tech:tools/operations/ontology-check-integration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/ontology-check-integration"
 contract: "tech:catalog/contract/ontology-check-integration"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/ontology-check-integration/propose-pipeline-steps"
+    proposed: true
+    proposed_note: "Precondition 2 and part of guarantee 1 are proposed in the contract; what makes automation ready to package is open (contract open question 4)."
     purpose: "Package a release of the pipeline ontology checks, or agent automation, as pipeline steps and put them to the Pipeline tooling engineer for approval."
     kind: command
     when_to_use: >-
@@ -46,7 +51,7 @@ operations:
         from: "tech:subdomain/automation-agent-tooling"
         personal_data: false
         required: conditional
-        note: "When automation is packaged; row 'automation', no cross-domain contract (contract open question 4)."
+        note: "When automation is packaged; row 'automation'; what makes it ready to package is open (contract open question 4)."
     outputs:
       - fact: "Packaged pipeline steps, awaiting approval"
         to: "tech:role/pipeline-tooling-engineer"
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open question 4: what makes automation ready to package. The effect of a failed step is set by the adopting team (Knowledge Engineering 2)."
 
   - id: "tech:operation/ontology-check-integration/approve-pipeline-steps"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed in the contract and tech.not-ready.pipeline-steps-not-prepared is draft; the approver is decided."
     purpose: "Approve packaged pipeline steps, so that they are held in CI/CD practices & pipeline tooling ready to be offered to Product Teams."
     kind: command
     when_to_use: >-
@@ -109,10 +116,12 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the packaged pipeline steps stand as approved."
-    open: true
-    open_note: "Contract open question 6: the graph does not name the approving role; the owner is taken as Proposed."
+    open: false
+    open_note: "A Pipeline tooling engineer other than the builder approves a release (contract open question 6, closed by decision Delivery Practices & Tooling 4; contract guarantee 8)."
 
   - id: "tech:operation/ontology-check-integration/decline-pipeline-steps"
+    proposed: true
+    proposed_note: "Part of guarantee 1 and the output row \"That the packaging was declined\" are proposed in the contract; two codes are draft."
     purpose: "Decline packaged pipeline steps, so that they stand for nothing."
     kind: command
     when_to_use: >-
@@ -195,6 +204,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ontology-check-integration/issue-fault-warning"
+    proposed: true
+    proposed_note: "It cites tech.not-found.pipeline-steps-not-found, a draft code on a proposed error row; guarantee 9 is decided."
     purpose: "Warn the adopters of released pipeline steps that they are faulty, using the one register of recommendations and adoptions."
     kind: command
     when_to_use: >-
@@ -234,6 +245,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/ontology-check-integration/read-pipeline-steps"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed in the contract and tech.not-found.pipeline-steps-not-found is draft."
     purpose: "Find approved pipeline steps and the checks each runs."
     kind: query
     when_to_use: >-
@@ -293,6 +306,5 @@ events:
 
 open_questions:
   - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."
-  - "Automation from Automation & agent tooling has no cross-domain contract (contract open question 4)."
+  - "Automation from Automation & agent tooling comes in under tech:catalog/contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation; what makes automation ready to package is open (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
-  - "The permission of issue-fault-warning (open register 2, tech2-021) is to be assembled by scripts/generate_tools.py."

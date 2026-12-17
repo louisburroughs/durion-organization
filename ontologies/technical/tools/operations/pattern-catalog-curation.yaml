@@ -1,4 +1,6 @@
-# Tool design for the capability "Pattern catalog curation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/pattern-catalog-curation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # command. Every command waits for the Reference architect BEFORE it takes effect.
 
 id: "tech:tools/operations/pattern-catalog-curation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/pattern-catalog-curation"
 contract: "tech:catalog/contract/pattern-catalog-curation"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/pattern-catalog-curation/propose-catalog-pattern"
+    proposed: true
+    proposed_note: "The input on evidence of another proven pattern is a Proposed row, two cited codes are draft, and contract open questions 2, 3 and 5 are open."
     purpose: "Describe, with AI, a pattern or a revision of one for the pattern catalog and put it to the Reference architect."
     kind: command
     when_to_use: >-
@@ -73,6 +78,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 5: preserving an ontology, other sources of proven patterns, what starts a refresh."
 
   - id: "tech:operation/pattern-catalog-curation/approve-catalog-pattern"
+    proposed: true
+    proposed_note: "Precondition 2 is Proposed in part (what counts as proven in use), one input is a Proposed row and two cited codes are draft."
     purpose: "Confirm that a described pattern, or its revision, was proven in use, so that it enters the pattern catalog."
     kind: command
     when_to_use: >-
@@ -124,6 +131,8 @@ operations:
     open_note: "Contract open question 1: what counts as proven in use for a pattern that is not a portability pattern. A portability pattern is catalogued marked 'ontology check missing' until the measure is defined."
 
   - id: "tech:operation/pattern-catalog-curation/decline-catalog-pattern"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and two cited codes are draft."
     purpose: "Decline a described pattern or revision, so that the catalog stays as it was."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pattern-catalog-curation/list-catalog-patterns"
+    proposed: true
+    proposed_note: "The code tech.not-found.catalog-pattern-not-found is draft, and whether Product Teams read the catalog is open (contract open question 4)."
     purpose: "List the patterns in the pattern catalog, with what each draws on."
     kind: query
     when_to_use: >-
@@ -201,6 +212,8 @@ operations:
     open_note: "Contract open question 4: whether Product Teams read the catalog."
 
   - id: "tech:operation/pattern-catalog-curation/withdraw-catalog-pattern"
+    proposed: true
+    proposed_note: "The code tech.not-found.catalog-pattern-not-found is draft, and withdrawal for another reason is open (contract open question 5)."
     purpose: "Withdraw from the pattern catalog the pattern that matches a reference architecture withdrawn as retired, when the Reference architect chooses withdrawal over revision."
     kind: command
     when_to_use: >-
@@ -252,6 +265,8 @@ operations:
 
 events:
   - id: "tech:event/portability-pattern-capture/portability-pattern-approved"
+    proposed: true
+    proposed_note: "The Exposed row is Proposed in part (when it is available, and the transfer records it draws on)."
     direction: consumes
     fact: "An approved portability pattern, with the transfer records it draws on"
     personal_data: false

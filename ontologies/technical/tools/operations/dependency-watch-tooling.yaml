@@ -1,4 +1,6 @@
-# Tool design for the capability "Dependency watch tooling". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/dependency-watch-tooling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # AI-led and human-approved), given in its Live product maintenance. No vendor or product is named.
 
 id: "tech:tools/operations/dependency-watch-tooling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/dependency-watch-tooling"
 contract: "tech:catalog/contract/dependency-watch-tooling"
@@ -61,10 +64,12 @@ operations:
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the release is made available to the Product Teams; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
-    open: true
-    open_note: "Whether a team must adopt the tooling is open (cross-domain contract open question 2)."
+    open: false
+    open_note: "Adopting the tooling is optional; only a Management-approved standard binds (cross-domain contract open question 2, closed by decisions Product Development 3 and 8)."
 
   - id: "tech:operation/dependency-watch-tooling/check-shipped-components"
+    proposed: true
+    proposed_note: "Precondition 3, guarantees 1 and 6 and two input rows are proposed in the contract; two codes are draft (contract open questions 1 and 5)."
     purpose: "Match the components and versions a product's shipped component inventory lists against advisory, licence and support data, by rule."
     kind: query
     when_to_use: >-
@@ -113,6 +118,8 @@ operations:
     open_note: "Which data are read and what counts as a finding are open (contract open question 1); what a team is told when data cannot be read is open (open question 5)."
 
   - id: "tech:operation/dependency-watch-tooling/notify-component-finding"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; tech.not-found.dependency-watch-finding-not-found is draft (contract open questions 1 and 6)."
     purpose: "Tell the Product Team that ships an affected component which component and version is affected and by what kind of finding."
     kind: event
     when_to_use: >-
@@ -152,6 +159,8 @@ operations:
     open_note: "Which findings are security-relevant (contract open question 1), and how soon a team is told (open question 6). The route of a security-relevant finding is decided (Data Management & Security 6; Experimentation & Innovation 5)."
 
   - id: "tech:operation/dependency-watch-tooling/propose-upgrade"
+    proposed: true
+    proposed_note: "It cites tech.not-found.dependency-watch-finding-not-found, a draft code on a proposed error row; guarantee 3 is decided."
     purpose: "Draft an upgrade of an affected component for the Product Team's own decision."
     kind: command
     when_to_use: >-

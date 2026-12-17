@@ -1,4 +1,6 @@
-# Tool design for the capability "Open-source licence advice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/open-source-licence-advice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # effect, of the advice only, never of whether a team uses, ships or buys a component.
 
 id: "bss:tools/operations/open-source-licence-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/ip-recorder
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/open-source-licence-advice"
 contract: "bss:catalog/contract/open-source-licence-advice"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/open-source-licence-advice/hand-over-licence-question"
+    proposed: true
+    proposed_note: "Five draft codes; the limits of a routine clearance are not recorded (contract open question 2)."
     purpose: "Put a team's question about the licence terms of a component it wants to use to the third-party expert service."
     kind: command
     when_to_use: >-
@@ -84,6 +89,8 @@ operations:
     open_note: "Contract open questions 1, 2, 4 and 8: no agreed message carries the request; the limits for a routine clearance are not recorded; whether the service is the External law firms party; personal data in a question."
 
   - id: "bss:operation/open-source-licence-advice/record-service-licence-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Record the advice the third-party expert service returns on a licence question that was handed over."
     kind: command
     when_to_use: >-
@@ -119,6 +126,8 @@ operations:
     open_note: "What happens when the service does not deliver, and whether a time limit applies, is open (contract open question 5)."
 
   - id: "bss:operation/open-source-licence-advice/issue-licence-advice"
+    proposed: true
+    proposed_note: "Three draft codes; the output row The record of the review is proposed."
     purpose: "Pass the licence advice to the team that asked: what the licence terms allow and require for the use it stated, the jurisdiction of each legal point and any point left open."
     kind: command
     when_to_use: >-
@@ -202,13 +211,14 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles of the other journeys' teams may read advice is not designed here; only this journey's roles are listed. Whether one team may read advice given to another is not recorded."
+    open: false
+    open_note: ""
 
 open_questions:
   - "No context-map row and no cross-domain contract links Intellectual property support with a Product Team or the Technical Team (contract open question 1), so no event is defined for the request or the advice."
   - "The third-party expert service has no contract for its link (contract open question 4), so no event is defined for the hand-over or the hand-back."
   - "The mode's rule puts a review after the effect on each command. The secondary mode (a role holder's approval before an unusual clearance) has no operation: what makes a clearance unusual, and the limits for a routine one, are not recorded (contract open question 2)."
-  - "No operation hands the advice to licence clearance recording: both sit in one subdomain and that capability has no contract yet."
+  - "No operation hands the advice to licence clearance recording: both sit in one subdomain, where a model may be shared."
   - "No decline or withdraw operation is designed: what happens when the service cannot deliver, or when a review finds advice wrong, is open."
   - "Other journeys use this capability (seven more); their asking teams and uses are outside this design."
+  - "Which roles of the other journeys' teams may read advice is not designed here; only this journey's roles are listed in read-licence-advice. Whether one team may read advice given to another is not recorded."

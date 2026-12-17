@@ -1,4 +1,6 @@
-# Tool design for the capability "Cross-team improvement sharing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/cross-team-improvement-sharing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # cross-domain contract exists yet for the walk row.
 
 id: "pt:tools/operations/cross-team-improvement-sharing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/cross-team-improvement-sharing"
 contract: "pt:catalog/contract/cross-team-improvement-sharing"
@@ -55,6 +58,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/cross-team-improvement-sharing/propose-improvement-to-show"
+    proposed: true
+    proposed_note: "Open (contract open question 2); precondition 4 is proposed, the output row is proposed in part and pt.undecided.walk-material-confidentiality is draft."
     purpose: "Offer an agreed process change to the walk host to show at a kaizen and gemba walk; an AI agent may help prepare the material."
     kind: command
     when_to_use: >-
@@ -98,6 +103,8 @@ operations:
     open_note: "Contract open question 2: what may be shown when real work touches customer or personal data. Settled by the steward survey (7 December 2026): no further consensus is needed to offer an agreed change (Management 6); coaching content is declined (Management 13), whose error code `pt.declined.coaching-content-not-shown-at-walk` is defined in errors.md and listed in this operation's errors."
 
   - id: "pt:operation/cross-team-improvement-sharing/record-walk-lesson"
+    proposed: true
+    proposed_note: "Open (contract open question 2); pt.undecided.walk-material-confidentiality is draft."
     purpose: "Capture what the team saw of another team's improvement at a walk; an AI agent may help capture it."
     kind: command
     when_to_use: >-

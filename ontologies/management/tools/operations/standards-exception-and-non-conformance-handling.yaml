@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/standards-exception-and-non-conformance-handling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/standards-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 # Changed by ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-054).
 # Changed by ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-07).
 
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-request"
+    proposed: true
+    proposed_note: "The input row \"The request for an exception\" is Proposed in part (a request from a team other than a Product Team) and the code mgmt.undecided.exception-request-route-for-team is draft."
     purpose: "Record a team's request for an exception to an approved standard."
     kind: command
     when_to_use: >-
@@ -53,6 +58,8 @@ operations:
     open_note: "Who in a Product Team makes the request is decided (The Board, R-26, third open register): the Governance liaison sends it and the Product engineer prepares it. Requests from teams other than Product Teams have no row (contract open question 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-shortfall-report"
+    proposed: true
+    proposed_note: "The input row \"The report of a shortfall\" is Proposed in part and the code mgmt.undecided.shortfall-report-link-not-agreed is draft."
     purpose: "Record a report that a product or service does not meet an approved standard."
     kind: command
     when_to_use: >-
@@ -88,6 +95,8 @@ operations:
     open_note: "No row carries shortfall reports from pipeline checks or control testing (contract open question 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/propose-assessment"
+    proposed: true
+    proposed_note: "The output row \"The proposed assessment\" is Proposed (it rests on the mode) and the input row \"The Technical Team's advice\" is Proposed in part (advice on a shortfall)."
     purpose: "Draft an assessment of a request or shortfall from the standard, the facts reported and the Technical Team's advice."
     kind: command
     when_to_use: >-
@@ -125,9 +134,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled by Shared Operations 3: a shortfall leads to an exception request with the risk registered and the standard applying meanwhile; a security-policy exception is for Security policy & risk and a legal obligation cannot be excepted. Codes for those two refusals are to be defined (contract, Error behaviour)."
+    open_note: "Settled by Shared Operations 3: a shortfall leads to an exception request with the risk registered and the standard applying meanwhile; a security-policy exception is for Security policy & risk and a legal obligation cannot be excepted."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
+    proposed: true
+    proposed_note: "Its input \"The proposed assessment\" is a Proposed row and the code mgmt.undecided.exception-register-and-review is draft (maximum length and review interval); guarantees 1, 2, 6, 11 and 12 are decided."
     purpose: "Grant a team's request for an exception, after the Technical Team's advice, and tell the team."
     kind: command
     when_to_use: >-
@@ -163,6 +174,8 @@ operations:
     open_note: "The risk goes to the enterprise risk register on the row Standards to Enterprise risk (Shared Operations 3; exception-risk-link-not-agreed retired, The Board C-07, 10 December 2026). Conditions, an end date and a review at lapse are recorded for every exception (mgmt2-054); the maximum length and the review interval are policy content and stay open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.exception-register-and-review is draft (the review interval is policy content still to be set); guarantees 11 to 13 are decided."
     purpose: "Record the review of a granted exception at its lapse: ended, renewed, or turned into a change to the standard."
     kind: command
     when_to_use: >-
@@ -203,6 +216,8 @@ operations:
     open_note: "Added by open register 2, mgmt2-054. The review interval is policy content and open; the outcome reaches Enterprise risk on the row Standards to Enterprise risk (Shared Operations 3). Whether a renewal needs the Technical Team's advice again is not recorded."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
+    proposed: true
+    proposed_note: "Its only input, \"The proposed assessment\", is a Proposed row, and the error row for mgmt.declined.exception-refused is Proposed in part (asking again)."
     purpose: "Refuse a team's request for an exception, after the Technical Team's advice, and tell the team."
     kind: command
     when_to_use: >-
@@ -233,6 +248,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/read-decision"
+    proposed: true
+    proposed_note: "Its input row \"The request for an exception\" is Proposed in part (a request from a team other than a Product Team); guarantees 1 and 3 are decided."
     purpose: "Show the decision on a request for an exception, or the state of a reported shortfall."
     kind: query
     when_to_use: >-
@@ -293,8 +310,10 @@ events:
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-lapse-review"
   - id: "tech:event/standards-exception-advice/exception-advice-given"
+    proposed: true
+    proposed_note: "The Technical contract row \"The exception advice\" is Proposed in part (what the advice holds)."
     direction: consumes
-    fact: "The Technical Team's advice"
+    fact: "The exception advice"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
     counterpart: "tech:subdomain/technical-standards"
@@ -303,4 +322,4 @@ events:
 open_questions:
   - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
   - "The Technical Team's advice arrives on a row the Technical Team owns; it is consumed here as the Technical Team's event (confirm-apply, point 23, 10 December 2026)."
-  - "The row Standards to Enterprise risk (Shared Operations 3; C-07) is realized by mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018): exception-risk-reported and exception-lapse-reviewed are consumed by mgmt:operation/enterprise-risk-register/record-risk-report, for mgmt-risk-compliance to add."
+  - "The row Standards to Enterprise risk (Shared Operations 3; C-07) is realized by mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk (third open register, mgmt3-018): exception-risk-reported and exception-lapse-reviewed are consumed by mgmt:operation/enterprise-risk-register/record-risk-report, for Risk & Compliance to add."

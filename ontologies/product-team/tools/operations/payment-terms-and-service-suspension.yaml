@@ -1,4 +1,6 @@
-# Tool design for the capability "Subscription payment terms". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/payment-terms-and-service-suspension, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # stops or resumes service for non-payment. Payment details are never a fact here.
 
 id: "pt:tools/operations/payment-terms-and-service-suspension"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/pricing-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/payment-terms-and-service-suspension"
 contract: "pt:catalog/contract/payment-terms-and-service-suspension"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/payment-terms-and-service-suspension/record-payment-terms"
+    proposed: true
+    proposed_note: "Cites pt.provider-unavailable.billing-service-not-reachable on an error row this contract marks Proposed."
     purpose: "Set a subscription up to be paid by card on file or by prepayment."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "Settled: with no usable payment method the order stays taken and not active, and Customer success & accounts is told (steward survey, Go-to-Market 3); a self-service first fee runs unattended (Go-to-Market 4)."
 
   - id: "pt:operation/payment-terms-and-service-suspension/read-payment-terms"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.subscription-payment-terms-not-found and the billing-service code, both on Proposed error rows."
     purpose: "Read how a subscription is set up to be paid."
     kind: query
     when_to_use: >-
@@ -93,12 +100,14 @@ operations:
     open_note: ""
 
   - id: "pt:operation/payment-terms-and-service-suspension/read-service-stop-status"
+    proposed: true
+    proposed_note: "Open: where the team reads the status (contract open question 2); the output row's recipient Customer success & accounts is Proposed; draft not-found code."
     purpose: "Read whether a customer's service has been stopped or resumed for non-payment, as central billing reports it."
     kind: query
     when_to_use: >-
       Use it when the team needs to see what has happened to its customer.
     when_not_to_use: >-
-      It stops, resumes and sends nothing: Revenue collection & billing operations does all of it.
+      It stops, resumes and sends nothing: all of that sits in Revenue collection & billing operations.
       It does not say why a payment failed.
     inputs:
       - fact: "The status of service for non-payment"
@@ -128,4 +137,4 @@ operations:
 open_questions:
   - "No event is defined: the status row is owned on the Management side and no cross-domain contract for it is written."
   - "No operation changes a payment method later: what happens then is open."
-  - "The personal-data flags assume payment details never pass through these operations; not reviewed by Data Management & Security."
+  - "The personal-data flags assume payment details never pass through these operations. No decision settles this flag; the round 7 review left it a proposal."

@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/company-benchmarking.
 id: "mgmt:tools/operations/company-benchmarking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/company-benchmarking"
 contract: "mgmt:catalog/contract/company-benchmarking"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/company-benchmarking/read-benchmark-comparison"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.benchmark-comparison-not-made is draft; who else may read a comparison is open."
     purpose: "Read the approved comparison of the corporation's performance and practices with other companies."
     kind: query
     when_to_use: >-
@@ -49,6 +54,8 @@ operations:
     open_note: "Who outside these roles may read a comparison is not recorded (entry open question 7), so no unattended read is designed."
 
   - id: "mgmt:operation/company-benchmarking/propose-benchmark-comparison"
+    proposed: true
+    proposed_note: "Open: what is compared, with whom and from which sources; guarantee 4 and four Inputs rows are Proposed and two codes are draft."
     purpose: "Gather comparators, compile the comparison and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -107,11 +114,13 @@ operations:
     open_note: "What is compared, with whom and from which sources is open (contract open question 1)."
 
   - id: "mgmt:operation/company-benchmarking/approve-benchmark-comparison"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed and the code mgmt.not-found.benchmark-comparison-not-made is draft."
     purpose: "Approve a compiled comparison so that strategy and the portfolio review may rely on it."
     kind: command
     when_to_use: >-
-      Use it when the person holding the approving role has checked the validity of the
-      compiled comparison and accepts it.
+      Use it when the Management Team has approved the compiled comparison by consensus; the
+      chief executive officer role records the approval.
     when_not_to_use: >-
       Never called by an AI agent. It approves a comparison only: it sets no theme or goal and
       changes no investment case or funding envelope.
@@ -151,10 +160,13 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/company-benchmarking/decline-benchmark-comparison"
+    proposed: true
+    proposed_note: "Two codes are draft (mgmt.not-found.benchmark-comparison-not-made and mgmt.declined.benchmark-comparison-returned)."
     purpose: "Return a compiled comparison unapproved, with the reasons."
     kind: command
     when_to_use: >-
-      Use it when the person holding the approving role does not accept the compiled comparison.
+      Use it when the Management Team does not approve the compiled comparison by consensus; the
+      chief executive officer role records the return.
     when_not_to_use: >-
       Never called by an AI agent. It does not withdraw a comparison already approved: what
       happens when its outside information is later found wrong is not decided.
@@ -164,7 +176,7 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval, or the return"
-        from: "mgmt:role/chief-executive-officer"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
     outputs:

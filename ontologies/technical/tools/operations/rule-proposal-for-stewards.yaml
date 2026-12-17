@@ -1,4 +1,6 @@
-# Tool design for the capability "Rule proposal for stewards". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/rule-proposal-for-stewards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # approves a rule into any catalog, runs a domain agent for a team or requires a team to apply the method.
 
 id: "tech:tools/operations/rule-proposal-for-stewards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-methods-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/rule-proposal-for-stewards"
 contract: "tech:catalog/contract/rule-proposal-for-stewards"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/rule-proposal-for-stewards/propose-rule-proposal-method"
+    proposed: true
+    proposed_note: "The input row for the need for a method is proposed in part (no row carries a Product Team's need, contract open question 5)."
     purpose: "Draft a version of the method by which domain agents write, label and classify candidate rules, and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open question 5: no context-map row carries a Product Team's need into Domain agent methods."
 
   - id: "tech:operation/rule-proposal-for-stewards/approve-rule-proposal-method"
+    proposed: true
+    proposed_note: "Contract open question 4 is open (whether the Agent methods engineer approves alone); the not-found code is draft."
     purpose: "Approve a drafted version of the rule-proposal method so that it is available to Product Teams."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Contract open question 4: whether the Agent methods engineer approves alone is not recorded. Settled: no separate labelling test; the sandbox trial and this approval are the check, and no version is approved before its trial has run (open-register tech-041; contract precondition 4 and guarantee 7; second confirmation cycle, Q-120); the receiver is Knowledge acquisition & practitioner research (Q-055)."
 
   - id: "tech:operation/rule-proposal-for-stewards/decline-rule-proposal-method"
+    proposed: true
+    proposed_note: "The not-found code is draft; who declines is open (contract open question 4)."
     purpose: "Decline a drafted version that does not keep proposals labelled or leave meaning to stewards, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -150,6 +159,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/rule-proposal-for-stewards/read-rule-proposal-method"
+    proposed: true
+    proposed_note: "The code tech.not-found.rule-proposal-method-not-found is draft."
     purpose: "Read the approved rule-proposal method a Product Team may apply to its own ontology work."
     kind: query
     when_to_use: >-
@@ -199,4 +210,4 @@ open_questions:
   - "No operation tests a version for keeping proposals labelled and leaving decisions to stewards: none is defined; the sandbox trial and the approval are the check (contract open question 1, decided)."
   - "No operation re-checks proposals drafted under an earlier version when the method is revised (contract open question 6)."
   - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

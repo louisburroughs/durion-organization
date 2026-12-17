@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/workplace-health-and-safety"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/well-being-and-safety-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/workplace-health-and-safety"
 contract: "mgmt:catalog/contract/workplace-health-and-safety"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workplace-health-and-safety/record-health-and-safety-report"
+    proposed: true
+    proposed_note: "Two draft undecided codes; where reports are kept is open."
     purpose: "Record a report of a hazard, an injury or an illness."
     kind: command
     when_to_use: >-
@@ -49,6 +54,8 @@ operations:
     open_note: "Where reports are kept and apart from which records, and what happens to a report that holds an accommodation request or a compensation claim, are open (entry open questions 2, 3 and 9)."
 
   - id: "mgmt:operation/workplace-health-and-safety/record-follow-up"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in part; four draft codes."
     purpose: "Record the follow-up a person has made of a report, or of a return from a long absence."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "What a return-to-work follow-up holds, and how a request for equipment reaches Workplace technology & support (no context-map row), are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/workplace-health-and-safety/hand-over-incident-facts"
+    proposed: true
+    proposed_note: "Proposed only through the draft code mgmt.not-found.health-and-safety-report-not-recorded; that the facts identify nobody is settled (Risk & Compliance 7)."
     purpose: "Pass the facts of an incident to Compliance, which tracks the obligations and the reporting."
     kind: command
     when_to_use: >-
@@ -134,9 +143,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled (Risk & Compliance 7): incident facts identify nobody (contract guarantee 8). No cross-domain contract exists for the context-map row, so no event is defined."
+    open_note: "Settled (Risk & Compliance 7): incident facts identify nobody (contract guarantee 8). The cross-domain contract compliance-to-organizational-well-being-health-and-safety-obligations names the incident facts going back; no event is written for them yet."
 
   - id: "mgmt:operation/workplace-health-and-safety/read-health-and-safety-record"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.health-and-safety-report-not-recorded on a proposed error row."
     purpose: "Read a recorded report and its follow-up."
     kind: query
     when_to_use: >-
@@ -168,6 +179,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/workplace-health-and-safety/read-trends-in-aggregate"
+    proposed: true
+    proposed_note: "Two draft codes, one of them mgmt.undecided.health-and-safety-aggregation-level."
     purpose: "Read health and safety trends in aggregate, as people risk."
     kind: query
     when_to_use: >-
@@ -197,7 +210,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The level of aggregation that keeps a person unidentifiable is not decided (entry open question 7). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
+    open_note: "A group of fewer than 5 people is too small: it is merged with another or withheld, with the reason given to Enterprise risk (third open register, P-15; contract error behaviour). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
 
 events:
   - id: "mgmt:event/health-and-safety-obligation-tracking/health-and-safety-obligations-published"
@@ -209,8 +222,8 @@ events:
     operation: "mgmt:operation/workplace-health-and-safety/record-follow-up"
 
 open_questions:
-  - "No event is defined: the context-map rows to Compliance and to Enterprise risk have no cross-domain contract (contract Links)."
+  - "The obligations arrive from Compliance under mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations (event above), which also names the incident facts going back; no event is written for the incident facts. The row to Enterprise risk has no cross-domain contract."
   - "No operation requests a device: no context-map row links Organizational well-being and Workplace technology & support; the need is recorded in the follow-up (contract open question 2)."
   - "No operation decides a workplace accommodation or handles a workers' compensation claim: no capability covers either (journey gaps)."
   - "The law on workplace health and safety, injury and illness records and their confidentiality has no source in the RAG; no operation carries a time limit, a form or a retention period."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

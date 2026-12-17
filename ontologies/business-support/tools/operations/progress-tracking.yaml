@@ -1,4 +1,6 @@
-# Tool design for the capability "Progress tracking" (Business Support Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from bss:catalog/contract/progress-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # not be built as a step the progress waits on.
 
 id: "bss:tools/operations/progress-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/bss-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/progress-tracking"
 contract: "bss:catalog/contract/progress-tracking"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/progress-tracking/record-work-status"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 2 and 3 are Proposed, three draft codes are cited, and it runs unattended because of the mode."
     purpose: "Record how each of the team's planned work items stands against the plan, from the status gathered."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 5: where status comes from, how the team reviews, and what follows when the review finds status wrong."
 
   - id: "bss:operation/progress-tracking/publish-team-progress"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1, 2 and 3 are Proposed, and three draft codes are cited."
     purpose: "Make the progress of the team's work against the plan visible to the team's members and the work coordinator."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 4: how the team reviews, what counts as a deviation, and whether the progress names members. That tracking only shows a deviation is settled (steward survey, Team Management 7)."
 
   - id: "bss:operation/progress-tracking/list-team-progress"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are Proposed and the code own-member-progress-visibility-not-defined is draft."
     purpose: "List how the team's planned work items stand against the plan, including those shown as not known."
     kind: query
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/progress-tracking/check-delivered-work"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 4 are Proposed, and three draft codes are cited."
     purpose: "Give the evidence of a member's delivered work, set against the work matched to the member, for a TMLU review."
     kind: query
     when_to_use: >-

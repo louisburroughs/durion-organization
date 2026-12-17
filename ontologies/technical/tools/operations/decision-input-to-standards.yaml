@@ -1,4 +1,6 @@
-# Tool design for the capability "Decision input to standards" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/decision-input-to-standards, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # input waits on. No operation proposes a standard, binds a team or changes a recorded decision.
 
 id: "tech:tools/operations/decision-input-to-standards"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/decision-input-to-standards"
 contract: "tech:catalog/contract/decision-input-to-standards"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/decision-input-to-standards/issue-decision-input"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 3 and the input on what makes a decision recurring or significant are Proposed, and one code is draft."
     purpose: "Pass recorded architecture decisions flagged as recurring or significant to Technical standards as input for drafting."
     kind: command
     when_to_use: >-
@@ -42,7 +47,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "Only records the Product Team has chosen to share (steward survey, Architecture & Standards 2); the context-map row is not yet added."
+        note: "Only records the Product Team has chosen to share (steward survey, Architecture & Standards 2); the row is in both context maps; how a Product Team shares, and its cross-domain contract, are not recorded."
       - fact: "What makes a decision recurring or significant"
         from: "open"
         personal_data: false
@@ -74,6 +79,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 4: the flagging criterion, how a Product Team shares its records, and what follows a review that finds input wrong. Whose records are read is decided (Architecture & Standards 2)."
 
   - id: "tech:operation/decision-input-to-standards/list-decision-input"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and tech.not-found.decision-input-not-found is draft."
     purpose: "List the input to standards passed on, with what was passed on since the last review."
     kind: query
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/decision-input-to-standards/read-decision-input"
+    proposed: true
+    proposed_note: "tech.not-found.decision-input-not-found is draft."
     purpose: "Read one input to standards and the recorded decisions it rests on."
     kind: query
     when_to_use: >-
@@ -139,7 +148,7 @@ events: []
 
 open_questions:
   - "No event: the row 'decisions' is inside Architecture & Standards and needs no cross-domain contract."
-  - "A Product Team's shared records arrive over a context-map row not yet added (steward survey, Architecture & Standards 2); no event is designed for it until the row and its cross-domain contract exist."
+  - "A Product Team's shared records arrive over a context-map row that is in both context maps (steward survey, Architecture & Standards 2); no event is designed for it until its cross-domain contract exists."
   - "No operation withdraws input the review finds wrong (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

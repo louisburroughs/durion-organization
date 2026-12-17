@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/vision-and-mission-stewardship"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/vision-and-mission-stewardship"
 contract: "mgmt:catalog/contract/vision-and-mission-stewardship"
@@ -48,10 +51,12 @@ operations:
         - "mgmt:role/brand-communications-steward"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The vision and mission fold into Strategic theme setting (Strategy & Governance 2); this operation stands until the graph folds the capability, when it becomes part of proposing the themes and goals."
+    open: false
+    open_note: "Settled: the vision and mission fold into Strategic theme setting (Strategy & Governance 2); this operation stands until the graph folds the capability, when it becomes part of proposing the themes and goals."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/record-vision-and-mission-decision"
+    proposed: true
+    proposed_note: "The code vision-and-mission-changed-while-relied-on is Proposed."
     purpose: "Record that the people accountable have decided the vision and mission, so that they stand."
     kind: command
     when_to_use: >-
@@ -93,6 +98,8 @@ operations:
     open_note: "A change while themes or communications rest on the vision and mission is open; who decides is settled (Strategy & Governance 1 and 2)."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/check-themes-alignment"
+    proposed: true
+    proposed_note: "The code themes-not-aligned-with-vision-and-mission is Proposed and the row for vision-and-mission-not-set is Proposed in part."
     purpose: "Check drafted themes and goals against the vision and mission and report where they align and where they do not."
     kind: query
     when_to_use: >-
@@ -126,6 +133,8 @@ operations:
     open_note: "What follows when the themes and goals do not align is open (entry, open question 3)."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/read-vision-and-mission"
+    proposed: true
+    proposed_note: "The draft code vision-and-mission-not-set sits on a row Proposed in part; contract open question 1 is open."
     purpose: "See the vision and mission that stand."
     kind: query
     when_to_use: >-
@@ -150,7 +159,7 @@ operations:
         - "mgmt:role/brand-communications-steward"
         - "mgmt:role/corporate-secretary"
       ai_agent: unattended
-      on_behalf_of: not_applicable
+      on_behalf_of: required
     open: true
     open_note: "Whether roles of other teams may read it is open: no context-map row carries the vision and mission out of the domain (contract open question 1)."
 

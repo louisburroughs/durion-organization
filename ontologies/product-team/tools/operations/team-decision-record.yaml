@@ -1,4 +1,6 @@
-# Tool design for the capability "Team decision record". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/team-decision-record, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-048)
 
 id: "pt:tools/operations/team-decision-record"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-decision-record"
 contract: "pt:catalog/contract/team-decision-record"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/team-decision-record/propose-decision-entry"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; who confirms the wording is open (contract open question 3)."
     purpose: "Draft the entry for a decision the team has reached by consensus."
     kind: command
     when_to_use: >-
@@ -69,9 +74,11 @@ operations:
       moment: before_effect
       what_is_approved: "The wording of the decision entry, before it stands as the team's record."
     open: true
-    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. That no member's allocation is recorded was settled by Finance 4 (7 December 2026); its code is new and listed once it is in errors.md."
+    open_note: "Contract open question 3: who confirms the wording; the approver here is the capability's candidate owner. That no member's allocation is recorded was settled by Finance 4 (7 December 2026)."
 
   - id: "pt:operation/team-decision-record/approve-decision-entry"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; draft code pt.declined.decision-entry-wording-not-accepted; open questions 2 and 3."
     purpose: "Confirm the wording of a drafted entry so that it stands in the record as the team's decision."
     kind: command
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Contract open question 2: whether an entry carries a status. Open question 3: who confirms the wording. No context-map row carries the entry to Profit participation allocation (open question 1)."
 
   - id: "pt:operation/team-decision-record/read-team-decision"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed; draft code pt.not-ready.decision-entry-not-confirmed; open question 11."
     purpose: "Find a decision of the team in the record and read it."
     kind: query
     when_to_use: >-
@@ -159,6 +168,8 @@ operations:
     open_note: "No role id exists for a team member as such, so 'members can find it' cannot be expressed in callers.roles. No entry names a member's allocation (Finance 4). Which Product engineering role reads an entry for an architecture decision record is not named (Go-to-Market 20). The Technical Team's research method piloting reads a pilot accept or decline (tech2-048); no output to a Technical subdomain is listed until a context-map row carries it (contract open question 11)."
 
   - id: "pt:operation/team-decision-record/dispose-decision-record"
+    proposed: true
+    proposed_note: "The retention period is a figure still to be set (draft code pt.undecided.decision-record-retention-period); its output row is Proposed."
     purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
     kind: command
     when_to_use: >-

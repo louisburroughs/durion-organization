@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/escalated-chargeback-takeover.
 # Scope: taking over, as a legal claim, a chargeback the third-party billing provider has handed back
 # (journey pt:journey/customer-dispute-referral, stage 2).
 id: "mgmt:tools/operations/escalated-chargeback-takeover"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/disputes-and-claims-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/escalated-chargeback-takeover"
 contract: "mgmt:catalog/contract/escalated-chargeback-takeover"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/escalated-chargeback-takeover/propose-takeover"
+    proposed: true
+    proposed_note: "Guarantee 7 and the input row \"The history of the customer's account\" are proposed; two draft codes; the approval block rests on the mode."
     purpose: "Assemble a handed-back chargeback's evidence and history into a claim file, so that Lawsuit and claim intake records it as a claim on the hand-back alone."
     kind: command
     when_to_use: >-
@@ -70,47 +75,13 @@ operations:
     open: true
     open_note: "Recorded through Lawsuit and claim intake on the hand-back alone (steward survey, Product Team, Go-to-Market 17); the approval stays until the graph's mode is settled. What the hand-over must hold and the account history link are open (contract open questions 3 and 4)."
 
-  - id: "mgmt:operation/escalated-chargeback-takeover/approve-takeover"
-    purpose: "To be removed: acceptance of a takeover. The claim is recorded on the hand-back alone (steward survey, Product Team, Go-to-Market 17)."
-    kind: command
-    when_to_use: >-
-      Do not use it. A handed-back chargeback is recorded as a claim through Lawsuit and claim intake on
-      the hand-back alone; it stays only until the assembled permissions are regenerated without it.
-    when_not_to_use: >-
-      Never called by an AI agent, and never to refuse a takeover: the coordinator may only send a file
-      back for correction.
-    inputs:
-      - fact: "The claim file"
-        from: "mgmt:subdomain/disputes-claims"
-        personal_data: true
-        required: always
-    outputs:
-      - fact: "The taken-over claim"
-        to: "mgmt:subdomain/disputes-claims"
-        personal_data: true
-    preconditions: [1]
-    guarantees: [1, 2, 6]
-    errors:
-      - "mgmt.not-permitted.chargeback-takeover-only-by-a-person"
-    permission: "mgmt:permission/escalated-chargeback-takeover/approve-takeover"
-    callers:
-      roles:
-        - "mgmt:role/disputes-and-claims-coordinator"
-      ai_agent: none
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/disputes-and-claims-coordinator"
-      moment: before_effect
-      what_is_approved: "Nothing new: the takeover no longer needs acceptance."
-    open: false
-    open_note: "To be removed (steward survey, Product Team, Go-to-Market 17): the claim is recorded on the hand-back alone. The books change at the claim's outcome, in Dispute settlement and resolution and Accounting & financial reporting."
-
   - id: "mgmt:operation/escalated-chargeback-takeover/decline-takeover"
+    proposed: true
+    proposed_note: "The output row \"The file sent back for correction\" is proposed in part (who corrects it, contract open question 2); draft code."
     purpose: "Send a claim file back for correction, with the reason; the claim stays recorded and the takeover is not refused."
     kind: command
     when_to_use: >-
-      Use it when the Disputes and claims coordinator finds that the claim file of a handed-back
+      Use it when the Disputes and claims lead finds that the claim file of a handed-back
       chargeback needs correcting.
     when_not_to_use: >-
       Never called by an AI agent. It never refuses the takeover or returns the chargeback to routine
@@ -174,5 +145,5 @@ operations:
 
 open_questions:
   - "No events are defined: the hand-over from Revenue collection & billing operations is consumed as an input fact, and its cross-domain contract belongs on that side."
-  - "Decided (steward survey, Product Team, Go-to-Market 17): a taken-over chargeback is recorded through Lawsuit and claim intake on the hand-back alone. The graph's candidate mode still requires an approval before effect on every command, so approve-takeover stays, marked to be removed, until the mode is settled."
+  - "Decided (steward survey, Product Team, Go-to-Market 17): a taken-over chargeback is recorded through Lawsuit and claim intake on the hand-back alone. The graph's candidate mode still requires an approval before effect on every command."
   - "The customer's account history and the reversed revenue and costs cross no context-map row."

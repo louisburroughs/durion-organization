@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/employment-agreements"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/employment-agreements"
 contract: "mgmt:catalog/contract/employment-agreements"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/employment-agreements/propose-employment-agreement"
+    proposed: true
+    proposed_note: "Which terms the agreement carries beyond role and base pay is open (contract open question 3)."
     purpose: "Prepare the employment agreement between the corporation and an approved hire, carrying the published role and base pay."
     kind: command
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "Which terms the agreement carries beyond role and base pay, and its legal form outside the US, are open (contract open question 3)."
 
   - id: "mgmt:operation/employment-agreements/propose-agreement-update"
+    proposed: true
+    proposed_note: "The source of a change is open and the contract defines no error for an update."
     purpose: "Prepare an update to an employee's agreement when the employee moves to a different published role."
     kind: command
     when_to_use: >-
@@ -95,6 +102,8 @@ operations:
     open_note: "The source of a change is open; the contract defines no error for an update."
 
   - id: "mgmt:operation/employment-agreements/approve-employment-agreement"
+    proposed: true
+    proposed_note: "Who signs for the corporation is a proposed row and the code mgmt.undecided.signing-authority-not-named is draft."
     purpose: "Approve a prepared agreement or update for the corporation so that it goes to the person."
     kind: command
     when_to_use: >-
@@ -132,6 +141,8 @@ operations:
     open_note: "Who signs for the corporation is open (contract Inputs and open question 4; Governance keeps the list). The approver here is the capability's candidate owner, not a decision. For an update the person is an employee, not a candidate."
 
   - id: "mgmt:operation/employment-agreements/record-agreement-acceptance"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.signing-authority-not-named is draft."
     purpose: "Record that the person has signed, and tell intake that an employment agreement is in force."
     kind: command
     when_to_use: >-
@@ -165,10 +176,12 @@ operations:
       approver_role: "mgmt:role/employment-and-separation-officer"
       moment: before_effect
       what_is_approved: "That the person has signed and the agreement is in force."
-    open: true
+    open: false
     open_note: "When the person does not accept, the records already started are closed by record-withdrawn-hire-closure (contract guarantee 7; mgmt4-045; renamed from close-withdrawn-hire-records, mgmt5-031)."
 
   - id: "mgmt:operation/employment-agreements/record-withdrawn-hire-closure"
+    proposed: true
+    proposed_note: "Retention for a person who withdrew is evidenced at US federal level only (evidence still needed, E-02)."
     purpose: "Close the agreement and eligibility records already started for a selected person who withdrew, as 'withdrawn, not used'."
     kind: command
     when_to_use: >-

@@ -1,4 +1,6 @@
-# Tool design for the capability "Commitment matching" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/commitment-matching, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # or reallocates a responsibility, or reads a TMLU.
 
 id: "mgmt:tools/operations/commitment-matching"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/commitment-matching"
 contract: "mgmt:catalog/contract/commitment-matching"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/commitment-matching/propose-commitment-match"
+    proposed: true
+    proposed_note: "Open (contract open questions 4, 5 and 7); two undecided codes are draft and two input rows are proposed in part."
     purpose: "Propose which planned work goes to which member, from the plan and the allocation of responsibilities, and report work no member's commitments cover."
     kind: command
     when_to_use: >-
@@ -80,9 +85,11 @@ operations:
       moment: before_effect
       what_is_approved: "Nothing beyond each member's own confirmation: the role records that the member concerned has confirmed the proposed match (steward survey decision, Team Management 3); the graph has no role for a member as such."
     open: true
-    open_note: "Contract open questions 1 and 4: where commitments are read from, and the order against plan approval. Unmatched work goes back to Responsibility allocation (steward survey decision, Team Management 5)."
+    open_note: "Contract open question 4: the order against plan approval. Where commitments are read from is settled (third open register mgmt3-061, option B). Unmatched work goes back to Responsibility allocation (steward survey decision, Team Management 5)."
 
   - id: "mgmt:operation/commitment-matching/approve-commitment-match"
+    proposed: true
+    proposed_note: "Open (contract open question 6); mgmt.undecided.declined-commitment-match is draft."
     purpose: "Record a member's confirmation of a proposed match, which is the only approval, so that the work is matched to that member in the team's plan."
     kind: command
     when_to_use: >-
@@ -127,6 +134,8 @@ operations:
     open_note: "Contract open question 6: a member who declines a match. The member confirms through the work coordinator only because the graph has no role for a member as such."
 
   - id: "mgmt:operation/commitment-matching/read-commitment-match"
+    proposed: true
+    proposed_note: "mgmt.not-found.commitment-match-not-found is draft and its error row is proposed."
     purpose: "Read which planned work is matched to which member, and which work is unmatched."
     kind: query
     when_to_use: >-
@@ -167,4 +176,4 @@ open_questions:
   - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain; the notice of leave from Payroll & benefits has no context-map row or cross-domain contract (contract open question 7)."
   - "The member's confirmation has no caller role: the graph has no role for a member as such."
   - "The existing code mgmt.not-ready.allocation-of-responsibilities-missing is reused with a wider meaning than errors.md gives it. mgmt.undecided.management-tmlu-not-ratified is no longer raised (second confirmation cycle, Q-001, 10 December 2026: Management Team members have TMLUs, Coaching & Advice 13)."
-  - "Matches are personal data about members; no review of the personal-data flags by Data Management & Security has been done."
+  - "Matches are personal data about members. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

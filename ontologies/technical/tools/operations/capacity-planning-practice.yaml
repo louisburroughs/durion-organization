@@ -1,4 +1,6 @@
-# Tool design for the capability "Capacity planning practice". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/capacity-planning-practice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # to use a practice. No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/capacity-planning-practice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reliability-practice-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/capacity-planning-practice"
 contract: "tech:catalog/contract/capacity-planning-practice"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/capacity-planning-practice/propose-capacity-planning-practice"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed in the contract; pt.undecided.capacity-plan-periods-undefined is draft (contract open questions 3 and 4)."
     purpose: "Draft a capacity planning practice and its tooling, for the Reliability practice engineer to approve."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "What prompts a practice and the Product Team's undecided points are open (contract open questions 3 and 4). The split with Monitoring tooling provision is settled (fifth open register, tech5-062)."
 
   - id: "tech:operation/capacity-planning-practice/approve-capacity-planning-practice"
+    proposed: true
+    proposed_note: "Preconditions 1 and 2 and guarantee 1 are proposed in the contract; three codes are draft; what is checked before approval is open (contract open question 3)."
     purpose: "Approve a drafted capacity planning practice, so that it is offered with its tooling to every Product Team."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "What is checked before approval is open (contract open question 3). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE and the 'pipeline tooling, CI checks' row (open register tech-074)."
 
   - id: "tech:operation/capacity-planning-practice/decline-capacity-planning-practice"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 2 are proposed in the contract; two codes are draft."
     purpose: "Decline a drafted capacity planning practice, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -154,6 +163,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/capacity-planning-practice/list-capacity-planning-practices"
+    proposed: true
+    proposed_note: "Guarantees 1 and 2 are proposed in the contract; tech.not-found.no-capacity-planning-practice-offered is draft."
     purpose: "List the capacity planning practices and tooling offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -193,4 +204,4 @@ open_questions:
   - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
   - "No operation offers load and usage metrics tooling here: Monitoring tooling provision offers it (fifth open register, tech5-062; tech4-061)."
   - "No operation withdraws a superseded practice (contract open question 5)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the capability offers practices and runs nothing in a product."

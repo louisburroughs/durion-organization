@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/legal-obligation-tracking.
 
 id: "bss:tools/operations/legal-obligation-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/legal-obligation-tracking"
 contract: "bss:catalog/contract/legal-obligation-tracking"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/legal-obligation-tracking/hand-over-obligation-change"
+    proposed: true
+    proposed_note: "How a change comes to be known and which states are in scope are open; three draft codes."
     purpose: "Put a change in the law to the third-party expert service, to say whether and how it binds Durion."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "How a change in the law comes to be known, and which states and provinces are in scope, are open (contract open questions 3 and 4)."
 
   - id: "bss:operation/legal-obligation-tracking/record-service-obligation-assessment"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Record the third-party expert service's assessment of whether and how a change binds Durion."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/legal-obligation-tracking/propose-obligation-view-change"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; two draft codes."
     purpose: "Put the change, as the service assessed it and with its jurisdiction, before the Regulatory advisor to be passed to Compliance."
     kind: command
     when_to_use: >-
@@ -139,9 +148,11 @@ operations:
       moment: before_effect
       what_is_approved: "The assessed change, before it is passed on."
     open: false
-    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is for the generators (survey knock-on notes, bss-legal)."
+    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is open."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in the contract; draft code bss.declined.obligation-view-change-not-accepted."
     purpose: "Approve an assessed change so that it is passed to Compliance, which updates the register, and to Contract support where a template carries the regulatory terms it touches."
     kind: command
     when_to_use: >-
@@ -182,7 +193,7 @@ operations:
       required: true
       approver_role: "bss:role/regulatory-advisor"
       moment: before_effect
-      what_is_approved: "The change to the view, before it stands or is passed on."
+      what_is_approved: "The assessed change, before it is passed on."
     open: false
     open_note: "Closed (second open register, confirmation 16): a changed obligation goes only to Compliance, and to Contract support for a template's regulatory terms; Security policy & risk, Marketing methods & training, Records management & retention and Standards read Compliance's register (Legal 14; contract guarantee 9)."
 
@@ -196,9 +207,9 @@ events:
     operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
 
 open_questions:
-  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids that still say 'view' are listed for renaming in the survey knock-on notes (bss-legal)."
+  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids still say 'view'; their renaming is open."
   - "No event is defined for Security policy & risk, Marketing methods & training, Records management & retention or Standards: they read Compliance's register (Legal 14; contract guarantee 9)."
-  - "The emitted event new-or-changed-obligation has no consumer yet (second open register, confirmation 23): the consumer is mgmt:capability/obligations-register-publication in Compliance, under the same cross-domain contract; its tool design is mgmt-risk-compliance's to change."
+  - "The emitted event new-or-changed-obligation is consumed by mgmt:capability/obligations-register-publication in Compliance, under the same cross-domain contract (second open register, confirmation 23)."
   - "The regulatory terms pass to Contract support inside the Legal domain (shared model), so no event is defined for them."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "Watching the law sits here (Legal 14), but which sources are watched and how often is open; no operation watches for changes."

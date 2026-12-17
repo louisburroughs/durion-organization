@@ -1,4 +1,6 @@
-# Tool design for the capability "Model decision record" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/model-decision-record, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # confirm it, through the Domain modeler.
 
 id: "pt:tools/operations/model-decision-record"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/model-decision-record"
 contract: "pt:catalog/contract/model-decision-record"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/model-decision-record/propose-record"
+    proposed: true
+    proposed_note: "Guarantee 4 (the record's shape) is proposed in the contract."
     purpose: "Draft a model decision record from the modeling discussion: the context, the options considered, the choice and the reasons."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "Decided 7 December 2026 (Product Ontology 3): modeling and boundary choices and each business rule's decision (as a Domain Decision Record) are in scope; ADRs stay in Product engineering's ADR set, linked both ways. The error code for an ADR offered for recording here is `pt.not-permitted.adr-recorded-outside-adr-set`, defined in errors.md."
 
   - id: "pt:operation/model-decision-record/approve-record"
+    proposed: true
+    proposed_note: "Whether the record names the person who confirmed it is open (contract open question 5), and pt.not-found.model-decision-record-not-found is a draft code."
     purpose: "Confirm that a drafted record states the reasons of the people who made the choice, so that it stands and is filed with the agreed model."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Whether the record names the person who confirmed it is open (contract open question 5)."
 
   - id: "pt:operation/model-decision-record/decline-record"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.model-decision-record-not-found, whose error row is proposed."
     purpose: "Record that the people who made the choice do not accept a drafted record as stating their reasons; the draft does not stand."
     kind: command
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/model-decision-record/read-record"
+    proposed: true
+    proposed_note: "It cites the draft code pt.not-found.model-decision-record-not-found, whose error row is proposed."
     purpose: "Read the model decision record of a modeling or context-boundary choice."
     kind: query
     when_to_use: >-
@@ -181,6 +192,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/model-decision-record/list-records"
+    proposed: true
+    proposed_note: "How superseded records are shown is open (contract open question 3), and pt.undecided.model-decision-record-superseding is a draft code."
     purpose: "List the model decision records filed with the agreed model, with the choice each one covers."
     kind: query
     when_to_use: >-
@@ -214,6 +227,8 @@ operations:
 
 events:
   - id: "tech:event/adr-and-ddr-practice/decision-record-practice-approved"
+    proposed: true
+    proposed_note: "The contract between domains it cites has no Exposed row for the decision record practice (B16)."
     direction: consumes
     fact: "The decision record practice"
     personal_data: false

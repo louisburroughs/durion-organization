@@ -1,4 +1,6 @@
-# Tool design for the capability "Shared vendor selection". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/shared-vendor-selection, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # or runs or tracks a change. No vendor is named anywhere in this file.
 
 id: "tech:tools/operations/shared-vendor-selection"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/sourcing-analyst
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/shared-vendor-selection"
 contract: "tech:catalog/contract/shared-vendor-selection"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/shared-vendor-selection/check-vendor-candidates"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, its inputs are Proposed in part and its output is a Proposed row, and the code tech.undecided.shared-vendor-not-defined is draft."
     purpose: "Set candidate vendors for a component every product depends on against the stated requirements, for the Sourcing analyst to decide."
     kind: query
     when_to_use: >-
@@ -62,6 +67,8 @@ operations:
     open_note: "What makes a vendor one every product depends on, and what a selection is chosen against, are open (contract open questions 1 and 8)."
 
   - id: "tech:operation/shared-vendor-selection/record-vendor-selection"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, the input on the analysis of candidate vendors is a Proposed row and two cited codes are draft."
     purpose: "Record the Sourcing analyst's decision on which vendor every product is to depend on, for a first selection or a reselection."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "Whether anyone besides the Sourcing analyst must agree a selection is open (contract open question 2); what starts a reselection is decided (Architecture & Standards 13). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
 
   - id: "tech:operation/shared-vendor-selection/hand-over-vendor-selection"
+    proposed: true
+    proposed_note: "The row for the shared vendor selection is Proposed in part (what a selection holds beyond the vendor; contract open question 8)."
     purpose: "Hand a decided selection, or reselection, over to Procurement for contracting."
     kind: command
     when_to_use: >-
@@ -146,6 +155,8 @@ operations:
     open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8). Decided (OUTCOME.md, conflict 22): what is handed over is the Technical Team's recommendation; Procurement confirms the vendor checks (not the Technical Team's choice) and contracts with the vendor (open point P4), and a vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check returns to the Technical Team with the failed check and why (contract guarantees 8 and 9; L4, 9 December 2026). A returned recommendation stands as 'returned: checks failed' and is not handed over again until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation; the outcome goes back on the same row."
 
   - id: "tech:operation/shared-vendor-selection/read-vendor-selection"
+    proposed: true
+    proposed_note: "Guarantee 1 is Proposed, the code tech.undecided.selection-notice-to-product-teams is draft, and contract open question 5 is open."
     purpose: "Read which vendor has been selected for a component every product depends on."
     kind: query
     when_to_use: >-
@@ -188,6 +199,8 @@ operations:
     open_note: "Whether a Product Team role may read selections in pt:journey/outside-service-contracting, stage 1, is open (contract open question 5); no Product Team role is a caller."
 
   - id: "tech:operation/shared-vendor-selection/withdraw-vendor-selection"
+    proposed: true
+    proposed_note: "Its output rests on the Proposed part of the row (or that no decision stands) and has no destination, and the withdrawal's own error row is Proposed."
     purpose: "Record that a selection no longer stands, before a contract with the vendor is signed."
     kind: command
     when_to_use: >-
@@ -225,8 +238,10 @@ operations:
 
 events:
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
+    proposed: true
+    proposed_note: "The Exposed row for the selection of the vendor is Proposed in part (what else the selection holds)."
     direction: emits
-    fact: "The selection, handed over for contracting"
+    fact: "The selection of the vendor"
     personal_data: false
     cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"
     counterpart: "mgmt:subdomain/procurement"
@@ -236,6 +251,5 @@ open_questions:
   - "pt:journey/outside-service-contracting, stage 1 (check for an existing corporate vendor contract): no operation serves a Product Team, because no context-map row runs from Component sourcing to a Product Team for selections; read-vendor-selection stops on tech.undecided.selection-notice-to-product-teams (contract open question 5)."
   - "No operation hands anything to Business Support's Contract support: the graph relates the capability to it, and no context-map row carries it (contract open question 6)."
   - "No operation takes in vendor security requirements, the outcome of screening or supplier risk findings: no context-map row brings them to Component sourcing (contract open question 7)."
-  - "No operation decides that a vendor must be replaced; who decides is not recorded (contract open question 4)."
-  - "The Management side's contract ownership (mgmt:capability/shared-vendor-contract-ownership) may name the consumed event differently; the two sides' ids are to be aligned by the main session."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "No operation decides that a vendor must be replaced: Build-or-buy evaluation approves a changed recommendation on the watch's finding, and that starts a reselection (Architecture & Standards 13; contract open question 4)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

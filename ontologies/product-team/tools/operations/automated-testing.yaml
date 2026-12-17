@@ -1,4 +1,6 @@
-# Tool design for the capability "Automated testing". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/automated-testing, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # is kept as an approval on the test-drafting commands.
 
 id: "pt:tools/operations/automated-testing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/automated-testing"
 contract: "pt:catalog/contract/automated-testing"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/automated-testing/record-test-run"
+    proposed: true
+    proposed_note: "The code pt.provider-unavailable.cloud-or-technology-provider-unavailable is draft, on a proposed error row."
     purpose: "Run the product's approved tests on a built change in the pipeline and record the result."
     kind: command
     when_to_use: >-
@@ -99,10 +104,12 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Contract open question 3 is settled: the tooling is optional and the check result or the team's own proof goes to Shared services management (Delivery Practices & Tooling 6; Architecture & Standards 14; confirmation 16). Release over a failed test and test data were settled 7 December 2026 (Product Development 7 and 15)."
 
   - id: "pt:operation/automated-testing/propose-test"
+    proposed: true
+    proposed_note: "Guarantee 3 and the input row \"A drafted test\" are proposed; the approval rests on the secondary mode (open question 4)."
     purpose: "Draft a new or changed test that checks the product against an approved contract or catalog rule."
     kind: command
     when_to_use: >-
@@ -145,6 +152,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/automated-testing/approve-test"
+    proposed: true
+    proposed_note: "Precondition 3, guarantee 3 and the rows \"The approval of a drafted test\" and \"An approved test\" are proposed, and the codes pt.not-found.test-not-found and pt.not-ready.test-not-approved are draft."
     purpose: "Approve a drafted test, so that it runs with the product's tests."
     kind: command
     when_to_use: >-
@@ -187,6 +196,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/automated-testing/decline-test"
+    proposed: true
+    proposed_note: "Guarantee 3 is proposed, and the codes pt.declined.test-not-accepted and pt.not-found.test-not-found are draft."
     purpose: "Decline a drafted test, so that it is not used."
     kind: command
     when_to_use: >-
@@ -223,6 +234,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/automated-testing/read-test-results"
+    proposed: true
+    proposed_note: "The code pt.not-found.test-result-not-found is draft."
     purpose: "Read the recorded test results for a change or for the product."
     kind: query
     when_to_use: >-

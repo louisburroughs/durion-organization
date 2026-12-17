@@ -1,4 +1,6 @@
-# Tool design for the capability "Agent action observability". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/agent-action-observability, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/agent-action-observability"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/observability-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/agent-action-observability"
 contract: "tech:catalog/contract/agent-action-observability"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/agent-action-observability/propose-agent-observability-tooling"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"The built tooling, awaiting approval\" are proposed in the contract; three undecided codes are draft (contract open questions 3, 4 and 5)."
     purpose: "Build agent observability tooling with AI, for the Observability tooling engineer to approve."
     kind: command
     when_to_use: >-
@@ -83,6 +88,8 @@ operations:
     open_note: "Building on proposed requirements, a team's need and personal data are open (contract open questions 3, 4 and 5)."
 
   - id: "tech:operation/agent-action-observability/approve-agent-observability-tooling"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 1 are proposed in the contract; two codes are draft; what the approval checks is open (contract open question 7)."
     purpose: "Approve built agent observability tooling, so that it is offered to every Product Team's SRE."
     kind: command
     when_to_use: >-
@@ -125,6 +132,8 @@ operations:
     open_note: "What the approval checks ('a complete trail') is open (contract open question 7). The tooling includes an export to Security monitoring (decision, Delivery Practices & Tooling 7); whether Security monitoring takes it is Business Support's decision (contract open question 2). The route is settled: each holder forwards through its own observability, in the published security-event format; nothing is forwarded from here at run time (contract guarantee 8; open register 2, Q-126)."
 
   - id: "tech:operation/agent-action-observability/decline-agent-observability-tooling"
+    proposed: true
+    proposed_note: "Precondition 2 and guarantee 2 are proposed in the contract; two codes are draft."
     purpose: "Decline built agent observability tooling, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -166,6 +175,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-action-observability/list-agent-observability-tooling"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are proposed in the contract; tech.not-found.no-agent-observability-tooling-offered is draft."
     purpose: "List the agent observability tooling offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -203,6 +214,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-action-observability/hand-over-security-relevant-finding"
+    proposed: true
+    proposed_note: "Precondition 3 is proposed in the contract and tech.not-found.agent-observability-tooling-not-found is draft; guarantee 9 is decided."
     purpose: "Send a security-relevant finding about agent observability tooling offered here, once, to Security operations & incident response for vulnerability tracking (third open register, tech3-035)."
     kind: command
     when_to_use: >-
@@ -283,10 +296,12 @@ operations:
       approver_role: "pt:role/site-reliability-engineer"
       moment: before_effect
       what_is_approved: "That the hold, or its lifting, is recorded as Records management & retention gave it."
-    open: true
-    open_note: "No context-map row brings the hold from Records management & retention to the holding team (runtime policies, Still open; contract open question 8)."
+    open: false
+    open_note: "That a recorded hold pauses deletion, with record ids only, is decided (contract guarantees 11 and 13; Business Support runtime policies, The Board, 14 December 2026). The missing context-map row for the hold is not this operation's own point and is in open_questions (contract open question 8)."
 
   - id: "tech:operation/agent-action-observability/propose-agent-log-disposal"
+    proposed: true
+    proposed_note: "Guarantee 10 is proposed in the contract; the security-incident retention period is a figure still to be set."
     purpose: "Propose deleting the agent log entries of one class that are past their retention period and under no legal hold, for the holding team's Site reliability engineer to approve."
     kind: command
     when_to_use: >-
@@ -334,6 +349,8 @@ operations:
     open_note: "Whether deletion by age may later run with no approval, as a noted exception for an automated system process, is not decided (runtime policies, 'Unattended operations'). The security-incident period is not yet set."
 
   - id: "tech:operation/agent-action-observability/approve-agent-log-disposal"
+    proposed: true
+    proposed_note: "Guarantee 10 and part of guarantee 12 are proposed in the contract; tech.not-ready.agent-log-disposal-not-approved is draft."
     purpose: "Approve a proposed disposal of agent logs, so that its entries are deleted and the disposal is recorded."
     kind: command
     when_to_use: >-
@@ -373,6 +390,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/agent-action-observability/list-agent-log-disposals"
+    proposed: true
+    proposed_note: "Part of guarantee 12 is proposed in the contract; tech.not-found.no-agent-log-disposal-recorded is draft; open (contract open question 8)."
     purpose: "List the recorded disposals of agent logs, for the holding team and Records management & retention."
     kind: query
     when_to_use: >-
@@ -405,6 +424,8 @@ operations:
 
 events:
   - id: "tech:event/agent-action-observability/agent-observability-tooling-offered"
+    proposed: true
+    proposed_note: "The contract between domains has no Exposed row for offered agent observability tooling."
     direction: emits
     fact: "Offered agent observability tooling"
     personal_data: false
@@ -413,9 +434,9 @@ events:
     operation: "tech:operation/agent-action-observability/approve-agent-observability-tooling"
 
 open_questions:
-  - "The cross-domain contract's tooling half is open (its open question 1); the event rides on the row 'observability practices & tooling' and promises only that approved tooling is offered."
+  - "The cross-domain contract's tooling half is settled as Monitoring tooling provision's (its open question 1, closed by tech4-061); its Exposed table has no row for agent observability tooling, so the event stays a proposal. The row is named 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
   - "No operation here passes agent activity to Security monitoring: the team exports it with the offered tooling (decision, Delivery Practices & Tooling 7), whether Security monitoring takes it is Business Support's decision, and agent activity reaches it through each holder's own observability, never over a Technical row (contract guarantee 8; open register tech-076; open register 2, Q-126)."
   - "Retention (Business Support runtime policies, The Board, 14 December 2026): record-agent-log-legal-hold, propose-agent-log-disposal, approve-agent-log-disposal and list-agent-log-disposals let the team that runs the runtime delete by age, pause for a hold and record each disposal. The Technical Team calls none of them. No event: no context-map row or cross-domain contract carries the periods, the holds or the disposal record between Records management & retention and the holding team (contract open question 8; parked in the runtime policies' Still open)."
   - "No operation withdraws superseded tooling: no capability covers retiring monitoring tooling."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the Technical Team runs nothing in a product."
   - "hand-over-security-relevant-finding sends its finding as an output fact on the Q-085 finding row: no cross-domain contract or event of this capability realizes the row. The graph edge to Security operations & incident response is drawn by the fourth open register (tech4-057), with props.role 'destination of a security-relevant finding about recommended observability tooling built on the agent action trail, once, for vulnerability tracking'."

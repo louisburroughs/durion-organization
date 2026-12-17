@@ -1,4 +1,7 @@
-# Tool design for the capability "Advancement criteria definition". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
+# Tool design for the capability "Advancement criteria definition".
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/advancement-criteria-definition, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +10,10 @@
 # transfer, or sets a role or a base pay rate.
 
 id: "tech:tools/operations/advancement-criteria-definition"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/talent-pathway-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/advancement-criteria-definition"
 contract: "tech:catalog/contract/advancement-criteria-definition"
@@ -22,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/advancement-criteria-definition/propose-criteria"
+    proposed: true
+    proposed_note: "What the criteria hold is open (entry open question 7)."
     purpose: "Draft or revise the advancement and transfer criteria and paths from the approved skills framework."
     kind: command
     when_to_use: >-
@@ -76,6 +82,8 @@ operations:
     open_note: "What the criteria hold is not recorded (entry, open question 7); the invitation of views has no context-map row yet (contract open question 3)."
 
   - id: "tech:operation/advancement-criteria-definition/check-criteria-consistency"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part (a draft prepared with AI)."
     purpose: "Show where drafted criteria depart from the approved technical skills framework."
     kind: query
     when_to_use: >-
@@ -115,6 +123,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/advancement-criteria-definition/publish-criteria"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed in part; code tech.undecided.advancement-criteria-publication-not-defined is draft; where the criteria are published is open (contract open question 2)."
     purpose: "Publish the criteria and paths the Technical Team has agreed, so that they are the criteria readiness is judged against."
     kind: command
     when_to_use: >-
@@ -164,6 +174,8 @@ operations:
     open_note: "Contract open questions 2 and 3: where the criteria are published and who may read them (Product Teams and Business Support have no context-map row). What follows a mismatch with the published role and pay framework is decided (tech-059, FINAL-SET.md). Codes still to add for preconditions 5 and 6 (survey knock-on notes)."
 
   - id: "tech:operation/advancement-criteria-definition/read-criteria"
+    proposed: true
+    proposed_note: "The input row \"What is asked about\" is proposed; who may read the criteria is open (contract open question 2)."
     purpose: "Read the published advancement and transfer criteria and paths."
     kind: query
     when_to_use: >-

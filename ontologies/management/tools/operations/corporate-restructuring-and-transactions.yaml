@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/corporate-restructuring-and-transactions"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/chief-executive-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/corporate-restructuring-and-transactions"
 contract: "mgmt:catalog/contract/corporate-restructuring-and-transactions"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/corporate-restructuring-and-transactions/read-corporate-transaction"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed and the code mgmt.not-found.corporate-transaction-not-found is draft."
     purpose: "Read what is recorded about a company-level restructuring or transaction: decided, completed or abandoned."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "Who may know of a transaction in negotiation is not recorded (entry open question 8), so no unattended read is designed. No context-map row carries the facts outside Strategy & Governance (contract open question 2)."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/propose-corporate-transaction-plan"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed (candidate mode); the capital position has no context-map row."
     purpose: "Put the plan of a company-level restructuring or transaction, with analysis and documents, before those who decide."
     kind: command
     when_to_use: >-
@@ -101,6 +108,8 @@ operations:
     open_note: "The plan goes to the Management Team's consensus and then to the board through Governance (Strategy & Governance 1 and 9). Open: the capital position has no context-map row, and the counterparty's approach comes from no named party."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-decision"
+    proposed: true
+    proposed_note: "Guarantee 3 is Proposed; which moves also need a shareholder vote rests on evidence not in the RAG."
     purpose: "Record the decision on a company-level restructuring or transaction."
     kind: command
     when_to_use: >-
@@ -139,6 +148,8 @@ operations:
     open_note: "Who decides is settled (the board; Strategy & Governance 1 and 9). Which moves also need a shareholder vote is for outside counsel's advice; the law is not in the RAG."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/issue-departure-signal"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.departure-signal-not-agreed is draft; no context-map row carries the signal."
     purpose: "Signal to Employment & separation that a decided company-level restructuring or transaction means people will leave."
     kind: command
     when_to_use: >-
@@ -172,6 +183,8 @@ operations:
     open_note: "No context-map row carries the signal from Strategy to Employment & separation (contract open question 2)."
 
   - id: "mgmt:operation/corporate-restructuring-and-transactions/record-corporate-transaction-outcome"
+    proposed: true
+    proposed_note: "Precondition 5 is Proposed in part and the code mgmt.undecided.transaction-signatory-not-named is draft."
     purpose: "Record that the restructuring or transaction is completed, or abandoned with the reasons."
     kind: command
     when_to_use: >-
@@ -211,6 +224,17 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Who signs, and whether a signal already given is withdrawn when the move is abandoned, are open (contract open questions 1 and 5). An abandonment before any decision needs precondition 4 relaxed; the contract does not say."
+
+events:
+  - id: "mgmt:event/due-diligence-support/counterparty-financial-findings-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed (a draft name)."
+    direction: consumes
+    fact: "Financial diligence findings on the counterparty"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/new-investor-relations-to-strategy-due-diligence-findings-and-answers"
+    counterpart: "mgmt:subdomain/new-investor-relations"
+    operation: "mgmt:operation/corporate-restructuring-and-transactions/propose-corporate-transaction-plan"
 
 open_questions:
   - "No event is defined: no cross-domain contract carries the signal to Employment & separation or any fact to Capital planning or Existing investor relations."

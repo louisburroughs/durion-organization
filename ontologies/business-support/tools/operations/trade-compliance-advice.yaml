@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/trade-compliance-advice.
 
 id: "bss:tools/operations/trade-compliance-advice"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/regulatory-advisor
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/trade-compliance-advice"
 contract: "bss:catalog/contract/trade-compliance-advice"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/trade-compliance-advice/hand-over-trade-question"
+    proposed: true
+    proposed_note: "Three draft codes; no row carries the question in (contract open question 1)."
     purpose: "Put a trade question a Product Team or Compliance asked to the third-party expert service."
     kind: command
     when_to_use: >-
@@ -70,6 +75,8 @@ operations:
     open_note: "No context-map row carries the question in, and what may go to the service when the question names a person is open (contract open questions 1 and 4)."
 
   - id: "bss:operation/trade-compliance-advice/record-service-trade-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; keeping is open."
     purpose: "Record the advice the third-party expert service returns on a trade question that was handed over."
     kind: command
     when_to_use: >-
@@ -105,6 +112,8 @@ operations:
     open_note: "Whether advice is kept, where and for how long is open (entry open question 6)."
 
   - id: "bss:operation/trade-compliance-advice/propose-trade-advice"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put the advice, in Durion's own terms with the jurisdiction of each constraint and the points left open, before the Regulatory advisor."
     kind: command
     when_to_use: >-
@@ -147,6 +156,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/trade-compliance-advice/approve-trade-advice"
+    proposed: true
+    proposed_note: "Three draft codes; what follows advice against a deal is open (contract open question 3)."
     purpose: "Approve proposed advice so that it is passed to the one who asked, and the trade-compliance terms a contract must carry are made known to Contract support."
     kind: command
     when_to_use: >-
@@ -224,12 +235,13 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The reading roles outside Business Support are those the journeys name; no context-map row carries the advice to them (contract open question 1). The Business Support journey names a Trade compliance officer in the Management Team, which was not confirmed as a graph role here."
+    open: false
+    open_note: ""
 
 open_questions:
   - "No context-map row and no cross-domain contract carries trade-compliance advice, so no event is defined (contract open question 1)."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "What happens when the service cannot deliver, the advice is not accepted, or the advice is against a deal is open; no decline or withdraw operation is designed."
-  - "Facts are marked personal data because a trade question may name a person; to be reviewed by Data Management & Security."
+  - "The reading roles outside Business Support in read-trade-advice are those the journeys name; no context-map row carries the advice to them (contract open question 1). The Business Support journey names the Management Team's Trade compliance officer, a role in the Management role map; it is not listed as a caller here, and whether it reads the advice is open."
+  - "Facts are marked personal data because a trade question may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
   - "No law on sanctions or export controls is in the RAG; nothing here encodes a list, a regulation or a classification scheme."

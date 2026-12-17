@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/workforce-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/people-and-pay-framework-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/workforce-planning"
 contract: "mgmt:catalog/contract/workforce-planning"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workforce-planning/read-workforce-plan"
+    proposed: true
+    proposed_note: "The Outputs row on the plan to be read is proposed; draft code mgmt.not-found.workforce-plan-not-made."
     purpose: "Read the workforce plan the Management Team has agreed: the numbers and kinds of roles the company as a whole will need."
     kind: query
     when_to_use: >-
@@ -46,6 +51,8 @@ operations:
     open_note: "Who may read the plan is open (contract open question 5); the callers listed are the roles the journey maps put beside this capability. No context-map row carries the plan to another team (open question 1)."
 
   - id: "mgmt:operation/workforce-planning/propose-workforce-plan"
+    proposed: true
+    proposed_note: "Two Inputs rows are proposed; draft code mgmt.undecided.staffing-intentions-collection."
     purpose: "Draft the workforce plan from the team capacity needs and the people strategy, or size a signalled collective measure in aggregate."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "How the teams' staffing intentions are gathered and how the plan is drawn from the people strategy are open (entry, open question 1). A plan that does not fit is cut and the gap goes to Capital planning, and no role holder approves the plan (steward survey Human Resources 15); the approve-workforce-plan operation was removed."
 
   - id: "mgmt:operation/workforce-planning/hand-over-plan-changes"
+    proposed: true
+    proposed_note: "It cites mgmt.declined.consensus-not-reached on a proposed error row; contract open question 6 is open."
     purpose: "Pass on what the agreed plan calls for: changes to the role frameworks and hiring procedures and, where it leads to them, collective measures."
     kind: command
     when_to_use: >-

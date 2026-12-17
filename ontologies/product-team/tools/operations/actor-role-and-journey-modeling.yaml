@@ -1,4 +1,6 @@
-# Tool design for the capability "Actor, role and journey modeling" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/actor-role-and-journey-modeling, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # grants access.
 
 id: "pt:tools/operations/actor-role-and-journey-modeling"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/domain-modeler
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/actor-role-and-journey-modeling"
 contract: "pt:catalog/contract/actor-role-and-journey-modeling"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/actor-role-and-journey-modeling/propose-description"
+    proposed: true
+    proposed_note: "Input rows \"Personas from design work\" and \"Customer needs and observed journeys\" are proposed in the contract; which role holder confirms is open (contract open questions 1 and 2)."
     purpose: "Drafts the product's actors, personas, roles and journeys from the model and the evidence, with the gaps the journeys show."
     kind: command
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "Contract open questions 1 and 2: which role holder confirms, and no row brings personas or observed journeys in."
 
   - id: "pt:operation/actor-role-and-journey-modeling/approve-description"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in part and the code pt.not-found.actor-role-journey-description-not-found is draft; which role holder confirms is open (contract open question 1)."
     purpose: "Confirms that a drafted description of actors, roles and journeys matches the real domain, and passes it on with its gaps."
     kind: command
     when_to_use: >-
@@ -162,6 +169,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/actor-role-and-journey-modeling/read-description"
+    proposed: true
+    proposed_note: "The code pt.not-found.actor-role-journey-description-not-found is draft."
     purpose: "Gives the product's actors, personas, roles and journeys, saying whether each is confirmed or a draft."
     kind: query
     when_to_use: >-

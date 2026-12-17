@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/employee-record-keeping"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/employee-record-keeping"
 contract: "mgmt:catalog/contract/employee-record-keeping"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/employee-record-keeping/record-new-employee"
+    proposed: true
+    proposed_note: "The role, team and agreement inputs are proposed rows and who supplies the work location is open."
     purpose: "Open the employment record of a new employee, with where the person works."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "The record is held in the HR/payroll system (steward survey Human Resources 9). What the record holds beyond the work location, who supplies the work location, and whether the agreement or the eligibility verification must come first are open (contract Inputs; entry open questions 1, 2 and 4)."
 
   - id: "mgmt:operation/employee-record-keeping/read-employee-record"
+    proposed: true
+    proposed_note: "Who may see the record and under which privacy and retention rules is open and its error row is proposed."
     purpose: "Read a new employee's employment record."
     kind: query
     when_to_use: >-
@@ -141,4 +148,4 @@ open_questions:
   - "The record's users in this journey are in Human Resources (one domain, shared model); no event is defined."
   - "No context-map row carries the retention rules, the privacy requirements or Compliance's location-dependent rules to Employment & separation, so nothing is designed for them."
   - "The record sits in Employment & separation; the HR/payroll system's configuration and data sit in Payroll & benefits. Whether one application holds both is not decided."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

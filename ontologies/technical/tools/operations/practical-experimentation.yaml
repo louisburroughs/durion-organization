@@ -1,4 +1,6 @@
-# Tool design for the capability "Practical experimentation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/practical-experimentation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # and confirms its findings; an AI agent works only in a session a person is driving.
 
 id: "tech:tools/operations/practical-experimentation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/technology-researcher
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/practical-experimentation"
 contract: "tech:catalog/contract/practical-experimentation"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/practical-experimentation/propose-experiment"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 2, the input \"What the experiment is to prove\" and the output row are Proposed; what a given licence permits is evidence still needed; one draft code."
     purpose: "Set up an experiment: the item it investigates, what it is to prove and the sandbox it runs in."
     kind: command
     when_to_use: >-
@@ -93,6 +98,8 @@ operations:
     open_note: "Sandbox data is decided (P-78, K-21, P-21, C-05; contract open question 2). The trial owner judges the licence (R-52); unclear terms go to Contract counsel on the two-way row of tech4-046 (cross-domain contract tech5-023; received by bss:operation/contract-obligation-advice/hand-over-contract-question, bss5-042; event id Proposed below); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
 
   - id: "tech:operation/practical-experimentation/record-experiment-findings"
+    proposed: true
+    proposed_note: "Precondition 4, guarantee 2 and the output row \"The experiment findings\" are Proposed."
     purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."
     kind: command
     when_to_use: >-
@@ -141,6 +148,8 @@ operations:
     open_note: "The route of findings to Component sourcing and to Automation & agent tooling is decided: both context-map rows are drawn (The Board, D-11; contract open question 3). tech.undecided.experiment-findings-handover-not-agreed is retired."
 
   - id: "tech:operation/practical-experimentation/read-experiment-findings"
+    proposed: true
+    proposed_note: "Precondition 5 and the output row \"The experiment findings\" are Proposed."
     purpose: "Read the confirmed findings of one experiment."
     kind: query
     when_to_use: >-
@@ -174,6 +183,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/practical-experimentation/list-experiments"
+    proposed: true
+    proposed_note: "The only fact it gives, \"The experiment findings\", is a Proposed row."
     purpose: "List the experiments set up or run, with whether each has confirmed findings and its outcome."
     kind: query
     when_to_use: >-
@@ -206,6 +217,8 @@ operations:
 
 events:
   - id: "tech:event/practical-experimentation/unclear-licence-terms-referred"
+    proposed: true
+    proposed_note: "The contract between domains marks the event id Proposed."
     direction: emits
     fact: "Unclear licence terms for an evaluation trial"
     personal_data: false

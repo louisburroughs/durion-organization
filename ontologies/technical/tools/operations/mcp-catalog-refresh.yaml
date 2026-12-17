@@ -1,4 +1,6 @@
-# Tool design for the capability "MCP catalog refresh". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/mcp-catalog-refresh, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -10,9 +12,10 @@
 # version, sets a permission or requires a team to take a step.
 
 id: "tech:tools/operations/mcp-catalog-refresh"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/pipeline-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/mcp-catalog-refresh"
 contract: "tech:catalog/contract/mcp-catalog-refresh"
@@ -25,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/mcp-catalog-refresh/publish-refresh-step"
+    proposed: true
+    proposed_note: "Precondition 2 is proposed in the contract; three codes are draft (contract open questions 1, 2 and 6)."
     purpose: "Offer a catalog refresh step made available by MCP tool generation to the Product Teams as pipeline tooling."
     kind: command
     when_to_use: >-
@@ -67,9 +72,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the step is offered to the Product Teams as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
+    open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, whether the 'MCP generators' row also carries the step, and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
 
   - id: "tech:operation/mcp-catalog-refresh/list-refresh-steps"
+    proposed: true
+    proposed_note: "The output row \"That no step is offered yet\" is proposed in the contract and tech.not-found.catalog-refresh-step-not-found is draft."
     purpose: "List the catalog refresh steps offered as pipeline tooling and the released generator version each runs, or that none is offered yet."
     kind: query
     when_to_use: >-
@@ -111,6 +118,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/mcp-catalog-refresh/withdraw-refresh-step"
+    proposed: true
+    proposed_note: "What happens to a step that runs a withdrawn generator version is open (contract open question 4); two codes are draft."
     purpose: "Withdraw from the offer a catalog refresh step that runs a generator version found faulty or withdrawn."
     kind: command
     when_to_use: >-
@@ -152,6 +161,8 @@ operations:
 
 events:
   - id: "tech:event/mcp-catalog-refresh/catalog-refresh-step-offered"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: whether the \"MCP generators\" row also carries the step is open."
     direction: emits
     fact: "That a catalog refresh step is offered as pipeline tooling, with the released generator version it runs"
     personal_data: false
@@ -159,6 +170,8 @@ events:
     counterpart: "pt:subdomain/devops"
     operation: "tech:operation/mcp-catalog-refresh/publish-refresh-step"
   - id: "tech:event/tool-catalog-refresh-in-pipelines/catalog-refresh-step-released"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: whether a test result is needed first is open."
     direction: consumes
     fact: "That a catalog refresh step is available, with the released generator version it runs"
     personal_data: false
@@ -168,6 +181,6 @@ events:
 
 open_questions:
   - "No operation runs the step: running it and refreshing the catalog are the team's, in its own pipeline."
-  - "The event uses the row 'pipeline tooling, CI checks', a Proposed route; that contract's Exposed table does not yet list the step (contract open question 2)."
+  - "The event uses the row 'pipeline tooling, CI checks' (decision, Delivery Practices & Tooling 4; open register tech-033), whose contract lists the step in its Exposed table; whether the 'MCP generators' row also carries it is open (contract open question 2)."
   - "The withdraw operation is wholly open until a rule on faulty or withdrawn generator versions exists (contract open question 4)."
   - "Other journeys use this capability (two Technical journeys on adopting and setting up the refresh, and generator fault correction); only their shared needs are designed here."

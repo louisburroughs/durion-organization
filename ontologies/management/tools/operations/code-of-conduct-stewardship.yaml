@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/code-of-conduct-stewardship"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/governance-rules-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/code-of-conduct-stewardship"
 contract: "mgmt:catalog/contract/code-of-conduct-stewardship"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/code-of-conduct-stewardship/propose-code-change"
+    proposed: true
+    proposed_note: "Open: the content of the code is not recorded; the Inputs row \"The legal obligations the code must reflect\" is Proposed."
     purpose: "Draft the code of conduct, or a change to it, for people to decide."
     kind: command
     when_to_use: >-
@@ -56,6 +61,8 @@ operations:
     open_note: "The content of the code is not recorded (contract open question 1). Who decides is settled: the Management Team's consensus, then publication (Strategy & Governance 3)."
 
   - id: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+    proposed: true
+    proposed_note: "Open: a change during an investigation; the code mgmt.undecided.code-of-conduct-changed-during-investigation is draft."
     purpose: "Bring a decided code of conduct into force and make it known to every team and to Employment & separation."
     kind: command
     when_to_use: >-
@@ -104,6 +111,8 @@ operations:
     open_note: "No row carries the code to the Management Team's own teams domain (contract open question 2)."
 
   - id: "mgmt:operation/code-of-conduct-stewardship/read-code"
+    proposed: true
+    proposed_note: "The Outputs row \"The code of conduct in force\" is Proposed in part (the Management Team's own teams domain), as is the not-found row's next step."
     purpose: "Read the code of conduct in force."
     kind: query
     when_to_use: >-
@@ -164,6 +173,6 @@ events:
     operation: "mgmt:operation/code-of-conduct-stewardship/publish-code"
 
 open_questions:
-  - "No operation records the decision on the code: who decides, and whether the board approves, is open (contract open question 1)."
+  - "No operation records the decision on the code: the Management Team's consensus is recorded where it is taken (Strategy & Governance 1 and 3)."
   - "No operation takes a change need in: intake is staged on Operating procedure documentation (journey stage 1), and a team's request is an input fact here, not a command."
   - "No event carries the code to the Management Team's own teams domain or to People-practice training & materials: no context-map row exists."

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/benefits-administration"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/payroll-and-benefits-administrator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/benefits-administration"
 contract: "mgmt:catalog/contract/benefits-administration"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/benefits-administration/list-plans-on-offer"
+    proposed: true
+    proposed_note: "The code mgmt.not-ready.no-benefit-plan-on-offer is draft on a proposed row and whether plans differ by work location is open."
     purpose: "List the benefit plans on offer."
     kind: query
     when_to_use: >-
@@ -43,6 +48,8 @@ operations:
     open_note: "No plan is recorded yet, and whether the plans on offer differ by where a person works is open (entry Exceptions; open question 1)."
 
   - id: "mgmt:operation/benefits-administration/request-provider-enrolment"
+    proposed: true
+    proposed_note: "Two cited codes are draft, the row for a withdrawn person is proposed and eligibility and the time to choose are open."
     purpose: "Enrol a new employee with the benefits provider in the plans the employee chose."
     kind: command
     when_to_use: >-
@@ -87,6 +94,8 @@ operations:
     open_note: "Which facts a provider needs, the privacy and vendor security requirements that cover it, eligibility and the time to choose are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/benefits-administration/record-enrolment-confirmation"
+    proposed: true
+    proposed_note: "The provider's confirmation input and the enrolled output are proposed rows and the code for an unconfirmed enrolment is draft."
     purpose: "Record the provider's confirmation and pass the deductions that follow to payroll processing."
     kind: command
     when_to_use: >-
@@ -123,4 +132,4 @@ open_questions:
   - "The benefits provider is an external party (context-map row 'Benefit plans, enrolment'); no contract exists for an external-party row, so no event is defined and the enrolment is an output fact only."
   - "The plans on offer come from Organizational well-being and the deductions go to payroll processing, both inside Human Resources (one domain, shared model); no event is defined."
   - "The capability's secondary mode (AI-assisted: a person handles claim problems and exceptions with the providers) applies to claims, which are not designed here."
-  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

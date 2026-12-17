@@ -1,4 +1,6 @@
-# Tool design for the capability "Capability and specification writing" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/capability-and-specification-writing, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -9,9 +11,10 @@
 # meaning: that is Catalog stewardship & change control's.
 
 id: "pt:tools/operations/capability-and-specification-writing"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/contract-and-tool-curator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/capability-and-specification-writing"
 contract: "pt:catalog/contract/capability-and-specification-writing"
@@ -24,6 +27,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/capability-and-specification-writing/propose-capability-record"
+    proposed: true
+    proposed_note: "Precondition 1 is proposed in part, and guarantee 6 and input row \"Candidate capabilities\" are proposed in the contract."
     purpose: "Group the product's stories into a capability and draft its traceability record."
     kind: command
     when_to_use: >-
@@ -37,7 +42,7 @@ operations:
         from: "pt:role/product-engineer"
         personal_data: false
         required: always
-        note: "From Product engineering on the two-way row Catalog stewardship & change control and Product engineering, stories back as evidence (decided 10 December 2026, pt3-043.12; contract open question 1). No cross-domain contract or event yet."
+        note: "From Product engineering on the two-way row Catalog stewardship & change control and Product engineering, stories back as evidence (decided 10 December 2026, pt3-043.12). No cross-domain contract or event yet."
       - fact: "Candidate capabilities"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
@@ -71,10 +76,12 @@ operations:
       approver_role: "pt:role/contract-and-tool-curator"
       moment: before_effect
       what_is_approved: "That the capability and its traceability record stand as a draft for approval as meaning."
-    open: true
-    open_note: "Decided 10 December 2026 (pt3-043.12): stories arrive on the two-way row Catalog stewardship & change control and Product engineering. Still open: no cross-domain contract or event id for that row."
+    open: false
+    open_note: "Decided 10 December 2026 (pt3-043.12): stories arrive on the two-way row Catalog stewardship & change control and Product engineering."
 
   - id: "pt:operation/capability-and-specification-writing/propose-specification"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed and the code pt.not-found.capability-record-not-found is draft; what a specification records for undecided behaviour is open (contract open question 4)."
     purpose: "Draft a capability's specification: acceptance criteria in Gherkin, each scenario a business outcome, with the rules it depends on named."
     kind: command
     when_to_use: >-
@@ -117,9 +124,11 @@ operations:
       moment: before_effect
       what_is_approved: "The specification's acceptance criteria, through approve-acceptance-criteria."
     open: true
-    open_note: "What a specification records for an existing story whose behaviour is undecided is open (contract open question 5)."
+    open_note: "What a specification records for an existing story whose behaviour is undecided is open (contract open question 4)."
 
   - id: "pt:operation/capability-and-specification-writing/approve-acceptance-criteria"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract; who approves meaning, and one check or two, are open (contract open questions 2 and 3)."
     purpose: "Approve a specification's acceptance criteria, so it is prepared for Catalog stewardship & change control to approve as meaning."
     kind: command
     when_to_use: >-
@@ -154,9 +163,11 @@ operations:
       moment: before_effect
       what_is_approved: "That the acceptance criteria stand and the specification goes forward for approval as meaning."
     open: true
-    open_note: "Whether this approval and the Catalog steward's preparation are one check or two, and who approves meaning, are open (contract open questions 3 and 4)."
+    open_note: "Whether this approval and the Catalog steward's preparation are one check or two, and who approves meaning, are open (contract open questions 2 and 3)."
 
   - id: "pt:operation/capability-and-specification-writing/decline-acceptance-criteria"
+    proposed: true
+    proposed_note: "Guarantee 6 is proposed in the contract."
     purpose: "Decline a specification's acceptance criteria; it stays a draft."
     kind: command
     when_to_use: >-
@@ -192,6 +203,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/capability-and-specification-writing/read-capability-record"
+    proposed: true
+    proposed_note: "The code pt.not-found.capability-record-not-found is draft."
     purpose: "Read a capability's traceability record and specification, and whether its acceptance criteria are approved."
     kind: query
     when_to_use: >-

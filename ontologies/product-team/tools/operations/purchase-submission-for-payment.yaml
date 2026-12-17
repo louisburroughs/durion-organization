@@ -1,4 +1,6 @@
-# Tool design for the capability "Purchase submission for payment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/purchase-submission-for-payment, to the
 # template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # the team's purchase. Payables (Management Team) pays.
 
 id: "pt:tools/operations/purchase-submission-for-payment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/team-purchasing-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/purchase-submission-for-payment"
 contract: "pt:catalog/contract/purchase-submission-for-payment"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/purchase-submission-for-payment/record-receipt-confirmation"
+    proposed: true
+    proposed_note: "Open; cites draft code pt.undecided.partial-or-disputed-delivery; who may confirm receipt is open (contract open question 4)."
     purpose: "Record that what the team ordered was received, or was not."
     kind: command
     when_to_use: >-
@@ -61,6 +66,8 @@ operations:
     open_note: "Contract open question 4 and entry open question 3: who may confirm receipt, and partial or disputed deliveries."
 
   - id: "pt:operation/purchase-submission-for-payment/hand-over-purchase-for-payment"
+    proposed: true
+    proposed_note: "Open; guarantee 5 and part of guarantee 1 are Proposed; cites three draft undecided codes."
     purpose: "Pass a purchase whose receipt is confirmed to Payables to be paid."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Contract open questions 1, 2 and 6: payment before receipt, where the invoice is matched, and budget lines. After a product's end, an invoice within the third open register's P-37 window is booked to the product's closing accounts and a later one is booked as Period close decides (contract guarantee 6; fourth open register, pt4-049); the window is stated only in mgmt:catalog/contract/period-close."
 
   - id: "pt:operation/purchase-submission-for-payment/read-purchase-submission"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is Proposed; cites draft code pt.not-found.purchase-submission-not-found."
     purpose: "Read whether a purchase of the team was passed to Payables for payment."
     kind: query
     when_to_use: >-
@@ -156,8 +165,10 @@ operations:
 
 events:
   - id: "pt:event/purchase-submission-for-payment/purchase-for-payment"
+    proposed: true
+    proposed_note: "The fact includes receipt, and the contract between domains carries \"That what was ordered was received\" only in a Proposed row."
     direction: emits
-    fact: "The purchase for payment: that the team made a purchase within its limits and received it, with the supplier, the amount and the team"
+    fact: "The purchase for payment: that the team made a purchase within its limits, or above them with the Management Team's recorded decision, and received it, with the supplier, the amount and the team"
     personal_data: true
     cross_domain_contract: "pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment"
     counterpart: "mgmt:subdomain/payables"
@@ -166,4 +177,4 @@ events:
 open_questions:
   - "No operation receives what became of the purchase: both context maps show the link to Payables one-way (contract open question 3)."
   - "The secondary mode (AI-led and human-approved, for receipt of services) is not designed: no source says when a person's confirmation is needed (contract open question 4)."
-  - "The event is flagged as personal data because a supplier may be an individual; Data Management & Security has not reviewed the flag."
+  - "The event is flagged as personal data because a supplier may be an individual. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Pipeline automation". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/pipeline-automation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # tooling, packages it as pipeline steps, runs it in a team's pipeline or approves a team's release.
 
 id: "tech:tools/operations/pipeline-automation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/agent-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/pipeline-automation"
 contract: "tech:catalog/contract/pipeline-automation"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/pipeline-automation/propose-pipeline-automation"
+    proposed: true
+    proposed_note: "The input row for what is to be automated is proposed in part (a team's request has no row, contract open question 2)."
     purpose: "Build a release of automation in a tools-development sandbox and put it forward for approval."
     kind: command
     when_to_use: >-
@@ -30,7 +35,7 @@ operations:
       sandbox is ready. An AI agent may build the release. It is available to no one until it is approved.
     when_not_to_use: >-
       Never automate evaluation tooling that is not approved. Never build outside a tools-development sandbox
-      or run the automation in a team's pipeline. Do not use data whose entry to a sandbox is not settled.
+      or run the automation in a team's pipeline. Test only with the data P-78 allows; never customer or personal data.
     inputs:
       - fact: "What is to be automated"
         from: "tech:subdomain/automation-agent-tooling"
@@ -45,7 +50,7 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+        note: "Only synthetic or made-up data, the Technical Team's own test accounts, public data that relates to no person and Durion's own non-personal artifacts; no customer or personal data (P-78, third open register; K-21)."
     outputs:
       - fact: "A built release, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
@@ -71,9 +76,11 @@ operations:
       moment: before_effect
       what_is_approved: "The built release of the automation, before it is handed over or relied on."
     open: true
-    open_note: "Contract open questions 2, 3 and 5: a team's request, the effect of a failing step, and test data."
+    open_note: "Contract open question 2: a team's request. Settled: a failed step is a result reported to the Product Team, which sets whether it stops its own pipeline or release (guarantee 6; tech5-061); test data (K-21; P-78)."
 
   - id: "tech:operation/pipeline-automation/approve-pipeline-automation"
+    proposed: true
+    proposed_note: "The not-found code is draft; the approving role is taken as proposed in the contract (open question 4)."
     purpose: "Approve a built release of the automation, so that it may be handed to CI/CD practices & pipeline tooling."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-automation/decline-pipeline-automation"
+    proposed: true
+    proposed_note: "The not-found code is draft; the approving role is taken as proposed in the contract (open question 4)."
     purpose: "Decline a built release of the automation, so that it does not stand."
     kind: command
     when_to_use: >-
@@ -152,11 +161,13 @@ operations:
     open_note: ""
 
   - id: "tech:operation/pipeline-automation/hand-over-pipeline-automation"
+    proposed: true
+    proposed_note: "Contract open question 1 is open (the onward route to a Product Team); the not-found code is draft."
     purpose: "Hand an approved release of the automation to CI/CD practices & pipeline tooling on the row 'automation'."
     kind: command
     when_to_use: >-
-      Use it when a release has been approved and CI/CD practices & pipeline tooling is to host it in
-      pipeline tooling and package it as pipeline steps.
+      Use it when a release has been approved and it is to be hosted in pipeline tooling and packaged
+      as pipeline steps in CI/CD practices & pipeline tooling.
     when_not_to_use: >-
       Never hand over a release that is not approved. It hosts nothing, packages nothing and runs nothing in a
       team's pipeline; it does not reach a Product Team directly.
@@ -190,6 +201,8 @@ operations:
     open_note: "Contract open question 1: the onward route from CI/CD practices & pipeline tooling to a Product Team is not recorded."
 
   - id: "tech:operation/pipeline-automation/read-pipeline-automation"
+    proposed: true
+    proposed_note: "The code tech.not-found.pipeline-automation-not-found is draft."
     purpose: "Read the approved releases of the automation and what each runs."
     kind: query
     when_to_use: >-
@@ -231,6 +244,6 @@ events:
     operation: "tech:operation/pipeline-automation/hand-over-pipeline-automation"
 
 open_questions:
-  - "No operation hosts, packages or runs the automation: that is CI/CD practices & pipeline tooling's and the Product Team's."
+  - "No operation hosts, packages or runs the automation: that sits in CI/CD practices & pipeline tooling and with the Product Team."
   - "No operation takes in a Product Team's request: no context-map row carries it into Automation & agent tooling."
-  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,9 +1,12 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/signing-authority-register.
 id: "mgmt:tools/operations/signing-authority-register"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/corporate-secretary
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/signing-authority-register"
 contract: "mgmt:catalog/contract/signing-authority-register"
@@ -16,6 +19,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/signing-authority-register/check-signing-authority"
+    proposed: true
+    proposed_note: "Part of precondition 1, guarantee 2 and the code signing-authority-not-defined are Proposed; contract open questions 1 and 4 are open."
     purpose: "Answer whether a person may sign for or bind the company for a kind of matter."
     kind: query
     when_to_use: >-
@@ -52,6 +57,8 @@ operations:
     open_note: "Who is on the list and for which kinds of matter is not recorded (contract open question 1), so no check can be answered yes today. The Business Support callers rest on a graph edge and a candidate journey, with no context-map row (contract open question 4)."
 
   - id: "mgmt:operation/signing-authority-register/read-signing-authority-register"
+    proposed: true
+    proposed_note: "Guarantee 6 and the code signing-authority-not-defined are Proposed; the content of the list is not recorded."
     purpose: "Read the list of who may sign for or bind the company, including the bank mandate."
     kind: query
     when_to_use: >-
@@ -85,6 +92,8 @@ operations:
     open_note: "The content of the list and of the bank mandate is not recorded (contract open question 1)."
 
   - id: "mgmt:operation/signing-authority-register/propose-signing-authority-change"
+    proposed: true
+    proposed_note: "Guarantee 6 and the codes signing-authority-not-defined and authority-holder-change-signal-not-agreed are Proposed."
     purpose: "Work out, from a change of people, roles or delegation, the change the list needs, and put it forward."
     kind: command
     when_to_use: >-
@@ -128,6 +137,8 @@ operations:
     open_note: "The rule by which the list follows roles is not recorded (contract open question 1). A leaver's authority is removed at once on the signal, with no approval (Strategy & Governance 8); the removal is the operation record-leaver-authority-removal (open register item mgmt-042), and this operation carries only changes the board approves."
 
   - id: "mgmt:operation/signing-authority-register/record-leaver-authority-removal"
+    proposed: true
+    proposed_note: "The code signing-authority-not-defined is Proposed; no context-map row carries the leaver signal (contract open question 4)."
     purpose: "Remove a leaver from the list of who may sign, at once, on the leaver signal."
     kind: command
     when_to_use: >-
@@ -143,7 +154,7 @@ operations:
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-        note: "A leaver signal only. Open: no context-map row carries it (open question 2)."
+        note: "A leaver signal only. Open: no context-map row carries it (contract open question 4)."
     outputs:
       - fact: "Signing authority and the bank mandate"
         to: "mgmt:subdomain/capital-planning"
@@ -159,9 +170,11 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Added from open register item mgmt-042 (Strategy & Governance 8). It is the capability's deterministic part and has no approval block; the permission, access capability and lexicon need regenerating (generate_tools.py)."
+    open_note: "Added from open register item mgmt-042 (Strategy & Governance 8). It is the capability's deterministic part and has no approval block. Open: no context-map row carries the leaver signal (contract open question 4)."
 
   - id: "mgmt:operation/signing-authority-register/approve-signing-authority-change"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.signing-authority-change-not-found is a draft code on a Proposed row."
     purpose: "Approve a proposed change so that it takes effect in the list and is made known to Capital planning."
     kind: command
     when_to_use: >-
@@ -208,6 +221,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/signing-authority-register/decline-signing-authority-change"
+    proposed: true
+    proposed_note: "Guarantee 6 and the codes signing-authority-change-not-found and signing-authority-change-declined are not decided."
     purpose: "Decline a proposed change to the list, with the reasons."
     kind: command
     when_to_use: >-

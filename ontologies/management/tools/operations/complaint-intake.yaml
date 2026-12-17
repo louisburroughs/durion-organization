@@ -1,4 +1,6 @@
-# Tool design for the capability "Complaint intake" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/complaint-intake, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # drives. No operation investigates a complaint or decides an outcome.
 
 id: "mgmt:tools/operations/complaint-intake"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employee-relations-investigator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/complaint-intake"
 contract: "mgmt:catalog/contract/complaint-intake"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/complaint-intake/check-complaint-route"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.complaint-or-peer-disagreement is draft and who says a matter is a peer disagreement is open."
     purpose: "Check whether a complaint brought to intake is received here, and whether it is a conduct or a wage complaint."
     kind: query
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Who may complain is settled (steward survey Human Resources 5). Contract open questions 4 and 5: who says a matter is a peer disagreement, and where the subject's membership is learned."
 
   - id: "mgmt:operation/complaint-intake/record-complaint"
+    proposed: true
+    proposed_note: "Part of guarantee 1 is proposed and two cited codes are draft."
     purpose: "Record in Employment & separation that a conduct or wage complaint has been received by a person."
     kind: command
     when_to_use: >-
@@ -103,6 +110,8 @@ operations:
     open_note: "Contract open question 1: what a complaint holds. A holder of the Employee relations investigator role who is named in the complaint never takes it (third open register, R-25, mgmt3-102). When every holder is named, the complaint concerns Management Team members and is not recorded here: the Corporate secretary receives it through management-member-complaint-intake (contract guarantee 14; fourth open register, R-02). 'C-level executive' means one of the C-level executives (to start, the CEO and the CTO) (mgmt4-049)."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complaint"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.complaint-withdrawn is draft."
     purpose: "Pass a recorded complaint on for investigation in Employment & separation."
     kind: command
     when_to_use: >-
@@ -133,10 +142,12 @@ operations:
         - "mgmt:role/employee-relations-investigator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Settled (third open register, R-25, mgmt3-102, The Board, 10 December 2026): the Employee relations investigator takes a complaint from intake to investigation, never someone named in the complaint."
 
   - id: "mgmt:operation/complaint-intake/hand-over-complainant"
+    proposed: true
+    proposed_note: "The code mgmt.undecided.complaint-withdrawn is draft."
     purpose: "Hand the person who raised a recorded complaint over for protection and support in Organizational well-being."
     kind: command
     when_to_use: >-
@@ -169,6 +180,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/complaint-intake/read-complaint"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.complaint-not-recorded is draft on a proposed row."
     purpose: "Read a recorded complaint and whether it has been passed on for investigation and its complainant handed over."
     kind: query
     when_to_use: >-
@@ -205,4 +218,4 @@ open_questions:
   - "No operation withdraws a complaint: the handling is open (mgmt.undecided.complaint-withdrawn). The withdraw verb is not used."
   - "The graph's secondary mode is deterministic (recording and routing are programmable); the route check is a query a person runs, and no automatic routing is designed."
   - "No operation passes a peer disagreement to Business Support's Conflict coaching & advice: no rule and no context-map row."
-  - "A complaint is personal data about at least two people; how long the record is kept is open, and no review of the personal-data flags by Data Management & Security has been done."
+  - "A complaint is personal data about at least two people; how long the record is kept is open. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

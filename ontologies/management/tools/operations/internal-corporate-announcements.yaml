@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/internal-corporate-announcements"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/brand-communications-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/internal-corporate-announcements"
 contract: "mgmt:catalog/contract/internal-corporate-announcements"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/internal-corporate-announcements/propose-announcement"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 3 are Proposed, as is the Inputs row for what is announced; three codes are draft."
     purpose: "Draft an announcement of a corporate decision or news for all teams, from the recorded decision or the fact to be told."
     kind: command
     when_to_use: >-
@@ -63,6 +68,8 @@ operations:
     open_note: "Which record a decision must be in, what news rests on, and whether the role whose matter is announced confirms the draft are open (contract open questions 2 and 3). Precondition 2 applies in the role and pay journey only, and its order with the publication is open (open question 1)."
 
   - id: "mgmt:operation/internal-corporate-announcements/approve-announcement"
+    proposed: true
+    proposed_note: "Precondition 1 and guarantee 3 are Proposed; two codes are draft."
     purpose: "Approve a drafted announcement so that it is communicated to all teams."
     kind: command
     when_to_use: >-
@@ -110,6 +117,8 @@ operations:
     open_note: "How all teams are reached, which subdomain or role receives the announcement in each team and what counts as told are open (contract Outputs; entry open question 6). The outputs name the four teams, not a channel. Personal data depends on the matter; none in the role and pay journey."
 
   - id: "mgmt:operation/internal-corporate-announcements/decline-announcement"
+    proposed: true
+    proposed_note: "The code mgmt.declined.announcement-not-approved is draft; what follows a decline is open."
     purpose: "Decline a drafted announcement so that it is not communicated."
     kind: command
     when_to_use: >-
@@ -170,10 +179,11 @@ operations:
         - "mgmt:role/chief-executive-officer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Who in each team may read communicated announcements is open: the audience is all teams, and no role in a graph stands for every member (entry open question 6)."
+    open: false
+    open_note: ""
 
 open_questions:
+  - "Who in each team may read communicated announcements is open: the audience is all teams, and no role in a graph stands for every member (entry open question 6). Moved from list-announcements in approval round 7: who else may read is not the operation's own point."
   - "No context-map row carries the matter to announce into Brand & corporate communications or the announcement out to the other teams, so no cross-domain contract exists and no event is defined (contract open question 4)."
   - "Whether the announcement is part of the publication of the frameworks, follows it or is made alongside it is open (contract open question 1); no operation publishes the frameworks."
   - "No operation corrects or withdraws a communicated announcement: how that is done is open (mgmt.undecided.announcement-correction-or-withdrawal)."

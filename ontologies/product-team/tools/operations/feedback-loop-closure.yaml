@@ -1,4 +1,6 @@
-# Tool design for the capability "Feedback loop closure". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/feedback-loop-closure, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # a customer until the Customer insight steward approves it.
 
 id: "pt:tools/operations/feedback-loop-closure"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/customer-insight-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/feedback-loop-closure"
 contract: "pt:catalog/contract/feedback-loop-closure"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/feedback-loop-closure/propose-feedback-reply"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.undecided.feedback-reply-content is draft; a customer who has left is open (contract open question 6)."
     purpose: "Draft, from the agreed roadmap, what each customer who gave feedback the round considered is to be told became of it."
     kind: command
     when_to_use: >-
@@ -71,6 +76,8 @@ operations:
     open_note: "The row 'Product roadmap & improvement to Customer feedback & discovery: the roadmap outcome' is drawn (open register 3, pt3-046 code 56), so pt.undecided.roadmap-outcome-handover-not-agreed is no longer raised (open register 4, pt4-020); no cross-domain contract or event carries the row yet (contract open question 2). What may be said about timing or unconsidered feedback is settled (guarantees 8 and 9); a customer who has left stays open (contract open question 6)."
 
   - id: "pt:operation/feedback-loop-closure/approve-feedback-reply"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantee 2 are proposed and three codes are draft; how customers are split between the two routes is open (contract open question 3)."
     purpose: "Approve a drafted reply, so that it is given to the customer, through the Customer success partner for an account customer."
     kind: command
     when_to_use: >-
@@ -116,6 +123,8 @@ operations:
     open_note: "Settled (steward survey, Product Evolution 19): replies reach customers through Customer success & accounts and Customer support. How customers are split between the two, and the context-map rows, are open (contract open question 3)."
 
   - id: "pt:operation/feedback-loop-closure/decline-feedback-reply"
+    proposed: true
+    proposed_note: "Guarantees 2 and 5 are proposed and two codes are draft."
     purpose: "Decline a drafted reply that is wrong or should not be given."
     kind: command
     when_to_use: >-
@@ -157,6 +166,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/feedback-loop-closure/list-feedback-replies"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed and the code pt.not-found.feedback-reply-not-found is draft."
     purpose: "List the replies of a roadmap round: drafted, approved and given, or declined."
     kind: query
     when_to_use: >-
@@ -196,4 +207,4 @@ events: []
 
 open_questions:
   - "No event is written: the roadmap outcome's row into Customer feedback & discovery is drawn but has no cross-domain contract yet (Product roadmap & improvement owns it), and the reply goes to customers, an external party, or to the Customer success partner in the same domain."
-  - "The personal-data flags have not been reviewed by Data Management & Security."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

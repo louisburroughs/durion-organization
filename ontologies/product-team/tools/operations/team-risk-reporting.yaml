@@ -1,4 +1,6 @@
-# Tool design for the capability "Team risk reporting" (Product Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/team-risk-reporting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -19,9 +21,10 @@
 #   cross-domain contract mgmt:catalog/contract/enterprise-risk-to-pt-project-management-team-risk-report; pt5-022:
 #   the cycle is stated in Enterprise risk's entry and contract), stage 2, 11 December 2026.
 id: "pt:tools/operations/team-risk-reporting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/team-risk-reporting"
 contract: "pt:catalog/contract/team-risk-reporting"
@@ -34,6 +37,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/team-risk-reporting/list-team-risk-inputs"
+    proposed: true
+    proposed_note: "Its output, the inputs for the cycle as aggregates, is no row of the contract's Outputs table."
     purpose: "List the risk inputs the team holds for the cycle: financial risks, vendor risk results and the residual key-person dependency."
     kind: query
     when_to_use: >-
@@ -146,7 +151,7 @@ operations:
       approver_role: "pt:role/work-coordinator"
       moment: before_effect
       what_is_approved: "The drafted report, before it is put to the team for consensus."
-    open: true
+    open: false
     open_note: "Settled (P-22, 11 December 2026): what a team risk is. The cycle and the report's content are set by P-32 and confirmed by P-40 (quarterly; within 15 working days of quarter end), Enterprise risk's policy content, now stated in mgmt:catalog/capability/enterprise-risk-register and its contract (guarantee 13), so pt.undecided.team-risk-reporting-cycle-not-defined is no longer raised here (pt5-022; fifth open register, stage 2)."
 
   - id: "pt:operation/team-risk-reporting/approve-team-risk-report"
@@ -194,6 +199,8 @@ operations:
     open_note: "Settled (R-34, The Board's choice, 10 December 2026): the Consensus facilitator records the team's consensus on the report; the Work coordinator sends it (hand-over-team-risk-report; R-26)."
 
   - id: "pt:operation/team-risk-reporting/hand-over-team-risk-report"
+    proposed: true
+    proposed_note: "The id of the event it sends is still marked a Proposal in the contract between domains with Enterprise risk."
     purpose: "Send the team's agreed risk report to Enterprise risk, for the enterprise risk register."
     kind: command
     when_to_use: >-
@@ -263,8 +270,8 @@ operations:
         - "mgmt:role/enterprise-risk-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether the Enterprise risk officer reads the report directly waits for the context-map row."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/team-risk-reporting/record-risk-insight"
     purpose: "Take in the risk insight Enterprise risk shares back on the Product Team's reported risks, for the team's own use."
@@ -300,11 +307,13 @@ operations:
       approver_role: "pt:role/work-coordinator"
       moment: before_effect
       what_is_approved: "That the insight is recorded in the team's record; it approves nothing in the insight itself."
-    open: true
+    open: false
     open_note: "Added as settled by consent (fifth open register, pt5-066, option A; mgmt5-035): accountable role Work coordinator. Consumes the risk insight event on the Product Team's cross-domain contract (mgmt5-081, stage 2)."
 
 events:
   - id: "pt:event/team-risk-reporting/team-risk-report-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a decided row but marks the event id a Proposal."
     direction: emits
     fact: "The team's agreed risk report for the quarter, or 'no risk', in the team's own terms; key-person risk in aggregate only"
     personal_data: false
@@ -325,4 +334,5 @@ open_questions:
   - "record-risk-insight takes in risk insight coming back from Enterprise risk (mgmt:event/risk-insight-sharing/risk-insight-issued, mgmt4-041; pt5-066) on the same contract's back direction (mgmt5-081)."
   - "No report is sent between quarters: a new risk goes into the next quarterly report under 'changes since the last report', or as an emergency referral if it cannot wait (pt5-044; contract guarantee 12)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
-  - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."
+  - "Whether the Enterprise risk officer reads the report directly (read-team-risk-report) waits for the context-map row."

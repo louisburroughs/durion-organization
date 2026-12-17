@@ -1,4 +1,6 @@
-# Tool design for the capability "Business decision traceability" (Technical Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/business-decision-traceability, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -12,9 +14,10 @@
 # The operations are unchanged.
 
 id: "tech:tools/operations/business-decision-traceability"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/reference-architect
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/business-decision-traceability"
 contract: "tech:catalog/contract/business-decision-traceability"
@@ -27,6 +30,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/business-decision-traceability/record-decision-link"
+    proposed: true
+    proposed_note: "Guarantee 4 and guarantee 5 in part are Proposed, and the sample size is open (contract open question 2)."
     purpose: "Link a recorded architecture decision to the recorded business decision it implements."
     kind: command
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "Contract open question 2: the sample size and what follows a wrong link. Product Teams' records, what counts as a business decision record and a decision with no business decision are decided (steward survey, Architecture & Standards 1 to 3); who writes the 'no business decision' reason is decided (the Reference architect, R-49)."
 
   - id: "tech:operation/business-decision-traceability/check-decision-links"
+    proposed: true
+    proposed_note: "Guarantee 4 is Proposed and tech.undecided.decision-link-found-wrong-at-review is draft."
     purpose: "Check which architecture decision records carry a link that resolves, and report those that are not linked."
     kind: query
     when_to_use: >-
@@ -120,6 +127,8 @@ operations:
     open_note: "Contract open question 2: the sample size and what follows a review that finds a link wrong."
 
   - id: "tech:operation/business-decision-traceability/read-decision-link"
+    proposed: true
+    proposed_note: "tech.not-found.decision-link-not-found is draft."
     purpose: "Read the link of one architecture decision record and the business decision it resolves to."
     kind: query
     when_to_use: >-
@@ -156,4 +165,4 @@ open_questions:
   - "No event: no context-map row carries decision records or links across a domain boundary; Technical standards reads links inside the domain's shared kernel."
   - "No operation reads a Product Team's architecture decision records: decided that this capability links only the Technical Team's own (steward survey, Architecture & Standards 2)."
   - "No operation withdraws or corrects a link the review finds wrong (contract open question 2)."
-  - "No review of the personal-data flags by Data Management & Security has been done."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

@@ -1,4 +1,6 @@
-# Tool design for the capability "Marketing goal setting". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/marketing-goal-setting, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # consensus; Business Support sets no goal; nothing AI supplies is a goal.
 
 id: "pt:tools/operations/marketing-goal-setting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/product-marketer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/marketing-goal-setting"
 contract: "pt:catalog/contract/marketing-goal-setting"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/marketing-goal-setting/propose-marketing-goals"
+    proposed: true
+    proposed_note: "Cites guarantee 5 (Proposed); open: contract open questions 1, 2, 4 and 5; two draft undecided codes."
     purpose: "Record a draft of the marketing goals and their measures, per segment and channel, for the team to agree."
     kind: command
     when_to_use: >-
@@ -72,6 +77,8 @@ operations:
     open_note: "Period, measures, segments and channels, baselines and the marketing fund are open (contract open questions 1, 2, 4 and 5)."
 
   - id: "pt:operation/marketing-goal-setting/publish-agreed-marketing-goals"
+    proposed: true
+    proposed_note: "Cites guarantee 6, Proposed in part (where agreed goals are held)."
     purpose: "Make the marketing goals and measures the team has agreed by consensus stand as the team's marketing goals and agreed measures."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: "Settled (steward survey, Management 7): agreed goals are reopened only by the team's consensus (contract guarantee 6)."
 
   - id: "pt:operation/marketing-goal-setting/read-marketing-goals"
+    proposed: true
+    proposed_note: "Cites the draft code pt.not-found.marketing-goals-not-found; nothing else."
     purpose: "Read the team's marketing goals and agreed measures, or a draft marked as a draft."
     kind: query
     when_to_use: >-
@@ -149,4 +158,4 @@ events: []
 
 open_questions:
   - "No event is written: the goals stay inside Go-to-Market, and no context-map row carries the draft to Consensus decisions & escalation (contract open question 6)."
-  - "The personal-data flags assume goals are set per segment and channel and name no person; not reviewed by Data Management & Security."
+  - "The personal-data flags assume goals are set per segment and channel and name no person. No decision settles this flag; the round 7 review left it a proposal."

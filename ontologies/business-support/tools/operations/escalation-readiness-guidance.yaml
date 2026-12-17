@@ -1,15 +1,18 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/escalation-readiness-guidance, for
-# bss:journey/consensus-facilitation, stage 6. The capability is a proposal in the graph.
+# bss:journey/consensus-facilitation, stage 6.
 # Kept visible: guidance is a service a team asks for and never a gate. The team's request is
 # an input fact. The approval blocks below are the Consensus facilitator's review AFTER the
 # effect, of the guidance only, never of the team's decision to escalate. No operation stores
 # or reads anything that was said in coaching or in a facilitated discussion.
 
 id: "bss:tools/operations/escalation-readiness-guidance"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/consensus-facilitator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/escalation-readiness-guidance"
 contract: "bss:catalog/contract/escalation-readiness-guidance"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/escalation-readiness-guidance/issue-remaining-steps"
+    proposed: true
+    proposed_note: "The input row \"The kind of matter\" and the output row \"That the sources name no step for the matter\" are proposed; two draft codes are cited (contract open questions 2 and 4)."
     purpose: "Tell a team that cannot reach consensus which of the named resolution steps remain before it escalates."
     kind: command
     when_to_use: >-
@@ -85,6 +90,8 @@ operations:
     open_note: "Nothing beyond the decided route is required and no persistent-deadlock criterion applies (Coaching & Advice 1; Conflict 4; contract open question 1, closed); no context-map row names the guidance for the Technical Team, the Management Team or the Business Support Team itself (contract open question 2); whether guidance may reach a team before a person has seen it is open (contract open question 4)."
 
   - id: "bss:operation/escalation-readiness-guidance/request-facilitator-conversation"
+    proposed: true
+    proposed_note: "Guarantee 6, the input row \"The kind of matter\" and the output row \"A request to talk it through with a person\" are proposed."
     purpose: "Pass a team that wants to talk its remaining steps through with a person to the Consensus facilitator."
     kind: command
     when_to_use: >-
@@ -130,6 +137,8 @@ operations:
     open_note: "What the Consensus facilitator does beyond the same check is not recorded (contract open question 5)."
 
   - id: "bss:operation/escalation-readiness-guidance/read-remaining-steps"
+    proposed: true
+    proposed_note: "Whether guidance is kept at all is open (contract open question 4; draft code bss.undecided.escalation-readiness-guidance-record-and-review)."
     purpose: "Read the guidance on remaining steps that was given to the team that asked."
     kind: query
     when_to_use: >-

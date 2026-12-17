@@ -1,4 +1,6 @@
-# Tool design for the capability "Offering filings" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/offering-filings, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # filing before it is submitted; only a committed investor is handed over.
 
 id: "mgmt:tools/operations/offering-filings"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/investor-relations-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/offering-filings"
 contract: "mgmt:catalog/contract/offering-filings"
@@ -18,10 +21,12 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offering filings need securities-law judgement, so securities counsel prepares and files them, instructed through Legal; Durion keeps the hand-over and the filed result, and the duty stays with Durion as issuer."
+realization_note: "Reviewed against the buy-or-build criteria (14 December 2026): offering filings need securities-law judgement, so securities counsel prepares them, engaged through Corporate purchasing and instructed from New investor relations, which submits them (point 5; Finance & Investor Relations 14); Durion keeps the hand-over and the filed result, and the duty stays with Durion as issuer."
 
 operations:
   - id: "mgmt:operation/offering-filings/hand-over-filing-instruction"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.offering-filing-requirements; which filings an offering needs is open (contract open question 2)."
     purpose: "Hand the offering and the information for it to the outside legal service, with the instruction to prepare the filing."
     kind: command
     when_to_use: >-
@@ -68,6 +73,8 @@ operations:
     open_note: "Settled (point 5): the outside legal service is engaged through Corporate purchasing and instructed by New investor relations; Legal advises and does not instruct. Which filings an offering needs is open (contract open question 2). The personal-data flag is a precaution (open question 6)."
 
   - id: "mgmt:operation/offering-filings/record-prepared-filing"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed in the contract; draft code mgmt.provider-unavailable.offering-filing-not-prepared."
     purpose: "Record the prepared filing the outside legal service hands back, for review."
     kind: command
     when_to_use: >-
@@ -102,6 +109,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/offering-filings/approve-offering-filing"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-found.offering-filing-not-found; who approves further and who signs is open (contract open question 5)."
     purpose: "Approve a prepared offering filing for submission."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
     open_note: "Whether anyone beyond the accountable role holder approves, and who signs, are open (contract open question 5)."
 
   - id: "mgmt:operation/offering-filings/decline-offering-filing"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft codes mgmt.declined.offering-filing-not-approved and mgmt.not-found.offering-filing-not-found."
     purpose: "Decline a prepared offering filing."
     kind: command
     when_to_use: >-
@@ -172,6 +183,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/offering-filings/issue-offering-filing"
+    proposed: true
+    proposed_note: "Guarantee 2 is proposed; draft code mgmt.not-ready.offering-filing-not-approved."
     purpose: "Submit an approved offering filing to the securities regulators."
     kind: command
     when_to_use: >-
@@ -214,6 +227,8 @@ operations:
     open_note: "Settled (Finance & Investor Relations 14): New investor relations submits after outside counsel prepares and the compliance gate clears; Compliance takes over any regulator inquiry."
 
   - id: "mgmt:operation/offering-filings/hand-over-committed-investor"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.capital-receipt-not-matched; what the investor record holds is open."
     purpose: "Hand a committed investor, with the investor record, over to Existing investor relations."
     kind: command
     when_to_use: >-
@@ -258,6 +273,8 @@ operations:
     open_note: "Commitment and timing are settled (Finance & Investor Relations 15). What the investor record holds and where shareholders are registered are open (entry open questions 5 and 8)."
 
   - id: "mgmt:operation/offering-filings/hand-over-regulator-inquiry"
+    proposed: true
+    proposed_note: "Draft code mgmt.not-found.offering-filing-not-found."
     purpose: "Pass a regulator's inquiry about an offering filing to Compliance, unanswered."
     kind: command
     when_to_use: >-
@@ -297,4 +314,4 @@ open_questions:
   - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
   - "The outside legal service is written as an external party; the link to External legal counsel is a two-way external-party link through the anti-corruption layer (leftover L5, confirmed 9 December 2026; source: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)). Corporate purchasing engages, New investor relations instructs for a raise from new investors (point 5)."
   - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). The operation that passes it on is hand-over-regulator-inquiry (open register item mgmt-040), with the code mgmt.not-permitted.regulator-inquiry-answered-outside-compliance; its permission is added with scripts/generate_tools.py."
-  - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."
+  - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons. No decision settles this flag; the round 7 review left it a proposal."

@@ -1,8 +1,11 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 id: "mgmt:tools/operations/pre-employment-background-check"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/employment-and-separation-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/pre-employment-background-check"
 contract: "mgmt:catalog/contract/pre-employment-background-check"
@@ -15,6 +18,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/pre-employment-background-check/hand-over-check-request"
+    proposed: true
+    proposed_note: "Two Inputs rows are proposed; two draft codes; the person's part in the check is open."
     purpose: "Hand a background check on a selected person to the outside screening provider, limited to what the published condition covers."
     kind: command
     when_to_use: >-
@@ -42,7 +47,7 @@ operations:
       - fact: "The check request, as needed for the check"
         to: "external party: screening provider"
         personal_data: true
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [3]
     errors:
       - "mgmt.not-ready.no-published-condition"
@@ -61,9 +66,11 @@ operations:
       moment: before_effect
       what_is_approved: "That personal data about the selected person goes to the screening provider for a check a published condition calls for."
     open: true
-    open_note: "The person's part in the check is open, as is whether the check comes before or after the offer (contract open question 2); no precondition on the offer is built in."
+    open_note: "The person's part in the check is open. The check starts after the conditional offer is accepted (precondition 4; open register mgmt-094); whether an error code for an offer not yet accepted is added is open (contract open question 2)."
 
   - id: "mgmt:operation/pre-employment-background-check/record-provider-findings"
+    proposed: true
+    proposed_note: "Draft code mgmt.provider-unavailable.background-check-not-delivered on a proposed error row."
     purpose: "Record what the screening provider reports back, inside the holding subdomain."
     kind: command
     when_to_use: >-
@@ -99,6 +106,8 @@ operations:
     open_note: "Results are held in the restricted store of Employment & separation, which alone reads it, for one year from the record or action, with a legal hold suspending disposal (third open register, P-43; US federal only). A provider holding results outside Human Resources stays parked (contract open question 1)."
 
   - id: "mgmt:operation/pre-employment-background-check/propose-check-outcome"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.background-check-consent-or-dispute."
     purpose: "Read the findings against the published condition and prepare the answer: met or not met."
     kind: command
     when_to_use: >-
@@ -138,6 +147,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/pre-employment-background-check/approve-check-outcome"
+    proposed: true
+    proposed_note: "Draft code mgmt.undecided.background-check-consent-or-dispute; what the team is told on a decline is open (contract open question 3)."
     purpose: "Confirm whether the published condition is met and report that answer, and nothing more, to intake."
     kind: command
     when_to_use: >-
@@ -176,7 +187,7 @@ operations:
 open_questions:
   - "The screening provider is not an external party on the context map and no contract covers the link (contract open question 1), so no event is defined for the hand-over or the hand-back. Its purchase is parked too."
   - "The outcome passes to intake inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced."
-  - "Whether the check starts before or after the offer is accepted is to be decided (Management domain map, open question 9). If the proposed order is adopted, hand-over-check-request gains a precondition and the error mgmt.not-ready.offer-not-accepted."
+  - "Settled (open register mgmt-094): the check starts after the conditional offer is accepted (contract precondition 4). Whether the error mgmt.not-ready.offer-not-accepted is added is open (contract open question 2)."
   - "What happens to the hire when the provider cannot deliver, when the person does not agree, or when the person disputes the result is open; no operation is designed for a dispute."
   - "What the law requires is evidenced at US federal and Canadian federal level only; the US states where people work are not listed (contract open question 4)."
   - "mgmt.declined.published-condition-not-met is raised by intake on a not-met outcome, not by an operation here."

@@ -1,3 +1,6 @@
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Tool design for the capability "Outside investigation of fraud implicating someone in Accounting &
 # financial reporting" (Management Team). Draft. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/controller-fraud-outside-investigation (open register, mgmt-065;
@@ -9,9 +12,10 @@
 # agent instructs or records; each reader receives only what it must act on; the investigation decides no
 # conduct outcome and pursues no claim, and stays apart from Human Resources' investigation.
 id: "mgmt:tools/operations/controller-fraud-outside-investigation"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/compliance-officer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/controller-fraud-outside-investigation"
 contract: "mgmt:catalog/contract/controller-fraud-outside-investigation"
@@ -24,6 +28,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/controller-fraud-outside-investigation/hand-over-engagement-request"
+    proposed: true
+    proposed_note: "The input row is proposed in part (how a report arrives); no message carries the need to Procurement and who signs against which limit is open."
     purpose: "Hand Corporate purchasing the need to engage an outside investigator for fraud implicating someone in Accounting & financial reporting."
     kind: command
     when_to_use: >-
@@ -61,6 +67,8 @@ operations:
     open_note: "No message carries the need to Procurement yet beyond the Suppliers row (open register, mgmt-065); who signs the engagement against which limit is open."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; draft code mgmt.provider-unavailable.outside-investigator-not-delivering; guarantees 13 and 14 need evidence (E-07)."
     purpose: "Instruct the outside investigator, once engaged and once a legal hold covering the records has been requested, to investigate the suspicion."
     kind: command
     when_to_use: >-
@@ -111,7 +119,7 @@ operations:
       - fact: "What to preserve"
         to: "bss:subdomain/records-management-retention"
         personal_data: false
-        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). The Records manager places the hold on this branch, so the instruction goes to Records management & retention, not to Accounting & financial reporting (fourth open register, R-01 and C-06). Sent as the event records-to-preserve-named on the contract compliance-to-records-management-retention-records-to-preserve, which replaces the retired contract to Accounting & financial reporting. The consuming operation in bss:capability/legal-hold-handling is not named (C-06 names the subdomain only)."
+        note: "Only which records to preserve under the hold; never the hold notice or who is implicated (confirmations of 10 December 2026, point 5). The Records manager places the hold on this branch, so the instruction goes to Records management & retention, not to Accounting & financial reporting (fourth open register, R-01 and C-06). Sent as the event records-to-preserve-named on the contract compliance-to-records-management-retention-records-to-preserve, which replaces the retired contract to Accounting & financial reporting."
     preconditions: [1, 2, 5, 6, 7]
     guarantees: [1, 2, 7, 9, 10, 11, 12, 13, 14, 15]
     errors:
@@ -130,6 +138,8 @@ operations:
     open_note: "Only an investigator that is independent, competent and bound is instructed (third open register, P-21; contract guarantee 13), chosen by comparing at least two firms (fourth open register, P-04; guarantee 14); both are marked needs evidence (E-07). Compliance holds the hold notice and only what to preserve leaves it, to Records management & retention (contract guarantees 12 and 15). Whether anything still goes to Accounting & financial reporting about the records on this branch is open (contract open question 6)."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/record-investigation-findings"
+    proposed: true
+    proposed_note: "Guarantee 7 is proposed; three draft codes; reporting to an authority needs evidence (contract open question 4)."
     purpose: "Record the facts and the loss the outside investigator has established."
     kind: command
     when_to_use: >-
@@ -206,10 +216,12 @@ operations:
         - "mgmt:role/compliance-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "A row for each reader of the findings (Accounting & financial reporting, Disputes & claims, Enterprise risk, Employment & separation) is drawn under The Board's confirmation of 10 December 2026 (point 20); Compliance to Disputes & claims and to Enterprise risk are inside one domain."
 
   - id: "mgmt:operation/controller-fraud-outside-investigation/read-investigation"
+    proposed: true
+    proposed_note: "Precondition 4 and the input row \"The wish to see an investigation\" are proposed; draft code."
     purpose: "Read where an outside investigation stands and what it found."
     kind: query
     when_to_use: >-
@@ -236,8 +248,8 @@ operations:
         - "mgmt:role/compliance-officer"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "The readers and what each receives are decided (open register 2, mgmt2-031); which person reads in each subdomain is a role question."
+    open: false
+    open_note: "The readers and what each receives are decided (open register 2, mgmt2-031)."
 
 events:
   - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"
@@ -249,6 +261,7 @@ events:
     operation: "mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction"
 
 open_questions:
-  - "One event is defined, for what to preserve (third open register, mgmt3-016). Since the fourth open register (C-06) it goes to Records management & retention; its consumer in bss:capability/legal-hold-handling is bss-data-management-security's to name, and the consumes entry on record-preservation-instruction in finance-system-configuration no longer applies to this branch (mgmt-finance-investor-relations). No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
+  - "One event is defined, for what to preserve (third open register, mgmt3-016). Since the fourth open register (C-06) it goes to Records management & retention; it is consumed in Business Support's `legal-hold-handling` tool design, and the consumes entry on record-preservation-instruction in finance-system-configuration no longer applies to this branch (mgmt-finance-investor-relations). No other event: the outside investigator is an external party and no cross-domain contract is written for the rows to Employment & separation, the loss amount and control failures to Accounting & financial reporting, and Governance, or from Accounting & financial reporting."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."
+  - "Which person reads an investigation in each subdomain is a role question (moved from read-investigation in approval round 7)."
   - "The permissions for these operations are assembled by `generate_tools.py`; the codes marked new in the contract are listed in the apply notes of the open registers."

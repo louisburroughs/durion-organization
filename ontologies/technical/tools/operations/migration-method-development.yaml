@@ -1,4 +1,6 @@
-# Tool design for the capability "Migration method development". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/migration-method-development, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -11,9 +13,10 @@
 # (contract guarantee 6). An AI agent helps only in a session a person is driving.
 
 id: "tech:tools/operations/migration-method-development"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/portability-method-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/migration-method-development"
 contract: "tech:catalog/contract/migration-method-development"
@@ -26,6 +29,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/migration-method-development/propose-migration-method"
+    proposed: true
+    proposed_note: "Guarantee 2 and the output row \"The migration method\" are Proposed; how the need and the ontology checks arrive is open (contract open question 4); two draft codes."
     purpose: "Draft a way to transfer an application between technologies for a stated portability need, for the Portability method steward to decide."
     kind: command
     when_to_use: >-
@@ -74,6 +79,8 @@ operations:
     open_note: "How the need from other domains and the ontology checks arrive is open (contract open question 4)."
 
   - id: "tech:operation/migration-method-development/record-migration-method"
+    proposed: true
+    proposed_note: "Precondition 2, guarantee 2 and the output row \"The migration method\" are Proposed; one draft code."
     purpose: "Record the migration method the Portability method steward has decided, with the need it answers, shown as not yet tried."
     kind: command
     when_to_use: >-
@@ -113,6 +120,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/migration-method-development/record-method-trial"
+    proposed: true
+    proposed_note: "Precondition 4 and the output row \"The migration method\" are Proposed; one draft code."
     purpose: "Record that transfer experiments have tried a migration method, and what they learned, so that it is shown as tried."
     kind: command
     when_to_use: >-
@@ -148,6 +157,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/migration-method-development/read-migration-method"
+    proposed: true
+    proposed_note: "Precondition 4 and the output row \"The migration method\" are Proposed; its code is draft."
     purpose: "Read a recorded migration method, the need it answers and whether it has been tried."
     kind: query
     when_to_use: >-

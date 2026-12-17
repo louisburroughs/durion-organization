@@ -1,10 +1,13 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/contract-drafting.
 
 id: "bss:tools/operations/contract-drafting"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/contract-counsel
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/contract-drafting"
 contract: "bss:catalog/contract/contract-drafting"
@@ -17,6 +20,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/contract-drafting/hand-over-drafting-instruction"
+    proposed: true
+    proposed_note: "Open (contract open questions 1, 3 and 6); three draft codes."
     purpose: "Instruct the third-party expert service to draft a contract on the deal facts a team gave."
     kind: command
     when_to_use: >-
@@ -26,7 +31,7 @@ operations:
     when_not_to_use: >-
       Do not use it to decide the deal or its commercial terms: those are the team's and
       arrive as input facts, never as something this operation approves. Do not use it for
-      financing documents: financing counsel drafts them, instructed by the named Finance &
+      financing documents: financing counsel drafts them, instructed from the named Finance &
       Investor Relations subdomain (bss-119). Do not use it for the transaction contracts of
       a sale or spin-off until the open question on scope is settled.
     inputs:
@@ -86,6 +91,8 @@ operations:
     open_note: "Financing documents are not drafted here (bss-119, 9 December 2026). Whether the capability covers a sale's transaction contracts, whether the service is the context map's External law firms party, and what may go to the service when a draft names a person are open (contract open questions 1, 3 and 6). No error code yet for a missing screening result (precondition 7)."
 
   - id: "bss:operation/contract-drafting/record-service-draft"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered; whether a draft is kept is open."
     purpose: "Record the contract the third-party expert service drafted for an instruction that was handed over."
     kind: command
     when_to_use: >-
@@ -121,6 +128,8 @@ operations:
     open_note: "Whether a draft is kept, where and for how long is open (entry open question 10)."
 
   - id: "bss:operation/contract-drafting/propose-contract-draft"
+    proposed: true
+    proposed_note: "Draft code bss.provider-unavailable.legal-expert-service-not-delivered."
     purpose: "Put the drafted contract, in Durion's terms and checked against the deal facts and the regulatory terms, before the Contract counsel."
     kind: command
     when_to_use: >-
@@ -165,6 +174,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/contract-drafting/approve-contract-draft"
+    proposed: true
+    proposed_note: "What the approval covers is open (contract open question 5); two draft codes."
     purpose: "Approve a proposed draft so that it is handed to the team that asked, and its IP clauses are made known to Intellectual property support."
     kind: command
     when_to_use: >-
@@ -238,10 +249,12 @@ operations:
         - "mgmt:role/corporate-buyer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Which roles of the other requesting teams may read a draft is not designed here; a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/contract-drafting/notify-deal-request-count"
+    proposed: true
+    proposed_note: "The operation's name and how a period is set are open (bss5-043)."
     purpose: "Pass each team's count of deal requests for the period to Service usage & demand reporting."
     kind: event
     when_to_use: >-
@@ -270,7 +283,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Proposal (fifth open register, bss5-043, 11 December 2026): the consented id is report-deal-request-count, but the tool check accepts only notify for an event (and report for no kind), so the id here uses notify; the name is to be confirmed. Kind event, as bss-legal proposed; bss-service-management can live with either. No cross-domain contract and no events entry: both sides are in the Business Support Team (row note, bss4-058). How a period is set is open."
+    open_note: "Proposal (fifth open register, bss5-043, 11 December 2026): the consented id is report-deal-request-count, but the tool check accepts only notify for an event (and report for no kind), so the id here uses notify; the name is to be confirmed. Kind event (fifth open register, bss5-043). No cross-domain contract and no events entry: both sides are in the Business Support Team (row note, bss4-058). How a period is set is open."
 
 events:
   - id: "pt:event/opportunity-management/contract-request-and-deal-facts"
@@ -295,6 +308,8 @@ events:
     counterpart: "mgmt:subdomain/procurement"
     operation: "bss:operation/contract-drafting/approve-contract-draft"
   - id: "bss:event/purchase-requirements-definition/vendor-contract-facts"
+    proposed: true
+    proposed_note: "The contract between domains marks when the facts pass as Proposed (Exposed row 1, open question 2)."
     direction: consumes
     fact: "What the purchase requirements establish about the purchase, for the drafting of a vendor contract"
     personal_data: false
@@ -302,9 +317,11 @@ events:
     counterpart: "bss:subdomain/sourcing-purchasing"
     operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
   - id: "tech:event/research-partnership-coordination/research-agreement-requested"
+    proposed: true
+    proposed_note: "The Technical contract marks the event id Proposed."
     direction: consumes
     fact: "A research agreement request and its facts"
-    personal_data: false
+    personal_data: true
     cross_domain_contract: "tech:catalog/contract/technology-research-experiments-to-contract-support-research-agreement"
     counterpart: "tech:subdomain/technology-research-experiments"
     operation: "bss:operation/contract-drafting/hand-over-drafting-instruction"
@@ -315,4 +332,5 @@ open_questions:
   - "The inputs and outputs name Sales & customer contracts because a context-map row carries that hand-over, and Technology research & experiments for a research agreement (Q-084, bss3-038); the capability is used by journeys of all four teams, some of whose requesting subdomains have no row."
   - "The research agreement request is consumed from tech:event/research-partnership-coordination/research-agreement-requested (a Proposed id in the Technical contract; fifth open register, W bss5-025). The agreement back has no event: no source names one, and the Technical tool design leaves it to Business Support (bss4-034). What a research agreement must settle is set by The Board (P-14, fourth open register: eight points, contract guarantee 13)."
   - "What happens when the service cannot deliver, the draft is not accepted or the request is withdrawn is open; no decline or withdraw operation is designed."
-  - "Facts are marked personal data because a draft may name a person; to be reviewed by Data Management & Security."
+  - "Which roles of the other requesting teams may read a draft is not designed (read-contract-draft lists the roles the journeys name); a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
+  - "Facts are marked personal data because a draft may name a person. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."

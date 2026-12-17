@@ -31,6 +31,7 @@ id: "<prefix>:tools/operations/<capability-slug>"
 status: draft                # draft | proposed | accepted | retired
 steward: TBD                 # a role id once a steward is named; never a person
 version: 0.1.0
+# decision: "<the Decisions from review row that accepted the file>"   # set at approval, with status: accepted and version 1.0.0
 
 capability: "<prefix>:capability/<capability-slug>"        # graph node id
 contract: "<prefix>:catalog/contract/<capability-slug>"    # capability contract id
@@ -108,6 +109,9 @@ operations:
 
     open: false                  # true when the contract leaves this operation's behaviour open
     open_note: ""                # which contract open question; optional
+    # Set at approval (round 7), on an operation or an event no decision settles; it stays a proposal:
+    # proposed: true
+    # proposed_note: "<the term, code, row or open point it rests on>"
 
 # Optional. Facts this capability emits or consumes ACROSS A DOMAIN BOUNDARY.
 # Only by reference to a cross-domain contract; if no cross-domain contract

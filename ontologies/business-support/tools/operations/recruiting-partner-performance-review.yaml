@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/recruiting-partner-performance-review, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
@@ -6,9 +8,10 @@
 # The partner is the team's vendor and the team decides (contract guarantee 4).
 
 id: "bss:tools/operations/recruiting-partner-performance-review"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/recruiting-partner-liaison
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/recruiting-partner-performance-review"
 contract: "bss:catalog/contract/recruiting-partner-performance-review"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "bss:operation/recruiting-partner-performance-review/record-partner-results"
+    proposed: true
+    proposed_note: "Three of its inputs are Proposed rows of the contract (engagement, the team's results, measures and collection rule); three draft codes."
     purpose: "Collect the results of an engaged recruiting partner, from the team that engaged it and from the screening of the candidates it put forward."
     kind: command
     when_to_use: >-
@@ -77,6 +82,8 @@ operations:
     open_note: "The collection rule and what counts as a result are not defined (contract open question 2); the privacy requirements for candidate data are not written (contract open question 3); no agreed message brings the team's results in (contract open question 1)."
 
   - id: "bss:operation/recruiting-partner-performance-review/record-partner-performance-summary"
+    proposed: true
+    proposed_note: "Guarantee 2 and the input \"Measures and collection rule\" are Proposed; two draft codes."
     purpose: "Summarise an engaged recruiting partner's results within the set measures and keep the summary up to date."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "The measures are not defined (contract open question 2); how often summaries are reviewed is not decided (contract open question 4). A summary found wrong is corrected and its recommendations revisited (steward survey People Enablement 8)."
 
   - id: "bss:operation/recruiting-partner-performance-review/read-partner-performance-summary"
+    proposed: true
+    proposed_note: "Guarantees 2 and 6 and two of its outputs are Proposed in the contract; two draft codes."
     purpose: "Read the performance summary held for an engaged recruiting partner, or learn that no results are held."
     kind: query
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: "No context-map row carries the summary to Vendor management advice, so that output is to open (contract open question 1); who else may read it, a partner or a team included, is not stated (contract open question 6)."
 
   - id: "bss:operation/recruiting-partner-performance-review/list-partner-performance-summaries"
+    proposed: true
+    proposed_note: "Guarantee 2 is Proposed, and its only code, no-partner-results-held, is draft."
     purpose: "List the performance summaries held, so that the accountable role can review them periodically."
     kind: query
     when_to_use: >-

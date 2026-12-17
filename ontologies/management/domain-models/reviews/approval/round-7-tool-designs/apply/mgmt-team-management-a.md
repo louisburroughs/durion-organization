@@ -1,0 +1,36 @@
+# Round 7 apply worklist: mgmt-team-management-a
+
+Your own rows are in `../findings/mgmt-team-management-a.md`: apply every one. Below are the rows other reviewers wrote on your tool designs (the other side of an event, another part of your own domain, and the flag review by Data Management & Security). A row reads `findings file:line`, then the row. Apply them as `CHANGES.md` says.
+
+Your files:
+
+- `ontologies/management/tools/operations/budget-spend-tracking.yaml`
+- `ontologies/management/tools/operations/code-of-conduct-application.yaml`
+- `ontologies/management/tools/operations/commitment-matching.yaml`
+- `ontologies/management/tools/operations/corporate-capital-spending-planning.yaml`
+- `ontologies/management/tools/operations/cross-team-improvement-sharing.yaml`
+- `ontologies/management/tools/operations/decision-conflict-handling.yaml`
+- `ontologies/management/tools/operations/key-person-dependency-management.yaml`
+- `ontologies/management/tools/operations/member-departure-handover.yaml`
+- `ontologies/management/tools/operations/member-resignation-intake.yaml`
+- `ontologies/management/tools/operations/member-selection.yaml`
+- `ontologies/management/tools/operations/member-tmlu-agreement.yaml`
+- `ontologies/management/tools/operations/member-tmlu-record-keeping.yaml`
+- `ontologies/management/tools/operations/new-member-onboarding.yaml`
+
+## `ontologies/management/tools/operations/member-tmlu-agreement.yaml`
+
+- `flags-mgmt-c:14` | mgmt:operation/member-tmlu-agreement/propose-tmlu-draft | 6 | `ontologies/business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md`, point 12 (K-09: no AI agent reads a member's TMLU); `ontologies/management/tools/operations/member-tmlu-record-keeping.yaml`, comment block (mgmt2-064: an AI agent reads facts only); against `ontologies/management/knowledge-catalog/contracts/member-tmlu-agreement.md`, guarantee 4 ("An AI agent drafts and flags, and commits nobody") | Open. `ai_agent: with_person` is right for drafting from the listed inputs (none is TMLU content). Flagging "a term that is stale" needs the terms of the member's current TMLU, which point 12 bars an AI agent from reading. The record does not say how the two fit: whether the person supplies the term, or the flag rests on dates only (`check-member-tmlu-record`, "when it was last agreed"). No text given. The operation is already `open: true`. |
+
+## `ontologies/management/tools/operations/new-member-onboarding.yaml`
+
+- `bss-team-management-a:85` | tech:event/member-transfer-handover/hand-over-made-to-receiving-team; tech:event/member-transfer-handover/member-declined-move (other side) | 2 | `advancement-transfer-pathways-to-bss-membership-hiring-member-hand-over.md` (lines naming both events); no Business Support operations file has a consumes entry for either | Not mirrored on our side: `new-member-onboarding` and `member-selection` have no consumes entry. Which operation takes each in is open (a member's arrival by transfer is an input of `new-member-onboarding/check-new-member-arrival`; no operation here takes in a declined move). Nothing in the home file misstates our side. |
+- `flags-mgmt-c:10` | mgmt:operation/new-member-onboarding/read-onboarding-context | 5 | `ontologies/management/knowledge-catalog/contracts/commitment-matching.md`, Inputs, "Members' commitment facts" (personal data: yes); `responsibility-coverage-review.md`, Inputs, same row (yes); `common-need-identification.md`, Inputs, "The team's views of its work, responsibilities and members' commitments" (yes, where a view shows one member's commitments) | Input "The team's work items and members' commitments": `personal_data: false` -> `personal_data: true`. The operation's own contract (`new-member-onboarding.md`, Inputs, "The team's planned work") says "no", against the three accepted contracts above for the same kind of fact; that cell needs the same change. Needs agreement from `mgmt-team-management`. |
+
+## Rows on your team's assembled files (note the ones in your own domain in `notes/`; do not edit the assembled files)
+
+- `mgmt-team-management-b:46` | `mgmt:access/own-deadlock-handling` (access-capabilities.yaml, description) | 3 | access-capabilities.yaml, the bundle's permissions (hand-over-matter-to-board, record-board-answer, request-steps-already-taken); contract own-deadlock-handling, Outputs row "The referral" ("The matter and the steps already taken, never coaching content") | "Handing a matter the Management Team still cannot agree on to the board of directors, with each member's position and whose matter it is, and recording the board's answer." -> "Handing a matter the Management Team still cannot agree on to the board of directors, saying whose matter it is, and recording the board's answer; and asking Business Support for the steps already taken before a referral to the CEO or the CTO." ("each member's position" is in no term of the contract; the third permission was not described.) |
+- `mgmt-team-management-b:60` | `mgmt:access/management-decision-record-keeping` (access-capabilities.yaml, description) | 3 | its permissions (read-team-decision, dispose-decision-record); contract, guarantee 1 (the consensus outcome is the entry; no separate recording act; conflict 8, A) | "Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold." -> "Reading the Management Team's decision record, and disposing of it under the retention schedule and any legal hold." |
+- `mgmt-team-management-b:61` | `mgmt:access/team-decision-recording` (access-capabilities.yaml, label and description) | 3 | its permissions (record-received-decision, record-decision-correction, propose-decision-reopening); contract, guarantees 1 and 3 | Label "Recording the Management Team's own decisions" -> "Keeping the entries of the Management Team's decision record". Description "Recording a decision the Management Team reached, recording a correction to it, and proposing that a recorded decision be reopened." -> "Entering a binding decision received from outside the team, shown as received, correcting an entry that was wrongly recorded, and reopening a recorded decision once the team has agreed by consensus to reopen it." |
+- `mgmt-team-management-b:70` | `mgmt:access/team-hiring-within-procedures` (access-capabilities.yaml, label and description `TODO`) | 3 | its permissions (request-partner-search, request-partner-engagement-help); contract, guarantee 6 | Label "TODO" -> "Asking for outside help with the Management Team's own hiring". Description "TODO" -> "Asking Business Support's Recruiting partner sourcing to find recruiting partners for a hiring need of the Management Team, or to help engage a partner the team has chosen; never with candidate data." Then `described: true`. |
+- `mgmt-team-management-b:81` | `mgmt:access/team-risk-reporting` (access-capabilities.yaml, description) | 3 | its permissions (the sixth is record-risk-insight) | "...handing it over to Enterprise risk and reading it afterwards." -> "...handing it over to Enterprise risk, reading it afterwards, and taking in the risk insight Enterprise risk shares back." |

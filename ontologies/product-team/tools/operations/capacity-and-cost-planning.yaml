@@ -1,4 +1,6 @@
-# Tool design for the capability "Capacity and cost planning". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
 # Written from pt:catalog/contract/capacity-and-cost-planning, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -7,9 +9,10 @@
 # the operating budget, buys capacity from a provider or changes production.
 
 id: "pt:tools/operations/capacity-and-cost-planning"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/delivery-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/capacity-and-cost-planning"
 contract: "pt:catalog/contract/capacity-and-cost-planning"
@@ -22,6 +25,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "pt:operation/capacity-and-cost-planning/propose-capacity-plan"
+    proposed: true
+    proposed_note: "The input row \"Usage trends\" and part of guarantee 2 are proposed, the code pt.undecided.capacity-plan-periods-undefined is draft, and the periods a plan covers are open (open questions 2 and 5)."
     purpose: "Draft a forecast of production load, the infrastructure capacity to meet it and the forecast of what that capacity costs."
     kind: command
     when_to_use: >-
@@ -69,6 +74,8 @@ operations:
     open_note: "Contract open questions 2 and 5: the periods a plan covers, what it must contain, and usage trends, which no context-map row carries."
 
   - id: "pt:operation/capacity-and-cost-planning/approve-capacity-plan"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed, the code pt.not-found.capacity-plan-not-found is draft, and what happens to the earlier approved plan is open (open question 4)."
     purpose: "Approve the drafted capacity plan and its cost forecast so that they are the product's capacity plan and its production and infrastructure cost forecast."
     kind: command
     when_to_use: >-
@@ -112,9 +119,11 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted capacity plan and its cost forecast, before they are the plan and the cost forecast."
     open: true
-    open_note: "Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L (to Revenue and cost forecasting, Finance 6). Contract open question 4: what happens to the earlier approved plan. Question 1 is settled (Finance 7): the plan stands on this approval and commits no spend until the agreed budget holds it."
+    open_note: "The cost forecast goes to Revenue and cost forecasting on the context-map row 'Capacity cost' (Finance 6); no cross-domain contract is written for that row. Contract open question 4: what happens to the earlier approved plan. Question 1 is settled (Finance 7): the plan stands on this approval and commits no spend until the agreed budget holds it."
 
   - id: "pt:operation/capacity-and-cost-planning/decline-capacity-plan"
+    proposed: true
+    proposed_note: "The decline part of guarantee 2 is proposed, and the codes pt.declined.capacity-plan-not-accepted and pt.not-found.capacity-plan-not-found are draft."
     purpose: "Decline the drafted capacity plan so that it does not stand."
     kind: command
     when_to_use: >-
@@ -158,6 +167,8 @@ operations:
     open_note: ""
 
   - id: "pt:operation/capacity-and-cost-planning/read-capacity-plan"
+    proposed: true
+    proposed_note: "Part of guarantee 2 is proposed, the codes pt.not-found.capacity-plan-not-found and pt.undecided.capacity-plan-periods-undefined are draft, and the periods are open (open question 2)."
     purpose: "Read the product's capacity plan, its load forecast and its production and infrastructure cost forecast, and whether they are approved."
     kind: query
     when_to_use: >-
@@ -196,13 +207,12 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L. The tracked cost of capacity is read from the providers' own figures (contract guarantee 4; third open register pt3-047) but this query does not return it; no operation records it yet."
+    open_note: "The cost forecast goes out on the context-map row 'Capacity cost' (Finance 6); no cross-domain contract is written for that row. The tracked cost of capacity is read from the providers' own figures (contract guarantee 4; third open register pt3-047) but this query does not return it; no operation records it yet."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row, and so no cross-domain contract, carries usage trends in from Business analytics or the cost forecast out to Team budget & P&L (contract open question 5)."
-  - "The approver is the capability's owning role. What that approval commits, and whether a plan that commits spend needs the team's consensus, is for the steward (contract open question 1); a builder cannot fix when a plan stands until it is answered."
+  - "No event is written: no context-map row carries usage trends in from Business analytics (contract open question 5), and no cross-domain contract is written yet for the row 'Capacity cost' that carries the cost forecast out to Team budget & P&L."
   - "No operation records the tracked cost of capacity yet. Where the figures come from is settled (contract guarantee 4; third open register pt3-047, 10 December 2026): DevOps reads the providers' own figures and Team budget & P&L reconciles them with the budget. An operation reading them would need the provider as an input, which lands in DevOps through an anti-corruption layer."
   - "No operation adjusts capacity: whether automatic adjustment belongs here or to Production infrastructure operation is not recorded (contract open question 6)."
   - "The periods a plan covers and what it must contain are not recorded (contract open question 2); a builder cannot fix the plan's shape until they are."

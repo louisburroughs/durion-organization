@@ -1,4 +1,6 @@
-# Tool design for the capability "Progress tracking" (Management Team). Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/progress-tracking, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # the members' review AFTER the effect; they must not be built as a step the progress waits on.
 
 id: "mgmt:tools/operations/progress-tracking"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/management-work-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/progress-tracking"
 contract: "mgmt:catalog/contract/progress-tracking"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/progress-tracking/record-work-status"
+    proposed: true
+    proposed_note: "Open (contract open questions 1 and 2); precondition 2 and guarantees 1 and 3 are proposed and two codes are draft."
     purpose: "Record how each of the Management Team's planned work items stands against the plan, from the status gathered."
     kind: command
     when_to_use: >-
@@ -67,6 +72,8 @@ operations:
     open_note: "Contract open questions 1 and 2: where status comes from, and how the members review."
 
   - id: "mgmt:operation/progress-tracking/publish-team-progress"
+    proposed: true
+    proposed_note: "Open (contract open questions 2 to 5); precondition 2 and guarantees 1 and 3 are proposed and three undecided codes are draft."
     purpose: "Make the progress of the team's work against the plan visible to the members and the work coordinator, including whether a recorded outcome has been carried out."
     kind: command
     when_to_use: >-
@@ -108,6 +115,8 @@ operations:
     open_note: "Contract open questions 2, 3 and 4: how the members review, what counts as slipping, and whether the progress names members. Open question 5: whether the CEO or the CTO who decided is told."
 
   - id: "mgmt:operation/progress-tracking/list-team-progress"
+    proposed: true
+    proposed_note: "Guarantee 1 is proposed and mgmt.undecided.member-progress-visibility-not-defined is draft."
     purpose: "List how the Management Team's planned work items stand against the plan."
     kind: query
     when_to_use: >-

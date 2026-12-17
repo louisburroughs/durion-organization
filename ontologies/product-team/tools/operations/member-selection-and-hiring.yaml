@@ -1,4 +1,6 @@
-# Tool design for the capability "Member selection and hiring". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from pt:catalog/contract/member-selection-and-hiring, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -17,9 +19,10 @@
 #   10 December 2026.
 
 id: "pt:tools/operations/member-selection-and-hiring"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: pt:role/membership-coordinator
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "pt:capability/member-selection-and-hiring"
 contract: "pt:catalog/contract/member-selection-and-hiring"
@@ -63,6 +66,8 @@ operations:
     open_note: "Settled by the steward survey, Management 2 (7 December 2026): corporate procedures bind at intake only once published as conditions, so no fit with them is checked here; a decline at intake comes back to the hand-over."
 
   - id: "pt:operation/member-selection-and-hiring/list-candidates"
+    proposed: true
+    proposed_note: "Open (contract open questions 5 and 6): what AI may do in comparing candidates, lawful criteria and the interview record have no rule."
     purpose: "List the candidates for the vacancy with what interviews and any requested screening show, for the members' own deliberation."
     kind: query
     when_to_use: >-
@@ -104,6 +109,8 @@ operations:
   # Fourth open register, pt4-041 (FINAL-SET, 11 December 2026), with bss-people-enablement's wording change
   # and pt-finance's condition.
   - id: "pt:operation/member-selection-and-hiring/read-fitting-recruiting-partners"
+    proposed: true
+    proposed_note: "Open; guarantee 14 is proposed in part and the hand-back event id is still a Proposal (pt4-041)."
     purpose: "Read Business Support's hand-back of fitting recruiting partners, for the team's consensus on whether to use a partner and which."
     kind: query
     when_to_use: >-
@@ -117,7 +124,7 @@ operations:
         from: "bss:subdomain/recruiting-partner-sourcing"
         personal_data: false
         required: always
-        note: "The hand-back from recruiting-partner-search.yaml (bss3-025), as bss:event/recruiting-partner-search/partner-recommendation-approved (a Proposal id, pt4-041). Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. The personal_data flag is unreviewed by Data Management & Security."
+        note: "The hand-back from recruiting-partner-search.yaml (bss3-025), as bss:event/recruiting-partner-search/partner-recommendation-approved (a Proposal id, pt4-041). Security's vendor-assessment-result-approved goes to People Enablement and is not the hand-back. Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal."
       - fact: "The agreed terms and signed partner contract: a summary of the agreed terms and the contract record's reference, not the contract text"
         from: "bss:subdomain/recruiting-partner-sourcing"
         personal_data: false
@@ -140,6 +147,8 @@ operations:
     open_note: "Added by pt4-041 (fourth open register, 11 December 2026). The hand-back's cross-domain contract is written (bss:catalog/contract/recruiting-partner-sourcing-to-membership-hiring-fitting-partners); the hand-back event id stays a Proposal (pt4-041). The signed-contract notice is read here too (bss5-054)."
 
   - id: "pt:operation/member-selection-and-hiring/request-partner-search"
+    proposed: true
+    proposed_note: "Open; guarantee 14 is proposed in part and the caller is by analogy, named by no source."
     purpose: "Ask Business Support's Recruiting partner sourcing to find recruiting partners that fit a hiring need."
     kind: command
     when_to_use: >-
@@ -173,6 +182,8 @@ operations:
     open_note: "Added by bss5-054 (fifth open register, 11 December 2026), from pt-management's round 1 Proposal, mirroring request-screening. The ROUND-2-OUTCOME apply note names it request-recruiting-partner-search; the cross-domain contract and this design use request-partner-search. Caller by analogy with request-screening, not named by a source."
 
   - id: "pt:operation/member-selection-and-hiring/request-partner-engagement-help"
+    proposed: true
+    proposed_note: "Open; guarantee 14 is proposed in part and the caller is by analogy, named by no source."
     purpose: "Ask Business Support's Recruiting partner sourcing for help engaging the recruiting partner the team chose."
     kind: command
     when_to_use: >-
@@ -204,6 +215,8 @@ operations:
     open_note: "Added by bss5-054 (fifth open register, 11 December 2026), from pt-management's round 1 Proposal. The ROUND-2-OUTCOME apply note names it request-recruiting-partner-engagement; the cross-domain contract and this design use request-partner-engagement-help. Caller by analogy with request-screening, not named by a source."
 
   - id: "pt:operation/member-selection-and-hiring/record-team-selection"
+    proposed: true
+    proposed_note: "Open (contract open questions 5, 8 and 9): keeping looking or giving up, a consensus still not reached, and who tells unsuccessful candidates."
     purpose: "Record the candidate the team reached consensus on as the team's selection, or that nobody was selected."
     kind: command
     when_to_use: >-
@@ -245,6 +258,8 @@ operations:
     open_note: "After no consensus on a candidate the route is decided (5 December 2026): Business Support's consensus facilitation first, then escalation to the Management Team, and the outcome only returns the matter to the team. Still open: contract open question 8 (whether the team may keep looking or give up the vacancy instead) and open question 9 (what happens if the team still cannot reach consensus). Open question 5: who tells unsuccessful candidates the outcome."
 
   - id: "pt:operation/member-selection-and-hiring/hand-over-selected-hire"
+    proposed: true
+    proposed_note: "Open (contract open question 1); the output row for the hand-over is proposed in part (what else is handed over)."
     purpose: "Hand the team's selected hire over to the Management Team for employment."
     kind: command
     when_to_use: >-
@@ -448,11 +463,13 @@ operations:
         - "pt:role/membership-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
+    open: false
     open_note: "Settled (bss3-027, third open register, 10 December 2026): the existing event carries a reason, including 'given up with nobody selected', and retention starts when it arrives, whatever the reason; the period is P-18 (2 years from the end of the hiring, unless a legal hold applies), Business Support's to write. Callers: the Membership coordinator (R-42)."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
+    proposed: true
+    proposed_note: "The contract between domains carries the selected hire only in a Proposed row."
     direction: emits
     fact: "The selected person's identity and the published role the person was selected for"
     personal_data: true
@@ -476,6 +493,8 @@ events:
     counterpart: "bss:subdomain/recruiting-partner-sourcing"
     operation: "pt:operation/member-selection-and-hiring/request-partner-engagement-help"
   - id: "bss:event/recruiting-partner-search/partner-recommendation-approved"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part, and marks the event id a Proposal (pt4-041; B7)."
     direction: consumes
     fact: "Fitting recruiting partners, with the sourcing advice and the check results"
     personal_data: false
@@ -551,7 +570,7 @@ open_questions:
   - "Settled (Q-112): asking for screening or training is an operation here (request-screening, request-training) emitting pt:event/member-selection-and-hiring/screening-requested and training-requested, which Business Support already consumes."
   - "No error code exists for precondition 3 not holding (the team has not interviewed the candidates)."
   - "Settled; no longer open: a hand-over attempted with no selection by consensus, including on the outcome of an escalation alone, raises pt.not-ready.member-not-selected (contract error table; decision of 5 December 2026)."
-  - "Contract open question 7: whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team; no operation is written for either. The end of the hiring is now told to Candidate screening support by record-hiring-ended (Q-113); Business Support's non-hire record disposal still consumes the earlier id pt:event/non-hire-record-disposal/end-of-hiring, which bss-people-enablement renames (pt-management notes)."
+  - "Contract open question 7: whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team; no operation is written for either. The end of the hiring is now told to Candidate screening support by record-hiring-ended (Q-113); Business Support's non-hire record disposal consumes it in record-end-of-hiring."
   - "Settled; no longer open: no agreed need and no budget result arrives here. The need is not agreed by a consensus decision of its own, and the budget check is the team's own check before the vacancy is opened; no budget confirmation is a condition of the selection or of the hand-over (decisions of 5 December 2026)."
   - "The Team finance steward was removed as a caller of check-selection-readiness: the role called it only to see the agreed need and the open vacancy for the budget check, which now comes before the vacancy is opened. To be confirmed; tools/permissions.yaml and tools/access-capabilities.yaml are assembled from this file and still show the earlier caller until regenerated."
-  - "The open vacancy now arrives from the team's own Vacancy definition (pt:capability/vacancy-definition, Membership & hiring), which has no catalog entry or tool design yet."
+  - "The open vacancy now arrives from the team's own Vacancy definition (pt:capability/vacancy-definition, Membership & hiring), which has a binding catalog entry and no tool design of its own."

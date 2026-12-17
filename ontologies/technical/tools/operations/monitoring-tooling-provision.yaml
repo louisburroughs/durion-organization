@@ -1,4 +1,6 @@
-# Tool design for the capability "Monitoring tooling provision". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/monitoring-tooling-provision, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -8,9 +10,10 @@
 # No provider or product is named anywhere in this file.
 
 id: "tech:tools/operations/monitoring-tooling-provision"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: tech:role/observability-tooling-engineer
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "tech:capability/monitoring-tooling-provision"
 contract: "tech:catalog/contract/monitoring-tooling-provision"
@@ -23,6 +26,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "tech:operation/monitoring-tooling-provision/propose-monitoring-tooling-version"
+    proposed: true
+    proposed_note: "Guarantee 2 and the rows \"Alerting needs\" and \"The built version, awaiting approval\" are proposed in the contract; two undecided codes are draft."
     purpose: "Build a version of the monitoring tooling with AI, for the Observability tooling engineer to approve."
     kind: command
     when_to_use: >-
@@ -76,6 +81,8 @@ operations:
     open_note: "A team's need and personal data are open (contract open questions 3 and 5). The line with Observability pattern adoption is settled: all observability and monitoring tooling is supplied here, and Observability pattern adoption points to a released version (fourth open register, tech4-061)."
 
   - id: "tech:operation/monitoring-tooling-provision/approve-monitoring-tooling-version"
+    proposed: true
+    proposed_note: "Part of precondition 2, guarantee 1 and the output row \"The monitoring tooling the trail fits into\" are proposed in the contract; three codes are draft."
     purpose: "Approve a built version of the monitoring tooling, so that it is offered to every Product Team's SRE."
     kind: command
     when_to_use: >-
@@ -122,6 +129,8 @@ operations:
     open_note: "What the approval checks, and whether the Reliability practice engineer's alerting needs come first, are open (contract open question 4)."
 
   - id: "tech:operation/monitoring-tooling-provision/decline-monitoring-tooling-version"
+    proposed: true
+    proposed_note: "Part of precondition 2 and guarantee 2 are proposed in the contract; two codes are draft."
     purpose: "Decline a built version of the monitoring tooling, so that no team is offered it."
     kind: command
     when_to_use: >-
@@ -163,6 +172,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/monitoring-tooling-provision/issue-fault-warning"
+    proposed: true
+    proposed_note: "It cites tech.not-found.monitoring-tooling-version-not-found, a draft code on a proposed error row; guarantees 8 and 10 are decided."
     purpose: "Warn the adopters of a version of the monitoring tooling that it is faulty, using the one register of recommendations and adoptions."
     kind: command
     when_to_use: >-
@@ -206,6 +217,8 @@ operations:
     open_note: ""
 
   - id: "tech:operation/monitoring-tooling-provision/list-monitoring-tooling"
+    proposed: true
+    proposed_note: "Precondition 3 and guarantees 1 and 2 are proposed in the contract; tech.not-found.no-monitoring-tooling-offered is draft."
     purpose: "List the versions of the monitoring tooling offered to Product Teams."
     kind: query
     when_to_use: >-
@@ -245,6 +258,8 @@ operations:
 
 events:
   - id: "tech:event/monitoring-tooling-provision/monitoring-tooling-version-offered"
+    proposed: true
+    proposed_note: "The contract between domains carries the fact in a row Proposed in part: when the version is available."
     direction: emits
     fact: "An offered version of the monitoring tooling"
     personal_data: false
@@ -253,9 +268,9 @@ events:
     operation: "tech:operation/monitoring-tooling-provision/approve-monitoring-tooling-version"
 
 open_questions:
-  - "The cross-domain contract's tooling half is open (its open question 1); the event rides on the row 'observability practices & tooling' and promises only that an approved version is offered."
+  - "The cross-domain contract's tooling half is settled as this capability's (its open question 1, closed by tech4-061); the event rides on the row 'reliability and observability practices & tooling' and promises only that an approved version is offered."
   - "No operation takes in a team's monitoring need: the row is one-way, out to the team (contract open question 3)."
   - "No operation retires a version or moves adopters off it: no capability covers retiring monitoring tooling (contract open question 6)."
   - "The output to Automation & agent tooling rides on no subdomain row (contract open question 7)."
-  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
+  - "Data Management & Security reviewed the personal-data and AI-agent flags in approval round 7 (16 December 2026): the rows a script or a reviewer marked doubtful were checked against the contracts, not every row. A flag whose contract cell is open or *Proposed* stays a proposal. The flags are false on the footing that the Technical Team runs nothing in a product."
   - "issue-fault-warning sends a security-relevant finding once to Security operations & incident response on the finding row decided by open register 2, Q-085 (contract guarantee 10). No event carries it: no cross-domain contract exists for the row yet. What counts as security-relevant is P-14 (third open register, bss3-061; Business Support's policy content, draft): exposes or could expose data or secrets, lets a person or agent act beyond permissions, bypasses a login, permission or logging control, or matches a published vulnerability; when in doubt, send it. The graph edge to Security operations & incident response is tech3-028."

@@ -1,11 +1,14 @@
-# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-user-support.
 # Scope: first-day support for a new employee
 # (journey mgmt:journey/workplace-joiner-equipping, stage 6).
 id: "mgmt:tools/operations/workplace-user-support"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/workplace-support-agent
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/workplace-user-support"
 contract: "mgmt:catalog/contract/workplace-user-support"
@@ -18,6 +21,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/workplace-user-support/record-support-request"
+    proposed: true
+    proposed_note: "The input row \"The support request\" is Proposed in part (what is kept and for how long, contract open question 4)."
     purpose: "Take up a person's report of a fault, or request for help or a change, with workplace technology."
     kind: command
     when_to_use: >-
@@ -55,6 +60,8 @@ operations:
     open_note: "What is kept about a support request, and whether support reaches out to a new employee unasked, are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/workplace-user-support/record-support-resolution"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed in part, guarantee 5 and the output row \"The outcomes for review\" are Proposed and five codes are draft; guarantee 8 is decided (Shared Operations 15)."
     purpose: "Record that a problem is resolved or a request fulfilled, and the person's confirmation."
     kind: command
     when_to_use: >-
@@ -114,6 +121,8 @@ operations:
     open_note: "The limits come from the approved support offering and a person confirms each irreversible or outward effect before it takes effect (Shared Operations 15). The AI-autonomous rule allows only review after effect here, for reversible, inward effects; the before-effect confirmation is the separate operation approve-irreversible-or-outward-effect, the capability's ai-led-human-approved secondary mode (mgmt-082). Whether a request closes without the person's confirmation is open (contract open question 5)."
 
   - id: "mgmt:operation/workplace-user-support/approve-irreversible-or-outward-effect"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed in part and the code mgmt.not-found.support-request-not-found is draft; the confirmation before effect is decided (guarantee 8; Shared Operations 15; mgmt-082)."
     mode: ai-led-human-approved
     purpose: "Confirm, before it takes effect, an effect of a support resolution that cannot be undone or that reaches outside the corporation."
     kind: command
@@ -158,6 +167,8 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/workplace-user-support/hand-over-support-request"
+    proposed: true
+    proposed_note: "Guarantees 3 and 4 and the output row \"The request passed on for administrative access\" are Proposed; four codes are draft."
     purpose: "Pass a request on: to the Workplace technology administrator when it needs administrative access, or to a person holding the Workplace support agent role when it lies outside the limits set for AI."
     kind: command
     when_to_use: >-
@@ -199,6 +210,8 @@ operations:
     open_note: "The hand-overs to Business Support (a request for access, a suspected security incident) have no context-map row, so this operation carries neither (contract open question 3)."
 
   - id: "mgmt:operation/workplace-user-support/check-support-request"
+    proposed: true
+    proposed_note: "The code mgmt.not-found.support-request-not-found is draft, on a Proposed error row."
     purpose: "Tell where a support request stands: taken up, passed on, resolved, confirmed or withdrawn."
     kind: query
     when_to_use: >-
@@ -231,7 +244,7 @@ operations:
 events: []
 
 open_questions:
-  - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, which has no contract yet."
+  - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, whose contract does not yet cover the intake of a support request."
   - "No event is defined: the request for access to Identity & access management and the hand-over of a suspected security incident to Security operations & incident response cross a team boundary with no context-map row and no cross-domain contract."
-  - "The mode's rule makes every command of the primary mode unattended with review afterwards; the before-effect confirmation of an irreversible or outward effect is the secondary-mode operation approve-irreversible-or-outward-effect (mgmt-082). validate_tools.py does not yet read a secondary mode, so it will flag that operation under the ai-autonomous rule (a Technical steward point). The limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
+  - "The mode's rule makes every command of the primary mode unattended with review afterwards; the before-effect confirmation of an irreversible or outward effect is the secondary-mode operation approve-irreversible-or-outward-effect (mgmt-082). The limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
   - "Escalation to a vendor, lost or stolen devices and the measurement of support are not designed."

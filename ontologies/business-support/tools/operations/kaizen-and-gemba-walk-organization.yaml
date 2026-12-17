@@ -1,4 +1,6 @@
-# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Written from bss:catalog/contract/kaizen-and-gemba-walk-organization, for
 # bss:journey/team-process-improvement, stage 4.
 # Kept visible: a walk is a service and never a gate, and it is optional for every team. No
@@ -9,9 +11,10 @@
 # and hosts the walk, and every other command keeps a person with AI.
 
 id: "bss:tools/operations/kaizen-and-gemba-walk-organization"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: bss:role/improvement-walk-host
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "bss:capability/kaizen-and-gemba-walk-organization"
 contract: "bss:catalog/contract/kaizen-and-gemba-walk-organization"
@@ -57,6 +60,8 @@ operations:
     open_note: ""
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/propose-walk-plan"
+    proposed: true
+    proposed_note: "The form of a walk for a remote workforce is open (contract open question 4) and two draft codes on proposed error rows are cited."
     purpose: "Draft the plan for a kaizen and gemba walk (when, how, which offered improvements are shown) for the host to use or change."
     kind: command
     when_to_use: >-

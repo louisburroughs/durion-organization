@@ -1,4 +1,6 @@
-# Tool design for the capability "Venture establishment". Draft.
+# Tool design for one capability. Accepted in approval round 7 (16 December 2026) for its decided operations and events only.
+# An operation or event marked `proposed: true` stays a proposal, and so do the mode, the provider and the realization.
+# Nothing here is implemented or deployed.
 # Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/venture-establishment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -6,9 +8,10 @@
 # the operations that record a choice of person allow no AI agent (secondary mode human-only).
 
 id: "mgmt:tools/operations/venture-establishment"
-status: draft
-steward: TBD
-version: 0.1.0
+status: accepted
+steward: mgmt:role/portfolio-steward
+version: 1.0.0
+decision: "mgmt:model/domain-map, Decisions from review, 16 December 2026: approval round 7 (tool designs)"
 
 capability: "mgmt:capability/venture-establishment"
 contract: "mgmt:catalog/contract/venture-establishment"
@@ -21,6 +24,8 @@ realization_note: "Reviewed against the buy-or-build criteria (14 December 2026)
 
 operations:
   - id: "mgmt:operation/venture-establishment/read-establishment-status"
+    proposed: true
+    proposed_note: "The output row \"The established venture\" is Proposed in part, and guarantees 1 and 5 each carry an open point."
     purpose: "Read whether a venture is established, whether its first members are formed and whether its establishment has ended."
     kind: query
     when_to_use: >-
@@ -57,6 +62,8 @@ operations:
     open_note: "Whether Business Support reads this to learn that a team is being established is open: no agreed message tells it (entry open question 4), so no Business Support role is a caller."
 
   - id: "mgmt:operation/venture-establishment/propose-venture-mandate"
+    proposed: true
+    proposed_note: "Guarantee 7 and the code venture-mandate-not-defined are Proposed; \"The prepared mandate\" is no row of Outputs."
     purpose: "Prepare a venture's mandate from its authorization, the proposal it is built from and its funding envelope."
     kind: command
     when_to_use: >-
@@ -98,6 +105,8 @@ operations:
     open_note: "What a mandate holds is not recorded (contract open question 3)."
 
   - id: "mgmt:operation/venture-establishment/record-venture-established"
+    proposed: true
+    proposed_note: "The output row \"The established venture\" is Proposed in part and the code venture-mandate-not-defined is Proposed."
     purpose: "Record that an authorized venture stands as a product of the portfolio with its mandate and funding envelope."
     kind: command
     when_to_use: >-
@@ -137,6 +146,8 @@ operations:
     open_note: "Which Product Team subdomain receives the established venture is open (contract open question 4); whether a venture can be stood up before its envelope is set is open (contract error behaviour)."
 
   - id: "mgmt:operation/venture-establishment/hand-over-team-capacity-needs"
+    proposed: true
+    proposed_note: "Its input uses the row \"The established venture\", which is Proposed in part (what a mandate holds); read strictly under A6."
     purpose: "Pass the venture's team capacity needs to Talent acquisition as roles, skills and timing."
     kind: command
     when_to_use: >-
@@ -171,6 +182,8 @@ operations:
       on_behalf_of: required
 
   - id: "mgmt:operation/venture-establishment/record-first-member-choice"
+    proposed: true
+    proposed_note: "Precondition 3 is Proposed in part, guarantee 7 and the codes no-person-available-for-team and chosen-person-declined are Proposed."
     purpose: "Record the person the holder of the accountable role has chosen as a first member of the venture's Product Team."
     kind: command
     when_to_use: >-
@@ -187,7 +200,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "When a first member is sought by transfer: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on a new row from Transfer candidate availability to Product portfolio management (to be drawn); the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
+        note: "When a first member is sought by transfer: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on the row from Advancement & transfer pathways to Product portfolio management, under tech:catalog/contract/advancement-transfer-pathways-to-product-portfolio-management-members-available-for-forming-or-rebuilding; the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
     outputs:
       - fact: "The first member chosen"
         to: "mgmt:subdomain/product-portfolio-management"
@@ -210,6 +223,8 @@ operations:
     open_note: "Where the record of a person chosen is held is open: the portfolio is said never to ask for named people (contract open question 1). Whether first members may be formed before the funding envelope is set is open."
 
   - id: "mgmt:operation/venture-establishment/hand-over-first-member"
+    proposed: true
+    proposed_note: "Part of precondition 3 and the code chosen-person-declined are Proposed; contract open question 5 is open."
     purpose: "Hand a first member chosen to Talent acquisition to be taken on, when not yet an employee, and to the new team."
     kind: command
     when_to_use: >-
@@ -243,6 +258,8 @@ operations:
     open_note: "The hand-over is named and goes to Talent acquisition (Strategy & Governance 12); the context-map row is not yet written (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 5)."
 
   - id: "mgmt:operation/venture-establishment/record-establishment-end"
+    proposed: true
+    proposed_note: "Marked open: how many members are first members, and what shows the team runs itself (contract open question 2; guarantee 5)."
     purpose: "Record that the first members are formed, or that the team runs itself and the establishment has ended."
     kind: command
     when_to_use: >-
@@ -288,7 +305,7 @@ events:
     operation: "mgmt:operation/venture-establishment/hand-over-team-capacity-needs"
 
 open_questions:
-  - "No event is defined for a person chosen, for the formation of the first members or for a notice to Business Support: no cross-domain contract and no context-map row carries them."
+  - "No event is defined for a person chosen, for the formation of the first members or for a notice to Business Support. The context-map rows 'Each formed member who has joined the team' and 'Notice that the formation or rebuild has ended' carry the first two (The Board, 13 December 2026), with no contract between domains yet; nothing carries a notice to Business Support."
   - "The funding envelope is named as an input fact; the cross-domain contract for it is owned on the Capital planning side."
-  - "The proposal comes from a Product Team on the row 'Proposals for new products or ontologies; decisions on new ventures, succession and failure'; no cross-domain contract on that row exists yet."
+  - "The proposal comes from a Product Team on the row 'Proposals for new products or ontologies; decisions on new ventures, succession and failure'; under pt:catalog/contract/new-product-ontology-proposals-to-product-portfolio-management-proposals."
   - "Members available for transfer are an input fact: the counts-and-consent view from Transfer candidate availability, on a new row to Product portfolio management (Q-126; C-29). The member transfer hand-over runs for every agreed move the member consents to, its receiver the team the member joins. No event is defined yet."
