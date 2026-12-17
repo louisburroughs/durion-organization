@@ -30,7 +30,7 @@ from models import Mode, NodeId, Record
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONT = ROOT / "ontologies"
 
-Status = Literal["draft", "proposed", "accepted", "retired"]
+Status = Literal["draft", "proposed", "accepted", "deprecated", "retired"]
 AiAgent = Literal["none", "with_person", "unattended"]
 ToolsId = Annotated[StrictStr, Field(pattern=r"^[a-z]+:tools/[a-z0-9/-]+$")]
 OperationId = Annotated[StrictStr, Field(pattern=r"^[a-z]+:operation/[a-z0-9-]+/[a-z0-9-]+$")]

@@ -8,6 +8,8 @@ The layout is a Technical Team proposal (AI & Agent Engineering, MCP tool genera
 
 [Guide 5](../../../guidelines/product-ontology/05-contracts-and-tools.md) and [step 22 of the how-to](../../../guidelines/product-ontology/08-how-to-build.md#step-22-build-the-tools) generate OpenAPI and `permissions.yaml` from an implementation. This ontology describes an organization, and nothing is built for it yet, so the design comes first and is written from the contracts. When a capability gets an implementation, its generated OpenAPI becomes the source for the tool catalog, and the files here become what that implementation is checked against.
 
+*Proposed* (The Board, 17 December 2026, Technical domain map; takes effect when Standards approves guide 5 rule 8's replacement and EP-OPS-06 version 2): contracts are written first, everywhere. The operations files, the contracts and the data layer are the source: the API description, `permissions.yaml`, the language bindings and the MCP tool catalog are all generated from the same published ontology revision, and never edited by hand. What is generated follows each capability's `realization` (see the template). The designs already accepted stay as they are until their product is rebuilt.
+
 ## Layout
 
 | File | Written how | From what | Holds |
@@ -23,6 +25,7 @@ Only `operations/` is edited freely. To change a generated value, change its sou
 
 - Kinds of fact only: no field names, no data types, no values, no example records.
 - No personal data, and no vendor, product or provider names.
+- *Proposed* (The Board, 17 December 2026, Technical domain map): inputs and outputs point to their data-layer record by id; no technology name appears here (stack names go in the product's binding record, keyed by `operation_id`). The template's new blocks are optional for the designs already written.
 - An operation points to its contract's numbered preconditions and guarantees; it does not restate them.
 - Where a contract says "Open", the operation says `open: true`. Nothing open is filled with an assumption.
 - Ids are stable: change a description, never an id; retire an id, do not reuse it.

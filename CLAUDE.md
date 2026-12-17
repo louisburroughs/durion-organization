@@ -105,7 +105,7 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 **Plain writing:** write for readers who are not specialists, clearly and briefly: the point first, short sentences, everyday words, every term explained once. Reference specialist documents (laws, standards, contracts, schemas, research notes) instead of copying them, and say in a sentence what they mean for the reader. Machine-read formats keep their format. The `write-plainly` skill has the rules and a checklist; every skill and agent that writes prose follows it.
 
-**Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
+**Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `deprecated` (still served, being replaced; The Board, 17 December 2026), `retired`.
 
 **RAG:** add every document to the team's `rag/manifest.yaml` (id `<prefix>:rag/<slug>`, kind, path, owner, licence, reviewed date). Prefer adding a Markdown text copy next to binary documents for retrieval. Don't commit material you aren't licensed to store.
 

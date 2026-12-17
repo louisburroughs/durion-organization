@@ -75,3 +75,21 @@ sources:
     licence: "Owned by The Board, who asked for it to be stored here (12 December 2026)"
     reviewed: 2026-12-12
     notes: "A proposed runtime architecture: an ontology at the centre, a semantic decision model (Jev) for bounded choices, an LLM only where reasoning is needed, with Pydantic, SHACL, SPARQL, SWRL and a graph database. Compared with the semantic-tooling migration in tech:domain-model/review/semantic-tooling-addendum-runtime-orchestration. A proposal, not policy."
+  - id: tech:rag/backend-business-ontology-specification
+    title: "Backend and Business Ontology Specification (version 1.0, proposed)"
+    kind: other
+    path: sources/architecture-proposals/backend-business-ontology-specification.md
+    area: knowledge-engineering
+    owner: The Board
+    licence: "Owned by The Board, who asked for it to be used here (17 December 2026)"
+    reviewed: 2026-12-17
+    notes: "A proposed normative specification for the business ontology a backend is generated from: record envelope, vocabulary (entities, aggregates, operations, rules, state machines, events, errors, audit, non-functional requirements), operation, transaction and event semantics, and a Go, PostgreSQL, contract-first binding with gates BE-G1 to BE-G9. Companion of tech:rag/frontend-ontology-specification. Its examples are Positivity's; evidence only, not policy."
+  - id: tech:rag/frontend-ontology-specification
+    title: "Frontend Ontology Specification (version 1.0, proposed)"
+    kind: other
+    path: sources/architecture-proposals/frontend-ontology-specification.md
+    area: knowledge-engineering
+    owner: The Board
+    licence: "Owned by The Board, who asked for it to be used here (17 December 2026)"
+    reviewed: 2026-12-17
+    notes: "A proposed normative specification for the frontend ontology an application's screens are generated from: personas, user goals, UI journeys, views, routes, actions, interaction states, archetypes, design tokens, accessibility (WCAG 2.2 AA), and an Angular and Nx binding with gates FE-G1 to FE-G8. Companion of tech:rag/backend-business-ontology-specification. Its examples are Positivity's; evidence only, not policy."

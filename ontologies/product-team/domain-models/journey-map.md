@@ -9,9 +9,9 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 725 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 131 journeys with 738 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
-The domain agents proposed these in December 2026. **All 130 journeys are accepted** (approval from the top down; Management domain map, Decisions from review). Approval covers each journey's name, home domain, stage order and the capabilities and roles of each stage; its gaps stay open.
+The domain agents proposed these in December 2026. **130 of 131 journeys are accepted** (approval from the top down; Management domain map, Decisions from review). Approval covers each journey's name, home domain, stage order and the capabilities and roles of each stage; its gaps stay open.
 
 - **Kind:** *lifecycle* (from start to end of something), *cycle* (recurring), *event* (something happens) or *request* (one team asks another).
 - **Stages:** in order, with the [capabilities](capability-map.md) each uses and the [roles](role-map.md) involved, from any team. A *gap* marks a stage with no fitting capability or an open question.
@@ -1444,7 +1444,7 @@ Takes a product that already runs, with its code, architecture decisions, storie
 - **Trigger:** The team decides by consensus to build the ontology of the product it already runs
 - **Outcome:** A first agreed bundle (domain and context maps, glossary, actors, roles and journeys, capabilities and specifications, rules, decisions and state models, evidence, graph, contracts and tools, domain agents) passes its checks, the earlier documents are marked current, superseded or historical, and the team works from the bundle
 - **Comes from:** Consensus decisions & escalation: the team's decision to build its ontology (pt-management); Product engineering: the product's existing code, architecture decisions, stories and business-rule documents (pt-product-development)
-- **Leads to:** Changing product behavior through the catalog first (this domain); Checking the ontology before a release (this domain); Product engineering: building to the catalog and contracts (pt-product-development); Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market)
+- **Leads to:** Changing product behavior through the catalog first (this domain); Checking the ontology before a release (this domain); Product engineering: building to the catalog and contracts (pt-product-development); Approved knowledge publishing into support, marketing and education (pt-customer-experience, pt-go-to-market); Rewriting a product on a new technology from its ontology (this domain), when the team decides to rebuild
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -1466,12 +1466,38 @@ Takes a product that already runs, with its code, architecture decisions, storie
 | 16 | Approval of first meaning | Meaning approval, Catalog version history | Catalog steward, Domain modeler |
 | 17 | Building of the knowledge graph<br>*Gap:* The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema. | Knowledge graph authoring, Ontology consistency checking (Technical Team) | Domain modeler, Catalog steward, Ontology quality toolsmith (Technical Team) |
 | 18 | Writing of contracts from the business side | Contract definition, Capability and cross-domain contract method (Technical Team) | Contract and tool curator, Catalog steward, Product engineer, Specification practice coach (Technical Team) |
-| 19 | Alignment of existing API documentation and permissions | API documentation, Permissions catalog maintenance, API description generation (Technical Team), Permissions file tooling (Technical Team) | Contract and tool curator, Product engineer, API contract steward (Technical Team) |
+| 19 | Generation of API documentation and permissions from the ontology<br>*Gap:* Generating from the ontology is Proposed until Standards approves the replacement of guide 5 rule 8 and version 2 of EP-OPS-06 and EP-SEC-06; the Technical capability API description generation still describes generating from the code. | API documentation, Permissions catalog maintenance, API description generation (Technical Team), Permissions file tooling (Technical Team) | Contract and tool curator, Product engineer, API contract steward (Technical Team) |
 | 20 | Generation of the MCP tool catalog | MCP catalog generation, Agent tool exposure, MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, MCP generator maintainer (Technical Team) |
 | 21 | Rescoping of the product's domain agents | Domain agent scoping, Agent tooling from methods (Technical Team) | Domain modeler, Catalog steward, Agent methods engineer (Technical Team) |
 | 22 | Indexing and checking of the bundle | Bundle indexing and competency testing, Pipeline ontology checks (Technical Team), Delivery pipeline operation | Catalog steward, Product engineer, Delivery engineer, Ontology quality toolsmith (Technical Team) |
 | 23 | Recording of shared asset dependencies | Shared asset dependency tracking | Domain modeler, Contract and tool curator |
 | 24 | Adoption of the bundle as the team's working source<br>*Gap:* Whether the bundle becomes the working source all at once or domain by domain, while the product keeps changing, is not decided. | Catalog change control, Approved knowledge publishing | Catalog steward, Product engineer, Education content author, Product marketer |
+
+### Rewriting a product on a new technology from its ontology
+
+Takes a product whose ontology the team already works from and rebuilds it on a new technology from that ontology, with the old implementation as evidence only, pilot slices first, and old and new running side by side until the switch.
+
+- **Kind:** lifecycle
+- **Trigger:** The team decides by consensus to rebuild the product it runs on a new technology, from the ontology it already works from
+- **Outcome:** The product runs on the new technology, built from a published ontology revision; every behaviour recovered from the old implementation has a disposition and the decision behind it; old and new ran side by side until the switch; and the old implementation is retired
+- **Comes from:** Building the ontology of an existing product (this domain): the bundle the team works from; Consensus decisions & escalation: the team's decision to rebuild its product (pt-management); Technology portability & migration methods: technology transfer support (Technical Team)
+- **Leads to:** Changing product behavior through the catalog first (this domain); Checking the ontology before a release (this domain); Releasing a product version to production (pt-product-development)
+
+| # | Stage | Capabilities | Roles |
+| --- | --- | --- | --- |
+| 1 | Team decision to rebuild on a new technology | Consensus decision-making, Team decision record | Consensus facilitator, Catalog steward, Product engineer |
+| 2 | Planning of the rewrite in the team's work | Work planning, Commitment and capacity matching | Work coordinator, Product engineer, Catalog steward |
+| 3 | Support in the technology transfer method | Technology transfer support (Technical Team) | Portability method steward (Technical Team), Product engineer, Domain modeler |
+| 4 | Choice and recording of the target architecture | Architecture and framework selection, Reference architecture publication (Technical Team) | Product engineer, Reference architect (Technical Team) |
+| 5 | Masking of personal data and data-handling check before the old implementation is read<br>*Gap:* Which capability masks a product's personal data before its material is read, and which approves the data-handling entry a hosted AI provider needs, is not named in the graph. | Sandbox environment provisioning, Data protection impact checks (Business Support Team) | Site reliability engineer, Product engineer, Privacy officer (Business Support Team) |
+| 6 | Disposition of each behaviour recovered from the old implementation<br>*Gap:* No capability in the graph compares the contracts generated from the ontology with the old implementation's descriptions (the parity check agreed in the round). | Existing-product reverse-engineering method (Technical Team), Model decision record, Meaning approval | Domain modeler, Catalog steward, Product engineer, Ontology methodologist (Technical Team) |
+| 7 | Publication of the ontology revision the generators read | Catalog change control, Catalog version history | Catalog steward, Domain modeler |
+| 8 | Generation of contracts, permissions and agent tools from the revision<br>*Gap:* Generating from the ontology is Proposed until Standards approves the replacement of guide 5 rule 8 and version 2 of EP-OPS-06 and EP-SEC-06; the Technical capability API description generation still describes generating from the code. | API documentation, Permissions catalog maintenance, MCP catalog generation, API description generation (Technical Team), Permissions file tooling (Technical Team), MCP tool catalog generation (Technical Team) | Contract and tool curator, Product engineer, API contract steward (Technical Team), MCP generator maintainer (Technical Team) |
+| 9 | Building and measuring of pilot slices<br>*Gap:* No capability keeps the pilot record, and who sets the targets after the baseline is a role question not yet decided. | Feature implementation, Automated testing, Sandbox environment provisioning, Technology transfer support (Technical Team) | Product engineer, Site reliability engineer, Portability method steward (Technical Team) |
+| 10 | Generation and building of the whole product<br>*Gap:* The code templates and platform foundation the Technical Team provides for the reference architecture (The Board, 17 December 2026, point 10) are not a capability in the graph. | Feature implementation, Automated testing, Delivery pipeline operation, Pipeline ontology checks (Technical Team) | Product engineer, Delivery engineer, Pipeline tooling engineer (Technical Team) |
+| 11 | Running of old and new side by side<br>*Gap:* No capability moves the product's own data from the old implementation to the new one; Customer environment and data migration covers a new customer's setup only. | Release planning and rollback, Production infrastructure operation, Reliability monitoring | Delivery engineer, Site reliability engineer, Product engineer |
+| 12 | Switch to the new implementation<br>*Gap:* Whether the switch is made all at once or domain by domain is not decided. | Consensus decision-making, Release planning and rollback, Release deployment | Consensus facilitator, Delivery engineer, Product engineer |
+| 13 | Retirement of the old implementation<br>*Gap:* No capability retires an implementation the team has replaced; Product retirement execution covers a product the Management Team retires. | Production infrastructure operation, Shipped component inventory | Delivery engineer, Product engineer |
 
 ### Establishing a new product's ontology
 

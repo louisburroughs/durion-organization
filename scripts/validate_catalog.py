@@ -44,7 +44,7 @@ ONT = ROOT / "ontologies"
 CHECKS = [ONT / "_schemas" / "shapes" / "catalog-checks.ttl", ONT / "_schemas" / "shapes" / "contract-checks.ttl"]
 KINDS = {"capabilities": "capability", "policies": "policy", "invariants": "invariant",
          "state-models": "state-model", "contracts": "contract", "specifications": "specification"}
-STATUSES = {"draft", "proposed", "accepted", "retired"}
+STATUSES = {"draft", "proposed", "accepted", "deprecated", "retired"}
 RULE_KINDS = {"external-constraint", "invariant", "application-policy", "configurable-policy"}
 CLASSES = "not-ready|declined|not-permitted|not-found|withdrawn|provider-unavailable|undecided"
 SKIP = {"README.md", "index.md", "log.md"}

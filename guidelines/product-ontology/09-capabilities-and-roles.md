@@ -25,6 +25,8 @@ A capability is something the business can do, not a screen or an endpoint ([gui
 4. It records `status: candidate` and a **basis**: *map* when it restates a responsibility the domain map already gives, *proposal* when the agent inferred it.
 5. A candidate becomes a capability concept in the catalog ([guide 8, step 15](08-how-to-build.md#step-15-organize-capabilities-and-write-specifications)) only once it is agreed.
 
+*Proposed:* **The mode reaches the tools.** The capability's mode sets the default `ai_agent` value and approval point of its operations, and a generated MCP tool enforces both. A binding never raises an operation above its mode. *Source: The Board, 17 December 2026 (Technical domain map, "What do the guidelines take from the backend and frontend ontology specifications?"), AI & Agent Engineering's agreed wording; [guide 5](05-contracts-and-tools.md) "Runtime decisions"; [guide 8](08-how-to-build.md) step 14.*
+
 ## Roles
 
 **A role is not a person and not a position.** It is a named set of responsibilities that someone holds. One person may hold several roles, and one role may be held by several people or rotate.
@@ -66,6 +68,10 @@ A **journey** takes something from a **trigger** to an **outcome** through order
 - Mark a stage with a **gap** when no capability fits it or a question is still open. A gap is information, not a fault: it shows where a capability, a role or a decision is missing.
 - **Never answer an open question by filling a stage.** Adding a role or a capability to a stage must not settle who decides or whether something needs approval; keep that question as the gap.
 - Personas come later, when applications are discussed. A journey names roles, not personas.
+
+*Proposed:* **Business journeys and UI journeys are kept apart.** A business journey says how work flows. A UI journey says how a person moves through screens to do one stage of it. Keep them separate, and link each UI journey to the business journey whose stage it serves: it never redefines that journey, its stages or its capabilities. UI journeys, views and UI actions (`<prefix>:view/<slug>`, `<prefix>:ui-action/<slug>`) sit in a separate UI layer, which names no technology ([guide 8](08-how-to-build.md) step 13; record types in the [shared format](../../ontologies/_schemas/README.md)). *Source: The Board, 17 December 2026 (Technical domain map, "How do the backend and frontend ontology specifications enter the ontology?", point 7, and "What do the guidelines take from the backend and frontend ontology specifications?").*
+
+*Proposed:* **A journey that follows another.** Record the hand-off in *comes from* and *leads to*, as for any journey. The reference case is in the Product Team's graph: *Rewriting a product on a new technology from its ontology* (`pt:journey/product-rewrite-from-ontology`) follows *Building the ontology of an existing product* (`pt:journey/existing-product-ontology-build`). The old product is evidence, not the target, and old and new run side by side until the switch. *Source: The Board, 17 December 2026 (Technical domain map, "What do the guidelines take from the backend and frontend ontology specifications?", point 4); Experimentation & Innovation's agreed wording.*
 
 ### Journeys that several groups run *(Proposed)*
 

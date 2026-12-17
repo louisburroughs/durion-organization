@@ -93,6 +93,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -108,6 +109,86 @@
         }
       },
       "title": "ActorProps",
+      "type": "object"
+    },
+    "ArchetypeNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "Archetype",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "ArchetypeNode",
+      "type": "object"
+    },
+    "AuditRequirementNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "AuditRequirement",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "AuditRequirementNode",
       "type": "object"
     },
     "Branch": {
@@ -213,6 +294,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -324,6 +406,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -432,6 +515,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -440,7 +524,8 @@
         "kind": {
           "enum": [
             "specification",
-            "contract"
+            "contract",
+            "threat-model"
           ],
           "title": "Kind",
           "type": "string"
@@ -571,7 +656,7 @@
           "type": "string"
         },
         "props": {
-          "$ref": "#/$defs/Props"
+          "$ref": "#/$defs/EntityProps"
         }
       },
       "required": [
@@ -580,6 +665,107 @@
         "type"
       ],
       "title": "EntityNode",
+      "type": "object"
+    },
+    "EntityProps": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "entity",
+            "aggregate"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "title": "EntityProps",
+      "type": "object"
+    },
+    "EventNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "Event",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "EventNode",
+      "type": "object"
+    },
+    "FollowsArchetypeEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "const": "follows_archetype",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/EdgeProps"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "FollowsArchetypeEdge",
       "type": "object"
     },
     "GovernedByEdge": {
@@ -691,6 +877,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -767,6 +954,29 @@
         }
       },
       "title": "JourneyProps",
+      "type": "object"
+    },
+    "LayerProps": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        }
+      },
+      "title": "LayerProps",
       "type": "object"
     },
     "OwnedByEdge": {
@@ -859,6 +1069,46 @@
       "title": "PartOfEdge",
       "type": "object"
     },
+    "PersonaNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "Persona",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "PersonaNode",
+      "type": "object"
+    },
     "PrecedesEdge": {
       "additionalProperties": false,
       "properties": {
@@ -894,6 +1144,64 @@
       "description": "Open props: an unknown key loads and is reported by unlisted_keys().",
       "properties": {},
       "title": "Props",
+      "type": "object"
+    },
+    "RefersToEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "const": "refers_to",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/RefersToProps"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "RefersToEdge",
+      "type": "object"
+    },
+    "RefersToProps": {
+      "additionalProperties": true,
+      "description": "refers_to, a reference across aggregates (Proposed, 17 December 2026).",
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "cardinality": {
+          "title": "Cardinality",
+          "type": "string"
+        },
+        "on_delete": {
+          "enum": [
+            "restrict",
+            "transfer"
+          ],
+          "title": "On Delete",
+          "type": "string"
+        }
+      },
+      "title": "RefersToProps",
       "type": "object"
     },
     "RelatesToEdge": {
@@ -1035,6 +1343,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -1089,6 +1398,36 @@
         }
       },
       "title": "SequenceProps",
+      "type": "object"
+    },
+    "ServesEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "const": "serves",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/EdgeProps"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "ServesEdge",
       "type": "object"
     },
     "Stage": {
@@ -1159,6 +1498,77 @@
       "title": "StageVariant",
       "type": "object"
     },
+    "StateNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "State",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/StateProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "StateNode",
+      "type": "object"
+    },
+    "StateProps": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "draft",
+            "proposed",
+            "accepted",
+            "deprecated",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "initial": {
+          "title": "Initial",
+          "type": "boolean"
+        },
+        "terminal": {
+          "title": "Terminal",
+          "type": "boolean"
+        }
+      },
+      "title": "StateProps",
+      "type": "object"
+    },
     "StructureProps": {
       "additionalProperties": true,
       "description": "A domain's or subdomain's approval state (The Board, 15 December 2026).",
@@ -1169,6 +1579,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -1220,6 +1631,36 @@
         "type"
       ],
       "title": "SubdomainNode",
+      "type": "object"
+    },
+    "SupersedesEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "const": "supersedes",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/EdgeProps"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "SupersedesEdge",
       "type": "object"
     },
     "TeamNode": {
@@ -1275,6 +1716,7 @@
             "draft",
             "proposed",
             "accepted",
+            "deprecated",
             "retired"
           ],
           "title": "Status",
@@ -1286,6 +1728,65 @@
         }
       },
       "title": "TeamProps",
+      "type": "object"
+    },
+    "TransitionProps": {
+      "additionalProperties": true,
+      "description": "transitions_to, between the states of a closed state model (Proposed, 17 December 2026).",
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "trigger": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Trigger",
+          "type": "string"
+        },
+        "guards": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+            "type": "string"
+          },
+          "title": "Guards",
+          "type": "array"
+        }
+      },
+      "title": "TransitionProps",
+      "type": "object"
+    },
+    "TransitionsToEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "To",
+          "type": "string"
+        },
+        "type": {
+          "const": "transitions_to",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/TransitionProps"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "title": "TransitionsToEdge",
       "type": "object"
     },
     "TriggersEdge": {
@@ -1316,6 +1817,86 @@
         "type"
       ],
       "title": "TriggersEdge",
+      "type": "object"
+    },
+    "UIActionNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "UIAction",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "UIActionNode",
+      "type": "object"
+    },
+    "UserGoalNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "UserGoal",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "UserGoalNode",
       "type": "object"
     },
     "UsesEdge": {
@@ -1383,6 +1964,86 @@
       },
       "title": "UsesProps",
       "type": "object"
+    },
+    "ValueTypeNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "ValueType",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "ValueTypeNode",
+      "type": "object"
+    },
+    "ViewNode": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9/_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "type": {
+          "const": "View",
+          "title": "Type",
+          "type": "string"
+        },
+        "props": {
+          "$ref": "#/$defs/LayerProps"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "type"
+      ],
+      "title": "ViewNode",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -1406,15 +2067,24 @@
           "mapping": {
             "Activity": "#/$defs/ActivityNode",
             "Actor": "#/$defs/ActorNode",
+            "Archetype": "#/$defs/ArchetypeNode",
+            "AuditRequirement": "#/$defs/AuditRequirementNode",
             "Capability": "#/$defs/CapabilityNode",
             "Concept": "#/$defs/ConceptNode",
             "Document": "#/$defs/DocumentNode",
             "Domain": "#/$defs/DomainNode",
             "Entity": "#/$defs/EntityNode",
+            "Event": "#/$defs/EventNode",
             "Journey": "#/$defs/JourneyNode",
+            "Persona": "#/$defs/PersonaNode",
             "Rule": "#/$defs/RuleNode",
+            "State": "#/$defs/StateNode",
             "Subdomain": "#/$defs/SubdomainNode",
-            "Team": "#/$defs/TeamNode"
+            "Team": "#/$defs/TeamNode",
+            "UIAction": "#/$defs/UIActionNode",
+            "UserGoal": "#/$defs/UserGoalNode",
+            "ValueType": "#/$defs/ValueTypeNode",
+            "View": "#/$defs/ViewNode"
           },
           "propertyName": "type"
         },
@@ -1451,6 +2121,33 @@
           },
           {
             "$ref": "#/$defs/DocumentNode"
+          },
+          {
+            "$ref": "#/$defs/ValueTypeNode"
+          },
+          {
+            "$ref": "#/$defs/StateNode"
+          },
+          {
+            "$ref": "#/$defs/EventNode"
+          },
+          {
+            "$ref": "#/$defs/AuditRequirementNode"
+          },
+          {
+            "$ref": "#/$defs/PersonaNode"
+          },
+          {
+            "$ref": "#/$defs/UserGoalNode"
+          },
+          {
+            "$ref": "#/$defs/ViewNode"
+          },
+          {
+            "$ref": "#/$defs/UIActionNode"
+          },
+          {
+            "$ref": "#/$defs/ArchetypeNode"
           }
         ]
       },
@@ -1462,14 +2159,19 @@
         "discriminator": {
           "mapping": {
             "documented_by": "#/$defs/DocumentedByEdge",
+            "follows_archetype": "#/$defs/FollowsArchetypeEdge",
             "governed_by": "#/$defs/GovernedByEdge",
             "is_a": "#/$defs/IsAEdge",
             "owned_by": "#/$defs/OwnedByEdge",
             "parallel_with": "#/$defs/ParallelWithEdge",
             "part_of": "#/$defs/PartOfEdge",
             "precedes": "#/$defs/PrecedesEdge",
+            "refers_to": "#/$defs/RefersToEdge",
             "relates_to": "#/$defs/RelatesToEdge",
             "requires": "#/$defs/RequiresEdge",
+            "serves": "#/$defs/ServesEdge",
+            "supersedes": "#/$defs/SupersedesEdge",
+            "transitions_to": "#/$defs/TransitionsToEdge",
             "triggers": "#/$defs/TriggersEdge",
             "uses": "#/$defs/UsesEdge"
           },
@@ -1508,6 +2210,21 @@
           },
           {
             "$ref": "#/$defs/DocumentedByEdge"
+          },
+          {
+            "$ref": "#/$defs/TransitionsToEdge"
+          },
+          {
+            "$ref": "#/$defs/RefersToEdge"
+          },
+          {
+            "$ref": "#/$defs/ServesEdge"
+          },
+          {
+            "$ref": "#/$defs/FollowsArchetypeEdge"
+          },
+          {
+            "$ref": "#/$defs/SupersedesEdge"
           }
         ]
       },
